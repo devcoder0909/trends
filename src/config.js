@@ -172,6 +172,8 @@ export function getSettings(env = {}) {
     siteHost: normalizeHost(env.SITE_HOST) || 'trends.example.com',
     siteName: env.SITE_NAME || 'Trending Now',
     contactEmail: env.CONTACT_EMAIL || 'admin@example.com',
+    conciergeWhatsapp: String(env.CONCIERGE_WHATSAPP || '').replace(/[^0-9]/g, ''),
+    conciergeTelegram: String(env.CONCIERGE_TELEGRAM || '').replace(/^@/, '').trim(),
     geos: (env.GEO_LIST || 'US,GB,CA,AU,IN')
       .split(',')
       .map(g => g.trim().toUpperCase())

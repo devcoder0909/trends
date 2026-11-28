@@ -85,6 +85,40 @@
 
   updateEstimate();
 
+  var clinicSel = document.getElementById('ht-clinic');
+  var clinicPicked = document.getElementById('ht-clinic-picked');
+
+  function showPickedClinic(val) {
+    if (!clinicPicked) return;
+    if (val && val.indexOf('Compare 2') === -1) {
+      clinicPicked.textContent = 'Desk Concierge Focus: ' + val + ' — quotes coordinated exclusively through Trending Now.';
+      clinicPicked.style.display = 'block';
+    } else {
+      clinicPicked.style.display = 'none';
+    }
+  }
+
+  if (clinicSel) {
+    clinicSel.addEventListener('change', function () {
+      showPickedClinic(clinicSel.value);
+    });
+  }
+
+  document.querySelectorAll('.ht-pick-clinic').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var name = btn.dataset.clinic || '';
+      if (clinicSel && name) {
+        clinicSel.value = name;
+        showPickedClinic(name);
+      }
+      var nameIn = document.getElementById('ht-name');
+      calc.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(function () {
+        if (nameIn) nameIn.focus({ preventScroll: true });
+      }, 350);
+    });
+  });
+
   var leadForm = document.getElementById('ht-lead-form');
   if (leadForm) {
     leadForm.addEventListener('submit', function (ev) {
@@ -112,6 +146,7 @@
           }
           if (d.ok) {
             leadForm.reset();
+            if (clinicPicked) clinicPicked.style.display = 'none';
             updateEstimate();
           }
         })

@@ -517,15 +517,59 @@ body.ht-page footer a:hover{color:#34d399}
   font-size:13px!important;
 }
 
+/* Clinic Directory Cards & Concierge Channel Routing */
+.ht-clinic-grid{display:grid;grid-template-columns:1fr;gap:14px;margin:14px 0}
+.ht-clinic-card{
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:10px;
+  background:var(--sf2);
+  border:1px solid var(--ln);
+  border-radius:12px;
+  padding:16px;
+  transition:border-color .15s,box-shadow .15s;
+}
+.ht-clinic-card:hover{border-color:var(--brand);box-shadow:0 6px 18px rgba(15,23,42,.06)}
+.ht-clinic-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.ht-clinic-name{font-size:16px;font-weight:750;color:var(--ink);margin:0;line-height:1.3}
+.ht-clinic-loc{font-size:12.5px;color:var(--mu);font-weight:550;margin:2px 0 0}
+.ht-clinic-meta{list-style:none!important;padding:0!important;margin:0!important;font-size:13.5px;color:var(--tx)}
+.ht-clinic-meta li{padding:5px 0;margin:0;border-bottom:1px solid #e9eef5}
+.ht-clinic-meta li:last-child{border-bottom:0}
+.ht-clinic-picked{
+  background:var(--mint);
+  border:1px solid var(--mint-ln);
+  color:#065f46;
+  border-radius:9px;
+  padding:9px 12px;
+  font-size:13.5px;
+  font-weight:600;
+  margin-top:10px;
+}
+.ht-desk-box{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px;
+  background:var(--sf2);
+  border:1px solid var(--ln);
+  border-radius:10px;
+  padding:11px 14px;
+  margin-top:14px;
+  font-size:13px;
+  color:var(--mu);
+}
+
 @media(min-width:640px){
   body.ht-page .ht-hdr-tag{display:inline-flex}
-  .ht-fgrid{grid-template-columns:1fr 1fr}
+  .ht-fgrid,.ht-clinic-grid{grid-template-columns:1fr 1fr}
   .ht-visual-duo{grid-template-columns:1fr 1fr}
   .ht-lib-grid{grid-template-columns:1fr 1fr}
 }
 @media(min-width:860px){
   .ht-hero-grid{grid-template-columns:1.12fr 1fr;gap:26px}
-  .ht-lib-grid{grid-template-columns:repeat(3,1fr)}
+  .ht-lib-grid,.ht-clinic-grid{grid-template-columns:repeat(3,1fr)}
 }
 @media(min-width:980px){
   .ht-cols{grid-template-columns:minmax(0,1fr) 300px;gap:24px}

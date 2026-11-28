@@ -39,7 +39,7 @@ const createBudget = (max = 42) => {
   };
 };
 
-const EDGE_CACHE_VER = '?__v=10';
+const EDGE_CACHE_VER = '?__v=11';
 
 async function purgeEdgePaths(siteHost, paths) {
   const edgeCache = typeof caches !== 'undefined' && caches.default ? caches.default : null;
@@ -665,6 +665,103 @@ export async function handleScheduled(env) {
 const redirect301 = dest =>
   new Response(null, { status: 301, headers: { Location: dest, 'Cache-Control': 'public, max-age=3600', ...SECURITY_HEADERS } });
 
+/**
+ * Dispatch real-time buyer inquiry alerts strictly to private owner channels (never public social feeds).
+ * Supports 5 free channels: Webhook/Discord/Apps Script, Telegram DM, CallMeBot WhatsApp, Resend Email, ntfy.sh push.
+ */
+export async function dispatchLeadAlerts(env, settings, siteUrl, lead) {
+  if (!env || settings?.devMode) return [];
+  const tasks = [];
+  const waDigits = String(lead.whatsapp || '').replace(/[^0-9]/g, '');
+  const waClickUrl = waDigits.length >= 8 ? `https://wa.me/${waDigits}` : '';
+  const summaryLines = [
+    `New Hair Transplant Lead #${lead.leadId}`,
+    `Clinic Focus: ${lead.clinicChoice || lead.targetArea || 'General Match'}`,
+    `Name: ${lead.name}`,
+    `Email: ${lead.email}`,
+    `WhatsApp: ${lead.whatsapp || 'N/A'}${waClickUrl ? ` (${waClickUrl})` : ''}`,
+    `Stage: ${lead.hairLossStage} | Type: ${lead.hairType}`,
+    `Method: ${lead.preferredTech} | Window: ${lead.travelWindow}`,
+    `Estimate: ${lead.estGrafts} (${lead.estBudget})`,
+    lead.notes ? `Notes: ${lead.notes}` : '',
+    `Page: ${siteUrl}${lead.sourcePage}`,
+  ].filter(Boolean);
+  const plainText = summaryLines.join('\n');
+
+  if (env.LEAD_WEBHOOK_URL) {
+    const isDiscord = /discord(?:app)?\.com\/api\/webhooks\//i.test(env.LEAD_WEBHOOK_URL);
+    const payload = isDiscord
+      ? { content: `**${summaryLines[0]}**\n${summaryLines.slice(1).join('\n')}` }
+      : { ...lead, waClickUrl, summary: plainText };
+    tasks.push(
+      fetch(env.LEAD_WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: timeoutSig(5000),
+        body: JSON.stringify(payload),
+      }).catch(() => {})
+    );
+  }
+
+  if (env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_LEAD_CHAT_ID) {
+    tasks.push(
+      fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: timeoutSig(5000),
+        body: JSON.stringify({ chat_id: env.TELEGRAM_LEAD_CHAT_ID, text: plainText }),
+      }).catch(() => {})
+    );
+  }
+
+  const alertPhone = String(env.WHATSAPP_ALERT_PHONE || '').replace(/[^0-9]/g, '');
+  if (alertPhone && env.CALLMEBOT_API_KEY) {
+    const waUrl = `https://api.callmebot.com/whatsapp.php?phone=${encodeURIComponent(alertPhone)}&text=${encodeURIComponent(plainText)}&apikey=${encodeURIComponent(env.CALLMEBOT_API_KEY)}`;
+    tasks.push(fetch(waUrl, { method: 'GET', signal: timeoutSig(5000) }).catch(() => {}));
+  }
+
+  const toEmail = String(env.LEAD_NOTIFY_EMAIL || settings?.contactEmail || '').trim();
+  if (env.RESEND_API_KEY && toEmail) {
+    const fromEmail = String(env.RESEND_FROM_EMAIL || 'Trending Now Desk <onboarding@resend.dev>').trim();
+    const escHtml = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const htmlBody = `<div style="font-family:system-ui,sans-serif;max-width:600px"><h2>${escHtml(summaryLines[0])}</h2><pre style="white-space:pre-wrap;background:#f8fafc;padding:14px;border-radius:8px;border:1px solid #e2e8f0">${escHtml(plainText)}</pre></div>`;
+    tasks.push(
+      fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${env.RESEND_API_KEY}` },
+        signal: timeoutSig(5000),
+        body: JSON.stringify({
+          from: fromEmail,
+          to: [toEmail],
+          reply_to: lead.email,
+          subject: `[Lead #${lead.leadId}] ${lead.name} — ${lead.clinicChoice || lead.preferredTech}`,
+          text: plainText,
+          html: htmlBody,
+        }),
+      }).catch(() => {})
+    );
+  }
+
+  if (env.NTFY_TOPIC) {
+    const cleanTopic = String(env.NTFY_TOPIC).replace(/[^a-zA-Z0-9_-]/g, '');
+    if (cleanTopic) {
+      tasks.push(
+        fetch(`https://ntfy.sh/${cleanTopic}`, {
+          method: 'POST',
+          headers: {
+            Title: `Lead #${lead.leadId}: ${lead.name} (${lead.estGrafts || lead.preferredTech})`,
+            Priority: 'high',
+          },
+          signal: timeoutSig(5000),
+          body: plainText,
+        }).catch(() => {})
+      );
+    }
+  }
+
+  return tasks.length ? Promise.allSettled(tasks) : [];
+}
+
 export async function handleFetch(request, env, ctx) {
   const settings = getSettings(env);
   const url = new URL(request.url);
@@ -778,12 +875,16 @@ export async function handleFetch(request, env, ctx) {
     const whatsapp = cleanField('whatsapp', 40);
     const hairLossStage = cleanField('hair_loss_stage', 60) || 'Norwood 3-4';
     const hairType = cleanField('hair_type', 60) || 'Straight / Wavy';
-    const targetArea = cleanField('target_area', 60) || 'Hairline + Crown';
+    const clinicChoice = cleanField('clinic_choice', 80);
+    const targetArea = cleanField('target_area', 60) || clinicChoice || 'Hairline + Crown';
     const preferredTech = cleanField('preferred_tech', 60) || 'Sapphire FUE';
     const travelWindow = cleanField('travel_window', 60) || 'Within 1-3 months';
     const estGrafts = cleanField('est_grafts', 60);
     const estBudget = cleanField('est_budget', 80);
-    const notes = cleanField('notes', 500);
+    const rawNotes = cleanField('notes', 500);
+    const notes = clinicChoice && !rawNotes.includes(clinicChoice)
+      ? `${rawNotes ? `[Clinic: ${clinicChoice}] ${rawNotes}` : `[Clinic: ${clinicChoice}]`}`.slice(0, 500)
+      : rawNotes;
 
     if (name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
       const err = 'Please enter a valid full name and email address.';
@@ -800,27 +901,24 @@ export async function handleFetch(request, env, ctx) {
     ).run();
     const leadId = Number(ins?.meta?.last_row_id ?? ins?.meta?.lastInsertRowid ?? 0);
 
-    // Dispatch private owner notifications if LEAD_WEBHOOK_URL or private TELEGRAM_LEAD_CHAT_ID is set
     if (!settings.devMode && ctx?.waitUntil) {
-      const notifyTasks = [];
-      if (env.LEAD_WEBHOOK_URL) {
-        notifyTasks.push(fetch(env.LEAD_WEBHOOK_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          signal: timeoutSig(5000),
-          body: JSON.stringify({ leadId, sourcePage: backUrl, name, email, whatsapp, hairLossStage, hairType, targetArea, preferredTech, travelWindow, estGrafts, estBudget, notes, createdAt: now }),
-        }).catch(() => {}));
-      }
-      if (env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_LEAD_CHAT_ID) {
-        const msgTxt = `New Hair Transplant Lead #${leadId}\nName: ${name}\nEmail: ${email}\nWhatsApp: ${whatsapp || 'N/A'}\nStage: ${hairLossStage} | Tech: ${preferredTech}\nEst: ${estGrafts} (${estBudget})\nWindow: ${travelWindow}\nPage: ${siteUrl}${backUrl}`;
-        notifyTasks.push(fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          signal: timeoutSig(5000),
-          body: JSON.stringify({ chat_id: env.TELEGRAM_LEAD_CHAT_ID, text: msgTxt }),
-        }).catch(() => {}));
-      }
-      if (notifyTasks.length) ctx.waitUntil(Promise.allSettled(notifyTasks));
+      ctx.waitUntil(dispatchLeadAlerts(env, settings, siteUrl, {
+        leadId,
+        sourcePage: backUrl,
+        clinicChoice,
+        name,
+        email,
+        whatsapp,
+        hairLossStage,
+        hairType,
+        targetArea,
+        preferredTech,
+        travelWindow,
+        estGrafts,
+        estBudget,
+        notes,
+        createdAt: now,
+      }));
     }
 
     const okMsg = 'An accredited Istanbul coordinator checklist and customized clinic comparison options will be sent to your email.';

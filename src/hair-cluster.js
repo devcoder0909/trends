@@ -601,6 +601,63 @@ export const HAIR_TRANSPLANT_PAGES = [
   },
 ];
 
+export const TOP_ISTANBUL_CLINICS = [
+  {
+    id: 'asmed',
+    name: 'ASMED Surgical Medical Center',
+    district: 'Ataşehir (Asian Side)',
+    model: 'Surgeon-Led Boutique',
+    techniques: 'Sequential / Manual FUE, KE-Bot Mapping',
+    priceRange: '€4,500 – €7,500+',
+    bestFor: 'Low daily patient volume, computerized donor tracking & precision hairline planning',
+  },
+  {
+    id: 'acibadem-taksim',
+    name: 'Acıbadem Taksim Hospital',
+    district: 'Beyoğlu / Taksim (European Side)',
+    model: 'JCI-Accredited Hospital',
+    techniques: 'Sapphire FUE, DHI, Plastic Surgery Oversight',
+    priceRange: '€2,800 – €4,800+',
+    bestFor: 'Full inpatient hospital infrastructure, anesthesia team & emergency readiness',
+  },
+  {
+    id: 'serkan-aygin',
+    name: 'Dr. Serkan Aygın Clinic',
+    district: 'Şişli (European Side)',
+    model: 'Established Specialist Team',
+    techniques: 'Sapphire FUE, DHI Choi Implanter Pen',
+    priceRange: '€2,200 – €3,800',
+    bestFor: 'Turnkey European-side hotel/VIP transport packages & structured international logistics',
+  },
+  {
+    id: 'smile-hair',
+    name: 'Smile Hair Clinic',
+    district: 'Ümraniye (Asian Side)',
+    model: 'Doctor-Founded Team Clinic',
+    techniques: 'Micromotor Sapphire FUE & DHI',
+    priceRange: '€2,100 – €3,900',
+    bestFor: 'Physician hairline planning, standardized clinical training & multilingual coordinators',
+  },
+  {
+    id: 'vera-clinic',
+    name: 'Vera Clinic',
+    district: 'Kartal (Asian Side)',
+    model: 'Specialist Recovery Team',
+    techniques: 'Sapphire FUE, DHI + Oxygen Recovery',
+    priceRange: '€2,000 – €3,800',
+    bestFor: 'Sapphire channel protocols paired with hyperbaric / OxyCure post-op support',
+  },
+  {
+    id: 'hermest',
+    name: 'Hermest Hair Clinic',
+    district: 'Maltepe (Asian Side)',
+    model: 'High-Density Specialist Clinic',
+    techniques: 'Micro-Sapphire FUE & Unique FUE/DHI',
+    priceRange: '€1,900 – €3,600',
+    bestFor: 'Front-zone density packing & custom hairline mapping on Istanbul’s Asian corridor',
+  },
+];
+
 const HAIR_PAGE_BY_PATH = new Map(HAIR_TRANSPLANT_PAGES.map(p => [p.path, p]));
 
 export function getHairPageByPath(pathname) {

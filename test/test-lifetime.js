@@ -10,7 +10,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
-import { handleFetch, handleScheduled, canSendWebhookNow, getPublishAllowance } from '../src/index.js';
+import { handleFetch, handleScheduled, canSendWebhookNow, getPublishAllowance, dispatchLeadAlerts } from '../src/index.js';
 import { processExpirationsAndExtensions } from '../src/lifetime.js';
 import { getSettings } from '../src/config.js';
 import { parseTrendsRSS } from '../src/rss.js';
@@ -528,6 +528,7 @@ async function run() {
       whatsapp: '+447700900123',
       hair_loss_stage: 'Afro-Textured Hairline & Crown',
       preferred_tech: 'Sapphire FUE (Most Popular)',
+      clinic_choice: 'Acıbadem Taksim Hospital',
       est_grafts: '2000-3200 grafts',
       est_budget: 'EUR 2050-3250',
     }),
@@ -543,29 +544,78 @@ async function run() {
     headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
     body: JSON.stringify({ name: 'A', email: 'bad-email' }),
   }), uiEnv, ctx);
+  const savedLeadRow = uiDb.sqlite.prepare('SELECT target_area, notes FROM leads WHERE id = 1').get();
   const storedLeads = uiDb.sqlite.prepare('SELECT COUNT(*) as c FROM leads').get().c;
   const htSitemap = await (await handleFetch(new Request('https://trends.example.com/sitemap.xml'), uiEnv, ctx)).text();
   const htLlms = await (await handleFetch(new Request('https://trends.example.com/llms.txt'), uiEnv, ctx)).text();
+
+  // Verify all 5 free private alert dispatches (Webhook, Telegram DM, CallMeBot WhatsApp, Resend Email, ntfy push) & PII isolation
+  const alertCalls = [];
+  const origAlertFetch = globalThis.fetch;
+  globalThis.fetch = async (url, init = {}) => {
+    alertCalls.push({ url: String(url), method: init.method || 'GET', body: init.body || '' });
+    return new Response(JSON.stringify({ ok: true }), { status: 200 });
+  };
+  try {
+    await dispatchLeadAlerts({
+      LEAD_WEBHOOK_URL: 'https://discord.com/api/webhooks/123/abc',
+      SOCIAL_WEBHOOK_URL: 'https://public-fb-make.invalid/should-never-be-called',
+      TELEGRAM_BOT_TOKEN: 'bot-tok',
+      TELEGRAM_CHANNEL_ID: '@public_channel_never',
+      TELEGRAM_LEAD_CHAT_ID: '999888',
+      WHATSAPP_ALERT_PHONE: '+447700900111',
+      CALLMEBOT_API_KEY: 'cm-key',
+      RESEND_API_KEY: 're_test',
+      NTFY_TOPIC: 'trends-leads-secret',
+    }, { contactEmail: 'admin@example.com', devMode: false }, 'https://trends.example.com', {
+      leadId: 1,
+      clinicChoice: 'Acıbadem Taksim Hospital',
+      name: 'Marcus Johnson',
+      email: 'marcus@example.com',
+      whatsapp: '+447700900123',
+      hairLossStage: 'Norwood 4',
+      hairType: 'Afro',
+      preferredTech: 'Sapphire FUE',
+      travelWindow: '1-3m',
+      estGrafts: '2000-3200',
+      estBudget: 'EUR 2050-3250',
+      notes: 'HealthTurkiye check',
+      sourcePage: '/hair-transplant-turkey',
+    });
+  } finally {
+    globalThis.fetch = origAlertFetch;
+  }
+  const hasAll5FreeChannels =
+    alertCalls.some(c => c.url.includes('discord.com/api/webhooks')) &&
+    alertCalls.some(c => c.url.includes('api.telegram.org/bot')) &&
+    alertCalls.some(c => c.url.includes('api.callmebot.com/whatsapp.php')) &&
+    alertCalls.some(c => c.url.includes('api.resend.com/emails')) &&
+    alertCalls.some(c => c.url.includes('ntfy.sh/trends-leads-secret')) &&
+    !alertCalls.some(c => c.url.includes('public-fb-make.invalid') || c.body.includes('@public_channel_never'));
+
   record(
-    'Hair Transplant Turkey silo (6 pages), clinical UI, D1 leads funnel & spam guard',
+    'Hair Transplant Turkey silo (6 pages), clinical UI, clinic desk, 5 free alerts & D1 leads',
     htResList.every(r => r.status === 200) &&
     htMiss.status === 404 &&
     htImgRes.status === 200 &&
     htMainHtml.includes('id="ht-calc"') &&
-    htMainHtml.includes('/hair.css?v=2') &&
-    htMainHtml.includes('/ht.js?v=2') &&
+    htMainHtml.includes('id="top-clinics"') &&
+    htMainHtml.includes('/hair.css?v=3') &&
+    htMainHtml.includes('/ht.js?v=3') &&
     htMainHtml.includes('data-label=') &&
     !htMainHtml.includes('commercial benchmark') &&
     !htMainHtml.includes('Tier 1 Pillar') &&
     htMainHtml.includes('HealthT') &&
     htCsp.includes("script-src 'self'") &&
     leadJsonRes.status === 200 && leadJson.ok === true && leadJson.id >= 1 &&
+    savedLeadRow?.target_area === 'Acıbadem Taksim Hospital' &&
     leadSpamRes.status === 200 && storedLeads === 1 &&
     leadBadRes.status === 400 &&
+    hasAll5FreeChannels &&
     htSitemap.includes('/hair-transplant-turkey/afro-hair') &&
     htSitemap.includes('<priority>0.98</priority>') &&
     htLlms.includes('/hair-transplant-turkey/cost'),
-    `pages=6/6, leads=${storedLeads}, bad=${leadBadRes.status}`
+    `pages=6/6, leads=${storedLeads}, alerts=${alertCalls.length}/5`
   );
 
   const failed = results.filter(r => !r.ok).length;
