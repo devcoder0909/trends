@@ -15,9 +15,11 @@ import { parseTrendsRSS, fetchGoogleNews, mergeSources, rankTopics, extractHighR
 import { generateAndValidatePost, buildUpdateFromFreshSources } from './content.js';
 import { shouldCountSearchHit, recordSearchHit, processExpirationsAndExtensions } from './lifetime.js';
 import { PILLAR_GUIDES, getPillarBySlug, getPillarForCategory } from './pillars.js';
+import { HAIR_TRANSPLANT_PAGES, getHairPageByPath } from './hair-cluster.js';
 import {
-  PER_PAGE, BACK_SCRIPT_HASH, SWG_SCRIPT_HASH, slugify,
-  homePage, categoryPage, searchPage, postPage, guidesIndexPage, guidePage, aboutPage, notFoundPage, gonePage, endedPage,
+  PER_PAGE, BACK_SCRIPT_HASH, SWG_SCRIPT_HASH, CALC_SCRIPT_HASH, slugify,
+  homePage, categoryPage, searchPage, postPage, guidesIndexPage, guidePage,
+  hairClusterPage, inquiryConfirmationPage, aboutPage, notFoundPage, gonePage, endedPage,
 } from './render.js';
 import { sitemapXml, newsSitemapXml, robotsTxt, llmsTxt, rssFeed, pingIndexNow, pingWebSub, pingGoogleIndexing } from './seo.js';
 import { publishToSocial } from './social.js';
@@ -37,7 +39,7 @@ const createBudget = (max = 42) => {
   };
 };
 
-const EDGE_CACHE_VER = '?__v=8';
+const EDGE_CACHE_VER = '?__v=9';
 
 async function purgeEdgePaths(siteHost, paths) {
   const edgeCache = typeof caches !== 'undefined' && caches.default ? caches.default : null;
@@ -52,7 +54,7 @@ const todayStr = () => isoNow().slice(0, 10);
 
 const SECURITY_HEADERS = {
   'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
-  'Content-Security-Policy': `default-src 'self' https://*.google.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://news.google.com https://www.gstatic.com https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com https://www.gstatic.com data:; script-src 'self' '${BACK_SCRIPT_HASH}' '${SWG_SCRIPT_HASH}' https://news.google.com https://*.google.com https://www.gstatic.com; img-src 'self' https: data:; object-src 'none'; frame-src https://news.google.com https://*.google.com; connect-src 'self' https://news.google.com https://*.google.com https://www.gstatic.com; base-uri 'self'; form-action 'self'; frame-ancestors 'none'`,
+  'Content-Security-Policy': `default-src 'self' https://*.google.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://news.google.com https://www.gstatic.com https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com https://www.gstatic.com data:; script-src 'self' '${BACK_SCRIPT_HASH}' '${SWG_SCRIPT_HASH}' '${CALC_SCRIPT_HASH}' https://news.google.com https://*.google.com https://www.gstatic.com; img-src 'self' https: data:; object-src 'none'; frame-src https://news.google.com https://*.google.com; connect-src 'self' https://news.google.com https://*.google.com https://www.gstatic.com; base-uri 'self'; form-action 'self'; frame-ancestors 'none'`,
   'X-Content-Type-Options': 'nosniff',
   'X-Frame-Options': 'SAMEORIGIN',
   'Referrer-Policy': 'strict-origin-when-cross-origin',
@@ -709,15 +711,23 @@ export async function handleFetch(request, env, ctx) {
     });
   }
 
-  if (path.startsWith('/img/guides/')) {
+  if (path.startsWith('/img/guides/') || path.startsWith('/img/hair-turkey/')) {
     if (env.ASSETS?.fetch) {
       const assetRes = await env.ASSETS.fetch(request);
       if (assetRes && assetRes.status !== 404) return assetRes;
     }
-    const gSlug = path.replace(/^\/img\/guides\//, '').replace(/\.[^.]+$/, '').toLowerCase();
-    const guide = getPillarBySlug(gSlug);
-    if (!guide) return new Response('Not Found', { status: 404, headers: SECURITY_HEADERS });
-    const png = await generateOgPng({ title: guide.title, category: guide.category, siteName: settings.siteName, host: hostNorm });
+    const isHair = path.startsWith('/img/hair-turkey/');
+    const gSlug = path.replace(/^\/img\/(?:guides|hair-turkey)\//, '').replace(/\.[^.]+$/, '').toLowerCase();
+    const item = isHair
+      ? HAIR_TRANSPLANT_PAGES.find(p => p.image.endsWith(`/${gSlug}.jpg`))
+      : getPillarBySlug(gSlug);
+    if (!item) return new Response('Not Found', { status: 404, headers: SECURITY_HEADERS });
+    const png = await generateOgPng({
+      title: item.title,
+      category: item.category || 'Istanbul Guide',
+      siteName: settings.siteName,
+      host: hostNorm,
+    });
     return new Response(png, {
       headers: {
         'Content-Type': 'image/png',
@@ -726,6 +736,89 @@ export async function handleFetch(request, env, ctx) {
         ...SECURITY_HEADERS,
       },
     });
+  }
+
+  // Lead capture & free clinic assessment endpoint (JSON API + standard progressive HTML POST)
+  if (path === '/api/inquiry') {
+    if (request.method !== 'POST') return new Response('Method Not Allowed', { status: 405, headers: SECURITY_HEADERS });
+    const wantsJson = (request.headers.get('accept') || '').includes('application/json');
+    let body = {};
+    try {
+      const ct = (request.headers.get('content-type') || '').toLowerCase();
+      if (ct.includes('application/json')) {
+        body = await request.json();
+      } else if (ct.includes('multipart/form-data') || ct.includes('application/x-www-form-urlencoded')) {
+        const fd = await request.formData();
+        for (const [k, v] of fd.entries()) body[k] = typeof v === 'string' ? v : '';
+      }
+    } catch { body = {}; }
+
+    const backUrl = String(body.source_page || '/hair-transplant-turkey').startsWith('/hair-transplant-turkey')
+      ? String(body.source_page)
+      : '/hair-transplant-turkey';
+    // Honeypot anti-bot trap: accept silently without storing fake leads
+    if (String(body.company_website || '').trim()) {
+      const msg = 'Thank you. Your inquiry has been received.';
+      return wantsJson
+        ? new Response(JSON.stringify({ ok: true, id: 0, message: msg }), { headers: { 'Content-Type': 'application/json', ...SECURITY_HEADERS } })
+        : htmlRes(inquiryConfirmationPage({ ok: true, leadId: 0, name: 'Visitor', estGrafts: '', estBudget: '', message: msg, backUrl }, settings, siteUrl), 200, { 'X-Robots-Tag': 'noindex' });
+    }
+
+    const cleanField = (k, max = 120) => String(body[k] || '').replace(/\s+/g, ' ').trim().slice(0, max);
+    const name = cleanField('name', 80);
+    const email = cleanField('email', 120);
+    const whatsapp = cleanField('whatsapp', 40);
+    const hairLossStage = cleanField('hair_loss_stage', 60) || 'Norwood 3-4';
+    const hairType = cleanField('hair_type', 60) || 'Straight / Wavy';
+    const targetArea = cleanField('target_area', 60) || 'Hairline + Crown';
+    const preferredTech = cleanField('preferred_tech', 60) || 'Sapphire FUE';
+    const travelWindow = cleanField('travel_window', 60) || 'Within 1-3 months';
+    const estGrafts = cleanField('est_grafts', 60);
+    const estBudget = cleanField('est_budget', 80);
+    const notes = cleanField('notes', 500);
+
+    if (name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      const err = 'Please enter a valid full name and email address.';
+      return wantsJson
+        ? new Response(JSON.stringify({ ok: false, error: err }), { status: 400, headers: { 'Content-Type': 'application/json', ...SECURITY_HEADERS } })
+        : htmlRes(inquiryConfirmationPage({ ok: false, message: err, backUrl }, settings, siteUrl), 400, { 'X-Robots-Tag': 'noindex' });
+    }
+
+    const ins = await db.prepare(
+      'INSERT INTO leads (source_page, name, email, whatsapp, hair_loss_stage, hair_type, target_area, preferred_tech, travel_window, est_grafts, est_budget, notes, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+    ).bind(
+      backUrl, name, email, whatsapp, hairLossStage, hairType, targetArea,
+      preferredTech, travelWindow, estGrafts, estBudget, notes, now
+    ).run();
+    const leadId = Number(ins?.meta?.last_row_id ?? ins?.meta?.lastInsertRowid ?? 0);
+
+    // Dispatch private owner notifications if LEAD_WEBHOOK_URL or private TELEGRAM_LEAD_CHAT_ID is set
+    if (!settings.devMode && ctx?.waitUntil) {
+      const notifyTasks = [];
+      if (env.LEAD_WEBHOOK_URL) {
+        notifyTasks.push(fetch(env.LEAD_WEBHOOK_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: timeoutSig(5000),
+          body: JSON.stringify({ leadId, sourcePage: backUrl, name, email, whatsapp, hairLossStage, hairType, targetArea, preferredTech, travelWindow, estGrafts, estBudget, notes, createdAt: now }),
+        }).catch(() => {}));
+      }
+      if (env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_LEAD_CHAT_ID) {
+        const msgTxt = `New Hair Transplant Lead #${leadId}\nName: ${name}\nEmail: ${email}\nWhatsApp: ${whatsapp || 'N/A'}\nStage: ${hairLossStage} | Tech: ${preferredTech}\nEst: ${estGrafts} (${estBudget})\nWindow: ${travelWindow}\nPage: ${siteUrl}${backUrl}`;
+        notifyTasks.push(fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: timeoutSig(5000),
+          body: JSON.stringify({ chat_id: env.TELEGRAM_LEAD_CHAT_ID, text: msgTxt }),
+        }).catch(() => {}));
+      }
+      if (notifyTasks.length) ctx.waitUntil(Promise.allSettled(notifyTasks));
+    }
+
+    const okMsg = 'An accredited Istanbul coordinator checklist and customized clinic comparison options will be sent to your email.';
+    return wantsJson
+      ? new Response(JSON.stringify({ ok: true, id: leadId, message: okMsg }), { headers: { 'Content-Type': 'application/json', ...SECURITY_HEADERS } })
+      : htmlRes(inquiryConfirmationPage({ ok: true, leadId, name, estGrafts, estBudget, message: okMsg, backUrl }, settings, siteUrl), 200, { 'X-Robots-Tag': 'noindex' });
   }
 
   const isSiteEnded = Boolean(env.SITE_END_AT && nowMs > Date.parse(env.SITE_END_AT));
@@ -754,6 +847,8 @@ export async function handleFetch(request, env, ctx) {
     path === '/about' ||
     path === '/guides' ||
     path.startsWith('/guides/') ||
+    path === '/hair-transplant-turkey' ||
+    path.startsWith('/hair-transplant-turkey/') ||
     path === '/sitemap.xml' ||
     path === '/news-sitemap.xml' ||
     path === '/rss.xml' ||
@@ -892,6 +987,15 @@ export async function handleFetch(request, env, ctx) {
     return cacheAndReturn(htmlRes(guidePage(guide, clusterPosts, settings, siteUrl, nowMs), 200, {
       ...SEO_INDEX_HEADERS,
       'Last-Modified': new Date(lastModIso).toUTCString(),
+    }));
+  }
+
+  if (path === '/hair-transplant-turkey' || path.startsWith('/hair-transplant-turkey/')) {
+    const hairPage = getHairPageByPath(path);
+    if (!hairPage) return htmlRes(notFoundPage(settings, siteUrl), 404, { 'X-Robots-Tag': 'noindex, follow' });
+    return cacheAndReturn(htmlRes(hairClusterPage(hairPage, settings, siteUrl, nowMs), 200, {
+      ...SEO_INDEX_HEADERS,
+      'Last-Modified': new Date(hairPage.updatedAt).toUTCString(),
     }));
   }
 

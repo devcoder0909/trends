@@ -9,7 +9,8 @@ import { generateAndValidatePost, validateDraft, callLLM, __resetAiCooldowns } f
 import { formatSocialPost, formatFacebookPost, formatTelegramPost, publishToSocial, signOAuth1Header, __resetSocialState } from '../src/social.js';
 import { classifyCategory, formatDisplayTopic, stripInlineSourceTags } from '../src/config.js';
 import { rankTopics, parseGoogleNewsRSS, extractOgMetaImage, extractHighResSourceImage, fetchWikiEntityImage } from '../src/rss.js';
-import { buildMetaDescription, slugify, CSS } from '../src/render.js';
+import { buildMetaDescription, slugify, CSS, hairClusterPage } from '../src/render.js';
+import { HAIR_KEYWORD_MATRIX, HAIR_TRANSPLANT_PAGES, rankKeywordOpportunities, scoreClusterPageSeo } from '../src/hair-cluster.js';
 import { isNearDuplicateTopic } from '../src/index.js';
 
 const NOW = 'Thu, 26 Nov 2026 14:00:00 GMT';
@@ -533,6 +534,22 @@ async function run() {
     failures++;
   } else {
     console.log('[PASS] Political News taxonomy, Sports taxonomy & 256KB/Wiki high-res photo extraction verified');
+  }
+
+  // Verify Hair Transplant Turkey Ranking Algorithm (WinScore prioritizes Afro KD 12 / Cost KD 20 ahead of KD 85)
+  const rankedKws = rankKeywordOpportunities(HAIR_KEYWORD_MATRIX);
+  const afroRankIdx = rankedKws.findIndex(k => k.keyword === 'afro hair transplant turkey');
+  const bestKd85Idx = rankedKws.findIndex(k => k.keyword === 'best hair transplant in turkey');
+  const renderedHairScores = HAIR_TRANSPLANT_PAGES.map(p => {
+    const html = hairClusterPage(p, { siteName: 'Trending Now', contactEmail: 'admin@example.com', geos: ['US', 'GB'] }, 'https://trends.example.com');
+    return { path: p.path, ...scoreClusterPageSeo(p, html) };
+  });
+  if (afroRankIdx < 0 || bestKd85Idx < 0 || afroRankIdx >= bestKd85Idx ||
+      renderedHairScores.length !== 6 || !renderedHairScores.every(s => s.score >= 95 && s.words >= 1000)) {
+    console.error(`[FAIL] Hair cluster ranking algo failed: afro=${afroRankIdx}, kd85=${bestKd85Idx}, scores=${JSON.stringify(renderedHairScores)}`);
+    failures++;
+  } else {
+    console.log(`[PASS] Hair Transplant Turkey ranking algo & 6-page SEO scorer (>=95/100 each) verified`);
   }
 
   console.log(`\nTotal failures: ${failures}`);

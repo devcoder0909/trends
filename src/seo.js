@@ -8,6 +8,7 @@
 import { slugify, NAV_CATEGORIES } from './render.js';
 import { stripInlineSourceTags } from './config.js';
 import { PILLAR_GUIDES } from './pillars.js';
+import { HAIR_TRANSPLANT_PAGES } from './hair-cluster.js';
 
 const esc = s => String(s || '')
   .replace(/&/g, '&amp;')
@@ -29,6 +30,9 @@ export function sitemapXml(posts, siteUrl) {
   x += `<url><loc>${siteUrl}/guides</loc><changefreq>weekly</changefreq><priority>0.9</priority><image:image><image:loc>${siteUrl}/og.png</image:loc><image:title>Permanent Guides — Trending Now</image:title></image:image></url>`;
   for (const g of PILLAR_GUIDES) {
     x += `<url><loc>${siteUrl}/guides/${esc(g.slug)}</loc><lastmod>${esc(g.updatedAt)}</lastmod><changefreq>weekly</changefreq><priority>0.95</priority><image:image><image:loc>${siteUrl}${esc(g.image)}</image:loc><image:title>${esc(g.title)}</image:title></image:image></url>`;
+  }
+  for (const h of HAIR_TRANSPLANT_PAGES) {
+    x += `<url><loc>${siteUrl}${esc(h.path)}</loc><lastmod>${esc(h.updatedAt)}</lastmod><changefreq>weekly</changefreq><priority>${h.isPillar ? '0.98' : '0.90'}</priority><image:image><image:loc>${siteUrl}${esc(h.image)}</image:loc><image:title>${esc(h.title)}</image:title></image:image></url>`;
   }
 
   const catLatest = new Map();
@@ -119,6 +123,9 @@ export function llmsTxt(posts, siteUrl, siteName = 'Trending Now') {
     '',
     '## Permanent Pillar Guides',
     ...PILLAR_GUIDES.map(g => `- [${g.title}](${siteUrl}/guides/${g.slug}): ${g.metaDesc}`),
+    '',
+    '## Featured Medical Tourism Research Hub (Istanbul)',
+    ...HAIR_TRANSPLANT_PAGES.map(h => `- [${h.title}](${siteUrl}${h.path}): ${h.metaDesc}`),
     '',
     '## Latest Live Briefings',
     ...posts.slice(0, 20).map(p => `- [${p.title}](${siteUrl}/p/${p.slug}): ${stripInlineSourceTags(p.summary || p.what_happened || '', p.sources)}`),

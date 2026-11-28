@@ -510,6 +510,59 @@ async function run() {
     `guides=${PILLAR_GUIDES.length}, img=${pillarImgRes.status}, miss=${pillarMissingRes.status}`
   );
 
+  // Case 13: Hair Transplant Turkey Commercial Silo, Bespoke Images, CSP Estimator & D1 Lead Funnel
+  const htPaths = ['/hair-transplant-turkey', '/hair-transplant-turkey/cost', '/hair-transplant-turkey/istanbul-packages', '/hair-transplant-turkey/afro-hair', '/hair-transplant-turkey/crown', '/hair-transplant-turkey/fue-vs-dhi'];
+  const htResList = await Promise.all(htPaths.map(p => handleFetch(new Request(`https://trends.example.com${p}`), uiEnv, ctx)));
+  const htMainHtml = await htResList[0].text();
+  const htMiss = await handleFetch(new Request('https://trends.example.com/hair-transplant-turkey/nonexistent'), uiEnv, ctx);
+  const htImgRes = await handleFetch(new Request('https://trends.example.com/img/hair-turkey/afro-hair-transplant-turkey.jpg'), uiEnv, ctx);
+  const htCsp = htResList[0].headers.get('content-security-policy') || '';
+
+  const leadJsonRes = await handleFetch(new Request('https://trends.example.com/api/inquiry', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify({
+      source_page: '/hair-transplant-turkey/afro-hair',
+      name: 'Marcus Johnson',
+      email: 'marcus@example.com',
+      whatsapp: '+447700900123',
+      hair_loss_stage: 'Afro-Textured Hairline & Crown',
+      preferred_tech: 'Sapphire FUE (Most Popular)',
+      est_grafts: '2000-3200 grafts',
+      est_budget: 'EUR 2050-3250',
+    }),
+  }), uiEnv, ctx);
+  const leadJson = await leadJsonRes.json();
+  const leadSpamRes = await handleFetch(new Request('https://trends.example.com/api/inquiry', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify({ name: 'Bot', email: 'bot@spam.com', company_website: 'http://spam.invalid' }),
+  }), uiEnv, ctx);
+  const leadBadRes = await handleFetch(new Request('https://trends.example.com/api/inquiry', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify({ name: 'A', email: 'bad-email' }),
+  }), uiEnv, ctx);
+  const storedLeads = uiDb.sqlite.prepare('SELECT COUNT(*) as c FROM leads').get().c;
+  const htSitemap = await (await handleFetch(new Request('https://trends.example.com/sitemap.xml'), uiEnv, ctx)).text();
+  const htLlms = await (await handleFetch(new Request('https://trends.example.com/llms.txt'), uiEnv, ctx)).text();
+  record(
+    'Hair Transplant Turkey silo (6 pages), CSP estimator, D1 leads funnel & spam guard',
+    htResList.every(r => r.status === 200) &&
+    htMiss.status === 404 &&
+    htImgRes.status === 200 &&
+    htMainHtml.includes('id="ht-calc"') &&
+    htMainHtml.includes('HealthT') &&
+    htCsp.includes('sha256-gehlFqW++B5Dd7ugnIEu+QCzhafzMrjY8ALHtRvricg=') &&
+    leadJsonRes.status === 200 && leadJson.ok === true && leadJson.id >= 1 &&
+    leadSpamRes.status === 200 && storedLeads === 1 &&
+    leadBadRes.status === 400 &&
+    htSitemap.includes('/hair-transplant-turkey/afro-hair') &&
+    htSitemap.includes('<priority>0.98</priority>') &&
+    htLlms.includes('/hair-transplant-turkey/cost'),
+    `pages=6/6, leads=${storedLeads}, bad=${leadBadRes.status}`
+  );
+
   const failed = results.filter(r => !r.ok).length;
   console.log(`\nTotal failures: ${failed}`);
   process.exit(failed ? 1 : 0);

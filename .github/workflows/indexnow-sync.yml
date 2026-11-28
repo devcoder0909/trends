@@ -26,6 +26,10 @@ jobs:
           urls = [
               f'https://{HOST}/',
               f'https://{HOST}/guides',
+              f'https://{HOST}/hair-transplant-turkey',
+              *(f'https://{HOST}/hair-transplant-turkey/{s}' for s in (
+                  'cost', 'istanbul-packages', 'afro-hair', 'crown', 'fue-vs-dhi',
+              )),
               *(f'https://{HOST}/guides/{g}' for g in (
                   'sports-injury-reports-explained',
                   'when-movies-hit-streaming-guide',
