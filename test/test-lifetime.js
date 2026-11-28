@@ -547,13 +547,18 @@ async function run() {
   const htSitemap = await (await handleFetch(new Request('https://trends.example.com/sitemap.xml'), uiEnv, ctx)).text();
   const htLlms = await (await handleFetch(new Request('https://trends.example.com/llms.txt'), uiEnv, ctx)).text();
   record(
-    'Hair Transplant Turkey silo (6 pages), CSP estimator, D1 leads funnel & spam guard',
+    'Hair Transplant Turkey silo (6 pages), clinical UI, D1 leads funnel & spam guard',
     htResList.every(r => r.status === 200) &&
     htMiss.status === 404 &&
     htImgRes.status === 200 &&
     htMainHtml.includes('id="ht-calc"') &&
+    htMainHtml.includes('/hair.css?v=2') &&
+    htMainHtml.includes('/ht.js?v=2') &&
+    htMainHtml.includes('data-label=') &&
+    !htMainHtml.includes('commercial benchmark') &&
+    !htMainHtml.includes('Tier 1 Pillar') &&
     htMainHtml.includes('HealthT') &&
-    htCsp.includes('sha256-gehlFqW++B5Dd7ugnIEu+QCzhafzMrjY8ALHtRvricg=') &&
+    htCsp.includes("script-src 'self'") &&
     leadJsonRes.status === 200 && leadJson.ok === true && leadJson.id >= 1 &&
     leadSpamRes.status === 200 && storedLeads === 1 &&
     leadBadRes.status === 400 &&

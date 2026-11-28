@@ -542,10 +542,10 @@ async function run() {
   const bestKd85Idx = rankedKws.findIndex(k => k.keyword === 'best hair transplant in turkey');
   const renderedHairScores = HAIR_TRANSPLANT_PAGES.map(p => {
     const html = hairClusterPage(p, { siteName: 'Trending Now', contactEmail: 'admin@example.com', geos: ['US', 'GB'] }, 'https://trends.example.com');
-    return { path: p.path, ...scoreClusterPageSeo(p, html) };
+    return { path: p.path, hasAssetRefs: html.includes('/hair.css?v=2') && html.includes('/ht.js?v=2') && html.includes('data-curr="USD"'), ...scoreClusterPageSeo(p, html) };
   });
   if (afroRankIdx < 0 || bestKd85Idx < 0 || afroRankIdx >= bestKd85Idx ||
-      renderedHairScores.length !== 6 || !renderedHairScores.every(s => s.score >= 95 && s.words >= 1000)) {
+      renderedHairScores.length !== 6 || !renderedHairScores.every(s => s.score >= 95 && s.words >= 1000 && s.hasAssetRefs)) {
     console.error(`[FAIL] Hair cluster ranking algo failed: afro=${afroRankIdx}, kd85=${bestKd85Idx}, scores=${JSON.stringify(renderedHairScores)}`);
     failures++;
   } else {

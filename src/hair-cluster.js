@@ -174,7 +174,7 @@ export const HAIR_TRANSPLANT_PAGES = [
       },
       {
         q: 'Is Istanbul safe for a hair transplant in 2026?',
-        a: 'Yes when performed inside a licensed surgical medical center or accredited hospital where a qualified physician plans and performs key surgical steps, limits single-day grafts responsibly (<= 4,500–5,000), and screens medical history properly.',
+        a: 'Yes when performed inside a licensed surgical medical center or accredited hospital where a qualified physician plans and performs key surgical steps, limits single-day grafts responsibly (≤ 4,500–5,000), and screens medical history properly.',
       },
       {
         q: 'How many days should I stay in Istanbul for a hair transplant?',
@@ -245,7 +245,7 @@ export const HAIR_TRANSPLANT_PAGES = [
           'International flights: Almost zero Istanbul clinic packages include airfare—budget $200–$1,100 separately.',
           'Stem cell / exosome / hyperbaric add-ons: Clinics frequently upsell €400–€1,200 regenerative boosters after landing; ask what standard PRP is included.',
           '6-month vitamin & shampoo refills: Basic post-op first-week meds are free, while multi-month Finasteride/biotin/serum bundles carry optional retail markups.',
-          'Needle-free jet anesthesia fees: Usually bundled in Tier 2 packages, occasionally billed as a €150–€250 comfort upgrade.',
+          'Needle-free jet anesthesia fees: Usually bundled in VIP packages, occasionally billed as a €150–€250 comfort upgrade.',
           'Bespoke crown vs. beard-to-scalp harvest fees: Beard donor supplementation can add €300–€600 due to angled chin extraction time.',
           'Card processing surcharges: Many clinics discount cash EUR/USD/GBP compared to international Visa/Mastercard fees (3%–5%).',
         ],
