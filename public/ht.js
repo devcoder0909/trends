@@ -10,13 +10,24 @@
     return sym + Math.round(num).toLocaleString('en-US');
   }
 
-  function updateEstimate() {
-    var stSel = calc.querySelector('[name="hair_loss_stage"]');
-    var mtSel = calc.querySelector('[name="preferred_tech"]');
-    var pkSel = calc.querySelector('[name="pkg_tier"]');
-    var htSel = calc.querySelector('[name="hair_type"]');
-    if (!stSel || !mtSel || !pkSel) return;
+  var stSel = calc.querySelector('[name="hair_loss_stage"]');
+  var mtSel = calc.querySelector('[name="preferred_tech"]');
+  var pkSel = calc.querySelector('[name="pkg_tier"]');
+  var htSel = calc.querySelector('[name="hair_type"]');
+  var zoneBtns = calc.querySelectorAll('.ht-zone-btn[data-stage-val]');
 
+  function syncZoneButtons() {
+    if (!stSel || !zoneBtns.length) return;
+    var cur = stSel.value;
+    zoneBtns.forEach(function (btn) {
+      var on = btn.dataset.stageVal === cur;
+      btn.classList.toggle('on', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function updateEstimate() {
+    if (!stSel || !mtSel || !pkSel) return;
     var s = stSel.selectedOptions[0];
     var m = mtSel.selectedOptions[0];
     var p = pkSel.selectedOptions[0];
@@ -26,6 +37,7 @@
     var eurMin = (+m.dataset.emin || 1800) + pkgAdd;
     var eurMax = (+m.dataset.emax || 3000) + pkgAdd;
     var usBase = +m.dataset.us || 10500;
+    var ukBase = Math.round(usBase * 0.65);
 
     var rate = RATES[activeCurr] || 1;
     var sym = SYMS[activeCurr] || '\u20AC';
@@ -35,8 +47,9 @@
     var secSym = SYMS[secCurr];
     var secRange = fmt(eurMin * secRate, secSym) + ' \u2013 ' + fmt(eurMax * secRate, secSym);
 
-    var usdAvg = ((eurMin + eurMax) / 2) * RATES.USD;
-    var savePct = Math.max(40, Math.min(82, Math.round((1 - usdAvg / usBase) * 100)));
+    var eurMid = (eurMin + eurMax) / 2;
+    var usdMid = eurMid * RATES.USD;
+    var savePct = Math.max(40, Math.min(82, Math.round((1 - usdMid / usBase) * 100)));
     var graftsLabel = gMin.toLocaleString('en-US') + '\u2013' + gMax.toLocaleString('en-US') + ' grafts';
 
     var elGrafts = document.getElementById('ht-out-grafts');
@@ -58,6 +71,23 @@
         ' + ' + p.textContent.trim() + hairNote + '. Round-trip flights excluded.';
     }
 
+    // Update comparative Turkey / UK / US bars
+    var barTr = document.getElementById('ht-bar-tr');
+    var barUk = document.getElementById('ht-bar-uk');
+    var barTrVal = document.getElementById('ht-bar-tr-val');
+    var barUkVal = document.getElementById('ht-bar-uk-val');
+    var barUsVal = document.getElementById('ht-bar-us-val');
+    if (barTr) barTr.style.width = Math.max(12, Math.min(92, Math.round((usdMid / usBase) * 100))) + '%';
+    if (barUk) barUk.style.width = Math.max(30, Math.min(90, Math.round((ukBase / usBase) * 100))) + '%';
+    if (barTrVal) barTrVal.textContent = fmt(eurMid * rate, sym);
+    if (barUkVal) barUkVal.textContent = fmt(ukBase * (rate / RATES.USD), sym);
+    if (barUsVal) barUsVal.textContent = fmt(usBase * (rate / RATES.USD), sym);
+
+    // Update sticky mobile bar summary
+    var mobEst = document.getElementById('ht-mob-est');
+    if (mobEst) mobEst.textContent = primRange + ' \u00B7 ' + graftsLabel;
+
+    // Sync hidden submission inputs
     var ig = document.getElementById('ht-in-grafts');
     var ib = document.getElementById('ht-in-budget');
     if (ig) ig.value = gMin + '-' + gMax + ' grafts';
@@ -65,7 +95,18 @@
       ib.value = 'EUR ' + eurMin + '-' + eurMax +
         ' ($' + Math.round(eurMin * RATES.USD) + '-$' + Math.round(eurMax * RATES.USD) + ' USD)';
     }
+
+    syncZoneButtons();
   }
+
+  zoneBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (stSel && btn.dataset.stageVal) {
+        stSel.value = btn.dataset.stageVal;
+        updateEstimate();
+      }
+    });
+  });
 
   calc.querySelectorAll('select').forEach(function (el) {
     el.addEventListener('change', updateEstimate);
@@ -87,11 +128,20 @@
 
   var clinicSel = document.getElementById('ht-clinic');
   var clinicPicked = document.getElementById('ht-clinic-picked');
+  var clinicCards = document.querySelectorAll('.ht-clinic-card');
 
   function showPickedClinic(val) {
+    clinicCards.forEach(function (c) {
+      var pickBtn = c.querySelector('.ht-pick-clinic');
+      var matched = pickBtn && pickBtn.dataset.clinic === val;
+      c.classList.toggle('is-picked', Boolean(matched));
+      if (pickBtn) {
+        pickBtn.textContent = matched ? 'Shortlisted — Complete Form ↑' : 'Shortlist & Request Quote →';
+      }
+    });
     if (!clinicPicked) return;
     if (val && val.indexOf('Compare 2') === -1) {
-      clinicPicked.textContent = 'Desk Concierge Focus: ' + val + ' — quotes coordinated exclusively through Trending Now.';
+      clinicPicked.textContent = 'Shortlisted for Desk Matching: ' + val;
       clinicPicked.style.display = 'block';
     } else {
       clinicPicked.style.display = 'none';
@@ -111,11 +161,12 @@
         clinicSel.value = name;
         showPickedClinic(name);
       }
+      var formEl = document.getElementById('ht-lead-form') || calc;
+      formEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
       var nameIn = document.getElementById('ht-name');
-      calc.scrollIntoView({ behavior: 'smooth', block: 'start' });
       setTimeout(function () {
         if (nameIn) nameIn.focus({ preventScroll: true });
-      }, 350);
+      }, 360);
     });
   });
 
@@ -146,7 +197,7 @@
           }
           if (d.ok) {
             leadForm.reset();
-            if (clinicPicked) clinicPicked.style.display = 'none';
+            showPickedClinic('');
             updateEstimate();
           }
         })
@@ -160,5 +211,16 @@
           }
         });
     });
+  }
+
+  // Hide mobile sticky bottom CTA cleanly when calculator is already on screen
+  var mobBar = document.getElementById('ht-mob-bar');
+  if (mobBar && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        mobBar.classList.toggle('is-hidden', entry.isIntersecting);
+      });
+    }, { threshold: 0.08 });
+    io.observe(calc);
   }
 })();

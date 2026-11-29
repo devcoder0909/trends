@@ -545,7 +545,7 @@ async function run() {
     const clinicCheck = p.isPillar
       ? html.includes('id="top-clinics"') && html.includes('ASMED Surgical Medical Center') && html.includes('data-clinic="Acıbadem Taksim Hospital"')
       : html.includes('id="ht-clinic"');
-    return { path: p.path, hasAssetRefs: html.includes('/hair.css?v=3') && html.includes('/ht.js?v=3') && html.includes('data-curr="USD"') && clinicCheck, ...scoreClusterPageSeo(p, html) };
+    return { path: p.path, hasAssetRefs: html.includes('/hair.css?v=4') && html.includes('/ht.js?v=4') && html.includes('data-curr="USD"') && html.includes('ht-zone-btn') && html.includes('ht-bar-fill') && html.includes('id="ht-mob-bar"') && clinicCheck, ...scoreClusterPageSeo(p, html) };
   });
   if (afroRankIdx < 0 || bestKd85Idx < 0 || afroRankIdx >= bestKd85Idx ||
       renderedHairScores.length !== 6 || !renderedHairScores.every(s => s.score >= 95 && s.words >= 1000 && s.hasAssetRefs)) {

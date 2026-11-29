@@ -68,6 +68,7 @@ export function scoreClusterPageSeo(page, html = '') {
 
 export const HAIR_ESTIMATOR_CONFIG = {
   stages: [
+    { id: 'temples', label: 'Receding Temples / Unshaven DHI', minGrafts: 1200, maxGrafts: 1800 },
     { id: 'nw2', label: 'Norwood 2–3 (Hairline & Temples)', minGrafts: 1500, maxGrafts: 2200 },
     { id: 'nw4', label: 'Norwood 3V–4 (Hairline + Mid-Scalp)', minGrafts: 2200, maxGrafts: 3200 },
     { id: 'nw5', label: 'Norwood 5–6 (Full Coverage Session)', minGrafts: 3500, maxGrafts: 4800 },
@@ -136,17 +137,16 @@ export const HAIR_TRANSPLANT_PAGES = [
         ],
       },
       {
-        id: 'cluster-map-guide',
-        heading: 'Deep-Dive Turkey Research Hubs: Choose Your Exact Case Path',
+        id: 'donor-graft-math',
+        heading: 'Donor Assessment: How Graft Counts & Density Determine Fair Pricing',
         paragraphs: [
-          'Because donor geometry, curl pattern, crown whorl spiraling, and bundled hotel fees change real pricing dramatically, explore our dedicated research hubs below before locking consultation quotes:',
+          'Safe lifelong hair restoration begins at the back and sides of your scalp—not the hairline. Most adult scalps carry roughly 60 to 85 follicular units per cm² in the permanent donor zone, meaning an experienced surgeon can responsibly extract roughly 4,000 to 5,000 lifetime grafts across one or two spaced procedures before visual thinning shows at short haircut lengths. Reviewing the Turkey Hair Transplant Cost Guide alongside the FUE vs. Sapphire FUE & DHI Guide clarifies why clinics capping single-day sessions protect long-term growth far better than unlimited assembly pitches.',
         ],
         bullets: [
-          'Complete 2026 cost & hidden-fee audit: Compare EUR/USD pricing tiers and US/UK savings in the Turkey Hair Transplant Cost Guide.',
-          'Hotel, VIP transport & 4-day Istanbul itinerary: Audit what clinics actually bundle in the Istanbul All-Inclusive Packages Guide.',
-          'Coiled C-curve follicles & scar risk: Review punch physics and keloid checks in the Afro Hair Transplant Turkey Guide.',
-          'Spiral vertex grafting & longer 12–18m timeline: Plan donor reserves in the Crown Hair Transplant Turkey Guide.',
-          'Steel FUE vs. Sapphire blades vs. Choi implanter pens: Decide technique trade-offs in the FUE vs. Sapphire FUE & DHI Guide.',
+          'Hairline & Temples (Norwood 2–3): Typically 1,500–2,200 single- and double-hair grafts framed softly behind natural micro-irregularities.',
+          'Frontal + Mid-Scalp Blend (Norwood 3V–4): Usually 2,400–3,400 multi-hair units prioritized toward the front third where light reflection matters most.',
+          'Crown & Vertex Whorls: Spiral growth directions demand 1,500–2,500+ grafts—see our Crown Hair Transplant Turkey Guide for 12–18 month maturation timelines.',
+          'Coiled Type 4A–4C Patterns & Hospitality Logistics: Tight sub-dermal follicle curves require specialized flared punches covered in the Afro Hair Transplant Turkey Guide, while 3-night hotel inclusions are audited in the Istanbul All-Inclusive Packages Guide.',
         ],
       },
       {
