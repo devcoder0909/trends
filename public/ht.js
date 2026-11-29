@@ -53,15 +53,29 @@
     var graftsLabel = gMin.toLocaleString('en-US') + '\u2013' + gMax.toLocaleString('en-US') + ' grafts';
 
     var elGrafts = document.getElementById('ht-out-grafts');
+    var elPgraft = document.getElementById('ht-out-pgraft');
     var elPrice = document.getElementById('ht-out-price');
     var elAlt = document.getElementById('ht-out-alt');
     var elSave = document.getElementById('ht-out-save');
     var elOut = document.getElementById('ht-out');
+    var elStep2Sum = document.getElementById('ht-step2-sum');
+
+    var avgGrafts = Math.max(1, (gMin + gMax) / 2);
+    var perGraft = ((eurMid * rate) / avgGrafts).toFixed(2);
+    var methShort = m.textContent.split('(')[0].trim();
 
     if (elGrafts) elGrafts.textContent = graftsLabel;
+    if (elPgraft) elPgraft.textContent = '\u2248 ' + sym + perGraft + ' / graft';
     if (elPrice) elPrice.textContent = primRange + ' ' + activeCurr;
     if (elAlt) elAlt.textContent = '\u2248 ' + secRange + ' ' + secCurr;
     if (elSave) elSave.textContent = 'Save ~' + savePct + '% vs. US/UK';
+    if (elStep2Sum) {
+      elStep2Sum.textContent = 'Selected Estimate: ';
+      var sStrong = document.createElement('strong');
+      sStrong.textContent = graftsLabel + ' \u00B7 ' + primRange + ' ' + activeCurr;
+      elStep2Sum.appendChild(sStrong);
+      elStep2Sum.appendChild(document.createTextNode(' (' + methShort + ')'));
+    }
 
     var hairNote = htSel && htSel.value.indexOf('Afro') !== -1
       ? ' \u00B7 Includes curved C/S punch allowance'
@@ -151,6 +165,24 @@
   if (clinicSel) {
     clinicSel.addEventListener('change', function () {
       showPickedClinic(clinicSel.value);
+    });
+  }
+
+  var filterBtns = document.querySelectorAll('.ht-filter-btn[data-cfilter]');
+  if (filterBtns.length && clinicCards.length) {
+    filterBtns.forEach(function (fb) {
+      fb.addEventListener('click', function () {
+        var cat = fb.dataset.cfilter || 'all';
+        filterBtns.forEach(function (other) {
+          var isOn = other === fb;
+          other.classList.toggle('on', isOn);
+          other.setAttribute('aria-pressed', isOn ? 'true' : 'false');
+        });
+        clinicCards.forEach(function (card) {
+          var match = cat === 'all' || card.dataset.cfilter === cat;
+          card.classList.toggle('is-hidden-card', !match);
+        });
+      });
     });
   }
 

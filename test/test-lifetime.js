@@ -600,12 +600,14 @@ async function run() {
     htImgRes.status === 200 &&
     htMainHtml.includes('id="ht-calc"') &&
     htMainHtml.includes('id="top-clinics"') &&
-    htMainHtml.includes('/hair.css?v=4') &&
-    htMainHtml.includes('/ht.js?v=4') &&
+    htMainHtml.includes('/hair.css?v=5') &&
+    htMainHtml.includes('/ht.js?v=5') &&
     htMainHtml.includes('ht-zone-btn') &&
     htMainHtml.includes('id="ht-mob-bar"') &&
     htMainHtml.includes('ht-bar-fill') &&
     htMainHtml.includes('ht-clinic-eyebrow') &&
+    htMainHtml.includes('ht-filter-btn') &&
+    htMainHtml.includes('WebApplication') &&
     htMainHtml.includes('data-label=') &&
     !htMainHtml.includes('commercial benchmark') &&
     !htMainHtml.includes('Tier 1 Pillar') &&

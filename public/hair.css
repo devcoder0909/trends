@@ -117,7 +117,10 @@ body.ht-page .ht-subnav{
 body.ht-page .ht-subnav::-webkit-scrollbar{display:none}
 body.ht-page .ht-subnav a{
   white-space:nowrap;
-  padding:11px 0;
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  padding:0 2px;
   font-size:13.5px;
   font-weight:600;
   color:var(--mu);
@@ -126,6 +129,8 @@ body.ht-page .ht-subnav a{
 }
 body.ht-page .ht-subnav a:hover{color:var(--ink)}
 body.ht-page .ht-subnav a.on{color:var(--teal);border-bottom-color:var(--teal)}
+body.ht-page a:focus-visible,body.ht-page button:focus-visible,body.ht-page summary:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+body.ht-page section[id],#ht-calc,#top-clinics,#cluster-guides,#faq,#sources{scroll-margin-top:16px}
 
 /* Breadcrumbs */
 body.ht-page .ht-crumbs{
@@ -259,6 +264,31 @@ body.ht-page .c,body.ht-page .ht-card{
 .ht-fact{font-size:12px;color:var(--mu);line-height:1.35}
 .ht-fact b{display:block;color:var(--ink);font-size:14px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
 .ht-hero-cta{display:flex;flex-wrap:wrap;gap:10px}
+.ht-trust-strip{
+  list-style:none!important;
+  padding:0!important;
+  margin:0!important;
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 14px;
+  font-size:12px;
+  font-weight:600;
+  color:var(--mu);
+}
+.ht-trust-strip li{
+  margin:0;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+.ht-trust-strip li::before{
+  content:"";
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--teal);
+  flex:none;
+}
 
 /* Mobile Collapsible TOC Strip */
 .ht-mob-toc{
@@ -418,6 +448,18 @@ textarea.ht-in{min-height:76px;resize:vertical;line-height:1.45}
   padding:18px;
   margin-top:18px;
 }
+.ht-step2-sum{
+  background:var(--sf2);
+  border:1px solid var(--ln2);
+  border-radius:6px;
+  padding:8px 12px;
+  font-size:13px;
+  color:var(--tx);
+  margin-bottom:10px;
+  line-height:1.45;
+  font-variant-numeric:tabular-nums;
+}
+.ht-step2-sum strong{color:var(--teal-d)}
 .ht-clinic-picked{
   background:var(--teal-soft);
   border:1px solid var(--teal-ln);
@@ -492,7 +534,23 @@ body.ht-page article section h2{padding-bottom:8px;border-bottom:1px solid #EFEC
 .ht-visual-card-body strong{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
 .ht-visual-card-body span{font-size:13px;color:var(--mu)}
 
-/* Clinic Directory Grid (Surgical Cards — Zero Outbound Clinic Contacts) */
+/* Clinic Directory Filter & Grid (Surgical Cards — Zero Outbound Clinic Contacts) */
+.ht-clinic-filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.ht-filter-btn{
+  border:1px solid var(--ln2);
+  background:var(--sf2);
+  color:var(--tx);
+  font:inherit;
+  font-size:13px;
+  font-weight:650;
+  min-height:38px;
+  padding:6px 13px;
+  border-radius:20px;
+  cursor:pointer;
+  transition:background .15s,border-color .15s,color .15s;
+}
+.ht-filter-btn:hover{border-color:var(--teal);color:var(--teal)}
+.ht-filter-btn.on{background:var(--teal);border-color:var(--teal);color:#FFFFFF}
 .ht-clinic-grid{display:grid;grid-template-columns:1fr;gap:14px;margin:16px 0}
 .ht-clinic-card{
   display:flex;
@@ -505,6 +563,7 @@ body.ht-page article section h2{padding-bottom:8px;border-bottom:1px solid #EFEC
   padding:16px;
   transition:border-color .15s,box-shadow .15s;
 }
+.ht-clinic-card.is-hidden-card{display:none!important}
 .ht-clinic-card.is-picked{border-color:var(--teal);box-shadow:0 0 0 2px rgba(11,79,74,.14);background:#FAFDFC}
 .ht-clinic-eyebrow{font-size:11px;font-weight:750;letter-spacing:.07em;text-transform:uppercase;color:var(--gold);margin:0 0 4px}
 .ht-clinic-name{font-family:var(--serif);font-size:18px;font-weight:600;color:var(--ink);margin:0;line-height:1.25}
@@ -534,6 +593,9 @@ table.ht-tbl tbody tr:nth-child(even){background:#FCFBF8}
 @media(max-width:639px){
   body.ht-page .ht-hero{padding:16px}
   body.ht-page .c,body.ht-page .ht-card{padding:16px}
+  body.ht-page .ht-subnav{gap:16px}
+  .ht-hero-cta .bt{flex:1 1 140px}
+  .ht-zone-btn{padding:8px 9px;font-size:12px}
   .ht-calc,.ht-step2{padding:15px}
   .ht-facts{grid-template-columns:1fr;gap:8px;padding:10px 0}
   table.ht-tbl thead{display:none}

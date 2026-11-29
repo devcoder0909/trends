@@ -102,18 +102,18 @@ export const HAIR_TRANSPLANT_PAGES = [
     image: '/img/hair-turkey/hair-transplant-turkey.jpg',
     imageAlt: 'Private modern Istanbul consultation lounge overlooking the Bosphorus Strait at twilight',
     publishedAt: '2026-11-28T10:00:00.000Z',
-    updatedAt: '2026-11-28T15:00:00.000Z',
-    quickAnswer: 'A medically accredited hair transplant in Istanbul, Turkey costs €1,500 to €4,500 ($1,650 to $5,000 USD) on a flat session-based package for up to 4,000–5,000 safe donor grafts, rising to €4,500–€7,500+ for direct surgeon-performed boutique sessions. Always verify Turkish Ministry of Health (HealthTürkiye) facility authorization and demand written confirmation of which licensed physician performs extractions and channel incisions—never book unverified €1,200 technician mills.',
+    updatedAt: '2026-11-29T13:15:00.000Z',
+    quickAnswer: 'A medically accredited hair transplant in Istanbul, Turkey costs €1,500 to €4,500 ($1,650 to $5,000 USD) on a flat session-based package for up to 4,000–5,000 safe donor grafts, rising to €4,500–€7,500+ for direct surgeon-performed boutique sessions. Verify Turkish Ministry of Health (HealthTürkiye) facility authorization and demand written confirmation of which licensed physician performs extractions and channel incisions before paying any deposit.',
     sections: [
       {
         id: 'istanbul-overview',
         heading: 'Why Istanbul Leads Global Hair Restoration—and How to Avoid Bad Clinics',
         paragraphs: [
           'Istanbul performs hundreds of thousands of hair restoration procedures annually across dedicated surgical centers in Şişli, Nişantaşı, Beşiktaş, Ataşehir, and Bakırköy. Lower medical overhead, high surgical team throughput, and government-regulated medical tourism infrastructure enable fixed-price packages that cost 65% to 75% less than equivalent per-graft billing in the United States, United Kingdom, Canada, or Australia.',
-          'However, high demand created a sharp divide between reputable physician-led clinics and unlicensed "black-market hair mills" highlighted by the International Society of Hair Restoration Surgery (ISHRS). Reputable clinics cap single-session extractions around 4,000–5,000 grafts to protect long-term donor density, examine graft transection under stereomicroscopes, and place a licensed physician over diagnosis, hairline design, anesthesia supervision, and canal incisions.',
+          'However, high demand created a sharp divide between reputable physician-led clinics and unlicensed "black-market hair mills" highlighted by the International Society of Hair Restoration Surgery (ISHRS). Reputable clinics cap single-session extractions around 4,000–5,000 grafts to protect long-term donor density, inspect graft transection under stereomicroscopes, and place a licensed physician over diagnosis, hairline design, anesthesia supervision, and canal incisions.',
         ],
         table: {
-          caption: 'Hair Transplant Turkey at a Glance (Istanbul Benchmarks)',
+          caption: 'Hair Transplant Turkey Clinic Tiers & Real Cost Benchmarks',
           headers: ['Clinic Tier & Model', 'Typical Price Range', 'Doctor vs. Technician Role', 'Who It Fits Best'],
           rows: [
             ['Standard FUE (Steel Blade)', '€1,500 – €2,500 ($1,650 – $2,750)', 'Doctor supervises plan; surgical team assists harvest/implanting', 'Straight/wavy mild-moderate loss on tight travel budgets'],
@@ -124,16 +124,47 @@ export const HAIR_TRANSPLANT_PAGES = [
         },
       },
       {
+        id: 'norwood-graft-matrix',
+        heading: 'Norwood Stage Graft Matrix: How Many Grafts & Sessions You Actually Need',
+        paragraphs: [
+          'Understanding your Norwood pattern before asking for quotes prevents two common clinic mistakes: under-estimating crown density needs and over-harvesting finite back-of-head donor hair. Because most healthy adults carry roughly 5,000 to 6,500 lifetime safely extractable follicular units, ethical surgeons design age-appropriate hairlines that age naturally into your 40s and 50s.',
+        ],
+        table: {
+          caption: 'Norwood Pattern to Graft Count & Istanbul Session Strategy',
+          headers: ['Norwood Pattern', 'Zone Covered', 'Estimated Grafts', 'Recommended Method & Sessions'],
+          rows: [
+            ['Norwood 2', 'Receding temple corners only', '1,200 – 1,800', 'DHI (unshaven option) or micro-Sapphire FUE · 1 session'],
+            ['Norwood 3 / 3V', 'Frontal hairline + early crown thin spot', '1,800 – 2,600', 'Sapphire FUE or Hybrid DHI hairline · 1 session'],
+            ['Norwood 4', 'Deep frontal recession + mid-scalp bridge', '2,500 – 3,500', 'Sapphire FUE high-density V-slits · 1 session'],
+            ['Norwood 5', 'Connected front-to-mid loss + widening crown', '3,500 – 4,500', 'Sapphire FUE primary pass (may stage light crown) · 1–2 sessions'],
+            ['Norwood 6 – 7', 'Extensive top & crown baldness', '4,500 – 6,500+ total', '2 sessions 9–12m apart (front first, crown + beard support second)'],
+          ],
+        },
+      },
+      {
         id: 'healthturkiye-vetting',
         heading: 'How to Verify Accredited Clinics Using HealthTürkiye & ISHRS Safety Rules',
         paragraphs: [
-          'Never book based purely on Instagram before-and-after reels or generic "Best Clinic 2026" paid award badges. According to Turkish Ministry of Health medical tourism law, any center serving international patients must display an active International Health Tourism Authorization Certificate listed via HealthTürkiye. Crucially, holding a hospital building certificate does not guarantee who touches your scalp once anesthesia starts—third-party brokers sometimes rent sterile suites while delegating surgical cuts entirely to unlicensed technicians.',
+          'Never book based purely on Instagram before-and-after reels or generic "Best Clinic" paid award badges. According to Turkish Ministry of Health medical tourism law, any center serving international patients must display an active International Health Tourism Authorization Certificate listed via HealthTürkiye. Crucially, holding a hospital building certificate does not guarantee who touches your scalp once anesthesia starts—third-party brokers sometimes rent sterile suites while delegating surgical cuts entirely to unlicensed technicians.',
         ],
         bullets: [
           'Confirm the hospital or surgical medical center registration directly in official HealthTürkiye / Ministry of Health directories.',
           'Request the operating physician\'s full name, Turkish Medical Association registration, and ISHRS / ABHRS membership status in writing.',
           'Verify exactly who handles anesthesia, FUE punch scoring, and recipient-site channel opening—walk away if sales coordinators stay vague.',
           'Reject clinics promising "unlimited 6,000–7,000 grafts in one day," which risks donor shock loss, necrosis, and moth-eaten scarring.',
+        ],
+        subsections: [
+          {
+            heading: 'Pre-Op Medication & Medical Contraindication Screening',
+            paragraphs: [
+              'Safe clinics run an intake health screening at least 7 days prior to your flight rather than rushing bloodwork blindly on surgery morning:',
+            ],
+            bullets: [
+              'Blood thinners, aspirin, vitamin E, alcohol & high-dose supplements: Usually paused 5–7 days pre-op strictly with your prescribing doctor\'s approval.',
+              'Oral Minoxidil / topical Minoxidil: Commonly paused 7 days prior to reduce scalp bleeding and resumed around Day 14 after scabs clear.',
+              'Heart conditions, uncontrolled diabetes, hemophilia, scalp psoriasis flares & keloid history: Must be disclosed beforehand for physician clearance.',
+            ],
+          },
         ],
       },
       {
@@ -151,9 +182,9 @@ export const HAIR_TRANSPLANT_PAGES = [
       },
       {
         id: 'istanbul-timeline',
-        heading: 'Typical 4-Day Istanbul Surgery & Recovery Itinerary',
+        heading: '4-Day Istanbul Surgery Trip & 12-Month Growth Timeline',
         paragraphs: [
-          'Most international patients spend three nights and four days in Istanbul before flying home safely:',
+          'Most international patients spend three nights and four days in Istanbul before flying home safely, followed by a predictable 12-month biological regrowth cycle:',
         ],
         bullets: [
           'Day 1 — Arrival & Blood Work: VIP airport pickup, check-in at your Nişantaşı/Şişli/Ataşehir partner hotel, optional advance blood screening for HIV, Hepatitis B/C, and clotting panels.',
@@ -161,6 +192,17 @@ export const HAIR_TRANSPLANT_PAGES = [
           'Day 3 — Rest & Post-Op Dressing Check: Donor bandage removal, first foam/spray instructions, neck pillow sleeping posture check, and light rest.',
           'Day 4 — Clinic First Wash & Flight Clearance: Gentle medical foam wash demonstration by a nurse, Panthenol & mild shampoo kit handover, aftercare guide, and airport drop-off.',
         ],
+        table: {
+          caption: 'Month-by-Month Healing, Shock Loss & Final Regrowth Calendar',
+          headers: ['Timeframe', 'What Happens on the Scalp', 'Normal Appearance & Patient Care'],
+          rows: [
+            ['Days 1–10', 'Fibrin clotting & gentle washing softens recipient scabs', 'Mild forehead swelling Days 2–4; all scabs cleared gently by Day 10'],
+            ['Weeks 3–8', 'Temporary telogen "shock shedding" of implanted hair shafts', 'Shedding transplanted shafts is normal—sub-dermal follicle roots remain intact'],
+            ['Months 3–4', 'Fine initial baby sprouts push through the epidermis', 'Uneven early wisps appear at the hairline; gentle sun protection advised'],
+            ['Months 6–8', 'Meaningful ~55%–70% visual coverage & shaft darkening', 'Hair thickens noticeably; salon scissor trims allowed without harsh clippers'],
+            ['Months 12–18', 'Final caliber maturation (12m hairline / up to 18m crown)', 'Full natural blending, texture softening, and permanent density stabilization'],
+          ],
+        },
       },
     ],
     faqs: [
@@ -205,7 +247,7 @@ export const HAIR_TRANSPLANT_PAGES = [
     image: '/img/hair-turkey/cost-turkey-breakdown.jpg',
     imageAlt: 'Clean minimalist surgical consultation table with sterile silver calipers and glass vials',
     publishedAt: '2026-11-28T10:00:00.000Z',
-    updatedAt: '2026-11-28T15:00:00.000Z',
+    updatedAt: '2026-11-29T13:15:00.000Z',
     quickAnswer: 'A hair transplant in Turkey costs €1,500–€2,500 ($1,650–$2,750 USD) for standard FUE, €1,800–€3,000 ($2,000–$3,300 USD) for Sapphire FUE, €2,500–€4,000+ ($2,750–$4,400+ USD) for DHI Choi pen implantation, and €4,500–€7,500+ for doctor-led sessions. Most Istanbul clinics quote flat session pricing rather than per-graft billing—saving 65% to 75% versus US or UK rates even after adding international airfare.',
     sections: [
       {
@@ -213,7 +255,7 @@ export const HAIR_TRANSPLANT_PAGES = [
         heading: 'How Much Is a Hair Transplant in Turkey vs. the US, UK & Europe?',
         paragraphs: [
           'Western hair restoration practices typically charge $4 to $8 per graft (or £3 to £5 in London), pushing a standard 3,000-graft Norwood 4 surgery to $10,000–$18,000+. Turkish medical centers price surgeries on a flat session rate covering 2,000 to 4,500+ grafts because qualified clinical salaries, local hospital operating overhead, and exchange-rate efficiencies lower unit costs without importing inferior implants or blades.',
-          'Adding an economy round-trip flight ($650–$1,100 from North America; £150–£350 from London) still keeps total out-of-pocket spending for a 3,500-graft Sapphire FUE package around $3,200–$4,200 all-in.',
+          'Adding an economy round-trip flight ($650–$1,100 from North America; £150–£350 from London) still keeps total out-of-pocket spending for a 3,500-graft package around $3,200–$4,200 all-in—see our Istanbul All-Inclusive Packages Guide for hotel transfers and Main Hair Transplant Turkey Guide for physician verification.',
         ],
         table: {
           caption: '2026 Global Cost Comparison (~3,000–3,500 Graft Session)',
@@ -227,6 +269,24 @@ export const HAIR_TRANSPLANT_PAGES = [
             ['United States (Per-Graft)', '$10,000 – $18,000+', 'Not included', 'Baseline US market'],
           ],
         },
+        subsections: [
+          {
+            heading: 'Door-to-Door Trip Budget From the UK, US, Canada, Australia & Gulf',
+            paragraphs: [
+              'Even after factoring round-trip airfare and meals for 4 days in Istanbul, international travelers spend dramatically less than paying per-graft fees locally—compare FUE vs. Sapphire FUE & DHI Guide options before picking your method:',
+            ],
+            table: {
+              caption: 'Total Out-of-Pocket Trip Budget (Sapphire FUE All-Inclusive + Flights)',
+              headers: ['Departure Hub', 'Return Economy Flight', 'Clinic Package (3★–5★ Stay)', 'All-In Trip Total vs. Home Clinic'],
+              rows: [
+                ['London / Manchester (UK)', '£140 – £320 (~$180–$410)', '€1,800 – €3,000', '~£1,750 – £2,900 vs. £6,000–£10,000 UK'],
+                ['New York / Chicago / Toronto', '$680 – $1,150', '€1,800 – €3,000 ($2k–$3.3k)', '~$2,800 – $4,450 vs. $11,000–$18,000 US'],
+                ['Dubai / Riyadh / Doha', '$320 – $580', '€2,100 – €3,500', '~$2,650 – $4,450 (3–4h direct flight)'],
+                ['Sydney / Melbourne', 'AUD $1,650 – $2,400', '€2,200 – €3,800', '~AUD $5,300 – $8,600 vs. AUD $16,000+'],
+              ],
+            },
+          },
+        ],
       },
       {
         id: 'graft-count-cost-myth',
@@ -299,14 +359,14 @@ export const HAIR_TRANSPLANT_PAGES = [
     image: '/img/hair-turkey/istanbul-all-inclusive-package.jpg',
     imageAlt: 'Five-star luxury Istanbul boutique hotel bedroom overlooking twilight skyline lights',
     publishedAt: '2026-11-28T10:00:00.000Z',
-    updatedAt: '2026-11-28T15:00:00.000Z',
+    updatedAt: '2026-11-29T13:15:00.000Z',
     quickAnswer: 'A standard Istanbul all-inclusive hair transplant package covers the procedure, pre-op blood work, local anesthesia, 2 to 3 hotel nights with breakfast, VIP Mercedes airport-hotel-clinic transfers, multilingual coordinator, first clinical wash, and post-op shampoo/medications—while flights, extra companion meals, and room service remain out of pocket.',
     sections: [
       {
         id: 'package-tiers-table',
         heading: 'Standard vs. VIP vs. Executive Doctor Packages in Istanbul',
         paragraphs: [
-          'Medical tourism coordinators bundle lodging and transport because navigating Istanbul traffic from IST (Arnavutköy) or SAW (Sabiha Gökçen) while wearing post-op bandages can overwhelm first-time visitors. Comparing exact package tiers ensures you know whether a higher quote pays for genuine surgical quality or merely a more expensive 5-star hotel room.',
+          'Medical tourism coordinators bundle lodging and transport because navigating Istanbul traffic from IST (Arnavutköy) or SAW (Sabiha Gökçen) while wearing post-op bandages can overwhelm first-time visitors. Comparing exact package tiers ensures you know whether a higher quote pays for genuine surgical quality or merely a more expensive 5-star hotel room—always pair package comparisons with our Turkey Hair Transplant Cost Guide and Main Hair Transplant Turkey Guide.',
         ],
         table: {
           caption: 'All-Inclusive Istanbul Package Feature Matrix',
@@ -319,6 +379,24 @@ export const HAIR_TRANSPLANT_PAGES = [
             ['Post-Op Care & First Wash', '7-day antibiotics, pillow, shampoo + wash', 'Same + 1 PRP session + laser cap', 'Detailed 12-month doctor follow-up'],
           ],
         },
+        subsections: [
+          {
+            heading: 'Hour-by-Hour 4-Day Istanbul Schedule & Carry-On Liquid Rules',
+            paragraphs: [
+              'Planning your flights around clinical checkups eliminates airport stress on Day 4:',
+            ],
+            table: {
+              caption: 'Recommended 3-Night / 4-Day Istanbul Flight & Wash Timeline',
+              headers: ['Trip Day', 'Clinic / Logistic Milestone', 'Practical Travel Tip'],
+              rows: [
+                ['Day 1 (Arrival)', 'Chauffeur pickup at IST/SAW -> Hotel check-in', 'Avoid alcohol & aspirin; rest early before morning fasting blood draw'],
+                ['Day 2 (Surgery)', '8:30 AM consultation & hairline design -> 6–8h procedure', 'Eat hearty hotel breakfast unless sedation requires light fasting'],
+                ['Day 3 (Rest)', 'Donor bandage removal & post-op inspection', 'Stay upright; sleep elevated 45 degrees with clinic travel neck pillow'],
+                ['Day 4 (Wash & Fly)', 'Morning medical wash + meds kit -> Evening return flight', 'Confirm liquids (Panthenol spray / mild wash) are <=100 ml if carry-on only'],
+              ],
+            },
+          },
+        ],
       },
       {
         id: 'istanbul-districts-guide',
@@ -377,7 +455,7 @@ export const HAIR_TRANSPLANT_PAGES = [
     image: '/img/hair-turkey/afro-hair-transplant-turkey.jpg',
     imageAlt: 'Studio lighting highlighting tightly coiled Afro-textured hair in a luxury dark clinical room',
     publishedAt: '2026-11-28T10:00:00.000Z',
-    updatedAt: '2026-11-28T15:00:00.000Z',
+    updatedAt: '2026-11-29T13:15:00.000Z',
     quickAnswer: 'Afro-textured hair transplants in Turkey succeed only when surgeons adapt for sub-dermal C-shaped and S-shaped follicle curvature using wider flared/hybrid or blunt punches, low-RPM oscillation, and live test extractions—never rigid straight-hair punches that slice coiled roots. Tight curl volume gives strong visual density with fewer grafts (typically 2,000–3,200 grafts, priced around €2,200–€4,500 in specialized Istanbul clinics).',
     sections: [
       {
@@ -385,7 +463,7 @@ export const HAIR_TRANSPLANT_PAGES = [
         heading: 'Why Afro Hair Requires Specialized Extraction Mechanics Beneath the Skin',
         paragraphs: [
           'With Type 4A–4C Afro-textured hair, the visible tight spiral continues deep under the epidermis—forming a distinct "C" or helical curve through tougher, thicker dermis. Standard narrow sharp cylindrical punches calibrated for straight Caucasian or Asian shafts routinely sever the hidden root curve (transection), permanently wasting donor follicles.',
-          'Experienced Afro hair surgeons in Istanbul start every procedure with 10 to 20 diagnostic test extractions under stereomicroscopic magnification. Once they map your individual subcutaneous curl radius, they match punch diameter (frequently 0.85 mm to 1.05 mm flared/trumpet or U-Graft/WAW blunt hybrid oscillating punches) and use gentle lower-RPM hand control rather than high-speed assembly drilling.',
+          'Experienced Afro hair surgeons in Istanbul start every procedure with 10 to 20 diagnostic test extractions under stereomicroscopic magnification. Once they map your individual subcutaneous curl radius, they match punch diameter (frequently 0.85 mm to 1.05 mm flared/trumpet or U-Graft/WAW blunt hybrid oscillating punches) and use gentle lower-RPM hand control rather than high-speed assembly drilling. Pair this technical review with our Turkey Hair Transplant Cost Guide and Main Hair Transplant Turkey Guide before shortlisting clinics.',
         ],
         table: {
           caption: 'Afro-Textured Hair vs. Straight Hair Restoration Engineering',
@@ -398,6 +476,14 @@ export const HAIR_TRANSPLANT_PAGES = [
             ['Medical Pre-Screening', 'Androgenetic pattern check', 'Rule out CCCA, traction alopecia & keloid tendency', 'Protects against scarring flare-ups & graft failure'],
           ],
         },
+        subsections: [
+          {
+            heading: 'Hairline Shape Planning: Crisp Edge-Up Symmetry vs. Natural Micro-Softness',
+            paragraphs: [
+              'Many Type-4 hair transplant patients expect razor-straight geometric corners on Day 1, yet placing dense multi-hair grafts right on an unnaturally sharp straight ruler line can look artificial up close. Skilled Istanbul Afro hair specialists craft subtle staggered single-hair micro-grafts along the first millimeter so barbers can cleanly shape up the hairline at Month 8 without permanent pluggy edges.',
+            ],
+          },
+        ],
       },
       {
         id: 'afro-sapphire-vs-dhi',
@@ -457,7 +543,7 @@ export const HAIR_TRANSPLANT_PAGES = [
     image: '/img/hair-turkey/crown-hair-transplant-turkey.jpg',
     imageAlt: 'Optical clinical magnifying lens over a sleek diagnostic light panel showing radial density geometry',
     publishedAt: '2026-11-28T10:00:00.000Z',
-    updatedAt: '2026-11-28T15:00:00.000Z',
+    updatedAt: '2026-11-29T13:15:00.000Z',
     quickAnswer: 'A crown (vertex) hair transplant in Turkey usually takes 1,500 to 2,500+ grafts (€1,800–€3,800 all-inclusive in Istanbul) and requires surgical spiral-whorl mapping rather than straight-line rows. Because the crown sits on a convex sphere with thinner scalp microcirculation, full final cosmetic thickening takes 12 to 18 months—roughly 3–6 months longer than frontal hairlines.',
     sections: [
       {
@@ -465,7 +551,7 @@ export const HAIR_TRANSPLANT_PAGES = [
         heading: 'Why Crown Restoration Is Harder Than the Hairline ("The Black Hole" Problem)',
         paragraphs: [
           'Hair surgeons call the vertex crown "the black hole of donor supply" for two optical reasons. On the frontal hairline, hairs grow forward and slightly downward—layering over one another like roof shingles to fake high fullness. On the crown, hair grows radially outward from a swirling cowlick epicenter, leaving the viewer looking straight down between individual shafts onto bare scalp.',
-          'Implanting grafts vertically or in straight parallel rows across a crown immediately looks artificial under overhead elevator or bright sun lighting. Skilled Istanbul DHI and Sapphire surgeons carefully match every 360-degree clockwise or counter-clockwise whorl angle around your existing swirl pattern.',
+          'Implanting grafts vertically or in straight parallel rows across a crown immediately looks artificial under overhead elevator or bright sun lighting. Skilled Istanbul DHI and Sapphire surgeons carefully match every 360-degree clockwise or counter-clockwise whorl angle around your existing swirl pattern—review our FUE vs. Sapphire FUE & DHI Guide and Turkey Hair Transplant Cost Guide to see how DHI Choi pens handle steep swirl exit angles.',
         ],
         table: {
           caption: 'Crown Diameter Size vs. Estimated Graft Requirements',
@@ -476,6 +562,14 @@ export const HAIR_TRANSPLANT_PAGES = [
             ['Large Combined Baldness (8+ cm)', 'Norwood 5–6', '2,500 – 3,500+ (often 2nd pass)', 'Prioritize frontal hairline first; treat crown in balanced density pass'],
           ],
         },
+        subsections: [
+          {
+            heading: 'Avoiding "Halo Ring" Gaps When Future Hair Loss Progresses',
+            paragraphs: [
+              'If surgeons dense-pack an isolated inner vertex coin without feathering outward transition zones (especially in men under age 30 not using physician-prescribed stabilization therapy), progressive balding around the perimeter can create a bald moat surrounding the transplanted core. Ethical doctors blend peripheral coverage gently into neighboring native hair.',
+            ],
+          },
+        ],
       },
       {
         id: 'donor-budget-hairline-priority',
@@ -537,14 +631,14 @@ export const HAIR_TRANSPLANT_PAGES = [
     image: '/img/hair-turkey/fue-vs-dhi-turkey.jpg',
     imageAlt: 'Sterile surgical tray featuring glistening micro-punches and crystalline sapphire blades under studio lighting',
     publishedAt: '2026-11-28T10:00:00.000Z',
-    updatedAt: '2026-11-28T15:00:00.000Z',
+    updatedAt: '2026-11-29T13:15:00.000Z',
     quickAnswer: 'Every FUE hair transplant in Turkey extracts donor follicles one-by-one using a micro-punch, while differing in how grafts are placed: Standard FUE opens canals with steel blades (€1,500–€2,500), Sapphire FUE cuts tighter V-shaped micro-channels with synthetic sapphire tips for faster healing (€1,800–€3,000), and DHI uses a Choi implanter pen to place grafts directly without pre-cut channels (€2,500–€4,000+).',
     sections: [
       {
         id: 'three-method-comparison',
         heading: 'FUE vs. Sapphire FUE vs. DHI: Side-by-Side Clinical Matrix',
         paragraphs: [
-          'Clinics often market "Sapphire" and "DHI" as entirely separate operations, yet all three share identical FUE donor harvesting from the back and sides of the scalp. What separates your surgical plan—and final invoice—is recipient-site implantation physics.',
+          'Clinics often market "Sapphire" and "DHI" as entirely separate operations, yet all three share identical FUE donor harvesting from the back and sides of the scalp. What separates your surgical plan—and final invoice—is recipient-site implantation physics (also check our Turkey Hair Transplant Cost Guide and Main Hair Transplant Turkey Guide for full pricing brackets).',
         ],
         table: {
           caption: 'Technical Comparison of Hair Transplant Methods Used in Turkey',
@@ -559,6 +653,24 @@ export const HAIR_TRANSPLANT_PAGES = [
             ['Istanbul Average Package Price', '€1,500 – €2,500', '€1,800 – €3,000', '€2,500 – €4,000+'],
           ],
         },
+        subsections: [
+          {
+            heading: 'Punch Diameter & Implant Angle Geometry (35° Hairline vs. 60° Crown)',
+            paragraphs: [
+              'Natural density comes more from exit angle and graft orientation than raw instrument branding:',
+            ],
+            table: {
+              caption: 'Critical Surgical Parameters to Ask Your Clinic Team',
+              headers: ['Scalp Zone / Instrument', 'Target Spec Range', 'Why It Controls Natural Appearance'],
+              rows: [
+                ['Donor Extraction Punch', '0.70 – 0.90 mm (0.85–1.05 mm Afro)', 'Minimizes white micro-dot scarring in close faded haircuts'],
+                ['Frontal Hairline Exit Angle', '25° – 40° forward lay-down', 'Flat angles layer hair forward and hide exposed scalp light reflection'],
+                ['Mid-Scalp Transition Zone', '40° – 50° gradual lift', 'Bridges low frontal shingles smoothly toward the top vertex'],
+                ['Crown Vertex Whorl', '360° circular 55° – 70° pitch', 'Follows native swirl geometry rather than stiff straight bristles'],
+              ],
+            },
+          },
+        ],
       },
       {
         id: 'when-to-pick-each',
@@ -604,57 +716,69 @@ export const HAIR_TRANSPLANT_PAGES = [
 export const TOP_ISTANBUL_CLINICS = [
   {
     id: 'asmed',
+    category: 'boutique',
     name: 'ASMED Surgical Medical Center',
     district: 'Ataşehir (Asian Side)',
     model: 'Surgeon-Led Boutique',
     techniques: 'Sequential / Manual FUE, KE-Bot Mapping',
     priceRange: '€4,500 – €7,500+',
-    bestFor: 'Low daily patient volume, computerized donor tracking & precision hairline planning',
+    dailyFocus: '1–2 private surgeries / day',
+    bestFor: 'Computerized donor coverage tracking, repair cases & high surgeon hands-on time',
   },
   {
     id: 'acibadem-taksim',
+    category: 'hospital',
     name: 'Acıbadem Taksim Hospital',
     district: 'Beyoğlu / Taksim (European Side)',
     model: 'JCI-Accredited Hospital',
     techniques: 'Sapphire FUE, DHI, Plastic Surgery Oversight',
     priceRange: '€2,800 – €4,800+',
-    bestFor: 'Full inpatient hospital infrastructure, anesthesia team & emergency readiness',
+    dailyFocus: 'Hospital surgical suite standards',
+    bestFor: 'Full inpatient hospital safety, anesthesiology oversight & high-risk medical histories',
   },
   {
     id: 'serkan-aygin',
+    category: 'team',
     name: 'Dr. Serkan Aygın Clinic',
     district: 'Şişli (European Side)',
     model: 'Established Specialist Team',
     techniques: 'Sapphire FUE, DHI Choi Implanter Pen',
     priceRange: '€2,200 – €3,800',
-    bestFor: 'Turnkey European-side hotel/VIP transport packages & structured international logistics',
+    dailyFocus: 'Multi-team structured logistics',
+    bestFor: 'Turnkey European-side 4★/5★ hotel/VIP packages & transparent flat-rate scheduling',
   },
   {
     id: 'smile-hair',
+    category: 'team',
     name: 'Smile Hair Clinic',
     district: 'Ümraniye (Asian Side)',
     model: 'Doctor-Founded Team Clinic',
     techniques: 'Micromotor Sapphire FUE & DHI',
     priceRange: '€2,100 – €3,900',
-    bestFor: 'Physician hairline planning, standardized clinical training & multilingual coordinators',
+    dailyFocus: 'Co-founder MD design & team protocols',
+    bestFor: 'Physician hairline planning, standardized clinical training & English coordinators',
   },
   {
     id: 'vera-clinic',
+    category: 'team',
     name: 'Vera Clinic',
     district: 'Kartal (Asian Side)',
     model: 'Specialist Recovery Team',
     techniques: 'Sapphire FUE, DHI + Oxygen Recovery',
     priceRange: '€2,000 – €3,800',
-    bestFor: 'Sapphire channel protocols paired with hyperbaric / OxyCure post-op support',
+    dailyFocus: 'Sapphire + OxyCure recovery track',
+    bestFor: 'Sapphire channel protocols paired with hyperbaric post-op swelling support',
   },
   {
     id: 'hermest',
+    category: 'team',
     name: 'Hermest Hair Clinic',
     district: 'Maltepe (Asian Side)',
     model: 'High-Density Specialist Clinic',
     techniques: 'Micro-Sapphire FUE & Unique FUE/DHI',
     priceRange: '€1,900 – €3,600',
-    bestFor: 'Front-zone density packing & custom hairline mapping on Istanbul’s Asian corridor',
+    dailyFocus: 'Single-day front-zone density sessions',
+    bestFor: 'Front-zone density packing & custom hairline mapping near SAW corridor',
   },
 ];
 

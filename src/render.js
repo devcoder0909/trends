@@ -925,6 +925,7 @@ export function guidePage(guide, clusterPosts = [], settings, siteUrl, nowMs = D
 const SHIELD_ICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>';
 
 const HAIR_GUIDE_LINKS = [
+  ['Main Hair Transplant Turkey Guide', '/hair-transplant-turkey'],
   ['Turkey Hair Transplant Cost Guide', '/hair-transplant-turkey/cost'],
   ['Istanbul All-Inclusive Packages Guide', '/hair-transplant-turkey/istanbul-packages'],
   ['Afro Hair Transplant Turkey Guide', '/hair-transplant-turkey/afro-hair'],
@@ -991,6 +992,9 @@ function getEstimatorDefaults(page) {
   const selPkgObj = HAIR_ESTIMATOR_CONFIG.packages.find(p => p.id === 'std3') || HAIR_ESTIMATOR_CONFIG.packages[1];
   const initEurMin = selMethodObj.minEur + selPkgObj.addEur;
   const initEurMax = selMethodObj.maxEur + selPkgObj.addEur;
+  const initEurMid = Math.round((initEurMin + initEurMax) / 2);
+  const avgGrafts = (selStageObj.minGrafts + selStageObj.maxGrafts) / 2;
+  const initPerGraftEur = (initEurMid / Math.max(1, avgGrafts)).toFixed(2);
   return {
     defaultStage,
     defaultMethod,
@@ -1002,16 +1006,17 @@ function getEstimatorDefaults(page) {
     initEurMax,
     initUsdMin: Math.round(initEurMin * 1.1),
     initUsdMax: Math.round(initEurMax * 1.1),
-    initEurMid: Math.round((initEurMin + initEurMax) / 2),
+    initEurMid,
+    initPerGraftEur,
     initUkEur: Math.round((selMethodObj.usEur * 0.65) / 1.1),
     initUsEur: Math.round(selMethodObj.usEur / 1.1),
-    initSave: Math.max(40, Math.min(82, Math.round((1 - (((initEurMin + initEurMax) / 2) * 1.1) / selMethodObj.usEur) * 100))),
-    initTrPct: Math.max(12, Math.min(92, Math.round(((((initEurMin + initEurMax) / 2) * 1.1) / selMethodObj.usEur) * 100))),
+    initSave: Math.max(40, Math.min(82, Math.round((1 - ((initEurMid * 1.1) / selMethodObj.usEur)) * 100))),
+    initTrPct: Math.max(12, Math.min(92, Math.round(((initEurMid * 1.1) / selMethodObj.usEur) * 100))),
   };
 }
 
 function renderHairEstimator(page, settings = {}, est = getEstimatorDefaults(page)) {
-  const { defaultStage, defaultMethod, selStageObj, selMethodObj, selPkgObj, initGrafts, initEurMin, initEurMax, initUsdMin, initUsdMax, initEurMid, initUkEur, initUsEur, initSave, initTrPct } = est;
+  const { defaultStage, defaultMethod, selStageObj, selMethodObj, selPkgObj, initGrafts, initEurMin, initEurMax, initUsdMin, initUsdMax, initEurMid, initPerGraftEur, initUkEur, initUsEur, initSave, initTrPct } = est;
 
   const stageOpts = HAIR_ESTIMATOR_CONFIG.stages.map(s =>
     `<option value="${esc(s.label)}" data-gmin="${s.minGrafts}" data-gmax="${s.maxGrafts}"${s.id === defaultStage ? ' selected' : ''}>${esc(s.label)}</option>`
@@ -1082,19 +1087,20 @@ function renderHairEstimator(page, settings = {}, est = getEstimatorDefaults(pag
     `<div><label class="ht-lbl" for="ht-type">4. Hair Texture</label><select id="ht-type" class="ht-in" name="hair_type"><option>Straight / Wavy</option><option${page.slug === 'afro-hair' ? ' selected' : ''}>Afro-Textured / Tight Coils</option><option>Curly / Coarse</option><option>Fine / Thinning Crown</option></select></div>` +
     `</div>` +
     `<div class="ht-kpi" aria-live="polite"><div class="ht-kpi-grid">` +
-    `<div><span class="ht-kpi-lbl">Estimated Grafts</span><div id="ht-out-grafts" class="ht-kpi-val">${initGrafts}</div></div>` +
+    `<div><span class="ht-kpi-lbl">Estimated Grafts</span><div id="ht-out-grafts" class="ht-kpi-val">${initGrafts}</div><div id="ht-out-pgraft" class="ht-kpi-sub">&approx; &euro;${initPerGraftEur} / graft</div></div>` +
     `<div><span class="ht-kpi-lbl">Estimated Istanbul Total</span><div id="ht-out-price" class="ht-kpi-val">&euro;${initEurMin.toLocaleString('en-US')} &ndash; &euro;${initEurMax.toLocaleString('en-US')} EUR</div><div id="ht-out-alt" class="ht-kpi-sub">&approx; $${initUsdMin.toLocaleString('en-US')} &ndash; $${initUsdMax.toLocaleString('en-US')} USD</div></div>` +
     `<div><span class="ht-kpi-lbl">Benchmark Savings</span><span id="ht-out-save" class="ht-save-badge">Save ~${initSave}% vs. US/UK</span></div>` +
     `</div><p id="ht-out" class="ht-out-line">Includes ${esc(selMethodObj.label)} + ${esc(selPkgObj.label)}. Round-trip flights excluded.</p>${compareBars}</div>` +
     `</div>` +
     `<div class="ht-step2"><p class="ht-eyebrow">Step 2 of 2 &middot; Trending Now Concierge Desk</p>` +
-    `<h3 style="margin:2px 0 12px">Request Your Cost Checklist &amp; Accredited Clinic Quotes</h3>` +
+    `<h3 style="margin:2px 0 10px">Request Your Cost Checklist &amp; Accredited Clinic Quotes</h3>` +
+    `<div id="ht-step2-sum" class="ht-step2-sum">Selected Estimate: <strong>${initGrafts} &middot; &euro;${initEurMin.toLocaleString('en-US')}&ndash;&euro;${initEurMax.toLocaleString('en-US')} EUR</strong> (${esc(selMethodObj.label)})</div>` +
     `<div id="ht-clinic-picked" class="ht-clinic-picked" style="display:none"></div>` +
     `<div style="margin:10px 0 12px"><label class="ht-lbl" for="ht-clinic">Preferred Clinic / Desk Matching Option</label><select id="ht-clinic" class="ht-in" name="clinic_choice">${clinicOpts}</select></div>` +
     `<div class="ht-fgrid">` +
-    `<div><label class="ht-lbl" for="ht-name">Full Name *</label><input id="ht-name" class="ht-in" name="name" type="text" required placeholder="Your full name"></div>` +
-    `<div><label class="ht-lbl" for="ht-email">Email for Written Clinic Quotes *</label><input id="ht-email" class="ht-in" name="email" type="email" required placeholder="name@email.com"></div>` +
-    `<div><label class="ht-lbl" for="ht-wa">WhatsApp / Phone (Optional)</label><input id="ht-wa" class="ht-in" name="whatsapp" type="text" placeholder="+44 / +1 (optional)"></div>` +
+    `<div><label class="ht-lbl" for="ht-name">Full Name *</label><input id="ht-name" class="ht-in" name="name" type="text" autocomplete="name" required placeholder="Your full name"></div>` +
+    `<div><label class="ht-lbl" for="ht-email">Email for Written Clinic Quotes *</label><input id="ht-email" class="ht-in" name="email" type="email" autocomplete="email" required placeholder="name@email.com"></div>` +
+    `<div><label class="ht-lbl" for="ht-wa">WhatsApp / Phone (Optional)</label><input id="ht-wa" class="ht-in" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="+44 / +1 (optional)"></div>` +
     `<div><label class="ht-lbl" for="ht-win">Target Travel Window</label><select id="ht-win" class="ht-in" name="travel_window"><option>Within 30 days</option><option selected>Within 1–3 months</option><option>3–6 months (Planning)</option><option>Exploring options only</option></select></div>` +
     `</div>` +
     `<div style="margin-top:12px"><details class="ht-notes-toggle"><summary>Add Goals, Crown/Hairline Notes or Questions</summary><label class="ht-lbl" for="ht-notes" style="margin-top:8px">Notes (Optional)</label><textarea id="ht-notes" class="ht-in" name="notes" rows="3" placeholder="Optional: doctor-led hairline only, unshaven DHI, Afro consultation, or travel dates..."></textarea></details></div>` +
@@ -1118,6 +1124,13 @@ export function hairClusterPage(page, settings, siteUrl, nowMs = Date.now()) {
       ...(s.bullets || []),
       ...(s.table?.headers || []),
       ...(s.table?.rows || []).flat(),
+      ...(s.subsections || []).flatMap(sub => [
+        sub.heading,
+        ...(sub.paragraphs || []),
+        ...(sub.bullets || []),
+        ...(sub.table?.headers || []),
+        ...(sub.table?.rows || []).flat(),
+      ]),
     ]),
     ...(page.faqs || []).flatMap(f => [f.q, f.a]),
     ...HAIR_TRANSPLANT_PAGES.map(s => `${s.title} ${s.metaDesc}`),
@@ -1154,7 +1167,19 @@ export function hairClusterPage(page, settings, siteUrl, nowMs = Date.now()) {
       timeRequired: `PT${readMins}M`,
       articleSection: 'Hair Restoration & Istanbul Medical Tourism',
       keywords: page.keywords,
-      about: { '@type': 'Thing', name: 'Hair transplantation in Istanbul, Turkey' },
+      about: {
+        '@type': 'MedicalProcedure',
+        name: 'Follicular Unit Extraction (FUE) & Direct Hair Implantation (DHI) in Istanbul, Turkey',
+        procedureType: 'Surgical',
+        bodyLocation: 'Scalp',
+      },
+      mainEntity: {
+        '@type': 'Service',
+        name: 'Istanbul Hair Transplant Independent Clinic Comparison & Cost Estimator Desk',
+        serviceType: 'Medical Tourism Comparison & Concierge Inquiry Routing',
+        areaServed: { '@type': 'City', name: 'Istanbul, Türkiye' },
+        provider: { '@id': `${siteUrl}/#publisher` },
+      },
       medicalAudience: { '@type': 'MedicalAudience', audienceType: 'Patient' },
       inLanguage: 'en-US',
       isAccessibleForFree: true,
@@ -1184,6 +1209,17 @@ export function hairClusterPage(page, settings, siteUrl, nowMs = Date.now()) {
     },
     {
       '@context': 'https://schema.org',
+      '@type': 'WebApplication',
+      name: 'Istanbul Hair Transplant Graft & Cost Calculator',
+      url: `${canon}#ht-calc`,
+      applicationCategory: 'HealthApplication',
+      operatingSystem: 'Web',
+      browserRequirements: 'Requires JavaScript',
+      description: 'Interactive graft estimator and Istanbul EUR/USD/GBP hair transplant package price comparison tool.',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+    },
+    {
+      '@context': 'https://schema.org',
       '@type': 'ItemList',
       name: 'Hair Transplant Turkey Istanbul Resource Cluster',
       itemListElement: siblings.map((s, i) => ({
@@ -1201,7 +1237,7 @@ export function hairClusterPage(page, settings, siteUrl, nowMs = Date.now()) {
     .replace('<meta name="color-scheme" content="dark"><meta name="theme-color" content="#111111">', '<meta name="color-scheme" content="light"><meta name="theme-color" content="#F8F6F1">');
   h = h.replace(
     '</head>',
-    () => `<meta property="article:published_time" content="${esc(page.publishedAt)}"><meta property="article:modified_time" content="${esc(page.updatedAt)}"><meta property="article:section" content="Hair Transplant Turkey"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;600;700&family=Plus+Jakarta+Sans:wght@400;500;550;600;650;700;750&display=swap" rel="stylesheet"><link rel="stylesheet" href="/hair.css?v=4"></head>`
+    () => `<meta property="article:published_time" content="${esc(page.publishedAt)}"><meta property="article:modified_time" content="${esc(page.updatedAt)}"><meta property="og:updated_time" content="${esc(page.updatedAt)}"><meta property="article:section" content="Hair Transplant Turkey"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;600;700&family=Plus+Jakarta+Sans:wght@400;500;550;600;650;700;750&display=swap" rel="stylesheet"><link rel="stylesheet" href="/hair.css?v=5"></head>`
   );
   h = h.replace('<body>', () => '<body class="ht-page">');
   h += hairHeader(settings.siteName, page.path) + '<main class="w">';
@@ -1222,7 +1258,8 @@ export function hairClusterPage(page, settings, siteUrl, nowMs = Date.now()) {
   h += `<div class="ht-hero-grid"><figure><img src="${esc(page.image)}" alt="${esc(page.imageAlt)}" width="1200" height="675" decoding="async" fetchpriority="high"><figcaption>${esc(page.imageAlt)}</figcaption></figure>`;
   h += `<div class="ht-verdict"><div><p class="ht-eyebrow">Key Clinical &amp; Pricing Verdict</p><p class="ht-lead">${esc(page.quickAnswer)}</p></div>`;
   h += `<div class="ht-facts">${heroFacts.map(f => `<div class="ht-fact"><span>${esc(f.label)}</span><b>${esc(f.value)}</b></div>`).join('')}</div>`;
-  h += `<div class="ht-hero-cta"><a class="bt on" href="#ht-calc">Calculate Grafts &amp; Cost &rarr;</a><a class="bt" href="#sources">Verify Clinics Checklist</a></div></div></div>`;
+  h += `<div class="ht-hero-cta"><a class="bt on" href="#ht-calc">Calculate Grafts &amp; Cost &rarr;</a><a class="bt" href="${page.isPillar ? '#top-clinics' : '#sources'}">${page.isPillar ? 'Compare Top Clinics' : 'Verify Clinics Checklist'}</a></div>`;
+  h += `<ul class="ht-trust-strip" aria-label="Service guarantees"><li>HealthT&uuml;rkiye Verification Checks</li><li>Private Concierge Routing (Zero Spam)</li><li>Free Written Multi-Clinic Quotes</li></ul></div></div>`;
   h += `</section>`;
 
   // Mobile collapsible TOC (shown <980px, hidden on desktop via CSS)
@@ -1252,10 +1289,20 @@ export function hairClusterPage(page, settings, siteUrl, nowMs = Date.now()) {
     if (sec.bullets?.length) {
       h += '<ul class="ht-bullets">' + sec.bullets.map(b => `<li>${linkHairGuides(b)}</li>`).join('') + '</ul>';
     }
+    for (const sub of sec.subsections || []) {
+      h += `<h3>${esc(sub.heading)}</h3>`;
+      for (const para of sub.paragraphs || []) {
+        h += `<p>${linkHairGuides(para)}</p>`;
+      }
+      if (sub.table) h += renderGuideTable(sub.table, true);
+      if (sub.bullets?.length) {
+        h += '<ul class="ht-bullets">' + sub.bullets.map(b => `<li>${linkHairGuides(b)}</li>`).join('') + '</ul>';
+      }
+    }
     if (page.isPillar && sec.id === 'donor-graft-math') {
       h += `<div class="ht-visual-duo">` +
-        `<a class="ht-visual-card" href="/hair-transplant-turkey/cost"><img src="/img/hair-turkey/cost-turkey-breakdown.jpg" alt="Sterile surgical calipers and pricing breakdown setup" width="1200" height="675" loading="lazy"><div class="ht-visual-card-body"><strong>Turkey Cost &amp; Hidden-Fee Audit &rarr;</strong><span>EUR/USD comparison &amp; what €1,200 quotes leave out</span></div></a>` +
-        `<a class="ht-visual-card" href="/hair-transplant-turkey/fue-vs-dhi"><img src="/img/hair-turkey/fue-vs-dhi-turkey.jpg" alt="Sapphire V-blades and Choi DHI implanter surgical tray" width="1200" height="675" loading="lazy"><div class="ht-visual-card-body"><strong>Sapphire FUE vs. DHI Choice &rarr;</strong><span>Canal physics, shave-free DHI &amp; healing timelines</span></div></a>` +
+        `<a class="ht-visual-card" href="/hair-transplant-turkey/cost"><img src="/img/hair-turkey/cost-turkey-breakdown.jpg" alt="Sterile surgical calipers and pricing breakdown setup" width="1200" height="675" loading="lazy" decoding="async"><div class="ht-visual-card-body"><strong>Turkey Cost &amp; Hidden-Fee Audit &rarr;</strong><span>EUR/USD comparison &amp; what €1,200 quotes leave out</span></div></a>` +
+        `<a class="ht-visual-card" href="/hair-transplant-turkey/fue-vs-dhi"><img src="/img/hair-turkey/fue-vs-dhi-turkey.jpg" alt="Sapphire V-blades and Choi DHI implanter surgical tray" width="1200" height="675" loading="lazy" decoding="async"><div class="ht-visual-card-body"><strong>Sapphire FUE vs. DHI Choice &rarr;</strong><span>Canal physics, shave-free DHI &amp; healing timelines</span></div></a>` +
         `</div>`;
     }
     h += '</section>';
@@ -1264,10 +1311,15 @@ export function hairClusterPage(page, settings, siteUrl, nowMs = Date.now()) {
   if (page.isPillar) {
     h += `<section id="top-clinics"><h2>Top Accredited Istanbul Clinics &amp; Medical Centers (Desk Quotes Only)</h2>` +
       `<p>Compare six widely researched surgical hospitals and team-based clinics across Istanbul&apos;s European and Asian corridors. To shield you from unverified brokers and ensure written itemized contracts with named doctors, direct clinic websites and phone numbers are omitted&mdash;request quotes and HealthT&uuml;rkiye license checks exclusively through our desk below.</p>` +
-      `<div class="ht-clinic-grid">`;
+      `<div class="ht-clinic-filters" role="group" aria-label="Filter Istanbul clinics by surgical model">` +
+      `<button type="button" class="ht-filter-btn on" data-cfilter="all" aria-pressed="true">All Centers (6)</button>` +
+      `<button type="button" class="ht-filter-btn" data-cfilter="boutique" aria-pressed="false">Surgeon-Led Boutique</button>` +
+      `<button type="button" class="ht-filter-btn" data-cfilter="hospital" aria-pressed="false">JCI Hospital</button>` +
+      `<button type="button" class="ht-filter-btn" data-cfilter="team" aria-pressed="false">Specialist Team Packages</button>` +
+      `</div><div class="ht-clinic-grid">`;
     for (const cl of TOP_ISTANBUL_CLINICS) {
-      h += `<article class="ht-clinic-card"><div>` +
-        `<p class="ht-clinic-eyebrow">${esc(cl.model)}</p>` +
+      h += `<article class="ht-clinic-card" data-cfilter="${esc(cl.category || 'team')}"><div>` +
+        `<p class="ht-clinic-eyebrow">${esc(cl.model)}${cl.dailyFocus ? ` &middot; ${esc(cl.dailyFocus)}` : ''}</p>` +
         `<h3 class="ht-clinic-name">${esc(cl.name)}</h3><p class="ht-clinic-loc">${esc(cl.district)}</p>` +
         `<ul class="ht-clinic-meta">` +
         `<li><strong>Techniques:</strong> ${esc(cl.techniques)}</li>` +
@@ -1293,7 +1345,7 @@ export function hairClusterPage(page, settings, siteUrl, nowMs = Date.now()) {
   for (const s of HAIR_TRANSPLANT_PAGES) {
     const isCurr = s.slug === page.slug;
     h += `<article class="ht-lib-card${isCurr ? ' is-current' : ''}">` +
-      `<a href="${esc(s.path)}"><img src="${esc(s.image)}" alt="${esc(s.imageAlt)}" width="1200" height="675" loading="lazy"></a>` +
+      `<a href="${esc(s.path)}"><img src="${esc(s.image)}" alt="${esc(s.imageAlt)}" width="1200" height="675" loading="lazy" decoding="async"></a>` +
       `<div class="ht-lib-body"><span class="ht-lib-kicker">${isCurr ? 'Currently Viewing' : (s.isPillar ? 'Main Pillar Hub' : 'Specialty Guide')}</span>` +
       `<h3 class="ht-lib-title"><a href="${esc(s.path)}">${esc(s.title)}</a></h3>` +
       `<p class="ht-lib-desc">${esc(s.metaDesc)}</p>` +
@@ -1346,7 +1398,7 @@ export function hairClusterPage(page, settings, siteUrl, nowMs = Date.now()) {
   // Sticky mobile bottom CTA bar (hidden on desktop via CSS, hidden when calc is in view via JS)
   h += `<div id="ht-mob-bar" class="ht-mob-bar"><div class="ht-mob-bar-txt"><strong id="ht-mob-est">&euro;${estDefaults.initEurMin.toLocaleString('en-US')} &ndash; &euro;${estDefaults.initEurMax.toLocaleString('en-US')} &middot; ${estDefaults.initGrafts}</strong>Istanbul All-Inclusive</div><a class="bt on" href="#ht-calc">Get Quote &rarr;</a></div>`;
 
-  return h + htmlFoot(settings.contactEmail, true).replace('</body>', () => `<script defer src="/ht.js?v=4"></script></body>`);
+  return h + htmlFoot(settings.contactEmail, true).replace('</body>', () => `<script defer src="/ht.js?v=5"></script></body>`);
 }
 
 export function inquiryConfirmationPage({ ok, leadId, name, estGrafts, estBudget, message, backUrl = '/hair-transplant-turkey' }, settings, siteUrl) {
@@ -1354,7 +1406,7 @@ export function inquiryConfirmationPage({ ok, leadId, name, estGrafts, estBudget
   const desc = clampMeta(`Confirmation status for your Istanbul Hair Transplant cost estimate and accredited clinic verification checklist inquiry on ${settings.siteName}.`);
   let h = htmlHead(title, desc, `${siteUrl}${backUrl}`, settings.geos, '', 'website', `${siteUrl}/og.png`, true)
     .replace('<meta name="color-scheme" content="dark"><meta name="theme-color" content="#111111">', '<meta name="color-scheme" content="light"><meta name="theme-color" content="#F8F6F1">');
-  h = h.replace('</head>', () => '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;600;700&family=Plus+Jakarta+Sans:wght@400;500;550;600;650;700;750&display=swap" rel="stylesheet"><link rel="stylesheet" href="/hair.css?v=4"></head>');
+  h = h.replace('</head>', () => '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;600;700&family=Plus+Jakarta+Sans:wght@400;500;550;600;650;700;750&display=swap" rel="stylesheet"><link rel="stylesheet" href="/hair.css?v=5"></head>');
   h = h.replace('<body>', () => '<body class="ht-page">');
   h += hairHeader(settings.siteName, backUrl) +
     `<main class="w">` +
