@@ -39,6 +39,12 @@ function extractTag(html, regex) {
 
 async function main() {
   const outDir = path.resolve('out');
+  // Ensure root 404.html exists for Cloudflare Workers Static Assets ("not_found_handling": "404-page")
+  try {
+    await fs.copyFile(path.join(outDir, '404', 'index.html'), path.join(outDir, '404.html'));
+  } catch {
+    // ignore if 404.html already written directly
+  }
   const htmlFiles = await walkHtml(outDir);
   const errors = [];
   const warnings = [];
