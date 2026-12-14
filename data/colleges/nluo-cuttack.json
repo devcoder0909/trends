@@ -1,0 +1,215 @@
+{
+  "id": "od-cuttack-nluo-cuttack",
+  "aisheCode": null,
+  "slug": "nluo-cuttack",
+  "name": "National Law University Odisha (NLUO), Cuttack",
+  "shortName": "NLUO Cuttack",
+  "establishedYear": 2008,
+  "description": "National Law University Odisha (NLUO), Cuttack, established in 2008 under the National Law University Odisha Act, 2008 (commencing academics in 2009), is a premier public National Law University in Odisha offering integrated B.A. LL.B (Hons.), B.B.A. LL.B (Hons.), LL.M, and Ph.D programs via CLAT.",
+  "highlights": [
+    "Established under the National Law University Odisha Act, 2008 in Cuttack",
+    "National Law University admitting students through CLAT for BA LLB (Hons.), BBA LLB (Hons.), and LLM",
+    "Recognized by the Bar Council of India (BCI) and UGC"
+  ],
+  "state": "odisha",
+  "stateName": "Odisha",
+  "city": "cuttack",
+  "cityName": "Cuttack",
+  "district": "Cuttack",
+  "address": "Kathajodi Campus, Sector 13, CDA, Cuttack, Odisha",
+  "pincode": null,
+  "institutionType": "National Law University",
+  "ownership": "Government",
+  "officialWebsite": "https://www.nluo.ac.in",
+  "officialWebsiteUnavailableReason": null,
+  "affiliation": [
+    {
+      "universityName": "National Law University Odisha (Statutory State University)",
+      "affiliationType": "Autonomous National Law University",
+      "sourceUrl": "https://www.nluo.ac.in",
+      "sourceOrganization": "NLUO Cuttack",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "approvals": [
+    {
+      "body": "Bar Council of India (BCI) & UGC",
+      "status": "Approved National Law University",
+      "sourceUrl": "https://www.nluo.ac.in",
+      "sourceOrganization": "NLUO Cuttack",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "accreditations": [],
+  "categorySlugs": ["law", "general-degree"],
+  "courses": [
+    {
+      "courseSlug": "law",
+      "courseName": "B.A. LL.B (Hons.) / B.B.A. LL.B (Hons.)",
+      "degree": "BA LLB / BBA LLB",
+      "stream": "Law & Legal Studies",
+      "categorySlugs": ["law"],
+      "durationYears": 5,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "10+2 pass; admission through Common Law Admission Test (CLAT) UG merit list",
+        "sourceUrl": "https://www.nluo.ac.in",
+        "sourceOrganization": "NLUO Cuttack",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2025-26",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": ["CLAT"]
+    }
+  ],
+  "facilities": {
+    "value": ["Moot Court Hall", "Law Library", "Residential Campus Hostels"],
+    "sourceUrl": "https://www.nluo.ac.in",
+    "sourceOrganization": "NLUO Cuttack",
+    "sourceType": "official_college",
+    "verifiedAt": "2026-12-14",
+    "academicYear": "2025-26",
+    "verificationStatus": "verified"
+  },
+  "admission": {
+    "admissionAuthority": {
+      "value": "Consortium of National Law Universities (CLAT)",
+      "sourceUrl": "https://www.nluo.ac.in",
+      "sourceOrganization": "NLUO Cuttack",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
+    },
+    "acceptedExams": {
+      "value": ["CLAT"],
+      "sourceUrl": "https://www.nluo.ac.in",
+      "sourceOrganization": "NLUO Cuttack",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
+    },
+    "applicationWindow": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "selectionProcess": {
+      "value": "CLAT All-India & Odisha State Domicile merit counseling.",
+      "sourceUrl": "https://www.nluo.ac.in",
+      "sourceOrganization": "NLUO Cuttack",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
+    },
+    "officialAdmissionUrl": "https://www.nluo.ac.in"
+  },
+  "fees": {
+    "currency": "INR",
+    "tuitionRangeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "hostelFeeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "feeNotes": "Semester tuition, campus, and hostel fees are published annually on nluo.ac.in."
+  },
+  "placements": {
+    "medianSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "highestSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "placementRatePercent": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "reportingNote": "Refer to official NLUO placement committee / NIRF Law disclosure."
+  },
+  "rankings": [],
+  "sourceRecords": [
+    {
+      "sourceId": "official-college",
+      "sourceName": "National Law University Odisha Official Website",
+      "sourceOrganization": "NLUO Cuttack",
+      "sourceType": "official_college",
+      "sourceUrl": "https://www.nluo.ac.in",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "fieldsCovered": ["identity", "courses", "admissions", "approvals"]
+    }
+  ],
+  "dataStatus": "published",
+  "lastVerified": "2026-12-14",
+  "lastSubstantiveUpdate": "2026-12-14",
+  "published": true,
+  "indexable": true
+}

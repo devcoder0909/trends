@@ -32,6 +32,10 @@ const ALIASES: Record<string, string> = {
   'bjb-autonomous': 'bjb-autonomous-college-bhubaneswar',
 };
 
+export function resolveCollegeSlug(idOrSlug: string): string {
+  return ALIASES[idOrSlug] || idOrSlug;
+}
+
 export async function getSeedHighlightsMap(): Promise<Map<string, string>> {
   if (cachedSeedHighlights) return cachedSeedHighlights;
   const map = new Map<string, string>();

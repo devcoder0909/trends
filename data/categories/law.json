@@ -1,0 +1,13 @@
+{
+  "slug": "law",
+  "name": "Law Colleges",
+  "shortLabel": "Law (LLB / BA LLB)",
+  "stream": "Law & Legal Studies",
+  "degreeLevel": "Multi-level",
+  "routePattern": "state-only",
+  "enabledCitySlugs": [],
+  "overview": "Bar Council of India (BCI) approved National Law Universities, state law universities, and constituent/private law schools offering BA LLB, BBA LLB, LLB, and LLM.",
+  "typicalEntranceExams": ["CLAT", "KIITEE", "SAAT", "University Entrance"],
+  "published": true,
+  "lastUpdated": "2026-12-14"
+}

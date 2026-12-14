@@ -1,0 +1,15 @@
+{
+  "slug": "nursing",
+  "name": "Bachelor of Science in Nursing (B.Sc Nursing / GNM)",
+  "shortName": "B.Sc Nursing",
+  "level": "Undergraduate",
+  "stream": "Medical & Allied Health Sciences",
+  "categorySlug": "nursing",
+  "typicalDurationYears": 4,
+  "overview": "Indian Nursing Council (INC) recognized undergraduate nursing degree and General Nursing & Midwifery (GNM) programs preparing clinical healthcare professionals.",
+  "typicalEligibility": "10+2 with Physics, Chemistry, Biology, and English; admission via AIIMS B.Sc Nursing, Odisha State Nursing counseling, or university entrance.",
+  "commonEntranceExams": ["AIIMS Nursing", "Odisha Nursing Admission", "SAAT"],
+  "careerPathways": ["Registered Nurse", "Hospital Clinical Care", "Public Health Nursing", "M.Sc Nursing"],
+  "published": true,
+  "lastUpdated": "2026-12-14"
+}

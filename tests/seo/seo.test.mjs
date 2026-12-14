@@ -89,4 +89,18 @@ test('sitemap.xml excludes draft/404 pages and covers all 68 researched keyword 
     const stat = await fs.stat(filePath);
     assert.equal(stat.isFile(), true, `Missing built HTML for keyword "${kw.keyword}" -> ${kw.mappedUrl}`);
   }
+
+  const pillars = JSON.parse(await fs.readFile(path.resolve('data/seo/pillars.json'), 'utf8'));
+  const expectedPillarPaths = [
+    ...pillars.keywordPages.map((p) => `/${p.slug}/`),
+    ...pillars.longtailDirectoryPages.map((p) => `/${p.slug}/`),
+    ...pillars.pillarPages.map((p) => `/${p.slug}/`),
+    ...pillars.cityMultiStreamHubs.map((p) => `/${p.slug}/`),
+    ...pillars.topCollegePillarLists.map((p) => `/${p.slug}/`),
+    ...pillars.courseWisePages.map((p) => `/${p.slug}/`),
+    ...pillars.comparisonPages.map((c) => c.fullSlug),
+  ];
+  for (const urlPath of expectedPillarPaths) {
+    assert.ok(locs.has(urlPath), `Pillar/comparison URL "${urlPath}" missing from sitemap.xml`);
+  }
 });

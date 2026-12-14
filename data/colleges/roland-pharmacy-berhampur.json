@@ -1,0 +1,215 @@
+{
+  "id": "od-berhampur-roland-pharmacy-berhampur",
+  "aisheCode": null,
+  "slug": "roland-pharmacy-berhampur",
+  "name": "Roland Institute of Pharmaceutical Sciences, Berhampur",
+  "shortName": "RIPS Berhampur",
+  "establishedYear": null,
+  "description": "Roland Institute of Pharmaceutical Sciences (RIPS), Berhampur in Ganjam district is a private PCI-approved pharmacy institute in Odisha offering B.Pharm and M.Pharm degree programs, admitting candidates through OJEE and GPAT counseling.",
+  "highlights": [
+    "Established pharmacy college in Berhampur, Ganjam offering B.Pharm and M.Pharm",
+    "Participates in OJEE Pharmacy and GPAT centralized counseling",
+    "Approved by the Pharmacy Council of India (PCI)"
+  ],
+  "state": "odisha",
+  "stateName": "Odisha",
+  "city": "berhampur",
+  "cityName": "Berhampur",
+  "district": "Ganjam",
+  "address": "Khodasingi, Ambapua, Berhampur, Ganjam, Odisha",
+  "pincode": null,
+  "institutionType": "Pharmacy College",
+  "ownership": "Private",
+  "officialWebsite": "https://www.rips.ac.in",
+  "officialWebsiteUnavailableReason": null,
+  "affiliation": [
+    {
+      "universityName": "Biju Patnaik University of Technology (BPUT), Rourkela",
+      "affiliationType": "Affiliated Pharmacy College",
+      "sourceUrl": "https://www.rips.ac.in",
+      "sourceOrganization": "RIPS Berhampur",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "approvals": [
+    {
+      "body": "Pharmacy Council of India (PCI)",
+      "status": "Approved Pharmacy Institute",
+      "sourceUrl": "https://www.rips.ac.in",
+      "sourceOrganization": "RIPS Berhampur",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "accreditations": [],
+  "categorySlugs": ["pharmacy"],
+  "courses": [
+    {
+      "courseSlug": "bpharm",
+      "courseName": "Bachelor of Pharmacy (B.Pharm) / M.Pharm",
+      "degree": "B.Pharm",
+      "stream": "Pharmacy & Pharmaceutical Sciences",
+      "categorySlugs": ["pharmacy"],
+      "durationYears": 4,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "10+2 Science (PCB/PCM); admission via OJEE B.Pharm counseling and GPAT/OJEE PGAT for M.Pharm",
+        "sourceUrl": "https://www.rips.ac.in",
+        "sourceOrganization": "RIPS Berhampur",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2025-26",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": ["OJEE", "GPAT"]
+    }
+  ],
+  "facilities": {
+    "value": ["Pharmacy Research Laboratories", "Library", "Academic Campus"],
+    "sourceUrl": "https://www.rips.ac.in",
+    "sourceOrganization": "RIPS Berhampur",
+    "sourceType": "official_college",
+    "verifiedAt": "2026-12-14",
+    "academicYear": "2025-26",
+    "verificationStatus": "verified"
+  },
+  "admission": {
+    "admissionAuthority": {
+      "value": "Odisha Joint Entrance Examination (OJEE)",
+      "sourceUrl": "https://ojee.nic.in",
+      "sourceOrganization": "OJEE",
+      "sourceType": "state_authority",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
+    },
+    "acceptedExams": {
+      "value": ["OJEE", "GPAT"],
+      "sourceUrl": "https://www.rips.ac.in",
+      "sourceOrganization": "RIPS Berhampur",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
+    },
+    "applicationWindow": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "selectionProcess": {
+      "value": "OJEE state counseling and institutional admission process.",
+      "sourceUrl": "https://ojee.nic.in",
+      "sourceOrganization": "OJEE",
+      "sourceType": "state_authority",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
+    },
+    "officialAdmissionUrl": "https://www.rips.ac.in"
+  },
+  "fees": {
+    "currency": "INR",
+    "tuitionRangeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "hostelFeeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "feeNotes": "Published as per Odisha Fee Structure Committee notifications on rips.ac.in."
+  },
+  "placements": {
+    "medianSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "highestSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "placementRatePercent": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "reportingNote": "Refer to rips.ac.in for official placement disclosures."
+  },
+  "rankings": [],
+  "sourceRecords": [
+    {
+      "sourceId": "official-college",
+      "sourceName": "Roland Institute of Pharmaceutical Sciences Official Website",
+      "sourceOrganization": "RIPS Berhampur",
+      "sourceType": "official_college",
+      "sourceUrl": "https://www.rips.ac.in",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "fieldsCovered": ["identity", "courses", "admissions"]
+    }
+  ],
+  "dataStatus": "published",
+  "lastVerified": "2026-12-14",
+  "lastSubstantiveUpdate": "2026-12-14",
+  "published": true,
+  "indexable": true
+}

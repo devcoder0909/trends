@@ -1,0 +1,13 @@
+{
+  "slug": "diploma",
+  "name": "Polytechnic & Diploma Colleges",
+  "shortLabel": "Polytechnic & Diploma",
+  "stream": "Engineering & Polytechnic",
+  "degreeLevel": "Diploma",
+  "routePattern": "state-only",
+  "enabledCitySlugs": [],
+  "overview": "SCTE&VT Odisha affiliated government and private polytechnic institutes offering 3-year engineering and technical diploma programs under SAMS Odisha.",
+  "typicalEntranceExams": ["SAMS Odisha Diploma"],
+  "published": true,
+  "lastUpdated": "2026-12-14"
+}

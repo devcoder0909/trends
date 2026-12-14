@@ -116,3 +116,32 @@ export function buildFaqSchema(items: FaqItem[]): Record<string, unknown> {
     })),
   };
 }
+
+export function buildArticleSchema(input: {
+  headline: string;
+  description: string;
+  canonicalUrl: string;
+  dateModified: string;
+  publisherName: string;
+  siteUrl: string;
+}): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: input.headline,
+    description: input.description,
+    url: input.canonicalUrl,
+    dateModified: input.dateModified,
+    author: {
+      '@type': 'Organization',
+      name: input.publisherName,
+      url: input.siteUrl,
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: input.publisherName,
+      url: input.siteUrl,
+    },
+    inLanguage: 'en-IN',
+  };
+}

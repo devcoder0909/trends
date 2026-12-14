@@ -10,6 +10,8 @@ const REQUIRED_ROUTES = [
   '/government-colleges-odisha/',
   '/engineering-colleges-odisha/',
   '/btech-colleges-odisha/',
+  '/private-engineering-colleges-odisha/',
+  '/government-engineering-colleges-odisha/',
   '/medical-colleges-odisha/',
   '/mba-colleges-odisha/',
   '/mca-colleges-odisha/',
@@ -22,6 +24,18 @@ const REQUIRED_ROUTES = [
   '/colleges-rourkela/',
   '/colleges-sambalpur/',
   '/colleges-berhampur/',
+  '/colleges-balasore/',
+  '/colleges-puri/',
+  '/ojee-counselling-odisha/',
+  '/sams-odisha-plus-3-admission/',
+  '/odisha-college-scholarships/',
+  '/odisha-btech-cutoff-jee-main/',
+  '/odisha-neet-ug-counselling/',
+  '/top-10-colleges-in-odisha/',
+  '/bpharm-colleges-in-odisha/',
+  '/law-colleges-in-odisha/',
+  '/compare/kiit-vs-soa-university/',
+  '/compare/nit-rourkela-vs-iit-bhubaneswar/',
   '/colleges/nit-rourkela/',
   '/colleges/nit-rourkela/fees/',
   '/colleges/nit-rourkela/cutoff/',
@@ -30,11 +44,13 @@ const REQUIRED_ROUTES = [
   '/colleges/kiit-bhubaneswar/',
   '/colleges/kiit-bhubaneswar/fees/',
   '/colleges/aiims-bhubaneswar/',
+  '/colleges/nluo-cuttack/',
+  '/colleges/madhusudan-law-university/',
   '/about/',
   '/contact/',
 ];
 
-test('all required flat hubs, college profiles, and flagship sub-pages exist in out/', async () => {
+test('all required hubs, pillars, comparisons, courses, college profiles, and flagship sub-pages exist in out/', async () => {
   const outDir = path.resolve('out');
 
   for (const route of REQUIRED_ROUTES) {
@@ -50,23 +66,28 @@ test('all required flat hubs, college profiles, and flagship sub-pages exist in 
   assert.equal((await fs.stat(path.join(outDir, 'sitemap.xml'))).isFile(), true);
   assert.equal((await fs.stat(path.join(outDir, '_headers'))).isFile(), true);
 
+  // Verify every pillar, longtail, top list, course-wise, city hub, and comparison page in pillars.json
+  const pillars = JSON.parse(await fs.readFile(path.resolve('data/seo/pillars.json'), 'utf8'));
+  const allFlat = [
+    ...pillars.keywordPages,
+    ...pillars.longtailDirectoryPages,
+    ...pillars.pillarPages,
+    ...pillars.cityMultiStreamHubs,
+    ...pillars.topCollegePillarLists,
+    ...pillars.courseWisePages,
+  ];
+  for (const p of allFlat) {
+    const filePath = path.join(outDir, p.slug, 'index.html');
+    assert.equal((await fs.stat(filePath)).isFile(), true, `Missing pillar/directory route /${p.slug}/`);
+  }
+  for (const cmp of pillars.comparisonPages) {
+    const filePath = path.join(outDir, 'compare', cmp.slug, 'index.html');
+    assert.equal((await fs.stat(filePath)).isFile(), true, `Missing comparison route ${cmp.fullSlug}`);
+  }
+
   // Verify all 58 institutions from odisha_important_colleges.json exist under /colleges/[slug]/
   const listData = JSON.parse(await fs.readFile(path.resolve('data/odisha_important_colleges.json'), 'utf8'));
-  const aliases = {
-    'soa-university': 'soa-university-bhubaneswar',
-    'xim-university': 'xim-university-bhubaneswar',
-    'utkal-university': 'utkal-university-bhubaneswar',
-    'vssut-burla': 'vssut-burla-sambalpur',
-    'pmec-berhampur': 'parala-maharaja-engineering-college-berhampur',
-    'silicon-university': 'silicon-university-bhubaneswar',
-    'driems-university': 'driems-university-cuttack',
-    'scb-medical-cuttack': 'scb-medical-college-cuttack',
-    'mkcg-berhampur': 'mkcg-medical-college-berhampur',
-    'vimsar-burla': 'vimsar-burla-sambalpur',
-    'ravenshaw-university': 'ravenshaw-university-cuttack',
-    'gangadhar-meher-university': 'gangadhar-meher-university-sambalpur',
-    'bjb-autonomous': 'bjb-autonomous-college-bhubaneswar',
-  };
+  const aliases = pillars.aliases || {};
   for (const item of listData.colleges) {
     const slug = aliases[item.id] || item.id;
     assert.equal(

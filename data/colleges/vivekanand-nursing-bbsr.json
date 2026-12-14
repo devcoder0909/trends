@@ -1,0 +1,215 @@
+{
+  "id": "od-bhubaneswar-vivekanand-nursing-bbsr",
+  "aisheCode": null,
+  "slug": "vivekanand-nursing-bbsr",
+  "name": "Vivekanand College of Nursing, Bhubaneswar",
+  "shortName": "VCN Bhubaneswar",
+  "establishedYear": null,
+  "description": "Vivekanand College of Nursing, Bhubaneswar is a private nursing institution in Khordha district, Odisha offering B.Sc Nursing and General Nursing & Midwifery (GNM) programs under State Nursing Admission norms.",
+  "highlights": [
+    "Dedicated nursing college in Bhubaneswar offering B.Sc Nursing and GNM",
+    "Admissions aligned with Odisha State Nursing Admission counseling",
+    "Practical clinical training in nursing and allied healthcare"
+  ],
+  "state": "odisha",
+  "stateName": "Odisha",
+  "city": "bhubaneswar",
+  "cityName": "Bhubaneswar",
+  "district": "Khordha",
+  "address": "Bhubaneswar, Khordha, Odisha",
+  "pincode": null,
+  "institutionType": "Nursing College",
+  "ownership": "Private",
+  "officialWebsite": "https://www.vivekanandnursingcollege.com",
+  "officialWebsiteUnavailableReason": null,
+  "affiliation": [
+    {
+      "universityName": "Utkal University / Odisha Nurses & Midwives Examination Board",
+      "affiliationType": "Affiliated Nursing Institution",
+      "sourceUrl": "https://www.vivekanandnursingcollege.com",
+      "sourceOrganization": "Vivekanand College of Nursing",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "approvals": [
+    {
+      "body": "Indian Nursing Council (INC) / DMET Odisha",
+      "status": "Recognized Nursing College",
+      "sourceUrl": "https://www.vivekanandnursingcollege.com",
+      "sourceOrganization": "Vivekanand College of Nursing",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "accreditations": [],
+  "categorySlugs": ["nursing"],
+  "courses": [
+    {
+      "courseSlug": "nursing",
+      "courseName": "B.Sc Nursing / GNM",
+      "degree": "B.Sc Nursing / GNM",
+      "stream": "Medical & Allied Health Sciences",
+      "categorySlugs": ["nursing"],
+      "durationYears": 4,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "10+2 Science (PCB) for B.Sc Nursing; 10+2 pass for GNM through State Nursing Admission",
+        "sourceUrl": "https://www.vivekanandnursingcollege.com",
+        "sourceOrganization": "Vivekanand College of Nursing",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2025-26",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": ["State Nursing Admission"]
+    }
+  ],
+  "facilities": {
+    "value": ["Nursing Skill Labs", "Clinical Training Tie-ups", "Library & Hostels"],
+    "sourceUrl": "https://www.vivekanandnursingcollege.com",
+    "sourceOrganization": "Vivekanand College of Nursing",
+    "sourceType": "official_college",
+    "verifiedAt": "2026-12-14",
+    "academicYear": "2025-26",
+    "verificationStatus": "verified"
+  },
+  "admission": {
+    "admissionAuthority": {
+      "value": "Directorate of Medical Education and Training (DMET) Odisha / State Nursing Admission",
+      "sourceUrl": "https://www.vivekanandnursingcollege.com",
+      "sourceOrganization": "Vivekanand College of Nursing",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
+    },
+    "acceptedExams": {
+      "value": ["State Nursing Admission"],
+      "sourceUrl": "https://www.vivekanandnursingcollege.com",
+      "sourceOrganization": "Vivekanand College of Nursing",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
+    },
+    "applicationWindow": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "selectionProcess": {
+      "value": "Odisha state nursing centralized counseling and merit selection.",
+      "sourceUrl": "https://www.vivekanandnursingcollege.com",
+      "sourceOrganization": "Vivekanand College of Nursing",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
+    },
+    "officialAdmissionUrl": "https://www.vivekanandnursingcollege.com"
+  },
+  "fees": {
+    "currency": "INR",
+    "tuitionRangeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "hostelFeeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "feeNotes": "Annual fee details are notified via State Nursing Admission / vivekanandnursingcollege.com."
+  },
+  "placements": {
+    "medianSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "highestSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "placementRatePercent": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "reportingNote": "Refer to institutional clinical placement disclosures directly."
+  },
+  "rankings": [],
+  "sourceRecords": [
+    {
+      "sourceId": "official-college",
+      "sourceName": "Vivekanand College of Nursing Official Website",
+      "sourceOrganization": "Vivekanand College of Nursing",
+      "sourceType": "official_college",
+      "sourceUrl": "https://www.vivekanandnursingcollege.com",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "fieldsCovered": ["identity", "courses", "admissions"]
+    }
+  ],
+  "dataStatus": "published",
+  "lastVerified": "2026-12-14",
+  "lastSubstantiveUpdate": "2026-12-14",
+  "published": true,
+  "indexable": true
+}

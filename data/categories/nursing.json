@@ -1,0 +1,13 @@
+{
+  "slug": "nursing",
+  "name": "Nursing Colleges",
+  "shortLabel": "Nursing (B.Sc Nursing)",
+  "stream": "Medical & Allied Health Sciences",
+  "degreeLevel": "Undergraduate",
+  "routePattern": "state-only",
+  "enabledCitySlugs": [],
+  "overview": "INC and Odisha Nurses & Midwives Registration Council recognized government and private nursing colleges offering B.Sc Nursing, GNM, and M.Sc Nursing.",
+  "typicalEntranceExams": ["AIIMS Nursing", "Odisha Nursing Admission", "SAAT"],
+  "published": true,
+  "lastUpdated": "2026-12-14"
+}

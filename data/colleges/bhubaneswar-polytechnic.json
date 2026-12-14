@@ -1,0 +1,225 @@
+{
+  "id": "od-bhubaneswar-bhubaneswar-polytechnic",
+  "aisheCode": null,
+  "slug": "bhubaneswar-polytechnic",
+  "name": "Bhubaneswar Polytechnic, Khordha",
+  "shortName": "Bhubaneswar Polytechnic",
+  "establishedYear": null,
+  "description": "Bhubaneswar Polytechnic, Khordha is a private polytechnic institute in Odisha offering AICTE-approved and SCTE&VT-affiliated Diploma programs in Civil, Mechanical, Electrical, and Computer Science Engineering through SAMS Odisha.",
+  "highlights": [
+    "Polytechnic diploma institute in Khordha (Bhubaneswar region)",
+    "Offers 3-year Diploma in Civil, Mechanical, Electrical, and CSE",
+    "Admissions managed via SAMS Odisha Diploma centralized counseling"
+  ],
+  "state": "odisha",
+  "stateName": "Odisha",
+  "city": "bhubaneswar",
+  "cityName": "Bhubaneswar",
+  "district": "Khordha",
+  "address": "Bhubaneswar, Khordha, Odisha",
+  "pincode": null,
+  "institutionType": "Polytechnic",
+  "ownership": "Private",
+  "officialWebsite": "http://www.diploma.biitgroup.org",
+  "officialWebsiteUnavailableReason": null,
+  "affiliation": [
+    {
+      "universityName": "State Council for Technical Education & Vocational Training (SCTE&VT), Odisha",
+      "affiliationType": "Affiliated Polytechnic",
+      "sourceUrl": "http://www.diploma.biitgroup.org",
+      "sourceOrganization": "Bhubaneswar Polytechnic",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "approvals": [
+    {
+      "body": "AICTE / SCTE&VT Odisha",
+      "status": "Approved Diploma Institute",
+      "sourceUrl": "http://www.diploma.biitgroup.org",
+      "sourceOrganization": "Bhubaneswar Polytechnic",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "accreditations": [],
+  "categorySlugs": ["diploma", "engineering"],
+  "courses": [
+    {
+      "courseSlug": "diploma",
+      "courseName": "Diploma in Civil / Mechanical / Electrical / CSE",
+      "degree": "Diploma",
+      "stream": "Engineering & Technology",
+      "categorySlugs": ["diploma", "engineering"],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "10th pass (HSC) for regular diploma or 10+2 Science / ITI for lateral entry under SAMS Odisha Diploma",
+        "sourceUrl": "https://skill.samsodisha.gov.in",
+        "sourceOrganization": "SAMS Odisha Diploma",
+        "sourceType": "state_authority",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2025-26",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": ["SAMS Odisha Diploma"]
+    }
+  ],
+  "facilities": {
+    "value": ["Engineering Workshops", "Computer Lab", "Library"],
+    "sourceUrl": "http://www.diploma.biitgroup.org",
+    "sourceOrganization": "Bhubaneswar Polytechnic",
+    "sourceType": "official_college",
+    "verifiedAt": "2026-12-14",
+    "academicYear": "2025-26",
+    "verificationStatus": "verified"
+  },
+  "admission": {
+    "admissionAuthority": {
+      "value": "SAMS Odisha Diploma (DTE&T / SCTE&VT Odisha)",
+      "sourceUrl": "https://skill.samsodisha.gov.in",
+      "sourceOrganization": "SAMS Odisha Diploma",
+      "sourceType": "state_authority",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
+    },
+    "acceptedExams": {
+      "value": ["SAMS Odisha Diploma"],
+      "sourceUrl": "https://skill.samsodisha.gov.in",
+      "sourceOrganization": "SAMS Odisha Diploma",
+      "sourceType": "state_authority",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
+    },
+    "applicationWindow": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "selectionProcess": {
+      "value": "SAMS Odisha Diploma centralized merit selection based on 10th / qualifying examination marks.",
+      "sourceUrl": "https://skill.samsodisha.gov.in",
+      "sourceOrganization": "SAMS Odisha Diploma",
+      "sourceType": "state_authority",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
+    },
+    "officialAdmissionUrl": "http://www.diploma.biitgroup.org"
+  },
+  "fees": {
+    "currency": "INR",
+    "tuitionRangeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "hostelFeeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "feeNotes": "Private polytechnic diploma fee norms as approved by Government of Odisha / SAMS."
+  },
+  "placements": {
+    "medianSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "highestSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "placementRatePercent": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "reportingNote": "Refer to institutional placement cell or SAMS Odisha disclosures."
+  },
+  "rankings": [],
+  "sourceRecords": [
+    {
+      "sourceId": "official-college",
+      "sourceName": "Bhubaneswar Polytechnic Official Portal",
+      "sourceOrganization": "Bhubaneswar Polytechnic",
+      "sourceType": "official_college",
+      "sourceUrl": "http://www.diploma.biitgroup.org",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "fieldsCovered": ["identity", "courses"]
+    },
+    {
+      "sourceId": "sams-diploma",
+      "sourceName": "SAMS Odisha Diploma Portal",
+      "sourceOrganization": "DTE&T Odisha",
+      "sourceType": "state_authority",
+      "sourceUrl": "https://skill.samsodisha.gov.in",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "fieldsCovered": ["admissions"]
+    }
+  ],
+  "dataStatus": "published",
+  "lastVerified": "2026-12-14",
+  "lastSubstantiveUpdate": "2026-12-14",
+  "published": true,
+  "indexable": true
+}

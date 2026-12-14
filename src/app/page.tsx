@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { getCompactColleges } from '@/lib/data/colleges';
 import { HUB_DEFINITIONS } from '@/lib/seo/hubs';
+import { getComparisonPages, getUnifiedFlatPages } from '@/lib/seo/pillars';
 import { buildNextMetadata, SITE_NAME, SITE_URL } from '@/lib/seo/meta';
 import { getSeoYear } from '@/lib/seo/year';
 import { buildWebsiteSchema } from '@/lib/schema/jsonld';
@@ -21,10 +22,21 @@ export function generateMetadata(): Metadata {
 }
 
 export default async function HomePage() {
-  const colleges = await getCompactColleges();
+  const [colleges, unifiedPages, comparisonPages] = await Promise.all([
+    getCompactColleges(),
+    getUnifiedFlatPages(),
+    getComparisonPages(),
+  ]);
+
   const { currentYear, academicSession, lastUpdatedDisplay } = getSeoYear();
   const streamHubs = HUB_DEFINITIONS.filter((h) => h.kind === 'stream' || h.kind === 'institution' || h.kind === 'ownership');
-  const cityHubs = HUB_DEFINITIONS.filter((h) => h.kind === 'city');
+  const cityHubs = unifiedPages.filter((p) => p.kind === 'city-hub' || p.hubDefinition?.kind === 'city');
+  const pillarGuides = unifiedPages.filter((p) => p.kind === 'pillar-guide');
+  const topLists = unifiedPages.filter((p) => p.kind === 'top-list');
+  const courseWisePages = unifiedPages.filter((p) => p.kind === 'course-wise');
+  const longtailAndFocused = unifiedPages.filter(
+    (p) => p.kind === 'longtail-directory' || p.kind === 'keyword-directory',
+  );
 
   return (
     <div className="space-y-8">
@@ -47,8 +59,8 @@ export default async function HomePage() {
           Top Colleges in Odisha {currentYear} - Govt, Private &amp; INI Directory
         </h1>
         <p className="mt-3 max-w-3xl text-base text-slate-600">
-          Discover, filter, and compare Odisha&apos;s verified engineering, medical, MBA, MCA, BCA, BSc, and autonomous degree
-          colleges across JoSAA, OJEE, NEET-UG, CAT, and SAMS Odisha admission portals.
+          Discover, filter, and compare Odisha&apos;s verified engineering, medical, law, pharmacy, nursing, MBA, MCA, BCA,
+          and autonomous degree colleges across JoSAA, OJEE, NEET-UG, CLAT, and SAMS Odisha portals.
         </p>
 
         <div className="mt-5 flex flex-wrap gap-2.5">
@@ -57,6 +69,12 @@ export default async function HomePage() {
             className="rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800"
           >
             Browse All {colleges.length} Colleges
+          </Link>
+          <Link
+            href="/top-10-colleges-in-odisha/"
+            className="rounded-lg border border-blue-200 bg-blue-50 px-4 py-2 text-sm font-semibold text-blue-800 hover:bg-blue-100"
+          >
+            Top 10 Colleges {currentYear}
           </Link>
           <Link
             href="/government-colleges-odisha/"
@@ -70,6 +88,25 @@ export default async function HomePage() {
           >
             Private &amp; Deemed
           </Link>
+        </div>
+      </section>
+
+      <section aria-label="Counselling and scholarship pillar guides">
+        <h2 className="mb-3 text-xl font-bold text-slate-900">
+          Counselling, Cutoff &amp; Scholarship Pillar Guides ({currentYear})
+        </h2>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {pillarGuides.map((guide) => (
+            <Link
+              key={guide.slug}
+              href={`/${guide.slug}/`}
+              className="rounded-xl border border-indigo-200 bg-white p-4 shadow-xs transition hover:border-indigo-400"
+            >
+              <div className="text-xs font-semibold uppercase text-indigo-700">{guide.badgeLabel}</div>
+              <div className="mt-1 font-bold text-slate-900">{guide.h1}</div>
+              <div className="mt-1 text-xs text-slate-500">Keyword: {guide.primaryKeyword}</div>
+            </Link>
+          ))}
         </div>
       </section>
 
@@ -89,17 +126,84 @@ export default async function HomePage() {
         </div>
       </section>
 
+      <section aria-label="Course-wise directories">
+        <h2 className="mb-3 text-xl font-bold text-slate-900">Course-Wise Odisha Directories</h2>
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
+          {courseWisePages.map((cw) => (
+            <Link
+              key={cw.slug}
+              href={`/${cw.slug}/`}
+              className="rounded-xl border border-slate-200 bg-white p-3.5 shadow-xs transition hover:border-blue-400"
+            >
+              <div className="font-bold text-slate-900">{cw.label.replace(' Colleges in Odisha', '')}</div>
+              <div className="mt-1 text-xs text-blue-700">Explore {cw.rankedRefs.length} colleges &rarr;</div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section aria-label="Top college pillar rankings">
+        <h2 className="mb-3 text-xl font-bold text-slate-900">Top College Lists &amp; Specialized Rankings</h2>
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+          {topLists.map((list) => (
+            <Link
+              key={list.slug}
+              href={`/${list.slug}/`}
+              className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-900 shadow-xs hover:border-blue-400 hover:text-blue-700"
+            >
+              <span>{list.label}</span>
+              <span className="text-blue-700">&rarr;</span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section aria-label="Head-to-head college comparisons">
+        <h2 className="mb-3 text-xl font-bold text-slate-900">Head-to-Head College Comparisons</h2>
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+          {comparisonPages.map((cmp) => (
+            <Link
+              key={cmp.slug}
+              href={cmp.fullSlug}
+              className="rounded-xl border border-slate-200 bg-white p-3.5 shadow-xs transition hover:border-blue-400"
+            >
+              <div className="text-sm font-bold text-blue-700">
+                {cmp.primaryKeyword.replace(/\b\w/g, (ch) => ch.toUpperCase())}
+              </div>
+              <div className="mt-1 text-xs text-slate-500">
+                {cmp.comparisonAxes.slice(0, 2).join(' · ')}
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
       <section aria-label="Browse by Odisha city">
         <h2 className="mb-3 text-xl font-bold text-slate-900">Major Education Hubs in Odisha</h2>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
           {cityHubs.map((hub) => (
             <Link
               key={hub.slug}
               href={`/${hub.slug}/`}
-              className="rounded-xl border border-slate-200 bg-white p-4 text-center shadow-xs transition hover:border-blue-400"
+              className="rounded-xl border border-slate-200 bg-white p-3.5 text-center shadow-xs transition hover:border-blue-400"
             >
-              <div className="font-bold text-slate-900">{hub.shortLabel}</div>
+              <div className="font-bold text-slate-900">{hub.label.replace('Colleges in ', '')}</div>
               <div className="mt-1 text-xs text-blue-700">Explore &rarr;</div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section aria-label="Focused and long-tail Odisha college directories">
+        <h2 className="mb-3 text-xl font-bold text-slate-900">Focused Entrance, Low-Fee &amp; City Stream Directories</h2>
+        <div className="flex flex-wrap gap-2">
+          {longtailAndFocused.map((item) => (
+            <Link
+              key={item.slug}
+              href={`/${item.slug}/`}
+              className="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-800 shadow-2xs hover:border-blue-400 hover:text-blue-700"
+            >
+              {item.label}
             </Link>
           ))}
         </div>

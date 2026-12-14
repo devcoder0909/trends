@@ -2,11 +2,20 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getCompactColleges, getPublishedColleges } from '@/lib/data/colleges';
-import { getHubBySlug, HUB_DEFINITIONS } from '@/lib/seo/hubs';
-import { buildCanonical, buildNextMetadata } from '@/lib/seo/meta';
+import {
+  getComparisonPages,
+  getFlatPageBySlug,
+  getUnifiedFlatPages,
+} from '@/lib/seo/pillars';
+import { buildCanonical, buildNextMetadata, SITE_NAME, SITE_URL } from '@/lib/seo/meta';
 import { getSeoYear } from '@/lib/seo/year';
-import { buildBreadcrumbSchema, buildDirectoryItemListSchema, buildFaqSchema, type FaqItem } from '@/lib/schema/jsonld';
-import { SITE_URL } from '@/lib/seo/meta';
+import {
+  buildArticleSchema,
+  buildBreadcrumbSchema,
+  buildDirectoryItemListSchema,
+  buildFaqSchema,
+  type FaqItem,
+} from '@/lib/schema/jsonld';
 import { JsonLd } from '@/components/JsonLd';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { DirectoryClient } from '@/components/DirectoryClient';
@@ -14,7 +23,8 @@ import { DirectoryClient } from '@/components/DirectoryClient';
 export const dynamicParams = false;
 
 export async function generateStaticParams() {
-  return HUB_DEFINITIONS.map((hub) => ({ hub: hub.slug }));
+  const pages = await getUnifiedFlatPages();
+  return pages.map((page) => ({ hub: page.slug }));
 }
 
 export async function generateMetadata({
@@ -22,29 +32,22 @@ export async function generateMetadata({
 }: {
   params: Promise<{ hub: string }>;
 }): Promise<Metadata> {
-  const { hub: hubSlug } = await params;
-  const hub = getHubBySlug(hubSlug);
-  if (!hub) return {};
-
-  const { currentYear, academicSession } = getSeoYear();
-
-  const titleCandidates =
-    hub.kind === 'city'
-      ? [
-          `${hub.h1Prefix} ${currentYear} - Govt & Private`,
-          `Best ${hub.shortLabel} ${currentYear} - Fees & Cutoffs`,
-        ]
-      : [
-          `${hub.h1Prefix} ${currentYear} - Govt & Private`,
-          `Top ${hub.shortLabel} Odisha ${currentYear} - Govt & Private`,
-          `Top ${hub.shortLabel} Odisha ${currentYear}`,
-        ];
+  const { hub: slug } = await params;
+  const page = await getFlatPageBySlug(slug);
+  if (!page) return {};
 
   return buildNextMetadata({
-    titleCandidates,
-    description: `Explore top government and private ${hub.descriptionTopic} for ${academicSession}. Compare NIRF rankings, total fees, placements, and entrance exams.`,
-    pathname: `/${hub.slug}/`,
+    titleCandidates: page.titleCandidates,
+    description: page.description,
+    pathname: `/${page.slug}/`,
+    type: page.includeArticleSchema ? 'article' : 'website',
   });
+}
+
+function formatFactLabel(key: string): string {
+  return key
+    .replace(/_/g, ' ')
+    .replace(/\b\w/g, (ch) => ch.toUpperCase());
 }
 
 export default async function HubDirectoryPage({
@@ -52,51 +55,100 @@ export default async function HubDirectoryPage({
 }: {
   params: Promise<{ hub: string }>;
 }) {
-  const { hub: hubSlug } = await params;
-  const hub = getHubBySlug(hubSlug);
-  if (!hub) notFound();
+  const { hub: slug } = await params;
+  const page = await getFlatPageBySlug(slug);
+  if (!page) notFound();
 
-  const [allRecords, allCompact] = await Promise.all([getPublishedColleges(), getCompactColleges()]);
-  const matchingRecords = allRecords.filter(hub.filterFn);
-  const matchingSlugs = new Set(matchingRecords.map((r) => r.slug));
-  const matchingCompact = allCompact.filter((c) => matchingSlugs.has(c.slug));
+  const [allRecords, allCompact, allUnified, allComparisons] = await Promise.all([
+    getPublishedColleges(),
+    getCompactColleges(),
+    getUnifiedFlatPages(),
+    getComparisonPages(),
+  ]);
 
-  const govtCount = matchingCompact.filter((c) => c.ownership === 'Government' || c.ownership === 'Government-Aided').length;
-  const pvtCount = matchingCompact.filter((c) => c.ownership === 'Private').length;
+  const recordMap = new Map(allRecords.map((r) => [r.slug, r]));
+  const compactMap = new Map(allCompact.map((c) => [c.slug, c]));
+  const unifiedByPath = new Map(allUnified.map((p) => [`/${p.slug}/`, p]));
 
-  const { currentYear, academicSession, lastUpdatedDisplay } = getSeoYear();
-  const canonical = buildCanonical(`/${hub.slug}/`);
+  const rankBySlug = new Map<string, number>();
+  const orderedRecords = [];
+
+  for (const ref of page.rankedRefs) {
+    const rec = recordMap.get(ref.slug);
+    if (rec && !rankBySlug.has(rec.slug)) {
+      rankBySlug.set(rec.slug, ref.rank);
+      orderedRecords.push(rec);
+    }
+  }
+
+  if (page.hubDefinition) {
+    for (const rec of allRecords) {
+      if (!rankBySlug.has(rec.slug) && page.hubDefinition.filterFn(rec)) {
+        orderedRecords.push(rec);
+      }
+    }
+  }
+
+  const orderedCompact = orderedRecords
+    .map((r) => compactMap.get(r.slug))
+    .filter((c): c is NonNullable<typeof c> => Boolean(c));
+
+  const govtCount = orderedCompact.filter(
+    (c) => c.ownership === 'Government' || c.ownership === 'Government-Aided',
+  ).length;
+  const pvtCount = orderedCompact.filter((c) => c.ownership === 'Private').length;
+
+  const { currentYear, academicSession, lastUpdatedDisplay, lastUpdatedIso } = getSeoYear();
+  const canonical = buildCanonical(`/${page.slug}/`);
 
   const breadcrumbs = [
     { name: 'Home', url: buildCanonical('/') },
-    { name: hub.label, url: canonical },
+    { name: page.label, url: canonical },
   ];
+
+  const hasRankedOrder = page.rankedRefs.length > 0;
 
   const faqs: FaqItem[] = [
     {
-      question: `How many verified ${hub.shortLabel.toLowerCase()} are listed for ${academicSession}?`,
-      answer: `This directory covers ${matchingCompact.length} verified ${hub.descriptionTopic}, including ${govtCount} Government/Public institutions and ${pvtCount} Private or Deemed institutions.`,
+      question: `How many verified institutions are covered on this ${page.label} page (${academicSession})?`,
+      answer: `This ${page.label} directory lists ${orderedCompact.length} verified institutions in Odisha (${govtCount} Government/Public and ${pvtCount} Private/Deemed), ordered by curated relevance and official credentials.`,
     },
     {
-      question: `Which entrance exams apply to ${hub.label.toLowerCase()} in ${currentYear}?`,
-      answer: `Admissions typically consider ${hub.defaultExams.join(', ')} depending on institution ownership and degree program. Confirm official counseling schedules on JoSAA, OJEE, MCC, or SAMS Odisha.`,
+      question: `Which entrance exams or counseling portals apply to ${page.label} in ${currentYear}?`,
+      answer: `Admissions across these institutions commonly involve ${page.defaultExams.join(', ')}. Candidates should confirm live round dates and seat matrices on official exam and counseling portals.`,
     },
   ];
 
-  const schemas = [
+  const schemas: Record<string, unknown>[] = [
     buildBreadcrumbSchema(breadcrumbs),
-    buildDirectoryItemListSchema(`${hub.h1Prefix} ${currentYear}`, canonical, matchingRecords, SITE_URL),
+    buildDirectoryItemListSchema(page.h1, canonical, orderedRecords, SITE_URL),
     buildFaqSchema(faqs),
   ];
 
-  const relatedHubs = hub.relatedHubSlugs
-    .map((slug) => getHubBySlug(slug))
-    .filter((x): x is NonNullable<typeof x> => Boolean(x));
+  if (page.includeArticleSchema) {
+    schemas.push(
+      buildArticleSchema({
+        headline: page.h1,
+        description: page.description,
+        canonicalUrl: canonical,
+        dateModified: lastUpdatedIso,
+        publisherName: SITE_NAME,
+        siteUrl: SITE_URL,
+      }),
+    );
+  }
 
-  const lockedCity =
-    hub.kind === 'city'
-      ? hub.slug.replace('colleges-', '').replace(/^[a-z]/, (c) => c.toUpperCase())
-      : undefined;
+  const pageCollegeSlugs = new Set(orderedCompact.map((c) => c.slug));
+  const relatedComparisons = allComparisons
+    .filter((cmp) => cmp.parentPillar === `/${page.slug}/` || cmp.collegeSlugs.some((s) => pageCollegeSlugs.has(s)))
+    .slice(0, 4);
+
+  const relatedPages = page.spokeLinks
+    .map((spokePath) => unifiedByPath.get(spokePath))
+    .filter((p): p is NonNullable<typeof p> => Boolean(p))
+    .filter((p) => p.slug !== page.slug);
+
+  const factEntries = page.keyGroundedFacts ? Object.entries(page.keyGroundedFacts) : [];
 
   return (
     <div className="space-y-7">
@@ -105,8 +157,11 @@ export default async function HubDirectoryPage({
 
       <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
         <div className="mb-3 flex flex-wrap gap-2 text-xs font-semibold">
+          <span className="rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-indigo-800">
+            {page.badgeLabel}
+          </span>
           <span className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-emerald-800">
-            {matchingCompact.length} Verified Colleges
+            {orderedCompact.length} Verified Colleges
           </span>
           <span className="rounded-full border border-slate-200 bg-slate-100 px-3 py-1 text-slate-700">
             Govt: {govtCount} · Private/Deemed: {pvtCount}
@@ -117,18 +172,70 @@ export default async function HubDirectoryPage({
         </div>
 
         <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
-          {hub.h1Prefix} {currentYear} - Govt &amp; Private
+          {page.h1}
         </h1>
-        <p className="mt-2 max-w-3xl text-sm text-slate-600 sm:text-base">
-          Compare verified {hub.descriptionTopic} for {academicSession}. Review NIRF rankings, NAAC grades,
-          accepted entrance exams ({hub.defaultExams.join(', ')}), and official institutional websites.
-        </p>
+        <p className="mt-2 max-w-3xl text-sm text-slate-600 sm:text-base">{page.description}</p>
+
+        {page.defaultExams.length > 0 && (
+          <div className="mt-4 flex flex-wrap items-center gap-1.5 text-xs">
+            <span className="font-semibold text-slate-700">Accepted Exams / Portals:</span>
+            {page.defaultExams.map((exam) => (
+              <span
+                key={exam}
+                className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 font-medium text-slate-700"
+              >
+                {exam}
+              </span>
+            ))}
+          </div>
+        )}
       </section>
 
-      <section aria-label="Structured comparison table" className="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-xs">
+      {factEntries.length > 0 && (
+        <section
+          aria-label="Verified counselling and policy facts"
+          className="rounded-2xl border border-blue-200 bg-blue-50/50 p-5 shadow-xs"
+        >
+          <h2 className="mb-3 text-lg font-bold text-slate-900">
+            Official Norms, Seat Matrix &amp; Key Verified Facts ({currentYear})
+          </h2>
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
+            {factEntries.map(([key, value]) => {
+              const isUrl = typeof value === 'string' && /^https?:\/\//i.test(value.trim());
+              return (
+                <div key={key} className="rounded-xl border border-blue-100 bg-white p-3.5 shadow-2xs">
+                  <div className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                    {formatFactLabel(key)}
+                  </div>
+                  <div className="mt-1 text-sm font-medium text-slate-900">
+                    {isUrl ? (
+                      <a
+                        href={value.trim()}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="break-all text-blue-700 underline hover:text-blue-900"
+                      >
+                        {value.trim()}
+                      </a>
+                    ) : (
+                      value
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      <section
+        aria-label="Structured comparison table"
+        className="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-xs"
+      >
         <table className="w-full border-collapse text-left text-sm">
           <thead className="bg-slate-50 text-xs font-semibold uppercase text-slate-600">
             <tr className="border-b border-slate-200">
+              {hasRankedOrder && <th className="p-3">Rank</th>}
               <th className="p-3">College</th>
               <th className="p-3">City</th>
               <th className="p-3">Ownership</th>
@@ -138,44 +245,74 @@ export default async function HubDirectoryPage({
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-200">
-            {matchingCompact.map((c) => (
-              <tr key={c.slug} className="hover:bg-slate-50">
-                <td className="p-3 font-semibold text-slate-900">
-                  <Link href={`/colleges/${c.slug}/`} className="text-blue-700 hover:underline">
-                    {c.shortName}
-                  </Link>
-                </td>
-                <td className="p-3 text-slate-700">{c.cityName}</td>
-                <td className="p-3 text-slate-700">{c.ownership}</td>
-                <td className="p-3 text-slate-700">
-                  {[c.nirfSummary, c.naacGrade ? `NAAC ${c.naacGrade}` : null].filter(Boolean).join(' · ') || '—'}
-                </td>
-                <td className="p-3 text-slate-700">{c.exams.slice(0, 3).join(', ') || '—'}</td>
-                <td className="p-3">
-                  {c.officialWebsite ? (
-                    <a
-                      href={c.officialWebsite}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-blue-700 hover:underline"
-                    >
-                      {new URL(c.officialWebsite).hostname}
-                    </a>
-                  ) : (
-                    '—'
+            {orderedCompact.map((c) => {
+              const rank = rankBySlug.get(c.slug);
+              return (
+                <tr key={c.slug} className="hover:bg-slate-50">
+                  {hasRankedOrder && (
+                    <td className="p-3 font-bold text-slate-700">
+                      {rank ? `#${rank}` : '—'}
+                    </td>
                   )}
-                </td>
-              </tr>
-            ))}
+                  <td className="p-3 font-semibold text-slate-900">
+                    <Link href={`/colleges/${c.slug}/`} className="text-blue-700 hover:underline">
+                      {c.shortName}
+                    </Link>
+                  </td>
+                  <td className="p-3 text-slate-700">{c.cityName}</td>
+                  <td className="p-3 text-slate-700">{c.ownership}</td>
+                  <td className="p-3 text-slate-700">
+                    {[c.nirfSummary, c.naacGrade ? `NAAC ${c.naacGrade}` : null]
+                      .filter(Boolean)
+                      .join(' · ') || '—'}
+                  </td>
+                  <td className="p-3 text-slate-700">{c.exams.slice(0, 3).join(', ') || '—'}</td>
+                  <td className="p-3">
+                    {c.officialWebsite ? (
+                      <a
+                        href={c.officialWebsite}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-blue-700 hover:underline"
+                      >
+                        {new URL(c.officialWebsite).hostname}
+                      </a>
+                    ) : (
+                      '—'
+                    )}
+                  </td>
+                </tr>
+              );
+            })}
           </tbody>
         </table>
       </section>
 
       <DirectoryClient
-        colleges={matchingCompact}
-        lockCity={lockedCity}
-        heading={`Filter ${hub.label}`}
+        colleges={orderedCompact}
+        lockCity={page.lockedCity}
+        heading={`Filter ${page.label}`}
       />
+
+      {relatedComparisons.length > 0 && (
+        <section aria-label="Head-to-head college comparisons">
+          <h2 className="mb-3 text-lg font-bold text-slate-900">
+            Head-to-Head College Comparisons ({currentYear})
+          </h2>
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            {relatedComparisons.map((cmp) => (
+              <Link
+                key={cmp.slug}
+                href={cmp.fullSlug}
+                className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-blue-700 shadow-2xs hover:border-blue-400"
+              >
+                <span>{cmp.primaryKeyword.replace(/\b\w/g, (ch) => ch.toUpperCase())}</span>
+                <span>&rarr;</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section aria-label="Frequently Asked Questions" className="space-y-3">
         <h2 className="text-xl font-bold text-slate-900">Frequently Asked Questions ({currentYear})</h2>
@@ -189,17 +326,17 @@ export default async function HubDirectoryPage({
         </div>
       </section>
 
-      {relatedHubs.length > 0 && (
+      {relatedPages.length > 0 && (
         <section aria-label="Related Odisha directories">
-          <h2 className="mb-3 text-lg font-bold text-slate-900">Explore Related Odisha Directories</h2>
+          <h2 className="mb-3 text-lg font-bold text-slate-900">Explore Related Odisha Directories &amp; Guides</h2>
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 md:grid-cols-3">
-            {relatedHubs.map((rh) => (
+            {relatedPages.map((rp) => (
               <Link
-                key={rh.slug}
-                href={`/${rh.slug}/`}
+                key={rp.slug}
+                href={`/${rp.slug}/`}
                 className="flex items-center justify-between rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-blue-700 hover:border-blue-400"
               >
-                <span>{rh.label}</span>
+                <span>{rp.label}</span>
                 <span>&rarr;</span>
               </Link>
             ))}

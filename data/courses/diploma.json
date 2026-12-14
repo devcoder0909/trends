@@ -1,0 +1,15 @@
+{
+  "slug": "diploma",
+  "name": "Diploma in Engineering (Polytechnic)",
+  "shortName": "Polytechnic / Diploma",
+  "level": "Diploma",
+  "stream": "Engineering & Technology",
+  "categorySlug": "diploma",
+  "typicalDurationYears": 3,
+  "overview": "Three-year AICTE-approved and SCTE&VT-affiliated technical diploma programs across Civil, Mechanical, Electrical, Electronics, and Computer Science streams.",
+  "typicalEligibility": "10th pass (HSC) for regular 3-year entry or 10+2 Science / ITI for lateral entry through SAMS Odisha centralized counseling.",
+  "commonEntranceExams": ["SAMS Odisha Diploma"],
+  "careerPathways": ["Junior Engineer", "BTech Lateral Entry via OJEE", "Manufacturing & PSU Technician"],
+  "published": true,
+  "lastUpdated": "2026-12-14"
+}

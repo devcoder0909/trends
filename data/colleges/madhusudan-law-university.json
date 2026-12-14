@@ -1,0 +1,215 @@
+{
+  "id": "od-cuttack-madhusudan-law-university",
+  "aisheCode": null,
+  "slug": "madhusudan-law-university",
+  "name": "Madhusudan Law University, Cuttack",
+  "shortName": "MLU Cuttack",
+  "establishedYear": 2021,
+  "description": "Madhusudan Law University, Cuttack was established on April 28, 2021 by the Government of Odisha by upgrading the historic Madhusudan Law College. It functions as a public State Law University offering 5-Year Integrated B.A. LL.B (Hons.), 3-Year LL.B, and LL.M programs.",
+  "highlights": [
+    "Public State Law University established by the Government of Odisha in 2021",
+    "Upgraded from the historic Madhusudan Law College in Cuttack",
+    "Offers 5-Year Integrated BA LLB (H), 3-Year LLB, and LLM programs"
+  ],
+  "state": "odisha",
+  "stateName": "Odisha",
+  "city": "cuttack",
+  "cityName": "Cuttack",
+  "district": "Cuttack",
+  "address": "Station Bazar, Cuttack, Odisha",
+  "pincode": null,
+  "institutionType": "State Law University",
+  "ownership": "Government",
+  "officialWebsite": "https://mlu.ac.in",
+  "officialWebsiteUnavailableReason": null,
+  "affiliation": [
+    {
+      "universityName": "Madhusudan Law University (State Public University)",
+      "affiliationType": "State Public Law University",
+      "sourceUrl": "https://mlu.ac.in",
+      "sourceOrganization": "Madhusudan Law University",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "approvals": [
+    {
+      "body": "UGC / Bar Council of India (BCI)",
+      "status": "State Law University",
+      "sourceUrl": "https://mlu.ac.in",
+      "sourceOrganization": "Madhusudan Law University",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "accreditations": [],
+  "categorySlugs": ["law", "general-degree"],
+  "courses": [
+    {
+      "courseSlug": "law",
+      "courseName": "5-Year Integrated B.A. LL.B (H) / 3-Year LL.B / LL.M",
+      "degree": "BA LLB / LLB / LLM",
+      "stream": "Law & Legal Studies",
+      "categorySlugs": ["law"],
+      "durationYears": 5,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "10+2 pass for 5-year BA LLB (H); graduation for 3-year LLB via MLU Entrance Test or CLAT norms",
+        "sourceUrl": "https://mlu.ac.in",
+        "sourceOrganization": "Madhusudan Law University",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2025-26",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": ["MLU Entrance Test", "CLAT"]
+    }
+  ],
+  "facilities": {
+    "value": ["University Law Library", "Moot Court", "Academic Campus"],
+    "sourceUrl": "https://mlu.ac.in",
+    "sourceOrganization": "Madhusudan Law University",
+    "sourceType": "official_college",
+    "verifiedAt": "2026-12-14",
+    "academicYear": "2025-26",
+    "verificationStatus": "verified"
+  },
+  "admission": {
+    "admissionAuthority": {
+      "value": "Madhusudan Law University, Cuttack",
+      "sourceUrl": "https://mlu.ac.in",
+      "sourceOrganization": "Madhusudan Law University",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
+    },
+    "acceptedExams": {
+      "value": ["MLU Entrance Test", "CLAT"],
+      "sourceUrl": "https://mlu.ac.in",
+      "sourceOrganization": "Madhusudan Law University",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
+    },
+    "applicationWindow": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "selectionProcess": {
+      "value": "University entrance test and merit selection per MLU Cuttack notifications.",
+      "sourceUrl": "https://mlu.ac.in",
+      "sourceOrganization": "Madhusudan Law University",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
+    },
+    "officialAdmissionUrl": "https://mlu.ac.in"
+  },
+  "fees": {
+    "currency": "INR",
+    "tuitionRangeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "hostelFeeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "feeNotes": "Government state law university course fees are published on mlu.ac.in."
+  },
+  "placements": {
+    "medianSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "highestSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "placementRatePercent": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "reportingNote": "Refer to mlu.ac.in for official placement & alumni disclosures."
+  },
+  "rankings": [],
+  "sourceRecords": [
+    {
+      "sourceId": "official-college",
+      "sourceName": "Madhusudan Law University Official Website",
+      "sourceOrganization": "Madhusudan Law University",
+      "sourceType": "official_college",
+      "sourceUrl": "https://mlu.ac.in",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "fieldsCovered": ["identity", "courses", "admissions"]
+    }
+  ],
+  "dataStatus": "published",
+  "lastVerified": "2026-12-14",
+  "lastSubstantiveUpdate": "2026-12-14",
+  "published": true,
+  "indexable": true
+}

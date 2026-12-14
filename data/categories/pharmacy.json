@@ -1,0 +1,13 @@
+{
+  "slug": "pharmacy",
+  "name": "Pharmacy Colleges",
+  "shortLabel": "Pharmacy (B.Pharm)",
+  "stream": "Pharmacy & Pharmaceutical Sciences",
+  "degreeLevel": "Multi-level",
+  "routePattern": "state-only",
+  "enabledCitySlugs": [],
+  "overview": "PCI-approved government university departments and private pharmacy institutes in Odisha offering B.Pharm, D.Pharm, and M.Pharm through OJEE and GPAT.",
+  "typicalEntranceExams": ["OJEE", "GPAT", "SAAT"],
+  "published": true,
+  "lastUpdated": "2026-12-14"
+}

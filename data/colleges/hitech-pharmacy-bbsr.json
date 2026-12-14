@@ -1,0 +1,215 @@
+{
+  "id": "od-bhubaneswar-hitech-pharmacy-bbsr",
+  "aisheCode": null,
+  "slug": "hitech-pharmacy-bbsr",
+  "name": "Hi-Tech College of Pharmacy, Bhubaneswar",
+  "shortName": "Hi-Tech Pharmacy BBSR",
+  "establishedYear": null,
+  "description": "Hi-Tech College of Pharmacy, Bhubaneswar is a private pharmaceutical sciences college in Khordha, Odisha offering B.Pharm, D.Pharm, and B.Pharm (Lateral Entry) programs with admissions conducted through OJEE counseling.",
+  "highlights": [
+    "Offers B.Pharm, D.Pharm, and B.Pharm Lateral Entry programs in Bhubaneswar",
+    "Participates in Odisha Joint Entrance Examination (OJEE) pharmacy counseling",
+    "Approved by the Pharmacy Council of India (PCI)"
+  ],
+  "state": "odisha",
+  "stateName": "Odisha",
+  "city": "bhubaneswar",
+  "cityName": "Bhubaneswar",
+  "district": "Khordha",
+  "address": "Pandara, Rasulgarh, Bhubaneswar, Khordha, Odisha",
+  "pincode": null,
+  "institutionType": "Pharmacy College",
+  "ownership": "Private",
+  "officialWebsite": "https://www.hi-techpharmacy.org",
+  "officialWebsiteUnavailableReason": null,
+  "affiliation": [
+    {
+      "universityName": "Biju Patnaik University of Technology (BPUT), Rourkela",
+      "affiliationType": "Affiliated Pharmacy College",
+      "sourceUrl": "https://www.hi-techpharmacy.org",
+      "sourceOrganization": "Hi-Tech College of Pharmacy",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "approvals": [
+    {
+      "body": "Pharmacy Council of India (PCI)",
+      "status": "Approved Pharmacy Institute",
+      "sourceUrl": "https://www.hi-techpharmacy.org",
+      "sourceOrganization": "Hi-Tech College of Pharmacy",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "accreditations": [],
+  "categorySlugs": ["pharmacy"],
+  "courses": [
+    {
+      "courseSlug": "bpharm",
+      "courseName": "B.Pharm / D.Pharm / B.Pharm (Lateral)",
+      "degree": "B.Pharm",
+      "stream": "Pharmacy & Pharmaceutical Sciences",
+      "categorySlugs": ["pharmacy"],
+      "durationYears": 4,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "10+2 Science (PCB/PCM) for B.Pharm/D.Pharm or D.Pharm for B.Pharm Lateral Entry via OJEE",
+        "sourceUrl": "https://www.hi-techpharmacy.org",
+        "sourceOrganization": "Hi-Tech College of Pharmacy",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2025-26",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": ["OJEE"]
+    }
+  ],
+  "facilities": {
+    "value": ["Pharmacy Laboratories", "Library", "Hostel Facilities"],
+    "sourceUrl": "https://www.hi-techpharmacy.org",
+    "sourceOrganization": "Hi-Tech College of Pharmacy",
+    "sourceType": "official_college",
+    "verifiedAt": "2026-12-14",
+    "academicYear": "2025-26",
+    "verificationStatus": "verified"
+  },
+  "admission": {
+    "admissionAuthority": {
+      "value": "Odisha Joint Entrance Examination (OJEE)",
+      "sourceUrl": "https://ojee.nic.in",
+      "sourceOrganization": "OJEE",
+      "sourceType": "state_authority",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
+    },
+    "acceptedExams": {
+      "value": ["OJEE"],
+      "sourceUrl": "https://www.hi-techpharmacy.org",
+      "sourceOrganization": "Hi-Tech College of Pharmacy",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
+    },
+    "applicationWindow": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "selectionProcess": {
+      "value": "OJEE counseling and state pharmacy admission guidelines.",
+      "sourceUrl": "https://ojee.nic.in",
+      "sourceOrganization": "OJEE",
+      "sourceType": "state_authority",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
+    },
+    "officialAdmissionUrl": "https://www.hi-techpharmacy.org"
+  },
+  "fees": {
+    "currency": "INR",
+    "tuitionRangeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "hostelFeeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "feeNotes": "Annual fee structure is regulated under Odisha technical fee committee norms."
+  },
+  "placements": {
+    "medianSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "highestSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "placementRatePercent": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "reportingNote": "Refer to hi-techpharmacy.org for official placement updates."
+  },
+  "rankings": [],
+  "sourceRecords": [
+    {
+      "sourceId": "official-college",
+      "sourceName": "Hi-Tech College of Pharmacy Official Website",
+      "sourceOrganization": "Hi-Tech College of Pharmacy",
+      "sourceType": "official_college",
+      "sourceUrl": "https://www.hi-techpharmacy.org",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "fieldsCovered": ["identity", "courses", "admissions"]
+    }
+  ],
+  "dataStatus": "published",
+  "lastVerified": "2026-12-14",
+  "lastSubstantiveUpdate": "2026-12-14",
+  "published": true,
+  "indexable": true
+}

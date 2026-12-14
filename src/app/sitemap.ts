@@ -1,16 +1,22 @@
 import type { MetadataRoute } from 'next';
 import { getPublishedColleges, isFlagshipCollege } from '@/lib/data/colleges';
-import { HUB_DEFINITIONS } from '@/lib/seo/hubs';
+import { getComparisonPages, getUnifiedFlatPages } from '@/lib/seo/pillars';
 import { buildCanonical } from '@/lib/seo/meta';
 
 export const dynamic = 'force-static';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const colleges = await getPublishedColleges();
-  const latestCollegeDate = colleges
-    .map((c) => c.lastSubstantiveUpdate)
-    .sort()
-    .pop() ?? '2026-12-14';
+  const [colleges, unifiedPages, comparisonPages] = await Promise.all([
+    getPublishedColleges(),
+    getUnifiedFlatPages(),
+    getComparisonPages(),
+  ]);
+
+  const latestCollegeDate =
+    colleges
+      .map((c) => c.lastSubstantiveUpdate)
+      .sort()
+      .pop() ?? '2026-12-14';
 
   const entries: MetadataRoute.Sitemap = [
     {
@@ -33,12 +39,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
-  for (const hub of HUB_DEFINITIONS) {
+  for (const page of unifiedPages) {
     entries.push({
-      url: buildCanonical(`/${hub.slug}/`),
+      url: buildCanonical(`/${page.slug}/`),
       lastModified: latestCollegeDate,
       changeFrequency: 'weekly',
-      priority: hub.slug === 'colleges-odisha' ? 0.9 : 0.85,
+      priority:
+        page.slug === 'colleges-odisha' || page.kind === 'pillar-guide'
+          ? 0.9
+          : 0.85,
+    });
+  }
+
+  for (const cmp of comparisonPages) {
+    entries.push({
+      url: buildCanonical(cmp.fullSlug),
+      lastModified: latestCollegeDate,
+      changeFrequency: 'monthly',
+      priority: 0.8,
     });
   }
 

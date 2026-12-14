@@ -91,6 +91,26 @@ export async function generateMonitoringReport() {
     '/colleges-berhampur/',
   ]);
 
+  try {
+    const pillarsRaw = await fs.readFile(path.resolve('data/seo/pillars.json'), 'utf8');
+    const pillars = JSON.parse(pillarsRaw);
+    for (const p of [
+      ...(pillars.keywordPages || []),
+      ...(pillars.longtailDirectoryPages || []),
+      ...(pillars.pillarPages || []),
+      ...(pillars.cityMultiStreamHubs || []),
+      ...(pillars.topCollegePillarLists || []),
+      ...(pillars.courseWisePages || []),
+    ]) {
+      indexableUrls.add(`/${p.slug}/`);
+    }
+    for (const cmp of pillars.comparisonPages || []) {
+      indexableUrls.add(cmp.fullSlug);
+    }
+  } catch {
+    // optional if pillars.json absent
+  }
+
   const flagshipSlugs = new Set([
     'iit-bhubaneswar',
     'nit-rourkela',
