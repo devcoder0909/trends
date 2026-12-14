@@ -81,7 +81,7 @@ export function buildDirectoryItemListSchema(
       '@type': 'ListItem',
       position: idx + 1,
       name: col.name,
-      url: `${cleanBase}/college/${col.slug}/`,
+      url: `${cleanBase}/colleges/${col.slug}/`,
     })),
   };
 }

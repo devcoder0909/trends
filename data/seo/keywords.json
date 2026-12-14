@@ -18,10 +18,24 @@
       "searchVolume": null,
       "keywordDifficulty": null,
       "cpcInr": null,
-      "serpCompetitors": ["en.wikipedia.org", "investodisha.gov.in", "shiksha.com", "collegedunia.com"],
-      "serpFeatures": ["Local Pack / Maps", "Structured Tables", "Wikipedia / Knowledge Graph"],
-      "variations": ["top colleges in odisha", "best colleges in odisha", "list of colleges in odisha", "degree colleges in odisha"],
-      "mappedUrl": "/colleges/odisha/"
+      "serpCompetitors": [
+        "en.wikipedia.org",
+        "investodisha.gov.in",
+        "shiksha.com",
+        "collegedunia.com"
+      ],
+      "serpFeatures": [
+        "Local Pack / Maps",
+        "Structured Tables",
+        "Wikipedia / Knowledge Graph"
+      ],
+      "variations": [
+        "top colleges in odisha",
+        "best colleges in odisha",
+        "list of colleges in odisha",
+        "degree colleges in odisha"
+      ],
+      "mappedUrl": "/colleges-odisha/"
     },
     {
       "keyword": "top 10 colleges in odisha",
@@ -33,10 +47,21 @@
       "searchVolume": null,
       "keywordDifficulty": null,
       "cpcInr": null,
-      "serpCompetitors": ["shiksha.com", "collegedunia.com", "careers360.com"],
-      "serpFeatures": ["Structured Tables", "Featured Snippet", "Sitelinks"],
-      "variations": ["top colleges in odisha nirf ranking", "best colleges in odisha 2026"],
-      "mappedUrl": "/colleges/odisha/nirf-ranked/"
+      "serpCompetitors": [
+        "shiksha.com",
+        "collegedunia.com",
+        "careers360.com"
+      ],
+      "serpFeatures": [
+        "Structured Tables",
+        "Featured Snippet",
+        "Sitelinks"
+      ],
+      "variations": [
+        "top colleges in odisha nirf ranking",
+        "best colleges in odisha 2026"
+      ],
+      "mappedUrl": "/colleges-odisha/"
     },
     {
       "keyword": "autonomous colleges in odisha",
@@ -48,10 +73,20 @@
       "searchVolume": null,
       "keywordDifficulty": null,
       "cpcInr": null,
-      "serpCompetitors": ["igod.gov.in", "en.wikipedia.org", "shiksha.com"],
-      "serpFeatures": ["Local Pack / Maps", "Structured Lists"],
-      "variations": ["list of autonomous colleges in odisha", "govt autonomous colleges in odisha"],
-      "mappedUrl": "/colleges/odisha/autonomous/"
+      "serpCompetitors": [
+        "igod.gov.in",
+        "en.wikipedia.org",
+        "shiksha.com"
+      ],
+      "serpFeatures": [
+        "Local Pack / Maps",
+        "Structured Lists"
+      ],
+      "variations": [
+        "list of autonomous colleges in odisha",
+        "govt autonomous colleges in odisha"
+      ],
+      "mappedUrl": "/autonomous-colleges-odisha/"
     },
     {
       "keyword": "private colleges in odisha",
@@ -63,10 +98,20 @@
       "searchVolume": null,
       "keywordDifficulty": null,
       "cpcInr": null,
-      "serpCompetitors": ["shiksha.com", "collegedunia.com", "careers360.com"],
-      "serpFeatures": ["Structured Tables", "FAQ / People Also Ask"],
-      "variations": ["top private colleges in odisha", "best private colleges in odisha"],
-      "mappedUrl": "/colleges/odisha/"
+      "serpCompetitors": [
+        "shiksha.com",
+        "collegedunia.com",
+        "careers360.com"
+      ],
+      "serpFeatures": [
+        "Structured Tables",
+        "FAQ / People Also Ask"
+      ],
+      "variations": [
+        "top private colleges in odisha",
+        "best private colleges in odisha"
+      ],
+      "mappedUrl": "/colleges-odisha/"
     },
     {
       "keyword": "colleges in bhubaneswar",
@@ -78,10 +123,23 @@
       "searchVolume": null,
       "keywordDifficulty": null,
       "cpcInr": null,
-      "serpCompetitors": ["shiksha.com", "en.wikipedia.org", "collegedunia.com", "careers360.com"],
-      "serpFeatures": ["Local Pack / Maps", "Structured Tables", "FAQ / People Also Ask"],
-      "variations": ["best colleges in bhubaneswar", "top colleges in bhubaneswar", "bhubaneswar college list"],
-      "mappedUrl": "/colleges/odisha/bhubaneswar/"
+      "serpCompetitors": [
+        "shiksha.com",
+        "en.wikipedia.org",
+        "collegedunia.com",
+        "careers360.com"
+      ],
+      "serpFeatures": [
+        "Local Pack / Maps",
+        "Structured Tables",
+        "FAQ / People Also Ask"
+      ],
+      "variations": [
+        "best colleges in bhubaneswar",
+        "top colleges in bhubaneswar",
+        "bhubaneswar college list"
+      ],
+      "mappedUrl": "/colleges-bhubaneswar/"
     },
     {
       "keyword": "top 10 colleges in bhubaneswar",
@@ -93,10 +151,20 @@
       "searchVolume": null,
       "keywordDifficulty": null,
       "cpcInr": null,
-      "serpCompetitors": ["shiksha.com", "collegedunia.com", "collegedekho.com"],
-      "serpFeatures": ["Structured Tables", "Sitelinks"],
-      "variations": ["best colleges in bhubaneswar for btech", "top 10 colleges in bhubaneswar with fees"],
-      "mappedUrl": "/colleges/odisha/bhubaneswar/"
+      "serpCompetitors": [
+        "shiksha.com",
+        "collegedunia.com",
+        "collegedekho.com"
+      ],
+      "serpFeatures": [
+        "Structured Tables",
+        "Sitelinks"
+      ],
+      "variations": [
+        "best colleges in bhubaneswar for btech",
+        "top 10 colleges in bhubaneswar with fees"
+      ],
+      "mappedUrl": "/colleges-bhubaneswar/"
     },
     {
       "keyword": "degree colleges in bhubaneswar",
@@ -108,10 +176,20 @@
       "searchVolume": null,
       "keywordDifficulty": null,
       "cpcInr": null,
-      "serpCompetitors": ["shiksha.com", "en.wikipedia.org"],
-      "serpFeatures": ["Local Pack / Maps", "FAQ / People Also Ask"],
-      "variations": ["plus 3 colleges in bhubaneswar", "bsc colleges in bhubaneswar", "bcom colleges in bhubaneswar"],
-      "mappedUrl": "/colleges/odisha/bhubaneswar/"
+      "serpCompetitors": [
+        "shiksha.com",
+        "en.wikipedia.org"
+      ],
+      "serpFeatures": [
+        "Local Pack / Maps",
+        "FAQ / People Also Ask"
+      ],
+      "variations": [
+        "plus 3 colleges in bhubaneswar",
+        "bsc colleges in bhubaneswar",
+        "bcom colleges in bhubaneswar"
+      ],
+      "mappedUrl": "/colleges-bhubaneswar/"
     },
     {
       "keyword": "government colleges in bhubaneswar",
@@ -123,10 +201,20 @@
       "searchVolume": null,
       "keywordDifficulty": null,
       "cpcInr": null,
-      "serpCompetitors": ["shiksha.com", "igod.gov.in"],
-      "serpFeatures": ["Structured Tables", "Local Pack / Maps"],
-      "variations": ["govt degree colleges in bhubaneswar", "bjb college bhubaneswar", "rama devi university"],
-      "mappedUrl": "/colleges/odisha/bhubaneswar/"
+      "serpCompetitors": [
+        "shiksha.com",
+        "igod.gov.in"
+      ],
+      "serpFeatures": [
+        "Structured Tables",
+        "Local Pack / Maps"
+      ],
+      "variations": [
+        "govt degree colleges in bhubaneswar",
+        "bjb college bhubaneswar",
+        "rama devi university"
+      ],
+      "mappedUrl": "/colleges-bhubaneswar/"
     },
     {
       "keyword": "engineering colleges in odisha",
@@ -138,10 +226,23 @@
       "searchVolume": null,
       "keywordDifficulty": null,
       "cpcInr": null,
-      "serpCompetitors": ["collegedunia.com", "shiksha.com", "odishajee.com", "gift.edu.in"],
-      "serpFeatures": ["Local Pack / Maps", "Structured Tables", "Sitelinks"],
-      "variations": ["top engineering colleges in odisha", "best engineering colleges in odisha", "ojee engineering colleges"],
-      "mappedUrl": "/engineering-colleges/odisha/"
+      "serpCompetitors": [
+        "collegedunia.com",
+        "shiksha.com",
+        "odishajee.com",
+        "gift.edu.in"
+      ],
+      "serpFeatures": [
+        "Local Pack / Maps",
+        "Structured Tables",
+        "Sitelinks"
+      ],
+      "variations": [
+        "top engineering colleges in odisha",
+        "best engineering colleges in odisha",
+        "ojee engineering colleges"
+      ],
+      "mappedUrl": "/engineering-colleges-odisha/"
     },
     {
       "keyword": "top 10 engineering colleges in odisha",
@@ -153,10 +254,20 @@
       "searchVolume": null,
       "keywordDifficulty": null,
       "cpcInr": null,
-      "serpCompetitors": ["gift.edu.in", "collegedunia.com", "shiksha.com"],
-      "serpFeatures": ["Structured Tables", "Local Pack / Maps"],
-      "variations": ["top 10 engineering colleges in odisha nirf", "best engineering colleges in bhubaneswar"],
-      "mappedUrl": "/engineering-colleges/odisha/"
+      "serpCompetitors": [
+        "gift.edu.in",
+        "collegedunia.com",
+        "shiksha.com"
+      ],
+      "serpFeatures": [
+        "Structured Tables",
+        "Local Pack / Maps"
+      ],
+      "variations": [
+        "top 10 engineering colleges in odisha nirf",
+        "best engineering colleges in bhubaneswar"
+      ],
+      "mappedUrl": "/engineering-colleges-odisha/"
     },
     {
       "keyword": "government engineering colleges in odisha",
@@ -168,10 +279,20 @@
       "searchVolume": null,
       "keywordDifficulty": null,
       "cpcInr": null,
-      "serpCompetitors": ["collegedunia.com", "shiksha.com", "odishajee.com"],
-      "serpFeatures": ["Structured Tables", "FAQ / People Also Ask"],
-      "variations": ["govt engineering colleges in odisha under ojee", "low fee govt engineering colleges in odisha"],
-      "mappedUrl": "/engineering-colleges/odisha/"
+      "serpCompetitors": [
+        "collegedunia.com",
+        "shiksha.com",
+        "odishajee.com"
+      ],
+      "serpFeatures": [
+        "Structured Tables",
+        "FAQ / People Also Ask"
+      ],
+      "variations": [
+        "govt engineering colleges in odisha under ojee",
+        "low fee govt engineering colleges in odisha"
+      ],
+      "mappedUrl": "/engineering-colleges-odisha/"
     },
     {
       "keyword": "private engineering colleges in odisha",
@@ -183,10 +304,19 @@
       "searchVolume": null,
       "keywordDifficulty": null,
       "cpcInr": null,
-      "serpCompetitors": ["shiksha.com", "collegedunia.com"],
-      "serpFeatures": ["Structured Tables", "Sitelinks"],
-      "variations": ["best private engineering colleges in odisha", "private engineering colleges in bhubaneswar"],
-      "mappedUrl": "/engineering-colleges/odisha/"
+      "serpCompetitors": [
+        "shiksha.com",
+        "collegedunia.com"
+      ],
+      "serpFeatures": [
+        "Structured Tables",
+        "Sitelinks"
+      ],
+      "variations": [
+        "best private engineering colleges in odisha",
+        "private engineering colleges in bhubaneswar"
+      ],
+      "mappedUrl": "/engineering-colleges-odisha/"
     },
     {
       "keyword": "ojee engineering colleges list",
@@ -198,10 +328,19 @@
       "searchVolume": null,
       "keywordDifficulty": null,
       "cpcInr": null,
-      "serpCompetitors": ["odishajee.com", "collegedunia.com"],
-      "serpFeatures": ["PDF Results", "Structured Tables"],
-      "variations": ["ojee participating engineering colleges", "ojee btech seat matrix odisha"],
-      "mappedUrl": "/engineering-colleges/odisha/ojee/"
+      "serpCompetitors": [
+        "odishajee.com",
+        "collegedunia.com"
+      ],
+      "serpFeatures": [
+        "PDF Results",
+        "Structured Tables"
+      ],
+      "variations": [
+        "ojee participating engineering colleges",
+        "ojee btech seat matrix odisha"
+      ],
+      "mappedUrl": "/engineering-colleges-odisha/"
     },
     {
       "keyword": "ojee counselling colleges and cutoffs",
@@ -213,10 +352,19 @@
       "searchVolume": null,
       "keywordDifficulty": null,
       "cpcInr": null,
-      "serpCompetitors": ["odishajee.com", "collegedunia.com"],
-      "serpFeatures": ["Structured Tables", "Organic Links"],
-      "variations": ["ojee rank predictor colleges odisha", "ojee counselling engineering list"],
-      "mappedUrl": "/engineering-colleges/odisha/ojee/"
+      "serpCompetitors": [
+        "odishajee.com",
+        "collegedunia.com"
+      ],
+      "serpFeatures": [
+        "Structured Tables",
+        "Organic Links"
+      ],
+      "variations": [
+        "ojee rank predictor colleges odisha",
+        "ojee counselling engineering list"
+      ],
+      "mappedUrl": "/engineering-colleges-odisha/"
     },
     {
       "keyword": "engineering colleges in cuttack",
@@ -228,10 +376,19 @@
       "searchVolume": null,
       "keywordDifficulty": null,
       "cpcInr": null,
-      "serpCompetitors": ["collegedunia.com", "shiksha.com"],
-      "serpFeatures": ["Structured Tables", "Local Pack / Maps"],
-      "variations": ["btech colleges in cuttack", "best engineering colleges in cuttack"],
-      "mappedUrl": "/engineering-colleges/cuttack/"
+      "serpCompetitors": [
+        "collegedunia.com",
+        "shiksha.com"
+      ],
+      "serpFeatures": [
+        "Structured Tables",
+        "Local Pack / Maps"
+      ],
+      "variations": [
+        "btech colleges in cuttack",
+        "best engineering colleges in cuttack"
+      ],
+      "mappedUrl": "/colleges-cuttack/"
     },
     {
       "keyword": "engineering colleges in rourkela",
@@ -243,10 +400,19 @@
       "searchVolume": null,
       "keywordDifficulty": null,
       "cpcInr": null,
-      "serpCompetitors": ["collegedunia.com", "shiksha.com"],
-      "serpFeatures": ["Structured Tables", "Local Pack / Maps"],
-      "variations": ["btech colleges in rourkela", "top engineering colleges in rourkela"],
-      "mappedUrl": "/engineering-colleges/rourkela/"
+      "serpCompetitors": [
+        "collegedunia.com",
+        "shiksha.com"
+      ],
+      "serpFeatures": [
+        "Structured Tables",
+        "Local Pack / Maps"
+      ],
+      "variations": [
+        "btech colleges in rourkela",
+        "top engineering colleges in rourkela"
+      ],
+      "mappedUrl": "/colleges-rourkela/"
     },
     {
       "keyword": "engineering colleges in sambalpur",
@@ -258,10 +424,19 @@
       "searchVolume": null,
       "keywordDifficulty": null,
       "cpcInr": null,
-      "serpCompetitors": ["collegedunia.com", "shiksha.com"],
-      "serpFeatures": ["Structured Tables", "Local Pack / Maps"],
-      "variations": ["btech colleges in sambalpur", "vssut burla sambalpur"],
-      "mappedUrl": "/engineering-colleges/sambalpur/"
+      "serpCompetitors": [
+        "collegedunia.com",
+        "shiksha.com"
+      ],
+      "serpFeatures": [
+        "Structured Tables",
+        "Local Pack / Maps"
+      ],
+      "variations": [
+        "btech colleges in sambalpur",
+        "vssut burla sambalpur"
+      ],
+      "mappedUrl": "/colleges-sambalpur/"
     },
     {
       "keyword": "engineering colleges in berhampur",
@@ -273,10 +448,19 @@
       "searchVolume": null,
       "keywordDifficulty": null,
       "cpcInr": null,
-      "serpCompetitors": ["collegedunia.com", "shiksha.com"],
-      "serpFeatures": ["Structured Tables", "Local Pack / Maps"],
-      "variations": ["btech colleges in berhampur", "pmec berhampur engineering"],
-      "mappedUrl": "/engineering-colleges/berhampur/"
+      "serpCompetitors": [
+        "collegedunia.com",
+        "shiksha.com"
+      ],
+      "serpFeatures": [
+        "Structured Tables",
+        "Local Pack / Maps"
+      ],
+      "variations": [
+        "btech colleges in berhampur",
+        "pmec berhampur engineering"
+      ],
+      "mappedUrl": "/colleges-berhampur/"
     },
     {
       "keyword": "btech colleges in odisha",
@@ -288,10 +472,22 @@
       "searchVolume": null,
       "keywordDifficulty": null,
       "cpcInr": null,
-      "serpCompetitors": ["shiksha.com", "collegedunia.com", "odishajee.com"],
-      "serpFeatures": ["Local Pack / Maps", "Structured Tables", "FAQ / People Also Ask"],
-      "variations": ["best btech colleges in odisha", "b tech colleges in orissa", "top btech colleges in odisha"],
-      "mappedUrl": "/btech-colleges/odisha/"
+      "serpCompetitors": [
+        "shiksha.com",
+        "collegedunia.com",
+        "odishajee.com"
+      ],
+      "serpFeatures": [
+        "Local Pack / Maps",
+        "Structured Tables",
+        "FAQ / People Also Ask"
+      ],
+      "variations": [
+        "best btech colleges in odisha",
+        "b tech colleges in orissa",
+        "top btech colleges in odisha"
+      ],
+      "mappedUrl": "/btech-colleges-odisha/"
     },
     {
       "keyword": "btech colleges in odisha with low fees",
@@ -303,10 +499,19 @@
       "searchVolume": null,
       "keywordDifficulty": null,
       "cpcInr": null,
-      "serpCompetitors": ["collegedunia.com", "shiksha.com"],
-      "serpFeatures": ["Structured Tables", "FAQ / People Also Ask"],
-      "variations": ["affordable btech colleges in odisha", "low fee engineering colleges in bhubaneswar"],
-      "mappedUrl": "/btech-colleges/odisha/"
+      "serpCompetitors": [
+        "collegedunia.com",
+        "shiksha.com"
+      ],
+      "serpFeatures": [
+        "Structured Tables",
+        "FAQ / People Also Ask"
+      ],
+      "variations": [
+        "affordable btech colleges in odisha",
+        "low fee engineering colleges in bhubaneswar"
+      ],
+      "mappedUrl": "/btech-colleges-odisha/"
     },
     {
       "keyword": "btech colleges in bhubaneswar",
@@ -318,10 +523,20 @@
       "searchVolume": null,
       "keywordDifficulty": null,
       "cpcInr": null,
-      "serpCompetitors": ["shiksha.com", "collegedunia.com", "gift.edu.in"],
-      "serpFeatures": ["Structured Tables", "Local Pack / Maps"],
-      "variations": ["best btech colleges in bhubaneswar", "top btech colleges in bhubaneswar with fees"],
-      "mappedUrl": "/btech-colleges/bhubaneswar/"
+      "serpCompetitors": [
+        "shiksha.com",
+        "collegedunia.com",
+        "gift.edu.in"
+      ],
+      "serpFeatures": [
+        "Structured Tables",
+        "Local Pack / Maps"
+      ],
+      "variations": [
+        "best btech colleges in bhubaneswar",
+        "top btech colleges in bhubaneswar with fees"
+      ],
+      "mappedUrl": "/colleges-bhubaneswar/"
     },
     {
       "keyword": "btech lateral entry colleges in odisha",
@@ -333,10 +548,19 @@
       "searchVolume": null,
       "keywordDifficulty": null,
       "cpcInr": null,
-      "serpCompetitors": ["odishajee.com", "collegedunia.com"],
-      "serpFeatures": ["Organic Links", "Official Portals"],
-      "variations": ["ojee lateral entry btech colleges odisha", "diploma to btech colleges in odisha"],
-      "mappedUrl": "/btech-colleges/odisha/lateral-entry/"
+      "serpCompetitors": [
+        "odishajee.com",
+        "collegedunia.com"
+      ],
+      "serpFeatures": [
+        "Organic Links",
+        "Official Portals"
+      ],
+      "variations": [
+        "ojee lateral entry btech colleges odisha",
+        "diploma to btech colleges in odisha"
+      ],
+      "mappedUrl": "/btech-colleges-odisha/"
     },
     {
       "keyword": "mba colleges in odisha",
@@ -348,10 +572,22 @@
       "searchVolume": null,
       "keywordDifficulty": null,
       "cpcInr": null,
-      "serpCompetitors": ["odishajee.com", "collegedekho.com", "careers360.com"],
-      "serpFeatures": ["Structured Tables", "Sitelinks", "Organic Lists"],
-      "variations": ["top mba colleges in odisha", "best mba colleges in odisha", "mba colleges in bhubaneswar"],
-      "mappedUrl": "/mba-colleges/odisha/"
+      "serpCompetitors": [
+        "odishajee.com",
+        "collegedekho.com",
+        "careers360.com"
+      ],
+      "serpFeatures": [
+        "Structured Tables",
+        "Sitelinks",
+        "Organic Lists"
+      ],
+      "variations": [
+        "top mba colleges in odisha",
+        "best mba colleges in odisha",
+        "mba colleges in bhubaneswar"
+      ],
+      "mappedUrl": "/mba-colleges-odisha/"
     },
     {
       "keyword": "top mba colleges in odisha",
@@ -363,10 +599,20 @@
       "searchVolume": null,
       "keywordDifficulty": null,
       "cpcInr": null,
-      "serpCompetitors": ["careers360.com", "collegedekho.com", "shiksha.com"],
-      "serpFeatures": ["Structured Tables", "Sitelinks"],
-      "variations": ["top 10 mba colleges in odisha", "nirf ranked mba colleges in odisha"],
-      "mappedUrl": "/mba-colleges/odisha/"
+      "serpCompetitors": [
+        "careers360.com",
+        "collegedekho.com",
+        "shiksha.com"
+      ],
+      "serpFeatures": [
+        "Structured Tables",
+        "Sitelinks"
+      ],
+      "variations": [
+        "top 10 mba colleges in odisha",
+        "nirf ranked mba colleges in odisha"
+      ],
+      "mappedUrl": "/mba-colleges-odisha/"
     },
     {
       "keyword": "mba colleges in odisha with low fees",
@@ -378,10 +624,19 @@
       "searchVolume": null,
       "keywordDifficulty": null,
       "cpcInr": null,
-      "serpCompetitors": ["careers360.com", "collegedekho.com"],
-      "serpFeatures": ["Structured Tables", "Organic Links"],
-      "variations": ["govt mba colleges in odisha fees", "affordable mba colleges in bhubaneswar"],
-      "mappedUrl": "/mba-colleges/odisha/"
+      "serpCompetitors": [
+        "careers360.com",
+        "collegedekho.com"
+      ],
+      "serpFeatures": [
+        "Structured Tables",
+        "Organic Links"
+      ],
+      "variations": [
+        "govt mba colleges in odisha fees",
+        "affordable mba colleges in bhubaneswar"
+      ],
+      "mappedUrl": "/mba-colleges-odisha/"
     },
     {
       "keyword": "mba colleges in bhubaneswar",
@@ -393,10 +648,19 @@
       "searchVolume": null,
       "keywordDifficulty": null,
       "cpcInr": null,
-      "serpCompetitors": ["shiksha.com", "careers360.com"],
-      "serpFeatures": ["Structured Tables", "Local Pack / Maps"],
-      "variations": ["top mba colleges in bhubaneswar", "ximb bhubaneswar mba"],
-      "mappedUrl": "/mba-colleges/bhubaneswar/"
+      "serpCompetitors": [
+        "shiksha.com",
+        "careers360.com"
+      ],
+      "serpFeatures": [
+        "Structured Tables",
+        "Local Pack / Maps"
+      ],
+      "variations": [
+        "top mba colleges in bhubaneswar",
+        "ximb bhubaneswar mba"
+      ],
+      "mappedUrl": "/colleges-bhubaneswar/"
     },
     {
       "keyword": "mba colleges in odisha accepting ojee",
@@ -408,10 +672,19 @@
       "searchVolume": null,
       "keywordDifficulty": null,
       "cpcInr": null,
-      "serpCompetitors": ["odishajee.com", "careers360.com"],
-      "serpFeatures": ["Organic Directory Lists", "Tables"],
-      "variations": ["ojee mba college list odisha", "mba colleges in odisha without cat"],
-      "mappedUrl": "/mba-colleges/odisha/ojee/"
+      "serpCompetitors": [
+        "odishajee.com",
+        "careers360.com"
+      ],
+      "serpFeatures": [
+        "Organic Directory Lists",
+        "Tables"
+      ],
+      "variations": [
+        "ojee mba college list odisha",
+        "mba colleges in odisha without cat"
+      ],
+      "mappedUrl": "/mba-colleges-odisha/"
     },
     {
       "keyword": "universities in odisha",
@@ -423,10 +696,22 @@
       "searchVolume": null,
       "keywordDifficulty": null,
       "cpcInr": null,
-      "serpCompetitors": ["en.wikipedia.org", "unithink.in", "igod.gov.in"],
-      "serpFeatures": ["Structured Tables", "Local Pack / Maps", "Wikipedia / Knowledge Graph"],
-      "variations": ["list of universities in odisha", "ugc approved universities in odisha", "top universities in odisha"],
-      "mappedUrl": "/universities/odisha/"
+      "serpCompetitors": [
+        "en.wikipedia.org",
+        "unithink.in",
+        "igod.gov.in"
+      ],
+      "serpFeatures": [
+        "Structured Tables",
+        "Local Pack / Maps",
+        "Wikipedia / Knowledge Graph"
+      ],
+      "variations": [
+        "list of universities in odisha",
+        "ugc approved universities in odisha",
+        "top universities in odisha"
+      ],
+      "mappedUrl": "/universities-odisha/"
     },
     {
       "keyword": "state universities in odisha",
@@ -438,10 +723,19 @@
       "searchVolume": null,
       "keywordDifficulty": null,
       "cpcInr": null,
-      "serpCompetitors": ["en.wikipedia.org", "unithink.in"],
-      "serpFeatures": ["Structured Tables", "Organic Lists"],
-      "variations": ["government universities in odisha", "public universities in odisha"],
-      "mappedUrl": "/universities/odisha/"
+      "serpCompetitors": [
+        "en.wikipedia.org",
+        "unithink.in"
+      ],
+      "serpFeatures": [
+        "Structured Tables",
+        "Organic Lists"
+      ],
+      "variations": [
+        "government universities in odisha",
+        "public universities in odisha"
+      ],
+      "mappedUrl": "/universities-odisha/"
     },
     {
       "keyword": "private universities in odisha",
@@ -453,10 +747,19 @@
       "searchVolume": null,
       "keywordDifficulty": null,
       "cpcInr": null,
-      "serpCompetitors": ["en.wikipedia.org", "unithink.in"],
-      "serpFeatures": ["Structured Tables", "Local Pack / Maps"],
-      "variations": ["best private universities in odisha", "ugc recognized private universities in odisha"],
-      "mappedUrl": "/universities/odisha/"
+      "serpCompetitors": [
+        "en.wikipedia.org",
+        "unithink.in"
+      ],
+      "serpFeatures": [
+        "Structured Tables",
+        "Local Pack / Maps"
+      ],
+      "variations": [
+        "best private universities in odisha",
+        "ugc recognized private universities in odisha"
+      ],
+      "mappedUrl": "/universities-odisha/"
     },
     {
       "keyword": "deemed universities in odisha",
@@ -468,10 +771,18 @@
       "searchVolume": null,
       "keywordDifficulty": null,
       "cpcInr": null,
-      "serpCompetitors": ["en.wikipedia.org", "unithink.in"],
-      "serpFeatures": ["Structured Tables"],
-      "variations": ["deemed to be universities in odisha", "kiit soa deemed university"],
-      "mappedUrl": "/universities/odisha/"
+      "serpCompetitors": [
+        "en.wikipedia.org",
+        "unithink.in"
+      ],
+      "serpFeatures": [
+        "Structured Tables"
+      ],
+      "variations": [
+        "deemed to be universities in odisha",
+        "kiit soa deemed university"
+      ],
+      "mappedUrl": "/universities-odisha/"
     },
     {
       "keyword": "government colleges in odisha",
@@ -483,10 +794,22 @@
       "searchVolume": null,
       "keywordDifficulty": null,
       "cpcInr": null,
-      "serpCompetitors": ["en.wikipedia.org", "igod.gov.in", "shiksha.com"],
-      "serpFeatures": ["Local Pack / Maps", "Structured Tables", "Government Directory"],
-      "variations": ["govt colleges in odisha", "best government colleges in odisha", "sams odisha govt colleges"],
-      "mappedUrl": "/government-colleges/odisha/"
+      "serpCompetitors": [
+        "en.wikipedia.org",
+        "igod.gov.in",
+        "shiksha.com"
+      ],
+      "serpFeatures": [
+        "Local Pack / Maps",
+        "Structured Tables",
+        "Government Directory"
+      ],
+      "variations": [
+        "govt colleges in odisha",
+        "best government colleges in odisha",
+        "sams odisha govt colleges"
+      ],
+      "mappedUrl": "/government-colleges-odisha/"
     },
     {
       "keyword": "government autonomous colleges in odisha",
@@ -498,10 +821,19 @@
       "searchVolume": null,
       "keywordDifficulty": null,
       "cpcInr": null,
-      "serpCompetitors": ["igod.gov.in", "en.wikipedia.org"],
-      "serpFeatures": ["Organic Lists", "Local Pack / Maps"],
-      "variations": ["top autonomous colleges in odisha", "govt degree colleges in odisha"],
-      "mappedUrl": "/government-colleges/odisha/"
+      "serpCompetitors": [
+        "igod.gov.in",
+        "en.wikipedia.org"
+      ],
+      "serpFeatures": [
+        "Organic Lists",
+        "Local Pack / Maps"
+      ],
+      "variations": [
+        "top autonomous colleges in odisha",
+        "govt degree colleges in odisha"
+      ],
+      "mappedUrl": "/government-colleges-odisha/"
     },
     {
       "keyword": "government degree colleges in odisha",
@@ -513,10 +845,19 @@
       "searchVolume": null,
       "keywordDifficulty": null,
       "cpcInr": null,
-      "serpCompetitors": ["igod.gov.in", "shiksha.com"],
-      "serpFeatures": ["Organic Lists", "Local Pack / Maps"],
-      "variations": ["plus 3 govt colleges in odisha", "ba bsc bcom govt colleges in odisha"],
-      "mappedUrl": "/government-colleges/odisha/"
+      "serpCompetitors": [
+        "igod.gov.in",
+        "shiksha.com"
+      ],
+      "serpFeatures": [
+        "Organic Lists",
+        "Local Pack / Maps"
+      ],
+      "variations": [
+        "plus 3 govt colleges in odisha",
+        "ba bsc bcom govt colleges in odisha"
+      ],
+      "mappedUrl": "/government-colleges-odisha/"
     },
     {
       "keyword": "sams odisha degree admission colleges",
@@ -528,10 +869,19 @@
       "searchVolume": null,
       "keywordDifficulty": null,
       "cpcInr": null,
-      "serpCompetitors": ["igod.gov.in", "shiksha.com"],
-      "serpFeatures": ["Organic Lists", "Structured Tables"],
-      "variations": ["sams plus 3 college list odisha", "sams odisha degree cutoffs"],
-      "mappedUrl": "/government-colleges/odisha/"
+      "serpCompetitors": [
+        "igod.gov.in",
+        "shiksha.com"
+      ],
+      "serpFeatures": [
+        "Organic Lists",
+        "Structured Tables"
+      ],
+      "variations": [
+        "sams plus 3 college list odisha",
+        "sams odisha degree cutoffs"
+      ],
+      "mappedUrl": "/government-colleges-odisha/"
     },
     {
       "keyword": "medical colleges in odisha",
@@ -543,10 +893,22 @@
       "searchVolume": null,
       "keywordDifficulty": null,
       "cpcInr": null,
-      "serpCompetitors": ["neetugguidance.in", "en.wikipedia.org", "mbbscouncil.com"],
-      "serpFeatures": ["Local Pack / Maps", "Structured Tables", "Wikipedia"],
-      "variations": ["mbbs colleges in odisha", "top medical colleges in odisha", "neet colleges in odisha"],
-      "mappedUrl": "/medical-colleges/odisha/"
+      "serpCompetitors": [
+        "neetugguidance.in",
+        "en.wikipedia.org",
+        "mbbscouncil.com"
+      ],
+      "serpFeatures": [
+        "Local Pack / Maps",
+        "Structured Tables",
+        "Wikipedia"
+      ],
+      "variations": [
+        "mbbs colleges in odisha",
+        "top medical colleges in odisha",
+        "neet colleges in odisha"
+      ],
+      "mappedUrl": "/medical-colleges-odisha/"
     },
     {
       "keyword": "government medical colleges in odisha",
@@ -558,10 +920,19 @@
       "searchVolume": null,
       "keywordDifficulty": null,
       "cpcInr": null,
-      "serpCompetitors": ["neetugguidance.in", "en.wikipedia.org"],
-      "serpFeatures": ["Structured Tables", "Local Pack / Maps"],
-      "variations": ["govt mbbs seats in odisha", "total government medical colleges in odisha"],
-      "mappedUrl": "/medical-colleges/odisha/"
+      "serpCompetitors": [
+        "neetugguidance.in",
+        "en.wikipedia.org"
+      ],
+      "serpFeatures": [
+        "Structured Tables",
+        "Local Pack / Maps"
+      ],
+      "variations": [
+        "govt mbbs seats in odisha",
+        "total government medical colleges in odisha"
+      ],
+      "mappedUrl": "/medical-colleges-odisha/"
     },
     {
       "keyword": "private medical colleges in odisha",
@@ -573,10 +944,19 @@
       "searchVolume": null,
       "keywordDifficulty": null,
       "cpcInr": null,
-      "serpCompetitors": ["neetugguidance.in", "mbbscouncil.com"],
-      "serpFeatures": ["Structured Tables", "Organic Links"],
-      "variations": ["private mbbs colleges in odisha fees", "kims sum hi-tech medical college fees"],
-      "mappedUrl": "/medical-colleges/odisha/"
+      "serpCompetitors": [
+        "neetugguidance.in",
+        "mbbscouncil.com"
+      ],
+      "serpFeatures": [
+        "Structured Tables",
+        "Organic Links"
+      ],
+      "variations": [
+        "private mbbs colleges in odisha fees",
+        "kims sum hi-tech medical college fees"
+      ],
+      "mappedUrl": "/medical-colleges-odisha/"
     },
     {
       "keyword": "mbbs seat matrix odisha",
@@ -588,10 +968,18 @@
       "searchVolume": null,
       "keywordDifficulty": null,
       "cpcInr": null,
-      "serpCompetitors": ["neetugguidance.in", "mbbscouncil.com"],
-      "serpFeatures": ["Structured Tables"],
-      "variations": ["odisha neet counselling seat matrix", "mbbs seats in odisha government colleges"],
-      "mappedUrl": "/medical-colleges/odisha/"
+      "serpCompetitors": [
+        "neetugguidance.in",
+        "mbbscouncil.com"
+      ],
+      "serpFeatures": [
+        "Structured Tables"
+      ],
+      "variations": [
+        "odisha neet counselling seat matrix",
+        "mbbs seats in odisha government colleges"
+      ],
+      "mappedUrl": "/medical-colleges-odisha/"
     },
     {
       "keyword": "mca colleges in odisha",
@@ -603,10 +991,20 @@
       "searchVolume": null,
       "keywordDifficulty": null,
       "cpcInr": null,
-      "serpCompetitors": ["collegedunia.com", "odishajee.com"],
-      "serpFeatures": ["Structured Tables", "Organic Directory Lists"],
-      "variations": ["top mca colleges in odisha", "best mca colleges in odisha", "mca colleges in bhubaneswar"],
-      "mappedUrl": "/mca-colleges/odisha/"
+      "serpCompetitors": [
+        "collegedunia.com",
+        "odishajee.com"
+      ],
+      "serpFeatures": [
+        "Structured Tables",
+        "Organic Directory Lists"
+      ],
+      "variations": [
+        "top mca colleges in odisha",
+        "best mca colleges in odisha",
+        "mca colleges in bhubaneswar"
+      ],
+      "mappedUrl": "/mca-colleges-odisha/"
     },
     {
       "keyword": "government mca colleges in odisha",
@@ -618,10 +1016,19 @@
       "searchVolume": null,
       "keywordDifficulty": null,
       "cpcInr": null,
-      "serpCompetitors": ["odishajee.com", "collegedunia.com"],
-      "serpFeatures": ["Organic Lists", "Structured Tables"],
-      "variations": ["govt mca colleges in odisha through ojee", "outr vssut utkal university mca"],
-      "mappedUrl": "/mca-colleges/odisha/"
+      "serpCompetitors": [
+        "odishajee.com",
+        "collegedunia.com"
+      ],
+      "serpFeatures": [
+        "Organic Lists",
+        "Structured Tables"
+      ],
+      "variations": [
+        "govt mca colleges in odisha through ojee",
+        "outr vssut utkal university mca"
+      ],
+      "mappedUrl": "/mca-colleges-odisha/"
     },
     {
       "keyword": "mca colleges in bhubaneswar",
@@ -633,10 +1040,18 @@
       "searchVolume": null,
       "keywordDifficulty": null,
       "cpcInr": null,
-      "serpCompetitors": ["collegedunia.com", "odishajee.com"],
-      "serpFeatures": ["Structured Tables"],
-      "variations": ["best mca colleges in bhubaneswar with fees", "kiit soa outr mca"],
-      "mappedUrl": "/mca-colleges/bhubaneswar/"
+      "serpCompetitors": [
+        "collegedunia.com",
+        "odishajee.com"
+      ],
+      "serpFeatures": [
+        "Structured Tables"
+      ],
+      "variations": [
+        "best mca colleges in bhubaneswar with fees",
+        "kiit soa outr mca"
+      ],
+      "mappedUrl": "/colleges-bhubaneswar/"
     },
     {
       "keyword": "bca colleges in odisha",
@@ -648,10 +1063,20 @@
       "searchVolume": null,
       "keywordDifficulty": null,
       "cpcInr": null,
-      "serpCompetitors": ["collegedunia.com", "shiksha.com"],
-      "serpFeatures": ["Structured Tables", "Sitelinks"],
-      "variations": ["top bca colleges in odisha", "best bca colleges in odisha", "bca colleges in bhubaneswar"],
-      "mappedUrl": "/bca-colleges/odisha/"
+      "serpCompetitors": [
+        "collegedunia.com",
+        "shiksha.com"
+      ],
+      "serpFeatures": [
+        "Structured Tables",
+        "Sitelinks"
+      ],
+      "variations": [
+        "top bca colleges in odisha",
+        "best bca colleges in odisha",
+        "bca colleges in bhubaneswar"
+      ],
+      "mappedUrl": "/bca-colleges-odisha/"
     },
     {
       "keyword": "bca colleges in bhubaneswar",
@@ -663,10 +1088,18 @@
       "searchVolume": null,
       "keywordDifficulty": null,
       "cpcInr": null,
-      "serpCompetitors": ["collegedunia.com", "shiksha.com"],
-      "serpFeatures": ["Structured Tables"],
-      "variations": ["best bca colleges in bhubaneswar with fees", "govt bca colleges in bhubaneswar"],
-      "mappedUrl": "/bca-colleges/bhubaneswar/"
+      "serpCompetitors": [
+        "collegedunia.com",
+        "shiksha.com"
+      ],
+      "serpFeatures": [
+        "Structured Tables"
+      ],
+      "variations": [
+        "best bca colleges in bhubaneswar with fees",
+        "govt bca colleges in bhubaneswar"
+      ],
+      "mappedUrl": "/colleges-bhubaneswar/"
     },
     {
       "keyword": "government bca colleges in odisha",
@@ -678,10 +1111,17 @@
       "searchVolume": null,
       "keywordDifficulty": null,
       "cpcInr": null,
-      "serpCompetitors": ["collegedunia.com"],
-      "serpFeatures": ["Structured Tables"],
-      "variations": ["govt autonomous colleges offering bca in odisha", "bca low fees odisha"],
-      "mappedUrl": "/bca-colleges/odisha/"
+      "serpCompetitors": [
+        "collegedunia.com"
+      ],
+      "serpFeatures": [
+        "Structured Tables"
+      ],
+      "variations": [
+        "govt autonomous colleges offering bca in odisha",
+        "bca low fees odisha"
+      ],
+      "mappedUrl": "/bca-colleges-odisha/"
     },
     {
       "keyword": "kiit bhubaneswar",
@@ -693,10 +1133,24 @@
       "searchVolume": null,
       "keywordDifficulty": null,
       "cpcInr": null,
-      "serpCompetitors": ["kiit.ac.in", "en.wikipedia.org", "shiksha.com", "collegedunia.com"],
-      "serpFeatures": ["Sitelinks", "Knowledge Panel", "Local Pack / Maps"],
-      "variations": ["kiit university", "kiit bhubaneswar fees", "kiit placements", "kiitee"],
-      "mappedUrl": "/college/kiit-bhubaneswar/"
+      "serpCompetitors": [
+        "kiit.ac.in",
+        "en.wikipedia.org",
+        "shiksha.com",
+        "collegedunia.com"
+      ],
+      "serpFeatures": [
+        "Sitelinks",
+        "Knowledge Panel",
+        "Local Pack / Maps"
+      ],
+      "variations": [
+        "kiit university",
+        "kiit bhubaneswar fees",
+        "kiit placements",
+        "kiitee"
+      ],
+      "mappedUrl": "/colleges/kiit-bhubaneswar/"
     },
     {
       "keyword": "kiit bhubaneswar fees structure",
@@ -708,10 +1162,21 @@
       "searchVolume": null,
       "keywordDifficulty": null,
       "cpcInr": null,
-      "serpCompetitors": ["kiit.ac.in", "shiksha.com", "collegedunia.com"],
-      "serpFeatures": ["Structured Tables", "FAQ / People Also Ask"],
-      "variations": ["kiit btech fees", "kiit hostel fees", "kiit bca mca fees"],
-      "mappedUrl": "/college/kiit-bhubaneswar/"
+      "serpCompetitors": [
+        "kiit.ac.in",
+        "shiksha.com",
+        "collegedunia.com"
+      ],
+      "serpFeatures": [
+        "Structured Tables",
+        "FAQ / People Also Ask"
+      ],
+      "variations": [
+        "kiit btech fees",
+        "kiit hostel fees",
+        "kiit bca mca fees"
+      ],
+      "mappedUrl": "/colleges/kiit-bhubaneswar/fees/"
     },
     {
       "keyword": "kiit bhubaneswar placements",
@@ -723,10 +1188,21 @@
       "searchVolume": null,
       "keywordDifficulty": null,
       "cpcInr": null,
-      "serpCompetitors": ["kiit.ac.in", "shiksha.com", "collegedunia.com"],
-      "serpFeatures": ["Structured Tables", "FAQ / People Also Ask"],
-      "variations": ["kiit average package", "kiit highest package", "kiit cse placements"],
-      "mappedUrl": "/college/kiit-bhubaneswar/"
+      "serpCompetitors": [
+        "kiit.ac.in",
+        "shiksha.com",
+        "collegedunia.com"
+      ],
+      "serpFeatures": [
+        "Structured Tables",
+        "FAQ / People Also Ask"
+      ],
+      "variations": [
+        "kiit average package",
+        "kiit highest package",
+        "kiit cse placements"
+      ],
+      "mappedUrl": "/colleges/kiit-bhubaneswar/placements/"
     },
     {
       "keyword": "soa university bhubaneswar",
@@ -738,10 +1214,22 @@
       "searchVolume": null,
       "keywordDifficulty": null,
       "cpcInr": null,
-      "serpCompetitors": ["soa.ac.in", "en.wikipedia.org", "collegedunia.com"],
-      "serpFeatures": ["Sitelinks", "Knowledge Panel", "Local Pack / Maps"],
-      "variations": ["siksha o anusandhan university", "iter bhubaneswar", "soa saat"],
-      "mappedUrl": "/college/soa-university-bhubaneswar/"
+      "serpCompetitors": [
+        "soa.ac.in",
+        "en.wikipedia.org",
+        "collegedunia.com"
+      ],
+      "serpFeatures": [
+        "Sitelinks",
+        "Knowledge Panel",
+        "Local Pack / Maps"
+      ],
+      "variations": [
+        "siksha o anusandhan university",
+        "iter bhubaneswar",
+        "soa saat"
+      ],
+      "mappedUrl": "/colleges/soa-university-bhubaneswar/"
     },
     {
       "keyword": "soa university courses and fees",
@@ -753,10 +1241,20 @@
       "searchVolume": null,
       "keywordDifficulty": null,
       "cpcInr": null,
-      "serpCompetitors": ["collegedunia.com", "admission.soa.ac.in"],
-      "serpFeatures": ["Structured Tables", "Sitelinks"],
-      "variations": ["soa university btech fees", "soa university mbbs fees", "iter bhubaneswar fees"],
-      "mappedUrl": "/college/soa-university-bhubaneswar/"
+      "serpCompetitors": [
+        "collegedunia.com",
+        "admission.soa.ac.in"
+      ],
+      "serpFeatures": [
+        "Structured Tables",
+        "Sitelinks"
+      ],
+      "variations": [
+        "soa university btech fees",
+        "soa university mbbs fees",
+        "iter bhubaneswar fees"
+      ],
+      "mappedUrl": "/colleges/soa-university-bhubaneswar/fees/"
     },
     {
       "keyword": "nit rourkela",
@@ -768,10 +1266,23 @@
       "searchVolume": null,
       "keywordDifficulty": null,
       "cpcInr": null,
-      "serpCompetitors": ["nitrkl.ac.in", "en.wikipedia.org", "josaa.admissions.nic.in"],
-      "serpFeatures": ["Knowledge Panel", "Wikipedia", "Sitelinks", "Structured Tables"],
-      "variations": ["nit rourkela cutoff", "nit rourkela placements", "nit rourkela fees"],
-      "mappedUrl": "/college/nit-rourkela/"
+      "serpCompetitors": [
+        "nitrkl.ac.in",
+        "en.wikipedia.org",
+        "josaa.admissions.nic.in"
+      ],
+      "serpFeatures": [
+        "Knowledge Panel",
+        "Wikipedia",
+        "Sitelinks",
+        "Structured Tables"
+      ],
+      "variations": [
+        "nit rourkela cutoff",
+        "nit rourkela placements",
+        "nit rourkela fees"
+      ],
+      "mappedUrl": "/colleges/nit-rourkela/"
     },
     {
       "keyword": "nit rourkela jee main cutoff",
@@ -783,10 +1294,20 @@
       "searchVolume": null,
       "keywordDifficulty": null,
       "cpcInr": null,
-      "serpCompetitors": ["josaa.admissions.nic.in", "collegedunia.com", "shiksha.com"],
-      "serpFeatures": ["Structured Tables", "FAQ / People Also Ask"],
-      "variations": ["nit rourkela home state cutoff", "nit rourkela cse cutoff odisha"],
-      "mappedUrl": "/college/nit-rourkela/"
+      "serpCompetitors": [
+        "josaa.admissions.nic.in",
+        "collegedunia.com",
+        "shiksha.com"
+      ],
+      "serpFeatures": [
+        "Structured Tables",
+        "FAQ / People Also Ask"
+      ],
+      "variations": [
+        "nit rourkela home state cutoff",
+        "nit rourkela cse cutoff odisha"
+      ],
+      "mappedUrl": "/colleges/nit-rourkela/cutoff/"
     },
     {
       "keyword": "nit rourkela placements",
@@ -798,10 +1319,19 @@
       "searchVolume": null,
       "keywordDifficulty": null,
       "cpcInr": null,
-      "serpCompetitors": ["nitrkl.ac.in", "collegedunia.com", "shiksha.com"],
-      "serpFeatures": ["Structured Tables"],
-      "variations": ["nit rourkela average package", "nit rourkela highest package"],
-      "mappedUrl": "/college/nit-rourkela/"
+      "serpCompetitors": [
+        "nitrkl.ac.in",
+        "collegedunia.com",
+        "shiksha.com"
+      ],
+      "serpFeatures": [
+        "Structured Tables"
+      ],
+      "variations": [
+        "nit rourkela average package",
+        "nit rourkela highest package"
+      ],
+      "mappedUrl": "/colleges/nit-rourkela/placements/"
     },
     {
       "keyword": "iit bhubaneswar",
@@ -813,10 +1343,22 @@
       "searchVolume": null,
       "keywordDifficulty": null,
       "cpcInr": null,
-      "serpCompetitors": ["iitbbs.ac.in", "collegedunia.com", "shiksha.com"],
-      "serpFeatures": ["Sitelinks", "Knowledge Panel", "Local Pack / Maps"],
-      "variations": ["iit bhubaneswar cutoff", "iit bhubaneswar placements", "iit bhubaneswar fees"],
-      "mappedUrl": "/college/iit-bhubaneswar/"
+      "serpCompetitors": [
+        "iitbbs.ac.in",
+        "collegedunia.com",
+        "shiksha.com"
+      ],
+      "serpFeatures": [
+        "Sitelinks",
+        "Knowledge Panel",
+        "Local Pack / Maps"
+      ],
+      "variations": [
+        "iit bhubaneswar cutoff",
+        "iit bhubaneswar placements",
+        "iit bhubaneswar fees"
+      ],
+      "mappedUrl": "/colleges/iit-bhubaneswar/"
     },
     {
       "keyword": "iit bhubaneswar cutoff and placements",
@@ -828,10 +1370,19 @@
       "searchVolume": null,
       "keywordDifficulty": null,
       "cpcInr": null,
-      "serpCompetitors": ["iitbbs.ac.in", "collegedunia.com", "shiksha.com"],
-      "serpFeatures": ["Structured Tables"],
-      "variations": ["iit bhubaneswar jee advanced cutoff", "iit bhubaneswar median package"],
-      "mappedUrl": "/college/iit-bhubaneswar/"
+      "serpCompetitors": [
+        "iitbbs.ac.in",
+        "collegedunia.com",
+        "shiksha.com"
+      ],
+      "serpFeatures": [
+        "Structured Tables"
+      ],
+      "variations": [
+        "iit bhubaneswar jee advanced cutoff",
+        "iit bhubaneswar median package"
+      ],
+      "mappedUrl": "/colleges/iit-bhubaneswar/placements/"
     },
     {
       "keyword": "aiims bhubaneswar",
@@ -843,10 +1394,22 @@
       "searchVolume": null,
       "keywordDifficulty": null,
       "cpcInr": null,
-      "serpCompetitors": ["aiimsbhubaneswar.nic.in", "mbbscouncil.com", "pragativadi.com"],
-      "serpFeatures": ["News / Top Stories", "Knowledge Panel", "Local Pack / Maps"],
-      "variations": ["aiims bhubaneswar mbbs cutoff", "aiims bhubaneswar fees", "aiims bhubaneswar opd"],
-      "mappedUrl": "/college/aiims-bhubaneswar/"
+      "serpCompetitors": [
+        "aiimsbhubaneswar.nic.in",
+        "mbbscouncil.com",
+        "pragativadi.com"
+      ],
+      "serpFeatures": [
+        "News / Top Stories",
+        "Knowledge Panel",
+        "Local Pack / Maps"
+      ],
+      "variations": [
+        "aiims bhubaneswar mbbs cutoff",
+        "aiims bhubaneswar fees",
+        "aiims bhubaneswar opd"
+      ],
+      "mappedUrl": "/colleges/aiims-bhubaneswar/"
     },
     {
       "keyword": "aiims bhubaneswar mbbs cutoff and fees",
@@ -858,10 +1421,19 @@
       "searchVolume": null,
       "keywordDifficulty": null,
       "cpcInr": null,
-      "serpCompetitors": ["mbbscouncil.com", "neetugguidance.in"],
-      "serpFeatures": ["Structured Tables", "FAQ / People Also Ask"],
-      "variations": ["aiims bhubaneswar neet cutoff 2026", "aiims bhubaneswar mbbs seats"],
-      "mappedUrl": "/college/aiims-bhubaneswar/"
+      "serpCompetitors": [
+        "mbbscouncil.com",
+        "neetugguidance.in"
+      ],
+      "serpFeatures": [
+        "Structured Tables",
+        "FAQ / People Also Ask"
+      ],
+      "variations": [
+        "aiims bhubaneswar neet cutoff 2026",
+        "aiims bhubaneswar mbbs seats"
+      ],
+      "mappedUrl": "/colleges/aiims-bhubaneswar/cutoff/"
     },
     {
       "keyword": "xim university bhubaneswar",
@@ -873,10 +1445,23 @@
       "searchVolume": null,
       "keywordDifficulty": null,
       "cpcInr": null,
-      "serpCompetitors": ["xim.edu.in", "en.wikipedia.org", "shiksha.com", "mbauniverse.com"],
-      "serpFeatures": ["Sitelinks", "Knowledge Panel", "Local Pack / Maps"],
-      "variations": ["ximb bhubaneswar", "xim university admission", "xim university mba"],
-      "mappedUrl": "/college/xim-university-bhubaneswar/"
+      "serpCompetitors": [
+        "xim.edu.in",
+        "en.wikipedia.org",
+        "shiksha.com",
+        "mbauniverse.com"
+      ],
+      "serpFeatures": [
+        "Sitelinks",
+        "Knowledge Panel",
+        "Local Pack / Maps"
+      ],
+      "variations": [
+        "ximb bhubaneswar",
+        "xim university admission",
+        "xim university mba"
+      ],
+      "mappedUrl": "/colleges/xim-university-bhubaneswar/"
     },
     {
       "keyword": "ximb bhubaneswar mba fees and placements",
@@ -888,10 +1473,21 @@
       "searchVolume": null,
       "keywordDifficulty": null,
       "cpcInr": null,
-      "serpCompetitors": ["shiksha.com", "mbauniverse.com", "careers360.com"],
-      "serpFeatures": ["Structured Tables", "FAQ / People Also Ask"],
-      "variations": ["ximb average package", "ximb cat xat cutoff", "ximb tuition fees"],
-      "mappedUrl": "/college/xim-university-bhubaneswar/"
+      "serpCompetitors": [
+        "shiksha.com",
+        "mbauniverse.com",
+        "careers360.com"
+      ],
+      "serpFeatures": [
+        "Structured Tables",
+        "FAQ / People Also Ask"
+      ],
+      "variations": [
+        "ximb average package",
+        "ximb cat xat cutoff",
+        "ximb tuition fees"
+      ],
+      "mappedUrl": "/colleges/xim-university-bhubaneswar/placements/"
     },
     {
       "keyword": "iim sambalpur",
@@ -903,10 +1499,22 @@
       "searchVolume": null,
       "keywordDifficulty": null,
       "cpcInr": null,
-      "serpCompetitors": ["iimsambalpur.ac.in", "en.wikipedia.org", "collegedream.net"],
-      "serpFeatures": ["Sitelinks", "Knowledge Panel", "Wikipedia"],
-      "variations": ["iim sambalpur mba", "iim sambalpur cutoff", "iim sambalpur campus"],
-      "mappedUrl": "/college/iim-sambalpur/"
+      "serpCompetitors": [
+        "iimsambalpur.ac.in",
+        "en.wikipedia.org",
+        "collegedream.net"
+      ],
+      "serpFeatures": [
+        "Sitelinks",
+        "Knowledge Panel",
+        "Wikipedia"
+      ],
+      "variations": [
+        "iim sambalpur mba",
+        "iim sambalpur cutoff",
+        "iim sambalpur campus"
+      ],
+      "mappedUrl": "/colleges/iim-sambalpur/"
     },
     {
       "keyword": "iim sambalpur fees placements and cat cutoff",
@@ -918,10 +1526,20 @@
       "searchVolume": null,
       "keywordDifficulty": null,
       "cpcInr": null,
-      "serpCompetitors": ["collegedream.net", "careers360.com", "shiksha.com"],
-      "serpFeatures": ["Structured Tables", "FAQ / People Also Ask"],
-      "variations": ["iim sambalpur average package", "iim sambalpur mba fees 2026"],
-      "mappedUrl": "/college/iim-sambalpur/"
+      "serpCompetitors": [
+        "collegedream.net",
+        "careers360.com",
+        "shiksha.com"
+      ],
+      "serpFeatures": [
+        "Structured Tables",
+        "FAQ / People Also Ask"
+      ],
+      "variations": [
+        "iim sambalpur average package",
+        "iim sambalpur mba fees 2026"
+      ],
+      "mappedUrl": "/colleges/iim-sambalpur/placements/"
     },
     {
       "keyword": "utkal university bhubaneswar",
@@ -933,10 +1551,22 @@
       "searchVolume": null,
       "keywordDifficulty": null,
       "cpcInr": null,
-      "serpCompetitors": ["utkaluniversity.ac.in", "en.wikipedia.org", "ddceutkal.ac.in"],
-      "serpFeatures": ["Knowledge Panel", "Wikipedia", "Sitelinks"],
-      "variations": ["utkal university admission", "utkal university results", "ddce utkal"],
-      "mappedUrl": "/college/utkal-university-bhubaneswar/"
+      "serpCompetitors": [
+        "utkaluniversity.ac.in",
+        "en.wikipedia.org",
+        "ddceutkal.ac.in"
+      ],
+      "serpFeatures": [
+        "Knowledge Panel",
+        "Wikipedia",
+        "Sitelinks"
+      ],
+      "variations": [
+        "utkal university admission",
+        "utkal university results",
+        "ddce utkal"
+      ],
+      "mappedUrl": "/colleges/utkal-university-bhubaneswar/"
     },
     {
       "keyword": "utkal university courses fees and admission",
@@ -948,10 +1578,20 @@
       "searchVolume": null,
       "keywordDifficulty": null,
       "cpcInr": null,
-      "serpCompetitors": ["ddceutkal.ac.in", "shiksha.com", "collegedunia.com"],
-      "serpFeatures": ["Organic Links", "Structured Tables"],
-      "variations": ["utkal university pg admission", "utkal university distance education fees"],
-      "mappedUrl": "/college/utkal-university-bhubaneswar/"
+      "serpCompetitors": [
+        "ddceutkal.ac.in",
+        "shiksha.com",
+        "collegedunia.com"
+      ],
+      "serpFeatures": [
+        "Organic Links",
+        "Structured Tables"
+      ],
+      "variations": [
+        "utkal university pg admission",
+        "utkal university distance education fees"
+      ],
+      "mappedUrl": "/colleges/utkal-university-bhubaneswar/"
     },
     {
       "keyword": "outr bhubaneswar",
@@ -963,10 +1603,22 @@
       "searchVolume": null,
       "keywordDifficulty": null,
       "cpcInr": null,
-      "serpCompetitors": ["outr.ac.in", "collegedunia.com", "shiksha.com"],
-      "serpFeatures": ["Local Pack / Maps", "Sitelinks", "Knowledge Panel"],
-      "variations": ["cet bhubaneswar", "odisha university of technology and research", "outr admission"],
-      "mappedUrl": "/college/outr-bhubaneswar/"
+      "serpCompetitors": [
+        "outr.ac.in",
+        "collegedunia.com",
+        "shiksha.com"
+      ],
+      "serpFeatures": [
+        "Local Pack / Maps",
+        "Sitelinks",
+        "Knowledge Panel"
+      ],
+      "variations": [
+        "cet bhubaneswar",
+        "odisha university of technology and research",
+        "outr admission"
+      ],
+      "mappedUrl": "/colleges/outr-bhubaneswar/"
     },
     {
       "keyword": "outr bhubaneswar cutoff fees and placements",
@@ -978,10 +1630,21 @@
       "searchVolume": null,
       "keywordDifficulty": null,
       "cpcInr": null,
-      "serpCompetitors": ["outr.ac.in", "collegedunia.com", "shiksha.com"],
-      "serpFeatures": ["Structured Tables", "Organic Links"],
-      "variations": ["outr bhubaneswar ojee cutoff", "cet bhubaneswar btech fees", "outr average package"],
-      "mappedUrl": "/college/outr-bhubaneswar/"
+      "serpCompetitors": [
+        "outr.ac.in",
+        "collegedunia.com",
+        "shiksha.com"
+      ],
+      "serpFeatures": [
+        "Structured Tables",
+        "Organic Links"
+      ],
+      "variations": [
+        "outr bhubaneswar ojee cutoff",
+        "cet bhubaneswar btech fees",
+        "outr average package"
+      ],
+      "mappedUrl": "/colleges/outr-bhubaneswar/placements/"
     },
     {
       "keyword": "vssut burla",
@@ -993,10 +1656,22 @@
       "searchVolume": null,
       "keywordDifficulty": null,
       "cpcInr": null,
-      "serpCompetitors": ["vssut.ac.in", "en.wikipedia.org", "collegedunia.com"],
-      "serpFeatures": ["Sitelinks", "Knowledge Panel", "Wikipedia"],
-      "variations": ["veer surendra sai university of technology", "uce burla", "vssut admission"],
-      "mappedUrl": "/college/vssut-burla-sambalpur/"
+      "serpCompetitors": [
+        "vssut.ac.in",
+        "en.wikipedia.org",
+        "collegedunia.com"
+      ],
+      "serpFeatures": [
+        "Sitelinks",
+        "Knowledge Panel",
+        "Wikipedia"
+      ],
+      "variations": [
+        "veer surendra sai university of technology",
+        "uce burla",
+        "vssut admission"
+      ],
+      "mappedUrl": "/colleges/vssut-burla-sambalpur/"
     },
     {
       "keyword": "vssut burla cutoff fees and placements",
@@ -1008,10 +1683,21 @@
       "searchVolume": null,
       "keywordDifficulty": null,
       "cpcInr": null,
-      "serpCompetitors": ["vssut.ac.in", "collegedunia.com", "shiksha.com"],
-      "serpFeatures": ["Structured Tables", "Organic Links"],
-      "variations": ["vssut burla jee main cutoff", "vssut burla btech fees", "vssut mca admission"],
-      "mappedUrl": "/college/vssut-burla-sambalpur/"
+      "serpCompetitors": [
+        "vssut.ac.in",
+        "collegedunia.com",
+        "shiksha.com"
+      ],
+      "serpFeatures": [
+        "Structured Tables",
+        "Organic Links"
+      ],
+      "variations": [
+        "vssut burla jee main cutoff",
+        "vssut burla btech fees",
+        "vssut mca admission"
+      ],
+      "mappedUrl": "/colleges/vssut-burla-sambalpur/placements/"
     },
     {
       "keyword": "nirf ranked colleges in odisha",
@@ -1023,10 +1709,19 @@
       "searchVolume": null,
       "keywordDifficulty": null,
       "cpcInr": null,
-      "serpCompetitors": ["shiksha.com", "collegedunia.com"],
-      "serpFeatures": ["Structured Tables", "Featured Snippet"],
-      "variations": ["odisha nirf ranking 2025", "top nirf colleges in odisha"],
-      "mappedUrl": "/colleges/odisha/nirf-ranked/"
+      "serpCompetitors": [
+        "shiksha.com",
+        "collegedunia.com"
+      ],
+      "serpFeatures": [
+        "Structured Tables",
+        "Featured Snippet"
+      ],
+      "variations": [
+        "odisha nirf ranking 2025",
+        "top nirf colleges in odisha"
+      ],
+      "mappedUrl": "/colleges-odisha/"
     }
   ]
 }

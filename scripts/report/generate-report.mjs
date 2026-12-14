@@ -67,63 +67,61 @@ export async function generateMonitoringReport() {
     }
   }
 
-  // Compute expected indexable URLs matching Astro route rules
-  const indexableUrls = new Set(['/', '/colleges/', '/courses/']);
+  // Compute expected indexable URLs matching Next.js App Router sitemap rules
+  const indexableUrls = new Set([
+    '/',
+    '/about/',
+    '/contact/',
+    '/colleges-odisha/',
+    '/private-colleges-odisha/',
+    '/government-colleges-odisha/',
+    '/engineering-colleges-odisha/',
+    '/btech-colleges-odisha/',
+    '/medical-colleges-odisha/',
+    '/mba-colleges-odisha/',
+    '/mca-colleges-odisha/',
+    '/bca-colleges-odisha/',
+    '/bsc-colleges-odisha/',
+    '/autonomous-colleges-odisha/',
+    '/universities-odisha/',
+    '/colleges-bhubaneswar/',
+    '/colleges-cuttack/',
+    '/colleges-rourkela/',
+    '/colleges-sambalpur/',
+    '/colleges-berhampur/',
+  ]);
 
-  for (const st of states) {
-    const stateColleges = publishedColleges.filter((c) => c.state === st.slug);
-    if (stateColleges.length > 0) {
-      indexableUrls.add(`/colleges/${st.slug}/`);
-      indexableUrls.add(`/universities/${st.slug}/`);
-      indexableUrls.add(`/government-colleges/${st.slug}/`);
-      if (stateColleges.some((c) => c.rankings.some((r) => r.framework === 'NIRF'))) {
-        indexableUrls.add(`/colleges/${st.slug}/nirf-ranked/`);
-      }
-      if (stateColleges.some((c) => c.institutionType === 'Autonomous Government College')) {
-        indexableUrls.add(`/colleges/${st.slug}/autonomous/`);
-      }
-      if (stateColleges.some((c) => c.categorySlugs.includes('engineering') && c.admission.acceptedExams.value?.some((e) => e.toUpperCase().includes('OJEE')))) {
-        indexableUrls.add(`/engineering-colleges/${st.slug}/ojee/`);
-      }
-      if (stateColleges.some((c) => c.categorySlugs.includes('btech') && c.admission.acceptedExams.value?.some((e) => e.toUpperCase().includes('OJEE')))) {
-        indexableUrls.add(`/btech-colleges/${st.slug}/lateral-entry/`);
-      }
-      if (stateColleges.some((c) => c.categorySlugs.includes('mba') && c.admission.acceptedExams.value?.some((e) => e.toUpperCase().includes('OJEE')))) {
-        indexableUrls.add(`/mba-colleges/${st.slug}/ojee/`);
-      }
-    }
-    for (const ct of cities.filter((c) => c.stateSlug === st.slug)) {
-      if (stateColleges.some((c) => c.city === ct.slug)) {
-        indexableUrls.add(`/colleges/${st.slug}/${ct.slug}/`);
-      }
-    }
-  }
-
-  for (const cat of categories) {
-    if (cat.routePattern === 'directory-filter') continue;
-    for (const st of states) {
-      const catColleges = publishedColleges.filter(
-        (c) => c.state === st.slug && c.categorySlugs.includes(cat.slug),
-      );
-      if (catColleges.length > 0) {
-        indexableUrls.add(`/${cat.slug}-colleges/${st.slug}/`);
-      }
-      if (cat.routePattern === 'state-and-city') {
-        for (const citySlug of cat.enabledCitySlugs || []) {
-          if (catColleges.some((c) => c.city === citySlug)) {
-            indexableUrls.add(`/${cat.slug}-colleges/${citySlug}/`);
-          }
-        }
-      }
-    }
-  }
+  const flagshipSlugs = new Set([
+    'iit-bhubaneswar',
+    'nit-rourkela',
+    'aiims-bhubaneswar',
+    'iim-sambalpur',
+    'kiit-bhubaneswar',
+    'soa-university-bhubaneswar',
+    'xim-university-bhubaneswar',
+    'utkal-university-bhubaneswar',
+    'outr-bhubaneswar',
+    'vssut-burla-sambalpur',
+    'iiit-bhubaneswar',
+    'cv-raman-global',
+    'silicon-university-bhubaneswar',
+    'scb-medical-college-cuttack',
+    'ravenshaw-university-cuttack',
+    'igit-sarang',
+    'parala-maharaja-engineering-college-berhampur',
+    'imi-bhubaneswar',
+    'niser-bhubaneswar',
+    'iiser-berhampur',
+  ]);
 
   for (const col of publishedColleges) {
-    indexableUrls.add(`/college/${col.slug}/`);
-  }
-
-  for (const course of courses) {
-    indexableUrls.add(`/courses/${course.slug}/`);
+    indexableUrls.add(`/colleges/${col.slug}/`);
+    if (flagshipSlugs.has(col.slug)) {
+      indexableUrls.add(`/colleges/${col.slug}/fees/`);
+      indexableUrls.add(`/colleges/${col.slug}/cutoff/`);
+      indexableUrls.add(`/colleges/${col.slug}/placements/`);
+      indexableUrls.add(`/colleges/${col.slug}/courses/`);
+    }
   }
 
   // Load diff report or post-build metrics if present

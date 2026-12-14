@@ -19,7 +19,7 @@ function decodeEntities(str) {
   if (!str) return null;
   return str
     .replace(/&amp;/g, '&')
-    .replace(/&#39;/g, "'")
+    .replace(/&#x27;|&#39;/g, "'")
     .replace(/&quot;/g, '"')
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>');
@@ -27,9 +27,8 @@ function decodeEntities(str) {
 
 function extractMetaContent(html, attrName, attrValue) {
   const doubleQuoted = new RegExp(`<meta\\s+[^>]*${attrName}="${attrValue}"[^>]*content="([^"]*)"`, 'i');
-  const singleQuoted = new RegExp(`<meta\\s+[^>]*${attrName}='${attrValue}'[^>]*content='([^']*)'`, 'i');
   const reverseDouble = new RegExp(`<meta\\s+[^>]*content="([^"]*)"[^>]*${attrName}="${attrValue}"`, 'i');
-  const m = html.match(doubleQuoted) || html.match(singleQuoted) || html.match(reverseDouble);
+  const m = html.match(doubleQuoted) || html.match(reverseDouble);
   return m ? decodeEntities(m[1].trim()) : null;
 }
 
@@ -39,8 +38,8 @@ function extractTag(html, regex) {
 }
 
 async function main() {
-  const distDir = path.resolve('dist');
-  const htmlFiles = await walkHtml(distDir);
+  const outDir = path.resolve('out');
+  const htmlFiles = await walkHtml(outDir);
   const errors = [];
   const warnings = [];
   const seenTitles = new Map();
@@ -48,7 +47,8 @@ async function main() {
   const indexableRoutes = [];
 
   for (const file of htmlFiles) {
-    const rel = '/' + path.relative(distDir, file).replace(/\\/g, '/').replace(/index\.html$/, '');
+    const rel = '/' + path.relative(outDir, file).replace(/\\/g, '/').replace(/index\.html$/, '');
+    if (rel === '/_not-found.html' || rel === '/404.html' || rel === '/404/' || rel === '/_not-found/') continue;
     const html = await fs.readFile(file, 'utf8');
 
     const title = extractTag(html, /<title[^>]*>([\s\S]*?)<\/title>/i);
@@ -60,8 +60,8 @@ async function main() {
     if (!title) {
       errors.push(`${rel}: missing <title>.`);
     } else {
-      if (title.length > 60) {
-        warnings.push(`${rel}: <title> length is ${title.length} chars (> 60): "${title}"`);
+      if (title.length < 30 || title.length > 60) {
+        warnings.push(`${rel}: <title> length is ${title.length} chars (target 30-60): "${title}"`);
       }
       if (seenTitles.has(title)) {
         errors.push(`${rel}: duplicate <title> "${title}" (also on ${seenTitles.get(title)}).`);
@@ -73,8 +73,8 @@ async function main() {
     if (!description) {
       errors.push(`${rel}: missing meta description.`);
     } else {
-      if (description.length < 120 || description.length > 158) {
-        warnings.push(`${rel}: meta description length is ${description.length} chars (target 120-158).`);
+      if (description.length < 140 || description.length > 155) {
+        warnings.push(`${rel}: meta description length is ${description.length} chars (target 140-155).`);
       }
       if (seenDescriptions.has(description)) {
         errors.push(`${rel}: duplicate meta description (also on ${seenDescriptions.get(description)}).`);
@@ -95,8 +95,7 @@ async function main() {
       indexableRoutes.push(rel);
     }
 
-    // Validate JSON-LD blocks
-    const ldRegex = /<script\s+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi;
+    const ldRegex = /<script\s+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi;
     let ldMatch;
     while ((ldMatch = ldRegex.exec(html)) !== null) {
       try {
@@ -107,19 +106,12 @@ async function main() {
     }
   }
 
-  const sitemapPath = path.join(distDir, 'sitemap.xml');
-  const sitemapXml = await fs.readFile(sitemapPath, 'utf8');
+  const sitemapXml = await fs.readFile(path.join(outDir, 'sitemap.xml'), 'utf8');
   const sitemapLocs = Array.from(sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)).map((m) => m[1]);
 
-  const robotsPath = path.join(distDir, 'robots.txt');
-  const robotsTxt = await fs.readFile(robotsPath, 'utf8');
+  const robotsTxt = await fs.readFile(path.join(outDir, 'robots.txt'), 'utf8');
   if (!robotsTxt.includes('Sitemap:')) {
-    errors.push('dist/robots.txt missing Sitemap directive.');
-  }
-
-  const notFoundExists = htmlFiles.some((f) => f.endsWith('404.html'));
-  if (!notFoundExists) {
-    errors.push('dist/404.html missing.');
+    errors.push('out/robots.txt missing Sitemap directive.');
   }
 
   const reportDir = path.resolve('reports');
@@ -142,7 +134,7 @@ async function main() {
   );
 
   console.log(
-    `Post-build check: ${htmlFiles.length} HTML files (${indexableRoutes.length} indexable), ${sitemapLocs.length} sitemap URLs.`,
+    `Post-build check (Next.js out/): ${htmlFiles.length} HTML files (${indexableRoutes.length} indexable), ${sitemapLocs.length} sitemap URLs.`,
   );
   if (warnings.length > 0) {
     console.warn(`Post-build warnings (${warnings.length}):`);

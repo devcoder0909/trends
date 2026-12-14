@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://odisha.collegesdirectory.in/sitemap.xml

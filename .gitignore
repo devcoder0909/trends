@@ -2,9 +2,10 @@
 node_modules/
 .npm/
 
-# Build output
+# Next.js build output
+.next/
+out/
 dist/
-.astro/
 
 # Environment & secrets
 .env
@@ -25,3 +26,4 @@ Thumbs.db
 .vscode/
 .idea/
 *.log
+next-env.d.ts
