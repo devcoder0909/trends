@@ -1,0 +1,322 @@
+{
+  "id": "od-rourkela-nit-rourkela",
+  "aisheCode": null,
+  "slug": "nit-rourkela",
+  "name": "National Institute of Technology Rourkela",
+  "shortName": "NIT Rourkela",
+  "establishedYear": 1961,
+  "description": "National Institute of Technology Rourkela (NIT Rourkela) is a centrally funded Institute of National Importance in Rourkela, Odisha, originally established in 1961 as Regional Engineering College Rourkela and converted to an NIT in 2002. It offers undergraduate, postgraduate, and doctoral programs across engineering, sciences, management, and computer applications.",
+  "highlights": [
+    "Institute of National Importance under the NIT Act, Ministry of Education, Government of India",
+    "Ranked #13 in Engineering and #34 Overall in NIRF 2025",
+    "Offers BTech, MTech, MBA, MCA, Integrated MSc/BSc, BArch, and PhD programs"
+  ],
+  "state": "odisha",
+  "stateName": "Odisha",
+  "city": "rourkela",
+  "cityName": "Rourkela",
+  "district": "Sundargarh",
+  "address": "National Institute of Technology Rourkela, Rourkela, Odisha",
+  "pincode": "769008",
+  "institutionType": "Central Institute (INI)",
+  "ownership": "Government",
+  "officialWebsite": "https://www.nitrkl.ac.in",
+  "officialWebsiteUnavailableReason": null,
+  "affiliation": [
+    {
+      "universityName": "Autonomous Institute of National Importance (NIT Act)",
+      "affiliationType": "Statutory Autonomous University-Level Institute",
+      "sourceUrl": "https://www.nitrkl.ac.in",
+      "sourceOrganization": "NIT Rourkela",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "approvals": [
+    {
+      "body": "Ministry of Education (NIT Act)",
+      "status": "Institute of National Importance",
+      "sourceUrl": "https://www.nitrkl.ac.in",
+      "sourceOrganization": "NIT Rourkela",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "accreditations": [],
+  "categorySlugs": ["engineering", "btech", "mba", "mca", "bsc"],
+  "courses": [
+    {
+      "courseSlug": "btech",
+      "courseName": "Bachelor of Technology (BTech)",
+      "degree": "BTech",
+      "stream": "Engineering & Technology",
+      "categorySlugs": ["engineering", "btech"],
+      "durationYears": 4,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "10+2 with Physics, Chemistry, and Mathematics; admission through JEE Main and JoSAA/CSAB counseling",
+        "sourceUrl": "https://www.nitrkl.ac.in",
+        "sourceOrganization": "NIT Rourkela",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2025-26",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": ["JEE Main"]
+    },
+    {
+      "courseSlug": "mtech",
+      "courseName": "Master of Technology (MTech)",
+      "degree": "MTech",
+      "stream": "Engineering & Technology",
+      "categorySlugs": ["engineering"],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "BTech/BE or equivalent in relevant engineering branch; GATE / CCMT counseling",
+        "sourceUrl": "https://www.nitrkl.ac.in",
+        "sourceOrganization": "NIT Rourkela",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2025-26",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "totalFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "admissionExams": ["GATE"]
+    },
+    {
+      "courseSlug": "mba",
+      "courseName": "Master of Business Administration (MBA)",
+      "degree": "MBA",
+      "stream": "Management",
+      "categorySlugs": ["mba"],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "eligibility": {
+        "value": "Bachelor's degree with valid management entrance score as per School of Management, NIT Rourkela criteria",
+        "sourceUrl": "https://www.nitrkl.ac.in",
+        "sourceOrganization": "NIT Rourkela",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2025-26",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "totalFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "admissionExams": ["CAT"]
+    },
+    {
+      "courseSlug": "mca",
+      "courseName": "Master of Computer Applications (MCA)",
+      "degree": "MCA",
+      "stream": "Computer Applications",
+      "categorySlugs": ["mca"],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "eligibility": {
+        "value": "Relevant Bachelor's degree with Mathematics; admission through NIMCET",
+        "sourceUrl": "https://www.nitrkl.ac.in",
+        "sourceOrganization": "NIT Rourkela",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2025-26",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "totalFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "admissionExams": ["NIMCET"]
+    },
+    {
+      "courseSlug": "bsc",
+      "courseName": "Integrated MSc / BSc Science Programs",
+      "degree": "BSc / Integrated MSc",
+      "stream": "Science",
+      "categorySlugs": ["bsc"],
+      "durationYears": 5,
+      "mode": "Full-time",
+      "intake": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "eligibility": {
+        "value": "10+2 Science; admission through JEE Main and JoSAA counseling",
+        "sourceUrl": "https://www.nitrkl.ac.in",
+        "sourceOrganization": "NIT Rourkela",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2025-26",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "totalFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "admissionExams": ["JEE Main"]
+    }
+  ],
+  "facilities": {
+    "value": ["Residential Campus", "Central Library", "Research Laboratories"],
+    "sourceUrl": "https://www.nitrkl.ac.in",
+    "sourceOrganization": "NIT Rourkela",
+    "sourceType": "official_college",
+    "verifiedAt": "2026-12-14",
+    "academicYear": "2025-26",
+    "verificationStatus": "verified"
+  },
+  "admission": {
+    "admissionAuthority": {
+      "value": "JoSAA / CSAB (UG), CCMT (MTech), NIMCET (MCA)",
+      "sourceUrl": "https://www.nitrkl.ac.in",
+      "sourceOrganization": "NIT Rourkela",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
+    },
+    "acceptedExams": {
+      "value": ["JEE Main", "GATE", "CAT", "NIMCET"],
+      "sourceUrl": "https://www.nitrkl.ac.in",
+      "sourceOrganization": "NIT Rourkela",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
+    },
+    "applicationWindow": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "selectionProcess": {
+      "value": "Centralized national entrance rank and counseling allocation based on program.",
+      "sourceUrl": "https://www.nitrkl.ac.in",
+      "sourceOrganization": "NIT Rourkela",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
+    },
+    "officialAdmissionUrl": "https://www.nitrkl.ac.in"
+  },
+  "fees": {
+    "currency": "INR",
+    "tuitionRangeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "hostelFeeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "feeNotes": "Verify semester-wise tuition, hostel, and category fee waivers directly on the official NIT Rourkela fee schedule."
+  },
+  "placements": {
+    "medianSalaryInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "highestSalaryInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "placementRatePercent": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "reportingNote": "Placement statistics are published only after direct verification of official NIRF or Career Development Centre disclosures."
+  },
+  "rankings": [
+    {
+      "framework": "NIRF",
+      "category": "Engineering",
+      "rank": 13,
+      "rankBand": null,
+      "year": 2025,
+      "sourceUrl": "https://www.nirfindia.org",
+      "sourceOrganization": "Ministry of Education, Government of India",
+      "sourceType": "nirf",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    },
+    {
+      "framework": "NIRF",
+      "category": "Overall",
+      "rank": 34,
+      "rankBand": null,
+      "year": 2025,
+      "sourceUrl": "https://www.nirfindia.org",
+      "sourceOrganization": "Ministry of Education, Government of India",
+      "sourceType": "nirf",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "sourceRecords": [
+    {
+      "sourceId": "official-college",
+      "sourceName": "NIT Rourkela Official Website",
+      "sourceOrganization": "National Institute of Technology Rourkela",
+      "sourceType": "official_college",
+      "sourceUrl": "https://www.nitrkl.ac.in",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "fieldsCovered": ["identity", "address", "courses", "admissions"]
+    },
+    {
+      "sourceId": "nirf",
+      "sourceName": "NIRF India Rankings 2025",
+      "sourceOrganization": "Ministry of Education, Government of India",
+      "sourceType": "nirf",
+      "sourceUrl": "https://www.nirfindia.org",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025",
+      "fieldsCovered": ["rankings"]
+    }
+  ],
+  "dataStatus": "published",
+  "lastVerified": "2026-12-14",
+  "lastSubstantiveUpdate": "2026-12-14",
+  "published": true,
+  "indexable": true
+}

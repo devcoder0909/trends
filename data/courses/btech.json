@@ -1,0 +1,15 @@
+{
+  "slug": "btech",
+  "name": "Bachelor of Technology (BTech)",
+  "shortName": "BTech",
+  "level": "Undergraduate",
+  "stream": "Engineering & Technology",
+  "categorySlug": "btech",
+  "typicalDurationYears": 4,
+  "overview": "A four-year undergraduate professional degree in engineering and technology covering core branches such as Computer Science, Electronics, Mechanical, Civil, and Electrical Engineering.",
+  "typicalEligibility": "10+2 with Physics, Chemistry, and Mathematics from a recognized board, subject to institutional and entrance exam cutoffs.",
+  "commonEntranceExams": ["JEE Main", "JEE Advanced", "OJEE"],
+  "careerPathways": ["Software Engineering", "Core Engineering & R&D", "Public Sector Undertakings", "MTech / MS / MBA"],
+  "published": true,
+  "lastUpdated": "2026-12-14"
+}

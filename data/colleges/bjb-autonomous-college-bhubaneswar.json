@@ -1,0 +1,231 @@
+{
+  "id": "od-bhubaneswar-bjb-autonomous-college",
+  "aisheCode": null,
+  "slug": "bjb-autonomous-college-bhubaneswar",
+  "name": "Buxi Jagabandhu Bidyadhar Autonomous College",
+  "shortName": "BJB Autonomous College",
+  "establishedYear": 1957,
+  "description": "Buxi Jagabandhu Bidyadhar (BJB) Autonomous College, established in 1957 in Bhubaneswar and granted autonomous status in 1999, is a leading NAAC 'A' grade government degree college affiliated to Utkal University. It offers BA, BSc, BCom, BBA, BCA, and postgraduate courses.",
+  "highlights": [
+    "Established in 1957; Autonomous Government College since 1999",
+    "Accredited with NAAC Grade 'A'",
+    "Offers regular +3 degree courses alongside self-financing BBA, BCA, and PG programs"
+  ],
+  "state": "odisha",
+  "stateName": "Odisha",
+  "city": "bhubaneswar",
+  "cityName": "Bhubaneswar",
+  "district": "Khordha",
+  "address": "BJB Nagar, Bhubaneswar, Odisha",
+  "pincode": "751014",
+  "institutionType": "Autonomous Government College",
+  "ownership": "Government",
+  "officialWebsite": "https://bjbcollege.in",
+  "officialWebsiteUnavailableReason": null,
+  "affiliation": [
+    {
+      "universityName": "Utkal University, Bhubaneswar",
+      "affiliationType": "Autonomous Affiliated Government College",
+      "sourceUrl": "https://bjbcollege.in",
+      "sourceOrganization": "BJB Autonomous College",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "approvals": [
+    {
+      "body": "UGC / Department of Higher Education, Odisha",
+      "status": "Autonomous Government College",
+      "sourceUrl": "https://bjbcollege.in",
+      "sourceOrganization": "BJB Autonomous College",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "accreditations": [
+    {
+      "body": "NAAC",
+      "gradeOrStatus": "Grade A",
+      "cycleOrScope": "Institutional Accreditation",
+      "validUntil": null,
+      "sourceUrl": "https://bjbcollege.in",
+      "sourceOrganization": "BJB Autonomous College",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "categorySlugs": ["general-degree", "bsc", "bba", "bca", "mba"],
+  "courses": [
+    {
+      "courseSlug": "general-degree",
+      "courseName": "BA / BCom Honours & General Degree (+3)",
+      "degree": "BA / BCom",
+      "stream": "Arts, Science & Commerce",
+      "categorySlugs": ["general-degree"],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "eligibility": {
+        "value": "10+2 pass; centralized admission through SAMS Odisha (+3) merit list",
+        "sourceUrl": "https://www.samsodisha.gov.in",
+        "sourceOrganization": "SAMS Odisha",
+        "sourceType": "state_authority",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2025-26",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "totalFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "admissionExams": ["SAMS Odisha (+3) Merit"]
+    },
+    {
+      "courseSlug": "bsc",
+      "courseName": "Bachelor of Science (BSc Honours)",
+      "degree": "BSc",
+      "stream": "Science",
+      "categorySlugs": ["bsc", "general-degree"],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "eligibility": {
+        "value": "10+2 Science; admission through SAMS Odisha (+3) merit selection",
+        "sourceUrl": "https://www.samsodisha.gov.in",
+        "sourceOrganization": "SAMS Odisha",
+        "sourceType": "state_authority",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2025-26",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "totalFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "admissionExams": ["SAMS Odisha (+3) Merit"]
+    },
+    {
+      "courseSlug": "bba",
+      "courseName": "Bachelor of Business Administration (BBA)",
+      "degree": "BBA",
+      "stream": "Management",
+      "categorySlugs": ["bba"],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "eligibility": {
+        "value": "10+2 pass; self-financing admission as per college / SAMS notifications",
+        "sourceUrl": "https://bjbcollege.in",
+        "sourceOrganization": "BJB Autonomous College",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2025-26",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "totalFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verificationStatus": "unverified", "academicYear": null },
+      "admissionExams": ["SAMS Odisha Merit"]
+    },
+    {
+      "courseSlug": "bca",
+      "courseName": "Bachelor of Computer Applications (BCA)",
+      "degree": "BCA",
+      "stream": "Computer Applications",
+      "categorySlugs": ["bca"],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "eligibility": {
+        "value": "10+2 pass with Mathematics/IT/Science per college self-financing norms",
+        "sourceUrl": "https://bjbcollege.in",
+        "sourceOrganization": "BJB Autonomous College",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2025-26",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "totalFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "admissionExams": ["SAMS Odisha Merit"]
+    }
+  ],
+  "facilities": {
+    "value": ["College Library", "Science Laboratories", "Hostel Accommodation"],
+    "sourceUrl": "https://bjbcollege.in",
+    "sourceOrganization": "BJB Autonomous College",
+    "sourceType": "official_college",
+    "verifiedAt": "2026-12-14",
+    "academicYear": "2025-26",
+    "verificationStatus": "verified"
+  },
+  "admission": {
+    "admissionAuthority": {
+      "value": "SAMS Odisha (DHE, Government of Odisha)",
+      "sourceUrl": "https://www.samsodisha.gov.in",
+      "sourceOrganization": "Department of Higher Education, Odisha",
+      "sourceType": "state_authority",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
+    },
+    "acceptedExams": {
+      "value": ["SAMS Odisha (+3) Merit", "CPET Odisha"],
+      "sourceUrl": "https://www.samsodisha.gov.in",
+      "sourceOrganization": "SAMS Odisha",
+      "sourceType": "state_authority",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
+    },
+    "applicationWindow": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "selectionProcess": {
+      "value": "Merit-based selection via SAMS Odisha e-admission portal.",
+      "sourceUrl": "https://www.samsodisha.gov.in",
+      "sourceOrganization": "SAMS Odisha",
+      "sourceType": "state_authority",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
+    },
+    "officialAdmissionUrl": "https://bjbcollege.in"
+  },
+  "fees": {
+    "currency": "INR",
+    "tuitionRangeAnnual": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "hostelFeeAnnual": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "feeNotes": "Government regular +3 fees and self-financing program fees are published annually via SAMS and bjbcollege.in."
+  },
+  "placements": {
+    "medianSalaryInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "highestSalaryInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "placementRatePercent": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "reportingNote": "No verified placement disclosure available; students should consult the college placement cell directly."
+  },
+  "rankings": [],
+  "sourceRecords": [
+    {
+      "sourceId": "official-college",
+      "sourceName": "BJB Autonomous College Official Website",
+      "sourceOrganization": "BJB Autonomous College",
+      "sourceType": "official_college",
+      "sourceUrl": "https://bjbcollege.in",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "fieldsCovered": ["identity", "address", "accreditations", "courses"]
+    },
+    {
+      "sourceId": "sams-odisha",
+      "sourceName": "SAMS Odisha +3 Admission Portal",
+      "sourceOrganization": "Department of Higher Education, Odisha",
+      "sourceType": "state_authority",
+      "sourceUrl": "https://www.samsodisha.gov.in",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "fieldsCovered": ["admissions"]
+    }
+  ],
+  "dataStatus": "published",
+  "lastVerified": "2026-12-14",
+  "lastSubstantiveUpdate": "2026-12-14",
+  "published": true,
+  "indexable": true
+}

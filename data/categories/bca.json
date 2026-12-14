@@ -1,0 +1,13 @@
+{
+  "slug": "bca",
+  "name": "BCA Colleges",
+  "shortLabel": "BCA",
+  "stream": "Computer Applications",
+  "degreeLevel": "Undergraduate",
+  "routePattern": "directory-filter",
+  "enabledCitySlugs": [],
+  "overview": "Degree colleges and universities offering three-year Bachelor of Computer Applications (BCA) undergraduate programs.",
+  "typicalEntranceExams": ["SAMS Odisha Merit", "University Entrance", "CUET-UG"],
+  "published": true,
+  "lastUpdated": "2026-12-14"
+}

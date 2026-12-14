@@ -1,0 +1,210 @@
+{
+  "id": "od-bhubaneswar-silicon-university",
+  "aisheCode": null,
+  "slug": "silicon-university-bhubaneswar",
+  "name": "Silicon University",
+  "shortName": "Silicon University",
+  "establishedYear": 2001,
+  "description": "Silicon University, located at Silicon Hills in Patia, Bhubaneswar, originated as Silicon Institute of Technology in 2001 and transitioned into a State Private University in 2024. It offers BTech, MTech, MCA, and doctoral programs in engineering and computing.",
+  "highlights": [
+    "Established in 2001 as Silicon Institute of Technology; transitioned to State Private University in 2024",
+    "Listed in NIRF Engineering 201-300 rank band",
+    "Located in Patia, Bhubaneswar IT & education corridor"
+  ],
+  "state": "odisha",
+  "stateName": "Odisha",
+  "city": "bhubaneswar",
+  "cityName": "Bhubaneswar",
+  "district": "Khordha",
+  "address": "Silicon Hills, Patia, Bhubaneswar, Odisha",
+  "pincode": "751024",
+  "institutionType": "Private University",
+  "ownership": "Private",
+  "officialWebsite": "https://silicon.ac.in",
+  "officialWebsiteUnavailableReason": null,
+  "affiliation": [
+    {
+      "universityName": "Silicon University, Odisha",
+      "affiliationType": "State Private University",
+      "sourceUrl": "https://silicon.ac.in",
+      "sourceOrganization": "Silicon University",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "approvals": [
+    {
+      "body": "UGC / Government of Odisha",
+      "status": "State Private University",
+      "sourceUrl": "https://silicon.ac.in",
+      "sourceOrganization": "Silicon University",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "accreditations": [],
+  "categorySlugs": ["engineering", "btech", "mca"],
+  "courses": [
+    {
+      "courseSlug": "btech",
+      "courseName": "Bachelor of Technology (BTech)",
+      "degree": "BTech",
+      "stream": "Engineering & Technology",
+      "categorySlugs": ["engineering", "btech"],
+      "durationYears": 4,
+      "mode": "Full-time",
+      "intake": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "eligibility": {
+        "value": "10+2 with Physics, Chemistry, and Mathematics; admission via JEE Main / OJEE counseling",
+        "sourceUrl": "https://silicon.ac.in",
+        "sourceOrganization": "Silicon University",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2025-26",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "totalFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "admissionExams": ["JEE Main", "OJEE"]
+    },
+    {
+      "courseSlug": "mtech",
+      "courseName": "Master of Technology (MTech)",
+      "degree": "MTech",
+      "stream": "Engineering & Technology",
+      "categorySlugs": ["engineering"],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "eligibility": {
+        "value": "BTech/BE in relevant branch; GATE / OJEE PGAT",
+        "sourceUrl": "https://silicon.ac.in",
+        "sourceOrganization": "Silicon University",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2025-26",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "totalFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "admissionExams": ["GATE", "OJEE PGAT"]
+    },
+    {
+      "courseSlug": "mca",
+      "courseName": "Master of Computer Applications (MCA)",
+      "degree": "MCA",
+      "stream": "Computer Applications",
+      "categorySlugs": ["mca"],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "eligibility": {
+        "value": "Graduation with Mathematics as required under OJEE / university norms",
+        "sourceUrl": "https://silicon.ac.in",
+        "sourceOrganization": "Silicon University",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2025-26",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "totalFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "admissionExams": ["OJEE"]
+    }
+  ],
+  "facilities": {
+    "value": ["Engineering & Computing Labs", "Central Library", "Campus Hostels"],
+    "sourceUrl": "https://silicon.ac.in",
+    "sourceOrganization": "Silicon University",
+    "sourceType": "official_college",
+    "verifiedAt": "2026-12-14",
+    "academicYear": "2025-26",
+    "verificationStatus": "verified"
+  },
+  "admission": {
+    "admissionAuthority": {
+      "value": "OJEE / Silicon University Admissions",
+      "sourceUrl": "https://silicon.ac.in",
+      "sourceOrganization": "Silicon University",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
+    },
+    "acceptedExams": {
+      "value": ["JEE Main", "OJEE", "GATE"],
+      "sourceUrl": "https://silicon.ac.in",
+      "sourceOrganization": "Silicon University",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
+    },
+    "applicationWindow": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "selectionProcess": {
+      "value": "Merit-based counseling through JEE Main / OJEE or university admission process.",
+      "sourceUrl": "https://silicon.ac.in",
+      "sourceOrganization": "Silicon University",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
+    },
+    "officialAdmissionUrl": "https://silicon.ac.in"
+  },
+  "fees": {
+    "currency": "INR",
+    "tuitionRangeAnnual": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "hostelFeeAnnual": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "feeNotes": "Verify updated tuition and hostel fee notifications directly on silicon.ac.in."
+  },
+  "placements": {
+    "medianSalaryInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "highestSalaryInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "placementRatePercent": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "reportingNote": "Placement statistics are withheld until verified against official NIRF submitted data."
+  },
+  "rankings": [
+    {
+      "framework": "NIRF",
+      "category": "Engineering",
+      "rank": null,
+      "rankBand": "201-300",
+      "year": 2024,
+      "sourceUrl": "https://www.nirfindia.org",
+      "sourceOrganization": "Ministry of Education, Government of India",
+      "sourceType": "nirf",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "sourceRecords": [
+    {
+      "sourceId": "official-college",
+      "sourceName": "Silicon University Official Website",
+      "sourceOrganization": "Silicon University",
+      "sourceType": "official_college",
+      "sourceUrl": "https://silicon.ac.in",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "fieldsCovered": ["identity", "address", "courses"]
+    },
+    {
+      "sourceId": "nirf",
+      "sourceName": "NIRF Engineering Rank Band",
+      "sourceOrganization": "Ministry of Education, Government of India",
+      "sourceType": "nirf",
+      "sourceUrl": "https://www.nirfindia.org",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2024",
+      "fieldsCovered": ["rankings"]
+    }
+  ],
+  "dataStatus": "published",
+  "lastVerified": "2026-12-14",
+  "lastSubstantiveUpdate": "2026-12-14",
+  "published": true,
+  "indexable": true
+}

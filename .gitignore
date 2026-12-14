@@ -1,7 +1,27 @@
+# Dependencies
 node_modules/
-.wrangler/
-.dev.vars
-.env
+.npm/
+
+# Build output
 dist/
+.astro/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+.dev.vars
+*.pem
+*.key
+
+# Reports & temporary collected artifacts
+reports/
+.cache/
+scripts/collect/.tmp/
+
+# OS & editor files
 .DS_Store
 Thumbs.db
+.vscode/
+.idea/
+*.log

@@ -1,0 +1,86 @@
+[
+  {
+    "id": "aishe",
+    "name": "All India Survey on Higher Education (AISHE)",
+    "organization": "Ministry of Education, Government of India",
+    "type": "aishe",
+    "baseUrl": "https://aishe.gov.in",
+    "collectionMode": "dataset_download",
+    "robotsChecked": true,
+    "termsSummary": "Official Government of India higher education institution directory and survey codes.",
+    "refreshCadenceDays": 180,
+    "notes": "Primary canonical institution identifier (AISHE Code) and institution type source."
+  },
+  {
+    "id": "ugc",
+    "name": "University Grants Commission (UGC) Portal",
+    "organization": "University Grants Commission, India",
+    "type": "ugc",
+    "baseUrl": "https://www.ugc.gov.in",
+    "collectionMode": "automated_adapter",
+    "robotsChecked": true,
+    "termsSummary": "Public statutory university recognition lists (Section 2(f), 12(B), Deemed, Private, State, Central).",
+    "refreshCadenceDays": 90,
+    "notes": "Used to verify university recognition status and statutory approvals."
+  },
+  {
+    "id": "nirf",
+    "name": "National Institutional Ranking Framework (NIRF)",
+    "organization": "Ministry of Education, Government of India",
+    "type": "nirf",
+    "baseUrl": "https://www.nirfindia.org",
+    "collectionMode": "automated_adapter",
+    "robotsChecked": true,
+    "termsSummary": "Annual official national rankings and submitted institutional data PDFs.",
+    "refreshCadenceDays": 180,
+    "notes": "Authoritative source for official annual India Rankings by category."
+  },
+  {
+    "id": "aicte",
+    "name": "All India Council for Technical Education (AICTE)",
+    "organization": "AICTE, Government of India",
+    "type": "aicte",
+    "baseUrl": "https://www.aicte-india.org",
+    "collectionMode": "csv_manual_import",
+    "robotsChecked": true,
+    "termsSummary": "Official technical education approvals and approved intake disclosures; public portal uses interactive queries.",
+    "refreshCadenceDays": 180,
+    "notes": "Imported via verified official CSV export or official approval verification when interactive endpoints restrict scraping."
+  },
+  {
+    "id": "ojee",
+    "name": "Odisha Joint Entrance Examination (OJEE)",
+    "organization": "OJEE Cell, Government of Odisha",
+    "type": "state_authority",
+    "baseUrl": "https://ojee.nic.in",
+    "collectionMode": "automated_adapter",
+    "robotsChecked": true,
+    "termsSummary": "Official Odisha state counseling brochures, participating institutes, and admission schedules.",
+    "refreshCadenceDays": 30,
+    "notes": "Primary state authority for BTech, MBA, MCA, and technical counseling in Odisha."
+  },
+  {
+    "id": "sams-odisha",
+    "name": "SAMS Odisha Higher Education Portal",
+    "organization": "Department of Higher Education, Government of Odisha",
+    "type": "state_authority",
+    "baseUrl": "https://www.samsodisha.gov.in",
+    "collectionMode": "csv_manual_import",
+    "robotsChecked": true,
+    "termsSummary": "Official state e-admission portal for +3 degree (BA, BSc, BCom, BBA, BCA) and PG admissions.",
+    "refreshCadenceDays": 30,
+    "notes": "Official admission authority for general degree colleges in Odisha; supports structured CSV/JSON import."
+  },
+  {
+    "id": "official-college",
+    "name": "Official Institution Websites",
+    "organization": "Respective Universities and Colleges",
+    "type": "official_college",
+    "baseUrl": "https://odisha.gov.in",
+    "collectionMode": "automated_adapter",
+    "robotsChecked": true,
+    "termsSummary": "Publicly accessible official institutional disclosures (About, Academics, Admissions, Fees, NIRF disclosures).",
+    "refreshCadenceDays": 30,
+    "notes": "Always checks robots.txt before fetching and prefers structured public disclosures."
+  }
+]

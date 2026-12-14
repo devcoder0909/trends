@@ -1,0 +1,209 @@
+{
+  "id": "od-berhampur-khallikote-university",
+  "aisheCode": null,
+  "slug": "khallikote-unitary-university-berhampur",
+  "name": "Khallikote Unitary University",
+  "shortName": "Khallikote University, Berhampur",
+  "establishedYear": 1878,
+  "description": "Khallikote Unitary University in Berhampur, Ganjam district, Odisha originated in 1878 as Khallikote College and later transitioned into a unitary university. It offers undergraduate BA, BSc, BCom, and BBA programs alongside postgraduate Arts, Science, Commerce, and MCA courses.",
+  "highlights": [
+    "Historic southern Odisha institution founded in 1878",
+    "Offers undergraduate (BA, BSc, BCom, BBA) and postgraduate (MA, MSc, MCom, MCA) degrees",
+    "Located near Judicial Court, Berhampur"
+  ],
+  "state": "odisha",
+  "stateName": "Odisha",
+  "city": "berhampur",
+  "cityName": "Berhampur",
+  "district": "Ganjam",
+  "address": "Near Judicial Court, Berhampur, Ganjam, Odisha",
+  "pincode": "760001",
+  "institutionType": "State Public University",
+  "ownership": "Government",
+  "officialWebsite": "https://kuu.ac.in",
+  "officialWebsiteUnavailableReason": null,
+  "affiliation": [
+    {
+      "universityName": "Khallikote Unitary University / Berhampur University Framework",
+      "affiliationType": "State Unitary University",
+      "sourceUrl": "https://kuu.ac.in",
+      "sourceOrganization": "Khallikote Unitary University",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "approvals": [
+    {
+      "body": "UGC / Department of Higher Education, Odisha",
+      "status": "Recognized State Institution",
+      "sourceUrl": "https://kuu.ac.in",
+      "sourceOrganization": "Khallikote Unitary University",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "accreditations": [],
+  "categorySlugs": ["general-degree", "bsc", "bba", "mca"],
+  "courses": [
+    {
+      "courseSlug": "general-degree",
+      "courseName": "BA / BCom Honours & Postgraduate Degrees",
+      "degree": "BA / BCom / MA / MCom",
+      "stream": "Arts, Science & Commerce",
+      "categorySlugs": ["general-degree"],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "eligibility": {
+        "value": "10+2 pass for UG (+3) via SAMS Odisha; Bachelor's degree for PG via CPET",
+        "sourceUrl": "https://www.samsodisha.gov.in",
+        "sourceOrganization": "SAMS Odisha",
+        "sourceType": "state_authority",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2025-26",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "totalFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "admissionExams": ["SAMS Odisha (+3) Merit", "CPET Odisha"]
+    },
+    {
+      "courseSlug": "bsc",
+      "courseName": "Bachelor of Science (BSc Honours)",
+      "degree": "BSc",
+      "stream": "Science",
+      "categorySlugs": ["bsc", "general-degree"],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "eligibility": {
+        "value": "10+2 Science; admission through SAMS Odisha (+3) merit selection",
+        "sourceUrl": "https://www.samsodisha.gov.in",
+        "sourceOrganization": "SAMS Odisha",
+        "sourceType": "state_authority",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2025-26",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "totalFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "admissionExams": ["SAMS Odisha (+3) Merit"]
+    },
+    {
+      "courseSlug": "bba",
+      "courseName": "Bachelor of Business Administration (BBA)",
+      "degree": "BBA",
+      "stream": "Management",
+      "categorySlugs": ["bba"],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "eligibility": {
+        "value": "10+2 pass per institution and SAMS Odisha self-financing rules",
+        "sourceUrl": "https://kuu.ac.in",
+        "sourceOrganization": "Khallikote Unitary University",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2025-26",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "totalFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "admissionExams": ["SAMS Odisha Merit"]
+    },
+    {
+      "courseSlug": "mca",
+      "courseName": "Master of Computer Applications (MCA)",
+      "degree": "MCA",
+      "stream": "Computer Applications",
+      "categorySlugs": ["mca"],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "eligibility": {
+        "value": "Graduation with Mathematics; OJEE MCA counseling",
+        "sourceUrl": "https://kuu.ac.in",
+        "sourceOrganization": "Khallikote Unitary University",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2025-26",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "totalFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "admissionExams": ["OJEE"]
+    }
+  ],
+  "facilities": {
+    "value": ["Central Library", "Academic Laboratories"],
+    "sourceUrl": "https://kuu.ac.in",
+    "sourceOrganization": "Khallikote Unitary University",
+    "sourceType": "official_college",
+    "verifiedAt": "2026-12-14",
+    "academicYear": "2025-26",
+    "verificationStatus": "verified"
+  },
+  "admission": {
+    "admissionAuthority": {
+      "value": "SAMS Odisha & OJEE",
+      "sourceUrl": "https://www.samsodisha.gov.in",
+      "sourceOrganization": "Department of Higher Education, Odisha",
+      "sourceType": "state_authority",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
+    },
+    "acceptedExams": {
+      "value": ["SAMS Odisha (+3) Merit", "CPET Odisha", "OJEE"],
+      "sourceUrl": "https://kuu.ac.in",
+      "sourceOrganization": "Khallikote Unitary University",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
+    },
+    "applicationWindow": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "selectionProcess": {
+      "value": "Merit-based admission via SAMS Odisha for degree courses and OJEE for MCA.",
+      "sourceUrl": "https://www.samsodisha.gov.in",
+      "sourceOrganization": "SAMS Odisha",
+      "sourceType": "state_authority",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
+    },
+    "officialAdmissionUrl": "https://kuu.ac.in"
+  },
+  "fees": {
+    "currency": "INR",
+    "tuitionRangeAnnual": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "hostelFeeAnnual": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "feeNotes": "Verify updated course fee notifications on kuu.ac.in and SAMS Odisha."
+  },
+  "placements": {
+    "medianSalaryInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "highestSalaryInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "placementRatePercent": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "reportingNote": "No verified placement disclosure available."
+  },
+  "rankings": [],
+  "sourceRecords": [
+    {
+      "sourceId": "official-college",
+      "sourceName": "Khallikote Unitary University Website",
+      "sourceOrganization": "Khallikote Unitary University",
+      "sourceType": "official_college",
+      "sourceUrl": "https://kuu.ac.in",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "fieldsCovered": ["identity", "address", "courses"]
+    }
+  ],
+  "dataStatus": "published",
+  "lastVerified": "2026-12-14",
+  "lastSubstantiveUpdate": "2026-12-14",
+  "published": true,
+  "indexable": true
+}

@@ -1,0 +1,13 @@
+{
+  "slug": "mba",
+  "name": "MBA Colleges",
+  "shortLabel": "MBA",
+  "stream": "Management",
+  "degreeLevel": "Postgraduate",
+  "routePattern": "state-and-city",
+  "enabledCitySlugs": ["bhubaneswar"],
+  "overview": "Management institutes and university departments offering two-year Master of Business Administration (MBA) programs recognized by UGC or AICTE.",
+  "typicalEntranceExams": ["CAT", "XAT", "MAT", "CMAT", "OJEE"],
+  "published": true,
+  "lastUpdated": "2026-12-14"
+}

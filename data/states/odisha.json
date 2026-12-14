@@ -1,0 +1,27 @@
+{
+  "slug": "odisha",
+  "name": "Odisha",
+  "code": "OD",
+  "country": "India",
+  "capitalCitySlug": "bhubaneswar",
+  "overview": "Odisha hosts centrally funded Institutes of National Importance, state public universities, autonomous degree colleges, and private technical universities regulated by UGC, AICTE, and state bodies such as the Department of Higher Education (DHE), SAMS Odisha, and OJEE.",
+  "higherEducationAuthorities": [
+    {
+      "name": "Department of Higher Education, Government of Odisha",
+      "role": "State higher education policy, state universities, and government degree colleges",
+      "url": "https://dhe.odisha.gov.in"
+    },
+    {
+      "name": "SAMS Odisha (Student Academic Management System)",
+      "role": "Centralized e-admission portal for undergraduate (+3) and postgraduate degree admissions in Odisha",
+      "url": "https://www.samsodisha.gov.in"
+    },
+    {
+      "name": "Odisha Joint Entrance Examination (OJEE)",
+      "role": "State counseling and entrance admissions for BTech, MBA, MCA, and lateral-entry technical programs",
+      "url": "https://ojee.nic.in"
+    }
+  ],
+  "published": true,
+  "lastUpdated": "2026-12-14"
+}

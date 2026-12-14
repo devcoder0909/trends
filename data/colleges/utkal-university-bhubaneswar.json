@@ -1,0 +1,209 @@
+{
+  "id": "od-bhubaneswar-utkal-university",
+  "aisheCode": null,
+  "slug": "utkal-university-bhubaneswar",
+  "name": "Utkal University",
+  "shortName": "Utkal University",
+  "establishedYear": 1943,
+  "description": "Utkal University, founded in 1943 and headquartered at Vani Vihar, Bhubaneswar, is the oldest public university in Odisha. Accredited with NAAC A+, it serves as both a postgraduate teaching university offering MBA, MCA, MA, MSc, MCom, and Law programs and an affiliating university for colleges across coastal and central Odisha.",
+  "highlights": [
+    "Oldest university in Odisha (established November 27, 1943)",
+    "Accredited with NAAC A+ Grade",
+    "Major postgraduate teaching and affiliating state public university at Vani Vihar, Bhubaneswar"
+  ],
+  "state": "odisha",
+  "stateName": "Odisha",
+  "city": "bhubaneswar",
+  "cityName": "Bhubaneswar",
+  "district": "Khordha",
+  "address": "Vani Vihar, Bhubaneswar, Odisha",
+  "pincode": "751004",
+  "institutionType": "State Public University",
+  "ownership": "Government",
+  "officialWebsite": "https://utkaluniversity.ac.in",
+  "officialWebsiteUnavailableReason": null,
+  "affiliation": [
+    {
+      "universityName": "Utkal University (State Public University)",
+      "affiliationType": "State Teaching & Affiliating University",
+      "sourceUrl": "https://utkaluniversity.ac.in",
+      "sourceOrganization": "Utkal University",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "approvals": [
+    {
+      "body": "UGC",
+      "status": "Recognized State Public University",
+      "sourceUrl": "https://utkaluniversity.ac.in",
+      "sourceOrganization": "Utkal University",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "accreditations": [
+    {
+      "body": "NAAC",
+      "gradeOrStatus": "Grade A+",
+      "cycleOrScope": "Institutional Accreditation",
+      "validUntil": null,
+      "sourceUrl": "https://utkaluniversity.ac.in",
+      "sourceOrganization": "Utkal University",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "categorySlugs": ["mba", "mca", "general-degree"],
+  "courses": [
+    {
+      "courseSlug": "mba",
+      "courseName": "Master of Business Administration (MBA)",
+      "degree": "MBA",
+      "stream": "Management",
+      "categorySlugs": ["mba"],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "eligibility": {
+        "value": "Bachelor's degree with qualifying OJEE / CMAT / MAT / university entrance score per department rules",
+        "sourceUrl": "https://utkaluniversity.ac.in",
+        "sourceOrganization": "Utkal University",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2025-26",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "totalFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "admissionExams": ["OJEE", "CMAT", "MAT"]
+    },
+    {
+      "courseSlug": "mca",
+      "courseName": "Master of Computer Applications (MCA)",
+      "degree": "MCA",
+      "stream": "Computer Applications",
+      "categorySlugs": ["mca"],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "eligibility": {
+        "value": "Graduation with Mathematics; admission through OJEE MCA counseling",
+        "sourceUrl": "https://utkaluniversity.ac.in",
+        "sourceOrganization": "Utkal University",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2025-26",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "totalFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "admissionExams": ["OJEE"]
+    },
+    {
+      "courseSlug": "general-degree",
+      "courseName": "Postgraduate Arts, Science & Commerce (MA / MSc / MCom)",
+      "degree": "MA / MSc / MCom",
+      "stream": "Arts, Science & Commerce",
+      "categorySlugs": ["general-degree"],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "eligibility": {
+        "value": "Relevant Bachelor's degree; selection through Odisha CPET / SAMS PG portal",
+        "sourceUrl": "https://www.samsodisha.gov.in",
+        "sourceOrganization": "SAMS Odisha",
+        "sourceType": "state_authority",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2025-26",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "totalFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "admissionExams": ["CPET Odisha"]
+    }
+  ],
+  "facilities": {
+    "value": ["Parija Central Library", "University Hostels", "Departmental Laboratories"],
+    "sourceUrl": "https://utkaluniversity.ac.in",
+    "sourceOrganization": "Utkal University",
+    "sourceType": "official_college",
+    "verifiedAt": "2026-12-14",
+    "academicYear": "2025-26",
+    "verificationStatus": "verified"
+  },
+  "admission": {
+    "admissionAuthority": {
+      "value": "SAMS Odisha (CPET) & OJEE (Professional PG)",
+      "sourceUrl": "https://www.samsodisha.gov.in",
+      "sourceOrganization": "Department of Higher Education, Odisha",
+      "sourceType": "state_authority",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
+    },
+    "acceptedExams": {
+      "value": ["CPET Odisha", "OJEE"],
+      "sourceUrl": "https://utkaluniversity.ac.in",
+      "sourceOrganization": "Utkal University",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
+    },
+    "applicationWindow": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "selectionProcess": {
+      "value": "Centralized state CPET merit for PG degree courses and OJEE counseling for MBA/MCA.",
+      "sourceUrl": "https://www.samsodisha.gov.in",
+      "sourceOrganization": "SAMS Odisha",
+      "sourceType": "state_authority",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
+    },
+    "officialAdmissionUrl": "https://utkaluniversity.ac.in"
+  },
+  "fees": {
+    "currency": "INR",
+    "tuitionRangeAnnual": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "hostelFeeAnnual": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "feeNotes": "Regular and self-financing department fee schedules are published in the annual Utkal University admission prospectus."
+  },
+  "placements": {
+    "medianSalaryInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "highestSalaryInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "placementRatePercent": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "reportingNote": "Placement figures are omitted until verified directly from official departmental placement disclosures."
+  },
+  "rankings": [],
+  "sourceRecords": [
+    {
+      "sourceId": "official-college",
+      "sourceName": "Utkal University Official Website",
+      "sourceOrganization": "Utkal University",
+      "sourceType": "official_college",
+      "sourceUrl": "https://utkaluniversity.ac.in",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "fieldsCovered": ["identity", "address", "accreditations", "courses"]
+    },
+    {
+      "sourceId": "sams-odisha",
+      "sourceName": "SAMS Odisha PG Portal",
+      "sourceOrganization": "Department of Higher Education, Odisha",
+      "sourceType": "state_authority",
+      "sourceUrl": "https://www.samsodisha.gov.in",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "fieldsCovered": ["admissions"]
+    }
+  ],
+  "dataStatus": "published",
+  "lastVerified": "2026-12-14",
+  "lastSubstantiveUpdate": "2026-12-14",
+  "published": true,
+  "indexable": true
+}

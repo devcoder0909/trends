@@ -1,0 +1,98 @@
+import type { CollegeRecord, CourseRecord } from '../data/types';
+
+export interface BreadcrumbItem {
+  name: string;
+  url: string;
+}
+
+export function buildBreadcrumbSchema(items: BreadcrumbItem[]): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: item.name,
+      item: item.url,
+    })),
+  };
+}
+
+export function buildWebsiteSchema(siteUrl: string, siteName: string): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: siteName,
+    url: siteUrl,
+    inLanguage: 'en-IN',
+  };
+}
+
+/**
+ * Generates CollegeOrUniversity JSON-LD strictly from visible, verified fields.
+ * Never fabricates aggregateRating or review entries.
+ */
+export function buildCollegeSchema(college: CollegeRecord, canonicalUrl: string): Record<string, unknown> {
+  const schema: Record<string, unknown> = {
+    '@context': 'https://schema.org',
+    '@type': 'CollegeOrUniversity',
+    name: college.name,
+    url: canonicalUrl,
+    description: college.description,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: college.address,
+      addressLocality: college.cityName,
+      addressRegion: college.stateName,
+      ...(college.pincode ? { postalCode: college.pincode } : {}),
+      addressCountry: 'IN',
+    },
+  };
+
+  if (college.shortName) {
+    schema.alternateName = college.shortName;
+  }
+
+  if (college.establishedYear) {
+    schema.foundingDate = String(college.establishedYear);
+  }
+
+  if (college.officialWebsite) {
+    schema.sameAs = [college.officialWebsite];
+  }
+
+  return schema;
+}
+
+export function buildDirectoryItemListSchema(
+  title: string,
+  canonicalUrl: string,
+  colleges: CollegeRecord[],
+  baseSiteUrl: string,
+): Record<string, unknown> {
+  const cleanBase = baseSiteUrl.replace(/\/+$/, '');
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: title,
+    url: canonicalUrl,
+    numberOfItems: colleges.length,
+    itemListElement: colleges.map((col, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: col.name,
+      url: `${cleanBase}/college/${col.slug}/`,
+    })),
+  };
+}
+
+export function buildCourseSchema(course: CourseRecord, canonicalUrl: string): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Course',
+    name: course.name,
+    description: course.overview,
+    url: canonicalUrl,
+    educationalLevel: course.level,
+  };
+}

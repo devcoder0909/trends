@@ -1,0 +1,197 @@
+{
+  "id": "od-cuttack-shailabala-womens-college",
+  "aisheCode": null,
+  "slug": "shailabala-womens-autonomous-college-cuttack",
+  "name": "Shailabala Women's Autonomous College",
+  "shortName": "Shailabala Women's College",
+  "establishedYear": null,
+  "description": "Shailabala Women's Autonomous College, located at Buxibazar, Mission Road in Cuttack, Odisha, is a prominent public women's autonomous degree institution offering undergraduate BA, BSc, and BCom honors programs alongside postgraduate MA, MSc, MCom, and MBA courses.",
+  "highlights": [
+    "Public Women's Autonomous Degree College in Cuttack",
+    "Offers UG (BA, BSc, BCom) and PG (MA, MSc, MCom, MBA) programs",
+    "Centralized +3 and PG admissions through SAMS Odisha"
+  ],
+  "state": "odisha",
+  "stateName": "Odisha",
+  "city": "cuttack",
+  "cityName": "Cuttack",
+  "district": "Cuttack",
+  "address": "Buxibazar, Mission Road, Near Chandi Mandir, Cuttack, Odisha",
+  "pincode": "753001",
+  "institutionType": "Autonomous Government College",
+  "ownership": "Government",
+  "officialWebsite": "https://www.shailabalawomenscollege.ac.in",
+  "officialWebsiteUnavailableReason": null,
+  "affiliation": [
+    {
+      "universityName": "Rama Devi Women's University / DHE Odisha Autonomous Framework",
+      "affiliationType": "Autonomous Government Women's College",
+      "sourceUrl": "https://www.shailabalawomenscollege.ac.in",
+      "sourceOrganization": "Shailabala Women's Autonomous College",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "approvals": [
+    {
+      "body": "Department of Higher Education, Odisha",
+      "status": "Autonomous Government College",
+      "sourceUrl": "https://www.shailabalawomenscollege.ac.in",
+      "sourceOrganization": "Shailabala Women's Autonomous College",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "accreditations": [],
+  "categorySlugs": ["general-degree", "bsc", "mba"],
+  "courses": [
+    {
+      "courseSlug": "general-degree",
+      "courseName": "BA / BCom Honours (+3)",
+      "degree": "BA / BCom",
+      "stream": "Arts, Science & Commerce",
+      "categorySlugs": ["general-degree"],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "eligibility": {
+        "value": "10+2 pass; women candidates admitted via SAMS Odisha (+3) merit selection",
+        "sourceUrl": "https://www.samsodisha.gov.in",
+        "sourceOrganization": "SAMS Odisha",
+        "sourceType": "state_authority",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2025-26",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "totalFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "admissionExams": ["SAMS Odisha (+3) Merit"]
+    },
+    {
+      "courseSlug": "bsc",
+      "courseName": "Bachelor of Science (BSc Honours)",
+      "degree": "BSc",
+      "stream": "Science",
+      "categorySlugs": ["bsc", "general-degree"],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "eligibility": {
+        "value": "10+2 Science; admission through SAMS Odisha (+3) merit counseling",
+        "sourceUrl": "https://www.samsodisha.gov.in",
+        "sourceOrganization": "SAMS Odisha",
+        "sourceType": "state_authority",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2025-26",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "totalFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "admissionExams": ["SAMS Odisha (+3) Merit"]
+    },
+    {
+      "courseSlug": "mba",
+      "courseName": "Master of Business Administration (MBA)",
+      "degree": "MBA",
+      "stream": "Management",
+      "categorySlugs": ["mba"],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "eligibility": {
+        "value": "Bachelor's degree per college / state management admission guidelines",
+        "sourceUrl": "https://www.shailabalawomenscollege.ac.in",
+        "sourceOrganization": "Shailabala Women's Autonomous College",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2025-26",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "totalFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "admissionExams": ["OJEE"]
+    }
+  ],
+  "facilities": {
+    "value": ["College Library", "Science Laboratories", "Women's Hostel"],
+    "sourceUrl": "https://www.shailabalawomenscollege.ac.in",
+    "sourceOrganization": "Shailabala Women's Autonomous College",
+    "sourceType": "official_college",
+    "verifiedAt": "2026-12-14",
+    "academicYear": "2025-26",
+    "verificationStatus": "verified"
+  },
+  "admission": {
+    "admissionAuthority": {
+      "value": "SAMS Odisha (DHE, Government of Odisha)",
+      "sourceUrl": "https://www.samsodisha.gov.in",
+      "sourceOrganization": "Department of Higher Education, Odisha",
+      "sourceType": "state_authority",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
+    },
+    "acceptedExams": {
+      "value": ["SAMS Odisha (+3) Merit", "CPET Odisha"],
+      "sourceUrl": "https://www.samsodisha.gov.in",
+      "sourceOrganization": "SAMS Odisha",
+      "sourceType": "state_authority",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
+    },
+    "applicationWindow": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "selectionProcess": {
+      "value": "Centralized state SAMS Odisha merit-based admission.",
+      "sourceUrl": "https://www.samsodisha.gov.in",
+      "sourceOrganization": "SAMS Odisha",
+      "sourceType": "state_authority",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
+    },
+    "officialAdmissionUrl": "https://www.shailabalawomenscollege.ac.in"
+  },
+  "fees": {
+    "currency": "INR",
+    "tuitionRangeAnnual": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "hostelFeeAnnual": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "feeNotes": "Verify updated +3 and self-financing fees on SAMS Odisha or shailabalawomenscollege.ac.in."
+  },
+  "placements": {
+    "medianSalaryInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "highestSalaryInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "placementRatePercent": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "reportingNote": "No verified placement disclosure available."
+  },
+  "rankings": [],
+  "sourceRecords": [
+    {
+      "sourceId": "official-college",
+      "sourceName": "Shailabala Women's Autonomous College Website",
+      "sourceOrganization": "Shailabala Women's Autonomous College",
+      "sourceType": "official_college",
+      "sourceUrl": "https://www.shailabalawomenscollege.ac.in",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "fieldsCovered": ["identity", "address", "courses"]
+    },
+    {
+      "sourceId": "sams-odisha",
+      "sourceName": "SAMS Odisha Admission Portal",
+      "sourceOrganization": "Department of Higher Education, Odisha",
+      "sourceType": "state_authority",
+      "sourceUrl": "https://www.samsodisha.gov.in",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "fieldsCovered": ["admissions"]
+    }
+  ],
+  "dataStatus": "published",
+  "lastVerified": "2026-12-14",
+  "lastSubstantiveUpdate": "2026-12-14",
+  "published": true,
+  "indexable": true
+}

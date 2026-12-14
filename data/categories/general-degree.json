@@ -1,0 +1,13 @@
+{
+  "slug": "general-degree",
+  "name": "General Degree Colleges",
+  "shortLabel": "General Degree",
+  "stream": "Arts, Science & Commerce",
+  "degreeLevel": "Multi-level",
+  "routePattern": "directory-filter",
+  "enabledCitySlugs": [],
+  "overview": "State public universities and autonomous degree colleges offering undergraduate (+3) and postgraduate Arts, Science, and Commerce degrees.",
+  "typicalEntranceExams": ["SAMS Odisha (+3) Merit", "CPET Odisha", "CUET"],
+  "published": true,
+  "lastUpdated": "2026-12-14"
+}

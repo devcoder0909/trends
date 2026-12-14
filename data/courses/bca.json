@@ -1,0 +1,15 @@
+{
+  "slug": "bca",
+  "name": "Bachelor of Computer Applications (BCA)",
+  "shortName": "BCA",
+  "level": "Undergraduate",
+  "stream": "Computer Applications",
+  "categorySlug": "bca",
+  "typicalDurationYears": 3,
+  "overview": "An undergraduate degree in computer programming, web systems, database management, and applied software engineering.",
+  "typicalEligibility": "10+2 pass from a recognized board with Mathematics/Computer Science or as prescribed by the university.",
+  "commonEntranceExams": ["SAMS Odisha Merit", "University Entrance", "CUET-UG"],
+  "careerPathways": ["Junior Software Developer", "Web & Application Development", "MCA / MSc Computer Science"],
+  "published": true,
+  "lastUpdated": "2026-12-14"
+}

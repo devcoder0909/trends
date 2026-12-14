@@ -1,0 +1,13 @@
+{
+  "slug": "btech",
+  "name": "BTech Colleges",
+  "shortLabel": "BTech",
+  "stream": "Engineering & Technology",
+  "degreeLevel": "Undergraduate",
+  "routePattern": "state-only",
+  "enabledCitySlugs": [],
+  "overview": "Colleges and universities offering four-year Bachelor of Technology (BTech) programs with admissions via JEE Main, JEE Advanced, or state OJEE counseling.",
+  "typicalEntranceExams": ["JEE Main", "JEE Advanced", "OJEE"],
+  "published": true,
+  "lastUpdated": "2026-12-14"
+}

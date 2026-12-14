@@ -1,0 +1,13 @@
+{
+  "slug": "bba",
+  "name": "BBA Colleges",
+  "shortLabel": "BBA",
+  "stream": "Management",
+  "degreeLevel": "Undergraduate",
+  "routePattern": "directory-filter",
+  "enabledCitySlugs": [],
+  "overview": "Undergraduate management colleges and university schools offering Bachelor of Business Administration (BBA) programs.",
+  "typicalEntranceExams": ["SAMS Odisha Merit", "University Entrance", "CUET-UG"],
+  "published": true,
+  "lastUpdated": "2026-12-14"
+}

@@ -1,0 +1,13 @@
+{
+  "slug": "bsc",
+  "name": "BSc Colleges",
+  "shortLabel": "BSc",
+  "stream": "Science",
+  "degreeLevel": "Undergraduate",
+  "routePattern": "directory-filter",
+  "enabledCitySlugs": [],
+  "overview": "Public universities and autonomous degree colleges offering undergraduate Bachelor of Science (BSc) honors and general science programs.",
+  "typicalEntranceExams": ["SAMS Odisha Merit", "CUET-UG", "IISER Aptitude Test"],
+  "published": true,
+  "lastUpdated": "2026-12-14"
+}

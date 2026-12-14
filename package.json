@@ -1,19 +1,28 @@
 {
-  "name": "trends",
+  "name": "india-college-directory",
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "description": "Static-first, source-transparent Indian college discovery directory built with Astro, TypeScript, and structured JSON.",
   "scripts": {
-    "dev": "wrangler dev",
-    "deploy": "wrangler deploy",
-    "db:init": "wrangler d1 execute trends-db --remote --file=schema.sql",
-    "db:init:local": "wrangler d1 execute trends-db --local --file=schema.sql",
-    "db:migrate:001": "wrangler d1 execute trends-db --remote --file=migrations/001_quality_upgrade.sql",
-    "db:migrate:002": "wrangler d1 execute trends-db --remote --file=migrations/002_tiered_lifetime.sql",
-    "test:content": "node test/test-content.js",
-    "test:lifetime": "node test/test-lifetime.js"
+    "dev": "astro dev",
+    "build": "npm run data:validate && astro check && astro build && npm run build:post",
+    "preview": "astro preview",
+    "astro": "astro",
+    "check": "astro check",
+    "data:collect": "node scripts/collect/run-all.mjs",
+    "data:normalize": "node scripts/normalize/normalize-all.mjs",
+    "data:validate": "node scripts/validate/validate-all.mjs",
+    "data:report": "node scripts/report/generate-report.mjs",
+    "build:post": "node scripts/build/post-build.mjs",
+    "test": "node --test tests/data/*.test.mjs tests/seo/*.test.mjs tests/routes/*.test.mjs"
+  },
+  "dependencies": {
+    "astro": "^5.7.10"
   },
   "devDependencies": {
-    "wrangler": "^4.168.0"
+    "@astrojs/check": "^0.9.4",
+    "@types/node": "^26.6.12",
+    "typescript": "^5.8.3"
   }
 }

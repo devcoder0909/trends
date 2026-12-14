@@ -1,0 +1,81 @@
+{
+  "id": "od-cuttack-christ-college",
+  "aisheCode": null,
+  "slug": "christ-college-cuttack",
+  "name": "Christ College, Cuttack",
+  "shortName": "Christ College Cuttack",
+  "establishedYear": null,
+  "description": "Christ College, located at Chandi Chhak, Tulsipur in Cuttack, Odisha, offers undergraduate (+3) BA, BSc, and BCom degree programs alongside select postgraduate courses. Record is held in needs_review state pending full affiliation and SAMS intake verification.",
+  "highlights": [
+    "Government-aided / recognized degree college in Tulsipur, Cuttack"
+  ],
+  "state": "odisha",
+  "stateName": "Odisha",
+  "city": "cuttack",
+  "cityName": "Cuttack",
+  "district": "Cuttack",
+  "address": "Chandi Chhak, Tulsipur, Cuttack, Odisha",
+  "pincode": "753008",
+  "institutionType": "Government-Aided College",
+  "ownership": "Government-Aided",
+  "officialWebsite": "https://www.christcollege.ac.in",
+  "officialWebsiteUnavailableReason": null,
+  "affiliation": [],
+  "approvals": [],
+  "accreditations": [],
+  "categorySlugs": ["general-degree", "bsc"],
+  "courses": [
+    {
+      "courseSlug": "general-degree",
+      "courseName": "BA / BCom Honours (+3)",
+      "degree": "BA / BCom",
+      "stream": "Arts, Science & Commerce",
+      "categorySlugs": ["general-degree"],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "eligibility": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "annualFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "totalFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "admissionExams": ["SAMS Odisha (+3) Merit"]
+    }
+  ],
+  "facilities": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+  "admission": {
+    "admissionAuthority": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "acceptedExams": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "applicationWindow": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "selectionProcess": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "officialAdmissionUrl": null
+  },
+  "fees": {
+    "currency": "INR",
+    "tuitionRangeAnnual": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "hostelFeeAnnual": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "feeNotes": null
+  },
+  "placements": {
+    "medianSalaryInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "highestSalaryInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "placementRatePercent": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "reportingNote": null
+  },
+  "rankings": [],
+  "sourceRecords": [
+    {
+      "sourceId": "official-college",
+      "sourceName": "Christ College Cuttack Website",
+      "sourceOrganization": "Christ College, Cuttack",
+      "sourceType": "official_college",
+      "sourceUrl": "https://www.christcollege.ac.in",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "fieldsCovered": ["identity", "address"]
+    }
+  ],
+  "dataStatus": "needs_review",
+  "lastVerified": "2026-12-14",
+  "lastSubstantiveUpdate": "2026-12-14",
+  "published": false,
+  "indexable": false
+}

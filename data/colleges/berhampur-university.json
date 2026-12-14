@@ -1,0 +1,199 @@
+{
+  "id": "od-berhampur-berhampur-university",
+  "aisheCode": null,
+  "slug": "berhampur-university",
+  "name": "Berhampur University",
+  "shortName": "Berhampur University",
+  "establishedYear": 1967,
+  "description": "Berhampur University, established on January 2, 1967 at Bhanja Bihar in Berhampur, Ganjam district, is a state public university serving southern Odisha. Accredited with NAAC Grade 'A', it offers postgraduate MA, MSc, MCom, MBA, MCA, LLB/LLM, and doctoral programs.",
+  "highlights": [
+    "State Public University established in 1967 at Bhanja Bihar, Berhampur",
+    "Accredited with NAAC Grade 'A'",
+    "Offers 24+ postgraduate departments alongside MBA, MCA, and Law programs"
+  ],
+  "state": "odisha",
+  "stateName": "Odisha",
+  "city": "berhampur",
+  "cityName": "Berhampur",
+  "district": "Ganjam",
+  "address": "Bhanja Bihar, Berhampur, Ganjam, Odisha",
+  "pincode": "760007",
+  "institutionType": "State Public University",
+  "ownership": "Government",
+  "officialWebsite": "https://www.buodisha.edu.in",
+  "officialWebsiteUnavailableReason": null,
+  "affiliation": [
+    {
+      "universityName": "Berhampur University (State Public University)",
+      "affiliationType": "State Teaching & Affiliating University",
+      "sourceUrl": "https://www.buodisha.edu.in",
+      "sourceOrganization": "Berhampur University",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "approvals": [
+    {
+      "body": "UGC",
+      "status": "Recognized State Public University",
+      "sourceUrl": "https://www.buodisha.edu.in",
+      "sourceOrganization": "Berhampur University",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "accreditations": [
+    {
+      "body": "NAAC",
+      "gradeOrStatus": "Grade A",
+      "cycleOrScope": "Institutional Accreditation",
+      "validUntil": null,
+      "sourceUrl": "https://www.buodisha.edu.in",
+      "sourceOrganization": "Berhampur University",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "categorySlugs": ["mba", "mca", "general-degree"],
+  "courses": [
+    {
+      "courseSlug": "mba",
+      "courseName": "Master of Business Administration (MBA)",
+      "degree": "MBA",
+      "stream": "Management",
+      "categorySlugs": ["mba"],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "eligibility": {
+        "value": "Bachelor's degree with qualifying OJEE / recognized management entrance score",
+        "sourceUrl": "https://www.buodisha.edu.in",
+        "sourceOrganization": "Berhampur University",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2025-26",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "totalFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "admissionExams": ["OJEE"]
+    },
+    {
+      "courseSlug": "mca",
+      "courseName": "Master of Computer Applications (MCA)",
+      "degree": "MCA",
+      "stream": "Computer Applications",
+      "categorySlugs": ["mca"],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "eligibility": {
+        "value": "Graduation with Mathematics; admission via OJEE MCA counseling",
+        "sourceUrl": "https://www.buodisha.edu.in",
+        "sourceOrganization": "Berhampur University",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2025-26",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "totalFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "admissionExams": ["OJEE"]
+    },
+    {
+      "courseSlug": "general-degree",
+      "courseName": "Postgraduate Degrees (MA / MSc / MCom)",
+      "degree": "MA / MSc / MCom",
+      "stream": "Arts, Science & Commerce",
+      "categorySlugs": ["general-degree"],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "eligibility": {
+        "value": "Relevant Bachelor's degree; selection through Odisha CPET / SAMS PG portal",
+        "sourceUrl": "https://www.samsodisha.gov.in",
+        "sourceOrganization": "SAMS Odisha",
+        "sourceType": "state_authority",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2025-26",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "totalFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "admissionExams": ["CPET Odisha"]
+    }
+  ],
+  "facilities": {
+    "value": ["Central Library", "Campus Hostels", "Science & Research Labs"],
+    "sourceUrl": "https://www.buodisha.edu.in",
+    "sourceOrganization": "Berhampur University",
+    "sourceType": "official_college",
+    "verifiedAt": "2026-12-14",
+    "academicYear": "2025-26",
+    "verificationStatus": "verified"
+  },
+  "admission": {
+    "admissionAuthority": {
+      "value": "SAMS Odisha (CPET) & OJEE",
+      "sourceUrl": "https://www.samsodisha.gov.in",
+      "sourceOrganization": "Department of Higher Education, Odisha",
+      "sourceType": "state_authority",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
+    },
+    "acceptedExams": {
+      "value": ["CPET Odisha", "OJEE"],
+      "sourceUrl": "https://www.buodisha.edu.in",
+      "sourceOrganization": "Berhampur University",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
+    },
+    "applicationWindow": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "selectionProcess": {
+      "value": "Centralized CPET merit for PG degrees and OJEE counseling for MBA/MCA.",
+      "sourceUrl": "https://www.samsodisha.gov.in",
+      "sourceOrganization": "SAMS Odisha",
+      "sourceType": "state_authority",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
+    },
+    "officialAdmissionUrl": "https://www.buodisha.edu.in"
+  },
+  "fees": {
+    "currency": "INR",
+    "tuitionRangeAnnual": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "hostelFeeAnnual": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "feeNotes": "Refer to buodisha.edu.in admission notifications for current departmental fee structures."
+  },
+  "placements": {
+    "medianSalaryInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "highestSalaryInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "placementRatePercent": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "reportingNote": "No verified placement disclosure available."
+  },
+  "rankings": [],
+  "sourceRecords": [
+    {
+      "sourceId": "official-college",
+      "sourceName": "Berhampur University Official Website",
+      "sourceOrganization": "Berhampur University",
+      "sourceType": "official_college",
+      "sourceUrl": "https://www.buodisha.edu.in",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "fieldsCovered": ["identity", "address", "accreditations", "courses"]
+    }
+  ],
+  "dataStatus": "published",
+  "lastVerified": "2026-12-14",
+  "lastSubstantiveUpdate": "2026-12-14",
+  "published": true,
+  "indexable": true
+}

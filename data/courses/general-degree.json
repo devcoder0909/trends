@@ -1,0 +1,15 @@
+{
+  "slug": "general-degree",
+  "name": "General Degree Programs (BA / BSc / BCom)",
+  "shortName": "General Degree",
+  "level": "Undergraduate",
+  "stream": "Arts, Science & Commerce",
+  "categorySlug": "general-degree",
+  "typicalDurationYears": 3,
+  "overview": "Foundational three-year and four-year NEP-aligned undergraduate degree programs in Humanities, Social Sciences, Pure Sciences, and Commerce across Odisha's public universities and autonomous colleges.",
+  "typicalEligibility": "10+2 pass in the relevant stream from CHSE Odisha, CBSE, ISC, or equivalent recognized boards.",
+  "commonEntranceExams": ["SAMS Odisha (+3) Merit", "CUET-UG"],
+  "careerPathways": ["Postgraduate Studies (MA, MSc, MCom)", "Civil Services & Public Sector", "Teaching & Research", "Accounting & Commerce"],
+  "published": true,
+  "lastUpdated": "2026-12-14"
+}

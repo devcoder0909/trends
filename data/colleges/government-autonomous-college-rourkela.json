@@ -1,0 +1,197 @@
+{
+  "id": "od-rourkela-govt-autonomous-college",
+  "aisheCode": null,
+  "slug": "government-autonomous-college-rourkela",
+  "name": "Government Autonomous College, Rourkela",
+  "shortName": "GAC Rourkela",
+  "establishedYear": null,
+  "description": "Government Autonomous College, Rourkela is a public autonomous degree institution located at Panposh, Raghunathpali in Rourkela, Odisha. It offers undergraduate BA, BSc, BCom, and BCA programs alongside postgraduate MA, MSc, and MCom courses.",
+  "highlights": [
+    "Public Autonomous Degree College in Rourkela (Panposh, Sundargarh district)",
+    "Offers +3 Arts, Science, Commerce, BCA, and PG degree courses",
+    "Centralized admissions via SAMS Odisha"
+  ],
+  "state": "odisha",
+  "stateName": "Odisha",
+  "city": "rourkela",
+  "cityName": "Rourkela",
+  "district": "Sundargarh",
+  "address": "Panposh, Raghunathpali, Rourkela, Sundargarh, Odisha",
+  "pincode": "769004",
+  "institutionType": "Autonomous Government College",
+  "ownership": "Government",
+  "officialWebsite": "https://gacrkl.ac.in",
+  "officialWebsiteUnavailableReason": null,
+  "affiliation": [
+    {
+      "universityName": "Sambalpur University",
+      "affiliationType": "Autonomous Affiliated Government College",
+      "sourceUrl": "https://gacrkl.ac.in",
+      "sourceOrganization": "Government Autonomous College, Rourkela",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "approvals": [
+    {
+      "body": "Department of Higher Education, Odisha",
+      "status": "Autonomous Government College",
+      "sourceUrl": "https://gacrkl.ac.in",
+      "sourceOrganization": "Government Autonomous College, Rourkela",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "accreditations": [],
+  "categorySlugs": ["general-degree", "bsc", "bca"],
+  "courses": [
+    {
+      "courseSlug": "general-degree",
+      "courseName": "BA / BCom Honours (+3)",
+      "degree": "BA / BCom",
+      "stream": "Arts, Science & Commerce",
+      "categorySlugs": ["general-degree"],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "eligibility": {
+        "value": "10+2 pass; centralized merit admission through SAMS Odisha (+3)",
+        "sourceUrl": "https://www.samsodisha.gov.in",
+        "sourceOrganization": "SAMS Odisha",
+        "sourceType": "state_authority",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2025-26",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "totalFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "admissionExams": ["SAMS Odisha (+3) Merit"]
+    },
+    {
+      "courseSlug": "bsc",
+      "courseName": "Bachelor of Science (BSc Honours)",
+      "degree": "BSc",
+      "stream": "Science",
+      "categorySlugs": ["bsc", "general-degree"],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "eligibility": {
+        "value": "10+2 Science; SAMS Odisha (+3) merit selection",
+        "sourceUrl": "https://www.samsodisha.gov.in",
+        "sourceOrganization": "SAMS Odisha",
+        "sourceType": "state_authority",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2025-26",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "totalFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "admissionExams": ["SAMS Odisha (+3) Merit"]
+    },
+    {
+      "courseSlug": "bca",
+      "courseName": "Bachelor of Computer Applications (BCA)",
+      "degree": "BCA",
+      "stream": "Computer Applications",
+      "categorySlugs": ["bca"],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "eligibility": {
+        "value": "10+2 pass per college and SAMS Odisha self-financing rules",
+        "sourceUrl": "https://gacrkl.ac.in",
+        "sourceOrganization": "Government Autonomous College, Rourkela",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2025-26",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "totalFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "admissionExams": ["SAMS Odisha Merit"]
+    }
+  ],
+  "facilities": {
+    "value": ["College Library", "Science Laboratories", "Computer Labs"],
+    "sourceUrl": "https://gacrkl.ac.in",
+    "sourceOrganization": "Government Autonomous College, Rourkela",
+    "sourceType": "official_college",
+    "verifiedAt": "2026-12-14",
+    "academicYear": "2025-26",
+    "verificationStatus": "verified"
+  },
+  "admission": {
+    "admissionAuthority": {
+      "value": "SAMS Odisha (DHE, Government of Odisha)",
+      "sourceUrl": "https://www.samsodisha.gov.in",
+      "sourceOrganization": "Department of Higher Education, Odisha",
+      "sourceType": "state_authority",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
+    },
+    "acceptedExams": {
+      "value": ["SAMS Odisha (+3) Merit", "CPET Odisha"],
+      "sourceUrl": "https://www.samsodisha.gov.in",
+      "sourceOrganization": "SAMS Odisha",
+      "sourceType": "state_authority",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
+    },
+    "applicationWindow": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "selectionProcess": {
+      "value": "State centralized merit admission through SAMS Odisha.",
+      "sourceUrl": "https://www.samsodisha.gov.in",
+      "sourceOrganization": "SAMS Odisha",
+      "sourceType": "state_authority",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
+    },
+    "officialAdmissionUrl": "https://gacrkl.ac.in"
+  },
+  "fees": {
+    "currency": "INR",
+    "tuitionRangeAnnual": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "hostelFeeAnnual": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "feeNotes": "Government +3 and self-financing BCA fees are published on SAMS Odisha and gacrkl.ac.in."
+  },
+  "placements": {
+    "medianSalaryInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "highestSalaryInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "placementRatePercent": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "reportingNote": "No verified placement disclosure available."
+  },
+  "rankings": [],
+  "sourceRecords": [
+    {
+      "sourceId": "official-college",
+      "sourceName": "GAC Rourkela Official Website",
+      "sourceOrganization": "Government Autonomous College, Rourkela",
+      "sourceType": "official_college",
+      "sourceUrl": "https://gacrkl.ac.in",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "fieldsCovered": ["identity", "address", "courses"]
+    },
+    {
+      "sourceId": "sams-odisha",
+      "sourceName": "SAMS Odisha Portal",
+      "sourceOrganization": "Department of Higher Education, Odisha",
+      "sourceType": "state_authority",
+      "sourceUrl": "https://www.samsodisha.gov.in",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "fieldsCovered": ["admissions"]
+    }
+  ],
+  "dataStatus": "published",
+  "lastVerified": "2026-12-14",
+  "lastSubstantiveUpdate": "2026-12-14",
+  "published": true,
+  "indexable": true
+}

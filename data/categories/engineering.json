@@ -1,0 +1,13 @@
+{
+  "slug": "engineering",
+  "name": "Engineering Colleges",
+  "shortLabel": "Engineering",
+  "stream": "Engineering & Technology",
+  "degreeLevel": "Multi-level",
+  "routePattern": "state-and-city",
+  "enabledCitySlugs": ["bhubaneswar"],
+  "overview": "Recognized engineering and technology institutions offering AICTE-approved or Institute of National Importance undergraduate and postgraduate engineering programs.",
+  "typicalEntranceExams": ["JEE Main", "JEE Advanced", "GATE", "OJEE"],
+  "published": true,
+  "lastUpdated": "2026-12-14"
+}

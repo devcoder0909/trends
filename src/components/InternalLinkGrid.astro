@@ -1,0 +1,26 @@
+---
+import type { InternalLink } from '../lib/seo/internal-links';
+
+interface Props {
+  title: string;
+  links: InternalLink[];
+}
+
+const { title, links } = Astro.props;
+---
+
+{links.length > 0 && (
+  <section aria-label={title}>
+    <h2>{title}</h2>
+    <ul class="link-list">
+      {links.map((link) => (
+        <li>
+          <a href={link.href}>
+            <span>{link.label}</span>
+            {link.meta && <span class="muted-note">{link.meta}</span>}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

@@ -1,0 +1,13 @@
+{
+  "slug": "mca",
+  "name": "MCA Colleges",
+  "shortLabel": "MCA",
+  "stream": "Computer Applications",
+  "degreeLevel": "Postgraduate",
+  "routePattern": "state-only",
+  "enabledCitySlugs": [],
+  "overview": "Institutions offering Master of Computer Applications (MCA) programs for graduates pursuing software engineering and computing careers.",
+  "typicalEntranceExams": ["NIMCET", "OJEE", "CUET-PG"],
+  "published": true,
+  "lastUpdated": "2026-12-14"
+}

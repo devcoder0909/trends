@@ -1,0 +1,200 @@
+{
+  "id": "od-bhubaneswar-iit-bhubaneswar",
+  "aisheCode": null,
+  "slug": "iit-bhubaneswar",
+  "name": "Indian Institute of Technology Bhubaneswar",
+  "shortName": "IIT Bhubaneswar",
+  "establishedYear": 2008,
+  "description": "Indian Institute of Technology Bhubaneswar (IIT Bhubaneswar) is a public technical Institute of National Importance established in 2008 and located at Argul, Jatni in Bhubaneswar, Odisha. It offers BTech, Dual Degree, MTech, MSc, and PhD programs across engineering and basic sciences.",
+  "highlights": [
+    "Institute of National Importance under the Institutes of Technology Act",
+    "Ranked #39 in Engineering and #80 Overall in NIRF 2025",
+    "Permanent campus at Argul, Jatni, Khordha district (Bhubaneswar)"
+  ],
+  "state": "odisha",
+  "stateName": "Odisha",
+  "city": "bhubaneswar",
+  "cityName": "Bhubaneswar",
+  "district": "Khordha",
+  "address": "Argul, Jatni, Khordha, Bhubaneswar, Odisha",
+  "pincode": "752050",
+  "institutionType": "Central Institute (INI)",
+  "ownership": "Government",
+  "officialWebsite": "https://www.iitbbs.ac.in",
+  "officialWebsiteUnavailableReason": null,
+  "affiliation": [
+    {
+      "universityName": "Autonomous Institute of National Importance (Institutes of Technology Act)",
+      "affiliationType": "Statutory Autonomous University-Level Institute",
+      "sourceUrl": "https://www.iitbbs.ac.in",
+      "sourceOrganization": "IIT Bhubaneswar",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "approvals": [
+    {
+      "body": "Ministry of Education (Institutes of Technology Act)",
+      "status": "Institute of National Importance",
+      "sourceUrl": "https://www.iitbbs.ac.in",
+      "sourceOrganization": "IIT Bhubaneswar",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "accreditations": [],
+  "categorySlugs": ["engineering", "btech"],
+  "courses": [
+    {
+      "courseSlug": "btech",
+      "courseName": "Bachelor of Technology (BTech) & Dual Degree",
+      "degree": "BTech",
+      "stream": "Engineering & Technology",
+      "categorySlugs": ["engineering", "btech"],
+      "durationYears": 4,
+      "mode": "Full-time",
+      "intake": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "eligibility": {
+        "value": "10+2 with Physics, Chemistry, and Mathematics; admission via JEE Advanced and JoSAA counseling",
+        "sourceUrl": "https://www.iitbbs.ac.in",
+        "sourceOrganization": "IIT Bhubaneswar",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2025-26",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "totalFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "admissionExams": ["JEE Advanced"]
+    },
+    {
+      "courseSlug": "mtech",
+      "courseName": "Master of Technology (MTech)",
+      "degree": "MTech",
+      "stream": "Engineering & Technology",
+      "categorySlugs": ["engineering"],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "eligibility": {
+        "value": "BTech/BE or equivalent with valid GATE score through COAP",
+        "sourceUrl": "https://www.iitbbs.ac.in",
+        "sourceOrganization": "IIT Bhubaneswar",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2025-26",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "totalFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "admissionExams": ["GATE"]
+    }
+  ],
+  "facilities": {
+    "value": ["Residential Argul Campus", "Central Library", "Academic & Research Labs"],
+    "sourceUrl": "https://www.iitbbs.ac.in",
+    "sourceOrganization": "IIT Bhubaneswar",
+    "sourceType": "official_college",
+    "verifiedAt": "2026-12-14",
+    "academicYear": "2025-26",
+    "verificationStatus": "verified"
+  },
+  "admission": {
+    "admissionAuthority": {
+      "value": "JoSAA (BTech) and COAP (MTech)",
+      "sourceUrl": "https://www.iitbbs.ac.in",
+      "sourceOrganization": "IIT Bhubaneswar",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
+    },
+    "acceptedExams": {
+      "value": ["JEE Advanced", "GATE", "JAM"],
+      "sourceUrl": "https://www.iitbbs.ac.in",
+      "sourceOrganization": "IIT Bhubaneswar",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
+    },
+    "applicationWindow": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "selectionProcess": {
+      "value": "National entrance examination ranking followed by JoSAA or institute counseling.",
+      "sourceUrl": "https://www.iitbbs.ac.in",
+      "sourceOrganization": "IIT Bhubaneswar",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
+    },
+    "officialAdmissionUrl": "https://www.iitbbs.ac.in"
+  },
+  "fees": {
+    "currency": "INR",
+    "tuitionRangeAnnual": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "hostelFeeAnnual": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "feeNotes": "Check the official IIT Bhubaneswar academic fee notifications for current semester tuition and hostel charges."
+  },
+  "placements": {
+    "medianSalaryInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "highestSalaryInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "placementRatePercent": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "reportingNote": "Placement figures are omitted until verified directly against official NIRF/Career Development Cell reports."
+  },
+  "rankings": [
+    {
+      "framework": "NIRF",
+      "category": "Engineering",
+      "rank": 39,
+      "rankBand": null,
+      "year": 2025,
+      "sourceUrl": "https://www.nirfindia.org",
+      "sourceOrganization": "Ministry of Education, Government of India",
+      "sourceType": "nirf",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    },
+    {
+      "framework": "NIRF",
+      "category": "Overall",
+      "rank": 80,
+      "rankBand": null,
+      "year": 2025,
+      "sourceUrl": "https://www.nirfindia.org",
+      "sourceOrganization": "Ministry of Education, Government of India",
+      "sourceType": "nirf",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "sourceRecords": [
+    {
+      "sourceId": "official-college",
+      "sourceName": "IIT Bhubaneswar Official Website",
+      "sourceOrganization": "IIT Bhubaneswar",
+      "sourceType": "official_college",
+      "sourceUrl": "https://www.iitbbs.ac.in",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "fieldsCovered": ["identity", "address", "courses", "admissions"]
+    },
+    {
+      "sourceId": "nirf",
+      "sourceName": "NIRF India Rankings 2025",
+      "sourceOrganization": "Ministry of Education, Government of India",
+      "sourceType": "nirf",
+      "sourceUrl": "https://www.nirfindia.org",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025",
+      "fieldsCovered": ["rankings"]
+    }
+  ],
+  "dataStatus": "published",
+  "lastVerified": "2026-12-14",
+  "lastSubstantiveUpdate": "2026-12-14",
+  "published": true,
+  "indexable": true
+}

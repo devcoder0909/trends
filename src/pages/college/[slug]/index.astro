@@ -1,0 +1,292 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import CollegeCard from '../../../components/CollegeCard.astro';
+import InternalLinkGrid from '../../../components/InternalLinkGrid.astro';
+import { getDirectoryData } from '../../../lib/data/repository';
+import { buildCanonicalUrl, createSeoMetadata } from '../../../lib/seo/metadata';
+import { buildBreadcrumbSchema, buildCollegeSchema } from '../../../lib/schema/jsonld';
+import { getCollegeInternalLinks } from '../../../lib/seo/internal-links';
+
+export async function getStaticPaths() {
+  const { publishedColleges } = await getDirectoryData();
+  return publishedColleges.map((college) => ({
+    params: { slug: college.slug },
+    props: { college },
+  }));
+}
+
+const { college } = Astro.props;
+const { publishedColleges, categories, courses } = await getDirectoryData();
+const siteBase = Astro.site?.toString() || 'https://odisha.collegesdirectory.in';
+const pathname = `/college/${college.slug}/`;
+const canonical = buildCanonicalUrl(pathname, siteBase);
+
+const seo = createSeoMetadata({
+  title: `${college.shortName || college.name}, ${college.cityName}`,
+  fallbackTitle: `${college.shortName || college.name}`,
+  description: `${college.name} (${college.cityName}, ${college.stateName}): verified courses, admissions, approvals, accreditations, and official website.`,
+  pathname,
+  siteUrl: Astro.site,
+  ogType: 'article',
+});
+
+const breadcrumbs = [
+  { name: 'Home', url: buildCanonicalUrl('/', siteBase) },
+  { name: college.stateName, url: buildCanonicalUrl(`/colleges/${college.state}/`, siteBase) },
+  { name: college.cityName, url: buildCanonicalUrl(`/colleges/${college.state}/${college.city}/`, siteBase) },
+  { name: college.shortName || college.name, url: canonical },
+];
+
+const { directoryLinks, courseLinks, relatedColleges } = getCollegeInternalLinks(
+  college,
+  publishedColleges,
+  categories,
+  courses,
+);
+
+const formatInr = (val: number | null) =>
+  val !== null && val > 0 ? `₹${val.toLocaleString('en-IN')}` : 'Not yet verified';
+
+const schemas = [
+  buildBreadcrumbSchema(breadcrumbs),
+  buildCollegeSchema(college, canonical),
+];
+---
+
+<BaseLayout seo={seo} schemas={schemas}>
+  <Breadcrumbs items={breadcrumbs} />
+
+  <section class="hero-box">
+    <div class="badge-row">
+      <span class="badge badge-primary">{college.ownership}</span>
+      <span class="badge">{college.institutionType}</span>
+      <span class="badge badge-verified">Verified {college.lastVerified}</span>
+      {college.accreditations.map((acc) => (
+        <span class="badge badge-verified">{acc.body} {acc.gradeOrStatus}</span>
+      ))}
+    </div>
+
+    <h1>{college.name}</h1>
+    <p class="lead">{college.description}</p>
+
+    {college.officialWebsite ? (
+      <p style="margin-bottom:0;">
+        <a class="btn btn-primary" href={college.officialWebsite} target="_blank" rel="noopener noreferrer">
+          Visit Official Website &rarr;
+        </a>
+      </p>
+    ) : (
+      <p class="muted-note" style="margin-bottom:0;">
+        Official website status: {college.officialWebsiteUnavailableReason || 'Not verified'}
+      </p>
+    )}
+  </section>
+
+  <section aria-label="At a glance facts">
+    <h2>At a Glance</h2>
+    <div class="facts-grid">
+      <div class="fact-box">
+        <div class="fact-label">Location</div>
+        <div class="fact-value">{college.cityName}, {college.stateName}</div>
+      </div>
+      <div class="fact-box">
+        <div class="fact-label">Established</div>
+        <div class="fact-value">{college.establishedYear ?? 'Not verified'}</div>
+      </div>
+      <div class="fact-box">
+        <div class="fact-label">Institution Type</div>
+        <div class="fact-value">{college.institutionType}</div>
+      </div>
+      <div class="fact-box">
+        <div class="fact-label">Ownership</div>
+        <div class="fact-value">{college.ownership}</div>
+      </div>
+      <div class="fact-box">
+        <div class="fact-label">Address</div>
+        <div class="fact-value">
+          {college.address}{college.pincode ? ` - ${college.pincode}` : ''}
+        </div>
+      </div>
+      <div class="fact-box">
+        <div class="fact-label">AISHE Code</div>
+        <div class="fact-value">{college.aisheCode ?? 'Pending AISHE dataset sync'}</div>
+      </div>
+    </div>
+  </section>
+
+  {college.highlights.length > 0 && (
+    <section class="card" aria-label="Verified highlights">
+      <h2 style="margin-top:0;">Verified Key Highlights</h2>
+      <ul style="margin:0;padding-left:1.2rem;">
+        {college.highlights.map((h) => (
+          <li>{h}</li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <section aria-label="Courses and eligibility">
+    <h2>Courses &amp; Eligibility</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Course</th>
+            <th>Stream</th>
+            <th>Duration</th>
+            <th>Accepted Exams</th>
+            <th>Eligibility (Verified)</th>
+            <th>Annual Tuition</th>
+          </tr>
+        </thead>
+        <tbody>
+          {college.courses.map((offering) => (
+            <tr>
+              <td>
+                <a href={`/courses/${offering.courseSlug}/`}><strong>{offering.courseName}</strong></a>
+              </td>
+              <td>{offering.stream}</td>
+              <td>{offering.durationYears ? `${offering.durationYears} yrs` : 'Not verified'}</td>
+              <td>{offering.admissionExams.length > 0 ? offering.admissionExams.join(', ') : 'Not verified'}</td>
+              <td>{offering.eligibility.value ?? 'Not yet verified from official prospectus'}</td>
+              <td>{formatInr(offering.annualFeeInr.value)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="grid-2" style="margin-top:1.5rem;">
+    <div class="card">
+      <h2 style="margin-top:0;">Admissions</h2>
+      <p>
+        <strong>Admission Authority:</strong>{' '}
+        {college.admission.admissionAuthority.value ?? 'Not yet verified'}
+      </p>
+      <p>
+        <strong>Accepted Exams:</strong>{' '}
+        {college.admission.acceptedExams.value?.join(', ') ?? 'Not yet verified'}
+      </p>
+      <p>
+        <strong>Selection Process:</strong>{' '}
+        {college.admission.selectionProcess.value ?? 'Not yet verified'}
+      </p>
+      <p style="margin-bottom:0;">
+        <strong>Application Window:</strong>{' '}
+        {college.admission.applicationWindow.value ?? 'Check official admission notice for current cycle dates'}
+      </p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0;">Fees &amp; Placements</h2>
+      <p>
+        <strong>Annual Tuition Range:</strong>{' '}
+        {college.fees.tuitionRangeAnnual.value?.label ?? 'Not yet verified from official fee notice'}
+      </p>
+      {college.fees.feeNotes && <p class="muted-note">{college.fees.feeNotes}</p>}
+      <p>
+        <strong>Median Salary (Verified):</strong>{' '}
+        {formatInr(college.placements.medianSalaryInr.value)}
+      </p>
+      <p style="margin-bottom:0;" class="muted-note">
+        {college.placements.reportingNote ?? 'Placement statistics are published only when directly verified.'}
+      </p>
+    </div>
+  </section>
+
+  <section class="grid-2" style="margin-top:1rem;">
+    <div class="card">
+      <h2 style="margin-top:0;">Affiliation &amp; Approvals</h2>
+      <ul style="margin:0;padding-left:1.2rem;">
+        {college.affiliation.map((aff) => (
+          <li>
+            <strong>Affiliation:</strong> {aff.universityName} ({aff.affiliationType})
+          </li>
+        ))}
+        {college.approvals.map((app) => (
+          <li>
+            <strong>{app.body}:</strong> {app.status}
+          </li>
+        ))}
+        {college.accreditations.map((acc) => (
+          <li>
+            <strong>{acc.body}:</strong> {acc.gradeOrStatus}
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0;">Rankings &amp; Facilities</h2>
+      {college.rankings.length > 0 ? (
+        <ul style="margin:0 0 0.75rem;padding-left:1.2rem;">
+          {college.rankings.map((r) => (
+            <li>
+              <strong>{r.framework} {r.year} ({r.category}):</strong>{' '}
+              {r.rank ? `Rank #${r.rank}` : `Rank Band ${r.rankBand}`}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="muted-note">No verified national ranking entry attached.</p>
+      )}
+      <p style="margin-bottom:0;">
+        <strong>Campus Facilities:</strong>{' '}
+        {college.facilities.value?.join(', ') ?? 'Not yet verified'}
+      </p>
+    </div>
+  </section>
+
+  <section aria-label="Source attribution and verification">
+    <h2>Verification &amp; Official Sources</h2>
+    <p class="muted-note">
+      Last verified on <strong>{college.lastVerified}</strong> · Substantive record update:{' '}
+      <strong>{college.lastSubstantiveUpdate}</strong>
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Source</th>
+            <th>Organization</th>
+            <th>Academic Year</th>
+            <th>Verified On</th>
+            <th>Official Reference</th>
+          </tr>
+        </thead>
+        <tbody>
+          {college.sourceRecords.map((src) => (
+            <tr>
+              <td>{src.sourceName}</td>
+              <td>{src.sourceOrganization}</td>
+              <td>{src.academicYear ?? '—'}</td>
+              <td>{src.verifiedAt}</td>
+              <td>
+                <a href={src.sourceUrl} target="_blank" rel="noopener noreferrer">
+                  {src.sourceUrl}
+                </a>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <InternalLinkGrid title="Courses Offered Here" links={courseLinks} />
+
+  <InternalLinkGrid title="Related Directories" links={directoryLinks} />
+
+  {relatedColleges.length > 0 && (
+    <section aria-label="Related colleges">
+      <h2>Related Verified Colleges in {college.stateName}</h2>
+      <div class="grid-2">
+        {relatedColleges.map((rel) => (
+          <CollegeCard college={rel} />
+        ))}
+      </div>
+    </section>
+  )}
+</BaseLayout>

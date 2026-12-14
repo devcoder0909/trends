@@ -1,0 +1,15 @@
+{
+  "slug": "bsc",
+  "name": "Bachelor of Science (BSc)",
+  "shortName": "BSc",
+  "level": "Undergraduate",
+  "stream": "Science",
+  "categorySlug": "bsc",
+  "typicalDurationYears": 3,
+  "overview": "An undergraduate degree in pure and applied sciences including Physics, Chemistry, Mathematics, Computer Science, Botany, and Zoology.",
+  "typicalEligibility": "10+2 with Science stream from a recognized board; honors allocation typically follows SAMS Odisha or university merit rules.",
+  "commonEntranceExams": ["SAMS Odisha (+3) Merit", "CUET-UG"],
+  "careerPathways": ["MSc & Academic Research", "Data & Laboratory Sciences", "Civil & Banking Examinations", "Teaching"],
+  "published": true,
+  "lastUpdated": "2026-12-14"
+}

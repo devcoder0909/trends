@@ -1,0 +1,15 @@
+{
+  "slug": "mba",
+  "name": "Master of Business Administration (MBA)",
+  "shortName": "MBA",
+  "level": "Postgraduate",
+  "stream": "Management",
+  "categorySlug": "mba",
+  "typicalDurationYears": 2,
+  "overview": "A two-year postgraduate management degree developing capabilities across finance, marketing, operations, strategy, and human resources.",
+  "typicalEligibility": "Bachelor's degree in any discipline with minimum qualifying marks prescribed by the admitting university or entrance body.",
+  "commonEntranceExams": ["CAT", "XAT", "CMAT", "MAT", "OJEE"],
+  "careerPathways": ["Corporate Finance", "Consulting & Strategy", "Product & Marketing Management", "Operations"],
+  "published": true,
+  "lastUpdated": "2026-12-14"
+}

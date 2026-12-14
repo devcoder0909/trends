@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import DirectorySearchFilter from '../../components/DirectorySearchFilter.astro';
+import InternalLinkGrid from '../../components/InternalLinkGrid.astro';
+import { getDirectoryData } from '../../lib/data/repository';
+import { buildCanonicalUrl, createSeoMetadata } from '../../lib/seo/metadata';
+import { buildBreadcrumbSchema, buildDirectoryItemListSchema } from '../../lib/schema/jsonld';
+
+const { states, cities, categories, publishedColleges } = await getDirectoryData();
+const siteBase = Astro.site?.toString() || 'https://odisha.collegesdirectory.in';
+const canonical = buildCanonicalUrl('/colleges/', siteBase);
+
+const seo = createSeoMetadata({
+  title: 'Verified Colleges in India | College Discovery Directory',
+  fallbackTitle: 'Verified Colleges Directory | India Colleges',
+  description: `Search and filter ${publishedColleges.length} verified colleges and universities across India, starting with Odisha's key higher education hubs.`,
+  pathname: '/colleges/',
+  siteUrl: Astro.site,
+});
+
+const breadcrumbs = [
+  { name: 'Home', url: buildCanonicalUrl('/', siteBase) },
+  { name: 'Colleges', url: canonical },
+];
+
+const stateLinks = states.map((s) => ({
+  label: `Colleges in ${s.name}`,
+  href: `/colleges/${s.slug}/`,
+  meta: `${publishedColleges.filter((c) => c.state === s.slug).length} verified`,
+}));
+
+const schemas = [
+  buildBreadcrumbSchema(breadcrumbs),
+  buildDirectoryItemListSchema('Verified Colleges Directory', canonical, publishedColleges, siteBase),
+];
+---
+
+<BaseLayout seo={seo} schemas={schemas}>
+  <Breadcrumbs items={breadcrumbs} />
+
+  <section class="hero-box">
+    <h1>Verified Colleges Directory</h1>
+    <p class="lead">
+      Browse {publishedColleges.length} source-verified colleges and universities. Initial coverage focuses on Odisha
+      across Bhubaneswar, Cuttack, Rourkela, Sambalpur, and Berhampur.
+    </p>
+  </section>
+
+  <DirectorySearchFilter
+    colleges={publishedColleges}
+    cities={cities}
+    categories={categories}
+    heading="Search and Filter All Verified Colleges"
+  />
+
+  <InternalLinkGrid title="Browse by State" links={stateLinks} />
+</BaseLayout>

@@ -1,0 +1,91 @@
+name: Weekly College Data Refresh
+
+on:
+  workflow_dispatch:
+    inputs:
+      offline_mode:
+        description: 'Skip live HTTP checks and run local CSV/validation only'
+        required: false
+        default: 'false'
+        type: choice
+        options:
+          - 'false'
+          - 'true'
+  schedule:
+    # Weekly on Monday at 03:00 UTC
+    - cron: '0 3 * * 1'
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  refresh-data:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Collect permitted source updates
+        run: |
+          if [ "${{ github.event.inputs.offline_mode }}" = "true" ]; then
+            node scripts/collect/run-all.mjs --offline
+          else
+            npm run data:collect
+          fi
+
+      - name: Normalize and diff against existing JSON records
+        run: npm run data:normalize
+
+      - name: Validate schema, duplicates, and indexing gates
+        run: npm run data:validate
+
+      - name: Generate monitoring and update report
+        run: npm run data:report
+
+      - name: Run full production build verification
+        run: npm run build
+
+      - name: Run automated test suite
+        run: npm test
+
+      - name: Upload data monitoring artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: data-refresh-reports
+          path: |
+            reports/data-monitoring-report.md
+            reports/data-monitoring-report.json
+            reports/data-diff.json
+            reports/build-verification.json
+
+      - name: Create Pull Request for human review
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          BRANCH_NAME="data-refresh/$(date -u +%Y-%m-%d)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if [ -n "$(git status --porcelain data/)" ]; then
+            git checkout -b "$BRANCH_NAME"
+            git add data/
+            git commit -m "chore(data): weekly verified source refresh ($(date -u +%Y-%m-%d))"
+            git push origin "$BRANCH_NAME"
+            gh pr create \
+              --title "Weekly Data Refresh Proposal ($(date -u +%Y-%m-%d))" \
+              --body-file reports/data-monitoring-report.md \
+              --base main \
+              --head "$BRANCH_NAME"
+          else
+            echo "No changes detected in data/ files; skipping PR creation. See uploaded report artifact."
+          fi

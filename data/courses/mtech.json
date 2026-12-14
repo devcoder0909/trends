@@ -1,0 +1,15 @@
+{
+  "slug": "mtech",
+  "name": "Master of Technology (MTech)",
+  "shortName": "MTech",
+  "level": "Postgraduate",
+  "stream": "Engineering & Technology",
+  "categorySlug": "engineering",
+  "typicalDurationYears": 2,
+  "overview": "A two-year postgraduate engineering specialization focused on advanced technical research, systems design, and domain depth.",
+  "typicalEligibility": "BTech/BE or equivalent degree in a relevant discipline, typically with a valid GATE score.",
+  "commonEntranceExams": ["GATE", "OJEE PGAT"],
+  "careerPathways": ["Specialized R&D", "Senior Engineering Roles", "Doctoral Research (PhD)", "Academic Teaching"],
+  "published": true,
+  "lastUpdated": "2026-12-14"
+}

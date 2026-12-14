@@ -1,0 +1,166 @@
+{
+  "id": "od-sambalpur-iim-sambalpur",
+  "aisheCode": null,
+  "slug": "iim-sambalpur",
+  "name": "Indian Institute of Management Sambalpur",
+  "shortName": "IIM Sambalpur",
+  "establishedYear": 2015,
+  "description": "Indian Institute of Management Sambalpur (IIM Sambalpur), established in 2015, is an Institute of National Importance under the IIM Act located at Basantpur, Sambalpur, Odisha. Ranked #34 in Management in NIRF 2025, it offers a flagship residential MBA, MBA in Business Analytics, Executive MBA, and doctoral programs.",
+  "highlights": [
+    "Institute of National Importance under the IIM Act, Ministry of Education",
+    "Ranked #34 in Management in NIRF 2025 (up from #50 in NIRF 2024)",
+    "Permanent campus at Basantpur, Sambalpur"
+  ],
+  "state": "odisha",
+  "stateName": "Odisha",
+  "city": "sambalpur",
+  "cityName": "Sambalpur",
+  "district": "Sambalpur",
+  "address": "Basantpur, Near Goshala, Sambalpur, Odisha",
+  "pincode": "768025",
+  "institutionType": "Central Institute (INI)",
+  "ownership": "Government",
+  "officialWebsite": "https://iimsambalpur.ac.in",
+  "officialWebsiteUnavailableReason": null,
+  "affiliation": [
+    {
+      "universityName": "Autonomous Institute of National Importance (IIM Act)",
+      "affiliationType": "Statutory Autonomous Management Institute",
+      "sourceUrl": "https://iimsambalpur.ac.in",
+      "sourceOrganization": "IIM Sambalpur",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "approvals": [
+    {
+      "body": "Ministry of Education (IIM Act)",
+      "status": "Institute of National Importance",
+      "sourceUrl": "https://iimsambalpur.ac.in",
+      "sourceOrganization": "IIM Sambalpur",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "accreditations": [],
+  "categorySlugs": ["mba"],
+  "courses": [
+    {
+      "courseSlug": "mba",
+      "courseName": "Master of Business Administration (MBA)",
+      "degree": "MBA",
+      "stream": "Management",
+      "categorySlugs": ["mba"],
+      "durationYears": 2,
+      "mode": "Full-time Residential",
+      "intake": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "eligibility": {
+        "value": "Bachelor's degree with valid CAT score followed by Personal Interview",
+        "sourceUrl": "https://iimsambalpur.ac.in",
+        "sourceOrganization": "IIM Sambalpur",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2025-26",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "totalFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "admissionExams": ["CAT"]
+    }
+  ],
+  "facilities": {
+    "value": ["Permanent Residential Campus", "Library & Bloomberg/Analytics Resources", "Student Hostels"],
+    "sourceUrl": "https://iimsambalpur.ac.in",
+    "sourceOrganization": "IIM Sambalpur",
+    "sourceType": "official_college",
+    "verifiedAt": "2026-12-14",
+    "academicYear": "2025-26",
+    "verificationStatus": "verified"
+  },
+  "admission": {
+    "admissionAuthority": {
+      "value": "IIM Sambalpur Admissions (via CAT)",
+      "sourceUrl": "https://iimsambalpur.ac.in",
+      "sourceOrganization": "IIM Sambalpur",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
+    },
+    "acceptedExams": {
+      "value": ["CAT"],
+      "sourceUrl": "https://iimsambalpur.ac.in",
+      "sourceOrganization": "IIM Sambalpur",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
+    },
+    "applicationWindow": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "selectionProcess": {
+      "value": "CAT score shortlisting followed by personal interview and composite merit evaluation.",
+      "sourceUrl": "https://iimsambalpur.ac.in",
+      "sourceOrganization": "IIM Sambalpur",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
+    },
+    "officialAdmissionUrl": "https://iimsambalpur.ac.in"
+  },
+  "fees": {
+    "currency": "INR",
+    "tuitionRangeAnnual": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "hostelFeeAnnual": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "feeNotes": "Check iimsambalpur.ac.in for the official batch-wise MBA fee schedule."
+  },
+  "placements": {
+    "medianSalaryInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "highestSalaryInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "placementRatePercent": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "reportingNote": "Audited placement figures are added only after direct verification of official IIM Sambalpur placement reports."
+  },
+  "rankings": [
+    {
+      "framework": "NIRF",
+      "category": "Management",
+      "rank": 34,
+      "rankBand": null,
+      "year": 2025,
+      "sourceUrl": "https://www.nirfindia.org",
+      "sourceOrganization": "Ministry of Education, Government of India",
+      "sourceType": "nirf",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "sourceRecords": [
+    {
+      "sourceId": "official-college",
+      "sourceName": "IIM Sambalpur Official Website",
+      "sourceOrganization": "IIM Sambalpur",
+      "sourceType": "official_college",
+      "sourceUrl": "https://iimsambalpur.ac.in",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "fieldsCovered": ["identity", "address", "courses", "admissions"]
+    },
+    {
+      "sourceId": "nirf",
+      "sourceName": "NIRF Management Rankings 2025",
+      "sourceOrganization": "Ministry of Education, Government of India",
+      "sourceType": "nirf",
+      "sourceUrl": "https://www.nirfindia.org",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025",
+      "fieldsCovered": ["rankings"]
+    }
+  ],
+  "dataStatus": "published",
+  "lastVerified": "2026-12-14",
+  "lastSubstantiveUpdate": "2026-12-14",
+  "published": true,
+  "indexable": true
+}

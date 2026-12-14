@@ -1,0 +1,15 @@
+{
+  "slug": "bba",
+  "name": "Bachelor of Business Administration (BBA)",
+  "shortName": "BBA",
+  "level": "Undergraduate",
+  "stream": "Management",
+  "categorySlug": "bba",
+  "typicalDurationYears": 3,
+  "overview": "An undergraduate business and management degree covering accounting, economics, organizational behavior, and marketing fundamentals.",
+  "typicalEligibility": "10+2 pass in any stream from a recognized board, subject to institutional merit or entrance selection.",
+  "commonEntranceExams": ["SAMS Odisha Merit", "University Entrance", "CUET-UG"],
+  "careerPathways": ["Business Operations", "Sales & Marketing", "Financial Services", "MBA Preparation"],
+  "published": true,
+  "lastUpdated": "2026-12-14"
+}

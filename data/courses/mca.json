@@ -1,0 +1,15 @@
+{
+  "slug": "mca",
+  "name": "Master of Computer Applications (MCA)",
+  "shortName": "MCA",
+  "level": "Postgraduate",
+  "stream": "Computer Applications",
+  "categorySlug": "mca",
+  "typicalDurationYears": 2,
+  "overview": "A two-year postgraduate program in software development, algorithms, databases, cloud computing, and enterprise applications.",
+  "typicalEligibility": "Passed BCA / BSc / BCom / BA with Mathematics at 10+2 or graduation level, per AICTE and admitting institute norms.",
+  "commonEntranceExams": ["NIMCET", "OJEE", "CUET-PG"],
+  "careerPathways": ["Software Development", "Data & Cloud Engineering", "Systems Architecture", "IT Consulting"],
+  "published": true,
+  "lastUpdated": "2026-12-14"
+}
