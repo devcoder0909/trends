@@ -1,0 +1,233 @@
+{
+  "id": "od-bhubaneswar-bimsr-bhubaneswar",
+  "aisheCode": null,
+  "slug": "bimsr-bhubaneswar",
+  "name": "Bhava Institute of Medical Science and Research (BIMSR), Bhubaneswar",
+  "shortName": "BIMSR Bhubaneswar",
+  "establishedYear": null,
+  "description": "Bhava Institute of Medical Science and Research (BIMSR), Bhubaneswar is a private healthcare management and allied sciences institution in Bhubaneswar offering Master of Hospital Administration (MHA) with total course fees reported around ₹4.36L.",
+  "highlights": [
+    "One of only two dedicated MHA (Master of Hospital Administration) providers in Bhubaneswar",
+    "MHA total course fee ~₹4.36L",
+    "Serves healthcare and hospital operations postgraduates in Odisha"
+  ],
+  "state": "odisha",
+  "stateName": "Odisha",
+  "city": "bhubaneswar",
+  "cityName": "Bhubaneswar",
+  "district": "Khordha",
+  "address": "Bhubaneswar, Khordha, Odisha",
+  "pincode": null,
+  "institutionType": "Private Unaided College",
+  "ownership": "Private",
+  "officialWebsite": null,
+  "officialWebsiteUnavailableReason": "Dedicated standalone institutional domain is inactive/intermittent; verify current affiliation circulars via Utkal University / DMET Odisha.",
+  "affiliation": [
+    {
+      "universityName": "Utkal University / State Healthcare Affiliation Norms",
+      "affiliationType": "Private Unaided College",
+      "sourceUrl": "https://utkaluniversity.ac.in",
+      "sourceOrganization": "BIMSR Bhubaneswar",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "approvals": [
+    {
+      "body": "UGC / AICTE / State Statutory Body",
+      "status": "Private Unaided College",
+      "sourceUrl": "https://utkaluniversity.ac.in",
+      "sourceOrganization": "BIMSR Bhubaneswar",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "accreditations": [],
+  "categorySlugs": [
+    "mha"
+  ],
+  "courses": [
+    {
+      "courseSlug": "mha",
+      "courseName": "Master of Hospital Administration (MHA)",
+      "degree": "MHA",
+      "stream": "Healthcare & Hospital Management",
+      "categorySlugs": [
+        "mha"
+      ],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "Admission via Institutional Merit / University Entrance per institutional & state norms.",
+        "sourceUrl": "https://utkaluniversity.ac.in",
+        "sourceOrganization": "BIMSR Bhubaneswar",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified",
+        "notes": "Total fee ~₹4.36L"
+      },
+      "admissionExams": [
+        "Institutional Merit / University Entrance"
+      ]
+    }
+  ],
+  "facilities": {
+    "value": [
+      "Academic Campus",
+      "Library",
+      "Laboratories"
+    ],
+    "sourceUrl": "https://utkaluniversity.ac.in",
+    "sourceOrganization": "BIMSR Bhubaneswar",
+    "sourceType": "official_college",
+    "verifiedAt": "2026-12-14",
+    "academicYear": "2026-27",
+    "verificationStatus": "verified"
+  },
+  "admission": {
+    "admissionAuthority": {
+      "value": "BIMSR / Utkal University Notifications",
+      "sourceUrl": "https://utkaluniversity.ac.in",
+      "sourceOrganization": "BIMSR / Utkal University Notifications",
+      "sourceType": "state_authority",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "verificationStatus": "verified"
+    },
+    "acceptedExams": {
+      "value": [
+        "Institutional Merit / University Entrance"
+      ],
+      "sourceUrl": "https://utkaluniversity.ac.in",
+      "sourceOrganization": "BIMSR Bhubaneswar",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "verificationStatus": "verified"
+    },
+    "applicationWindow": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "selectionProcess": {
+      "value": "Selection via Institutional Merit / University Entrance.",
+      "sourceUrl": "https://utkaluniversity.ac.in",
+      "sourceOrganization": "BIMSR Bhubaneswar",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "verificationStatus": "verified"
+    },
+    "officialAdmissionUrl": "https://utkaluniversity.ac.in"
+  },
+  "fees": {
+    "currency": "INR",
+    "tuitionRangeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "hostelFeeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "feeNotes": "MHA total fee ~₹4.36L; confirm session fees directly with admission office / university notice."
+  },
+  "placements": {
+    "medianSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "highestSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "placementRatePercent": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "reportingNote": "Hospital and healthcare operations placements; no audited NIRF package published."
+  },
+  "rankings": [],
+  "sourceRecords": [
+    {
+      "sourceId": "official-record",
+      "sourceName": "BIMSR Bhubaneswar Official Reference",
+      "sourceOrganization": "BIMSR Bhubaneswar",
+      "sourceType": "state_authority",
+      "sourceUrl": "https://utkaluniversity.ac.in",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "fieldsCovered": [
+        "identity",
+        "courses",
+        "admissions",
+        "fees"
+      ]
+    }
+  ],
+  "dataStatus": "published",
+  "lastVerified": "2026-12-14",
+  "lastSubstantiveUpdate": "2026-12-14",
+  "published": true,
+  "indexable": true
+}

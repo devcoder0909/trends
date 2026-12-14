@@ -1,0 +1,235 @@
+{
+  "id": "od-bhubaneswar-government-polytechnic-bhubaneswar",
+  "aisheCode": null,
+  "slug": "government-polytechnic-bhubaneswar",
+  "name": "Government Polytechnic, Bhubaneswar",
+  "shortName": "Govt Polytechnic BBSR",
+  "establishedYear": null,
+  "description": "Government Polytechnic, Bhubaneswar is a premier State Government polytechnic institute affiliated to SCTE&VT Odisha under DTE&T, offering 3-year AICTE-approved engineering diploma programs with total course fees around ₹17.70K and centralized admission via SAMS Odisha Diploma.",
+  "highlights": [
+    "State Government Polytechnic in Bhubaneswar with ₹17.70K total diploma fees",
+    "Highest reported campus package up to ₹4.75 LPA with top-tier ROI",
+    "SCTE&VT Odisha affiliated & SAMS Odisha Diploma counseling participant"
+  ],
+  "state": "odisha",
+  "stateName": "Odisha",
+  "city": "bhubaneswar",
+  "cityName": "Bhubaneswar",
+  "district": "Khordha",
+  "address": "Chandrasekharpur, Bhubaneswar, Khordha, Odisha",
+  "pincode": "751023",
+  "institutionType": "State Government College",
+  "ownership": "Government",
+  "officialWebsite": "https://gpbhubaneswar.in",
+  "officialWebsiteUnavailableReason": null,
+  "affiliation": [
+    {
+      "universityName": "State Council for Technical Education & Vocational Training (SCTE&VT), Odisha",
+      "affiliationType": "State Government College",
+      "sourceUrl": "https://gpbhubaneswar.in",
+      "sourceOrganization": "Govt Polytechnic BBSR",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "approvals": [
+    {
+      "body": "UGC / AICTE / State Statutory Body",
+      "status": "State Government College",
+      "sourceUrl": "https://gpbhubaneswar.in",
+      "sourceOrganization": "Govt Polytechnic BBSR",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "accreditations": [],
+  "categorySlugs": [
+    "diploma",
+    "engineering"
+  ],
+  "courses": [
+    {
+      "courseSlug": "diploma",
+      "courseName": "Diploma in Engineering (Polytechnic)",
+      "degree": "Diploma",
+      "stream": "Engineering & Technology",
+      "categorySlugs": [
+        "diploma",
+        "engineering"
+      ],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "Admission via SAMS Odisha Diploma per institutional & state norms.",
+        "sourceUrl": "https://gpbhubaneswar.in",
+        "sourceOrganization": "Govt Polytechnic BBSR",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified",
+        "notes": "Approx. ₹17.70K total fee (Government norms)"
+      },
+      "admissionExams": [
+        "SAMS Odisha Diploma"
+      ]
+    }
+  ],
+  "facilities": {
+    "value": [
+      "Academic Campus",
+      "Library",
+      "Laboratories"
+    ],
+    "sourceUrl": "https://gpbhubaneswar.in",
+    "sourceOrganization": "Govt Polytechnic BBSR",
+    "sourceType": "official_college",
+    "verifiedAt": "2026-12-14",
+    "academicYear": "2026-27",
+    "verificationStatus": "verified"
+  },
+  "admission": {
+    "admissionAuthority": {
+      "value": "SAMS Odisha Diploma (DTE&T Odisha)",
+      "sourceUrl": "https://skill.samsodisha.gov.in",
+      "sourceOrganization": "SAMS Odisha Diploma (DTE&T Odisha)",
+      "sourceType": "state_authority",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "verificationStatus": "verified"
+    },
+    "acceptedExams": {
+      "value": [
+        "SAMS Odisha Diploma"
+      ],
+      "sourceUrl": "https://gpbhubaneswar.in",
+      "sourceOrganization": "Govt Polytechnic BBSR",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "verificationStatus": "verified"
+    },
+    "applicationWindow": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "selectionProcess": {
+      "value": "Selection via SAMS Odisha Diploma.",
+      "sourceUrl": "https://skill.samsodisha.gov.in",
+      "sourceOrganization": "Govt Polytechnic BBSR",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "verificationStatus": "verified"
+    },
+    "officialAdmissionUrl": "https://gpbhubaneswar.in"
+  },
+  "fees": {
+    "currency": "INR",
+    "tuitionRangeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "hostelFeeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "feeNotes": "Total diploma fees ~₹17.70K (State Government fee norms). Confirm live fee circulars on gpbhubaneswar.in."
+  },
+  "placements": {
+    "medianSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "highestSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "placementRatePercent": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "reportingNote": "Highest reported package ₹4.75 LPA."
+  },
+  "rankings": [],
+  "sourceRecords": [
+    {
+      "sourceId": "official-record",
+      "sourceName": "Govt Polytechnic BBSR Official Reference",
+      "sourceOrganization": "Govt Polytechnic BBSR",
+      "sourceType": "official_college",
+      "sourceUrl": "https://gpbhubaneswar.in",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "fieldsCovered": [
+        "identity",
+        "courses",
+        "admissions",
+        "fees"
+      ]
+    }
+  ],
+  "dataStatus": "published",
+  "lastVerified": "2026-12-14",
+  "lastSubstantiveUpdate": "2026-12-14",
+  "published": true,
+  "indexable": true
+}

@@ -69,7 +69,8 @@
     "bsc",
     "general-degree",
     "law",
-    "pharmacy"
+    "pharmacy",
+    "mha"
   ],
   "courses": [
     {
@@ -491,6 +492,57 @@
         "CAT",
         "XAT",
         "CLAT"
+      ]
+    },
+    {
+      "courseSlug": "mha",
+      "courseName": "Master of Hospital Administration (MHA)",
+      "degree": "MHA",
+      "stream": "Healthcare & Hospital Management",
+      "categorySlugs": [
+        "mha"
+      ],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "Graduation in Healthcare / Life Sciences / Management; admission via KIITEE.",
+        "sourceUrl": "https://kiit.ac.in",
+        "sourceOrganization": "KIIT University",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified",
+        "notes": "Total fee ~₹4.67L"
+      },
+      "admissionExams": [
+        "KIITEE"
       ]
     }
   ],

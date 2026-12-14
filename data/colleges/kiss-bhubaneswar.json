@@ -1,0 +1,338 @@
+{
+  "id": "od-bhubaneswar-kiss-bhubaneswar",
+  "aisheCode": null,
+  "slug": "kiss-bhubaneswar",
+  "name": "Kalinga Institute of Social Sciences (KISS) Deemed to be University, Bhubaneswar",
+  "shortName": "KISS Bhubaneswar",
+  "establishedYear": 2017,
+  "description": "Kalinga Institute of Social Sciences (KISS), Bhubaneswar is a residential Deemed-to-be University specializing in inclusive higher education across Arts, Science, Commerce, and Computer Applications (BCA, B.Sc, BA, B.Com, M.Sc, MA).",
+  "highlights": [
+    "Deemed-to-be University in Patia, Bhubaneswar",
+    "Offers BCA (ref. fee ~₹30K), B.Sc, BA, B.Com, and PG degrees",
+    "UGC-recognized higher education campus"
+  ],
+  "state": "odisha",
+  "stateName": "Odisha",
+  "city": "bhubaneswar",
+  "cityName": "Bhubaneswar",
+  "district": "Khordha",
+  "address": "KISS Campus, Patia, Bhubaneswar, Khordha, Odisha",
+  "pincode": "751024",
+  "institutionType": "Deemed University",
+  "ownership": "Private",
+  "officialWebsite": "https://kiss.ac.in",
+  "officialWebsiteUnavailableReason": null,
+  "affiliation": [
+    {
+      "universityName": "KISS Deemed to be University (UGC)",
+      "affiliationType": "Deemed University",
+      "sourceUrl": "https://kiss.ac.in",
+      "sourceOrganization": "KISS Bhubaneswar",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "approvals": [
+    {
+      "body": "UGC / AICTE / State Statutory Body",
+      "status": "Deemed University",
+      "sourceUrl": "https://kiss.ac.in",
+      "sourceOrganization": "KISS Bhubaneswar",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "accreditations": [],
+  "categorySlugs": [
+    "bca",
+    "bsc",
+    "general-degree"
+  ],
+  "courses": [
+    {
+      "courseSlug": "bca",
+      "courseName": "Bachelor of Computer Applications (BCA)",
+      "degree": "BCA",
+      "stream": "Computer Applications",
+      "categorySlugs": [
+        "bca"
+      ],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "Admission via University Entrance / Merit per institutional & state norms.",
+        "sourceUrl": "https://kiss.ac.in",
+        "sourceOrganization": "KISS Bhubaneswar",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified",
+        "notes": "Reference fee ~₹30.00K"
+      },
+      "admissionExams": [
+        "University Entrance / Merit"
+      ]
+    },
+    {
+      "courseSlug": "bsc",
+      "courseName": "Bachelor of Science (B.Sc)",
+      "degree": "B.Sc",
+      "stream": "Science",
+      "categorySlugs": [
+        "bsc",
+        "general-degree"
+      ],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "Admission via University Entrance / Merit per institutional & state norms.",
+        "sourceUrl": "https://kiss.ac.in",
+        "sourceOrganization": "KISS Bhubaneswar",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified",
+        "notes": "Check kiss.ac.in"
+      },
+      "admissionExams": [
+        "University Entrance / Merit"
+      ]
+    },
+    {
+      "courseSlug": "ba",
+      "courseName": "Bachelor of Arts (BA)",
+      "degree": "BA",
+      "stream": "Arts & Humanities",
+      "categorySlugs": [
+        "general-degree"
+      ],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "Admission via University Entrance / Merit per institutional & state norms.",
+        "sourceUrl": "https://kiss.ac.in",
+        "sourceOrganization": "KISS Bhubaneswar",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified",
+        "notes": "Check kiss.ac.in"
+      },
+      "admissionExams": [
+        "University Entrance / Merit"
+      ]
+    }
+  ],
+  "facilities": {
+    "value": [
+      "Academic Campus",
+      "Library",
+      "Laboratories"
+    ],
+    "sourceUrl": "https://kiss.ac.in",
+    "sourceOrganization": "KISS Bhubaneswar",
+    "sourceType": "official_college",
+    "verifiedAt": "2026-12-14",
+    "academicYear": "2026-27",
+    "verificationStatus": "verified"
+  },
+  "admission": {
+    "admissionAuthority": {
+      "value": "KISS Deemed to be University",
+      "sourceUrl": "https://kiss.ac.in",
+      "sourceOrganization": "KISS Deemed to be University",
+      "sourceType": "state_authority",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "verificationStatus": "verified"
+    },
+    "acceptedExams": {
+      "value": [
+        "University Entrance / Merit"
+      ],
+      "sourceUrl": "https://kiss.ac.in",
+      "sourceOrganization": "KISS Bhubaneswar",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "verificationStatus": "verified"
+    },
+    "applicationWindow": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "selectionProcess": {
+      "value": "Selection via University Entrance / Merit.",
+      "sourceUrl": "https://kiss.ac.in",
+      "sourceOrganization": "KISS Bhubaneswar",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "verificationStatus": "verified"
+    },
+    "officialAdmissionUrl": "https://kiss.ac.in"
+  },
+  "fees": {
+    "currency": "INR",
+    "tuitionRangeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "hostelFeeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "feeNotes": "Special subsidized/free residential provisions for eligible tribal students; reference BCA fee ~₹30.00K."
+  },
+  "placements": {
+    "medianSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "highestSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "placementRatePercent": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "reportingNote": "Check kiss.ac.in career cell disclosures."
+  },
+  "rankings": [],
+  "sourceRecords": [
+    {
+      "sourceId": "official-record",
+      "sourceName": "KISS Bhubaneswar Official Reference",
+      "sourceOrganization": "KISS Bhubaneswar",
+      "sourceType": "official_college",
+      "sourceUrl": "https://kiss.ac.in",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "fieldsCovered": [
+        "identity",
+        "courses",
+        "admissions",
+        "fees"
+      ]
+    }
+  ],
+  "dataStatus": "published",
+  "lastVerified": "2026-12-14",
+  "lastSubstantiveUpdate": "2026-12-14",
+  "published": true,
+  "indexable": true
+}

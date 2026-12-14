@@ -125,3 +125,29 @@ test('unknown numeric values are not rendered as ₹0 on college pages', async (
   assert.equal(html.includes('₹0'), false);
   assert.equal(html.includes('Not yet verified'), true);
 });
+
+test('Bhubaneswar ranking directory enforces city accuracy, Govt ownership, and course tabs', async () => {
+  const html = await fs.readFile(path.resolve('out/colleges-bhubaneswar/index.html'), 'utf8');
+  const mainHtml = html.match(/<main[^>]*>([\s\S]*?)<\/main>/i)?.[1] || '';
+  assert.equal(mainHtml.includes('Bargarh'), false, 'Bargarh must never appear inside Bhubaneswar directory');
+  assert.equal(mainHtml.includes('Panchayat College'), false);
+  assert.equal(mainHtml.includes('Merit &amp; NIRF Rank (Recommended)'), true);
+  assert.equal(mainHtml.includes('MHA'), true);
+  assert.equal(mainHtml.includes('Polytechnic'), true);
+
+  for (const govtSlug of [
+    'bjb-autonomous-college-bhubaneswar',
+    'rajdhani-college',
+    'rama-devi-university',
+    'outr-bhubaneswar',
+    'government-polytechnic-bhubaneswar',
+  ]) {
+    const rec = JSON.parse(await fs.readFile(path.resolve('data/colleges', `${govtSlug}.json`), 'utf8'));
+    assert.equal(rec.ownership, 'Government', `${govtSlug} must have strict Government ownership`);
+    assert.equal(
+      (await fs.stat(path.resolve('out/colleges', govtSlug, 'index.html'))).isFile(),
+      true,
+      `Missing out page for ${govtSlug}`,
+    );
+  }
+});

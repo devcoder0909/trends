@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getCompactColleges, getPublishedColleges } from '@/lib/data/colleges';
+import { getRankingDirectoryPayload } from '@/lib/data/course-rankings';
 import { getCbsePageBySlug, getUnifiedCbsePages } from '@/lib/seo/cbse';
 import { getBoardPillarBySlug, getUnifiedBoardPillars } from '@/lib/seo/expansion';
 import {
@@ -21,8 +22,27 @@ import {
 import { JsonLd } from '@/components/JsonLd';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { DirectoryClient } from '@/components/DirectoryClient';
+import { RankingDirectoryClient } from '@/components/RankingDirectoryClient';
 import { CbsePageView } from '@/components/CbsePageView';
 import { ChseBseView } from '@/components/ChseBseView';
+
+const RANKING_HUB_CONFIG: Record<string, { initialCourseKey: string; lockCity?: string; geographyLabel: string }> = {
+  'colleges-bhubaneswar': { initialCourseKey: 'all', lockCity: 'Bhubaneswar', geographyLabel: 'Bhubaneswar' },
+  'btech-colleges-bhubaneswar': { initialCourseKey: 'btech', lockCity: 'Bhubaneswar', geographyLabel: 'Bhubaneswar' },
+  'mba-colleges-bhubaneswar': { initialCourseKey: 'mba', lockCity: 'Bhubaneswar', geographyLabel: 'Bhubaneswar' },
+  'mca-colleges-bhubaneswar': { initialCourseKey: 'mca', lockCity: 'Bhubaneswar', geographyLabel: 'Bhubaneswar' },
+  'bca-colleges-bhubaneswar': { initialCourseKey: 'bca', lockCity: 'Bhubaneswar', geographyLabel: 'Bhubaneswar' },
+  'colleges-odisha': { initialCourseKey: 'all', geographyLabel: 'Odisha' },
+  'engineering-colleges-odisha': { initialCourseKey: 'engineering', geographyLabel: 'Odisha' },
+  'btech-colleges-odisha': { initialCourseKey: 'btech', geographyLabel: 'Odisha' },
+  'top-mtech-colleges-in-odisha': { initialCourseKey: 'mtech', geographyLabel: 'Odisha' },
+  'polytechnic-colleges-in-odisha': { initialCourseKey: 'polytechnic', geographyLabel: 'Odisha' },
+  'bca-colleges-odisha': { initialCourseKey: 'bca', geographyLabel: 'Odisha' },
+  'mca-colleges-odisha': { initialCourseKey: 'mca', geographyLabel: 'Odisha' },
+  'mba-colleges-odisha': { initialCourseKey: 'mba', geographyLabel: 'Odisha' },
+  'top-bba-colleges-in-odisha': { initialCourseKey: 'bba', geographyLabel: 'Odisha' },
+  'bsc-colleges-odisha': { initialCourseKey: 'bsc', geographyLabel: 'Odisha' },
+};
 
 export const dynamicParams = false;
 
@@ -212,150 +232,169 @@ export default async function HubDirectoryPage({
     .filter((p) => p.slug !== page.slug);
 
   const factEntries = page.keyGroundedFacts ? Object.entries(page.keyGroundedFacts) : [];
+  const rankingConfig = RANKING_HUB_CONFIG[page.slug];
+  const rankingPayload = rankingConfig ? await getRankingDirectoryPayload() : null;
 
   return (
     <div className="space-y-7">
       <JsonLd schemas={schemas} />
-      <Breadcrumbs items={breadcrumbs} />
 
-      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-        <div className="mb-3 flex flex-wrap gap-2 text-xs font-semibold">
-          <span className="rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-indigo-800">
-            {page.badgeLabel}
-          </span>
-          <span className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-emerald-800">
-            {orderedCompact.length} Verified Colleges
-          </span>
-          <span className="rounded-full border border-slate-200 bg-slate-100 px-3 py-1 text-slate-700">
-            Govt: {govtCount} · Private/Deemed: {pvtCount}
-          </span>
-          <span className="rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-blue-800">
-            Session {academicSession} · Updated {lastUpdatedDisplay}
-          </span>
-        </div>
+      {rankingConfig && rankingPayload ? (
+        <RankingDirectoryClient
+          colleges={rankingPayload.colleges}
+          courseTabs={rankingPayload.courseTabs}
+          initialCourseKey={rankingConfig.initialCourseKey}
+          lockCity={rankingConfig.lockCity}
+          geographyLabel={rankingConfig.geographyLabel}
+          currentYear={currentYear}
+          academicSession={academicSession}
+          lastUpdatedDisplay={lastUpdatedDisplay}
+          defaultHeader={true}
+        />
+      ) : (
+        <>
+          <Breadcrumbs items={breadcrumbs} />
 
-        <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
-          {page.h1}
-        </h1>
-        <p className="mt-2 max-w-3xl text-sm text-slate-600 sm:text-base">{page.description}</p>
-
-        {page.defaultExams.length > 0 && (
-          <div className="mt-4 flex flex-wrap items-center gap-1.5 text-xs">
-            <span className="font-semibold text-slate-700">Accepted Exams / Portals:</span>
-            {page.defaultExams.map((exam) => (
-              <span
-                key={exam}
-                className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 font-medium text-slate-700"
-              >
-                {exam}
+          <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+            <div className="mb-3 flex flex-wrap gap-2 text-xs font-semibold">
+              <span className="rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-indigo-800">
+                {page.badgeLabel}
               </span>
-            ))}
-          </div>
-        )}
-      </section>
+              <span className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-emerald-800">
+                {orderedCompact.length} Verified Colleges
+              </span>
+              <span className="rounded-full border border-slate-200 bg-slate-100 px-3 py-1 text-slate-700">
+                Govt: {govtCount} · Private/Deemed: {pvtCount}
+              </span>
+              <span className="rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-blue-800">
+                Session {academicSession} · Updated {lastUpdatedDisplay}
+              </span>
+            </div>
 
-      {factEntries.length > 0 && (
-        <section
-          aria-label="Verified counselling and policy facts"
-          className="rounded-2xl border border-blue-200 bg-blue-50/50 p-5 shadow-xs"
-        >
-          <h2 className="mb-3 text-lg font-bold text-slate-900">
-            Official Norms, Seat Matrix &amp; Key Verified Facts ({currentYear})
-          </h2>
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
-            {factEntries.map(([key, value]) => {
-              const isUrl = typeof value === 'string' && /^https?:\/\//i.test(value.trim());
-              return (
-                <div key={key} className="rounded-xl border border-blue-100 bg-white p-3.5 shadow-2xs">
-                  <div className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-                    {formatFactLabel(key)}
-                  </div>
-                  <div className="mt-1 text-sm font-medium text-slate-900">
-                    {isUrl ? (
-                      <a
-                        href={value.trim()}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="break-all text-blue-700 underline hover:text-blue-900"
-                      >
-                        {value.trim()}
-                      </a>
-                    ) : (
-                      value
-                    )}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </section>
-      )}
+            <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+              {page.h1}
+            </h1>
+            <p className="mt-2 max-w-3xl text-sm text-slate-600 sm:text-base">{page.description}</p>
 
-      <section
-        aria-label="Structured comparison table"
-        className="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-xs"
-      >
-        <table className="w-full border-collapse text-left text-sm">
-          <thead className="bg-slate-50 text-xs font-semibold uppercase text-slate-600">
-            <tr className="border-b border-slate-200">
-              {hasRankedOrder && <th className="p-3">Rank</th>}
-              <th className="p-3">College</th>
-              <th className="p-3">City</th>
-              <th className="p-3">Ownership</th>
-              <th className="p-3">NIRF / NAAC</th>
-              <th className="p-3">Entrance Exams</th>
-              <th className="p-3">Official Domain</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-slate-200">
-            {orderedCompact.map((c) => {
-              const rank = rankBySlug.get(c.slug);
-              return (
-                <tr key={c.slug} className="hover:bg-slate-50">
-                  {hasRankedOrder && (
-                    <td className="p-3 font-bold text-slate-700">
-                      {rank ? `#${rank}` : '—'}
-                    </td>
-                  )}
-                  <td className="p-3 font-semibold text-slate-900">
-                    <Link href={`/colleges/${c.slug}/`} className="text-blue-700 hover:underline">
-                      {c.shortName}
-                    </Link>
-                  </td>
-                  <td className="p-3 text-slate-700">{c.cityName}</td>
-                  <td className="p-3 text-slate-700">{c.ownership}</td>
-                  <td className="p-3 text-slate-700">
-                    {[c.nirfSummary, c.naacGrade ? `NAAC ${c.naacGrade}` : null]
-                      .filter(Boolean)
-                      .join(' · ') || '—'}
-                  </td>
-                  <td className="p-3 text-slate-700">{c.exams.slice(0, 3).join(', ') || '—'}</td>
-                  <td className="p-3">
-                    {c.officialWebsite ? (
-                      <a
-                        href={c.officialWebsite}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-blue-700 hover:underline"
-                      >
-                        {new URL(c.officialWebsite).hostname}
-                      </a>
-                    ) : (
-                      '—'
-                    )}
-                  </td>
+            {page.defaultExams.length > 0 && (
+              <div className="mt-4 flex flex-wrap items-center gap-1.5 text-xs">
+                <span className="font-semibold text-slate-700">Accepted Exams / Portals:</span>
+                {page.defaultExams.map((exam) => (
+                  <span
+                    key={exam}
+                    className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 font-medium text-slate-700"
+                  >
+                    {exam}
+                  </span>
+                ))}
+              </div>
+            )}
+          </section>
+
+          {factEntries.length > 0 && (
+            <section
+              aria-label="Verified counselling and policy facts"
+              className="rounded-2xl border border-blue-200 bg-blue-50/50 p-5 shadow-xs"
+            >
+              <h2 className="mb-3 text-lg font-bold text-slate-900">
+                Official Norms, Seat Matrix &amp; Key Verified Facts ({currentYear})
+              </h2>
+              <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
+                {factEntries.map(([key, value]) => {
+                  const isUrl = typeof value === 'string' && /^https?:\/\//i.test(value.trim());
+                  return (
+                    <div key={key} className="rounded-xl border border-blue-100 bg-white p-3.5 shadow-2xs">
+                      <div className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                        {formatFactLabel(key)}
+                      </div>
+                      <div className="mt-1 text-sm font-medium text-slate-900">
+                        {isUrl ? (
+                          <a
+                            href={value.trim()}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="break-all text-blue-700 underline hover:text-blue-900"
+                          >
+                            {value.trim()}
+                          </a>
+                        ) : (
+                          value
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+          )}
+
+          <section
+            aria-label="Structured comparison table"
+            className="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-xs"
+          >
+            <table className="w-full border-collapse text-left text-sm">
+              <thead className="bg-slate-50 text-xs font-semibold uppercase text-slate-600">
+                <tr className="border-b border-slate-200">
+                  {hasRankedOrder && <th className="p-3">Rank</th>}
+                  <th className="p-3">College</th>
+                  <th className="p-3">City</th>
+                  <th className="p-3">Ownership</th>
+                  <th className="p-3">NIRF / NAAC</th>
+                  <th className="p-3">Entrance Exams</th>
+                  <th className="p-3">Official Domain</th>
                 </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </section>
+              </thead>
+              <tbody className="divide-y divide-slate-200">
+                {orderedCompact.map((c) => {
+                  const rank = rankBySlug.get(c.slug);
+                  return (
+                    <tr key={c.slug} className="hover:bg-slate-50">
+                      {hasRankedOrder && (
+                        <td className="p-3 font-bold text-slate-700">
+                          {rank ? `#${rank}` : '—'}
+                        </td>
+                      )}
+                      <td className="p-3 font-semibold text-slate-900">
+                        <Link href={`/colleges/${c.slug}/`} className="text-blue-700 hover:underline">
+                          {c.shortName}
+                        </Link>
+                      </td>
+                      <td className="p-3 text-slate-700">{c.cityName}</td>
+                      <td className="p-3 text-slate-700">{c.ownership}</td>
+                      <td className="p-3 text-slate-700">
+                        {[c.nirfSummary, c.naacGrade ? `NAAC ${c.naacGrade}` : null]
+                          .filter(Boolean)
+                          .join(' · ') || '—'}
+                      </td>
+                      <td className="p-3 text-slate-700">{c.exams.slice(0, 3).join(', ') || '—'}</td>
+                      <td className="p-3">
+                        {c.officialWebsite ? (
+                          <a
+                            href={c.officialWebsite}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-blue-700 hover:underline"
+                          >
+                            {new URL(c.officialWebsite).hostname}
+                          </a>
+                        ) : (
+                          '—'
+                        )}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </section>
 
-      <DirectoryClient
-        colleges={orderedCompact}
-        lockCity={page.lockedCity}
-        heading={`Filter ${page.label}`}
-      />
+          <DirectoryClient
+            colleges={orderedCompact}
+            lockCity={page.lockedCity}
+            heading={`Filter ${page.label}`}
+          />
+        </>
+      )}
 
       {relatedComparisons.length > 0 && (
         <section aria-label="Head-to-head college comparisons">
@@ -377,7 +416,7 @@ export default async function HubDirectoryPage({
         </section>
       )}
 
-      <section aria-label="Frequently Asked Questions" className="space-y-3">
+      <section id="faqs" aria-label="Frequently Asked Questions" className="space-y-3">
         <h2 className="text-xl font-bold text-slate-900">Frequently Asked Questions ({currentYear})</h2>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {faqs.map((faq) => (

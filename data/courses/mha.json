@@ -1,0 +1,15 @@
+{
+  "slug": "mha",
+  "name": "Master of Hospital Administration (MHA)",
+  "shortName": "MHA",
+  "level": "Postgraduate",
+  "stream": "Healthcare & Hospital Management",
+  "categorySlug": "mha",
+  "typicalDurationYears": 2,
+  "overview": "Two-year postgraduate degree focused on hospital operations, clinical governance, health economics, and healthcare quality accreditation.",
+  "typicalEligibility": "Bachelor's degree in Healthcare, Life Sciences, Pharmacy, Management, or equivalent per university norms.",
+  "commonEntranceExams": ["KIITEE", "OJEE", "Institutional Merit"],
+  "careerPathways": ["Hospital Operations Manager", "Healthcare Quality Lead", "Health Insurance & Public Health"],
+  "published": true,
+  "lastUpdated": "2026-12-14"
+}

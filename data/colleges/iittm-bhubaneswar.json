@@ -1,0 +1,294 @@
+{
+  "id": "od-bhubaneswar-iittm-bhubaneswar",
+  "aisheCode": null,
+  "slug": "iittm-bhubaneswar",
+  "name": "Indian Institute of Tourism and Travel Management (IITTM), Bhubaneswar",
+  "shortName": "IITTM Bhubaneswar",
+  "establishedYear": null,
+  "description": "Indian Institute of Tourism and Travel Management (IITTM), Bhubaneswar is an autonomous Central Government institute under the Ministry of Tourism, Government of India, offering BBA and MBA programs in Tourism & Travel Management.",
+  "highlights": [
+    "Autonomous institute under Ministry of Tourism, Government of India",
+    "MBA (Tourism & Travel Management) total fees ~₹4.46L",
+    "Accepts CAT, MAT, CMAT, XAT, and IIAT entrance scores"
+  ],
+  "state": "odisha",
+  "stateName": "Odisha",
+  "city": "bhubaneswar",
+  "cityName": "Bhubaneswar",
+  "district": "Khordha",
+  "address": "Dumuduma, Bhubaneswar, Khordha, Odisha",
+  "pincode": "751019",
+  "institutionType": "Central Institute (INI)",
+  "ownership": "Government",
+  "officialWebsite": "https://iittm.ac.in",
+  "officialWebsiteUnavailableReason": null,
+  "affiliation": [
+    {
+      "universityName": "Indira Gandhi National Tribal University (IGNTU) / Ministry of Tourism",
+      "affiliationType": "Central Institute (INI)",
+      "sourceUrl": "https://iittm.ac.in",
+      "sourceOrganization": "IITTM Bhubaneswar",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "approvals": [
+    {
+      "body": "UGC / AICTE / State Statutory Body",
+      "status": "Central Institute (INI)",
+      "sourceUrl": "https://iittm.ac.in",
+      "sourceOrganization": "IITTM Bhubaneswar",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "accreditations": [],
+  "categorySlugs": [
+    "mba",
+    "bba"
+  ],
+  "courses": [
+    {
+      "courseSlug": "mba",
+      "courseName": "MBA (Tourism & Travel Management)",
+      "degree": "MBA",
+      "stream": "Management",
+      "categorySlugs": [
+        "mba"
+      ],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "Admission via CAT / CMAT / MAT / IIAT per institutional & state norms.",
+        "sourceUrl": "https://iittm.ac.in",
+        "sourceOrganization": "IITTM Bhubaneswar",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified",
+        "notes": "Total fee ~₹4.46L"
+      },
+      "admissionExams": [
+        "CAT",
+        "CMAT",
+        "MAT",
+        "IIAT"
+      ]
+    },
+    {
+      "courseSlug": "bba",
+      "courseName": "BBA (Tourism & Travel)",
+      "degree": "BBA",
+      "stream": "Management",
+      "categorySlugs": [
+        "bba"
+      ],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "Admission via CAT / CMAT / MAT / IIAT per institutional & state norms.",
+        "sourceUrl": "https://iittm.ac.in",
+        "sourceOrganization": "IITTM Bhubaneswar",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified",
+        "notes": "Check iittm.ac.in"
+      },
+      "admissionExams": [
+        "CAT",
+        "CMAT",
+        "MAT",
+        "IIAT"
+      ]
+    }
+  ],
+  "facilities": {
+    "value": [
+      "Academic Campus",
+      "Library",
+      "Laboratories"
+    ],
+    "sourceUrl": "https://iittm.ac.in",
+    "sourceOrganization": "IITTM Bhubaneswar",
+    "sourceType": "official_college",
+    "verifiedAt": "2026-12-14",
+    "academicYear": "2026-27",
+    "verificationStatus": "verified"
+  },
+  "admission": {
+    "admissionAuthority": {
+      "value": "IITTM Centralized Admission",
+      "sourceUrl": "https://iittm.ac.in",
+      "sourceOrganization": "IITTM Centralized Admission",
+      "sourceType": "state_authority",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "verificationStatus": "verified"
+    },
+    "acceptedExams": {
+      "value": [
+        "CAT",
+        "CMAT",
+        "MAT",
+        "IIAT"
+      ],
+      "sourceUrl": "https://iittm.ac.in",
+      "sourceOrganization": "IITTM Bhubaneswar",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "verificationStatus": "verified"
+    },
+    "applicationWindow": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "selectionProcess": {
+      "value": "Selection via CAT, CMAT, MAT, IIAT.",
+      "sourceUrl": "https://iittm.ac.in",
+      "sourceOrganization": "IITTM Bhubaneswar",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "verificationStatus": "verified"
+    },
+    "officialAdmissionUrl": "https://iittm.ac.in"
+  },
+  "fees": {
+    "currency": "INR",
+    "tuitionRangeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "hostelFeeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "feeNotes": "MBA Tourism & Travel Management total fees ~₹4.46L."
+  },
+  "placements": {
+    "medianSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "highestSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "placementRatePercent": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "reportingNote": "Travel, aviation, and hospitality sector campus recruitment."
+  },
+  "rankings": [],
+  "sourceRecords": [
+    {
+      "sourceId": "official-record",
+      "sourceName": "IITTM Bhubaneswar Official Reference",
+      "sourceOrganization": "IITTM Bhubaneswar",
+      "sourceType": "official_college",
+      "sourceUrl": "https://iittm.ac.in",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "fieldsCovered": [
+        "identity",
+        "courses",
+        "admissions",
+        "fees"
+      ]
+    }
+  ],
+  "dataStatus": "published",
+  "lastVerified": "2026-12-14",
+  "lastSubstantiveUpdate": "2026-12-14",
+  "published": true,
+  "indexable": true
+}

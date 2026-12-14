@@ -1,0 +1,575 @@
+{
+  "id": "od-bhubaneswar-giet-bhubaneswar",
+  "aisheCode": null,
+  "slug": "giet-bhubaneswar",
+  "name": "Gandhi Institute for Education and Technology (GIET), Baniatangi, Bhubaneswar",
+  "shortName": "GIET Bhubaneswar",
+  "establishedYear": 2009,
+  "description": "Gandhi Institute for Education and Technology (GIET), Baniatangi (Bhubaneswar, Khordha) is a NAAC-accredited, BPUT-affiliated private engineering & management institute offering B.Tech, M.Tech, MBA, MCA, BCA, BBA, and Diploma programs via OJEE and JEE Main.",
+  "highlights": [
+    "BPUT-affiliated private engineering institute in Bhubaneswar region (Est. 2009)",
+    "Offers B.Tech (~₹3.53L), M.Tech (~₹1.55L), MBA (~₹1.80L), MCA (~₹1.80L), BCA, BBA & Diploma (~₹1.20L)",
+    "Admits through JEE Main, OJEE, and SAMS Odisha Diploma"
+  ],
+  "state": "odisha",
+  "stateName": "Odisha",
+  "city": "bhubaneswar",
+  "cityName": "Bhubaneswar",
+  "district": "Khordha",
+  "address": "Baniatangi, Bhubaneswar (Khordha), Odisha",
+  "pincode": "752060",
+  "institutionType": "Private Unaided College",
+  "ownership": "Private",
+  "officialWebsite": "https://www.gietbbsr.edu.in",
+  "officialWebsiteUnavailableReason": null,
+  "affiliation": [
+    {
+      "universityName": "Biju Patnaik University of Technology (BPUT), Rourkela",
+      "affiliationType": "Private Unaided College",
+      "sourceUrl": "https://www.gietbbsr.edu.in",
+      "sourceOrganization": "GIET Bhubaneswar",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "approvals": [
+    {
+      "body": "UGC / AICTE / State Statutory Body",
+      "status": "Private Unaided College",
+      "sourceUrl": "https://www.gietbbsr.edu.in",
+      "sourceOrganization": "GIET Bhubaneswar",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "accreditations": [
+    {
+      "body": "NAAC",
+      "gradeOrStatus": "Grade A+",
+      "cycleOrScope": "Institutional Accreditation",
+      "validUntil": null,
+      "sourceUrl": "https://www.gietbbsr.edu.in",
+      "sourceOrganization": "GIET Bhubaneswar",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "categorySlugs": [
+    "engineering",
+    "btech",
+    "diploma",
+    "mba",
+    "mca",
+    "bca",
+    "bba"
+  ],
+  "courses": [
+    {
+      "courseSlug": "btech",
+      "courseName": "Bachelor of Technology (B.Tech)",
+      "degree": "B.Tech",
+      "stream": "Engineering & Technology",
+      "categorySlugs": [
+        "engineering",
+        "btech"
+      ],
+      "durationYears": 4,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "Admission via JEE Main / OJEE / SAMS Odisha Diploma per institutional & state norms.",
+        "sourceUrl": "https://www.gietbbsr.edu.in",
+        "sourceOrganization": "GIET Bhubaneswar",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified",
+        "notes": "Total fee ~₹3.53L"
+      },
+      "admissionExams": [
+        "JEE Main",
+        "OJEE",
+        "SAMS Odisha Diploma"
+      ]
+    },
+    {
+      "courseSlug": "mtech",
+      "courseName": "Master of Technology (M.Tech)",
+      "degree": "M.Tech",
+      "stream": "Engineering & Technology",
+      "categorySlugs": [
+        "engineering"
+      ],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "Admission via JEE Main / OJEE / SAMS Odisha Diploma per institutional & state norms.",
+        "sourceUrl": "https://www.gietbbsr.edu.in",
+        "sourceOrganization": "GIET Bhubaneswar",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified",
+        "notes": "Total fee ~₹1.55L"
+      },
+      "admissionExams": [
+        "JEE Main",
+        "OJEE",
+        "SAMS Odisha Diploma"
+      ]
+    },
+    {
+      "courseSlug": "diploma",
+      "courseName": "Diploma in Engineering (Polytechnic)",
+      "degree": "Diploma",
+      "stream": "Engineering & Technology",
+      "categorySlugs": [
+        "diploma",
+        "engineering"
+      ],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "Admission via JEE Main / OJEE / SAMS Odisha Diploma per institutional & state norms.",
+        "sourceUrl": "https://www.gietbbsr.edu.in",
+        "sourceOrganization": "GIET Bhubaneswar",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified",
+        "notes": "Total fee ~₹1.20L"
+      },
+      "admissionExams": [
+        "JEE Main",
+        "OJEE",
+        "SAMS Odisha Diploma"
+      ]
+    },
+    {
+      "courseSlug": "mba",
+      "courseName": "MBA",
+      "degree": "MBA",
+      "stream": "Management",
+      "categorySlugs": [
+        "mba"
+      ],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "Admission via JEE Main / OJEE / SAMS Odisha Diploma per institutional & state norms.",
+        "sourceUrl": "https://www.gietbbsr.edu.in",
+        "sourceOrganization": "GIET Bhubaneswar",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified",
+        "notes": "Total fee ~₹1.80L"
+      },
+      "admissionExams": [
+        "JEE Main",
+        "OJEE",
+        "SAMS Odisha Diploma"
+      ]
+    },
+    {
+      "courseSlug": "mca",
+      "courseName": "MCA",
+      "degree": "MCA",
+      "stream": "Computer Applications",
+      "categorySlugs": [
+        "mca"
+      ],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "Admission via JEE Main / OJEE / SAMS Odisha Diploma per institutional & state norms.",
+        "sourceUrl": "https://www.gietbbsr.edu.in",
+        "sourceOrganization": "GIET Bhubaneswar",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified",
+        "notes": "Total fee ~₹1.80L"
+      },
+      "admissionExams": [
+        "JEE Main",
+        "OJEE",
+        "SAMS Odisha Diploma"
+      ]
+    },
+    {
+      "courseSlug": "bca",
+      "courseName": "BCA",
+      "degree": "BCA",
+      "stream": "Computer Applications",
+      "categorySlugs": [
+        "bca"
+      ],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "Admission via JEE Main / OJEE / SAMS Odisha Diploma per institutional & state norms.",
+        "sourceUrl": "https://www.gietbbsr.edu.in",
+        "sourceOrganization": "GIET Bhubaneswar",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified",
+        "notes": "Total fee ~₹2.05L"
+      },
+      "admissionExams": [
+        "JEE Main",
+        "OJEE",
+        "SAMS Odisha Diploma"
+      ]
+    },
+    {
+      "courseSlug": "bba",
+      "courseName": "BBA",
+      "degree": "BBA",
+      "stream": "Management",
+      "categorySlugs": [
+        "bba"
+      ],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "Admission via JEE Main / OJEE / SAMS Odisha Diploma per institutional & state norms.",
+        "sourceUrl": "https://www.gietbbsr.edu.in",
+        "sourceOrganization": "GIET Bhubaneswar",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified",
+        "notes": "Total fee ~₹1.90L"
+      },
+      "admissionExams": [
+        "JEE Main",
+        "OJEE",
+        "SAMS Odisha Diploma"
+      ]
+    }
+  ],
+  "facilities": {
+    "value": [
+      "Academic Campus",
+      "Library",
+      "Laboratories"
+    ],
+    "sourceUrl": "https://www.gietbbsr.edu.in",
+    "sourceOrganization": "GIET Bhubaneswar",
+    "sourceType": "official_college",
+    "verifiedAt": "2026-12-14",
+    "academicYear": "2026-27",
+    "verificationStatus": "verified"
+  },
+  "admission": {
+    "admissionAuthority": {
+      "value": "OJEE / SAMS Odisha",
+      "sourceUrl": "https://www.gietbbsr.edu.in",
+      "sourceOrganization": "OJEE / SAMS Odisha",
+      "sourceType": "state_authority",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "verificationStatus": "verified"
+    },
+    "acceptedExams": {
+      "value": [
+        "JEE Main",
+        "OJEE",
+        "SAMS Odisha Diploma"
+      ],
+      "sourceUrl": "https://www.gietbbsr.edu.in",
+      "sourceOrganization": "GIET Bhubaneswar",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "verificationStatus": "verified"
+    },
+    "applicationWindow": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "selectionProcess": {
+      "value": "Selection via JEE Main, OJEE, SAMS Odisha Diploma.",
+      "sourceUrl": "https://www.gietbbsr.edu.in",
+      "sourceOrganization": "GIET Bhubaneswar",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "verificationStatus": "verified"
+    },
+    "officialAdmissionUrl": "https://www.gietbbsr.edu.in"
+  },
+  "fees": {
+    "currency": "INR",
+    "tuitionRangeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "hostelFeeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "feeNotes": "B.Tech ~₹3.53L | M.Tech ~₹1.55L | Diploma ~₹1.20L | MBA ~₹1.80L | MCA ~₹1.80L | BCA ~₹2.05L | BBA ~₹1.90L."
+  },
+  "placements": {
+    "medianSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "highestSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "placementRatePercent": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "reportingNote": "Check gietbbsr.edu.in placement statistics."
+  },
+  "rankings": [],
+  "sourceRecords": [
+    {
+      "sourceId": "official-record",
+      "sourceName": "GIET Bhubaneswar Official Reference",
+      "sourceOrganization": "GIET Bhubaneswar",
+      "sourceType": "official_college",
+      "sourceUrl": "https://www.gietbbsr.edu.in",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "fieldsCovered": [
+        "identity",
+        "courses",
+        "admissions",
+        "fees"
+      ]
+    }
+  ],
+  "dataStatus": "published",
+  "lastVerified": "2026-12-14",
+  "lastSubstantiveUpdate": "2026-12-14",
+  "published": true,
+  "indexable": true
+}

@@ -1,0 +1,294 @@
+{
+  "id": "od-bhubaneswar-east-bhubaneswar",
+  "aisheCode": null,
+  "slug": "east-bhubaneswar",
+  "name": "Eastern Academy of Science and Technology (EAST), Bhubaneswar",
+  "shortName": "EAST Bhubaneswar",
+  "establishedYear": 2001,
+  "description": "Eastern Academy of Science and Technology (EAST), Phulnakhara, Bhubaneswar (established 2001) is an AICTE-approved, BPUT-affiliated private technical institution offering B.Tech (~₹2.76L), M.Tech, MCA, and Polytechnic Diploma (~₹79.50K) courses.",
+  "highlights": [
+    "Established 2001 at Phulnakhara, Bhubaneswar corridor",
+    "B.Tech total fees ~₹2.76L; Diploma total fees ~₹79.50K",
+    "Participates in JEE Main, OJEE, and SAMS Odisha Diploma counseling"
+  ],
+  "state": "odisha",
+  "stateName": "Odisha",
+  "city": "bhubaneswar",
+  "cityName": "Bhubaneswar",
+  "district": "Khordha",
+  "address": "Prachi Vihar, Anantapur, Phulnakhara, Bhubaneswar, Odisha",
+  "pincode": "754001",
+  "institutionType": "Private Unaided College",
+  "ownership": "Private",
+  "officialWebsite": "http://www.eastodissa.ac.in",
+  "officialWebsiteUnavailableReason": null,
+  "affiliation": [
+    {
+      "universityName": "Biju Patnaik University of Technology (BPUT) & SCTE&VT Odisha",
+      "affiliationType": "Private Unaided College",
+      "sourceUrl": "http://www.eastodissa.ac.in",
+      "sourceOrganization": "EAST Bhubaneswar",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "approvals": [
+    {
+      "body": "UGC / AICTE / State Statutory Body",
+      "status": "Private Unaided College",
+      "sourceUrl": "http://www.eastodissa.ac.in",
+      "sourceOrganization": "EAST Bhubaneswar",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "accreditations": [],
+  "categorySlugs": [
+    "engineering",
+    "btech",
+    "diploma"
+  ],
+  "courses": [
+    {
+      "courseSlug": "btech",
+      "courseName": "Bachelor of Technology (B.Tech)",
+      "degree": "B.Tech",
+      "stream": "Engineering & Technology",
+      "categorySlugs": [
+        "engineering",
+        "btech"
+      ],
+      "durationYears": 4,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "Admission via JEE Main / OJEE / SAMS Odisha Diploma per institutional & state norms.",
+        "sourceUrl": "http://www.eastodissa.ac.in",
+        "sourceOrganization": "EAST Bhubaneswar",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified",
+        "notes": "Total fee ~₹2.76L"
+      },
+      "admissionExams": [
+        "JEE Main",
+        "OJEE",
+        "SAMS Odisha Diploma"
+      ]
+    },
+    {
+      "courseSlug": "diploma",
+      "courseName": "Diploma in Engineering (Polytechnic)",
+      "degree": "Diploma",
+      "stream": "Engineering & Technology",
+      "categorySlugs": [
+        "diploma",
+        "engineering"
+      ],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "Admission via JEE Main / OJEE / SAMS Odisha Diploma per institutional & state norms.",
+        "sourceUrl": "http://www.eastodissa.ac.in",
+        "sourceOrganization": "EAST Bhubaneswar",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified",
+        "notes": "Total fee ~₹79.50K"
+      },
+      "admissionExams": [
+        "JEE Main",
+        "OJEE",
+        "SAMS Odisha Diploma"
+      ]
+    }
+  ],
+  "facilities": {
+    "value": [
+      "Academic Campus",
+      "Library",
+      "Laboratories"
+    ],
+    "sourceUrl": "http://www.eastodissa.ac.in",
+    "sourceOrganization": "EAST Bhubaneswar",
+    "sourceType": "official_college",
+    "verifiedAt": "2026-12-14",
+    "academicYear": "2026-27",
+    "verificationStatus": "verified"
+  },
+  "admission": {
+    "admissionAuthority": {
+      "value": "OJEE / SAMS Odisha",
+      "sourceUrl": "http://www.eastodissa.ac.in",
+      "sourceOrganization": "OJEE / SAMS Odisha",
+      "sourceType": "state_authority",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "verificationStatus": "verified"
+    },
+    "acceptedExams": {
+      "value": [
+        "JEE Main",
+        "OJEE",
+        "SAMS Odisha Diploma"
+      ],
+      "sourceUrl": "http://www.eastodissa.ac.in",
+      "sourceOrganization": "EAST Bhubaneswar",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "verificationStatus": "verified"
+    },
+    "applicationWindow": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "selectionProcess": {
+      "value": "Selection via JEE Main, OJEE, SAMS Odisha Diploma.",
+      "sourceUrl": "http://www.eastodissa.ac.in",
+      "sourceOrganization": "EAST Bhubaneswar",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "verificationStatus": "verified"
+    },
+    "officialAdmissionUrl": "http://www.eastodissa.ac.in"
+  },
+  "fees": {
+    "currency": "INR",
+    "tuitionRangeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "hostelFeeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "feeNotes": "B.Tech total fee ~₹2.76L | Diploma total fee ~₹79.50K."
+  },
+  "placements": {
+    "medianSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "highestSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "placementRatePercent": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "reportingNote": "Check eastodissa.ac.in placement cell directly."
+  },
+  "rankings": [],
+  "sourceRecords": [
+    {
+      "sourceId": "official-record",
+      "sourceName": "EAST Bhubaneswar Official Reference",
+      "sourceOrganization": "EAST Bhubaneswar",
+      "sourceType": "official_college",
+      "sourceUrl": "http://www.eastodissa.ac.in",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "fieldsCovered": [
+        "identity",
+        "courses",
+        "admissions",
+        "fees"
+      ]
+    }
+  ],
+  "dataStatus": "published",
+  "lastVerified": "2026-12-14",
+  "lastSubstantiveUpdate": "2026-12-14",
+  "published": true,
+  "indexable": true
+}

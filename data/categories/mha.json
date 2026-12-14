@@ -1,0 +1,13 @@
+{
+  "slug": "mha",
+  "name": "Master of Hospital Administration (MHA)",
+  "shortLabel": "MHA",
+  "stream": "Healthcare & Hospital Management",
+  "degreeLevel": "Postgraduate",
+  "routePattern": "state-only",
+  "enabledCitySlugs": [],
+  "overview": "Postgraduate healthcare leadership and hospital administration programs preparing graduates for medical operations, hospital quality, and healthcare analytics.",
+  "typicalEntranceExams": ["KIITEE", "OJEE", "Institutional Merit"],
+  "published": true,
+  "lastUpdated": "2026-12-14"
+}

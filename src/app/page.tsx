@@ -78,14 +78,20 @@ export default async function HomePage() {
 
         <div className="mt-5 flex flex-wrap gap-2.5">
           <Link
-            href="/colleges-odisha/"
+            href="/colleges-bhubaneswar/"
             className="rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800"
           >
-            Browse All {colleges.length} Colleges
+            Bhubaneswar Rankings (12 Courses)
+          </Link>
+          <Link
+            href="/colleges-odisha/"
+            className="rounded-lg border border-blue-200 bg-blue-50 px-4 py-2 text-sm font-semibold text-blue-800 hover:bg-blue-100"
+          >
+            Browse All {colleges.length} Odisha Colleges
           </Link>
           <Link
             href="/top-10-colleges-in-odisha/"
-            className="rounded-lg border border-blue-200 bg-blue-50 px-4 py-2 text-sm font-semibold text-blue-800 hover:bg-blue-100"
+            className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50"
           >
             Top 10 Colleges {currentYear}
           </Link>

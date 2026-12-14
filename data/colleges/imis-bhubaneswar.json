@@ -1,0 +1,239 @@
+{
+  "id": "od-bhubaneswar-imis-bhubaneswar",
+  "aisheCode": null,
+  "slug": "imis-bhubaneswar",
+  "name": "Institute of Management and Information Science (IMIS), Bhubaneswar",
+  "shortName": "IMIS Bhubaneswar",
+  "establishedYear": 1995,
+  "description": "Institute of Management and Information Science (IMIS), Bhubaneswar (established 1995) is an AICTE-approved private business school offering full-time PGDM programs with total tuition around ₹5.54L and average placement packages around ₹5.80 LPA.",
+  "highlights": [
+    "Established 1995; AICTE-approved standalone PGDM campus in Bhubaneswar",
+    "PGDM total fees ~₹5.54L; reported average placement package ~₹5.80 LPA",
+    "Accepts CAT, XAT, CMAT, MAT, and JEE/OJEE scores"
+  ],
+  "state": "odisha",
+  "stateName": "Odisha",
+  "city": "bhubaneswar",
+  "cityName": "Bhubaneswar",
+  "district": "Khordha",
+  "address": "Swagat Vihar, Bankuala, Bhubaneswar, Khordha, Odisha",
+  "pincode": "751002",
+  "institutionType": "Private Unaided College",
+  "ownership": "Private",
+  "officialWebsite": "https://www.imis.ac.in",
+  "officialWebsiteUnavailableReason": null,
+  "affiliation": [
+    {
+      "universityName": "AICTE Approved Autonomous PGDM Institute",
+      "affiliationType": "Private Unaided College",
+      "sourceUrl": "https://www.imis.ac.in",
+      "sourceOrganization": "IMIS Bhubaneswar",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "approvals": [
+    {
+      "body": "UGC / AICTE / State Statutory Body",
+      "status": "Private Unaided College",
+      "sourceUrl": "https://www.imis.ac.in",
+      "sourceOrganization": "IMIS Bhubaneswar",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "accreditations": [],
+  "categorySlugs": [
+    "mba"
+  ],
+  "courses": [
+    {
+      "courseSlug": "mba",
+      "courseName": "Post Graduate Diploma in Management (PGDM)",
+      "degree": "PGDM",
+      "stream": "Management",
+      "categorySlugs": [
+        "mba"
+      ],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "Admission via CAT / XAT / CMAT / MAT per institutional & state norms.",
+        "sourceUrl": "https://www.imis.ac.in",
+        "sourceOrganization": "IMIS Bhubaneswar",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified",
+        "notes": "Total fee ~₹5.54L"
+      },
+      "admissionExams": [
+        "CAT",
+        "XAT",
+        "CMAT",
+        "MAT"
+      ]
+    }
+  ],
+  "facilities": {
+    "value": [
+      "Academic Campus",
+      "Library",
+      "Laboratories"
+    ],
+    "sourceUrl": "https://www.imis.ac.in",
+    "sourceOrganization": "IMIS Bhubaneswar",
+    "sourceType": "official_college",
+    "verifiedAt": "2026-12-14",
+    "academicYear": "2026-27",
+    "verificationStatus": "verified"
+  },
+  "admission": {
+    "admissionAuthority": {
+      "value": "IMIS Bhubaneswar Admission Cell",
+      "sourceUrl": "https://www.imis.ac.in",
+      "sourceOrganization": "IMIS Bhubaneswar Admission Cell",
+      "sourceType": "state_authority",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "verificationStatus": "verified"
+    },
+    "acceptedExams": {
+      "value": [
+        "CAT",
+        "XAT",
+        "CMAT",
+        "MAT"
+      ],
+      "sourceUrl": "https://www.imis.ac.in",
+      "sourceOrganization": "IMIS Bhubaneswar",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "verificationStatus": "verified"
+    },
+    "applicationWindow": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "selectionProcess": {
+      "value": "Selection via CAT, XAT, CMAT, MAT.",
+      "sourceUrl": "https://www.imis.ac.in",
+      "sourceOrganization": "IMIS Bhubaneswar",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "verificationStatus": "verified"
+    },
+    "officialAdmissionUrl": "https://www.imis.ac.in"
+  },
+  "fees": {
+    "currency": "INR",
+    "tuitionRangeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "hostelFeeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "feeNotes": "PGDM total fees ~₹5.54L; consult imis.ac.in for hostel and installment schedule."
+  },
+  "placements": {
+    "medianSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "highestSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "placementRatePercent": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "reportingNote": "Reported average package ~₹5.80 LPA."
+  },
+  "rankings": [],
+  "sourceRecords": [
+    {
+      "sourceId": "official-record",
+      "sourceName": "IMIS Bhubaneswar Official Reference",
+      "sourceOrganization": "IMIS Bhubaneswar",
+      "sourceType": "official_college",
+      "sourceUrl": "https://www.imis.ac.in",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "fieldsCovered": [
+        "identity",
+        "courses",
+        "admissions",
+        "fees"
+      ]
+    }
+  ],
+  "dataStatus": "published",
+  "lastVerified": "2026-12-14",
+  "lastSubstantiveUpdate": "2026-12-14",
+  "published": true,
+  "indexable": true
+}

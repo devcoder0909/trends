@@ -1,0 +1,290 @@
+{
+  "id": "od-bhubaneswar-ihm-bhubaneswar",
+  "aisheCode": null,
+  "slug": "ihm-bhubaneswar",
+  "name": "Institute of Hotel Management, Catering Technology & Applied Nutrition (IHM Bhubaneswar)",
+  "shortName": "IHM Bhubaneswar",
+  "establishedYear": 1973,
+  "description": "Institute of Hotel Management (IHM) Bhubaneswar, originally established in 1973 and upgraded to IHM in 1984 under the Ministry of Tourism, Government of India, is a leading Central Government hospitality and management institute offering B.Sc HHA and PG Diploma programs.",
+  "highlights": [
+    "Central Government institute under Ministry of Tourism, Govt of India",
+    "Affiliated to NCHMCT; PG Diploma total fees ~₹27.05K",
+    "Established hospitality campus at V.S.S. Nagar, Bhubaneswar (Est. 1973)"
+  ],
+  "state": "odisha",
+  "stateName": "Odisha",
+  "city": "bhubaneswar",
+  "cityName": "Bhubaneswar",
+  "district": "Khordha",
+  "address": "V.S.S. Nagar, Bhubaneswar, Khordha, Odisha",
+  "pincode": "751010",
+  "institutionType": "Central Institute (INI)",
+  "ownership": "Government",
+  "officialWebsite": "https://www.ihmbbs.org",
+  "officialWebsiteUnavailableReason": null,
+  "affiliation": [
+    {
+      "universityName": "National Council for Hotel Management and Catering Technology (NCHMCT)",
+      "affiliationType": "Central Institute (INI)",
+      "sourceUrl": "https://www.ihmbbs.org",
+      "sourceOrganization": "IHM Bhubaneswar",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "approvals": [
+    {
+      "body": "UGC / AICTE / State Statutory Body",
+      "status": "Central Institute (INI)",
+      "sourceUrl": "https://www.ihmbbs.org",
+      "sourceOrganization": "IHM Bhubaneswar",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "accreditations": [],
+  "categorySlugs": [
+    "bsc",
+    "general-degree",
+    "mba"
+  ],
+  "courses": [
+    {
+      "courseSlug": "bsc",
+      "courseName": "B.Sc in Hospitality & Hotel Administration",
+      "degree": "B.Sc",
+      "stream": "Hospitality & Management",
+      "categorySlugs": [
+        "bsc",
+        "general-degree"
+      ],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "Admission via NCHMCT JEE / Institutional Merit per institutional & state norms.",
+        "sourceUrl": "https://www.ihmbbs.org",
+        "sourceOrganization": "IHM Bhubaneswar",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified",
+        "notes": "Check NCHMCT / ihmbbs.org schedule"
+      },
+      "admissionExams": [
+        "NCHMCT JEE",
+        "Institutional Merit"
+      ]
+    },
+    {
+      "courseSlug": "mba",
+      "courseName": "Post Graduate Diploma in Hospitality Management",
+      "degree": "PG Diploma",
+      "stream": "Management",
+      "categorySlugs": [
+        "mba"
+      ],
+      "durationYears": 1.5,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "Admission via NCHMCT JEE / Institutional Merit per institutional & state norms.",
+        "sourceUrl": "https://www.ihmbbs.org",
+        "sourceOrganization": "IHM Bhubaneswar",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified",
+        "notes": "Total fee ~₹27.05K"
+      },
+      "admissionExams": [
+        "NCHMCT JEE",
+        "Institutional Merit"
+      ]
+    }
+  ],
+  "facilities": {
+    "value": [
+      "Academic Campus",
+      "Library",
+      "Laboratories"
+    ],
+    "sourceUrl": "https://www.ihmbbs.org",
+    "sourceOrganization": "IHM Bhubaneswar",
+    "sourceType": "official_college",
+    "verifiedAt": "2026-12-14",
+    "academicYear": "2026-27",
+    "verificationStatus": "verified"
+  },
+  "admission": {
+    "admissionAuthority": {
+      "value": "NCHMCT / IHM Bhubaneswar",
+      "sourceUrl": "https://www.ihmbbs.org",
+      "sourceOrganization": "NCHMCT / IHM Bhubaneswar",
+      "sourceType": "state_authority",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "verificationStatus": "verified"
+    },
+    "acceptedExams": {
+      "value": [
+        "NCHMCT JEE",
+        "Institutional Merit"
+      ],
+      "sourceUrl": "https://www.ihmbbs.org",
+      "sourceOrganization": "IHM Bhubaneswar",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "verificationStatus": "verified"
+    },
+    "applicationWindow": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "selectionProcess": {
+      "value": "Selection via NCHMCT JEE, Institutional Merit.",
+      "sourceUrl": "https://www.ihmbbs.org",
+      "sourceOrganization": "IHM Bhubaneswar",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "verificationStatus": "verified"
+    },
+    "officialAdmissionUrl": "https://www.ihmbbs.org"
+  },
+  "fees": {
+    "currency": "INR",
+    "tuitionRangeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "hostelFeeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "feeNotes": "PG Diploma fees ~₹27.05K; B.Sc HHA follows NCHMCT centralized fee schedule."
+  },
+  "placements": {
+    "medianSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "highestSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "placementRatePercent": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "reportingNote": "Campus recruitment across leading hospitality chains; check ihmbbs.org placement cell."
+  },
+  "rankings": [],
+  "sourceRecords": [
+    {
+      "sourceId": "official-record",
+      "sourceName": "IHM Bhubaneswar Official Reference",
+      "sourceOrganization": "IHM Bhubaneswar",
+      "sourceType": "official_college",
+      "sourceUrl": "https://www.ihmbbs.org",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "fieldsCovered": [
+        "identity",
+        "courses",
+        "admissions",
+        "fees"
+      ]
+    }
+  ],
+  "dataStatus": "published",
+  "lastVerified": "2026-12-14",
+  "lastSubstantiveUpdate": "2026-12-14",
+  "published": true,
+  "indexable": true
+}

@@ -1,0 +1,348 @@
+{
+  "id": "od-bhubaneswar-gitam-bhubaneswar",
+  "aisheCode": null,
+  "slug": "gitam-bhubaneswar",
+  "name": "Gandhi Institute of Technology and Management (GITAM), Bhubaneswar",
+  "shortName": "GITAM Bhubaneswar",
+  "establishedYear": 2008,
+  "description": "Gandhi Institute of Technology and Management (GITAM), Gangapada, Bhubaneswar (established 2008) is an AICTE-approved, BPUT-affiliated private college offering B.Tech (~₹2.24L), M.Tech, MBA (~₹1.82L), MCA, and Polytechnic Diploma (~₹79.50K) programs.",
+  "highlights": [
+    "Located at Gangapada, Bhubaneswar; BPUT & SCTE&VT affiliated",
+    "B.Tech total fees ~₹2.24L; MBA ~₹1.82L; Diploma ~₹79.50K",
+    "Admissions conducted through JEE Main, OJEE, and SAMS Odisha Diploma"
+  ],
+  "state": "odisha",
+  "stateName": "Odisha",
+  "city": "bhubaneswar",
+  "cityName": "Bhubaneswar",
+  "district": "Khordha",
+  "address": "Saraswati Vihar, Gangapada, Bhubaneswar, Khordha, Odisha",
+  "pincode": "752054",
+  "institutionType": "Private Unaided College",
+  "ownership": "Private",
+  "officialWebsite": "https://gitam.ac.in",
+  "officialWebsiteUnavailableReason": null,
+  "affiliation": [
+    {
+      "universityName": "Biju Patnaik University of Technology (BPUT) & SCTE&VT Odisha",
+      "affiliationType": "Private Unaided College",
+      "sourceUrl": "https://gitam.ac.in",
+      "sourceOrganization": "GITAM Bhubaneswar",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "approvals": [
+    {
+      "body": "UGC / AICTE / State Statutory Body",
+      "status": "Private Unaided College",
+      "sourceUrl": "https://gitam.ac.in",
+      "sourceOrganization": "GITAM Bhubaneswar",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "accreditations": [],
+  "categorySlugs": [
+    "engineering",
+    "btech",
+    "mba",
+    "diploma"
+  ],
+  "courses": [
+    {
+      "courseSlug": "btech",
+      "courseName": "Bachelor of Technology (B.Tech)",
+      "degree": "B.Tech",
+      "stream": "Engineering & Technology",
+      "categorySlugs": [
+        "engineering",
+        "btech"
+      ],
+      "durationYears": 4,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "Admission via JEE Main / OJEE / SAMS Odisha Diploma per institutional & state norms.",
+        "sourceUrl": "https://gitam.ac.in",
+        "sourceOrganization": "GITAM Bhubaneswar",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified",
+        "notes": "Total fee ~₹2.24L"
+      },
+      "admissionExams": [
+        "JEE Main",
+        "OJEE",
+        "SAMS Odisha Diploma"
+      ]
+    },
+    {
+      "courseSlug": "mba",
+      "courseName": "MBA",
+      "degree": "MBA",
+      "stream": "Management",
+      "categorySlugs": [
+        "mba"
+      ],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "Admission via JEE Main / OJEE / SAMS Odisha Diploma per institutional & state norms.",
+        "sourceUrl": "https://gitam.ac.in",
+        "sourceOrganization": "GITAM Bhubaneswar",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified",
+        "notes": "Total fee ~₹1.82L"
+      },
+      "admissionExams": [
+        "JEE Main",
+        "OJEE",
+        "SAMS Odisha Diploma"
+      ]
+    },
+    {
+      "courseSlug": "diploma",
+      "courseName": "Diploma in Engineering (Polytechnic)",
+      "degree": "Diploma",
+      "stream": "Engineering & Technology",
+      "categorySlugs": [
+        "diploma",
+        "engineering"
+      ],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "Admission via JEE Main / OJEE / SAMS Odisha Diploma per institutional & state norms.",
+        "sourceUrl": "https://gitam.ac.in",
+        "sourceOrganization": "GITAM Bhubaneswar",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified",
+        "notes": "Total fee ~₹79.50K"
+      },
+      "admissionExams": [
+        "JEE Main",
+        "OJEE",
+        "SAMS Odisha Diploma"
+      ]
+    }
+  ],
+  "facilities": {
+    "value": [
+      "Academic Campus",
+      "Library",
+      "Laboratories"
+    ],
+    "sourceUrl": "https://gitam.ac.in",
+    "sourceOrganization": "GITAM Bhubaneswar",
+    "sourceType": "official_college",
+    "verifiedAt": "2026-12-14",
+    "academicYear": "2026-27",
+    "verificationStatus": "verified"
+  },
+  "admission": {
+    "admissionAuthority": {
+      "value": "OJEE / SAMS Odisha",
+      "sourceUrl": "https://gitam.ac.in",
+      "sourceOrganization": "OJEE / SAMS Odisha",
+      "sourceType": "state_authority",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "verificationStatus": "verified"
+    },
+    "acceptedExams": {
+      "value": [
+        "JEE Main",
+        "OJEE",
+        "SAMS Odisha Diploma"
+      ],
+      "sourceUrl": "https://gitam.ac.in",
+      "sourceOrganization": "GITAM Bhubaneswar",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "verificationStatus": "verified"
+    },
+    "applicationWindow": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "selectionProcess": {
+      "value": "Selection via JEE Main, OJEE, SAMS Odisha Diploma.",
+      "sourceUrl": "https://gitam.ac.in",
+      "sourceOrganization": "GITAM Bhubaneswar",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "verificationStatus": "verified"
+    },
+    "officialAdmissionUrl": "https://gitam.ac.in"
+  },
+  "fees": {
+    "currency": "INR",
+    "tuitionRangeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "hostelFeeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "feeNotes": "B.Tech ~₹2.24L | MBA ~₹1.82L | Diploma ~₹79.50K."
+  },
+  "placements": {
+    "medianSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "highestSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "placementRatePercent": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "reportingNote": "Check gitam.ac.in placement reports directly."
+  },
+  "rankings": [],
+  "sourceRecords": [
+    {
+      "sourceId": "official-record",
+      "sourceName": "GITAM Bhubaneswar Official Reference",
+      "sourceOrganization": "GITAM Bhubaneswar",
+      "sourceType": "official_college",
+      "sourceUrl": "https://gitam.ac.in",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "fieldsCovered": [
+        "identity",
+        "courses",
+        "admissions",
+        "fees"
+      ]
+    }
+  ],
+  "dataStatus": "published",
+  "lastVerified": "2026-12-14",
+  "lastSubstantiveUpdate": "2026-12-14",
+  "published": true,
+  "indexable": true
+}

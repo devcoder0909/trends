@@ -1,0 +1,327 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+
+const OUT_PATH = path.resolve('data/seo/course-rankings.json');
+
+const calcRoi = (avg, fee) => {
+  if (!avg || !fee) return null;
+  return Number(((avg / fee) * 100).toFixed(2));
+};
+
+const entry = (meritRank, courseLabel, feeInr, feeLabel, avgPkgInr, avgPkgLabel, highPkgInr, highPkgLabel, opts = {}) => ({
+  meritRank,
+  courseLabel,
+  feeInr,
+  feeLabel,
+  avgPkgInr,
+  avgPkgLabel,
+  highPkgInr,
+  highPkgLabel,
+  placementPct: opts.placementPct ?? null,
+  roiPercent: opts.roiPercent ?? calcRoi(avgPkgInr, feeInr),
+  exams: opts.exams ?? null,
+  cutoffNote: opts.cutoffNote ?? null,
+});
+
+const COURSE_RANKINGS = {
+  generatedAt: '2026-12-14',
+  courses: {
+    all: {
+      slugKey: 'all',
+      tabLabel: 'All Colleges',
+      courseTitle: 'Colleges',
+      topExams: ['JEE Main', 'OJEE', 'KIITEE', 'NEET-UG', 'CAT', 'CPET'],
+      cutoffSummary:
+        'B.Tech via JEE Main / OJEE / KIITEE; MBBS via NEET-UG (100% AIQ AIIMS / 85% State); MBA via CAT / XAT / XGMT / OJEE; UG/PG via SAMS & CPET.',
+      entries: {
+        'iit-bhubaneswar': entry(1, 'B.Tech CSE', 1130000, '₹11.30L', 1915000, '₹18.9L–19.4L', 7430000, '₹74.30L', { cutoffNote: 'JEE Adv CSE–Civil ~4,899–16,868' }),
+        'nit-rourkela': entry(2, 'B.Tech', 500000, '₹5.00L (Tuition)', 1533000, '₹15.33L–18.37L', 13100000, '₹131.0L', { cutoffNote: 'JEE Main R5 CSE ~9,635' }),
+        'aiims-bhubaneswar': entry(3, 'MBBS', 5856, '₹5.86K / yr', null, '₹26.3K/mo Stipend', null, '0-Year Bond', { cutoffNote: 'NEET-UG AIR ~785 (Gen)' }),
+        'iim-sambalpur': entry(4, 'MBA', 2113000, '₹21.13L', 1534000, '₹15.03L–15.65L', 4860000, '₹48.60L', { cutoffNote: 'CAT ~90 %ile (Gen)' }),
+        'niser-bhubaneswar': entry(5, 'Integrated M.Sc', 150000, '₹1.50L', null, null, null, null, { cutoffNote: 'NEST National Entrance' }),
+        'soa-university-bhubaneswar': entry(6, 'B.Tech CSE', 1875000, '₹18.75L', 625000, '₹5.75L–6.75L', 4300000, '₹43.00L'),
+        'kiit-bhubaneswar': entry(7, 'B.Tech CSE', 1851000, '₹18.51L', 850000, '₹8.50L', 5100000, '₹51.00L'),
+        'xim-university-bhubaneswar': entry(8, 'MBA BM', 2820000, '₹28.20L', 1905000, '₹19.05L', 3650000, '₹36.50L', { cutoffNote: 'CAT / XAT ~91–93 %ile' }),
+        'iiit-bhubaneswar': entry(9, 'B.Tech CSE', 1304000, '₹13.04L', 850000, '₹8.50L', 5620000, '₹56.20L', { placementPct: 89 }),
+        'outr-bhubaneswar': entry(10, 'B.Tech', 321000, '₹3.21L', 733000, '₹7.33L', 1974000, '₹19.74L', { roiPercent: 228.35 }),
+        'imi-bhubaneswar': entry(11, 'PGDM', 1958000, '₹19.58L', 1435000, '₹14.35L', 4136000, '₹41.36L'),
+        'ihm-bhubaneswar': entry(12, 'PG Diploma', 27050, '₹27.05K', null, null, null, null),
+        'centurion-university': entry(13, 'B.Tech CSE', 786000, '₹7.86L', 465000, '₹4.65L', 1600000, '₹16.00L', { placementPct: 90 }),
+        'cv-raman-global': entry(14, 'B.Tech CSE', 1229000, '₹12.29L', 650000, '₹6.50L', 3000000, '₹30.00L'),
+        'bjb-autonomous-college-bhubaneswar': entry(15, 'UG / PG', 75000, '₹75K–₹1.00L', null, null, null, null),
+        'utkal-university-bhubaneswar': entry(16, 'MCA / MBA', 98020, '₹50K–₹8.00L', null, null, null, null),
+        'rajdhani-college': entry(17, 'BCA / BBA / B.Sc', 90000, '₹3.10K–₹90.00K', null, null, null, null),
+        'rama-devi-university': entry(18, 'B.Sc / MBA', 49420, '₹11.03K–₹88.46K', null, null, null, null),
+        'government-polytechnic-bhubaneswar': entry(19, 'Diploma Engg.', 17700, '₹17.70K', null, null, 475000, '₹4.75L'),
+        'rie-bhubaneswar': entry(20, 'B.Sc + B.Ed', 51440, '₹51.44K', null, null, null, null),
+      },
+    },
+    engineering: {
+      slugKey: 'engineering',
+      tabLabel: 'Engineering',
+      courseTitle: 'Engineering',
+      topExams: ['JEE Main', 'JEE Advanced', 'OJEE', 'GATE', 'KIITEE', 'SAAT'],
+      cutoffSummary:
+        'IIT Bhubaneswar via JEE Advanced; NIT Rourkela, IIIT, OUTR & State Govt colleges via JEE Main (Odisha Home State quota) / OJEE.',
+      entries: {
+        'iit-bhubaneswar': entry(1, 'B.Tech', 1130000, '₹9.07L–₹11.30L', 1915000, '₹18.9L–19.4L', 7430000, '₹74.30L', { roiPercent: 169.47 }),
+        'nit-rourkela': entry(2, 'B.Tech', 500000, '₹5.00L (Tuition)', 1533000, '₹15.33L–18.37L', 13100000, '₹131.0L'),
+        'iiit-bhubaneswar': entry(3, 'B.Tech', 1304000, '₹9.96L–₹13.04L', 815000, '₹7.80L–8.50L', 5620000, '₹56.20L', { placementPct: 89 }),
+        'outr-bhubaneswar': entry(4, 'B.Tech', 325000, '₹3.25L', 700000, '₹7.00L', 1974000, '₹19.74L', { roiPercent: 215.38 }),
+        'ict-bhubaneswar': entry(5, 'Int. M.Tech Chemical', 821000, '₹8.21L', null, null, null, null, { cutoffNote: 'JEE Main Chemical ~48,720' }),
+        'vssut-burla-sambalpur': entry(6, 'B.Tech', null, 'Govt University Fees', null, null, null, null),
+        'soa-university-bhubaneswar': entry(7, 'B.Tech (ITER)', 1875000, '₹11.90L–₹18.75L', 600000, '₹6.00L', 4300000, '₹43.00L'),
+        'kiit-bhubaneswar': entry(8, 'B.Tech', 1851000, '₹18.51L', 850000, '₹7.40L–8.50L', 5100000, '₹51.00L'),
+        'ouat-bhubaneswar': entry(9, 'B.Tech Agricultural', 121000, '₹1.21L', null, null, null, null),
+        'cv-raman-global': entry(10, 'B.Tech', 1229000, '₹12.29L', 650000, '₹6.50L', 3000000, '₹30.00L'),
+        'centurion-university': entry(11, 'B.Tech', 788000, '₹7.88L', 550000, '₹5.50L', 1600000, '₹16.00L'),
+        'silicon-university-bhubaneswar': entry(12, 'B.Tech', 981000, '₹9.01L–₹9.81L', 500000, '₹5.00L', null, null),
+        'trident-academy': entry(13, 'B.Tech', 400000, '₹4.00L', 515000, '₹5.15L', null, null),
+        'gita-autonomous': entry(14, 'B.Tech', 560000, '₹5.60L', 513000, '₹5.13L', null, null),
+        'gift-autonomous': entry(15, 'B.Tech', 496000, '₹4.96L', null, null, null, null),
+        'gec-autonomous': entry(16, 'B.Tech', 462000, '₹4.62L', null, null, null, null),
+      },
+    },
+    btech: {
+      slugKey: 'btech',
+      tabLabel: 'B.Tech',
+      courseTitle: 'B.Tech',
+      topExams: ['JEE Main', 'JEE Advanced', 'OJEE', 'KIITEE', 'SAAT'],
+      cutoffSummary: 'JoSAA/CSAB for IIT Bhubaneswar, NIT Rourkela & IIIT; OJEE State Counseling for OUTR, VSSUT, ICT-IOC, Silicon, CV Raman & BPUT colleges.',
+      entries: {
+        'iit-bhubaneswar': entry(1, 'B.Tech', 1130000, '₹11.30L', 1915000, '₹18.9L–19.4L', 7430000, '₹74.30L'),
+        'nit-rourkela': entry(2, 'B.Tech', 500000, '₹5.00L', 1533000, '₹15.33L–18.37L', 13100000, '₹131.0L'),
+        'iiit-bhubaneswar': entry(3, 'B.Tech', 1304000, '₹13.04L', 850000, '₹8.50L', 5620000, '₹56.20L', { placementPct: 89 }),
+        'outr-bhubaneswar': entry(4, 'B.Tech', 321000, '₹3.21L', 700000, '₹7.00L', 1974000, '₹19.74L', { roiPercent: 218.07 }),
+        'ict-bhubaneswar': entry(5, 'B.Tech / Int. M.Tech', 821000, '₹8.21L', null, null, null, null, { cutoffNote: 'JEE Main Chemical ~48,720' }),
+        'soa-university-bhubaneswar': entry(6, 'B.Tech (ITER)', 1875000, '₹18.75L', 625000, '₹6.00L–6.75L', 4300000, '₹43.00L'),
+        'kiit-bhubaneswar': entry(7, 'B.Tech', 1851000, '₹18.51L', 850000, '₹8.50L', 5100000, '₹51.00L'),
+        'ouat-bhubaneswar': entry(8, 'B.Tech Agri Engg', 121000, '₹1.21L', null, null, null, null),
+        'silicon-university-bhubaneswar': entry(9, 'B.Tech', 981000, '₹9.81L', 500000, '₹5.00L', null, null),
+        'cv-raman-global': entry(10, 'B.Tech', 1229000, '₹12.29L', 650000, '₹6.50L', 3000000, '₹30.00L'),
+        'xim-university-bhubaneswar': entry(11, 'B.Tech CSE Hons', 1329000, '₹13.29L', null, null, null, null),
+        'trident-academy': entry(12, 'B.Tech', 400000, '₹4.00L', 515000, '₹5.15L', null, null),
+        'giet-bhubaneswar': entry(13, 'B.Tech', 353000, '₹3.53L', null, null, null, null),
+        'east-bhubaneswar': entry(14, 'B.Tech', 276000, '₹2.76L', null, null, null, null),
+        'gitam-bhubaneswar': entry(15, 'B.Tech', 224000, '₹2.24L', null, null, null, null),
+        'gift-autonomous': entry(16, 'B.Tech', 496000, '₹4.96L', null, null, null, null),
+        'gita-autonomous': entry(17, 'B.Tech', 560000, '₹5.60L', 513000, '₹5.13L', null, null),
+        'centurion-university': entry(18, 'B.Tech', 786000, '₹7.86L', 465000, '₹4.65L', 1600000, '₹16.00L', { placementPct: 90 }),
+      },
+    },
+    mtech: {
+      slugKey: 'mtech',
+      tabLabel: 'M.Tech',
+      courseTitle: 'M.Tech',
+      topExams: ['GATE', 'OJEE', 'KIITEE', 'SAAT'],
+      cutoffSummary: 'COAP / CCMT for IIT Bhubaneswar; OJEE PGAT & GATE for OUTR, Utkal University & private BPUT campuses.',
+      entries: {
+        'iit-bhubaneswar': entry(1, 'M.Tech', 219000, '₹2.19L', null, null, null, null),
+        'iiit-bhubaneswar': entry(2, 'M.Tech', 571000, '₹5.71L', null, null, null, null),
+        'outr-bhubaneswar': entry(3, 'M.Tech', 170000, '₹1.70L', null, null, null, null),
+        'utkal-university-bhubaneswar': entry(4, 'M.Tech', 225000, '₹2.25L', null, null, null, null),
+        'ouat-bhubaneswar': entry(5, 'M.Tech Agri', 80880, '₹80.88K', null, null, null, null),
+        'ict-bhubaneswar': entry(6, 'Executive M.Tech', 1605000, '₹16.05L', null, null, null, null),
+        'soa-university-bhubaneswar': entry(7, 'M.Tech', 655000, '₹6.55L', null, null, null, null),
+        'kiit-bhubaneswar': entry(8, 'M.Tech', 563000, '₹5.63L', null, null, null, null),
+        'silicon-university-bhubaneswar': entry(9, 'M.Tech', 311000, '₹3.11L', null, null, null, null),
+        'trident-academy': entry(10, 'M.Tech', 233000, '₹2.33L', null, null, null, null),
+        'giet-bhubaneswar': entry(11, 'M.Tech', 155000, '₹1.55L', null, null, null, null),
+        'gift-autonomous': entry(12, 'M.Tech', 110000, '₹1.10L', null, null, null, null),
+        'gita-autonomous': entry(13, 'M.Tech', 140000, '₹1.40L', null, null, null, null),
+        'gec-autonomous': entry(14, 'M.Tech', 140000, '₹1.40L', null, null, null, null),
+        'cv-raman-global': entry(15, 'M.Tech', 254000, '₹2.54L', null, null, null, null),
+      },
+    },
+    polytechnic: {
+      slugKey: 'polytechnic',
+      tabLabel: 'Polytechnic',
+      courseTitle: 'Polytechnic & Diploma',
+      topExams: ['SAMS Odisha Diploma'],
+      cutoffSummary: 'Centralized 10th-merit allotment through skill.samsodisha.gov.in. Government Polytechnic Bhubaneswar offers ₹17.70K total fees.',
+      entries: {
+        'government-polytechnic-bhubaneswar': entry(1, 'Diploma Engg.', 17700, '₹17.70K', null, null, 475000, '₹4.75L', { cutoffNote: 'SAMS Diploma Top Govt Cutoff' }),
+        'igit-sarang': entry(2, 'Diploma Engg.', null, 'State Govt Norms', null, null, null, null),
+        'trident-academy': entry(3, 'Diploma Engg.', 90000, '₹90.00K', null, null, null, null),
+        'east-bhubaneswar': entry(4, 'Diploma Engg.', 79500, '₹79.50K', null, null, null, null),
+        'gitam-bhubaneswar': entry(5, 'Diploma Engg.', 79500, '₹79.50K', null, null, null, null),
+        'giet-bhubaneswar': entry(6, 'Diploma Engg.', 120000, '₹1.20L', null, null, null, null),
+        'gift-autonomous': entry(7, 'Diploma Engg.', 120000, '₹1.20L', null, null, null, null),
+        'gec-autonomous': entry(8, 'Diploma Engg.', 202000, '₹2.02L', null, null, null, null),
+        'cv-raman-global': entry(9, 'Diploma Engg.', 203000, '₹2.03L', null, null, null, null),
+        'centurion-university': entry(10, 'Diploma Engg.', 213000, '₹2.13L', null, null, null, null),
+        'bhubaneswar-polytechnic': entry(11, 'Diploma Engg.', null, 'FSC Private Norms', null, null, null, null),
+      },
+    },
+    bca: {
+      slugKey: 'bca',
+      tabLabel: 'BCA',
+      courseTitle: 'BCA',
+      topExams: ['SAMS Odisha', 'KIITEE', 'SAAT', 'Merit/+2'],
+      cutoffSummary: 'State Govt colleges (Rajdhani College, Utkal University) admit via SAMS/merit; KIIT/SOA/Centurion/Birla admit via university test.',
+      entries: {
+        'rajdhani-college': entry(1, 'BCA', 90000, '₹90.00K', null, null, null, null, { cutoffNote: 'SAMS / College Merit' }),
+        'utkal-university-bhubaneswar': entry(2, 'BCA + MCA (5-Yr)', 250000, '₹2.50L (Int.)', null, null, null, null),
+        'bjb-autonomous-college-bhubaneswar': entry(3, 'BCA (Self-Fin.)', null, 'Check bjbcollege.in', null, null, null, null),
+        'kiit-bhubaneswar': entry(4, 'BCA', 807000, '₹8.07L', null, null, null, null),
+        'silicon-university-bhubaneswar': entry(5, 'BCA + MCA', 721000, '₹7.21L (Int.)', null, null, null, null),
+        'gec-autonomous': entry(6, 'BCA', 231000, '₹2.31L', null, null, null, null),
+        'centurion-university': entry(7, 'BCA', 386000, '₹3.86L', null, null, null, null),
+        'giet-bhubaneswar': entry(8, 'BCA', 205000, '₹2.05L', null, null, null, null),
+        'cv-raman-global': entry(9, 'BCA', 443000, '₹4.43L', null, null, null, null),
+        'rcm-bhubaneswar': entry(10, 'BCA', 470000, '₹4.70L', null, null, null, null),
+        'ce-bhubaneswar': entry(11, 'BCA', 156000, '₹1.56L', null, null, null, null),
+        'soa-university-bhubaneswar': entry(12, 'BCA', 975000, '₹9.75L', null, null, null, null),
+        'birla-global-university': entry(13, 'BCA', 562000, '₹5.62L', null, null, null, null),
+        'kiss-bhubaneswar': entry(14, 'BCA', 30000, '₹30.00K (Ref.)', null, null, null, null),
+      },
+    },
+    mca: {
+      slugKey: 'mca',
+      tabLabel: 'MCA',
+      courseTitle: 'MCA',
+      topExams: ['OJEE', 'CPET', 'NIMCET', 'KIITEE'],
+      cutoffSummary: 'OUTR Bhubaneswar holds the toughest OJEE MCA cutoff in Odisha (Rank 39–100); Utkal University admits via CPET/OJEE.',
+      entries: {
+        'outr-bhubaneswar': entry(1, 'MCA', 85220, '₹85.22K', null, null, null, null, { cutoffNote: 'OJEE MCA Rank ~39–100 (Toughest)' }),
+        'utkal-university-bhubaneswar': entry(2, 'MCA', 50000, '₹50K (DDCE ₹73K)', null, null, null, null, { cutoffNote: 'CPET / Utkal Entrance' }),
+        'nit-rourkela': entry(3, 'MCA', null, 'JoSAA/NIMCET', null, null, null, null, { cutoffNote: 'NIMCET' }),
+        'kiit-bhubaneswar': entry(4, 'MCA', 563000, '₹5.63L', null, null, null, null),
+        'silicon-university-bhubaneswar': entry(5, 'MCA (60 seats)', 351000, '₹3.51L', null, null, null, null),
+        'cv-raman-global': entry(6, 'MCA', 357000, '₹3.57L', null, null, null, null),
+        'rcm-bhubaneswar': entry(7, 'MCA (120 seats)', 254000, '₹2.54L', null, null, null, null),
+        'trident-academy': entry(8, 'MCA', 200000, '₹2.00L', null, null, null, null, { cutoffNote: 'OJEE MCA ~1,416' }),
+        'gec-autonomous': entry(9, 'MCA (300 seats)', 150000, '₹1.50L', null, null, null, null),
+        'centurion-university': entry(10, 'MCA', 223000, '₹2.23L', null, null, null, null),
+        'giet-bhubaneswar': entry(11, 'MCA (180 seats)', 180000, '₹1.80L', null, null, null, null),
+        'ce-bhubaneswar': entry(12, 'MCA (120 seats)', 152000, '₹1.52L', null, null, null, null),
+        'soa-university-bhubaneswar': entry(13, 'MCA', 695000, '₹6.95L', null, null, null, null),
+        'birla-global-university': entry(14, 'MCA', 346000, '₹3.46L', null, null, null, null),
+      },
+    },
+    mba: {
+      slugKey: 'mba',
+      tabLabel: 'MBA / Management',
+      courseTitle: 'MBA & PGDM',
+      topExams: ['CAT', 'XAT', 'XGMT', 'CMAT', 'OJEE', 'KIITEE'],
+      cutoffSummary: 'XIMB & IIM Sambalpur accept CAT/XAT (~90–93%ile); IMI (~80 CAT); Govt options at Utkal, OUTR, RDWU & IITTM via OJEE/CPET.',
+      entries: {
+        'xim-university-bhubaneswar': entry(1, 'MBA BM / HRM', 2840000, '₹28.2L–₹28.4L', 1905000, '₹18.25L–19.05L', 3650000, '₹36.50L', { cutoffNote: 'CAT / XAT 91–93 %ile' }),
+        'iim-sambalpur': entry(2, 'MBA', 2113000, '₹21.13L', 1534000, '₹15.03L–15.65L', 4860000, '₹48.60L', { cutoffNote: 'CAT ~90 %ile' }),
+        'imi-bhubaneswar': entry(3, 'PGDM', 1958000, '₹19.58L', 1355000, '₹12.74L–14.35L', 4136000, '₹41.36L', { cutoffNote: 'CAT ~80 %ile' }),
+        'utkal-university-bhubaneswar': entry(4, 'MBA', 98020, '₹98.02K–₹8.00L', null, null, null, null, { cutoffNote: 'OJEE MBA / CPET' }),
+        'outr-bhubaneswar': entry(5, 'MBA', 170000, '₹1.70L', null, null, null, null),
+        'bjb-autonomous-college-bhubaneswar': entry(6, 'MBA (Govt Auton.)', 100000, '₹1.00L', null, null, null, null),
+        'rama-devi-university': entry(7, 'MBA', 49420, '₹49.42K', null, null, null, null),
+        'iittm-bhubaneswar': entry(8, 'MBA Tourism', 446000, '₹4.46L', null, null, null, null),
+        'ihm-bhubaneswar': entry(9, 'PG Diploma', 27050, '₹27.05K', null, null, null, null),
+        'kiit-bhubaneswar': entry(10, 'MBA (KSOM)', 1390000, '₹13.90L', 700000, '₹7.00L', null, null, { cutoffNote: 'CMAT ~80 %ile / KIITEE' }),
+        'soa-university-bhubaneswar': entry(11, 'MBA (IBCS)', 1095000, '₹10.95L', 540000, '₹5.00L–5.40L', null, null, { cutoffNote: 'SAAT / CAT ~25 %ile' }),
+        'imis-bhubaneswar': entry(12, 'PGDM', 554000, '₹5.54L', 580000, '₹5.80L', null, null, { roiPercent: 104.69 }),
+        'gift-autonomous': entry(13, 'MBA', 180000, '₹1.80L', null, null, null, null),
+        'gec-autonomous': entry(14, 'MBA', 156000, '₹1.56L', null, null, null, null),
+        'gitam-bhubaneswar': entry(15, 'MBA', 182000, '₹1.82L', null, null, null, null),
+        'giet-bhubaneswar': entry(16, 'MBA', 180000, '₹1.80L', null, null, null, null),
+      },
+    },
+    bba: {
+      slugKey: 'bba',
+      tabLabel: 'BBA',
+      courseTitle: 'BBA',
+      topExams: ['KIITEE', 'SAAT', 'SAMS / Merit/+2', 'CUEE'],
+      cutoffSummary: 'Government options include BJB Autonomous (₹75K) and Rajdhani College (₹90K); private leaders include KIIT, SOA, and Centurion.',
+      entries: {
+        'bjb-autonomous-college-bhubaneswar': entry(1, 'BBA (Govt Auton.)', 75000, '₹75.00K', null, null, null, null),
+        'rajdhani-college': entry(2, 'BBA (Govt)', 90000, '₹90.00K', null, null, null, null),
+        'kiit-bhubaneswar': entry(3, 'BBA', 1137000, '₹11.37L', null, null, null, null),
+        'soa-university-bhubaneswar': entry(4, 'BBA', 1035000, '₹10.35L', null, null, null, null),
+        'centurion-university': entry(5, 'BBA', 453000, '₹4.53L', null, null, null, null),
+        'trident-academy': entry(6, 'BBA', 412000, '₹4.12L', null, null, null, null),
+        'cv-raman-global': entry(7, 'BBA', 443000, '₹4.43L', null, null, null, null),
+        'gec-autonomous': entry(8, 'BBA', 217000, '₹2.17L', null, null, null, null),
+        'giet-bhubaneswar': entry(9, 'BBA', 190000, '₹1.90L', null, null, null, null),
+      },
+    },
+    mha: {
+      slugKey: 'mha',
+      tabLabel: 'MHA',
+      courseTitle: 'MHA (Hospital Admin)',
+      topExams: ['KIITEE', 'University Merit'],
+      cutoffSummary: 'Bhubaneswar has two specialized Master of Hospital Administration (MHA) providers: KIIT University (NAAC A++) and BIMSR.',
+      entries: {
+        'kiit-bhubaneswar': entry(1, 'MHA', 467000, '₹4.67L', null, null, null, null, { cutoffNote: 'KIITEE / Graduation Merit' }),
+        'bimsr-bhubaneswar': entry(2, 'MHA', 436000, '₹4.36L', null, null, null, null),
+      },
+    },
+    bsc: {
+      slugKey: 'bsc',
+      tabLabel: 'B.Sc',
+      courseTitle: 'B.Sc',
+      topExams: ['NEST', 'AIIMS', 'NCET / RIE CEE', 'SAMS Odisha (+3)', 'OUAT Entrance'],
+      cutoffSummary: 'Central Govt / INI leaders (NISER, AIIMS, IIT, RIE) + State Govt SAMS +3 colleges (BJB, RDWU, Rajdhani) — strictly Bhubaneswar-only.',
+      entries: {
+        'niser-bhubaneswar': entry(1, 'Int. M.Sc (B.Sc+M.Sc)', 150000, '₹1.50L', null, null, null, null, { cutoffNote: 'NEST' }),
+        'aiims-bhubaneswar': entry(2, 'B.Sc OT / Nursing', 4180, '₹4.18K–₹42.88K', null, null, null, null),
+        'iit-bhubaneswar': entry(3, 'B.Sc + B.Ed', 367000, '₹3.67L', null, null, null, null),
+        'rie-bhubaneswar': entry(4, 'B.Sc + B.Ed (NCERT)', 51440, '₹51.44K', null, null, null, null),
+        'outr-bhubaneswar': entry(5, 'B.Sc + M.Sc Math', 184000, '₹1.84L', null, null, null, null),
+        'ouat-bhubaneswar': entry(6, 'B.Sc Biotech / Agri', 38010, '₹38.01K', null, null, null, null),
+        'bjb-autonomous-college-bhubaneswar': entry(7, 'B.Sc IT / Hons', 75000, '₹75.00K', null, null, null, null),
+        'rama-devi-university': entry(8, 'B.Sc Biotech / Hons', 11030, '₹11.03K', null, null, null, null),
+        'rajdhani-college': entry(9, 'B.Sc Chemistry / Hons', 3100, '₹3.10K', null, null, null, null),
+        'centurion-university': entry(10, 'B.Sc Biotech', 386000, '₹3.86L', null, null, null, null),
+        'kiit-bhubaneswar': entry(11, 'B.Sc Computer Science', 663000, '₹6.63L', null, null, null, null),
+        'soa-university-bhubaneswar': entry(12, 'B.Sc + M.Sc Biotech', 1315000, '₹13.15L', null, null, null, null),
+        'xim-university-bhubaneswar': entry(13, 'B.Sc Sustainable Dev', 1107000, '₹11.07L', null, null, null, null),
+        'birla-global-university': entry(14, 'B.Sc Data Science', 437000, '₹4.37L', null, null, null, null),
+        'cv-raman-global': entry(15, 'B.Sc Forensic', 717000, '₹7.17L', null, null, null, null),
+      },
+    },
+    msc: {
+      slugKey: 'msc',
+      tabLabel: 'M.Sc',
+      courseTitle: 'M.Sc',
+      topExams: ['JAM', 'CPET', 'JEST / NEST', 'OUAT PG', 'SAAT'],
+      cutoffSummary: 'National research institutes (IIT, NISER, ICT-IOC) alongside subsidized State Universities (Utkal, OUTR, OUAT, RDWU) via CPET.',
+      entries: {
+        'iit-bhubaneswar': entry(1, 'M.Sc Geology', 219000, '₹2.19L', null, null, null, null, { cutoffNote: 'IIT JAM' }),
+        'niser-bhubaneswar': entry(2, 'M.Sc + Ph.D CS', 126000, '₹1.26L', null, null, null, null),
+        'ict-bhubaneswar': entry(3, 'M.Sc Chemistry', 250000, '₹2.50L', null, null, null, null),
+        'utkal-university-bhubaneswar': entry(4, 'M.Sc Botany / PG', 5670, '₹5.67K', null, null, null, null, { cutoffNote: 'CPET Odisha' }),
+        'outr-bhubaneswar': entry(5, 'M.Sc Research', 75220, '₹75.22K', null, null, null, null),
+        'ouat-bhubaneswar': entry(6, 'M.Sc Microbiology', 80880, '₹80.88K', null, null, null, null),
+        'rama-devi-university': entry(7, 'M.Sc Ind. Microbiology', 88460, '₹88.46K', null, null, null, null),
+        'centurion-university': entry(8, 'M.Sc Biotech', 212000, '₹2.12L', null, null, null, null),
+        'kiit-bhubaneswar': entry(9, 'M.Sc Biotech', 563000, '₹5.63L', null, null, null, null),
+        'soa-university-bhubaneswar': entry(10, 'M.Sc Biotech', 535000, '₹5.35L', null, null, null, null),
+        'xim-university-bhubaneswar': entry(11, 'M.Sc Economics', 490000, '₹4.90L', null, null, null, null),
+        'silicon-university-bhubaneswar': entry(12, 'M.Sc VLSI', 311000, '₹3.11L', null, null, null, null),
+        'cv-raman-global': entry(13, 'M.Sc Biotech', 317000, '₹3.17L', null, null, null, null),
+        'birla-global-university': entry(14, 'M.Sc Economics', 281000, '₹2.81L', null, null, null, null),
+        'gift-autonomous': entry(15, 'M.Sc Chemistry', 110000, '₹1.10L', null, null, null, null),
+      },
+    },
+  },
+};
+
+async function main() {
+  const collegesDir = path.resolve('data/colleges');
+  const validSlugs = new Set((await fs.readdir(collegesDir)).filter((f) => f.endsWith('.json')).map((f) => f.replace(/\.json$/, '')));
+
+  for (const [courseKey, cfg] of Object.entries(COURSE_RANKINGS.courses)) {
+    for (const slug of Object.keys(cfg.entries)) {
+      if (!validSlugs.has(slug)) {
+        throw new Error(`Unknown college slug "${slug}" in course-rankings "${courseKey}"`);
+      }
+    }
+  }
+
+  await fs.mkdir(path.dirname(OUT_PATH), { recursive: true });
+  await fs.writeFile(OUT_PATH, JSON.stringify(COURSE_RANKINGS, null, 2) + '\n', 'utf8');
+  console.log(`Wrote ${OUT_PATH} covering ${Object.keys(COURSE_RANKINGS.courses).length} course switcher views.`);
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

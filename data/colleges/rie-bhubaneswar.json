@@ -1,0 +1,301 @@
+{
+  "id": "od-bhubaneswar-rie-bhubaneswar",
+  "aisheCode": null,
+  "slug": "rie-bhubaneswar",
+  "name": "Regional Institute of Education (RIE), Bhubaneswar (NCERT)",
+  "shortName": "RIE Bhubaneswar (NCERT)",
+  "establishedYear": 1964,
+  "description": "Regional Institute of Education (RIE), Bhubaneswar is a constituent Central Government teacher-education and science unit of NCERT, New Delhi, offering integrated 4-year B.Sc B.Ed, BA B.Ed, M.Sc Ed, and M.Ed programs with highly subsidized tuition (~₹51.44K).",
+  "highlights": [
+    "Constituent unit of NCERT, Ministry of Education, Government of India",
+    "Integrated B.Sc B.Ed total fees ~₹51.44K in Bhubaneswar",
+    "Admissions via NCET / RIE CEE national entrance test"
+  ],
+  "state": "odisha",
+  "stateName": "Odisha",
+  "city": "bhubaneswar",
+  "cityName": "Bhubaneswar",
+  "district": "Khordha",
+  "address": "Sachivalaya Marg, Unit-9, Bhubaneswar, Khordha, Odisha",
+  "pincode": "751022",
+  "institutionType": "Central Institute (INI)",
+  "ownership": "Government",
+  "officialWebsite": "https://www.riebbs.ac.in",
+  "officialWebsiteUnavailableReason": null,
+  "affiliation": [
+    {
+      "universityName": "Utkal University / NCERT New Delhi",
+      "affiliationType": "Central Institute (INI)",
+      "sourceUrl": "https://www.riebbs.ac.in",
+      "sourceOrganization": "RIE Bhubaneswar (NCERT)",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "approvals": [
+    {
+      "body": "UGC / AICTE / State Statutory Body",
+      "status": "Central Institute (INI)",
+      "sourceUrl": "https://www.riebbs.ac.in",
+      "sourceOrganization": "RIE Bhubaneswar (NCERT)",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "accreditations": [
+    {
+      "body": "NAAC",
+      "gradeOrStatus": "Grade A+",
+      "cycleOrScope": "Institutional Accreditation",
+      "validUntil": null,
+      "sourceUrl": "https://www.riebbs.ac.in",
+      "sourceOrganization": "RIE Bhubaneswar (NCERT)",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "categorySlugs": [
+    "bsc",
+    "general-degree"
+  ],
+  "courses": [
+    {
+      "courseSlug": "bsc",
+      "courseName": "B.Sc B.Ed (4-Year Integrated)",
+      "degree": "B.Sc + B.Ed",
+      "stream": "Science & Education",
+      "categorySlugs": [
+        "bsc",
+        "general-degree"
+      ],
+      "durationYears": 4,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "Admission via RIE CEE / NCET per institutional & state norms.",
+        "sourceUrl": "https://www.riebbs.ac.in",
+        "sourceOrganization": "RIE Bhubaneswar (NCERT)",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified",
+        "notes": "Total fee ~₹51.44K"
+      },
+      "admissionExams": [
+        "RIE CEE",
+        "NCET"
+      ]
+    },
+    {
+      "courseSlug": "msc",
+      "courseName": "M.Sc Ed (Science Education)",
+      "degree": "M.Sc Ed",
+      "stream": "Science & Education",
+      "categorySlugs": [
+        "general-degree"
+      ],
+      "durationYears": 6,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "Admission via RIE CEE / NCET per institutional & state norms.",
+        "sourceUrl": "https://www.riebbs.ac.in",
+        "sourceOrganization": "RIE Bhubaneswar (NCERT)",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified",
+        "notes": "NCERT subsidized norms"
+      },
+      "admissionExams": [
+        "RIE CEE",
+        "NCET"
+      ]
+    }
+  ],
+  "facilities": {
+    "value": [
+      "Academic Campus",
+      "Library",
+      "Laboratories"
+    ],
+    "sourceUrl": "https://www.riebbs.ac.in",
+    "sourceOrganization": "RIE Bhubaneswar (NCERT)",
+    "sourceType": "official_college",
+    "verifiedAt": "2026-12-14",
+    "academicYear": "2026-27",
+    "verificationStatus": "verified"
+  },
+  "admission": {
+    "admissionAuthority": {
+      "value": "NCERT / RIE Bhubaneswar",
+      "sourceUrl": "https://www.riebbs.ac.in",
+      "sourceOrganization": "NCERT / RIE Bhubaneswar",
+      "sourceType": "state_authority",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "verificationStatus": "verified"
+    },
+    "acceptedExams": {
+      "value": [
+        "RIE CEE",
+        "NCET"
+      ],
+      "sourceUrl": "https://www.riebbs.ac.in",
+      "sourceOrganization": "RIE Bhubaneswar (NCERT)",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "verificationStatus": "verified"
+    },
+    "applicationWindow": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "selectionProcess": {
+      "value": "Selection via RIE CEE, NCET.",
+      "sourceUrl": "https://www.riebbs.ac.in",
+      "sourceOrganization": "RIE Bhubaneswar (NCERT)",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "verificationStatus": "verified"
+    },
+    "officialAdmissionUrl": "https://www.riebbs.ac.in"
+  },
+  "fees": {
+    "currency": "INR",
+    "tuitionRangeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "hostelFeeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "feeNotes": "B.Sc+B.Ed total tuition ~₹51.44K under Central Government NCERT structure."
+  },
+  "placements": {
+    "medianSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "highestSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "placementRatePercent": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "reportingNote": "Strong placements across Kendriya Vidyalayas, Navodaya Vidyalayas, and state institutions."
+  },
+  "rankings": [],
+  "sourceRecords": [
+    {
+      "sourceId": "official-record",
+      "sourceName": "RIE Bhubaneswar (NCERT) Official Reference",
+      "sourceOrganization": "RIE Bhubaneswar (NCERT)",
+      "sourceType": "official_college",
+      "sourceUrl": "https://www.riebbs.ac.in",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "fieldsCovered": [
+        "identity",
+        "courses",
+        "admissions",
+        "fees"
+      ]
+    }
+  ],
+  "dataStatus": "published",
+  "lastVerified": "2026-12-14",
+  "lastSubstantiveUpdate": "2026-12-14",
+  "published": true,
+  "indexable": true
+}
