@@ -1,0 +1,228 @@
+{
+  "id": "od-koraput-sln-koraput",
+  "aisheCode": null,
+  "slug": "sln-koraput",
+  "name": "Saheed Laxman Nayak Medical College and Hospital, Koraput",
+  "shortName": "SLN Medical Koraput",
+  "establishedYear": 2017,
+  "description": "Saheed Laxman Nayak Medical College and Hospital, Koraput (SLN Medical Koraput) is a government state government college located in Koraput, Koraput district, Odisha. It offers MBBS with admissions through NEET UG (OJEE / MCC). Established 2017; 125 MBBS seats.",
+  "highlights": [
+    "Established 2017; 125 MBBS seats.",
+    "Key Programs: MBBS",
+    "Accepted Entrance / Counseling: NEET UG (OJEE / MCC)"
+  ],
+  "state": "odisha",
+  "stateName": "Odisha",
+  "city": "koraput",
+  "cityName": "Koraput",
+  "district": "Koraput",
+  "address": "Koraput, Koraput, Odisha",
+  "pincode": null,
+  "institutionType": "State Government College",
+  "ownership": "Government",
+  "officialWebsite": "https://slnmch.nic.in",
+  "officialWebsiteUnavailableReason": null,
+  "affiliation": [
+    {
+      "universityName": "State Govt Medical College",
+      "affiliationType": "State Government College",
+      "sourceUrl": "https://slnmch.nic.in",
+      "sourceOrganization": "SLN Medical Koraput",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "approvals": [
+    {
+      "body": "National Medical Commission (NMC)",
+      "status": "State Govt Medical College",
+      "sourceUrl": "https://slnmch.nic.in",
+      "sourceOrganization": "SLN Medical Koraput",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "accreditations": [],
+  "categorySlugs": [
+    "medical"
+  ],
+  "courses": [
+    {
+      "courseSlug": "mbbs",
+      "courseName": "MBBS",
+      "degree": "MBBS",
+      "stream": "Medical & Health Sciences",
+      "categorySlugs": [
+        "medical"
+      ],
+      "durationYears": 5.5,
+      "mode": "Full-time",
+      "intake": {
+        "value": 125,
+        "sourceUrl": "https://slnmch.nic.in",
+        "sourceOrganization": "SLN Medical Koraput",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "eligibility": {
+        "value": "Admission as per SLN Medical Koraput and statutory entrance guidelines (NEET UG (OJEE / MCC)).",
+        "sourceUrl": "https://slnmch.nic.in",
+        "sourceOrganization": "SLN Medical Koraput",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "NEET UG (OJEE / MCC)"
+      ]
+    }
+  ],
+  "facilities": {
+    "value": null,
+    "sourceUrl": null,
+    "sourceOrganization": null,
+    "sourceType": null,
+    "verifiedAt": null,
+    "academicYear": null,
+    "verificationStatus": "unverified"
+  },
+  "admission": {
+    "admissionAuthority": {
+      "value": "NEET UG (OJEE / MCC)",
+      "sourceUrl": "https://slnmch.nic.in",
+      "sourceOrganization": "SLN Medical Koraput",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "verificationStatus": "verified"
+    },
+    "acceptedExams": {
+      "value": [
+        "NEET UG (OJEE / MCC)"
+      ],
+      "sourceUrl": "https://slnmch.nic.in",
+      "sourceOrganization": "SLN Medical Koraput",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "verificationStatus": "verified"
+    },
+    "applicationWindow": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "selectionProcess": {
+      "value": "Merit and entrance counseling via NEET UG (OJEE / MCC).",
+      "sourceUrl": "https://slnmch.nic.in",
+      "sourceOrganization": "SLN Medical Koraput",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "verificationStatus": "verified"
+    },
+    "officialAdmissionUrl": "https://slnmch.nic.in"
+  },
+  "fees": {
+    "currency": "INR",
+    "tuitionRangeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "hostelFeeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "feeNotes": "Check slnmch.nic.in for current 2026-27 tuition, hostel, and scholarship circulars."
+  },
+  "placements": {
+    "medianSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "highestSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "placementRatePercent": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "reportingNote": "Official placement statistics will be updated directly from audited NIRF or placement cell reports."
+  },
+  "rankings": [],
+  "sourceRecords": [
+    {
+      "sourceId": "official-college",
+      "sourceName": "SLN Medical Koraput Official Website",
+      "sourceOrganization": "Saheed Laxman Nayak Medical College and Hospital, Koraput",
+      "sourceType": "official_college",
+      "sourceUrl": "https://slnmch.nic.in",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "fieldsCovered": [
+        "identity",
+        "address",
+        "courses",
+        "admissions"
+      ]
+    }
+  ],
+  "dataStatus": "published",
+  "lastVerified": "2026-12-14",
+  "lastSubstantiveUpdate": "2026-12-14",
+  "published": true,
+  "indexable": true
+}

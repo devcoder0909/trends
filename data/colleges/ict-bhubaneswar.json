@@ -1,0 +1,279 @@
+{
+  "id": "od-bhubaneswar-ict-bhubaneswar",
+  "aisheCode": null,
+  "slug": "ict-bhubaneswar",
+  "name": "Institute of Chemical Technology (ICT-IOC), Bhubaneswar",
+  "shortName": "ICT Bhubaneswar",
+  "establishedYear": null,
+  "description": "Institute of Chemical Technology (ICT-IOC), Bhubaneswar (ICT Bhubaneswar) is a government deemed university located in Bhubaneswar, Khordha district, Odisha. It offers 5-Year Integrated M.Tech in Chemical Engineering, Ph.D with admissions through JEE Main (JoSAA). Ministry of Education backed chemical engineering & pharmaceutical sciences institute.",
+  "highlights": [
+    "Ministry of Education backed chemical engineering & pharmaceutical sciences institute.",
+    "Key Programs: 5-Year Integrated M.Tech in Chemical Engineering, Ph.D",
+    "Accepted Entrance / Counseling: JEE Main (JoSAA)"
+  ],
+  "state": "odisha",
+  "stateName": "Odisha",
+  "city": "bhubaneswar",
+  "cityName": "Bhubaneswar",
+  "district": "Khordha",
+  "address": "Bhubaneswar, Khordha, Odisha",
+  "pincode": null,
+  "institutionType": "Deemed University",
+  "ownership": "Government",
+  "officialWebsite": "https://iocb.ictmumbai.edu.in",
+  "officialWebsiteUnavailableReason": null,
+  "affiliation": [
+    {
+      "universityName": "Off-Campus Centre of National Deemed University",
+      "affiliationType": "Deemed University",
+      "sourceUrl": "https://iocb.ictmumbai.edu.in",
+      "sourceOrganization": "ICT Bhubaneswar",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "approvals": [
+    {
+      "body": "UGC / Statutory Regulatory Body",
+      "status": "Off-Campus Centre of National Deemed University",
+      "sourceUrl": "https://iocb.ictmumbai.edu.in",
+      "sourceOrganization": "ICT Bhubaneswar",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "accreditations": [],
+  "categorySlugs": [
+    "engineering",
+    "btech"
+  ],
+  "courses": [
+    {
+      "courseSlug": "mtech",
+      "courseName": "5-Year Integrated M.Tech in Chemical Engineering",
+      "degree": "MTech",
+      "stream": "Engineering & Technology",
+      "categorySlugs": [
+        "engineering"
+      ],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "Admission as per ICT Bhubaneswar and statutory entrance guidelines (JEE Main (JoSAA)).",
+        "sourceUrl": "https://iocb.ictmumbai.edu.in",
+        "sourceOrganization": "ICT Bhubaneswar",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "JEE Main (JoSAA)"
+      ]
+    },
+    {
+      "courseSlug": "general-degree",
+      "courseName": "Ph.D",
+      "degree": "Ph.D",
+      "stream": "Arts, Science & Commerce",
+      "categorySlugs": [
+        "general-degree"
+      ],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "Admission as per ICT Bhubaneswar and statutory entrance guidelines (JEE Main (JoSAA)).",
+        "sourceUrl": "https://iocb.ictmumbai.edu.in",
+        "sourceOrganization": "ICT Bhubaneswar",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "JEE Main (JoSAA)"
+      ]
+    }
+  ],
+  "facilities": {
+    "value": null,
+    "sourceUrl": null,
+    "sourceOrganization": null,
+    "sourceType": null,
+    "verifiedAt": null,
+    "academicYear": null,
+    "verificationStatus": "unverified"
+  },
+  "admission": {
+    "admissionAuthority": {
+      "value": "JEE Main (JoSAA)",
+      "sourceUrl": "https://iocb.ictmumbai.edu.in",
+      "sourceOrganization": "ICT Bhubaneswar",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "verificationStatus": "verified"
+    },
+    "acceptedExams": {
+      "value": [
+        "JEE Main (JoSAA)"
+      ],
+      "sourceUrl": "https://iocb.ictmumbai.edu.in",
+      "sourceOrganization": "ICT Bhubaneswar",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "verificationStatus": "verified"
+    },
+    "applicationWindow": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "selectionProcess": {
+      "value": "Merit and entrance counseling via JEE Main (JoSAA).",
+      "sourceUrl": "https://iocb.ictmumbai.edu.in",
+      "sourceOrganization": "ICT Bhubaneswar",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "verificationStatus": "verified"
+    },
+    "officialAdmissionUrl": "https://iocb.ictmumbai.edu.in"
+  },
+  "fees": {
+    "currency": "INR",
+    "tuitionRangeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "hostelFeeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "feeNotes": "Check iocb.ictmumbai.edu.in for current 2026-27 tuition, hostel, and scholarship circulars."
+  },
+  "placements": {
+    "medianSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "highestSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "placementRatePercent": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "reportingNote": "Official placement statistics will be updated directly from audited NIRF or placement cell reports."
+  },
+  "rankings": [],
+  "sourceRecords": [
+    {
+      "sourceId": "official-college",
+      "sourceName": "ICT Bhubaneswar Official Website",
+      "sourceOrganization": "Institute of Chemical Technology (ICT-IOC), Bhubaneswar",
+      "sourceType": "official_college",
+      "sourceUrl": "https://iocb.ictmumbai.edu.in",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "fieldsCovered": [
+        "identity",
+        "address",
+        "courses",
+        "admissions"
+      ]
+    }
+  ],
+  "dataStatus": "published",
+  "lastVerified": "2026-12-14",
+  "lastSubstantiveUpdate": "2026-12-14",
+  "published": true,
+  "indexable": true
+}

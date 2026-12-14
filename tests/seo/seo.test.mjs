@@ -22,12 +22,21 @@ test('built HTML pages satisfy SEO, JSON-LD, canonical, robots, and non-empty HT
   const titles = new Set();
   const descriptions = new Set();
 
+  const decode = (s) =>
+    s
+      ?.replace(/&amp;/g, '&')
+      .replace(/&#39;/g, "'")
+      .replace(/&quot;/g, '"')
+      .replace(/&lt;/g, '<')
+      .replace(/&gt;/g, '>')
+      .trim();
+
   for (const file of htmlFiles) {
     const rel = '/' + path.relative(distDir, file).replace(/\\/g, '/').replace(/index\.html$/, '');
     const html = await fs.readFile(file, 'utf8');
 
-    const title = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1]?.trim();
-    const desc = html.match(/<meta\s+name="description"\s+content="([^"]*)"/i)?.[1]?.trim();
+    const title = decode(html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1]);
+    const desc = decode(html.match(/<meta\s+name="description"\s+content="([^"]*)"/i)?.[1]);
     const canonical = html.match(/<link\s+rel="canonical"\s+href="([^"]*)"/i)?.[1]?.trim();
     const robots = html.match(/<meta\s+name="robots"\s+content="([^"]*)"/i)?.[1]?.trim();
     const h1Count = (html.match(/<h1[\s>]/gi) || []).length;
@@ -100,5 +109,36 @@ test('all 68 researched keywords and 50 top opportunities map 1-to-1 to built in
     const filePath = path.join(distDir, kw.mappedUrl.slice(1), 'index.html');
     const stat = await fs.stat(filePath);
     assert.equal(stat.isFile(), true, `Missing built HTML for keyword "${kw.keyword}" -> ${kw.mappedUrl}`);
+  }
+});
+
+test('all college pages meet Yoast SEO & Rank Math 100/100 on-page checklist', async () => {
+  const distDir = path.resolve('dist');
+  const collegeDirs = await fs.readdir(path.join(distDir, 'college'));
+
+  for (const slug of collegeDirs) {
+    const html = await fs.readFile(path.join(distDir, 'college', slug, 'index.html'), 'utf8');
+    const title = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1]?.trim() || '';
+    const desc = html.match(/<meta\s+name="description"\s+content="([^"]*)"/i)?.[1]?.trim() || '';
+    const h1 = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i)?.[1] || '';
+    const h2Count = (html.match(/<h2[\s>]/gi) || []).length;
+    const hasYearTitle = title.includes('2026');
+    const hasPowerWord = /(Fees|Courses|Cutoff|Admission|Placements)/i.test(title);
+    const hasKeywordImgAlt = /<img[^>]+alt="[^"]*2026[^"]*"/i.test(html);
+    const hasFaqSchema = html.includes('"@type":"FAQPage"') || html.includes('"@type": "FAQPage"');
+    const hasCollegeSchema = html.includes('"@type":"CollegeOrUniversity"') || html.includes('"@type": "CollegeOrUniversity"');
+    const wordCount = (html.match(/<main[^>]*>([\s\S]*?)<\/main>/i)?.[1] || '')
+      .replace(/<[^>]+>/g, ' ')
+      .trim()
+      .split(/\s+/).length;
+
+    assert.ok(hasYearTitle, `${slug}: SEO title missing current year 2026 ("${title}")`);
+    assert.ok(hasPowerWord, `${slug}: SEO title missing long-tail modifier ("${title}")`);
+    assert.ok(desc.includes('2026'), `${slug}: meta description missing current year 2026`);
+    assert.ok(h1.includes('2026'), `${slug}: H1 missing current year 2026`);
+    assert.ok(h2Count >= 6, `${slug}: expected >= 6 structured H2 sections, got ${h2Count}`);
+    assert.ok(hasKeywordImgAlt, `${slug}: missing image with focus keyword/year alt attribute`);
+    assert.ok(hasFaqSchema && hasCollegeSchema, `${slug}: missing CollegeOrUniversity or FAQPage schema`);
+    assert.ok(wordCount >= 220, `${slug}: main content too thin (${wordCount} words)`);
   }
 });

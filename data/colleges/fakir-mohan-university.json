@@ -1,0 +1,439 @@
+{
+  "id": "od-balasore-fakir-mohan-university",
+  "aisheCode": null,
+  "slug": "fakir-mohan-university",
+  "name": "Fakir Mohan University, Balasore",
+  "shortName": "Fakir Mohan University",
+  "establishedYear": null,
+  "description": "Fakir Mohan University, Balasore (Fakir Mohan University) is a government state public university located in Balasore, Balasore district, Odisha. It offers M.Sc, MA, MBA, MCA, BCA (DDCE) with admissions through CPET Odisha, OJEE. Major state university serving northern Odisha (Balasore & Bhadrak).",
+  "highlights": [
+    "Major state university serving northern Odisha (Balasore & Bhadrak).",
+    "Key Programs: M.Sc, MA, MBA, MCA, BCA (DDCE)",
+    "Accepted Entrance / Counseling: CPET Odisha, OJEE"
+  ],
+  "state": "odisha",
+  "stateName": "Odisha",
+  "city": "balasore",
+  "cityName": "Balasore",
+  "district": "Balasore",
+  "address": "Balasore, Balasore, Odisha",
+  "pincode": null,
+  "institutionType": "State Public University",
+  "ownership": "Government",
+  "officialWebsite": "https://fmuniversity.nic.in",
+  "officialWebsiteUnavailableReason": null,
+  "affiliation": [
+    {
+      "universityName": "State Public University",
+      "affiliationType": "State Public University",
+      "sourceUrl": "https://fmuniversity.nic.in",
+      "sourceOrganization": "Fakir Mohan University",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "approvals": [
+    {
+      "body": "UGC / Statutory Regulatory Body",
+      "status": "State Public University",
+      "sourceUrl": "https://fmuniversity.nic.in",
+      "sourceOrganization": "Fakir Mohan University",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "accreditations": [],
+  "categorySlugs": [
+    "bsc",
+    "general-degree",
+    "mba",
+    "mca",
+    "bca"
+  ],
+  "courses": [
+    {
+      "courseSlug": "msc",
+      "courseName": "M.Sc",
+      "degree": "M.Sc",
+      "stream": "Science",
+      "categorySlugs": [
+        "bsc",
+        "general-degree"
+      ],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "Admission as per Fakir Mohan University and statutory entrance guidelines (CPET Odisha, OJEE).",
+        "sourceUrl": "https://fmuniversity.nic.in",
+        "sourceOrganization": "Fakir Mohan University",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "CPET Odisha",
+        "OJEE"
+      ]
+    },
+    {
+      "courseSlug": "general-degree",
+      "courseName": "MA",
+      "degree": "MA",
+      "stream": "Arts, Science & Commerce",
+      "categorySlugs": [
+        "general-degree"
+      ],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "Admission as per Fakir Mohan University and statutory entrance guidelines (CPET Odisha, OJEE).",
+        "sourceUrl": "https://fmuniversity.nic.in",
+        "sourceOrganization": "Fakir Mohan University",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "CPET Odisha",
+        "OJEE"
+      ]
+    },
+    {
+      "courseSlug": "mba",
+      "courseName": "MBA",
+      "degree": "MBA",
+      "stream": "Management",
+      "categorySlugs": [
+        "mba"
+      ],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "Admission as per Fakir Mohan University and statutory entrance guidelines (CPET Odisha, OJEE).",
+        "sourceUrl": "https://fmuniversity.nic.in",
+        "sourceOrganization": "Fakir Mohan University",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "CPET Odisha",
+        "OJEE"
+      ]
+    },
+    {
+      "courseSlug": "mca",
+      "courseName": "MCA",
+      "degree": "MCA",
+      "stream": "Computer Applications",
+      "categorySlugs": [
+        "mca"
+      ],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "Admission as per Fakir Mohan University and statutory entrance guidelines (CPET Odisha, OJEE).",
+        "sourceUrl": "https://fmuniversity.nic.in",
+        "sourceOrganization": "Fakir Mohan University",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "CPET Odisha",
+        "OJEE"
+      ]
+    },
+    {
+      "courseSlug": "bca",
+      "courseName": "BCA (DDCE)",
+      "degree": "BCA",
+      "stream": "Computer Applications",
+      "categorySlugs": [
+        "bca"
+      ],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "Admission as per Fakir Mohan University and statutory entrance guidelines (CPET Odisha, OJEE).",
+        "sourceUrl": "https://fmuniversity.nic.in",
+        "sourceOrganization": "Fakir Mohan University",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "CPET Odisha",
+        "OJEE"
+      ]
+    }
+  ],
+  "facilities": {
+    "value": null,
+    "sourceUrl": null,
+    "sourceOrganization": null,
+    "sourceType": null,
+    "verifiedAt": null,
+    "academicYear": null,
+    "verificationStatus": "unverified"
+  },
+  "admission": {
+    "admissionAuthority": {
+      "value": "CPET Odisha, OJEE",
+      "sourceUrl": "https://fmuniversity.nic.in",
+      "sourceOrganization": "Fakir Mohan University",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "verificationStatus": "verified"
+    },
+    "acceptedExams": {
+      "value": [
+        "CPET Odisha",
+        "OJEE"
+      ],
+      "sourceUrl": "https://fmuniversity.nic.in",
+      "sourceOrganization": "Fakir Mohan University",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "verificationStatus": "verified"
+    },
+    "applicationWindow": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "selectionProcess": {
+      "value": "Merit and entrance counseling via CPET Odisha, OJEE.",
+      "sourceUrl": "https://fmuniversity.nic.in",
+      "sourceOrganization": "Fakir Mohan University",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "verificationStatus": "verified"
+    },
+    "officialAdmissionUrl": "https://fmuniversity.nic.in"
+  },
+  "fees": {
+    "currency": "INR",
+    "tuitionRangeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "hostelFeeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "feeNotes": "Check fmuniversity.nic.in for current 2026-27 tuition, hostel, and scholarship circulars."
+  },
+  "placements": {
+    "medianSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "highestSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "placementRatePercent": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "reportingNote": "Official placement statistics will be updated directly from audited NIRF or placement cell reports."
+  },
+  "rankings": [],
+  "sourceRecords": [
+    {
+      "sourceId": "official-college",
+      "sourceName": "Fakir Mohan University Official Website",
+      "sourceOrganization": "Fakir Mohan University, Balasore",
+      "sourceType": "official_college",
+      "sourceUrl": "https://fmuniversity.nic.in",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "fieldsCovered": [
+        "identity",
+        "address",
+        "courses",
+        "admissions"
+      ]
+    }
+  ],
+  "dataStatus": "published",
+  "lastVerified": "2026-12-14",
+  "lastSubstantiveUpdate": "2026-12-14",
+  "published": true,
+  "indexable": true
+}

@@ -8,10 +8,10 @@ test('data validation passes with zero errors and no duplicate slugs/institution
   const result = await validateAll();
   assert.equal(result.ok, true, `Validation errors: ${result.errors.join('; ')}`);
   assert.equal(result.counts.states >= 1, true);
-  assert.equal(result.counts.cities >= 5, true);
-  assert.equal(result.counts.categories >= 8, true);
-  assert.equal(result.counts.courses >= 8, true);
-  assert.equal(result.counts.publishedColleges >= 15, true);
+  assert.equal(result.counts.cities >= 16, true);
+  assert.equal(result.counts.categories >= 10, true);
+  assert.equal(result.counts.courses >= 13, true);
+  assert.equal(result.counts.publishedColleges >= 62, true);
 });
 
 test('unpublished needs_review records exist and are gated out of published counts', async () => {

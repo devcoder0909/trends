@@ -1,0 +1,401 @@
+{
+  "id": "od-bhubaneswar-gift-autonomous",
+  "aisheCode": null,
+  "slug": "gift-autonomous",
+  "name": "Gandhi Institute For Technology (GIFT Autonomous)",
+  "shortName": "GIFT Autonomous",
+  "establishedYear": null,
+  "description": "Gandhi Institute For Technology (GIFT Autonomous) (GIFT Autonomous) is a private private unaided college located in Bhubaneswar, Khordha district, Odisha. It offers B.Tech, M.Tech, MBA, MCA with admissions through OJEE, JEE Main. NIRF Engineering 201-300 (2024); BPUT-affiliated autonomous college in Bhubaneswar.",
+  "highlights": [
+    "NIRF Engineering 201-300 (2024); BPUT-affiliated autonomous college in Bhubaneswar.",
+    "Key Programs: B.Tech, M.Tech, MBA, MCA",
+    "Accepted Entrance / Counseling: OJEE, JEE Main"
+  ],
+  "state": "odisha",
+  "stateName": "Odisha",
+  "city": "bhubaneswar",
+  "cityName": "Bhubaneswar",
+  "district": "Khordha",
+  "address": "Bhubaneswar, Khordha, Odisha",
+  "pincode": null,
+  "institutionType": "Private Unaided College",
+  "ownership": "Private",
+  "officialWebsite": "https://gift.edu.in",
+  "officialWebsiteUnavailableReason": null,
+  "affiliation": [
+    {
+      "universityName": "Private Autonomous College",
+      "affiliationType": "Private Unaided College",
+      "sourceUrl": "https://gift.edu.in",
+      "sourceOrganization": "GIFT Autonomous",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "approvals": [
+    {
+      "body": "UGC / Statutory Regulatory Body",
+      "status": "Private Autonomous College",
+      "sourceUrl": "https://gift.edu.in",
+      "sourceOrganization": "GIFT Autonomous",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "accreditations": [],
+  "categorySlugs": [
+    "engineering",
+    "btech",
+    "mba",
+    "mca",
+    "autonomous"
+  ],
+  "courses": [
+    {
+      "courseSlug": "btech",
+      "courseName": "B.Tech",
+      "degree": "BTech",
+      "stream": "Engineering & Technology",
+      "categorySlugs": [
+        "engineering",
+        "btech"
+      ],
+      "durationYears": 4,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "Admission as per GIFT Autonomous and statutory entrance guidelines (OJEE, JEE Main).",
+        "sourceUrl": "https://gift.edu.in",
+        "sourceOrganization": "GIFT Autonomous",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "OJEE",
+        "JEE Main"
+      ]
+    },
+    {
+      "courseSlug": "mtech",
+      "courseName": "M.Tech",
+      "degree": "MTech",
+      "stream": "Engineering & Technology",
+      "categorySlugs": [
+        "engineering"
+      ],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "Admission as per GIFT Autonomous and statutory entrance guidelines (OJEE, JEE Main).",
+        "sourceUrl": "https://gift.edu.in",
+        "sourceOrganization": "GIFT Autonomous",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "OJEE",
+        "JEE Main"
+      ]
+    },
+    {
+      "courseSlug": "mba",
+      "courseName": "MBA",
+      "degree": "MBA",
+      "stream": "Management",
+      "categorySlugs": [
+        "mba"
+      ],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "Admission as per GIFT Autonomous and statutory entrance guidelines (OJEE, JEE Main).",
+        "sourceUrl": "https://gift.edu.in",
+        "sourceOrganization": "GIFT Autonomous",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "OJEE",
+        "JEE Main"
+      ]
+    },
+    {
+      "courseSlug": "mca",
+      "courseName": "MCA",
+      "degree": "MCA",
+      "stream": "Computer Applications",
+      "categorySlugs": [
+        "mca"
+      ],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "Admission as per GIFT Autonomous and statutory entrance guidelines (OJEE, JEE Main).",
+        "sourceUrl": "https://gift.edu.in",
+        "sourceOrganization": "GIFT Autonomous",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "OJEE",
+        "JEE Main"
+      ]
+    }
+  ],
+  "facilities": {
+    "value": null,
+    "sourceUrl": null,
+    "sourceOrganization": null,
+    "sourceType": null,
+    "verifiedAt": null,
+    "academicYear": null,
+    "verificationStatus": "unverified"
+  },
+  "admission": {
+    "admissionAuthority": {
+      "value": "OJEE, JEE Main",
+      "sourceUrl": "https://gift.edu.in",
+      "sourceOrganization": "GIFT Autonomous",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "verificationStatus": "verified"
+    },
+    "acceptedExams": {
+      "value": [
+        "OJEE",
+        "JEE Main"
+      ],
+      "sourceUrl": "https://gift.edu.in",
+      "sourceOrganization": "GIFT Autonomous",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "verificationStatus": "verified"
+    },
+    "applicationWindow": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "selectionProcess": {
+      "value": "Merit and entrance counseling via OJEE, JEE Main.",
+      "sourceUrl": "https://gift.edu.in",
+      "sourceOrganization": "GIFT Autonomous",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "verificationStatus": "verified"
+    },
+    "officialAdmissionUrl": "https://gift.edu.in"
+  },
+  "fees": {
+    "currency": "INR",
+    "tuitionRangeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "hostelFeeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "feeNotes": "Check gift.edu.in for current 2026-27 tuition, hostel, and scholarship circulars."
+  },
+  "placements": {
+    "medianSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "highestSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "placementRatePercent": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "reportingNote": "Official placement statistics will be updated directly from audited NIRF or placement cell reports."
+  },
+  "rankings": [
+    {
+      "framework": "NIRF",
+      "category": "Engineering",
+      "rank": null,
+      "rankBand": "201-300",
+      "year": 2024,
+      "sourceUrl": "https://www.nirfindia.org",
+      "sourceOrganization": "Ministry of Education, Government of India",
+      "sourceType": "nirf",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "sourceRecords": [
+    {
+      "sourceId": "official-college",
+      "sourceName": "GIFT Autonomous Official Website",
+      "sourceOrganization": "Gandhi Institute For Technology (GIFT Autonomous)",
+      "sourceType": "official_college",
+      "sourceUrl": "https://gift.edu.in",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "fieldsCovered": [
+        "identity",
+        "address",
+        "courses",
+        "admissions"
+      ]
+    }
+  ],
+  "dataStatus": "published",
+  "lastVerified": "2026-12-14",
+  "lastSubstantiveUpdate": "2026-12-14",
+  "published": true,
+  "indexable": true
+}

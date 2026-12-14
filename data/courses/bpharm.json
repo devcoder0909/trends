@@ -1,0 +1,15 @@
+{
+  "slug": "bpharm",
+  "name": "Bachelor of Pharmacy (BPharm)",
+  "shortName": "BPharm",
+  "level": "Undergraduate",
+  "stream": "Pharmacy & Health Sciences",
+  "categorySlug": "general-degree",
+  "typicalDurationYears": 4,
+  "overview": "Four-year Pharmacy Council of India (PCI) recognized undergraduate degree covering pharmaceutics, pharmacology, pharmaceutical chemistry, and clinical pharmacy.",
+  "typicalEligibility": "10+2 with Physics, Chemistry, and Biology/Mathematics; admission via OJEE or university entrance.",
+  "commonEntranceExams": ["OJEE", "SAAT", "CUEE"],
+  "careerPathways": ["Pharmaceutical R&D", "Clinical & Hospital Pharmacy", "Regulatory Affairs", "MPharm / MBA Pharma"],
+  "published": true,
+  "lastUpdated": "2026-12-14"
+}

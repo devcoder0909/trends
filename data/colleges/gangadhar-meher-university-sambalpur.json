@@ -57,17 +57,33 @@
       "verificationStatus": "verified"
     }
   ],
-  "categorySlugs": ["general-degree", "bsc", "mba", "mca"],
+  "categorySlugs": [
+    "general-degree",
+    "bsc",
+    "mba",
+    "mca",
+    "autonomous"
+  ],
   "courses": [
     {
       "courseSlug": "general-degree",
       "courseName": "UG & PG Degree Programs (BA / BCom / MA / MCom)",
       "degree": "BA / BCom / MA / MCom",
       "stream": "Arts, Science & Commerce",
-      "categorySlugs": ["general-degree"],
+      "categorySlugs": [
+        "general-degree"
+      ],
       "durationYears": 3,
       "mode": "Full-time",
-      "intake": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
       "eligibility": {
         "value": "10+2 pass for UG (+3) via SAMS Odisha; Bachelor's degree via CPET for PG",
         "sourceUrl": "https://www.gmuniversity.ac.in",
@@ -77,19 +93,49 @@
         "academicYear": "2025-26",
         "verificationStatus": "verified"
       },
-      "annualFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-      "totalFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-      "admissionExams": ["SAMS Odisha (+3) Merit", "CPET Odisha"]
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "SAMS Odisha (+3) Merit",
+        "CPET Odisha"
+      ]
     },
     {
       "courseSlug": "bsc",
       "courseName": "Bachelor of Science (BSc Honours)",
       "degree": "BSc",
       "stream": "Science",
-      "categorySlugs": ["bsc", "general-degree"],
+      "categorySlugs": [
+        "bsc",
+        "general-degree"
+      ],
       "durationYears": 3,
       "mode": "Full-time",
-      "intake": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
       "eligibility": {
         "value": "10+2 Science; centralized SAMS Odisha (+3) merit admission",
         "sourceUrl": "https://www.samsodisha.gov.in",
@@ -99,19 +145,47 @@
         "academicYear": "2025-26",
         "verificationStatus": "verified"
       },
-      "annualFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-      "totalFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-      "admissionExams": ["SAMS Odisha (+3) Merit"]
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "SAMS Odisha (+3) Merit"
+      ]
     },
     {
       "courseSlug": "mba",
       "courseName": "Master of Business Administration (MBA)",
       "degree": "MBA",
       "stream": "Management",
-      "categorySlugs": ["mba"],
+      "categorySlugs": [
+        "mba"
+      ],
       "durationYears": 2,
       "mode": "Full-time",
-      "intake": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
       "eligibility": {
         "value": "Bachelor's degree with OJEE / recognized entrance qualification per university rules",
         "sourceUrl": "https://www.gmuniversity.ac.in",
@@ -121,19 +195,47 @@
         "academicYear": "2025-26",
         "verificationStatus": "verified"
       },
-      "annualFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-      "totalFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-      "admissionExams": ["OJEE"]
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "OJEE"
+      ]
     },
     {
       "courseSlug": "mca",
       "courseName": "Master of Computer Applications (MCA)",
       "degree": "MCA",
       "stream": "Computer Applications",
-      "categorySlugs": ["mca"],
+      "categorySlugs": [
+        "mca"
+      ],
       "durationYears": 2,
       "mode": "Full-time",
-      "intake": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
       "eligibility": {
         "value": "Graduation with Mathematics; admission via OJEE MCA / university rules",
         "sourceUrl": "https://www.gmuniversity.ac.in",
@@ -143,13 +245,35 @@
         "academicYear": "2025-26",
         "verificationStatus": "verified"
       },
-      "annualFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-      "totalFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-      "admissionExams": ["OJEE"]
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "OJEE"
+      ]
     }
   ],
   "facilities": {
-    "value": ["Central Library", "Departmental Laboratories", "Hostel Facilities"],
+    "value": [
+      "Central Library",
+      "Departmental Laboratories",
+      "Hostel Facilities"
+    ],
     "sourceUrl": "https://www.gmuniversity.ac.in",
     "sourceOrganization": "Gangadhar Meher University",
     "sourceType": "official_college",
@@ -168,7 +292,11 @@
       "verificationStatus": "verified"
     },
     "acceptedExams": {
-      "value": ["SAMS Odisha (+3) Merit", "CPET Odisha", "OJEE"],
+      "value": [
+        "SAMS Odisha (+3) Merit",
+        "CPET Odisha",
+        "OJEE"
+      ],
       "sourceUrl": "https://www.gmuniversity.ac.in",
       "sourceOrganization": "Gangadhar Meher University",
       "sourceType": "official_college",
@@ -176,7 +304,15 @@
       "academicYear": "2025-26",
       "verificationStatus": "verified"
     },
-    "applicationWindow": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "applicationWindow": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
     "selectionProcess": {
       "value": "Merit-based selection via SAMS Odisha for UG/PG degree courses and OJEE for MBA/MCA.",
       "sourceUrl": "https://www.samsodisha.gov.in",
@@ -190,14 +326,54 @@
   },
   "fees": {
     "currency": "INR",
-    "tuitionRangeAnnual": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-    "hostelFeeAnnual": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "tuitionRangeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "hostelFeeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
     "feeNotes": "Check gmuniversity.ac.in and SAMS Odisha for current regular and self-financing program fees."
   },
   "placements": {
-    "medianSalaryInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-    "highestSalaryInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-    "placementRatePercent": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "medianSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "highestSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "placementRatePercent": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
     "reportingNote": "No verified placement disclosure available."
   },
   "rankings": [],
@@ -210,7 +386,12 @@
       "sourceUrl": "https://www.gmuniversity.ac.in",
       "verifiedAt": "2026-12-14",
       "academicYear": "2025-26",
-      "fieldsCovered": ["identity", "address", "accreditations", "courses"]
+      "fieldsCovered": [
+        "identity",
+        "address",
+        "accreditations",
+        "courses"
+      ]
     }
   ],
   "dataStatus": "published",

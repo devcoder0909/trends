@@ -45,14 +45,18 @@
     }
   ],
   "accreditations": [],
-  "categorySlugs": ["medical"],
+  "categorySlugs": [
+    "medical"
+  ],
   "courses": [
     {
       "courseSlug": "mbbs",
       "courseName": "Bachelor of Medicine and Bachelor of Surgery (MBBS)",
       "degree": "MBBS",
       "stream": "Medical & Health Sciences",
-      "categorySlugs": ["medical"],
+      "categorySlugs": [
+        "medical"
+      ],
       "durationYears": 5.5,
       "mode": "Full-time",
       "intake": {
@@ -73,13 +77,35 @@
         "academicYear": "2025-26",
         "verificationStatus": "verified"
       },
-      "annualFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-      "totalFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-      "admissionExams": ["NEET-UG"]
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "NEET-UG"
+      ]
     }
   ],
   "facilities": {
-    "value": ["Tertiary Teaching Hospital", "Medical Library", "Residential Hostels"],
+    "value": [
+      "Tertiary Teaching Hospital",
+      "Medical Library",
+      "Residential Hostels"
+    ],
     "sourceUrl": "https://aiimsbhubaneswar.nic.in",
     "sourceOrganization": "AIIMS Bhubaneswar",
     "sourceType": "official_college",
@@ -98,7 +124,10 @@
       "verificationStatus": "verified"
     },
     "acceptedExams": {
-      "value": ["NEET-UG", "INI-CET"],
+      "value": [
+        "NEET-UG",
+        "INI-CET"
+      ],
       "sourceUrl": "https://aiimsbhubaneswar.nic.in",
       "sourceOrganization": "AIIMS Bhubaneswar",
       "sourceType": "official_college",
@@ -106,7 +135,15 @@
       "academicYear": "2025-26",
       "verificationStatus": "verified"
     },
-    "applicationWindow": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "applicationWindow": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
     "selectionProcess": {
       "value": "100% All-India Quota counseling conducted by MCC based on NEET-UG rank.",
       "sourceUrl": "https://aiimsbhubaneswar.nic.in",
@@ -120,14 +157,54 @@
   },
   "fees": {
     "currency": "INR",
-    "tuitionRangeAnnual": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-    "hostelFeeAnnual": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "tuitionRangeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "hostelFeeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
     "feeNotes": "Central government subsidized MBBS fee structure; check aiimsbhubaneswar.nic.in prospectus for exact itemized academic & hostel charges."
   },
   "placements": {
-    "medianSalaryInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-    "highestSalaryInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-    "placementRatePercent": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "medianSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "highestSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "placementRatePercent": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
     "reportingNote": "Medical graduates complete compulsory rotating internship and pursue PG residency or clinical service."
   },
   "rankings": [
@@ -165,7 +242,12 @@
       "sourceUrl": "https://aiimsbhubaneswar.nic.in",
       "verifiedAt": "2026-12-14",
       "academicYear": "2025-26",
-      "fieldsCovered": ["identity", "address", "courses", "admissions"]
+      "fieldsCovered": [
+        "identity",
+        "address",
+        "courses",
+        "admissions"
+      ]
     },
     {
       "sourceId": "nirf",
@@ -175,7 +257,9 @@
       "sourceUrl": "https://www.nirfindia.org",
       "verifiedAt": "2026-12-14",
       "academicYear": "2025",
-      "fieldsCovered": ["rankings"]
+      "fieldsCovered": [
+        "rankings"
+      ]
     }
   ],
   "dataStatus": "published",

@@ -1,0 +1,387 @@
+{
+  "id": "od-sarang-igit-sarang",
+  "aisheCode": null,
+  "slug": "igit-sarang",
+  "name": "Indira Gandhi Institute of Technology (IGIT), Sarang",
+  "shortName": "IGIT Sarang",
+  "establishedYear": null,
+  "description": "Indira Gandhi Institute of Technology (IGIT), Sarang (IGIT Sarang) is a government autonomous government college located in Sarang, Dhenkanal district, Odisha. It offers B.Tech, M.Tech, MCA, Diploma with admissions through OJEE, JEE Main. Leading state government engineering college; BTech fees ~INR 2.37L-2.94L.",
+  "highlights": [
+    "Leading state government engineering college; BTech fees ~INR 2.37L-2.94L.",
+    "Key Programs: B.Tech, M.Tech, MCA, Diploma",
+    "Accepted Entrance / Counseling: OJEE, JEE Main"
+  ],
+  "state": "odisha",
+  "stateName": "Odisha",
+  "city": "sarang",
+  "cityName": "Sarang",
+  "district": "Dhenkanal",
+  "address": "Sarang, Dhenkanal, Odisha",
+  "pincode": null,
+  "institutionType": "Autonomous Government College",
+  "ownership": "Government",
+  "officialWebsite": "https://igitsarang.ac.in",
+  "officialWebsiteUnavailableReason": null,
+  "affiliation": [
+    {
+      "universityName": "State Govt Autonomous Institute",
+      "affiliationType": "Autonomous Government College",
+      "sourceUrl": "https://igitsarang.ac.in",
+      "sourceOrganization": "IGIT Sarang",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "approvals": [
+    {
+      "body": "UGC / Statutory Regulatory Body",
+      "status": "State Govt Autonomous Institute",
+      "sourceUrl": "https://igitsarang.ac.in",
+      "sourceOrganization": "IGIT Sarang",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "accreditations": [],
+  "categorySlugs": [
+    "engineering",
+    "btech",
+    "mca",
+    "autonomous"
+  ],
+  "courses": [
+    {
+      "courseSlug": "btech",
+      "courseName": "B.Tech",
+      "degree": "BTech",
+      "stream": "Engineering & Technology",
+      "categorySlugs": [
+        "engineering",
+        "btech"
+      ],
+      "durationYears": 4,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "Admission as per IGIT Sarang and statutory entrance guidelines (OJEE, JEE Main).",
+        "sourceUrl": "https://igitsarang.ac.in",
+        "sourceOrganization": "IGIT Sarang",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "OJEE",
+        "JEE Main"
+      ]
+    },
+    {
+      "courseSlug": "mtech",
+      "courseName": "M.Tech",
+      "degree": "MTech",
+      "stream": "Engineering & Technology",
+      "categorySlugs": [
+        "engineering"
+      ],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "Admission as per IGIT Sarang and statutory entrance guidelines (OJEE, JEE Main).",
+        "sourceUrl": "https://igitsarang.ac.in",
+        "sourceOrganization": "IGIT Sarang",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "OJEE",
+        "JEE Main"
+      ]
+    },
+    {
+      "courseSlug": "mca",
+      "courseName": "MCA",
+      "degree": "MCA",
+      "stream": "Computer Applications",
+      "categorySlugs": [
+        "mca"
+      ],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "Admission as per IGIT Sarang and statutory entrance guidelines (OJEE, JEE Main).",
+        "sourceUrl": "https://igitsarang.ac.in",
+        "sourceOrganization": "IGIT Sarang",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "OJEE",
+        "JEE Main"
+      ]
+    },
+    {
+      "courseSlug": "general-degree",
+      "courseName": "Diploma",
+      "degree": "Diploma",
+      "stream": "Arts, Science & Commerce",
+      "categorySlugs": [
+        "general-degree"
+      ],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "Admission as per IGIT Sarang and statutory entrance guidelines (OJEE, JEE Main).",
+        "sourceUrl": "https://igitsarang.ac.in",
+        "sourceOrganization": "IGIT Sarang",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "OJEE",
+        "JEE Main"
+      ]
+    }
+  ],
+  "facilities": {
+    "value": null,
+    "sourceUrl": null,
+    "sourceOrganization": null,
+    "sourceType": null,
+    "verifiedAt": null,
+    "academicYear": null,
+    "verificationStatus": "unverified"
+  },
+  "admission": {
+    "admissionAuthority": {
+      "value": "OJEE, JEE Main",
+      "sourceUrl": "https://igitsarang.ac.in",
+      "sourceOrganization": "IGIT Sarang",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "verificationStatus": "verified"
+    },
+    "acceptedExams": {
+      "value": [
+        "OJEE",
+        "JEE Main"
+      ],
+      "sourceUrl": "https://igitsarang.ac.in",
+      "sourceOrganization": "IGIT Sarang",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "verificationStatus": "verified"
+    },
+    "applicationWindow": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "selectionProcess": {
+      "value": "Merit and entrance counseling via OJEE, JEE Main.",
+      "sourceUrl": "https://igitsarang.ac.in",
+      "sourceOrganization": "IGIT Sarang",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "verificationStatus": "verified"
+    },
+    "officialAdmissionUrl": "https://igitsarang.ac.in"
+  },
+  "fees": {
+    "currency": "INR",
+    "tuitionRangeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "hostelFeeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "feeNotes": "Check igitsarang.ac.in for current 2026-27 tuition, hostel, and scholarship circulars."
+  },
+  "placements": {
+    "medianSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "highestSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "placementRatePercent": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "reportingNote": "Official placement statistics will be updated directly from audited NIRF or placement cell reports."
+  },
+  "rankings": [],
+  "sourceRecords": [
+    {
+      "sourceId": "official-college",
+      "sourceName": "IGIT Sarang Official Website",
+      "sourceOrganization": "Indira Gandhi Institute of Technology (IGIT), Sarang",
+      "sourceType": "official_college",
+      "sourceUrl": "https://igitsarang.ac.in",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "fieldsCovered": [
+        "identity",
+        "address",
+        "courses",
+        "admissions"
+      ]
+    }
+  ],
+  "dataStatus": "published",
+  "lastVerified": "2026-12-14",
+  "lastSubstantiveUpdate": "2026-12-14",
+  "published": true,
+  "indexable": true
+}

@@ -1,0 +1,452 @@
+{
+  "id": "od-bhadrak-bhadrak-autonomous",
+  "aisheCode": null,
+  "slug": "bhadrak-autonomous",
+  "name": "Bhadrak Autonomous College",
+  "shortName": "Bhadrak Autonomous College",
+  "establishedYear": null,
+  "description": "Bhadrak Autonomous College (Bhadrak Autonomous College) is a government autonomous government college located in Bhadrak, Bhadrak district, Odisha. It offers B.Sc, BA, B.Com, BCA, MCA, M.Sc with admissions through SAMS Odisha (+3), OJEE (MCA). Ranked #91/200 in India for BCA (2026); highly affordable govt BCA (INR 39K) & MCA.",
+  "highlights": [
+    "Ranked #91/200 in India for BCA (2026); highly affordable govt BCA (INR 39K) & MCA.",
+    "Key Programs: B.Sc, BA, B.Com, BCA, MCA, M.Sc",
+    "Accepted Entrance / Counseling: SAMS Odisha (+3), OJEE (MCA)"
+  ],
+  "state": "odisha",
+  "stateName": "Odisha",
+  "city": "bhadrak",
+  "cityName": "Bhadrak",
+  "district": "Bhadrak",
+  "address": "Bhadrak, Bhadrak, Odisha",
+  "pincode": null,
+  "institutionType": "Autonomous Government College",
+  "ownership": "Government",
+  "officialWebsite": "https://bhadrakcollege.nic.in",
+  "officialWebsiteUnavailableReason": null,
+  "affiliation": [
+    {
+      "universityName": "Government Autonomous College (NAAC A)",
+      "affiliationType": "Autonomous Government College",
+      "sourceUrl": "https://bhadrakcollege.nic.in",
+      "sourceOrganization": "Bhadrak Autonomous College",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "approvals": [
+    {
+      "body": "UGC / Statutory Regulatory Body",
+      "status": "Government Autonomous College (NAAC A)",
+      "sourceUrl": "https://bhadrakcollege.nic.in",
+      "sourceOrganization": "Bhadrak Autonomous College",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "accreditations": [
+    {
+      "body": "NAAC",
+      "gradeOrStatus": "Grade A",
+      "cycleOrScope": "Institutional Accreditation",
+      "validUntil": null,
+      "sourceUrl": "https://bhadrakcollege.nic.in",
+      "sourceOrganization": "Bhadrak Autonomous College",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "categorySlugs": [
+    "bsc",
+    "general-degree",
+    "bca",
+    "mca",
+    "autonomous"
+  ],
+  "courses": [
+    {
+      "courseSlug": "bsc",
+      "courseName": "B.Sc",
+      "degree": "B.Sc",
+      "stream": "Science",
+      "categorySlugs": [
+        "bsc",
+        "general-degree"
+      ],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "Admission as per Bhadrak Autonomous College and statutory entrance guidelines (SAMS Odisha (+3), OJEE (MCA)).",
+        "sourceUrl": "https://bhadrakcollege.nic.in",
+        "sourceOrganization": "Bhadrak Autonomous College",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "SAMS Odisha (+3)",
+        "OJEE (MCA)"
+      ]
+    },
+    {
+      "courseSlug": "general-degree",
+      "courseName": "BA",
+      "degree": "BA",
+      "stream": "Arts, Science & Commerce",
+      "categorySlugs": [
+        "general-degree"
+      ],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "Admission as per Bhadrak Autonomous College and statutory entrance guidelines (SAMS Odisha (+3), OJEE (MCA)).",
+        "sourceUrl": "https://bhadrakcollege.nic.in",
+        "sourceOrganization": "Bhadrak Autonomous College",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "SAMS Odisha (+3)",
+        "OJEE (MCA)"
+      ]
+    },
+    {
+      "courseSlug": "bca",
+      "courseName": "BCA",
+      "degree": "BCA",
+      "stream": "Computer Applications",
+      "categorySlugs": [
+        "bca"
+      ],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "Admission as per Bhadrak Autonomous College and statutory entrance guidelines (SAMS Odisha (+3), OJEE (MCA)).",
+        "sourceUrl": "https://bhadrakcollege.nic.in",
+        "sourceOrganization": "Bhadrak Autonomous College",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "SAMS Odisha (+3)",
+        "OJEE (MCA)"
+      ]
+    },
+    {
+      "courseSlug": "mca",
+      "courseName": "MCA",
+      "degree": "MCA",
+      "stream": "Computer Applications",
+      "categorySlugs": [
+        "mca"
+      ],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "Admission as per Bhadrak Autonomous College and statutory entrance guidelines (SAMS Odisha (+3), OJEE (MCA)).",
+        "sourceUrl": "https://bhadrakcollege.nic.in",
+        "sourceOrganization": "Bhadrak Autonomous College",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "SAMS Odisha (+3)",
+        "OJEE (MCA)"
+      ]
+    },
+    {
+      "courseSlug": "msc",
+      "courseName": "M.Sc",
+      "degree": "M.Sc",
+      "stream": "Science",
+      "categorySlugs": [
+        "bsc",
+        "general-degree"
+      ],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "Admission as per Bhadrak Autonomous College and statutory entrance guidelines (SAMS Odisha (+3), OJEE (MCA)).",
+        "sourceUrl": "https://bhadrakcollege.nic.in",
+        "sourceOrganization": "Bhadrak Autonomous College",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "SAMS Odisha (+3)",
+        "OJEE (MCA)"
+      ]
+    }
+  ],
+  "facilities": {
+    "value": null,
+    "sourceUrl": null,
+    "sourceOrganization": null,
+    "sourceType": null,
+    "verifiedAt": null,
+    "academicYear": null,
+    "verificationStatus": "unverified"
+  },
+  "admission": {
+    "admissionAuthority": {
+      "value": "SAMS Odisha (+3), OJEE (MCA)",
+      "sourceUrl": "https://bhadrakcollege.nic.in",
+      "sourceOrganization": "Bhadrak Autonomous College",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "verificationStatus": "verified"
+    },
+    "acceptedExams": {
+      "value": [
+        "SAMS Odisha (+3)",
+        "OJEE (MCA)"
+      ],
+      "sourceUrl": "https://bhadrakcollege.nic.in",
+      "sourceOrganization": "Bhadrak Autonomous College",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "verificationStatus": "verified"
+    },
+    "applicationWindow": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "selectionProcess": {
+      "value": "Merit and entrance counseling via SAMS Odisha (+3), OJEE (MCA).",
+      "sourceUrl": "https://bhadrakcollege.nic.in",
+      "sourceOrganization": "Bhadrak Autonomous College",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "verificationStatus": "verified"
+    },
+    "officialAdmissionUrl": "https://bhadrakcollege.nic.in"
+  },
+  "fees": {
+    "currency": "INR",
+    "tuitionRangeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "hostelFeeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "feeNotes": "Check bhadrakcollege.nic.in for current 2026-27 tuition, hostel, and scholarship circulars."
+  },
+  "placements": {
+    "medianSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "highestSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "placementRatePercent": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "reportingNote": "Official placement statistics will be updated directly from audited NIRF or placement cell reports."
+  },
+  "rankings": [],
+  "sourceRecords": [
+    {
+      "sourceId": "official-college",
+      "sourceName": "Bhadrak Autonomous College Official Website",
+      "sourceOrganization": "Bhadrak Autonomous College",
+      "sourceType": "official_college",
+      "sourceUrl": "https://bhadrakcollege.nic.in",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "fieldsCovered": [
+        "identity",
+        "address",
+        "courses",
+        "admissions"
+      ]
+    }
+  ],
+  "dataStatus": "published",
+  "lastVerified": "2026-12-14",
+  "lastSubstantiveUpdate": "2026-12-14",
+  "published": true,
+  "indexable": true
+}

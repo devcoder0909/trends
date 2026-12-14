@@ -57,17 +57,31 @@
       "verificationStatus": "verified"
     }
   ],
-  "categorySlugs": ["engineering", "btech"],
+  "categorySlugs": [
+    "engineering",
+    "btech"
+  ],
   "courses": [
     {
       "courseSlug": "btech",
       "courseName": "Bachelor of Technology (BTech)",
       "degree": "BTech",
       "stream": "Engineering & Technology",
-      "categorySlugs": ["engineering", "btech"],
+      "categorySlugs": [
+        "engineering",
+        "btech"
+      ],
       "durationYears": 4,
       "mode": "Full-time",
-      "intake": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
       "eligibility": {
         "value": "10+2 with Physics, Chemistry, and Mathematics; JEE Main via OJEE counseling",
         "sourceUrl": "https://pmec.ac.in",
@@ -77,19 +91,48 @@
         "academicYear": "2025-26",
         "verificationStatus": "verified"
       },
-      "annualFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-      "totalFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-      "admissionExams": ["JEE Main", "OJEE"]
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "JEE Main",
+        "OJEE"
+      ]
     },
     {
       "courseSlug": "mtech",
       "courseName": "Master of Technology (MTech)",
       "degree": "MTech",
       "stream": "Engineering & Technology",
-      "categorySlugs": ["engineering"],
+      "categorySlugs": [
+        "engineering"
+      ],
       "durationYears": 2,
       "mode": "Full-time",
-      "intake": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
       "eligibility": {
         "value": "Relevant BTech/BE degree with GATE or OJEE PGAT score",
         "sourceUrl": "https://pmec.ac.in",
@@ -99,13 +142,36 @@
         "academicYear": "2025-26",
         "verificationStatus": "verified"
       },
-      "annualFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-      "totalFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-      "admissionExams": ["GATE", "OJEE PGAT"]
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "GATE",
+        "OJEE PGAT"
+      ]
     }
   ],
   "facilities": {
-    "value": ["Engineering Laboratories", "Central Library", "Hostel Facilities"],
+    "value": [
+      "Engineering Laboratories",
+      "Central Library",
+      "Hostel Facilities"
+    ],
     "sourceUrl": "https://pmec.ac.in",
     "sourceOrganization": "Parala Maharaja Engineering College",
     "sourceType": "official_college",
@@ -124,7 +190,11 @@
       "verificationStatus": "verified"
     },
     "acceptedExams": {
-      "value": ["JEE Main", "OJEE", "GATE"],
+      "value": [
+        "JEE Main",
+        "OJEE",
+        "GATE"
+      ],
       "sourceUrl": "https://pmec.ac.in",
       "sourceOrganization": "Parala Maharaja Engineering College",
       "sourceType": "official_college",
@@ -132,7 +202,15 @@
       "academicYear": "2025-26",
       "verificationStatus": "verified"
     },
-    "applicationWindow": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "applicationWindow": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
     "selectionProcess": {
       "value": "State centralized OJEE counseling based on JEE Main or GATE/PGAT ranks.",
       "sourceUrl": "https://ojee.nic.in",
@@ -146,14 +224,54 @@
   },
   "fees": {
     "currency": "INR",
-    "tuitionRangeAnnual": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-    "hostelFeeAnnual": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "tuitionRangeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "hostelFeeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
     "feeNotes": "Verify updated government college tuition and hostel fees on pmec.ac.in and ojee.nic.in."
   },
   "placements": {
-    "medianSalaryInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-    "highestSalaryInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-    "placementRatePercent": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "medianSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "highestSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "placementRatePercent": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
     "reportingNote": "No verified placement disclosure available."
   },
   "rankings": [],
@@ -166,7 +284,12 @@
       "sourceUrl": "https://pmec.ac.in",
       "verifiedAt": "2026-12-14",
       "academicYear": "2025-26",
-      "fieldsCovered": ["identity", "address", "accreditations", "courses"]
+      "fieldsCovered": [
+        "identity",
+        "address",
+        "accreditations",
+        "courses"
+      ]
     }
   ],
   "dataStatus": "published",

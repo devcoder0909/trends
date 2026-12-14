@@ -28,8 +28,9 @@ const pathname = `/government-colleges/${state.slug}/`;
 const canonical = buildCanonicalUrl(pathname, siteBase);
 
 const seo = createSeoMetadata({
-  title: `Government Colleges in ${state.name} (${govtColleges.length} Verified)`,
-  description: `Browse ${govtColleges.length} verified government colleges, autonomous degree colleges, and public universities in ${state.name} with SAMS and OJEE admission details.`,
+  title: `Government Colleges in ${state.name} 2026 (${govtColleges.length} Verified)`,
+  fallbackTitle: `Government Colleges in ${state.name} 2026`,
+  description: `Browse ${govtColleges.length} verified government colleges, autonomous degree colleges, and public universities in ${state.name} for 2026 SAMS & OJEE admissions.`,
   pathname,
   siteUrl: Astro.site,
 });

@@ -2,10 +2,11 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import CollegeCard from '../../../components/CollegeCard.astro';
+import FaqSection from '../../../components/FaqSection.astro';
 import InternalLinkGrid from '../../../components/InternalLinkGrid.astro';
 import { getDirectoryData } from '../../../lib/data/repository';
-import { buildCanonicalUrl, createSeoMetadata } from '../../../lib/seo/metadata';
-import { buildBreadcrumbSchema, buildCollegeSchema } from '../../../lib/schema/jsonld';
+import { buildCanonicalUrl, buildCollegeSeoTitle, createSeoMetadata, CURRENT_YEAR } from '../../../lib/seo/metadata';
+import { buildBreadcrumbSchema, buildCollegeSchema, buildFaqSchema, type FaqItem } from '../../../lib/schema/jsonld';
 import { getCollegeInternalLinks } from '../../../lib/seo/internal-links';
 
 export async function getStaticPaths() {
@@ -21,11 +22,15 @@ const { publishedColleges, categories, courses } = await getDirectoryData();
 const siteBase = Astro.site?.toString() || 'https://odisha.collegesdirectory.in';
 const pathname = `/college/${college.slug}/`;
 const canonical = buildCanonicalUrl(pathname, siteBase);
+const focusName = college.shortName || college.name;
+const degreeSummary = college.courses.map((c) => c.degree).slice(0, 4).join(', ');
+const examsSummary = college.admission.acceptedExams.value?.join(', ') ?? 'merit / entrance counseling';
+const naacBadge = college.accreditations.find((a) => a.body === 'NAAC');
+const nirfTop = college.rankings.find((r) => r.framework === 'NIRF');
 
 const seo = createSeoMetadata({
-  title: `${college.shortName || college.name}, ${college.cityName}`,
-  fallbackTitle: `${college.shortName || college.name}`,
-  description: `${college.name} (${college.cityName}, ${college.stateName}): verified courses, admissions, approvals, accreditations, and official website.`,
+  title: buildCollegeSeoTitle(focusName),
+  description: `${focusName} (${college.cityName}, ${college.stateName}) ${CURRENT_YEAR}: explore ${degreeSummary} courses, ${examsSummary} admissions, ${nirfTop ? `NIRF #${nirfTop.rank ?? nirfTop.rankBand}, ` : ''}and official website.`,
   pathname,
   siteUrl: Astro.site,
   ogType: 'article',
@@ -35,7 +40,7 @@ const breadcrumbs = [
   { name: 'Home', url: buildCanonicalUrl('/', siteBase) },
   { name: college.stateName, url: buildCanonicalUrl(`/colleges/${college.state}/`, siteBase) },
   { name: college.cityName, url: buildCanonicalUrl(`/colleges/${college.state}/${college.city}/`, siteBase) },
-  { name: college.shortName || college.name, url: canonical },
+  { name: focusName, url: canonical },
 ];
 
 const { directoryLinks, courseLinks, relatedColleges } = getCollegeInternalLinks(
@@ -45,12 +50,34 @@ const { directoryLinks, courseLinks, relatedColleges } = getCollegeInternalLinks
   courses,
 );
 
+const faqs: FaqItem[] = [
+  {
+    question: `Which courses are offered at ${focusName} in ${CURRENT_YEAR}?`,
+    answer: `${focusName} offers ${college.courses.map((c) => c.courseName).join(', ')} in ${college.cityName}, ${college.stateName}.`,
+  },
+  {
+    question: `How do students apply for admission to ${focusName}?`,
+    answer: `Admissions to ${focusName} are conducted through ${college.admission.admissionAuthority.value ?? 'the institution admission portal'} based on ${examsSummary}. Candidates should confirm current ${CURRENT_YEAR} dates on ${college.officialWebsite ?? 'the official website'}.`,
+  },
+  {
+    question: `Is ${focusName} a government or private institution?`,
+    answer: `${college.name} is a ${college.ownership} ${college.institutionType} located in ${college.cityName}, ${college.district ?? college.cityName} district, ${college.stateName}${naacBadge ? `, accredited with NAAC ${naacBadge.gradeOrStatus}` : ''}.`,
+  },
+  {
+    question: `What is the official website of ${focusName}?`,
+    answer: college.officialWebsite
+      ? `The verified official website of ${focusName} is ${college.officialWebsite}. Always verify fee structures, cutoffs, and counseling notices directly from the official portal.`
+      : `An official website URL is currently unavailable (${college.officialWebsiteUnavailableReason ?? 'pending verification'}).`,
+  },
+];
+
 const formatInr = (val: number | null) =>
   val !== null && val > 0 ? `₹${val.toLocaleString('en-IN')}` : 'Not yet verified';
 
 const schemas = [
   buildBreadcrumbSchema(breadcrumbs),
   buildCollegeSchema(college, canonical),
+  buildFaqSchema(faqs),
 ];
 ---
 
@@ -67,13 +94,27 @@ const schemas = [
       ))}
     </div>
 
-    <h1>{college.name}</h1>
-    <p class="lead">{college.description}</p>
+    <h1>{college.name} ({college.cityName}): Courses, Fees, Admissions &amp; Overview {CURRENT_YEAR}</h1>
+    <p class="lead">
+      <strong>{focusName}</strong> ({college.name}) is a verified {college.ownership.toLowerCase()}{' '}
+      {college.institutionType.toLowerCase()} in {college.cityName}, {college.stateName}. {college.description}
+    </p>
+
+    <div style="margin:1rem 0;">
+      <img
+        src={`/badges/${college.slug}.svg`}
+        alt={`${focusName} Odisha college profile, courses, and ${CURRENT_YEAR} verification summary`}
+        width="800"
+        height="200"
+        loading="lazy"
+        style="max-width:100%;height:auto;border-radius:8px;display:block;"
+      />
+    </div>
 
     {college.officialWebsite ? (
       <p style="margin-bottom:0;">
         <a class="btn btn-primary" href={college.officialWebsite} target="_blank" rel="noopener noreferrer">
-          Visit Official Website &rarr;
+          Visit {focusName} Official Website &rarr;
         </a>
       </p>
     ) : (
@@ -84,7 +125,7 @@ const schemas = [
   </section>
 
   <section aria-label="At a glance facts">
-    <h2>At a Glance</h2>
+    <h2>{focusName} At a Glance ({CURRENT_YEAR})</h2>
     <div class="facts-grid">
       <div class="fact-box">
         <div class="fact-label">Location</div>
@@ -117,7 +158,7 @@ const schemas = [
 
   {college.highlights.length > 0 && (
     <section class="card" aria-label="Verified highlights">
-      <h2 style="margin-top:0;">Verified Key Highlights</h2>
+      <h2 style="margin-top:0;">{focusName} Key Verified Highlights ({CURRENT_YEAR})</h2>
       <ul style="margin:0;padding-left:1.2rem;">
         {college.highlights.map((h) => (
           <li>{h}</li>
@@ -127,7 +168,11 @@ const schemas = [
   )}
 
   <section aria-label="Courses and eligibility">
-    <h2>Courses &amp; Eligibility</h2>
+    <h2>{focusName} Courses, Eligibility &amp; Fee Status {CURRENT_YEAR}</h2>
+    <p class="muted-note">
+      Every program listed below is mapped to its recognized stream, duration, and accepted admission pathway.
+      Tuition figures appear only when directly verified from official fee circulars.
+    </p>
     <div class="table-wrap">
       <table>
         <thead>
@@ -135,6 +180,7 @@ const schemas = [
             <th>Course</th>
             <th>Stream</th>
             <th>Duration</th>
+            <th>Verified Intake</th>
             <th>Accepted Exams</th>
             <th>Eligibility (Verified)</th>
             <th>Annual Tuition</th>
@@ -148,6 +194,7 @@ const schemas = [
               </td>
               <td>{offering.stream}</td>
               <td>{offering.durationYears ? `${offering.durationYears} yrs` : 'Not verified'}</td>
+              <td>{offering.intake.value !== null ? `${offering.intake.value} seats` : 'Not yet verified'}</td>
               <td>{offering.admissionExams.length > 0 ? offering.admissionExams.join(', ') : 'Not verified'}</td>
               <td>{offering.eligibility.value ?? 'Not yet verified from official prospectus'}</td>
               <td>{formatInr(offering.annualFeeInr.value)}</td>
@@ -160,7 +207,7 @@ const schemas = [
 
   <section class="grid-2" style="margin-top:1.5rem;">
     <div class="card">
-      <h2 style="margin-top:0;">Admissions</h2>
+      <h2 style="margin-top:0;">{focusName} Admissions &amp; Cutoffs {CURRENT_YEAR}</h2>
       <p>
         <strong>Admission Authority:</strong>{' '}
         {college.admission.admissionAuthority.value ?? 'Not yet verified'}
@@ -175,12 +222,12 @@ const schemas = [
       </p>
       <p style="margin-bottom:0;">
         <strong>Application Window:</strong>{' '}
-        {college.admission.applicationWindow.value ?? 'Check official admission notice for current cycle dates'}
+        {college.admission.applicationWindow.value ?? `Check official ${CURRENT_YEAR} admission notices for exact cycle dates.`}
       </p>
     </div>
 
     <div class="card">
-      <h2 style="margin-top:0;">Fees &amp; Placements</h2>
+      <h2 style="margin-top:0;">{focusName} Fees &amp; Placements {CURRENT_YEAR}</h2>
       <p>
         <strong>Annual Tuition Range:</strong>{' '}
         {college.fees.tuitionRangeAnnual.value?.label ?? 'Not yet verified from official fee notice'}
@@ -198,7 +245,7 @@ const schemas = [
 
   <section class="grid-2" style="margin-top:1rem;">
     <div class="card">
-      <h2 style="margin-top:0;">Affiliation &amp; Approvals</h2>
+      <h2 style="margin-top:0;">{focusName} Affiliation, Approvals &amp; Accreditation</h2>
       <ul style="margin:0;padding-left:1.2rem;">
         {college.affiliation.map((aff) => (
           <li>
@@ -219,7 +266,7 @@ const schemas = [
     </div>
 
     <div class="card">
-      <h2 style="margin-top:0;">Rankings &amp; Facilities</h2>
+      <h2 style="margin-top:0;">{focusName} Rankings &amp; Facilities</h2>
       {college.rankings.length > 0 ? (
         <ul style="margin:0 0 0.75rem;padding-left:1.2rem;">
           {college.rankings.map((r) => (
@@ -234,10 +281,12 @@ const schemas = [
       )}
       <p style="margin-bottom:0;">
         <strong>Campus Facilities:</strong>{' '}
-        {college.facilities.value?.join(', ') ?? 'Not yet verified'}
+        {college.facilities.value?.join(', ') ?? 'Refer to the official campus infrastructure page for verified facilities.'}
       </p>
     </div>
   </section>
+
+  <FaqSection title={`${focusName} Frequently Asked Questions (${CURRENT_YEAR})`} items={faqs} />
 
   <section aria-label="Source attribution and verification">
     <h2>Verification &amp; Official Sources</h2>
@@ -281,7 +330,7 @@ const schemas = [
 
   {relatedColleges.length > 0 && (
     <section aria-label="Related colleges">
-      <h2>Related Verified Colleges in {college.stateName}</h2>
+      <h2>Compare Similar Verified Colleges in {college.stateName}</h2>
       <div class="grid-2">
         {relatedColleges.map((rel) => (
           <CollegeCard college={rel} />

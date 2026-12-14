@@ -1,0 +1,228 @@
+{
+  "id": "od-puri-sjmch-puri",
+  "aisheCode": null,
+  "slug": "sjmch-puri",
+  "name": "Sri Jagannath Medical College and Hospital, Puri",
+  "shortName": "SJMC Puri",
+  "establishedYear": 2021,
+  "description": "Sri Jagannath Medical College and Hospital, Puri (SJMC Puri) is a government state government college located in Puri, Puri district, Odisha. It offers MBBS with admissions through NEET UG (OJEE / MCC). Established 2021; 100 MBBS seats.",
+  "highlights": [
+    "Established 2021; 100 MBBS seats.",
+    "Key Programs: MBBS",
+    "Accepted Entrance / Counseling: NEET UG (OJEE / MCC)"
+  ],
+  "state": "odisha",
+  "stateName": "Odisha",
+  "city": "puri",
+  "cityName": "Puri",
+  "district": "Puri",
+  "address": "Puri, Puri, Odisha",
+  "pincode": null,
+  "institutionType": "State Government College",
+  "ownership": "Government",
+  "officialWebsite": "https://sjmchpuri.nic.in",
+  "officialWebsiteUnavailableReason": null,
+  "affiliation": [
+    {
+      "universityName": "State Govt Medical College",
+      "affiliationType": "State Government College",
+      "sourceUrl": "https://sjmchpuri.nic.in",
+      "sourceOrganization": "SJMC Puri",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "approvals": [
+    {
+      "body": "National Medical Commission (NMC)",
+      "status": "State Govt Medical College",
+      "sourceUrl": "https://sjmchpuri.nic.in",
+      "sourceOrganization": "SJMC Puri",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "accreditations": [],
+  "categorySlugs": [
+    "medical"
+  ],
+  "courses": [
+    {
+      "courseSlug": "mbbs",
+      "courseName": "MBBS",
+      "degree": "MBBS",
+      "stream": "Medical & Health Sciences",
+      "categorySlugs": [
+        "medical"
+      ],
+      "durationYears": 5.5,
+      "mode": "Full-time",
+      "intake": {
+        "value": 100,
+        "sourceUrl": "https://sjmchpuri.nic.in",
+        "sourceOrganization": "SJMC Puri",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "eligibility": {
+        "value": "Admission as per SJMC Puri and statutory entrance guidelines (NEET UG (OJEE / MCC)).",
+        "sourceUrl": "https://sjmchpuri.nic.in",
+        "sourceOrganization": "SJMC Puri",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "NEET UG (OJEE / MCC)"
+      ]
+    }
+  ],
+  "facilities": {
+    "value": null,
+    "sourceUrl": null,
+    "sourceOrganization": null,
+    "sourceType": null,
+    "verifiedAt": null,
+    "academicYear": null,
+    "verificationStatus": "unverified"
+  },
+  "admission": {
+    "admissionAuthority": {
+      "value": "NEET UG (OJEE / MCC)",
+      "sourceUrl": "https://sjmchpuri.nic.in",
+      "sourceOrganization": "SJMC Puri",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "verificationStatus": "verified"
+    },
+    "acceptedExams": {
+      "value": [
+        "NEET UG (OJEE / MCC)"
+      ],
+      "sourceUrl": "https://sjmchpuri.nic.in",
+      "sourceOrganization": "SJMC Puri",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "verificationStatus": "verified"
+    },
+    "applicationWindow": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "selectionProcess": {
+      "value": "Merit and entrance counseling via NEET UG (OJEE / MCC).",
+      "sourceUrl": "https://sjmchpuri.nic.in",
+      "sourceOrganization": "SJMC Puri",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "verificationStatus": "verified"
+    },
+    "officialAdmissionUrl": "https://sjmchpuri.nic.in"
+  },
+  "fees": {
+    "currency": "INR",
+    "tuitionRangeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "hostelFeeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "feeNotes": "Check sjmchpuri.nic.in for current 2026-27 tuition, hostel, and scholarship circulars."
+  },
+  "placements": {
+    "medianSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "highestSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "placementRatePercent": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "reportingNote": "Official placement statistics will be updated directly from audited NIRF or placement cell reports."
+  },
+  "rankings": [],
+  "sourceRecords": [
+    {
+      "sourceId": "official-college",
+      "sourceName": "SJMC Puri Official Website",
+      "sourceOrganization": "Sri Jagannath Medical College and Hospital, Puri",
+      "sourceType": "official_college",
+      "sourceUrl": "https://sjmchpuri.nic.in",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "fieldsCovered": [
+        "identity",
+        "address",
+        "courses",
+        "admissions"
+      ]
+    }
+  ],
+  "dataStatus": "published",
+  "lastVerified": "2026-12-14",
+  "lastSubstantiveUpdate": "2026-12-14",
+  "published": true,
+  "indexable": true
+}

@@ -1,0 +1,281 @@
+{
+  "id": "od-bhubaneswar-niser-bhubaneswar",
+  "aisheCode": null,
+  "slug": "niser-bhubaneswar",
+  "name": "National Institute of Science Education and Research (NISER)",
+  "shortName": "NISER Bhubaneswar",
+  "establishedYear": null,
+  "description": "National Institute of Science Education and Research (NISER) (NISER Bhubaneswar) is a government autonomous government college located in Jatani (Bhubaneswar), Khordha district, Odisha. It offers Integrated 5-Year M.Sc (B.Sc + M.Sc), Ph.D with admissions through NEST. Premier pure sciences research institute established in 2007.",
+  "highlights": [
+    "Premier pure sciences research institute established in 2007.",
+    "Key Programs: Integrated 5-Year M.Sc (B.Sc + M.Sc), Ph.D",
+    "Accepted Entrance / Counseling: NEST"
+  ],
+  "state": "odisha",
+  "stateName": "Odisha",
+  "city": "bhubaneswar",
+  "cityName": "Bhubaneswar",
+  "district": "Khordha",
+  "address": "Jatani (Bhubaneswar), Khordha, Odisha",
+  "pincode": null,
+  "institutionType": "Autonomous Government College",
+  "ownership": "Government",
+  "officialWebsite": "https://niser.ac.in",
+  "officialWebsiteUnavailableReason": null,
+  "affiliation": [
+    {
+      "universityName": "Autonomous Institute (Dept. of Atomic Energy)",
+      "affiliationType": "Autonomous Government College",
+      "sourceUrl": "https://niser.ac.in",
+      "sourceOrganization": "NISER Bhubaneswar",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "approvals": [
+    {
+      "body": "UGC / Statutory Regulatory Body",
+      "status": "Autonomous Institute (Dept. of Atomic Energy)",
+      "sourceUrl": "https://niser.ac.in",
+      "sourceOrganization": "NISER Bhubaneswar",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "accreditations": [],
+  "categorySlugs": [
+    "bsc",
+    "general-degree",
+    "autonomous"
+  ],
+  "courses": [
+    {
+      "courseSlug": "msc",
+      "courseName": "Integrated 5-Year M.Sc (B.Sc + M.Sc)",
+      "degree": "Integrated 5-Year M.Sc (B.Sc + M.Sc)",
+      "stream": "Science",
+      "categorySlugs": [
+        "bsc",
+        "general-degree"
+      ],
+      "durationYears": 5,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "Admission as per NISER Bhubaneswar and statutory entrance guidelines (NEST).",
+        "sourceUrl": "https://niser.ac.in",
+        "sourceOrganization": "NISER Bhubaneswar",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "NEST"
+      ]
+    },
+    {
+      "courseSlug": "general-degree",
+      "courseName": "Ph.D",
+      "degree": "Ph.D",
+      "stream": "Arts, Science & Commerce",
+      "categorySlugs": [
+        "general-degree"
+      ],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "Admission as per NISER Bhubaneswar and statutory entrance guidelines (NEST).",
+        "sourceUrl": "https://niser.ac.in",
+        "sourceOrganization": "NISER Bhubaneswar",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "NEST"
+      ]
+    }
+  ],
+  "facilities": {
+    "value": null,
+    "sourceUrl": null,
+    "sourceOrganization": null,
+    "sourceType": null,
+    "verifiedAt": null,
+    "academicYear": null,
+    "verificationStatus": "unverified"
+  },
+  "admission": {
+    "admissionAuthority": {
+      "value": "NEST",
+      "sourceUrl": "https://niser.ac.in",
+      "sourceOrganization": "NISER Bhubaneswar",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "verificationStatus": "verified"
+    },
+    "acceptedExams": {
+      "value": [
+        "NEST"
+      ],
+      "sourceUrl": "https://niser.ac.in",
+      "sourceOrganization": "NISER Bhubaneswar",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "verificationStatus": "verified"
+    },
+    "applicationWindow": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "selectionProcess": {
+      "value": "Merit and entrance counseling via NEST.",
+      "sourceUrl": "https://niser.ac.in",
+      "sourceOrganization": "NISER Bhubaneswar",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "verificationStatus": "verified"
+    },
+    "officialAdmissionUrl": "https://niser.ac.in"
+  },
+  "fees": {
+    "currency": "INR",
+    "tuitionRangeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "hostelFeeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "feeNotes": "Check niser.ac.in for current 2026-27 tuition, hostel, and scholarship circulars."
+  },
+  "placements": {
+    "medianSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "highestSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "placementRatePercent": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "reportingNote": "Official placement statistics will be updated directly from audited NIRF or placement cell reports."
+  },
+  "rankings": [],
+  "sourceRecords": [
+    {
+      "sourceId": "official-college",
+      "sourceName": "NISER Bhubaneswar Official Website",
+      "sourceOrganization": "National Institute of Science Education and Research (NISER)",
+      "sourceType": "official_college",
+      "sourceUrl": "https://niser.ac.in",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "fieldsCovered": [
+        "identity",
+        "address",
+        "courses",
+        "admissions"
+      ]
+    }
+  ],
+  "dataStatus": "published",
+  "lastVerified": "2026-12-14",
+  "lastSubstantiveUpdate": "2026-12-14",
+  "published": true,
+  "indexable": true
+}

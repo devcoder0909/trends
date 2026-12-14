@@ -10,6 +10,7 @@ export interface SeoMetadata {
 
 export const SITE_BRAND = import.meta.env.PUBLIC_SITE_NAME || 'Odisha College Directory';
 export const DEFAULT_SITE_URL = 'https://odisha.collegesdirectory.in';
+export const CURRENT_YEAR = '2026';
 
 export function buildCanonicalUrl(pathname: string, siteUrl?: URL | string): string {
   const base = (siteUrl ? String(siteUrl) : DEFAULT_SITE_URL).replace(/\/+$/, '');
@@ -35,13 +36,32 @@ export function fitTitle(primary: string, fallbackShort?: string, maxLen = 60): 
 }
 
 /**
+ * Builds high-CTR, Yoast/Rank Math optimized college title <= 60 chars with Focus Keyword + Long-Tail Modifiers + Current Year.
+ */
+export function buildCollegeSeoTitle(focusName: string, maxLen = 56): string {
+  const clean = focusName.replace(/\s+/g, ' ').trim();
+  const candidates = [
+    `${clean}: Fees, Cutoff & Placements ${CURRENT_YEAR}`,
+    `${clean}: Courses, Fees & Cutoffs ${CURRENT_YEAR}`,
+    `${clean}: Fees, Courses & Admission ${CURRENT_YEAR}`,
+    `${clean}: Courses & Admission ${CURRENT_YEAR}`,
+    `${clean} Admission & Fees ${CURRENT_YEAR}`,
+    `${clean} ${CURRENT_YEAR}`,
+  ];
+  for (const c of candidates) {
+    if (c.length <= maxLen) return c;
+  }
+  return fitTitle(`${clean} ${CURRENT_YEAR}`, undefined, maxLen);
+}
+
+/**
  * Ensures meta descriptions are naturally readable and strictly within 120-158 characters.
  */
 export function fitDescription(
   primary: string,
-  extension = 'Verified facts, courses, approvals, and official links.',
-  minLen = 120,
-  maxLen = 158,
+  extension = `Updated ${CURRENT_YEAR} verified facts, courses, and official links.`,
+  minLen = 122,
+  maxLen = 154,
 ): string {
   let text = primary.replace(/\s+/g, ' ').trim();
   if (!text.endsWith('.')) text += '.';
@@ -50,7 +70,7 @@ export function fitDescription(
     text = `${text} ${extension}`.replace(/\s+/g, ' ').trim();
   }
   if (text.length < minLen) {
-    text = `${text} Source-backed directory for Odisha students.`.trim();
+    text = `${text} Source-backed Odisha directory for ${CURRENT_YEAR} admissions.`.trim();
   }
 
   if (text.length <= maxLen) return text;

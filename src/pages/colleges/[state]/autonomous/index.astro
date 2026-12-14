@@ -29,8 +29,9 @@ const pathname = `/colleges/${state.slug}/autonomous/`;
 const canonical = buildCanonicalUrl(pathname, siteBase);
 
 const seo = createSeoMetadata({
-  title: `Autonomous Colleges in ${state.name} (${autonomousColleges.length} Verified)`,
-  description: `Explore ${autonomousColleges.length} verified autonomous degree colleges in ${state.name} with NAAC grades, +3 degree courses, and SAMS Odisha admission details.`,
+  title: `Autonomous Colleges in ${state.name} 2026 (${autonomousColleges.length} List)`,
+  fallbackTitle: `Autonomous Colleges in ${state.name} 2026`,
+  description: `Explore ${autonomousColleges.length} verified autonomous colleges in ${state.name} for 2026 with NAAC grades, +3 degree courses, and SAMS Odisha admissions.`,
   pathname,
   siteUrl: Astro.site,
 });

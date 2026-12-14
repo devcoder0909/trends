@@ -45,17 +45,31 @@
     }
   ],
   "accreditations": [],
-  "categorySlugs": ["mba"],
+  "categorySlugs": [
+    "mba",
+    "bsc",
+    "general-degree"
+  ],
   "courses": [
     {
       "courseSlug": "mba",
       "courseName": "Master of Business Administration (MBA)",
       "degree": "MBA",
       "stream": "Management",
-      "categorySlugs": ["mba"],
+      "categorySlugs": [
+        "mba"
+      ],
       "durationYears": 2,
       "mode": "Full-time Residential",
-      "intake": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
       "eligibility": {
         "value": "Bachelor's degree with valid CAT score followed by Personal Interview",
         "sourceUrl": "https://iimsambalpur.ac.in",
@@ -65,13 +79,35 @@
         "academicYear": "2025-26",
         "verificationStatus": "verified"
       },
-      "annualFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-      "totalFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-      "admissionExams": ["CAT"]
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "CAT"
+      ]
     }
   ],
   "facilities": {
-    "value": ["Permanent Residential Campus", "Library & Bloomberg/Analytics Resources", "Student Hostels"],
+    "value": [
+      "Permanent Residential Campus",
+      "Library & Bloomberg/Analytics Resources",
+      "Student Hostels"
+    ],
     "sourceUrl": "https://iimsambalpur.ac.in",
     "sourceOrganization": "IIM Sambalpur",
     "sourceType": "official_college",
@@ -90,7 +126,9 @@
       "verificationStatus": "verified"
     },
     "acceptedExams": {
-      "value": ["CAT"],
+      "value": [
+        "CAT"
+      ],
       "sourceUrl": "https://iimsambalpur.ac.in",
       "sourceOrganization": "IIM Sambalpur",
       "sourceType": "official_college",
@@ -98,7 +136,15 @@
       "academicYear": "2025-26",
       "verificationStatus": "verified"
     },
-    "applicationWindow": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "applicationWindow": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
     "selectionProcess": {
       "value": "CAT score shortlisting followed by personal interview and composite merit evaluation.",
       "sourceUrl": "https://iimsambalpur.ac.in",
@@ -112,14 +158,54 @@
   },
   "fees": {
     "currency": "INR",
-    "tuitionRangeAnnual": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-    "hostelFeeAnnual": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "tuitionRangeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "hostelFeeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
     "feeNotes": "Check iimsambalpur.ac.in for the official batch-wise MBA fee schedule."
   },
   "placements": {
-    "medianSalaryInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-    "highestSalaryInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-    "placementRatePercent": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "medianSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "highestSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "placementRatePercent": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
     "reportingNote": "Audited placement figures are added only after direct verification of official IIM Sambalpur placement reports."
   },
   "rankings": [
@@ -145,7 +231,12 @@
       "sourceUrl": "https://iimsambalpur.ac.in",
       "verifiedAt": "2026-12-14",
       "academicYear": "2025-26",
-      "fieldsCovered": ["identity", "address", "courses", "admissions"]
+      "fieldsCovered": [
+        "identity",
+        "address",
+        "courses",
+        "admissions"
+      ]
     },
     {
       "sourceId": "nirf",
@@ -155,7 +246,9 @@
       "sourceUrl": "https://www.nirfindia.org",
       "verifiedAt": "2026-12-14",
       "academicYear": "2025",
-      "fieldsCovered": ["rankings"]
+      "fieldsCovered": [
+        "rankings"
+      ]
     }
   ],
   "dataStatus": "published",

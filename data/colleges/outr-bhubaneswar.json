@@ -66,17 +66,33 @@
       "verificationStatus": "verified"
     }
   ],
-  "categorySlugs": ["engineering", "btech", "mba", "mca"],
+  "categorySlugs": [
+    "engineering",
+    "btech",
+    "mba",
+    "mca"
+  ],
   "courses": [
     {
       "courseSlug": "btech",
       "courseName": "Bachelor of Technology (BTech)",
       "degree": "BTech",
       "stream": "Engineering & Technology",
-      "categorySlugs": ["engineering", "btech"],
+      "categorySlugs": [
+        "engineering",
+        "btech"
+      ],
       "durationYears": 4,
       "mode": "Full-time",
-      "intake": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
       "eligibility": {
         "value": "10+2 with Physics, Chemistry, and Mathematics; admission through JEE Main via OJEE counseling",
         "sourceUrl": "https://www.outr.ac.in",
@@ -86,19 +102,48 @@
         "academicYear": "2025-26",
         "verificationStatus": "verified"
       },
-      "annualFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-      "totalFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-      "admissionExams": ["JEE Main", "OJEE"]
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "JEE Main",
+        "OJEE"
+      ]
     },
     {
       "courseSlug": "mtech",
       "courseName": "Master of Technology (MTech)",
       "degree": "MTech",
       "stream": "Engineering & Technology",
-      "categorySlugs": ["engineering"],
+      "categorySlugs": [
+        "engineering"
+      ],
       "durationYears": 2,
       "mode": "Full-time",
-      "intake": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
       "eligibility": {
         "value": "Relevant BTech/BE degree; GATE or OJEE PGAT counseling",
         "sourceUrl": "https://www.outr.ac.in",
@@ -108,19 +153,48 @@
         "academicYear": "2025-26",
         "verificationStatus": "verified"
       },
-      "annualFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-      "totalFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-      "admissionExams": ["GATE", "OJEE PGAT"]
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "GATE",
+        "OJEE PGAT"
+      ]
     },
     {
       "courseSlug": "mca",
       "courseName": "Master of Computer Applications (MCA)",
       "degree": "MCA",
       "stream": "Computer Applications",
-      "categorySlugs": ["mca"],
+      "categorySlugs": [
+        "mca"
+      ],
       "durationYears": 2,
       "mode": "Full-time",
-      "intake": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
       "eligibility": {
         "value": "Graduation with Mathematics; admission via OJEE MCA counseling",
         "sourceUrl": "https://www.outr.ac.in",
@@ -130,19 +204,47 @@
         "academicYear": "2025-26",
         "verificationStatus": "verified"
       },
-      "annualFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-      "totalFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-      "admissionExams": ["OJEE"]
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "OJEE"
+      ]
     },
     {
       "courseSlug": "mba",
       "courseName": "Master of Business Administration (MBA)",
       "degree": "MBA",
       "stream": "Management",
-      "categorySlugs": ["mba"],
+      "categorySlugs": [
+        "mba"
+      ],
       "durationYears": 2,
       "mode": "Full-time",
-      "intake": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
       "eligibility": {
         "value": "Bachelor's degree with OJEE MBA or recognized national management score",
         "sourceUrl": "https://www.outr.ac.in",
@@ -152,13 +254,35 @@
         "academicYear": "2025-26",
         "verificationStatus": "verified"
       },
-      "annualFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-      "totalFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-      "admissionExams": ["OJEE"]
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "OJEE"
+      ]
     }
   ],
   "facilities": {
-    "value": ["Techno Campus Laboratories", "Central Library", "Hostel Facilities"],
+    "value": [
+      "Techno Campus Laboratories",
+      "Central Library",
+      "Hostel Facilities"
+    ],
     "sourceUrl": "https://www.outr.ac.in",
     "sourceOrganization": "OUTR Bhubaneswar",
     "sourceType": "official_college",
@@ -177,7 +301,11 @@
       "verificationStatus": "verified"
     },
     "acceptedExams": {
-      "value": ["JEE Main", "GATE", "OJEE"],
+      "value": [
+        "JEE Main",
+        "GATE",
+        "OJEE"
+      ],
       "sourceUrl": "https://www.outr.ac.in",
       "sourceOrganization": "OUTR Bhubaneswar",
       "sourceType": "official_college",
@@ -185,7 +313,15 @@
       "academicYear": "2025-26",
       "verificationStatus": "verified"
     },
-    "applicationWindow": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "applicationWindow": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
     "selectionProcess": {
       "value": "State centralized OJEE counseling based on JEE Main, GATE, or OJEE ranks.",
       "sourceUrl": "https://ojee.nic.in",
@@ -199,14 +335,54 @@
   },
   "fees": {
     "currency": "INR",
-    "tuitionRangeAnnual": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-    "hostelFeeAnnual": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "tuitionRangeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "hostelFeeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
     "feeNotes": "Consult OUTR Bhubaneswar and OJEE fee structure notices for current regular and self-sustaining seat fees."
   },
   "placements": {
-    "medianSalaryInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-    "highestSalaryInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-    "placementRatePercent": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "medianSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "highestSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "placementRatePercent": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
     "reportingNote": "Placement metrics require direct verification from official OUTR NIRF or placement reports before publishing."
   },
   "rankings": [],
@@ -219,7 +395,13 @@
       "sourceUrl": "https://www.outr.ac.in",
       "verifiedAt": "2026-12-14",
       "academicYear": "2025-26",
-      "fieldsCovered": ["identity", "address", "approvals", "accreditations", "courses"]
+      "fieldsCovered": [
+        "identity",
+        "address",
+        "approvals",
+        "accreditations",
+        "courses"
+      ]
     },
     {
       "sourceId": "ojee",
@@ -229,7 +411,9 @@
       "sourceUrl": "https://ojee.nic.in",
       "verifiedAt": "2026-12-14",
       "academicYear": "2025-26",
-      "fieldsCovered": ["admissions"]
+      "fieldsCovered": [
+        "admissions"
+      ]
     }
   ],
   "dataStatus": "published",

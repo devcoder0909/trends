@@ -1,0 +1,15 @@
+{
+  "slug": "law",
+  "name": "Integrated Law (BA LLB / BBA LLB / LLB)",
+  "shortName": "Law (LLB)",
+  "level": "Undergraduate",
+  "stream": "Law & Legal Studies",
+  "categorySlug": "general-degree",
+  "typicalDurationYears": 5,
+  "overview": "Bar Council of India (BCI) recognized five-year integrated law programs (BA LLB / BBA LLB) and three-year LLB degrees.",
+  "typicalEligibility": "10+2 pass for 5-year integrated law or graduation for 3-year LLB, subject to CLAT, KIITEE, or university entrance criteria.",
+  "commonEntranceExams": ["CLAT", "KIITEE", "SAAT", "University Entrance"],
+  "careerPathways": ["Litigation & Advocacy", "Corporate Legal Counsel", "Judicial Services", "LLM & Legal Research"],
+  "published": true,
+  "lastUpdated": "2026-12-14"
+}

@@ -1,0 +1,13 @@
+{
+  "slug": "autonomous",
+  "name": "Autonomous Colleges",
+  "shortLabel": "Autonomous",
+  "stream": "Multidisciplinary",
+  "degreeLevel": "Multi-level",
+  "routePattern": "directory-filter",
+  "enabledCitySlugs": [],
+  "overview": "Autonomous government and private colleges in Odisha empowered to frame curricula and conduct internal examinations under affiliating state universities.",
+  "typicalEntranceExams": ["SAMS Odisha (+3)", "OJEE", "JEE Main"],
+  "published": true,
+  "lastUpdated": "2026-12-14"
+}

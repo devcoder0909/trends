@@ -45,17 +45,33 @@
     }
   ],
   "accreditations": [],
-  "categorySlugs": ["engineering", "btech"],
+  "categorySlugs": [
+    "engineering",
+    "btech",
+    "bsc",
+    "general-degree"
+  ],
   "courses": [
     {
       "courseSlug": "btech",
       "courseName": "Bachelor of Technology (BTech) & Dual Degree",
       "degree": "BTech",
       "stream": "Engineering & Technology",
-      "categorySlugs": ["engineering", "btech"],
+      "categorySlugs": [
+        "engineering",
+        "btech"
+      ],
       "durationYears": 4,
       "mode": "Full-time",
-      "intake": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
       "eligibility": {
         "value": "10+2 with Physics, Chemistry, and Mathematics; admission via JEE Advanced and JoSAA counseling",
         "sourceUrl": "https://www.iitbbs.ac.in",
@@ -65,19 +81,47 @@
         "academicYear": "2025-26",
         "verificationStatus": "verified"
       },
-      "annualFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-      "totalFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-      "admissionExams": ["JEE Advanced"]
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "JEE Advanced"
+      ]
     },
     {
       "courseSlug": "mtech",
       "courseName": "Master of Technology (MTech)",
       "degree": "MTech",
       "stream": "Engineering & Technology",
-      "categorySlugs": ["engineering"],
+      "categorySlugs": [
+        "engineering"
+      ],
       "durationYears": 2,
       "mode": "Full-time",
-      "intake": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
       "eligibility": {
         "value": "BTech/BE or equivalent with valid GATE score through COAP",
         "sourceUrl": "https://www.iitbbs.ac.in",
@@ -87,13 +131,35 @@
         "academicYear": "2025-26",
         "verificationStatus": "verified"
       },
-      "annualFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-      "totalFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-      "admissionExams": ["GATE"]
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "GATE"
+      ]
     }
   ],
   "facilities": {
-    "value": ["Residential Argul Campus", "Central Library", "Academic & Research Labs"],
+    "value": [
+      "Residential Argul Campus",
+      "Central Library",
+      "Academic & Research Labs"
+    ],
     "sourceUrl": "https://www.iitbbs.ac.in",
     "sourceOrganization": "IIT Bhubaneswar",
     "sourceType": "official_college",
@@ -112,7 +178,11 @@
       "verificationStatus": "verified"
     },
     "acceptedExams": {
-      "value": ["JEE Advanced", "GATE", "JAM"],
+      "value": [
+        "JEE Advanced",
+        "GATE",
+        "JAM"
+      ],
       "sourceUrl": "https://www.iitbbs.ac.in",
       "sourceOrganization": "IIT Bhubaneswar",
       "sourceType": "official_college",
@@ -120,7 +190,15 @@
       "academicYear": "2025-26",
       "verificationStatus": "verified"
     },
-    "applicationWindow": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "applicationWindow": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
     "selectionProcess": {
       "value": "National entrance examination ranking followed by JoSAA or institute counseling.",
       "sourceUrl": "https://www.iitbbs.ac.in",
@@ -134,14 +212,54 @@
   },
   "fees": {
     "currency": "INR",
-    "tuitionRangeAnnual": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-    "hostelFeeAnnual": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "tuitionRangeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "hostelFeeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
     "feeNotes": "Check the official IIT Bhubaneswar academic fee notifications for current semester tuition and hostel charges."
   },
   "placements": {
-    "medianSalaryInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-    "highestSalaryInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-    "placementRatePercent": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "medianSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "highestSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "placementRatePercent": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
     "reportingNote": "Placement figures are omitted until verified directly against official NIRF/Career Development Cell reports."
   },
   "rankings": [
@@ -179,7 +297,12 @@
       "sourceUrl": "https://www.iitbbs.ac.in",
       "verifiedAt": "2026-12-14",
       "academicYear": "2025-26",
-      "fieldsCovered": ["identity", "address", "courses", "admissions"]
+      "fieldsCovered": [
+        "identity",
+        "address",
+        "courses",
+        "admissions"
+      ]
     },
     {
       "sourceId": "nirf",
@@ -189,7 +312,9 @@
       "sourceUrl": "https://www.nirfindia.org",
       "verifiedAt": "2026-12-14",
       "academicYear": "2025",
-      "fieldsCovered": ["rankings"]
+      "fieldsCovered": [
+        "rankings"
+      ]
     }
   ],
   "dataStatus": "published",

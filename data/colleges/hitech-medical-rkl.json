@@ -1,0 +1,228 @@
+{
+  "id": "od-rourkela-hitech-medical-rkl",
+  "aisheCode": null,
+  "slug": "hitech-medical-rkl",
+  "name": "Hi-Tech Medical College and Hospital, Rourkela",
+  "shortName": "Hi-Tech Medical Rourkela",
+  "establishedYear": 2012,
+  "description": "Hi-Tech Medical College and Hospital, Rourkela (Hi-Tech Medical Rourkela) is a private private unaided college located in Rourkela, Sundargarh district, Odisha. It offers MBBS with admissions through NEET UG (OJEE State). Established 2012; 100 MBBS seats.",
+  "highlights": [
+    "Established 2012; 100 MBBS seats.",
+    "Key Programs: MBBS",
+    "Accepted Entrance / Counseling: NEET UG (OJEE State)"
+  ],
+  "state": "odisha",
+  "stateName": "Odisha",
+  "city": "rourkela",
+  "cityName": "Rourkela",
+  "district": "Sundargarh",
+  "address": "Rourkela, Sundargarh, Odisha",
+  "pincode": null,
+  "institutionType": "Private Unaided College",
+  "ownership": "Private",
+  "officialWebsite": "https://hi-techmedicalrourkela.org",
+  "officialWebsiteUnavailableReason": null,
+  "affiliation": [
+    {
+      "universityName": "Private Medical College",
+      "affiliationType": "Private Unaided College",
+      "sourceUrl": "https://hi-techmedicalrourkela.org",
+      "sourceOrganization": "Hi-Tech Medical Rourkela",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "approvals": [
+    {
+      "body": "National Medical Commission (NMC)",
+      "status": "Private Medical College",
+      "sourceUrl": "https://hi-techmedicalrourkela.org",
+      "sourceOrganization": "Hi-Tech Medical Rourkela",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "accreditations": [],
+  "categorySlugs": [
+    "medical"
+  ],
+  "courses": [
+    {
+      "courseSlug": "mbbs",
+      "courseName": "MBBS",
+      "degree": "MBBS",
+      "stream": "Medical & Health Sciences",
+      "categorySlugs": [
+        "medical"
+      ],
+      "durationYears": 5.5,
+      "mode": "Full-time",
+      "intake": {
+        "value": 100,
+        "sourceUrl": "https://hi-techmedicalrourkela.org",
+        "sourceOrganization": "Hi-Tech Medical Rourkela",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "eligibility": {
+        "value": "Admission as per Hi-Tech Medical Rourkela and statutory entrance guidelines (NEET UG (OJEE State)).",
+        "sourceUrl": "https://hi-techmedicalrourkela.org",
+        "sourceOrganization": "Hi-Tech Medical Rourkela",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "NEET UG (OJEE State)"
+      ]
+    }
+  ],
+  "facilities": {
+    "value": null,
+    "sourceUrl": null,
+    "sourceOrganization": null,
+    "sourceType": null,
+    "verifiedAt": null,
+    "academicYear": null,
+    "verificationStatus": "unverified"
+  },
+  "admission": {
+    "admissionAuthority": {
+      "value": "NEET UG (OJEE State)",
+      "sourceUrl": "https://hi-techmedicalrourkela.org",
+      "sourceOrganization": "Hi-Tech Medical Rourkela",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "verificationStatus": "verified"
+    },
+    "acceptedExams": {
+      "value": [
+        "NEET UG (OJEE State)"
+      ],
+      "sourceUrl": "https://hi-techmedicalrourkela.org",
+      "sourceOrganization": "Hi-Tech Medical Rourkela",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "verificationStatus": "verified"
+    },
+    "applicationWindow": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "selectionProcess": {
+      "value": "Merit and entrance counseling via NEET UG (OJEE State).",
+      "sourceUrl": "https://hi-techmedicalrourkela.org",
+      "sourceOrganization": "Hi-Tech Medical Rourkela",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "verificationStatus": "verified"
+    },
+    "officialAdmissionUrl": "https://hi-techmedicalrourkela.org"
+  },
+  "fees": {
+    "currency": "INR",
+    "tuitionRangeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "hostelFeeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "feeNotes": "Check hi-techmedicalrourkela.org for current 2026-27 tuition, hostel, and scholarship circulars."
+  },
+  "placements": {
+    "medianSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "highestSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "placementRatePercent": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "reportingNote": "Official placement statistics will be updated directly from audited NIRF or placement cell reports."
+  },
+  "rankings": [],
+  "sourceRecords": [
+    {
+      "sourceId": "official-college",
+      "sourceName": "Hi-Tech Medical Rourkela Official Website",
+      "sourceOrganization": "Hi-Tech Medical College and Hospital, Rourkela",
+      "sourceType": "official_college",
+      "sourceUrl": "https://hi-techmedicalrourkela.org",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "fieldsCovered": [
+        "identity",
+        "address",
+        "courses",
+        "admissions"
+      ]
+    }
+  ],
+  "dataStatus": "published",
+  "lastVerified": "2026-12-14",
+  "lastSubstantiveUpdate": "2026-12-14",
+  "published": true,
+  "indexable": true
+}

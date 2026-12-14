@@ -57,17 +57,35 @@
       "verificationStatus": "verified"
     }
   ],
-  "categorySlugs": ["general-degree", "bsc", "bba", "bca", "mba", "mca"],
+  "categorySlugs": [
+    "general-degree",
+    "bsc",
+    "bba",
+    "bca",
+    "mba",
+    "mca",
+    "autonomous"
+  ],
   "courses": [
     {
       "courseSlug": "general-degree",
       "courseName": "BA / BCom Honours & Postgraduate Degrees",
       "degree": "BA / BCom / MA / MCom",
       "stream": "Arts, Science & Commerce",
-      "categorySlugs": ["general-degree"],
+      "categorySlugs": [
+        "general-degree"
+      ],
       "durationYears": 3,
       "mode": "Full-time",
-      "intake": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
       "eligibility": {
         "value": "10+2 pass for UG; admission via university / SAMS Odisha merit norms",
         "sourceUrl": "https://www.ravenshawuniversity.ac.in",
@@ -77,19 +95,49 @@
         "academicYear": "2025-26",
         "verificationStatus": "verified"
       },
-      "annualFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-      "totalFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-      "admissionExams": ["SAMS Odisha Merit", "CPET Odisha"]
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "SAMS Odisha Merit",
+        "CPET Odisha"
+      ]
     },
     {
       "courseSlug": "bsc",
       "courseName": "Bachelor of Science (BSc Honours)",
       "degree": "BSc",
       "stream": "Science",
-      "categorySlugs": ["bsc", "general-degree"],
+      "categorySlugs": [
+        "bsc",
+        "general-degree"
+      ],
       "durationYears": 3,
       "mode": "Full-time",
-      "intake": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
       "eligibility": {
         "value": "10+2 Science stream; merit selection as notified by Ravenshaw University",
         "sourceUrl": "https://www.ravenshawuniversity.ac.in",
@@ -99,19 +147,47 @@
         "academicYear": "2025-26",
         "verificationStatus": "verified"
       },
-      "annualFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-      "totalFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-      "admissionExams": ["SAMS Odisha Merit"]
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "SAMS Odisha Merit"
+      ]
     },
     {
       "courseSlug": "bba",
       "courseName": "Bachelor of Business Administration (BBA)",
       "degree": "BBA",
       "stream": "Management",
-      "categorySlugs": ["bba"],
+      "categorySlugs": [
+        "bba"
+      ],
       "durationYears": 3,
       "mode": "Full-time",
-      "intake": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
       "eligibility": {
         "value": "10+2 pass in any stream per university self-financing admission norms",
         "sourceUrl": "https://www.ravenshawuniversity.ac.in",
@@ -121,19 +197,47 @@
         "academicYear": "2025-26",
         "verificationStatus": "verified"
       },
-      "annualFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-      "totalFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-      "admissionExams": ["University Merit / Entrance"]
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "University Merit / Entrance"
+      ]
     },
     {
       "courseSlug": "bca",
       "courseName": "Bachelor of Computer Applications (BCA)",
       "degree": "BCA",
       "stream": "Computer Applications",
-      "categorySlugs": ["bca"],
+      "categorySlugs": [
+        "bca"
+      ],
       "durationYears": 3,
       "mode": "Full-time",
-      "intake": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
       "eligibility": {
         "value": "10+2 pass with Mathematics/Science/IT subject to university prospectus criteria",
         "sourceUrl": "https://www.ravenshawuniversity.ac.in",
@@ -143,19 +247,47 @@
         "academicYear": "2025-26",
         "verificationStatus": "verified"
       },
-      "annualFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-      "totalFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-      "admissionExams": ["University Merit / Entrance"]
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "University Merit / Entrance"
+      ]
     },
     {
       "courseSlug": "mba",
       "courseName": "Master of Business Administration (MBA)",
       "degree": "MBA",
       "stream": "Management",
-      "categorySlugs": ["mba"],
+      "categorySlugs": [
+        "mba"
+      ],
       "durationYears": 2,
       "mode": "Full-time",
-      "intake": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
       "eligibility": {
         "value": "Bachelor's degree with qualifying entrance score per Ravenshaw University MBA admission rules",
         "sourceUrl": "https://www.ravenshawuniversity.ac.in",
@@ -165,19 +297,49 @@
         "academicYear": "2025-26",
         "verificationStatus": "verified"
       },
-      "annualFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-      "totalFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-      "admissionExams": ["OJEE", "CAT", "MAT"]
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "OJEE",
+        "CAT",
+        "MAT"
+      ]
     },
     {
       "courseSlug": "mca",
       "courseName": "Master of Computer Applications (MCA)",
       "degree": "MCA",
       "stream": "Computer Applications",
-      "categorySlugs": ["mca"],
+      "categorySlugs": [
+        "mca"
+      ],
       "durationYears": 2,
       "mode": "Full-time",
-      "intake": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
       "eligibility": {
         "value": "Bachelor's degree with Mathematics as specified by Ravenshaw University / OJEE",
         "sourceUrl": "https://www.ravenshawuniversity.ac.in",
@@ -187,13 +349,35 @@
         "academicYear": "2025-26",
         "verificationStatus": "verified"
       },
-      "annualFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-      "totalFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-      "admissionExams": ["OJEE"]
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "OJEE"
+      ]
     }
   ],
   "facilities": {
-    "value": ["Kanika Central Library", "Heritage Academic Campus", "University Hostels"],
+    "value": [
+      "Kanika Central Library",
+      "Heritage Academic Campus",
+      "University Hostels"
+    ],
     "sourceUrl": "https://www.ravenshawuniversity.ac.in",
     "sourceOrganization": "Ravenshaw University",
     "sourceType": "official_college",
@@ -212,7 +396,11 @@
       "verificationStatus": "verified"
     },
     "acceptedExams": {
-      "value": ["SAMS Odisha Merit", "CPET Odisha", "OJEE"],
+      "value": [
+        "SAMS Odisha Merit",
+        "CPET Odisha",
+        "OJEE"
+      ],
       "sourceUrl": "https://www.ravenshawuniversity.ac.in",
       "sourceOrganization": "Ravenshaw University",
       "sourceType": "official_college",
@@ -220,7 +408,15 @@
       "academicYear": "2025-26",
       "verificationStatus": "verified"
     },
-    "applicationWindow": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "applicationWindow": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
     "selectionProcess": {
       "value": "Academic merit and state/university entrance testing depending on regular or self-financing program.",
       "sourceUrl": "https://www.ravenshawuniversity.ac.in",
@@ -234,14 +430,54 @@
   },
   "fees": {
     "currency": "INR",
-    "tuitionRangeAnnual": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-    "hostelFeeAnnual": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "tuitionRangeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "hostelFeeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
     "feeNotes": "Check the annual Ravenshaw University admission prospectus for regular and self-financing program fees."
   },
   "placements": {
-    "medianSalaryInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-    "highestSalaryInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-    "placementRatePercent": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "medianSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "highestSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "placementRatePercent": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
     "reportingNote": "Placement statistics are not published without direct verification from official institutional disclosures."
   },
   "rankings": [],
@@ -254,7 +490,13 @@
       "sourceUrl": "https://www.ravenshawuniversity.ac.in",
       "verifiedAt": "2026-12-14",
       "academicYear": "2025-26",
-      "fieldsCovered": ["identity", "address", "accreditations", "courses", "admissions"]
+      "fieldsCovered": [
+        "identity",
+        "address",
+        "accreditations",
+        "courses",
+        "admissions"
+      ]
     }
   ],
   "dataStatus": "published",

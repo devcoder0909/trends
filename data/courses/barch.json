@@ -1,0 +1,15 @@
+{
+  "slug": "barch",
+  "name": "Bachelor of Architecture (BArch)",
+  "shortName": "BArch",
+  "level": "Undergraduate",
+  "stream": "Architecture & Planning",
+  "categorySlug": "engineering",
+  "typicalDurationYears": 5,
+  "overview": "Five-year Council of Architecture (CoA) recognized undergraduate professional degree in architectural design, urban planning, and sustainable construction.",
+  "typicalEligibility": "10+2 with Mathematics/PCM as prescribed by CoA, with qualifying NATA or JEE Main Paper 2 score.",
+  "commonEntranceExams": ["JEE Main Paper 2", "NATA", "OJEE"],
+  "careerPathways": ["Licensed Architect", "Urban & Regional Planning", "Sustainable Building Design", "MArch / Urban Design"],
+  "published": true,
+  "lastUpdated": "2026-12-14"
+}

@@ -76,9 +76,9 @@ const canonical = buildCanonicalUrl(pathname, siteBase);
 const h1Text = `${category.name} in ${locationName}`;
 
 const seo = createSeoMetadata({
-  title: `${category.name} in ${locationName} (${matchingColleges.length} Verified)`,
-  fallbackTitle: `${category.name} in ${locationName}`,
-  description: `Compare ${matchingColleges.length} verified ${category.shortLabel} institutions in ${locationName}. Review ownership, NIRF ranks, entrance exams, and official links.`,
+  title: `Top ${category.name} in ${locationName} 2026 (${matchingColleges.length})`,
+  fallbackTitle: `Top ${category.name} in ${locationName} 2026`,
+  description: `Compare ${matchingColleges.length} verified ${category.shortLabel} colleges in ${locationName} for 2026. Review NIRF ranks, NAAC grades, entrance exams, and official links.`,
   pathname,
   siteUrl: Astro.site,
 });

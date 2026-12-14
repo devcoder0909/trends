@@ -1,0 +1,280 @@
+{
+  "id": "od-berhampur-iiser-berhampur",
+  "aisheCode": null,
+  "slug": "iiser-berhampur",
+  "name": "Indian Institute of Science Education and Research (IISER) Berhampur",
+  "shortName": "IISER Berhampur",
+  "establishedYear": null,
+  "description": "Indian Institute of Science Education and Research (IISER) Berhampur (IISER Berhampur) is a government central institute (ini) located in Berhampur, Ganjam district, Odisha. It offers BS-MS Dual Degree, Ph.D with admissions through IISER Aptitude Test (IAT). Premier central science education and research institute established in 2016.",
+  "highlights": [
+    "Premier central science education and research institute established in 2016.",
+    "Key Programs: BS-MS Dual Degree, Ph.D",
+    "Accepted Entrance / Counseling: IISER Aptitude Test (IAT)"
+  ],
+  "state": "odisha",
+  "stateName": "Odisha",
+  "city": "berhampur",
+  "cityName": "Berhampur",
+  "district": "Ganjam",
+  "address": "Berhampur, Ganjam, Odisha",
+  "pincode": null,
+  "institutionType": "Central Institute (INI)",
+  "ownership": "Government",
+  "officialWebsite": "https://iiserbpr.ac.in",
+  "officialWebsiteUnavailableReason": null,
+  "affiliation": [
+    {
+      "universityName": "Institute of National Importance",
+      "affiliationType": "Central Institute (INI)",
+      "sourceUrl": "https://iiserbpr.ac.in",
+      "sourceOrganization": "IISER Berhampur",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "approvals": [
+    {
+      "body": "UGC / Statutory Regulatory Body",
+      "status": "Institute of National Importance",
+      "sourceUrl": "https://iiserbpr.ac.in",
+      "sourceOrganization": "IISER Berhampur",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "accreditations": [],
+  "categorySlugs": [
+    "bsc",
+    "general-degree"
+  ],
+  "courses": [
+    {
+      "courseSlug": "bsc",
+      "courseName": "BS-MS Dual Degree",
+      "degree": "BS-MS Dual Degree",
+      "stream": "Science",
+      "categorySlugs": [
+        "bsc",
+        "general-degree"
+      ],
+      "durationYears": 4,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "Admission as per IISER Berhampur and statutory entrance guidelines (IISER Aptitude Test (IAT)).",
+        "sourceUrl": "https://iiserbpr.ac.in",
+        "sourceOrganization": "IISER Berhampur",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "IISER Aptitude Test (IAT)"
+      ]
+    },
+    {
+      "courseSlug": "general-degree",
+      "courseName": "Ph.D",
+      "degree": "Ph.D",
+      "stream": "Arts, Science & Commerce",
+      "categorySlugs": [
+        "general-degree"
+      ],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "Admission as per IISER Berhampur and statutory entrance guidelines (IISER Aptitude Test (IAT)).",
+        "sourceUrl": "https://iiserbpr.ac.in",
+        "sourceOrganization": "IISER Berhampur",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "IISER Aptitude Test (IAT)"
+      ]
+    }
+  ],
+  "facilities": {
+    "value": null,
+    "sourceUrl": null,
+    "sourceOrganization": null,
+    "sourceType": null,
+    "verifiedAt": null,
+    "academicYear": null,
+    "verificationStatus": "unverified"
+  },
+  "admission": {
+    "admissionAuthority": {
+      "value": "IISER Aptitude Test (IAT)",
+      "sourceUrl": "https://iiserbpr.ac.in",
+      "sourceOrganization": "IISER Berhampur",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "verificationStatus": "verified"
+    },
+    "acceptedExams": {
+      "value": [
+        "IISER Aptitude Test (IAT)"
+      ],
+      "sourceUrl": "https://iiserbpr.ac.in",
+      "sourceOrganization": "IISER Berhampur",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "verificationStatus": "verified"
+    },
+    "applicationWindow": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "selectionProcess": {
+      "value": "Merit and entrance counseling via IISER Aptitude Test (IAT).",
+      "sourceUrl": "https://iiserbpr.ac.in",
+      "sourceOrganization": "IISER Berhampur",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "verificationStatus": "verified"
+    },
+    "officialAdmissionUrl": "https://iiserbpr.ac.in"
+  },
+  "fees": {
+    "currency": "INR",
+    "tuitionRangeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "hostelFeeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "feeNotes": "Check iiserbpr.ac.in for current 2026-27 tuition, hostel, and scholarship circulars."
+  },
+  "placements": {
+    "medianSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "highestSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "placementRatePercent": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "reportingNote": "Official placement statistics will be updated directly from audited NIRF or placement cell reports."
+  },
+  "rankings": [],
+  "sourceRecords": [
+    {
+      "sourceId": "official-college",
+      "sourceName": "IISER Berhampur Official Website",
+      "sourceOrganization": "Indian Institute of Science Education and Research (IISER) Berhampur",
+      "sourceType": "official_college",
+      "sourceUrl": "https://iiserbpr.ac.in",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "fieldsCovered": [
+        "identity",
+        "address",
+        "courses",
+        "admissions"
+      ]
+    }
+  ],
+  "dataStatus": "published",
+  "lastVerified": "2026-12-14",
+  "lastSubstantiveUpdate": "2026-12-14",
+  "published": true,
+  "indexable": true
+}

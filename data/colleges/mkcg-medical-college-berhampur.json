@@ -57,14 +57,18 @@
       "verificationStatus": "verified"
     }
   ],
-  "categorySlugs": ["medical"],
+  "categorySlugs": [
+    "medical"
+  ],
   "courses": [
     {
       "courseSlug": "mbbs",
       "courseName": "Bachelor of Medicine and Bachelor of Surgery (MBBS)",
       "degree": "MBBS",
       "stream": "Medical & Health Sciences",
-      "categorySlugs": ["medical"],
+      "categorySlugs": [
+        "medical"
+      ],
       "durationYears": 5.5,
       "mode": "Full-time",
       "intake": {
@@ -85,13 +89,35 @@
         "academicYear": "2025-26",
         "verificationStatus": "verified"
       },
-      "annualFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-      "totalFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-      "admissionExams": ["NEET-UG"]
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "NEET-UG"
+      ]
     }
   ],
   "facilities": {
-    "value": ["Teaching Hospital", "Medical Library", "Student Hostels"],
+    "value": [
+      "Teaching Hospital",
+      "Medical Library",
+      "Student Hostels"
+    ],
     "sourceUrl": "https://www.mkcgmch.org",
     "sourceOrganization": "MKCG Medical College, Berhampur",
     "sourceType": "official_college",
@@ -110,7 +136,10 @@
       "verificationStatus": "verified"
     },
     "acceptedExams": {
-      "value": ["NEET-UG", "NEET-PG"],
+      "value": [
+        "NEET-UG",
+        "NEET-PG"
+      ],
       "sourceUrl": "https://www.mkcgmch.org",
       "sourceOrganization": "MKCG Medical College, Berhampur",
       "sourceType": "official_college",
@@ -118,7 +147,15 @@
       "academicYear": "2025-26",
       "verificationStatus": "verified"
     },
-    "applicationWindow": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "applicationWindow": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
     "selectionProcess": {
       "value": "NEET-UG merit counseling through OJEE and MCC.",
       "sourceUrl": "https://ojee.nic.in",
@@ -132,14 +169,54 @@
   },
   "fees": {
     "currency": "INR",
-    "tuitionRangeAnnual": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-    "hostelFeeAnnual": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "tuitionRangeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "hostelFeeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
     "feeNotes": "Check official DMET Odisha / OJEE circulars for annual government MBBS tuition fees."
   },
   "placements": {
-    "medianSalaryInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-    "highestSalaryInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-    "placementRatePercent": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "medianSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "highestSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "placementRatePercent": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
     "reportingNote": "Medical graduates complete compulsory internship and postgraduate clinical training."
   },
   "rankings": [],
@@ -152,7 +229,12 @@
       "sourceUrl": "https://www.mkcgmch.org",
       "verifiedAt": "2026-12-14",
       "academicYear": "2025-26",
-      "fieldsCovered": ["identity", "address", "accreditations", "courses"]
+      "fieldsCovered": [
+        "identity",
+        "address",
+        "accreditations",
+        "courses"
+      ]
     }
   ],
   "dataStatus": "published",

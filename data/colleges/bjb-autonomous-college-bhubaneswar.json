@@ -57,17 +57,34 @@
       "verificationStatus": "verified"
     }
   ],
-  "categorySlugs": ["general-degree", "bsc", "bba", "bca", "mba"],
+  "categorySlugs": [
+    "general-degree",
+    "bsc",
+    "bba",
+    "bca",
+    "mba",
+    "autonomous"
+  ],
   "courses": [
     {
       "courseSlug": "general-degree",
       "courseName": "BA / BCom Honours & General Degree (+3)",
       "degree": "BA / BCom",
       "stream": "Arts, Science & Commerce",
-      "categorySlugs": ["general-degree"],
+      "categorySlugs": [
+        "general-degree"
+      ],
       "durationYears": 3,
       "mode": "Full-time",
-      "intake": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
       "eligibility": {
         "value": "10+2 pass; centralized admission through SAMS Odisha (+3) merit list",
         "sourceUrl": "https://www.samsodisha.gov.in",
@@ -77,19 +94,48 @@
         "academicYear": "2025-26",
         "verificationStatus": "verified"
       },
-      "annualFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-      "totalFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-      "admissionExams": ["SAMS Odisha (+3) Merit"]
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "SAMS Odisha (+3) Merit"
+      ]
     },
     {
       "courseSlug": "bsc",
       "courseName": "Bachelor of Science (BSc Honours)",
       "degree": "BSc",
       "stream": "Science",
-      "categorySlugs": ["bsc", "general-degree"],
+      "categorySlugs": [
+        "bsc",
+        "general-degree"
+      ],
       "durationYears": 3,
       "mode": "Full-time",
-      "intake": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
       "eligibility": {
         "value": "10+2 Science; admission through SAMS Odisha (+3) merit selection",
         "sourceUrl": "https://www.samsodisha.gov.in",
@@ -99,19 +145,47 @@
         "academicYear": "2025-26",
         "verificationStatus": "verified"
       },
-      "annualFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-      "totalFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-      "admissionExams": ["SAMS Odisha (+3) Merit"]
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "SAMS Odisha (+3) Merit"
+      ]
     },
     {
       "courseSlug": "bba",
       "courseName": "Bachelor of Business Administration (BBA)",
       "degree": "BBA",
       "stream": "Management",
-      "categorySlugs": ["bba"],
+      "categorySlugs": [
+        "bba"
+      ],
       "durationYears": 3,
       "mode": "Full-time",
-      "intake": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
       "eligibility": {
         "value": "10+2 pass; self-financing admission as per college / SAMS notifications",
         "sourceUrl": "https://bjbcollege.in",
@@ -121,19 +195,46 @@
         "academicYear": "2025-26",
         "verificationStatus": "verified"
       },
-      "annualFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-      "totalFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verificationStatus": "unverified", "academicYear": null },
-      "admissionExams": ["SAMS Odisha Merit"]
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verificationStatus": "unverified",
+        "academicYear": null
+      },
+      "admissionExams": [
+        "SAMS Odisha Merit"
+      ]
     },
     {
       "courseSlug": "bca",
       "courseName": "Bachelor of Computer Applications (BCA)",
       "degree": "BCA",
       "stream": "Computer Applications",
-      "categorySlugs": ["bca"],
+      "categorySlugs": [
+        "bca"
+      ],
       "durationYears": 3,
       "mode": "Full-time",
-      "intake": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
       "eligibility": {
         "value": "10+2 pass with Mathematics/IT/Science per college self-financing norms",
         "sourceUrl": "https://bjbcollege.in",
@@ -143,13 +244,35 @@
         "academicYear": "2025-26",
         "verificationStatus": "verified"
       },
-      "annualFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-      "totalFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-      "admissionExams": ["SAMS Odisha Merit"]
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "SAMS Odisha Merit"
+      ]
     }
   ],
   "facilities": {
-    "value": ["College Library", "Science Laboratories", "Hostel Accommodation"],
+    "value": [
+      "College Library",
+      "Science Laboratories",
+      "Hostel Accommodation"
+    ],
     "sourceUrl": "https://bjbcollege.in",
     "sourceOrganization": "BJB Autonomous College",
     "sourceType": "official_college",
@@ -168,7 +291,10 @@
       "verificationStatus": "verified"
     },
     "acceptedExams": {
-      "value": ["SAMS Odisha (+3) Merit", "CPET Odisha"],
+      "value": [
+        "SAMS Odisha (+3) Merit",
+        "CPET Odisha"
+      ],
       "sourceUrl": "https://www.samsodisha.gov.in",
       "sourceOrganization": "SAMS Odisha",
       "sourceType": "state_authority",
@@ -176,7 +302,15 @@
       "academicYear": "2025-26",
       "verificationStatus": "verified"
     },
-    "applicationWindow": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "applicationWindow": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
     "selectionProcess": {
       "value": "Merit-based selection via SAMS Odisha e-admission portal.",
       "sourceUrl": "https://www.samsodisha.gov.in",
@@ -190,14 +324,54 @@
   },
   "fees": {
     "currency": "INR",
-    "tuitionRangeAnnual": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-    "hostelFeeAnnual": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "tuitionRangeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "hostelFeeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
     "feeNotes": "Government regular +3 fees and self-financing program fees are published annually via SAMS and bjbcollege.in."
   },
   "placements": {
-    "medianSalaryInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-    "highestSalaryInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
-    "placementRatePercent": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "medianSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "highestSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "placementRatePercent": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
     "reportingNote": "No verified placement disclosure available; students should consult the college placement cell directly."
   },
   "rankings": [],
@@ -210,7 +384,12 @@
       "sourceUrl": "https://bjbcollege.in",
       "verifiedAt": "2026-12-14",
       "academicYear": "2025-26",
-      "fieldsCovered": ["identity", "address", "accreditations", "courses"]
+      "fieldsCovered": [
+        "identity",
+        "address",
+        "accreditations",
+        "courses"
+      ]
     },
     {
       "sourceId": "sams-odisha",
@@ -220,7 +399,9 @@
       "sourceUrl": "https://www.samsodisha.gov.in",
       "verifiedAt": "2026-12-14",
       "academicYear": "2025-26",
-      "fieldsCovered": ["admissions"]
+      "fieldsCovered": [
+        "admissions"
+      ]
     }
   ],
   "dataStatus": "published",

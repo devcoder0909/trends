@@ -33,8 +33,9 @@ const pathname = `/colleges/${state.slug}/${city.slug}/`;
 const canonical = buildCanonicalUrl(pathname, siteBase);
 
 const seo = createSeoMetadata({
-  title: `Colleges in ${city.name}, ${state.name}`,
-  description: `Explore ${cityColleges.length} verified colleges and universities in ${city.name}, ${state.name} with courses, approvals, and official institution websites.`,
+  title: `Top Colleges in ${city.name}, ${state.name} 2026`,
+  fallbackTitle: `Colleges in ${city.name} 2026`,
+  description: `Explore ${cityColleges.length} verified colleges and universities in ${city.name}, ${state.name} for 2026 with courses, NAAC grades, and official websites.`,
   pathname,
   siteUrl: Astro.site,
 });

@@ -1,0 +1,228 @@
+{
+  "id": "od-baripada-prm-baripada",
+  "aisheCode": null,
+  "slug": "prm-baripada",
+  "name": "Pt. Raghunath Murmu Medical College and Hospital, Baripada",
+  "shortName": "PRM Medical Baripada",
+  "establishedYear": 2017,
+  "description": "Pt. Raghunath Murmu Medical College and Hospital, Baripada (PRM Medical Baripada) is a government state government college located in Baripada, Mayurbhanj district, Odisha. It offers MBBS with admissions through NEET UG (OJEE / MCC). Established 2017; 125 MBBS seats.",
+  "highlights": [
+    "Established 2017; 125 MBBS seats.",
+    "Key Programs: MBBS",
+    "Accepted Entrance / Counseling: NEET UG (OJEE / MCC)"
+  ],
+  "state": "odisha",
+  "stateName": "Odisha",
+  "city": "baripada",
+  "cityName": "Baripada",
+  "district": "Mayurbhanj",
+  "address": "Baripada, Mayurbhanj, Odisha",
+  "pincode": null,
+  "institutionType": "State Government College",
+  "ownership": "Government",
+  "officialWebsite": "https://prmmch.nic.in",
+  "officialWebsiteUnavailableReason": null,
+  "affiliation": [
+    {
+      "universityName": "State Govt Medical College",
+      "affiliationType": "State Government College",
+      "sourceUrl": "https://prmmch.nic.in",
+      "sourceOrganization": "PRM Medical Baripada",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "approvals": [
+    {
+      "body": "National Medical Commission (NMC)",
+      "status": "State Govt Medical College",
+      "sourceUrl": "https://prmmch.nic.in",
+      "sourceOrganization": "PRM Medical Baripada",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "accreditations": [],
+  "categorySlugs": [
+    "medical"
+  ],
+  "courses": [
+    {
+      "courseSlug": "mbbs",
+      "courseName": "MBBS",
+      "degree": "MBBS",
+      "stream": "Medical & Health Sciences",
+      "categorySlugs": [
+        "medical"
+      ],
+      "durationYears": 5.5,
+      "mode": "Full-time",
+      "intake": {
+        "value": 125,
+        "sourceUrl": "https://prmmch.nic.in",
+        "sourceOrganization": "PRM Medical Baripada",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "eligibility": {
+        "value": "Admission as per PRM Medical Baripada and statutory entrance guidelines (NEET UG (OJEE / MCC)).",
+        "sourceUrl": "https://prmmch.nic.in",
+        "sourceOrganization": "PRM Medical Baripada",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "NEET UG (OJEE / MCC)"
+      ]
+    }
+  ],
+  "facilities": {
+    "value": null,
+    "sourceUrl": null,
+    "sourceOrganization": null,
+    "sourceType": null,
+    "verifiedAt": null,
+    "academicYear": null,
+    "verificationStatus": "unverified"
+  },
+  "admission": {
+    "admissionAuthority": {
+      "value": "NEET UG (OJEE / MCC)",
+      "sourceUrl": "https://prmmch.nic.in",
+      "sourceOrganization": "PRM Medical Baripada",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "verificationStatus": "verified"
+    },
+    "acceptedExams": {
+      "value": [
+        "NEET UG (OJEE / MCC)"
+      ],
+      "sourceUrl": "https://prmmch.nic.in",
+      "sourceOrganization": "PRM Medical Baripada",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "verificationStatus": "verified"
+    },
+    "applicationWindow": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "selectionProcess": {
+      "value": "Merit and entrance counseling via NEET UG (OJEE / MCC).",
+      "sourceUrl": "https://prmmch.nic.in",
+      "sourceOrganization": "PRM Medical Baripada",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "verificationStatus": "verified"
+    },
+    "officialAdmissionUrl": "https://prmmch.nic.in"
+  },
+  "fees": {
+    "currency": "INR",
+    "tuitionRangeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "hostelFeeAnnual": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "feeNotes": "Check prmmch.nic.in for current 2026-27 tuition, hostel, and scholarship circulars."
+  },
+  "placements": {
+    "medianSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "highestSalaryInr": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "placementRatePercent": {
+      "value": null,
+      "sourceUrl": null,
+      "sourceOrganization": null,
+      "sourceType": null,
+      "verifiedAt": null,
+      "academicYear": null,
+      "verificationStatus": "unverified"
+    },
+    "reportingNote": "Official placement statistics will be updated directly from audited NIRF or placement cell reports."
+  },
+  "rankings": [],
+  "sourceRecords": [
+    {
+      "sourceId": "official-college",
+      "sourceName": "PRM Medical Baripada Official Website",
+      "sourceOrganization": "Pt. Raghunath Murmu Medical College and Hospital, Baripada",
+      "sourceType": "official_college",
+      "sourceUrl": "https://prmmch.nic.in",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2026-27",
+      "fieldsCovered": [
+        "identity",
+        "address",
+        "courses",
+        "admissions"
+      ]
+    }
+  ],
+  "dataStatus": "published",
+  "lastVerified": "2026-12-14",
+  "lastSubstantiveUpdate": "2026-12-14",
+  "published": true,
+  "indexable": true
+}

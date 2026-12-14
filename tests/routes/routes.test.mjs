@@ -64,12 +64,35 @@ test('all required initial routes exist in dist/ and internal links resolve', as
   assert.equal((await fs.stat(path.join(distDir, '_headers'))).isFile(), true);
 
   const searchIndex = JSON.parse(await fs.readFile(path.join(distDir, 'search-index.json'), 'utf8'));
-  assert.equal(searchIndex.length, 25, 'Search index must contain all 25 published colleges');
+  assert.equal(searchIndex.length, 62, 'Search index must contain all 62 published colleges');
   assert.equal(
     searchIndex.some((c) => c.slug === 'christ-college-cuttack'),
     false,
     'Unpublished college must not appear in search-index.json',
   );
+
+  // Verify all 58 institutions from data/imports/odisha-college-list.json have built college pages + SVG summary cards
+  const listData = JSON.parse(await fs.readFile(path.resolve('data/imports/odisha-college-list.json'), 'utf8'));
+  const aliases = {
+    'soa-university': 'soa-university-bhubaneswar',
+    'xim-university': 'xim-university-bhubaneswar',
+    'utkal-university': 'utkal-university-bhubaneswar',
+    'vssut-burla': 'vssut-burla-sambalpur',
+    'pmec-berhampur': 'parala-maharaja-engineering-college-berhampur',
+    'silicon-university': 'silicon-university-bhubaneswar',
+    'driems-university': 'driems-university-cuttack',
+    'scb-medical-cuttack': 'scb-medical-college-cuttack',
+    'mkcg-berhampur': 'mkcg-medical-college-berhampur',
+    'vimsar-burla': 'vimsar-burla-sambalpur',
+    'ravenshaw-university': 'ravenshaw-university-cuttack',
+    'gangadhar-meher-university': 'gangadhar-meher-university-sambalpur',
+    'bjb-autonomous': 'bjb-autonomous-college-bhubaneswar',
+  };
+  for (const item of listData.colleges) {
+    const slug = aliases[item.id] || item.id;
+    assert.equal((await fs.stat(path.join(distDir, 'college', slug, 'index.html'))).isFile(), true, `Missing page for ${slug}`);
+    assert.equal((await fs.stat(path.join(distDir, 'badges', `${slug}.svg`))).isFile(), true, `Missing SVG card for ${slug}`);
+  }
 
   // Verify internal links on every generated HTML page resolve to a real file in dist/
   const walk = async (dir) => {

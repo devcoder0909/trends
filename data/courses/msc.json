@@ -1,0 +1,15 @@
+{
+  "slug": "msc",
+  "name": "Master of Science (MSc / Integrated MSc)",
+  "shortName": "MSc",
+  "level": "Postgraduate",
+  "stream": "Science",
+  "categorySlug": "bsc",
+  "typicalDurationYears": 2,
+  "overview": "Two-year postgraduate and five-year integrated Master of Science programs in Physics, Chemistry, Mathematics, Life Sciences, and Computer Science.",
+  "typicalEligibility": "BSc in relevant discipline (or 10+2 Science for 5-year Integrated MSc via NEST/IAT/JAM/CPET).",
+  "commonEntranceExams": ["CPET Odisha", "JAM", "NEST", "IISER Aptitude Test"],
+  "careerPathways": ["Scientific Research & PhD", "Analytics & R&D", "Higher Education Teaching", "Technical Civil Services"],
+  "published": true,
+  "lastUpdated": "2026-12-14"
+}

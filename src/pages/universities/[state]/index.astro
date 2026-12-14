@@ -41,8 +41,9 @@ const pathname = `/universities/${state.slug}/`;
 const canonical = buildCanonicalUrl(pathname, siteBase);
 
 const seo = createSeoMetadata({
-  title: `Universities in ${state.name}: State, Deemed & Private`,
-  description: `Compare ${universities.length} verified universities and INIs in ${state.name}, including state public, deemed-to-be, and UGC-recognized private universities.`,
+  title: `Universities in ${state.name} 2026: State, Deemed & Private`,
+  fallbackTitle: `Universities in ${state.name} 2026`,
+  description: `Compare ${universities.length} verified universities and INIs in ${state.name} for 2026, including state public, deemed-to-be, and private universities.`,
   pathname,
   siteUrl: Astro.site,
 });

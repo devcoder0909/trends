@@ -15,17 +15,27 @@ async function walkHtml(dir) {
   return files;
 }
 
+function decodeEntities(str) {
+  if (!str) return null;
+  return str
+    .replace(/&amp;/g, '&')
+    .replace(/&#39;/g, "'")
+    .replace(/&quot;/g, '"')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>');
+}
+
 function extractMetaContent(html, attrName, attrValue) {
   const doubleQuoted = new RegExp(`<meta\\s+[^>]*${attrName}="${attrValue}"[^>]*content="([^"]*)"`, 'i');
   const singleQuoted = new RegExp(`<meta\\s+[^>]*${attrName}='${attrValue}'[^>]*content='([^']*)'`, 'i');
   const reverseDouble = new RegExp(`<meta\\s+[^>]*content="([^"]*)"[^>]*${attrName}="${attrValue}"`, 'i');
   const m = html.match(doubleQuoted) || html.match(singleQuoted) || html.match(reverseDouble);
-  return m ? m[1].trim() : null;
+  return m ? decodeEntities(m[1].trim()) : null;
 }
 
 function extractTag(html, regex) {
   const m = html.match(regex);
-  return m ? m[1].trim() : null;
+  return m ? decodeEntities(m[1].trim()) : null;
 }
 
 async function main() {
