@@ -62,7 +62,6 @@
     "general-degree",
     "bsc",
     "bba",
-    "bca",
     "mba",
     "autonomous"
   ],
@@ -213,56 +212,6 @@
         "sourceType": null,
         "verificationStatus": "unverified",
         "academicYear": null
-      },
-      "admissionExams": [
-        "SAMS Odisha Merit"
-      ]
-    },
-    {
-      "courseSlug": "bca",
-      "courseName": "Bachelor of Computer Applications (BCA)",
-      "degree": "BCA",
-      "stream": "Computer Applications",
-      "categorySlugs": [
-        "bca"
-      ],
-      "durationYears": 3,
-      "mode": "Full-time",
-      "intake": {
-        "value": null,
-        "sourceUrl": null,
-        "sourceOrganization": null,
-        "sourceType": null,
-        "verifiedAt": null,
-        "academicYear": null,
-        "verificationStatus": "unverified"
-      },
-      "eligibility": {
-        "value": "10+2 pass with Mathematics/IT/Science per college self-financing norms",
-        "sourceUrl": "https://bjbcollege.in",
-        "sourceOrganization": "BJB Autonomous College",
-        "sourceType": "official_college",
-        "verifiedAt": "2026-12-14",
-        "academicYear": "2025-26",
-        "verificationStatus": "verified"
-      },
-      "annualFeeInr": {
-        "value": null,
-        "sourceUrl": null,
-        "sourceOrganization": null,
-        "sourceType": null,
-        "verifiedAt": null,
-        "academicYear": null,
-        "verificationStatus": "unverified"
-      },
-      "totalFeeInr": {
-        "value": null,
-        "sourceUrl": null,
-        "sourceOrganization": null,
-        "sourceType": null,
-        "verifiedAt": null,
-        "academicYear": null,
-        "verificationStatus": "unverified"
       },
       "admissionExams": [
         "SAMS Odisha Merit"
