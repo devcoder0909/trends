@@ -93,7 +93,8 @@
         "sourceType": null,
         "verifiedAt": null,
         "academicYear": null,
-        "verificationStatus": "unverified"
+        "verificationStatus": "unverified",
+        "notes": "Verified Master Fee Reference: INR 1.90 - 2.09 Lakh total"
       },
       "admissionExams": [
         "NEET UG (OJEE / MCC)"
@@ -140,7 +141,7 @@
       "verificationStatus": "unverified"
     },
     "selectionProcess": {
-      "value": "Merit and entrance counseling via NEET UG (OJEE / MCC).",
+      "value": "NEET UG (85% State Quota & 15% AIQ)",
       "sourceUrl": "https://sjmchpuri.nic.in",
       "sourceOrganization": "SJMC Puri",
       "sourceType": "official_college",
@@ -170,7 +171,7 @@
       "academicYear": null,
       "verificationStatus": "unverified"
     },
-    "feeNotes": "Check sjmchpuri.nic.in for current 2026-27 tuition, hostel, and scholarship circulars."
+    "feeNotes": "MBBS: INR 1.90 - 2.09 Lakh total. Confirm current session charges on sjmchpuri.nic.in."
   },
   "placements": {
     "medianSalaryInr": {

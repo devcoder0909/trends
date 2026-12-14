@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { FLAGSHIP_SLUGS, getCollegeBySlug } from '@/lib/data/colleges';
+import { FLAGSHIP_SLUGS, getCollegeBySlug, getMasterCollegeBySlug } from '@/lib/data/colleges';
 import { getCollegeSubPageMetadata } from '@/lib/seo/college-meta';
 import { buildCanonical } from '@/lib/seo/meta';
 import { getSeoYear } from '@/lib/seo/year';
@@ -32,13 +32,32 @@ export default async function CollegeCutoffPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const college = await getCollegeBySlug(slug);
+  const [college, master] = await Promise.all([getCollegeBySlug(slug), getMasterCollegeBySlug(slug)]);
   if (!college) notFound();
 
   const { admissionYear } = getSeoYear();
   const focusName = college.shortName || college.name;
   const exams = college.admission.acceptedExams.value ?? [];
   const canonical = buildCanonical(`/colleges/${college.slug}/cutoff/`);
+
+  const isMedical =
+    college.categorySlugs.includes('medical') || exams.some((exam) => /neet/i.test(exam));
+  const isOjeeRelevant =
+    college.categorySlugs.some((cat) => ['engineering', 'btech', 'mba', 'mca', 'pharmacy'].includes(cat)) ||
+    exams.some((exam) => /ojee|jee/i.test(exam));
+  const isSamsRelevant = exams.some((exam) => /sams|cpet/i.test(exam));
+
+  const toolLinks: Array<{ label: string; href: string }> = [
+    ...(isOjeeRelevant
+      ? [{ label: 'OJEE Rank & College Predictor', href: '/tools/ojee-rank-college-predictor/' }]
+      : []),
+    ...(isMedical
+      ? [{ label: 'Odisha NEET 85% State Quota & AIQ Cutoff Checker', href: '/tools/odisha-neet-85-quota-cutoff-checker/' }]
+      : []),
+    ...(isSamsRelevant
+      ? [{ label: 'SAMS Odisha +3 Cutoff Checker', href: '/tools/sams-odisha-plus-3-cutoff-checker/' }]
+      : []),
+  ];
 
   const faqs = [
     {
@@ -66,6 +85,27 @@ export default async function CollegeCutoffPage({
     >
       <JsonLd schemas={schemas} />
 
+      <section aria-label="Cutoff and intake summary" className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
+          <div className="text-xs font-semibold uppercase tracking-wide text-slate-500">Cutoff Snapshot</div>
+          <div className="mt-2 text-sm font-bold text-slate-900">
+            {master?.cutoffSnapshot ?? 'Refer to official counseling releases'}
+          </div>
+        </div>
+        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
+          <div className="text-xs font-semibold uppercase tracking-wide text-slate-500">Seat Intake Snapshot</div>
+          <div className="mt-2 text-sm font-bold text-slate-900">
+            {master?.seatIntakeSnapshot ?? 'Refer to official counseling releases'}
+          </div>
+        </div>
+        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
+          <div className="text-xs font-semibold uppercase tracking-wide text-slate-500">Admission Channel</div>
+          <div className="mt-2 text-sm font-bold text-slate-900">
+            {master?.admissionChannel ?? 'Refer to official counseling releases'}
+          </div>
+        </div>
+      </section>
+
       <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-xs space-y-3">
         <h2 className="text-lg font-bold text-slate-900">Admission &amp; Cutoff Pathways ({admissionYear})</h2>
         <p className="text-sm text-slate-700">
@@ -82,6 +122,26 @@ export default async function CollegeCutoffPage({
           institutional counseling releases for exact {admissionYear} round-wise ranks.
         </p>
       </section>
+
+      {toolLinks.length > 0 && (
+        <section className="rounded-xl border border-blue-200 bg-blue-50/70 p-5">
+          <h2 className="text-base font-bold text-slate-900">Check Counseling Eligibility &amp; Rank Tools</h2>
+          <p className="mt-1 text-sm text-slate-700">
+            Explore quota-wise counseling trends and college predictors relevant to {focusName}.
+          </p>
+          <div className="mt-3 flex flex-wrap gap-3">
+            {toolLinks.map((tool) => (
+              <Link
+                key={tool.href}
+                href={tool.href}
+                className="inline-flex items-center rounded-lg bg-blue-700 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-800"
+              >
+                {tool.label} &rarr;
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       <div className="flex flex-wrap gap-3 text-sm font-semibold">
         <Link href={`/colleges/${college.slug}/courses/`} className="text-blue-700 hover:underline">

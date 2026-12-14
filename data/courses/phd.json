@@ -1,0 +1,15 @@
+{
+  "slug": "phd",
+  "name": "Doctor of Philosophy (Ph.D)",
+  "shortName": "Ph.D",
+  "level": "Postgraduate",
+  "stream": "Research & Doctoral Studies",
+  "categorySlug": "general-degree",
+  "typicalDurationYears": 5,
+  "overview": "Full-time and part-time doctoral research degrees across engineering, sciences, management, humanities, and law.",
+  "typicalEligibility": "Master's degree (or qualifying M.Tech/B.Tech per UGC/Institute norms) with GATE/NET/JRF or institutional research test.",
+  "commonEntranceExams": ["GATE", "UGC-NET", "University Research Entrance"],
+  "careerPathways": ["Academic Faculty", "Industrial R&D", "Postdoctoral Research"],
+  "published": true,
+  "lastUpdated": "2026-12-14"
+}

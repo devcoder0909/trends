@@ -48,7 +48,9 @@
   "categorySlugs": [
     "bsc",
     "general-degree",
-    "engineering"
+    "engineering",
+    "btech",
+    "agriculture"
   ],
   "courses": [
     {
@@ -58,7 +60,8 @@
       "stream": "Science",
       "categorySlugs": [
         "bsc",
-        "general-degree"
+        "general-degree",
+        "agriculture"
       ],
       "durationYears": 3,
       "mode": "Full-time",
@@ -109,7 +112,8 @@
       "degree": "B.V.Sc & AH",
       "stream": "Arts, Science & Commerce",
       "categorySlugs": [
-        "general-degree"
+        "general-degree",
+        "agriculture"
       ],
       "durationYears": 3,
       "mode": "Full-time",
@@ -161,7 +165,8 @@
       "stream": "Engineering & Technology",
       "categorySlugs": [
         "engineering",
-        "btech"
+        "btech",
+        "agriculture"
       ],
       "durationYears": 4,
       "mode": "Full-time",
@@ -178,6 +183,57 @@
         "value": "Admission as per OUAT Bhubaneswar and statutory entrance guidelines (OUAT Entrance Exam, ICAR AIEEA).",
         "sourceUrl": "https://ouat.ac.in",
         "sourceOrganization": "OUAT Bhubaneswar",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "OUAT Entrance Exam",
+        "ICAR AIEEA"
+      ]
+    },
+    {
+      "courseSlug": "agriculture",
+      "courseName": "B.Sc Forestry",
+      "degree": "B.Sc Forestry",
+      "stream": "Agriculture & Allied Sciences",
+      "categorySlugs": [
+        "agriculture"
+      ],
+      "durationYears": 4,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "B.Sc Forestry admission via OUAT Entrance Exam, ICAR AIEEA; check detailed qualifying criteria on official portal.",
+        "sourceUrl": "https://ouat.ac.in",
+        "sourceOrganization": "Official Institutional & Counselling Summary",
         "sourceType": "official_college",
         "verifiedAt": "2026-12-14",
         "academicYear": "2026-27",
@@ -248,7 +304,7 @@
       "verificationStatus": "unverified"
     },
     "selectionProcess": {
-      "value": "Merit and entrance counseling via OUAT Entrance Exam, ICAR AIEEA.",
+      "value": "OUAT Entrance Exam, ICAR AIEEA",
       "sourceUrl": "https://ouat.ac.in",
       "sourceOrganization": "OUAT Bhubaneswar",
       "sourceType": "official_college",

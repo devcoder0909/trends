@@ -46,7 +46,8 @@
   ],
   "accreditations": [],
   "categorySlugs": [
-    "medical"
+    "medical",
+    "general-degree"
   ],
   "courses": [
     {
@@ -93,7 +94,8 @@
         "sourceType": null,
         "verifiedAt": null,
         "academicYear": null,
-        "verificationStatus": "unverified"
+        "verificationStatus": "unverified",
+        "notes": "Verified Master Fee Reference: INR 1.16 Crore"
       },
       "admissionExams": [
         "NEET UG (MCC Deemed)"
@@ -190,7 +192,7 @@
       "verificationStatus": "unverified"
     },
     "selectionProcess": {
-      "value": "Merit and entrance counseling via NEET UG (MCC Deemed).",
+      "value": "MCC Deemed University NEET UG / PG Counselling",
       "sourceUrl": "https://soa.ac.in",
       "sourceOrganization": "IMS & SUM Hospital",
       "sourceType": "official_college",
@@ -220,7 +222,7 @@
       "academicYear": null,
       "verificationStatus": "unverified"
     },
-    "feeNotes": "Check soa.ac.in for current 2026-27 tuition, hostel, and scholarship circulars."
+    "feeNotes": "MBBS: INR 1.16 Crore. Confirm current session charges on soa.ac.in."
   },
   "placements": {
     "medianSalaryInr": {

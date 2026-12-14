@@ -13,8 +13,45 @@ export interface FlagshipHighlights {
   placementSummary: string | null;
 }
 
+export interface MasterOfferedCourse {
+  course: string;
+  duration: string;
+  totalFeesInr: string | null;
+}
+
+export interface MasterPlacementsSummary {
+  average_package_lpa?: string;
+  median_package_lpa?: string;
+  highest_package_lpa?: string;
+  top_recruiters?: string[];
+  internship_stipend?: string;
+  service_bond?: string;
+}
+
+export interface MasterCollegeRecord {
+  id: string;
+  slug: string;
+  name: string;
+  shortName: string;
+  city: string;
+  district: string;
+  ownershipLabel: string;
+  institutionType: string;
+  streams: string[];
+  officialDomain: string;
+  entranceExams: string[];
+  admissionChannel: string | null;
+  offeredCourses: MasterOfferedCourse[];
+  placementsSummary: MasterPlacementsSummary | null;
+  cutoffSnapshot: string | null;
+  seatIntakeSnapshot: string | null;
+  highlights: string | null;
+  competitorGapAndOutrankAngle: string | null;
+}
+
 let cachedColleges: CollegeRecord[] | null = null;
 let cachedSeedHighlights: Map<string, string> | null = null;
+let cachedMasterMap: Map<string, MasterCollegeRecord> | null = null;
 
 const ALIASES: Record<string, string> = {
   'soa-university': 'soa-university-bhubaneswar',
@@ -51,6 +88,27 @@ export async function getSeedHighlightsMap(): Promise<Map<string, string>> {
   }
   cachedSeedHighlights = map;
   return map;
+}
+
+export async function getMasterCollegesMap(): Promise<Map<string, MasterCollegeRecord>> {
+  if (cachedMasterMap) return cachedMasterMap;
+  const map = new Map<string, MasterCollegeRecord>();
+  try {
+    const raw = await fs.readFile(path.join(DATA_ROOT, 'seo', 'master-colleges.json'), 'utf8');
+    const parsed = JSON.parse(raw) as { collegesBySlug: Record<string, MasterCollegeRecord> };
+    for (const [slug, rec] of Object.entries(parsed.collegesBySlug || {})) {
+      map.set(slug, rec);
+    }
+  } catch {
+    // fallback if file absent
+  }
+  cachedMasterMap = map;
+  return map;
+}
+
+export async function getMasterCollegeBySlug(slug: string): Promise<MasterCollegeRecord | undefined> {
+  const map = await getMasterCollegesMap();
+  return map.get(resolveCollegeSlug(slug));
 }
 
 export async function getPublishedColleges(): Promise<CollegeRecord[]> {
@@ -127,7 +185,11 @@ export function isFlagshipCollege(slug: string): boolean {
   return FLAGSHIP_SLUGS.has(slug);
 }
 
-export function extractCollegeDisplayStats(college: CollegeRecord, seedHighlight?: string): FlagshipHighlights {
+export function extractCollegeDisplayStats(
+  college: CollegeRecord,
+  seedHighlight?: string,
+  masterEntry?: MasterCollegeRecord,
+): FlagshipHighlights {
   const naac = college.accreditations.find((a) => a.body === 'NAAC')?.gradeOrStatus ?? null;
   const topNirf = college.rankings.find((r) => r.framework === 'NIRF');
   const nirfSummary = topNirf
@@ -141,19 +203,41 @@ export function extractCollegeDisplayStats(college: CollegeRecord, seedHighlight
   const feeMatch = text.match(/(?:fees?|tuition)[^.;]*(?:INR|₹)\s*[\d.,]+[^\s.;]*(?:\s*-\s*(?:INR|₹)?\s*[\d.,]+\w*)?[^.;]*/i);
   const placementMatch = text.match(/(?:average|median)\s+(?:MBA\s+|BCA\s+)?package[^.;]*(?:INR|₹)\s*[\d.,]+\s*LPA/i);
 
+  const masterFees = (masterEntry?.offeredCourses || [])
+    .filter((oc) => oc.totalFeesInr)
+    .slice(0, 2)
+    .map((oc) => `${oc.course}: ${oc.totalFeesInr}`)
+    .join(' · ');
+
+  let masterPlacement: string | null = null;
+  if (masterEntry?.placementsSummary) {
+    const ps = masterEntry.placementsSummary;
+    const parts = [
+      ps.average_package_lpa ? `Avg ${ps.average_package_lpa}` : null,
+      ps.median_package_lpa ? `Median ${ps.median_package_lpa}` : null,
+      ps.highest_package_lpa ? `Highest ${ps.highest_package_lpa}` : null,
+      ps.internship_stipend ? `Stipend ${ps.internship_stipend}` : null,
+    ].filter(Boolean);
+    if (parts.length > 0) masterPlacement = parts.join(' · ');
+  }
+
   return {
     nirfSummary,
     naacGrade: naac,
-    seatSummary: seatMatch ? seatMatch[1].trim() : null,
-    feeSummary: feeMatch ? feeMatch[0].trim() : null,
-    placementSummary: placementMatch ? placementMatch[0].trim() : null,
+    seatSummary: masterEntry?.seatIntakeSnapshot || (seatMatch ? seatMatch[1].trim() : null),
+    feeSummary: masterFees || (feeMatch ? feeMatch[0].trim() : null),
+    placementSummary: masterPlacement || (placementMatch ? placementMatch[0].trim() : null),
   };
 }
 
 export async function getCompactColleges() {
-  const [colleges, seedMap] = await Promise.all([getPublishedColleges(), getSeedHighlightsMap()]);
+  const [colleges, seedMap, masterMap] = await Promise.all([
+    getPublishedColleges(),
+    getSeedHighlightsMap(),
+    getMasterCollegesMap(),
+  ]);
   return colleges.map((c) => {
-    const stats = extractCollegeDisplayStats(c, seedMap.get(c.slug));
+    const stats = extractCollegeDisplayStats(c, seedMap.get(c.slug), masterMap.get(c.slug));
     return {
       slug: c.slug,
       name: c.name,

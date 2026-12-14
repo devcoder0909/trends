@@ -62,7 +62,9 @@
     "btech",
     "mba",
     "mca",
-    "bca"
+    "bca",
+    "bsc",
+    "general-degree"
   ],
   "courses": [
     {
@@ -110,7 +112,8 @@
         "sourceType": null,
         "verifiedAt": null,
         "academicYear": null,
-        "verificationStatus": "unverified"
+        "verificationStatus": "unverified",
+        "notes": "Verified Master Fee Reference: INR 7.0 - 11.6 Lakh"
       },
       "admissionExams": [
         "OJEE",
@@ -422,7 +425,7 @@
       "verificationStatus": "unverified"
     },
     "selectionProcess": {
-      "value": "Merit and entrance counseling via OJEE, JEE Main, CGET.",
+      "value": "OJEE / JEE Main / CGET",
       "sourceUrl": "https://cgu-odisha.ac.in",
       "sourceOrganization": "C.V. Raman Global Univ",
       "sourceType": "official_college",
@@ -452,7 +455,7 @@
       "academicYear": null,
       "verificationStatus": "unverified"
     },
-    "feeNotes": "Check cgu-odisha.ac.in for current 2026-27 tuition, hostel, and scholarship circulars."
+    "feeNotes": "B.Tech: INR 7.0 - 11.6 Lakh. Confirm current session charges on cgu-odisha.ac.in."
   },
   "placements": {
     "medianSalaryInr": {
@@ -482,7 +485,7 @@
       "academicYear": null,
       "verificationStatus": "unverified"
     },
-    "reportingNote": "Official placement statistics will be updated directly from audited NIRF or placement cell reports."
+    "reportingNote": "Avg: 4.5 - 6.5 LPA · Highest: 45 LPA (reported)."
   },
   "rankings": [
     {

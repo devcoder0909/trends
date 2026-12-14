@@ -1,0 +1,13 @@
+{
+  "slug": "paramedical",
+  "name": "Paramedical & Physiotherapy Colleges",
+  "shortLabel": "Paramedical & BPT",
+  "stream": "Allied Health Sciences",
+  "degreeLevel": "Undergraduate",
+  "routePattern": "state-only",
+  "enabledCitySlugs": [],
+  "overview": "Allied health and rehabilitation institutions offering BPT (Physiotherapy), BMLT, and Operation Theatre Technology programs.",
+  "typicalEntranceExams": ["AIIMS Paramedical", "Odisha Paramedical Admission", "SAAT"],
+  "published": true,
+  "lastUpdated": "2026-12-14"
+}

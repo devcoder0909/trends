@@ -7,6 +7,7 @@
   "establishedYear": 2009,
   "description": "Parala Maharaja Engineering College (PMEC), established in 2009 at Sitalapalli in Berhampur, Ganjam district, is a government engineering college in southern Odisha. Accredited with NAAC Grade B+ alongside NBA-accredited programs, it offers BTech, MTech, and PhD programs.",
   "highlights": [
+    "Premier government engineering college in southern Odisha; BTech fees ~INR 1.19L.",
     "State Government Engineering College established in 2009 in Berhampur",
     "Accredited with NAAC Grade B+ and NBA program accreditations",
     "Offers BTech and MTech engineering branches through OJEE counseling"
@@ -162,7 +163,9 @@
       },
       "admissionExams": [
         "GATE",
-        "OJEE PGAT"
+        "OJEE PGAT",
+        "OJEE",
+        "JEE Main"
       ]
     }
   ],
@@ -212,12 +215,12 @@
       "verificationStatus": "unverified"
     },
     "selectionProcess": {
-      "value": "State centralized OJEE counseling based on JEE Main or GATE/PGAT ranks.",
-      "sourceUrl": "https://ojee.nic.in",
-      "sourceOrganization": "OJEE Cell, Government of Odisha",
-      "sourceType": "state_authority",
+      "value": "OJEE, JEE Main",
+      "sourceUrl": "https://pmec.ac.in",
+      "sourceOrganization": "PMEC Berhampur",
+      "sourceType": "official_college",
       "verifiedAt": "2026-12-14",
-      "academicYear": "2025-26",
+      "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
     "officialAdmissionUrl": "https://pmec.ac.in"

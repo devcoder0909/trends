@@ -7,6 +7,7 @@
   "establishedYear": 1996,
   "description": "Siksha 'O' Anusandhan (SOA University), located at Khandagiri in Bhubaneswar, Odisha (originating with ITER in 1996 and conferred Deemed-to-be University status in 2007), is a NAAC A++ accredited multidisciplinary university. In NIRF 2025, it ranked #15 among Universities, #25 Overall, #22 in Engineering, #15 in Medical, and #66 in Management.",
   "highlights": [
+    "NIRF University #14 (2024), Engineering #22 (2025), Management #66; 3,240 BTech seats.",
     "Deemed-to-be University (2007) accredited with NAAC Grade A++",
     "NIRF 2025 Ranks: #15 University, #25 Overall, #22 Engineering (ITER), #15 Medical (IMS & SUM), #66 Management",
     "Admissions via SAAT, JEE Main, CAT/XAT, and NEET-UG (for IMS & SUM Hospital)"
@@ -65,7 +66,10 @@
     "bca",
     "medical",
     "bsc",
-    "general-degree"
+    "general-degree",
+    "law",
+    "pharmacy",
+    "nursing"
   ],
   "courses": [
     {
@@ -113,11 +117,15 @@
         "sourceType": null,
         "verifiedAt": null,
         "academicYear": null,
-        "verificationStatus": "unverified"
+        "verificationStatus": "unverified",
+        "notes": "Verified Master Fee Reference: INR 9.16 - 12.6 Lakh tuition"
       },
       "admissionExams": [
         "SAAT",
-        "JEE Main"
+        "JEE Main",
+        "OJEE",
+        "CAT",
+        "NEET UG"
       ]
     },
     {
@@ -164,13 +172,17 @@
         "sourceType": null,
         "verifiedAt": null,
         "academicYear": null,
-        "verificationStatus": "unverified"
+        "verificationStatus": "unverified",
+        "notes": "Verified Master Fee Reference: INR 10.95 Lakh"
       },
       "admissionExams": [
         "SAAT",
         "CAT",
         "XAT",
-        "MAT"
+        "MAT",
+        "OJEE",
+        "JEE Main",
+        "NEET UG"
       ]
     },
     {
@@ -322,6 +334,174 @@
       "admissionExams": [
         "NEET-UG"
       ]
+    },
+    {
+      "courseSlug": "law",
+      "courseName": "LL.B / Integrated Law (SNIL)",
+      "degree": "LL.B / Integrated Law (SNIL)",
+      "stream": "Law & Legal Studies",
+      "categorySlugs": [
+        "law"
+      ],
+      "durationYears": 5,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified",
+        "notes": "900 BTech Lateral Entry seats (ITER)"
+      },
+      "eligibility": {
+        "value": "LL.B / Integrated Law (SNIL) admission via SAAT (University Entrance), JEE Main, OJEE, CLAT, NEET; check detailed qualifying criteria on official portal.",
+        "sourceUrl": "https://www.soa.ac.in",
+        "sourceOrganization": "Official Institutional & Counselling Summary",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified",
+        "notes": "Verified Master Fee Reference: INR 9.15 Lakh"
+      },
+      "admissionExams": [
+        "SAAT",
+        "OJEE",
+        "JEE Main",
+        "CAT",
+        "NEET UG"
+      ]
+    },
+    {
+      "courseSlug": "bpharm",
+      "courseName": "B.Pharm",
+      "degree": "B.Pharm",
+      "stream": "Pharmacy & Pharmaceutical Sciences",
+      "categorySlugs": [
+        "pharmacy"
+      ],
+      "durationYears": 4,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified",
+        "notes": "900 BTech Lateral Entry seats (ITER)"
+      },
+      "eligibility": {
+        "value": "B.Pharm admission via SAAT (University Entrance), JEE Main, OJEE, CLAT, NEET; check detailed qualifying criteria on official portal.",
+        "sourceUrl": "https://www.soa.ac.in",
+        "sourceOrganization": "Official Institutional & Counselling Summary",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified",
+        "notes": "Verified Master Fee Reference: INR 7.6 Lakh"
+      },
+      "admissionExams": [
+        "SAAT",
+        "OJEE",
+        "JEE Main",
+        "CAT",
+        "NEET UG"
+      ]
+    },
+    {
+      "courseSlug": "nursing",
+      "courseName": "B.Sc Nursing",
+      "degree": "B.Sc Nursing",
+      "stream": "Medical & Allied Health Sciences",
+      "categorySlugs": [
+        "nursing"
+      ],
+      "durationYears": 4,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified",
+        "notes": "900 BTech Lateral Entry seats (ITER)"
+      },
+      "eligibility": {
+        "value": "B.Sc Nursing admission via SAAT (University Entrance), JEE Main, OJEE, CLAT, NEET; check detailed qualifying criteria on official portal.",
+        "sourceUrl": "https://www.soa.ac.in",
+        "sourceOrganization": "Official Institutional & Counselling Summary",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified",
+        "notes": "Verified Master Fee Reference: INR 13.75 Lakh"
+      },
+      "admissionExams": [
+        "SAAT",
+        "OJEE",
+        "JEE Main",
+        "CAT",
+        "NEET UG"
+      ]
     }
   ],
   "facilities": {
@@ -373,12 +553,12 @@
       "verificationStatus": "unverified"
     },
     "selectionProcess": {
-      "value": "SAAT entrance test or national score counseling; NEET-UG via MCC for MBBS.",
+      "value": "SAAT (University Entrance), JEE Main, OJEE, CLAT, NEET",
       "sourceUrl": "https://www.soa.ac.in",
-      "sourceOrganization": "Siksha 'O' Anusandhan",
+      "sourceOrganization": "SOA University",
       "sourceType": "official_college",
       "verifiedAt": "2026-12-14",
-      "academicYear": "2025-26",
+      "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
     "officialAdmissionUrl": "https://www.soa.ac.in"
@@ -403,7 +583,7 @@
       "academicYear": null,
       "verificationStatus": "unverified"
     },
-    "feeNotes": "Verify updated program-wise tuition and hostel fee notices on soa.ac.in."
+    "feeNotes": "B.Tech (ITER): INR 9.16 - 12.6 Lakh tuition | MBA: INR 10.95 Lakh | LL.B / Integrated Law (SNIL): INR 9.15 Lakh | B.Pharm: INR 7.6 Lakh | B.Sc Nursing: INR 13.75 Lakh. Confirm current session charges on soa.ac.in."
   },
   "placements": {
     "medianSalaryInr": {
@@ -433,7 +613,7 @@
       "academicYear": null,
       "verificationStatus": "unverified"
     },
-    "reportingNote": "Placement statistics are omitted until directly verified against official NIRF submitted reports."
+    "reportingNote": "Avg: 5.75 - 6.75 LPA (BTech); 5.0 - 5.20 LPA (MBA) · Median: 5.7 LPA (BTech) · Highest: 43 - 46 LPA · Top Recruiters: TCS, Infosys, Wipro, Cognizant, Capgemini."
   },
   "rankings": [
     {

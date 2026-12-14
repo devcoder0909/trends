@@ -1,0 +1,15 @@
+{
+  "slug": "ba",
+  "name": "Bachelor of Arts (BA Honours)",
+  "shortName": "BA",
+  "level": "Undergraduate",
+  "stream": "Arts & Humanities",
+  "categorySlug": "general-degree",
+  "typicalDurationYears": 3,
+  "overview": "Undergraduate humanities and social sciences degree covering Economics, Political Science, History, English, Sociology, and Odia.",
+  "typicalEligibility": "10+2 pass; centralized SAMS Odisha (+3) merit or university admission.",
+  "commonEntranceExams": ["SAMS Odisha (+3) Merit", "University Entrance"],
+  "careerPathways": ["Civil Services (UPSC / OPSC)", "Journalism", "Law (3-Year LLB)", "B.Ed / Teaching"],
+  "published": true,
+  "lastUpdated": "2026-12-14"
+}

@@ -49,7 +49,9 @@
     "bsc",
     "general-degree",
     "mba",
-    "mca"
+    "mca",
+    "engineering",
+    "btech"
   ],
   "courses": [
     {
@@ -308,6 +310,57 @@
         "CPET Odisha",
         "OJEE"
       ]
+    },
+    {
+      "courseSlug": "phd",
+      "courseName": "Ph.D",
+      "degree": "Ph.D",
+      "stream": "Research & Doctoral Studies",
+      "categorySlugs": [
+        "general-degree"
+      ],
+      "durationYears": 5,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "Ph.D admission via CPET Odisha, OJEE; check detailed qualifying criteria on official portal.",
+        "sourceUrl": "https://suniv.ac.in",
+        "sourceOrganization": "Official Institutional & Counselling Summary",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "CPET Odisha",
+        "OJEE"
+      ]
     }
   ],
   "facilities": {
@@ -351,7 +404,7 @@
       "verificationStatus": "unverified"
     },
     "selectionProcess": {
-      "value": "Merit and entrance counseling via CPET Odisha, OJEE.",
+      "value": "CPET Odisha, OJEE",
       "sourceUrl": "https://suniv.ac.in",
       "sourceOrganization": "Sambalpur University",
       "sourceType": "official_college",

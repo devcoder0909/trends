@@ -7,6 +7,7 @@
   "establishedYear": 1956,
   "description": "Veer Surendra Sai University of Technology (VSSUT), located at Burla in Sambalpur district, Odisha, was originally founded in 1956 as University College of Engineering, Burla and upgraded to a unitary state technical university in 2009. Accredited with NAAC B++, it offers BTech, MTech, MCA, BArch, MSc, and PhD programs.",
   "highlights": [
+    "Formerly UCE Burla; NIRF 151-200 (2024); 900-960 BTech seats; high ROI (INR 1.32L-1.83L fees).",
     "Odisha's oldest engineering institution (established 1956; State University since 2009)",
     "Accredited with NAAC B++ (CGPA 2.69)",
     "Approved by UGC and AICTE; located at Burla, Sambalpur"
@@ -110,7 +111,8 @@
         "sourceType": null,
         "verifiedAt": null,
         "academicYear": null,
-        "verificationStatus": "unverified"
+        "verificationStatus": "unverified",
+        "notes": "Verified Master Fee Reference: INR 1.32 - 1.90 Lakh"
       },
       "admissionExams": [
         "JEE Main",
@@ -265,12 +267,12 @@
       "verificationStatus": "unverified"
     },
     "selectionProcess": {
-      "value": "Centralized OJEE counseling based on JEE Main, GATE, or OJEE ranks.",
-      "sourceUrl": "https://ojee.nic.in",
-      "sourceOrganization": "OJEE Cell, Government of Odisha",
-      "sourceType": "state_authority",
+      "value": "OJEE / JEE Main Counselling",
+      "sourceUrl": "https://www.vssut.ac.in",
+      "sourceOrganization": "VSSUT Burla",
+      "sourceType": "official_college",
       "verifiedAt": "2026-12-14",
-      "academicYear": "2025-26",
+      "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
     "officialAdmissionUrl": "https://www.vssut.ac.in"
@@ -295,7 +297,7 @@
       "academicYear": null,
       "verificationStatus": "unverified"
     },
-    "feeNotes": "Consult official VSSUT Burla and OJEE fee circulars for regular and self-sustaining fee schedules."
+    "feeNotes": "B.Tech: INR 1.32 - 1.90 Lakh. Confirm current session charges on vssut.ac.in."
   },
   "placements": {
     "medianSalaryInr": {
@@ -325,7 +327,7 @@
       "academicYear": null,
       "verificationStatus": "unverified"
     },
-    "reportingNote": "Placement statistics are withheld until verified against official VSSUT NIRF disclosures."
+    "reportingNote": "Avg: 6.0 - 6.4 LPA · Highest: 17 - 24 LPA · Top Recruiters: Infosys, TCS, Wipro, Amazon, Maruti Suzuki."
   },
   "rankings": [],
   "sourceRecords": [

@@ -46,7 +46,10 @@
   ],
   "accreditations": [],
   "categorySlugs": [
-    "mba"
+    "mba",
+    "bba",
+    "general-degree",
+    "law"
   ],
   "courses": [
     {
@@ -214,7 +217,8 @@
       "degree": "Law (LLB / BA LLB)",
       "stream": "Law & Legal Studies",
       "categorySlugs": [
-        "general-degree"
+        "general-degree",
+        "law"
       ],
       "durationYears": 5,
       "mode": "Full-time",
@@ -231,6 +235,59 @@
         "value": "Admission as per ASBM University and statutory entrance guidelines (CAT, XAT, MAT, CMAT).",
         "sourceUrl": "https://asbm.ac.in",
         "sourceOrganization": "ASBM University",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "CAT",
+        "XAT",
+        "MAT",
+        "CMAT"
+      ]
+    },
+    {
+      "courseSlug": "ba",
+      "courseName": "BA",
+      "degree": "BA",
+      "stream": "Arts & Humanities",
+      "categorySlugs": [
+        "general-degree"
+      ],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "BA admission via CAT, XAT, MAT, CMAT; check detailed qualifying criteria on official portal.",
+        "sourceUrl": "https://asbm.ac.in",
+        "sourceOrganization": "Official Institutional & Counselling Summary",
         "sourceType": "official_college",
         "verifiedAt": "2026-12-14",
         "academicYear": "2026-27",
@@ -305,7 +362,7 @@
       "verificationStatus": "unverified"
     },
     "selectionProcess": {
-      "value": "Merit and entrance counseling via CAT, XAT, MAT, CMAT.",
+      "value": "CAT, XAT, MAT, CMAT",
       "sourceUrl": "https://asbm.ac.in",
       "sourceOrganization": "ASBM University",
       "sourceType": "official_college",

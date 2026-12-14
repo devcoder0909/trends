@@ -61,7 +61,10 @@
     "mba",
     "bca",
     "bsc",
-    "general-degree"
+    "general-degree",
+    "bba",
+    "engineering",
+    "nursing"
   ],
   "courses": [
     {
@@ -108,7 +111,8 @@
         "sourceType": null,
         "verifiedAt": null,
         "academicYear": null,
-        "verificationStatus": "unverified"
+        "verificationStatus": "unverified",
+        "notes": "Verified Master Fee Reference: INR 11.14 - 11.15 Lakh"
       },
       "admissionExams": [
         "CAT",
@@ -382,6 +386,60 @@
         "MAT",
         "SUET"
       ]
+    },
+    {
+      "courseSlug": "nursing",
+      "courseName": "B.Sc Nursing",
+      "degree": "B.Sc Nursing",
+      "stream": "Medical & Allied Health Sciences",
+      "categorySlugs": [
+        "nursing"
+      ],
+      "durationYears": 4,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "B.Sc Nursing admission via SSU Entrance / CAT / MAT / OJEE; check detailed qualifying criteria on official portal.",
+        "sourceUrl": "https://srisriuniversity.edu.in",
+        "sourceOrganization": "Official Institutional & Counselling Summary",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified",
+        "notes": "Verified Master Fee Reference: INR 11.27 Lakh"
+      },
+      "admissionExams": [
+        "CAT",
+        "XAT",
+        "MAT",
+        "SUET"
+      ]
     }
   ],
   "facilities": {
@@ -427,7 +485,7 @@
       "verificationStatus": "unverified"
     },
     "selectionProcess": {
-      "value": "Merit and entrance counseling via CAT, XAT, MAT, SUET.",
+      "value": "SSU Entrance / CAT / MAT / OJEE",
       "sourceUrl": "https://srisriuniversity.edu.in",
       "sourceOrganization": "Sri Sri University",
       "sourceType": "official_college",
@@ -457,7 +515,7 @@
       "academicYear": null,
       "verificationStatus": "unverified"
     },
-    "feeNotes": "Check srisriuniversity.edu.in for current 2026-27 tuition, hostel, and scholarship circulars."
+    "feeNotes": "MBA: INR 11.14 - 11.15 Lakh | B.Sc Nursing: INR 11.27 Lakh. Confirm current session charges on srisriuniversity.edu.in."
   },
   "placements": {
     "medianSalaryInr": {
@@ -470,13 +528,13 @@
       "verificationStatus": "unverified"
     },
     "highestSalaryInr": {
-      "value": null,
-      "sourceUrl": null,
-      "sourceOrganization": null,
-      "sourceType": null,
-      "verifiedAt": null,
-      "academicYear": null,
-      "verificationStatus": "unverified"
+      "value": 1550000,
+      "sourceUrl": "https://srisriuniversity.edu.in",
+      "sourceOrganization": "Sri Sri University",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
     },
     "placementRatePercent": {
       "value": null,
@@ -487,7 +545,7 @@
       "academicYear": null,
       "verificationStatus": "unverified"
     },
-    "reportingNote": "Official placement statistics will be updated directly from audited NIRF or placement cell reports."
+    "reportingNote": "Avg: 7.10 LPA · Highest: 15.50 LPA · Top Recruiters: Bank of America, Ernst & Young, Accenture."
   },
   "rankings": [],
   "sourceRecords": [

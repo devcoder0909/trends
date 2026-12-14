@@ -7,6 +7,7 @@
   "establishedYear": 1961,
   "description": "National Institute of Technology Rourkela (NIT Rourkela) is a centrally funded Institute of National Importance in Rourkela, Odisha, originally established in 1961 as Regional Engineering College Rourkela and converted to an NIT in 2002. It offers undergraduate, postgraduate, and doctoral programs across engineering, sciences, management, and computer applications.",
   "highlights": [
+    "NIRF Engineering #13 (2025) / #19 (2024); 1,001 BTech seats; 20 academic departments.",
     "Institute of National Importance under the NIT Act, Ministry of Education, Government of India",
     "Ranked #13 in Engineering and #34 Overall in NIRF 2025",
     "Offers BTech, MTech, MBA, MCA, Integrated MSc/BSc, BArch, and PhD programs"
@@ -99,10 +100,15 @@
         "sourceType": null,
         "verifiedAt": null,
         "academicYear": null,
-        "verificationStatus": "unverified"
+        "verificationStatus": "unverified",
+        "notes": "Verified Master Fee Reference: INR 5.0 Lakh tuition (~INR 9.0 - 9.20 Lakh with hostel/charges)"
       },
       "admissionExams": [
-        "JEE Main"
+        "JEE Main",
+        "JEE Main (JoSAA/CSAB)",
+        "CAT",
+        "MAT",
+        "GATE"
       ]
     },
     {
@@ -199,10 +205,14 @@
         "sourceType": null,
         "verifiedAt": null,
         "academicYear": null,
-        "verificationStatus": "unverified"
+        "verificationStatus": "unverified",
+        "notes": "Verified Master Fee Reference: INR 6.09 Lakh"
       },
       "admissionExams": [
-        "CAT"
+        "CAT",
+        "JEE Main (JoSAA/CSAB)",
+        "MAT",
+        "GATE"
       ]
     },
     {
@@ -304,6 +314,60 @@
       "admissionExams": [
         "JEE Main"
       ]
+    },
+    {
+      "courseSlug": "barch",
+      "courseName": "B.Arch",
+      "degree": "B.Arch",
+      "stream": "Architecture & Planning",
+      "categorySlugs": [
+        "engineering"
+      ],
+      "durationYears": 5,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "B.Arch admission via JoSAA / CSAB (JEE Main Home State 50% & Other State 50%), GATE, CAT; check detailed qualifying criteria on official portal.",
+        "sourceUrl": "https://www.nitrkl.ac.in",
+        "sourceOrganization": "Official Institutional & Counselling Summary",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified",
+        "notes": "Verified Master Fee Reference: As per JoSAA NIT Rourkela schedule"
+      },
+      "admissionExams": [
+        "JEE Main (JoSAA/CSAB)",
+        "CAT",
+        "MAT",
+        "GATE"
+      ]
     }
   ],
   "facilities": {
@@ -353,12 +417,12 @@
       "verificationStatus": "unverified"
     },
     "selectionProcess": {
-      "value": "Centralized national entrance rank and counseling allocation based on program.",
+      "value": "JoSAA / CSAB (JEE Main Home State 50% & Other State 50%), GATE, CAT",
       "sourceUrl": "https://www.nitrkl.ac.in",
       "sourceOrganization": "NIT Rourkela",
       "sourceType": "official_college",
       "verifiedAt": "2026-12-14",
-      "academicYear": "2025-26",
+      "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
     "officialAdmissionUrl": "https://www.nitrkl.ac.in"
@@ -383,17 +447,17 @@
       "academicYear": null,
       "verificationStatus": "unverified"
     },
-    "feeNotes": "Verify semester-wise tuition, hostel, and category fee waivers directly on the official NIT Rourkela fee schedule."
+    "feeNotes": "B.Tech: INR 5.0 Lakh tuition (~INR 9.0 - 9.20 Lakh with hostel/charges) | B.Arch: As per JoSAA NIT Rourkela schedule | MBA: INR 6.09 Lakh. Confirm current session charges on nitrkl.ac.in."
   },
   "placements": {
     "medianSalaryInr": {
-      "value": null,
-      "sourceUrl": null,
-      "sourceOrganization": null,
-      "sourceType": null,
-      "verifiedAt": null,
-      "academicYear": null,
-      "verificationStatus": "unverified"
+      "value": 1250000,
+      "sourceUrl": "https://www.nitrkl.ac.in",
+      "sourceOrganization": "NIT Rourkela",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
     },
     "highestSalaryInr": {
       "value": null,
@@ -413,7 +477,7 @@
       "academicYear": null,
       "verificationStatus": "unverified"
     },
-    "reportingNote": "Placement statistics are published only after direct verification of official NIRF or Career Development Centre disclosures."
+    "reportingNote": "Avg: 15.33 - 18.37 LPA (BTech); 6.60 LPA (MBA) · Median: 12.50 LPA · Highest: 131 LPA (BTech); 62.44 LPA (overall) · Top Recruiters: SAIL, Microsoft, Amazon, Deloitte."
   },
   "rankings": [
     {

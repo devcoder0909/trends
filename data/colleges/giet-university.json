@@ -52,7 +52,8 @@
     "mca",
     "bca",
     "bsc",
-    "general-degree"
+    "general-degree",
+    "pharmacy"
   ],
   "courses": [
     {
@@ -100,7 +101,8 @@
         "sourceType": null,
         "verifiedAt": null,
         "academicYear": null,
-        "verificationStatus": "unverified"
+        "verificationStatus": "unverified",
+        "notes": "Verified Master Fee Reference: INR 7.9 Lakh"
       },
       "admissionExams": [
         "GIETEE",
@@ -204,7 +206,8 @@
         "sourceType": null,
         "verifiedAt": null,
         "academicYear": null,
-        "verificationStatus": "unverified"
+        "verificationStatus": "unverified",
+        "notes": "Verified Master Fee Reference: INR 2.80 Lakh"
       },
       "admissionExams": [
         "GIETEE",
@@ -368,6 +371,59 @@
         "OJEE",
         "JEE Main"
       ]
+    },
+    {
+      "courseSlug": "bpharm",
+      "courseName": "B.Pharm",
+      "degree": "B.Pharm",
+      "stream": "Pharmacy & Pharmaceutical Sciences",
+      "categorySlugs": [
+        "pharmacy"
+      ],
+      "durationYears": 4,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "B.Pharm admission via GIETEE / OJEE / JEE Main; check detailed qualifying criteria on official portal.",
+        "sourceUrl": "https://giet.edu",
+        "sourceOrganization": "Official Institutional & Counselling Summary",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified",
+        "notes": "Verified Master Fee Reference: INR 4.80 Lakh"
+      },
+      "admissionExams": [
+        "GIETEE",
+        "OJEE",
+        "JEE Main"
+      ]
     }
   ],
   "facilities": {
@@ -412,7 +468,7 @@
       "verificationStatus": "unverified"
     },
     "selectionProcess": {
-      "value": "Merit and entrance counseling via GIETEE, OJEE, JEE Main.",
+      "value": "GIETEE / OJEE / JEE Main",
       "sourceUrl": "https://giet.edu",
       "sourceOrganization": "GIET University",
       "sourceType": "official_college",
@@ -442,7 +498,7 @@
       "academicYear": null,
       "verificationStatus": "unverified"
     },
-    "feeNotes": "Check giet.edu for current 2026-27 tuition, hostel, and scholarship circulars."
+    "feeNotes": "B.Tech: INR 7.9 Lakh | B.Pharm: INR 4.80 Lakh | MBA: INR 2.80 Lakh. Confirm current session charges on giet.edu."
   },
   "placements": {
     "medianSalaryInr": {
@@ -455,13 +511,13 @@
       "verificationStatus": "unverified"
     },
     "highestSalaryInr": {
-      "value": null,
-      "sourceUrl": null,
-      "sourceOrganization": null,
-      "sourceType": null,
-      "verifiedAt": null,
-      "academicYear": null,
-      "verificationStatus": "unverified"
+      "value": 1950000,
+      "sourceUrl": "https://giet.edu",
+      "sourceOrganization": "GIET University",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
     },
     "placementRatePercent": {
       "value": null,
@@ -472,7 +528,7 @@
       "academicYear": null,
       "verificationStatus": "unverified"
     },
-    "reportingNote": "Official placement statistics will be updated directly from audited NIRF or placement cell reports."
+    "reportingNote": "Avg: 4.87 LPA · Highest: 19.50 LPA."
   },
   "rankings": [],
   "sourceRecords": [

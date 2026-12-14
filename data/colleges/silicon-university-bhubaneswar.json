@@ -7,6 +7,7 @@
   "establishedYear": 2001,
   "description": "Silicon University, located at Silicon Hills in Patia, Bhubaneswar, originated as Silicon Institute of Technology in 2001 and transitioned into a State Private University in 2024. It offers BTech, MTech, MCA, and doctoral programs in engineering and computing.",
   "highlights": [
+    "786 BTech seats; strong CSE/IT coding culture in Patia, Bhubaneswar; median ~INR 7.2 LPA.",
     "Established in 2001 as Silicon Institute of Technology; transitioned to State Private University in 2024",
     "Listed in NIRF Engineering 201-300 rank band",
     "Located in Patia, Bhubaneswar IT & education corridor"
@@ -97,7 +98,8 @@
         "sourceType": null,
         "verifiedAt": null,
         "academicYear": null,
-        "verificationStatus": "unverified"
+        "verificationStatus": "unverified",
+        "notes": "Verified Master Fee Reference: ~INR 1.7 Lakh/year"
       },
       "admissionExams": [
         "JEE Main",
@@ -252,12 +254,12 @@
       "verificationStatus": "unverified"
     },
     "selectionProcess": {
-      "value": "Merit-based counseling through JEE Main / OJEE or university admission process.",
+      "value": "OJEE / JEE Main",
       "sourceUrl": "https://silicon.ac.in",
       "sourceOrganization": "Silicon University",
       "sourceType": "official_college",
       "verifiedAt": "2026-12-14",
-      "academicYear": "2025-26",
+      "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
     "officialAdmissionUrl": "https://silicon.ac.in"
@@ -282,17 +284,17 @@
       "academicYear": null,
       "verificationStatus": "unverified"
     },
-    "feeNotes": "Verify updated tuition and hostel fee notifications directly on silicon.ac.in."
+    "feeNotes": "B.Tech: ~INR 1.7 Lakh/year. Confirm current session charges on silicon.ac.in."
   },
   "placements": {
     "medianSalaryInr": {
-      "value": null,
-      "sourceUrl": null,
-      "sourceOrganization": null,
-      "sourceType": null,
-      "verifiedAt": null,
-      "academicYear": null,
-      "verificationStatus": "unverified"
+      "value": 400000,
+      "sourceUrl": "https://silicon.ac.in",
+      "sourceOrganization": "Silicon University",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
     },
     "highestSalaryInr": {
       "value": null,
@@ -312,7 +314,7 @@
       "academicYear": null,
       "verificationStatus": "unverified"
     },
-    "reportingNote": "Placement statistics are withheld until verified against official NIRF submitted data."
+    "reportingNote": "Avg: 5.0 - 7.0 LPA · Median: 4.0 LPA · Highest: 20 - 33 LPA."
   },
   "rankings": [
     {

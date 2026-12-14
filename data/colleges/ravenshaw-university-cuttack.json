@@ -7,6 +7,7 @@
   "establishedYear": 1868,
   "description": "Ravenshaw University in Cuttack, Odisha was originally founded as Ravenshaw College in 1868 and upgraded to a state public unitary university in 2006. Accredited with NAAC Grade 'A', it offers undergraduate and postgraduate programs across Arts, Science, Commerce, BBA, BCA, MBA, and MCA.",
   "highlights": [
+    "NIRF State Public University 51-100 (2025); historic premier institution in Odisha.",
     "Historic institution founded in 1868; State Public University since November 2006",
     "Accredited with NAAC Grade 'A'",
     "Offers BA, BSc, BCom, BBA, BCA, MBA, MCA, and PG research programs in Cuttack"
@@ -166,7 +167,10 @@
         "verificationStatus": "unverified"
       },
       "admissionExams": [
-        "SAMS Odisha Merit"
+        "SAMS Odisha Merit",
+        "SAMS Odisha",
+        "CPET",
+        "OJEE"
       ]
     },
     {
@@ -266,7 +270,10 @@
         "verificationStatus": "unverified"
       },
       "admissionExams": [
-        "University Merit / Entrance"
+        "University Merit / Entrance",
+        "SAMS Odisha",
+        "CPET",
+        "OJEE"
       ]
     },
     {
@@ -318,7 +325,9 @@
       "admissionExams": [
         "OJEE",
         "CAT",
-        "MAT"
+        "MAT",
+        "SAMS Odisha",
+        "CPET"
       ]
     },
     {
@@ -368,6 +377,164 @@
         "verificationStatus": "unverified"
       },
       "admissionExams": [
+        "OJEE",
+        "SAMS Odisha",
+        "CPET"
+      ]
+    },
+    {
+      "courseSlug": "msc",
+      "courseName": "M.Sc",
+      "degree": "M.Sc",
+      "stream": "Postgraduate Studies",
+      "categorySlugs": [
+        "general-degree"
+      ],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "M.Sc admission via SAMS Odisha, CPET, OJEE; check detailed qualifying criteria on official portal.",
+        "sourceUrl": "https://www.ravenshawuniversity.ac.in",
+        "sourceOrganization": "Official Institutional & Counselling Summary",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "SAMS Odisha",
+        "CPET",
+        "OJEE"
+      ]
+    },
+    {
+      "courseSlug": "ba",
+      "courseName": "BA",
+      "degree": "BA",
+      "stream": "Arts & Humanities",
+      "categorySlugs": [
+        "general-degree"
+      ],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "BA admission via SAMS Odisha, CPET, OJEE; check detailed qualifying criteria on official portal.",
+        "sourceUrl": "https://www.ravenshawuniversity.ac.in",
+        "sourceOrganization": "Official Institutional & Counselling Summary",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "SAMS Odisha",
+        "CPET",
+        "OJEE"
+      ]
+    },
+    {
+      "courseSlug": "bcom",
+      "courseName": "B.Com",
+      "degree": "B.Com",
+      "stream": "Commerce & Finance",
+      "categorySlugs": [
+        "general-degree"
+      ],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "B.Com admission via SAMS Odisha, CPET, OJEE; check detailed qualifying criteria on official portal.",
+        "sourceUrl": "https://www.ravenshawuniversity.ac.in",
+        "sourceOrganization": "Official Institutional & Counselling Summary",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "SAMS Odisha",
+        "CPET",
         "OJEE"
       ]
     }
@@ -418,12 +585,12 @@
       "verificationStatus": "unverified"
     },
     "selectionProcess": {
-      "value": "Academic merit and state/university entrance testing depending on regular or self-financing program.",
+      "value": "SAMS Odisha, CPET, OJEE",
       "sourceUrl": "https://www.ravenshawuniversity.ac.in",
       "sourceOrganization": "Ravenshaw University",
       "sourceType": "official_college",
       "verifiedAt": "2026-12-14",
-      "academicYear": "2025-26",
+      "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
     "officialAdmissionUrl": "https://www.ravenshawuniversity.ac.in"

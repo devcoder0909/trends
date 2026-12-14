@@ -48,7 +48,9 @@
   "categorySlugs": [
     "mba",
     "bsc",
-    "general-degree"
+    "general-degree",
+    "bba",
+    "law"
   ],
   "courses": [
     {
@@ -95,7 +97,8 @@
         "sourceType": null,
         "verifiedAt": null,
         "academicYear": null,
-        "verificationStatus": "unverified"
+        "verificationStatus": "unverified",
+        "notes": "Verified Master Fee Reference: INR 11.31 Lakh"
       },
       "admissionExams": [
         "CAT",
@@ -270,7 +273,8 @@
       "degree": "Law (LLB / BA LLB)",
       "stream": "Law & Legal Studies",
       "categorySlugs": [
-        "general-degree"
+        "general-degree",
+        "law"
       ],
       "durationYears": 5,
       "mode": "Full-time",
@@ -308,7 +312,8 @@
         "sourceType": null,
         "verifiedAt": null,
         "academicYear": null,
-        "verificationStatus": "unverified"
+        "verificationStatus": "unverified",
+        "notes": "Verified Master Fee Reference: INR 10.4 Lakh"
       },
       "admissionExams": [
         "CAT",
@@ -361,7 +366,7 @@
       "verificationStatus": "unverified"
     },
     "selectionProcess": {
-      "value": "Merit and entrance counseling via CAT, XAT, CMAT, MAT.",
+      "value": "CAT / XAT / CMAT / BGU-EE / CLAT",
       "sourceUrl": "https://bgu.ac.in",
       "sourceOrganization": "Birla Global University",
       "sourceType": "official_college",
@@ -391,7 +396,7 @@
       "academicYear": null,
       "verificationStatus": "unverified"
     },
-    "feeNotes": "Check bgu.ac.in for current 2026-27 tuition, hostel, and scholarship circulars."
+    "feeNotes": "MBA: INR 11.31 Lakh | BBA LL.B (Hons.): INR 10.4 Lakh. Confirm current session charges on bgu.ac.in."
   },
   "placements": {
     "medianSalaryInr": {
@@ -404,13 +409,13 @@
       "verificationStatus": "unverified"
     },
     "highestSalaryInr": {
-      "value": null,
-      "sourceUrl": null,
-      "sourceOrganization": null,
-      "sourceType": null,
-      "verifiedAt": null,
-      "academicYear": null,
-      "verificationStatus": "unverified"
+      "value": 1642000,
+      "sourceUrl": "https://bgu.ac.in",
+      "sourceOrganization": "Birla Global University",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
     },
     "placementRatePercent": {
       "value": null,
@@ -421,7 +426,7 @@
       "academicYear": null,
       "verificationStatus": "unverified"
     },
-    "reportingNote": "Official placement statistics will be updated directly from audited NIRF or placement cell reports."
+    "reportingNote": "Avg: 6.01 LPA · Highest: 16.42 LPA."
   },
   "rankings": [],
   "sourceRecords": [

@@ -7,6 +7,7 @@
   "establishedYear": 1967,
   "description": "Berhampur University, established on January 2, 1967 at Bhanja Bihar in Berhampur, Ganjam district, is a state public university serving southern Odisha. Accredited with NAAC Grade 'A', it offers postgraduate MA, MSc, MCom, MBA, MCA, LLB/LLM, and doctoral programs.",
   "highlights": [
+    "Established 1967; major affiliating & PG university in southern Odisha.",
     "State Public University established in 1967 at Bhanja Bihar, Berhampur",
     "Accredited with NAAC Grade 'A'",
     "Offers 24+ postgraduate departments alongside MBA, MCA, and Law programs"
@@ -111,7 +112,8 @@
         "verificationStatus": "unverified"
       },
       "admissionExams": [
-        "OJEE"
+        "OJEE",
+        "CPET Odisha"
       ]
     },
     {
@@ -213,6 +215,210 @@
       "admissionExams": [
         "CPET Odisha"
       ]
+    },
+    {
+      "courseSlug": "msc",
+      "courseName": "M.Sc",
+      "degree": "M.Sc",
+      "stream": "Postgraduate Studies",
+      "categorySlugs": [
+        "general-degree"
+      ],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "M.Sc admission via CPET Odisha, OJEE; check detailed qualifying criteria on official portal.",
+        "sourceUrl": "https://www.buodisha.edu.in",
+        "sourceOrganization": "Official Institutional & Counselling Summary",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "CPET Odisha",
+        "OJEE"
+      ]
+    },
+    {
+      "courseSlug": "phd",
+      "courseName": "Ph.D",
+      "degree": "Ph.D",
+      "stream": "Research & Doctoral Studies",
+      "categorySlugs": [
+        "general-degree"
+      ],
+      "durationYears": 5,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "Ph.D admission via CPET Odisha, OJEE; check detailed qualifying criteria on official portal.",
+        "sourceUrl": "https://www.buodisha.edu.in",
+        "sourceOrganization": "Official Institutional & Counselling Summary",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "CPET Odisha",
+        "OJEE"
+      ]
+    },
+    {
+      "courseSlug": "msc",
+      "courseName": "MA",
+      "degree": "MA",
+      "stream": "Postgraduate Studies",
+      "categorySlugs": [
+        "general-degree"
+      ],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "MA admission via CPET Odisha, OJEE; check detailed qualifying criteria on official portal.",
+        "sourceUrl": "https://www.buodisha.edu.in",
+        "sourceOrganization": "Official Institutional & Counselling Summary",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "CPET Odisha",
+        "OJEE"
+      ]
+    },
+    {
+      "courseSlug": "mba",
+      "courseName": "PGDM",
+      "degree": "PGDM",
+      "stream": "Management",
+      "categorySlugs": [
+        "mba"
+      ],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "PGDM admission via CPET Odisha, OJEE; check detailed qualifying criteria on official portal.",
+        "sourceUrl": "https://www.buodisha.edu.in",
+        "sourceOrganization": "Official Institutional & Counselling Summary",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "CPET Odisha",
+        "OJEE"
+      ]
     }
   ],
   "facilities": {
@@ -260,12 +466,12 @@
       "verificationStatus": "unverified"
     },
     "selectionProcess": {
-      "value": "Centralized CPET merit for PG degrees and OJEE counseling for MBA/MCA.",
-      "sourceUrl": "https://www.samsodisha.gov.in",
-      "sourceOrganization": "SAMS Odisha",
-      "sourceType": "state_authority",
+      "value": "CPET Odisha, OJEE",
+      "sourceUrl": "https://www.buodisha.edu.in",
+      "sourceOrganization": "Berhampur University",
+      "sourceType": "official_college",
       "verifiedAt": "2026-12-14",
-      "academicYear": "2025-26",
+      "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
     "officialAdmissionUrl": "https://www.buodisha.edu.in"

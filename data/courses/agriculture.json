@@ -1,0 +1,15 @@
+{
+  "slug": "agriculture",
+  "name": "B.Sc Agriculture / Forestry / Veterinary (B.V.Sc & AH)",
+  "shortName": "Agriculture & Allied",
+  "level": "Undergraduate",
+  "stream": "Agriculture & Allied Sciences",
+  "categorySlug": "agriculture",
+  "typicalDurationYears": 4,
+  "overview": "Four-to-five year professional degrees in Agriculture, Forestry, Fisheries, and Veterinary Sciences regulated under ICAR and OUAT norms.",
+  "typicalEligibility": "10+2 Science (PCB/PCM) with qualifying marks in OUAT Entrance / ICAR AIEEA / institutional entrance.",
+  "commonEntranceExams": ["OUAT Entrance", "ICAR AIEEA", "CUEE", "SAAT"],
+  "careerPathways": ["Agricultural Officer", "Agribusiness Management", "ICAR Research", "Veterinary Practice"],
+  "published": true,
+  "lastUpdated": "2026-12-14"
+}

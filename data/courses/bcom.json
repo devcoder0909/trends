@@ -1,0 +1,15 @@
+{
+  "slug": "bcom",
+  "name": "Bachelor of Commerce (B.Com Honours)",
+  "shortName": "B.Com",
+  "level": "Undergraduate",
+  "stream": "Commerce & Finance",
+  "categorySlug": "general-degree",
+  "typicalDurationYears": 3,
+  "overview": "Undergraduate commerce degree focusing on accounting, taxation, corporate law, auditing, and financial management.",
+  "typicalEligibility": "10+2 Commerce/Science/Arts pass; centralized SAMS Odisha (+3) merit or university admission.",
+  "commonEntranceExams": ["SAMS Odisha (+3) Merit", "University Entrance"],
+  "careerPathways": ["CA / CS / CMA", "Banking & Finance", "Corporate Accounting", "MBA / M.Com"],
+  "published": true,
+  "lastUpdated": "2026-12-14"
+}

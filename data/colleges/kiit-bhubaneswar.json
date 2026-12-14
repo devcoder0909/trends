@@ -7,6 +7,7 @@
   "establishedYear": 1992,
   "description": "Kalinga Institute of Industrial Technology (KIIT), founded in 1992 in Patia, Bhubaneswar and conferred Deemed-to-be University status in 2004, is a multidisciplinary NAAC A++ accredited institution. Ranked #17 among Universities, #27 Overall, #36 in Engineering, #24 in Medical, and #68 in Management in NIRF 2025, it offers BTech, MTech, MBA, MCA, BCA, BBA, and MBBS programs.",
   "highlights": [
+    "NIRF University #17 (2025), Engineering #36 (2025), Management #68; QS 5-Star rated.",
     "Deemed-to-be University (conferred 2004) accredited with NAAC A++ (CGPA 3.52)",
     "NIRF 2025 Ranks: #17 University, #27 Overall, #36 Engineering, #24 Medical, #68 Management",
     "Admissions via KIITEE, JEE Main, CAT/MAT/XAT, and NEET-UG (for KIMS MBBS)"
@@ -66,7 +67,9 @@
     "bba",
     "medical",
     "bsc",
-    "general-degree"
+    "general-degree",
+    "law",
+    "pharmacy"
   ],
   "courses": [
     {
@@ -114,11 +117,15 @@
         "sourceType": null,
         "verifiedAt": null,
         "academicYear": null,
-        "verificationStatus": "unverified"
+        "verificationStatus": "unverified",
+        "notes": "Verified Master Fee Reference: INR 14.0 - 17.6 Lakh (total tuition; ~INR 18.51 Lakh incl. charges)"
       },
       "admissionExams": [
         "KIITEE",
-        "JEE Main"
+        "JEE Main",
+        "CAT",
+        "XAT",
+        "CLAT"
       ]
     },
     {
@@ -165,13 +172,15 @@
         "sourceType": null,
         "verifiedAt": null,
         "academicYear": null,
-        "verificationStatus": "unverified"
+        "verificationStatus": "unverified",
+        "notes": "Verified Master Fee Reference: INR 13.90 Lakh"
       },
       "admissionExams": [
         "KIITEE",
         "CAT",
         "XAT",
-        "MAT"
+        "MAT",
+        "CLAT"
       ]
     },
     {
@@ -373,6 +382,116 @@
       "admissionExams": [
         "NEET-UG"
       ]
+    },
+    {
+      "courseSlug": "law",
+      "courseName": "B.A./B.B.A./B.Sc LL.B (Hons.)",
+      "degree": "B.A./B.B.A./B.Sc LL.B (Hons.)",
+      "stream": "Law & Legal Studies",
+      "categorySlugs": [
+        "law"
+      ],
+      "durationYears": 5,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified",
+        "notes": "1,800 BTech Lateral Entry seats reported under OJEE ref"
+      },
+      "eligibility": {
+        "value": "B.A./B.B.A./B.Sc LL.B (Hons.) admission via KIITEE (University Entrance), CLAT, CAT/MAT/CMAT; check detailed qualifying criteria on official portal.",
+        "sourceUrl": "https://kiit.ac.in",
+        "sourceOrganization": "Official Institutional & Counselling Summary",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified",
+        "notes": "Verified Master Fee Reference: INR 19.95 Lakh (~INR 3.85 Lakh/yr)"
+      },
+      "admissionExams": [
+        "KIITEE",
+        "CAT",
+        "XAT",
+        "CLAT"
+      ]
+    },
+    {
+      "courseSlug": "bpharm",
+      "courseName": "B.Pharm",
+      "degree": "B.Pharm",
+      "stream": "Pharmacy & Pharmaceutical Sciences",
+      "categorySlugs": [
+        "pharmacy"
+      ],
+      "durationYears": 4,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified",
+        "notes": "1,800 BTech Lateral Entry seats reported under OJEE ref"
+      },
+      "eligibility": {
+        "value": "B.Pharm admission via KIITEE (University Entrance), CLAT, CAT/MAT/CMAT; check detailed qualifying criteria on official portal.",
+        "sourceUrl": "https://kiit.ac.in",
+        "sourceOrganization": "Official Institutional & Counselling Summary",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified",
+        "notes": "Verified Master Fee Reference: INR 6.0 Lakh"
+      },
+      "admissionExams": [
+        "KIITEE",
+        "CAT",
+        "XAT",
+        "CLAT"
+      ]
     }
   ],
   "facilities": {
@@ -424,12 +543,12 @@
       "verificationStatus": "unverified"
     },
     "selectionProcess": {
-      "value": "KIITEE online entrance ranking and counseling; NEET-UG via MCC for MBBS.",
+      "value": "KIITEE (University Entrance), CLAT, CAT/MAT/CMAT",
       "sourceUrl": "https://kiit.ac.in",
       "sourceOrganization": "KIIT Bhubaneswar",
       "sourceType": "official_college",
       "verifiedAt": "2026-12-14",
-      "academicYear": "2025-26",
+      "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
     "officialAdmissionUrl": "https://kiit.ac.in"
@@ -454,7 +573,7 @@
       "academicYear": null,
       "verificationStatus": "unverified"
     },
-    "feeNotes": "Verify program-wise tuition and hostel fee notifications directly on kiit.ac.in."
+    "feeNotes": "B.Tech: INR 14.0 - 17.6 Lakh (total tuition; ~INR 18.51 Lakh incl. charges) | MBA: INR 13.90 Lakh | B.A./B.B.A./B.Sc LL.B (Hons.): INR 19.95 Lakh (~INR 3.85 Lakh/yr) | B.Pharm: INR 6.0 Lakh. Confirm current session charges on kiit.ac.in."
   },
   "placements": {
     "medianSalaryInr": {
@@ -484,7 +603,7 @@
       "academicYear": null,
       "verificationStatus": "unverified"
     },
-    "reportingNote": "Placement statistics are omitted until directly verified against official NIRF submitted reports."
+    "reportingNote": "Avg: 8.5 LPA (BTech); 7.0 LPA (MBA) · Median: 6.5 - 9.0 LPA · Highest: 44 - 53+ LPA · Top Recruiters: Amazon, SAP, Adobe, DE Shaw, Deloitte."
   },
   "rankings": [
     {

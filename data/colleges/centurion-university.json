@@ -64,7 +64,9 @@
     "mca",
     "bca",
     "bsc",
-    "general-degree"
+    "general-degree",
+    "nursing",
+    "law"
   ],
   "courses": [
     {
@@ -112,7 +114,8 @@
         "sourceType": null,
         "verifiedAt": null,
         "academicYear": null,
-        "verificationStatus": "unverified"
+        "verificationStatus": "unverified",
+        "notes": "Verified Master Fee Reference: As per CUEE/OJEE fee schedule"
       },
       "admissionExams": [
         "CUEE",
@@ -164,7 +167,8 @@
         "sourceType": null,
         "verifiedAt": null,
         "academicYear": null,
-        "verificationStatus": "unverified"
+        "verificationStatus": "unverified",
+        "notes": "Verified Master Fee Reference: INR 14.32 Lakh"
       },
       "admissionExams": [
         "CUEE",
@@ -380,6 +384,165 @@
         "OJEE",
         "JEE Main"
       ]
+    },
+    {
+      "courseSlug": "nursing",
+      "courseName": "B.Sc Nursing",
+      "degree": "B.Sc Nursing",
+      "stream": "Medical & Allied Health Sciences",
+      "categorySlugs": [
+        "nursing"
+      ],
+      "durationYears": 4,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "B.Sc Nursing admission via CUEE / OJEE / JEE Main; check detailed qualifying criteria on official portal.",
+        "sourceUrl": "https://cutm.ac.in",
+        "sourceOrganization": "Official Institutional & Counselling Summary",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified",
+        "notes": "Verified Master Fee Reference: INR 4.47 - 5.26 Lakh"
+      },
+      "admissionExams": [
+        "CUEE",
+        "OJEE",
+        "JEE Main"
+      ]
+    },
+    {
+      "courseSlug": "law",
+      "courseName": "LL.B",
+      "degree": "LL.B",
+      "stream": "Law & Legal Studies",
+      "categorySlugs": [
+        "law"
+      ],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "LL.B admission via CUEE / OJEE / JEE Main; check detailed qualifying criteria on official portal.",
+        "sourceUrl": "https://cutm.ac.in",
+        "sourceOrganization": "Official Institutional & Counselling Summary",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified",
+        "notes": "Verified Master Fee Reference: INR 2.8 Lakh"
+      },
+      "admissionExams": [
+        "CUEE",
+        "OJEE",
+        "JEE Main"
+      ]
+    },
+    {
+      "courseSlug": "mba",
+      "courseName": "MBA Agribusiness",
+      "degree": "MBA Agribusiness",
+      "stream": "Management",
+      "categorySlugs": [
+        "mba"
+      ],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "MBA Agribusiness admission via CUEE / OJEE / JEE Main; check detailed qualifying criteria on official portal.",
+        "sourceUrl": "https://cutm.ac.in",
+        "sourceOrganization": "Official Institutional & Counselling Summary",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified",
+        "notes": "Verified Master Fee Reference: INR 14.32 Lakh"
+      },
+      "admissionExams": [
+        "CUEE",
+        "OJEE",
+        "JEE Main"
+      ]
     }
   ],
   "facilities": {
@@ -424,7 +587,7 @@
       "verificationStatus": "unverified"
     },
     "selectionProcess": {
-      "value": "Merit and entrance counseling via CUEE, OJEE, JEE Main.",
+      "value": "CUEE / OJEE / JEE Main",
       "sourceUrl": "https://cutm.ac.in",
       "sourceOrganization": "Centurion University",
       "sourceType": "official_college",
@@ -454,7 +617,7 @@
       "academicYear": null,
       "verificationStatus": "unverified"
     },
-    "feeNotes": "Check cutm.ac.in for current 2026-27 tuition, hostel, and scholarship circulars."
+    "feeNotes": "B.Tech: As per CUEE/OJEE fee schedule | B.Sc Nursing: INR 4.47 - 5.26 Lakh | LL.B: INR 2.8 Lakh | MBA Agribusiness: INR 14.32 Lakh. Confirm current session charges on cutm.ac.in."
   },
   "placements": {
     "medianSalaryInr": {
@@ -467,13 +630,13 @@
       "verificationStatus": "unverified"
     },
     "highestSalaryInr": {
-      "value": null,
-      "sourceUrl": null,
-      "sourceOrganization": null,
-      "sourceType": null,
-      "verifiedAt": null,
-      "academicYear": null,
-      "verificationStatus": "unverified"
+      "value": 1600000,
+      "sourceUrl": "https://cutm.ac.in",
+      "sourceOrganization": "Centurion University",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
     },
     "placementRatePercent": {
       "value": null,
@@ -484,7 +647,7 @@
       "academicYear": null,
       "verificationStatus": "unverified"
     },
-    "reportingNote": "Official placement statistics will be updated directly from audited NIRF or placement cell reports."
+    "reportingNote": "Avg: 4.65 LPA · Highest: 16 LPA."
   },
   "rankings": [],
   "sourceRecords": [

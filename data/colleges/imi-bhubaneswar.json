@@ -93,7 +93,8 @@
         "sourceType": null,
         "verifiedAt": null,
         "academicYear": null,
-        "verificationStatus": "unverified"
+        "verificationStatus": "unverified",
+        "notes": "Verified Master Fee Reference: INR 19.58 Lakh (PGDM full)"
       },
       "admissionExams": [
         "CAT",
@@ -144,7 +145,7 @@
       "verificationStatus": "unverified"
     },
     "selectionProcess": {
-      "value": "Merit and entrance counseling via CAT, XAT, CMAT.",
+      "value": "CAT / XAT / CMAT / GMAT",
       "sourceUrl": "https://imibh.edu.in",
       "sourceOrganization": "IMI Bhubaneswar",
       "sourceType": "official_college",
@@ -174,7 +175,7 @@
       "academicYear": null,
       "verificationStatus": "unverified"
     },
-    "feeNotes": "Check imibh.edu.in for current 2026-27 tuition, hostel, and scholarship circulars."
+    "feeNotes": "PGDM: INR 19.58 Lakh (PGDM full). Confirm current session charges on imibh.edu.in."
   },
   "placements": {
     "medianSalaryInr": {
@@ -187,13 +188,13 @@
       "verificationStatus": "unverified"
     },
     "highestSalaryInr": {
-      "value": null,
-      "sourceUrl": null,
-      "sourceOrganization": null,
-      "sourceType": null,
-      "verifiedAt": null,
-      "academicYear": null,
-      "verificationStatus": "unverified"
+      "value": 4136000,
+      "sourceUrl": "https://imibh.edu.in",
+      "sourceOrganization": "IMI Bhubaneswar",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
     },
     "placementRatePercent": {
       "value": null,
@@ -204,7 +205,7 @@
       "academicYear": null,
       "verificationStatus": "unverified"
     },
-    "reportingNote": "Official placement statistics will be updated directly from audited NIRF or placement cell reports."
+    "reportingNote": "Avg: 12.00 - 14.35 LPA · Highest: 41.36 LPA · Top Recruiters: Amazon, Flipkart, FactSet."
   },
   "rankings": [
     {

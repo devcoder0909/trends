@@ -5,11 +5,14 @@ import {
   extractCollegeDisplayStats,
   getCollegeBySlug,
   getCompactColleges,
+  getMasterCollegeBySlug,
   getPublishedColleges,
   getSeedHighlightsMap,
+  type MasterOfferedCourse,
 } from '@/lib/data/colleges';
+import type { CollegeCourseOffering } from '@/lib/data/types';
 import { getCollegeMainMetadata } from '@/lib/seo/college-meta';
-import { buildCanonical, SITE_URL } from '@/lib/seo/meta';
+import { buildCanonical } from '@/lib/seo/meta';
 import { getSeoYear } from '@/lib/seo/year';
 import { buildBreadcrumbSchema, buildCollegeSchema, buildFaqSchema, type FaqItem } from '@/lib/schema/jsonld';
 import { JsonLd } from '@/components/JsonLd';
@@ -17,6 +20,109 @@ import { CollegeShell } from '@/components/CollegeShell';
 import { CollegeCard } from '@/components/CollegeCard';
 
 export const dynamicParams = false;
+
+interface UnifiedCourseRow {
+  key: string;
+  title: string;
+  subtitle: string | null;
+  stream: string;
+  duration: string;
+  intake: string;
+  exams: string;
+  totalFee: string;
+}
+
+function normalizeCourseKey(value: string): string {
+  return value.toLowerCase().replace(/[^a-z0-9]/g, '');
+}
+
+function buildUnifiedCourseRows(
+  collegeCourses: CollegeCourseOffering[],
+  masterCourses: MasterOfferedCourse[],
+  fallbackExams: string[],
+): UnifiedCourseRow[] {
+  const usedMaster = new Set<number>();
+  const matchedIndices = new Array<number>(collegeCourses.length).fill(-1);
+
+  // Pass 1: exact normalized course/degree name or verified fee-reference note match
+  collegeCourses.forEach((cr, ci) => {
+    const crNameNorm = normalizeCourseKey(cr.courseName);
+    const crDegNorm = normalizeCourseKey(cr.degree);
+    const idx = masterCourses.findIndex(
+      (mc, mi) =>
+        !usedMaster.has(mi) &&
+        (normalizeCourseKey(mc.course) === crNameNorm ||
+          normalizeCourseKey(mc.course) === crDegNorm ||
+          Boolean(mc.totalFeesInr && cr.totalFeeInr.notes?.includes(mc.totalFeesInr))),
+    );
+    if (idx !== -1) {
+      usedMaster.add(idx);
+      matchedIndices[ci] = idx;
+    }
+  });
+
+  // Pass 2: safe fallback for B.Sc (Hons) <-> BSc Honours without crossing Nursing/Agriculture
+  collegeCourses.forEach((cr, ci) => {
+    if (matchedIndices[ci] !== -1) return;
+    if (cr.courseSlug !== 'bsc') return;
+    const idx = masterCourses.findIndex((mc, mi) => {
+      if (usedMaster.has(mi)) return false;
+      const mcNorm = normalizeCourseKey(mc.course);
+      return mcNorm.startsWith('bsc') && !mcNorm.includes('nursing') && !mcNorm.includes('agri');
+    });
+    if (idx !== -1) {
+      usedMaster.add(idx);
+      matchedIndices[ci] = idx;
+    }
+  });
+
+  const rows: UnifiedCourseRow[] = collegeCourses.map((cr, ci) => {
+    const mc = matchedIndices[ci] !== -1 ? masterCourses[matchedIndices[ci]] : null;
+    const title = mc ? mc.course : cr.courseName;
+    const subtitle =
+      mc && normalizeCourseKey(mc.course) !== normalizeCourseKey(cr.courseName) ? cr.courseName : null;
+    const duration =
+      mc?.duration && mc.duration !== 'Verify on official portal'
+        ? mc.duration
+        : cr.durationYears
+          ? `${cr.durationYears} yrs`
+          : 'Verify on official portal';
+    const totalFee = mc
+      ? mc.totalFeesInr ?? 'Verify on official portal'
+      : cr.totalFeeInr.value && cr.totalFeeInr.value > 0
+        ? `₹${cr.totalFeeInr.value.toLocaleString('en-IN')}`
+        : cr.annualFeeInr.value && cr.annualFeeInr.value > 0
+          ? `₹${cr.annualFeeInr.value.toLocaleString('en-IN')}/yr`
+          : 'Verify on official portal';
+
+    return {
+      key: `${cr.courseSlug}-${ci}`,
+      title,
+      subtitle,
+      stream: cr.stream,
+      duration,
+      intake: cr.intake.value !== null ? `${cr.intake.value} seats` : 'Not yet verified',
+      exams: cr.admissionExams.join(', ') || fallbackExams.join(', ') || 'Merit',
+      totalFee,
+    };
+  });
+
+  masterCourses.forEach((mc, mi) => {
+    if (usedMaster.has(mi)) return;
+    rows.push({
+      key: `master-${mi}-${normalizeCourseKey(mc.course)}`,
+      title: mc.course,
+      subtitle: null,
+      stream: 'Verified Offering',
+      duration: mc.duration || 'Verify on official portal',
+      intake: 'Verify on official portal',
+      exams: fallbackExams.join(', ') || 'Official counseling',
+      totalFee: mc.totalFeesInr ?? 'Verify on official portal',
+    });
+  });
+
+  return rows;
+}
 
 export async function generateStaticParams() {
   const colleges = await getPublishedColleges();
@@ -40,19 +146,34 @@ export default async function CollegeProfilePage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const [college, allColleges, allCompact, seedMap] = await Promise.all([
+  const [college, allColleges, allCompact, seedMap, master] = await Promise.all([
     getCollegeBySlug(slug),
     getPublishedColleges(),
     getCompactColleges(),
     getSeedHighlightsMap(),
+    getMasterCollegeBySlug(slug),
   ]);
   if (!college) notFound();
 
   const { currentYear, academicSession } = getSeoYear();
   const focusName = college.shortName || college.name;
-  const stats = extractCollegeDisplayStats(college, seedMap.get(college.slug));
+  const stats = extractCollegeDisplayStats(college, seedMap.get(college.slug), master);
   const canonical = buildCanonical(`/colleges/${college.slug}/`);
   const exams = college.admission.acceptedExams.value?.join(', ') ?? 'official entrance / merit counseling';
+  const courseRows = buildUnifiedCourseRows(
+    college.courses,
+    master?.offeredCourses ?? [],
+    master?.entranceExams ?? college.admission.acceptedExams.value ?? [],
+  );
+  const ps = master?.placementsSummary ?? null;
+  const placementMetrics = [
+    ps?.average_package_lpa ? { label: 'Average Package', value: ps.average_package_lpa } : null,
+    ps?.median_package_lpa ? { label: 'Median Package', value: ps.median_package_lpa } : null,
+    ps?.highest_package_lpa ? { label: 'Highest Package', value: ps.highest_package_lpa } : null,
+    ps?.internship_stipend ? { label: 'Internship Stipend', value: ps.internship_stipend } : null,
+    ps?.service_bond ? { label: 'Service Bond', value: ps.service_bond } : null,
+  ].filter((item): item is { label: string; value: string } => item !== null);
+  const topRecruiters = ps?.top_recruiters ?? [];
 
   const breadcrumbs = [
     { name: 'Home', url: buildCanonical('/') },
@@ -63,11 +184,11 @@ export default async function CollegeProfilePage({
   const faqs: FaqItem[] = [
     {
       question: `What courses are offered at ${focusName} for ${academicSession}?`,
-      answer: `${college.name} offers ${college.courses.map((c) => c.courseName).join(', ')} in ${college.cityName}, Odisha.`,
+      answer: `${college.name} offers ${courseRows.map((c) => c.title).join(', ')} in ${college.cityName}, Odisha.`,
     },
     {
       question: `Which entrance exams are accepted by ${focusName} in ${currentYear}?`,
-      answer: `Admissions are conducted through ${college.admission.admissionAuthority.value ?? 'official counseling'} via ${exams}.`,
+      answer: `Admissions are conducted through ${master?.admissionChannel ?? college.admission.admissionAuthority.value ?? 'official counseling'} via ${exams}.`,
     },
     {
       question: `What is the official website of ${focusName}?`,
@@ -102,7 +223,22 @@ export default async function CollegeProfilePage({
     ...(college.categorySlugs.includes('bca')
       ? [{ label: 'BCA Colleges in Odisha', href: '/bca-colleges-odisha/' }]
       : []),
-    ...(['bhubaneswar', 'cuttack', 'rourkela', 'sambalpur', 'berhampur'].includes(college.city)
+    ...(college.categorySlugs.includes('law')
+      ? [{ label: 'Law Colleges in Odisha', href: '/law-colleges-in-odisha/' }]
+      : []),
+    ...(college.categorySlugs.includes('pharmacy')
+      ? [{ label: 'B.Pharm Colleges in Odisha', href: '/bpharm-colleges-in-odisha/' }]
+      : []),
+    ...(college.categorySlugs.includes('nursing')
+      ? [{ label: 'B.Sc Nursing Colleges in Odisha', href: '/bsc-nursing-colleges-in-odisha/' }]
+      : []),
+    ...(college.categorySlugs.includes('agriculture')
+      ? [{ label: 'Agriculture Colleges in Odisha', href: '/agriculture-colleges-in-odisha/' }]
+      : []),
+    ...(college.categorySlugs.includes('paramedical')
+      ? [{ label: 'Paramedical Colleges in Odisha', href: '/paramedical-colleges-in-odisha/' }]
+      : []),
+    ...(['bhubaneswar', 'cuttack', 'rourkela', 'sambalpur', 'berhampur', 'balasore', 'puri'].includes(college.city)
       ? [{ label: `Colleges in ${college.cityName}`, href: `/colleges-${college.city}/` }]
       : []),
   ];
@@ -158,8 +294,13 @@ export default async function CollegeProfilePage({
       <section className="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-xs">
         <div className="border-b border-slate-200 px-5 py-4">
           <h2 className="text-lg font-bold text-slate-900">
-            {focusName} Courses &amp; Eligibility ({academicSession})
+            {focusName} Offered Courses &amp; Total Fees ({academicSession})
           </h2>
+          {master?.admissionChannel && (
+            <p className="mt-1 text-xs text-slate-600">
+              <strong>Admission Channel:</strong> {master.admissionChannel}
+            </p>
+          )}
         </div>
         <table className="w-full border-collapse text-left text-sm">
           <thead className="bg-slate-50 text-xs font-semibold uppercase text-slate-600">
@@ -169,26 +310,90 @@ export default async function CollegeProfilePage({
               <th className="p-3">Duration</th>
               <th className="p-3">Verified Intake</th>
               <th className="p-3">Entrance Exams</th>
-              <th className="p-3">Annual Tuition</th>
+              <th className="p-3">Verified Total Fees</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-200">
-            {college.courses.map((cr) => (
-              <tr key={cr.courseSlug}>
-                <td className="p-3 font-semibold text-slate-900">{cr.courseName}</td>
-                <td className="p-3 text-slate-700">{cr.stream}</td>
-                <td className="p-3 text-slate-700">{cr.durationYears ? `${cr.durationYears} yrs` : '—'}</td>
-                <td className="p-3 text-slate-700">
-                  {cr.intake.value !== null ? `${cr.intake.value} seats` : 'Not yet verified'}
+            {courseRows.map((row) => (
+              <tr key={row.key}>
+                <td className="p-3 font-semibold text-slate-900">
+                  <div>{row.title}</div>
+                  {row.subtitle && <div className="text-xs font-normal text-slate-500">{row.subtitle}</div>}
                 </td>
-                <td className="p-3 text-slate-700">{cr.admissionExams.join(', ') || 'Merit'}</td>
-                <td className="p-3 text-slate-700">
-                  {cr.annualFeeInr.value ? `₹${cr.annualFeeInr.value.toLocaleString('en-IN')}` : 'Check official circular'}
-                </td>
+                <td className="p-3 text-slate-700">{row.stream}</td>
+                <td className="p-3 text-slate-700">{row.duration}</td>
+                <td className="p-3 text-slate-700">{row.intake}</td>
+                <td className="p-3 text-slate-700">{row.exams}</td>
+                <td className="p-3 font-medium text-slate-900">{row.totalFee}</td>
               </tr>
             ))}
           </tbody>
         </table>
+      </section>
+
+      <section
+        aria-label="Cutoff, Seat Intake and Placement Highlights"
+        className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs space-y-4"
+      >
+        <h2 className="text-lg font-bold text-slate-900">
+          Cutoff, Seat Intake &amp; Placement Highlights ({currentYear})
+        </h2>
+
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+          <div className="rounded-lg border border-slate-200 bg-slate-50 p-3.5">
+            <div className="text-xs font-semibold uppercase text-slate-500">Admission Channel</div>
+            <div className="mt-1 text-sm font-semibold text-slate-900">
+              {master?.admissionChannel ??
+                college.admission.admissionAuthority.value ??
+                'Official counseling / institutional admission'}
+            </div>
+          </div>
+          <div className="rounded-lg border border-slate-200 bg-slate-50 p-3.5">
+            <div className="text-xs font-semibold uppercase text-slate-500">Cutoff Snapshot</div>
+            <div className="mt-1 text-sm font-semibold text-slate-900">
+              {master?.cutoffSnapshot ?? 'Refer to official counseling releases'}
+            </div>
+          </div>
+          <div className="rounded-lg border border-slate-200 bg-slate-50 p-3.5">
+            <div className="text-xs font-semibold uppercase text-slate-500">Seat Intake Snapshot</div>
+            <div className="mt-1 text-sm font-semibold text-slate-900">
+              {master?.seatIntakeSnapshot ?? stats.seatSummary ?? 'Verify seat matrix on official portal'}
+            </div>
+          </div>
+        </div>
+
+        {placementMetrics.length > 0 ? (
+          <div className="space-y-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {placementMetrics.map((metric) => (
+                <div key={metric.label} className="rounded-lg border border-emerald-200 bg-emerald-50/50 p-3.5">
+                  <div className="text-xs font-semibold uppercase text-emerald-800">{metric.label}</div>
+                  <div className="mt-1 text-sm font-bold text-slate-900">{metric.value}</div>
+                </div>
+              ))}
+            </div>
+            {topRecruiters.length > 0 && (
+              <div>
+                <div className="mb-1.5 text-xs font-semibold uppercase text-slate-500">Top Recruiters</div>
+                <div className="flex flex-wrap gap-2">
+                  {topRecruiters.map((recruiter) => (
+                    <span
+                      key={recruiter}
+                      className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-700"
+                    >
+                      {recruiter}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        ) : (
+          <p className="text-sm text-slate-700">
+            <strong>Placement Overview:</strong>{' '}
+            {stats.placementSummary ?? college.placements.reportingNote ?? 'Pending verified NIRF placement disclosure'}
+          </p>
+        )}
       </section>
 
       <section className="grid grid-cols-1 gap-4 md:grid-cols-2">

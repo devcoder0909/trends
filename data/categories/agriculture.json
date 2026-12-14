@@ -1,0 +1,13 @@
+{
+  "slug": "agriculture",
+  "name": "Agriculture Colleges",
+  "shortLabel": "Agriculture & Allied",
+  "stream": "Agriculture & Allied Sciences",
+  "degreeLevel": "Multi-level",
+  "routePattern": "state-only",
+  "enabledCitySlugs": [],
+  "overview": "ICAR-recognized agricultural universities and faculties offering B.Sc Agriculture, B.V.Sc & AH, Forestry, and Agricultural Engineering.",
+  "typicalEntranceExams": ["OUAT Entrance", "ICAR AIEEA", "CUEE", "SAAT"],
+  "published": true,
+  "lastUpdated": "2026-12-14"
+}

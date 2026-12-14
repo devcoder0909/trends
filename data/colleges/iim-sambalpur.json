@@ -7,6 +7,7 @@
   "establishedYear": 2015,
   "description": "Indian Institute of Management Sambalpur (IIM Sambalpur), established in 2015, is an Institute of National Importance under the IIM Act located at Basantpur, Sambalpur, Odisha. Ranked #34 in Management in NIRF 2025, it offers a flagship residential MBA, MBA in Business Analytics, Executive MBA, and doctoral programs.",
   "highlights": [
+    "NIRF Management #34 (2025) / #50 (2024); 200+ acre permanent campus at Basantpur.",
     "Institute of National Importance under the IIM Act, Ministry of Education",
     "Ranked #34 in Management in NIRF 2025 (up from #50 in NIRF 2024)",
     "Permanent campus at Basantpur, Sambalpur"
@@ -95,10 +96,66 @@
         "sourceType": null,
         "verifiedAt": null,
         "academicYear": null,
-        "verificationStatus": "unverified"
+        "verificationStatus": "unverified",
+        "notes": "Verified Master Fee Reference: INR 21.13 Lakh"
       },
       "admissionExams": [
-        "CAT"
+        "CAT",
+        "GMAT",
+        "GRE"
+      ]
+    },
+    {
+      "courseSlug": "phd",
+      "courseName": "Ph.D",
+      "degree": "Ph.D",
+      "stream": "Research & Doctoral Studies",
+      "categorySlugs": [
+        "general-degree"
+      ],
+      "durationYears": 5,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "Ph.D admission via CAT (CAP / IIM Sambalpur); check detailed qualifying criteria on official portal.",
+        "sourceUrl": "https://iimsambalpur.ac.in",
+        "sourceOrganization": "Official Institutional & Counselling Summary",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified",
+        "notes": "Verified Master Fee Reference: INR 12.25 Lakh (program ref)"
+      },
+      "admissionExams": [
+        "CAT",
+        "GMAT",
+        "GRE"
       ]
     }
   ],
@@ -146,12 +203,12 @@
       "verificationStatus": "unverified"
     },
     "selectionProcess": {
-      "value": "CAT score shortlisting followed by personal interview and composite merit evaluation.",
+      "value": "CAT (CAP / IIM Sambalpur)",
       "sourceUrl": "https://iimsambalpur.ac.in",
       "sourceOrganization": "IIM Sambalpur",
       "sourceType": "official_college",
       "verifiedAt": "2026-12-14",
-      "academicYear": "2025-26",
+      "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
     "officialAdmissionUrl": "https://iimsambalpur.ac.in"
@@ -176,7 +233,7 @@
       "academicYear": null,
       "verificationStatus": "unverified"
     },
-    "feeNotes": "Check iimsambalpur.ac.in for the official batch-wise MBA fee schedule."
+    "feeNotes": "MBA: INR 21.13 Lakh | Ph.D: INR 12.25 Lakh (program ref). Confirm current session charges on iimsambalpur.ac.in."
   },
   "placements": {
     "medianSalaryInr": {
@@ -189,13 +246,13 @@
       "verificationStatus": "unverified"
     },
     "highestSalaryInr": {
-      "value": null,
-      "sourceUrl": null,
-      "sourceOrganization": null,
-      "sourceType": null,
-      "verifiedAt": null,
-      "academicYear": null,
-      "verificationStatus": "unverified"
+      "value": 4860000,
+      "sourceUrl": "https://iimsambalpur.ac.in",
+      "sourceOrganization": "IIM Sambalpur",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
     },
     "placementRatePercent": {
       "value": null,
@@ -206,7 +263,7 @@
       "academicYear": null,
       "verificationStatus": "unverified"
     },
-    "reportingNote": "Audited placement figures are added only after direct verification of official IIM Sambalpur placement reports."
+    "reportingNote": "Avg: 15.03 - 15.65 LPA · Highest: 48.60 LPA · Top Recruiters: Amazon, Ernst & Young, Tata Motors."
   },
   "rankings": [
     {

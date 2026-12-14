@@ -49,7 +49,8 @@
     "engineering",
     "btech",
     "mca",
-    "autonomous"
+    "autonomous",
+    "general-degree"
   ],
   "courses": [
     {
@@ -97,7 +98,8 @@
         "sourceType": null,
         "verifiedAt": null,
         "academicYear": null,
-        "verificationStatus": "unverified"
+        "verificationStatus": "unverified",
+        "notes": "Verified Master Fee Reference: INR 2.94 Lakh"
       },
       "admissionExams": [
         "OJEE",
@@ -299,7 +301,7 @@
       "verificationStatus": "unverified"
     },
     "selectionProcess": {
-      "value": "Merit and entrance counseling via OJEE, JEE Main.",
+      "value": "OJEE / JEE Main Counselling, SAMS Diploma",
       "sourceUrl": "https://igitsarang.ac.in",
       "sourceOrganization": "IGIT Sarang",
       "sourceType": "official_college",
@@ -329,7 +331,7 @@
       "academicYear": null,
       "verificationStatus": "unverified"
     },
-    "feeNotes": "Check igitsarang.ac.in for current 2026-27 tuition, hostel, and scholarship circulars."
+    "feeNotes": "B.Tech: INR 2.94 Lakh. Confirm current session charges on igitsarang.ac.in."
   },
   "placements": {
     "medianSalaryInr": {
@@ -359,7 +361,7 @@
       "academicYear": null,
       "verificationStatus": "unverified"
     },
-    "reportingNote": "Official placement statistics will be updated directly from audited NIRF or placement cell reports."
+    "reportingNote": "Avg: 3.0 LPA · Top Recruiters: TCS, Infosys, Wipro, HCL, Cognizant."
   },
   "rankings": [],
   "sourceRecords": [

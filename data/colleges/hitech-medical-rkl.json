@@ -93,7 +93,8 @@
         "sourceType": null,
         "verifiedAt": null,
         "academicYear": null,
-        "verificationStatus": "unverified"
+        "verificationStatus": "unverified",
+        "notes": "Verified Master Fee Reference: INR 34.16 - 42.7 Lakh"
       },
       "admissionExams": [
         "NEET UG (OJEE State)"
@@ -140,7 +141,7 @@
       "verificationStatus": "unverified"
     },
     "selectionProcess": {
-      "value": "Merit and entrance counseling via NEET UG (OJEE State).",
+      "value": "OJEE / DMET Odisha Private MBBS Counselling",
       "sourceUrl": "https://hi-techmedicalrourkela.org",
       "sourceOrganization": "Hi-Tech Medical Rourkela",
       "sourceType": "official_college",
@@ -170,7 +171,7 @@
       "academicYear": null,
       "verificationStatus": "unverified"
     },
-    "feeNotes": "Check hi-techmedicalrourkela.org for current 2026-27 tuition, hostel, and scholarship circulars."
+    "feeNotes": "MBBS: INR 34.16 - 42.7 Lakh. Confirm current session charges on hi-techmedicalrourkela.org."
   },
   "placements": {
     "medianSalaryInr": {

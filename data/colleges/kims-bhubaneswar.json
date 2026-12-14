@@ -46,7 +46,8 @@
   ],
   "accreditations": [],
   "categorySlugs": [
-    "medical"
+    "medical",
+    "general-degree"
   ],
   "courses": [
     {
@@ -93,7 +94,8 @@
         "sourceType": null,
         "verifiedAt": null,
         "academicYear": null,
-        "verificationStatus": "unverified"
+        "verificationStatus": "unverified",
+        "notes": "Verified Master Fee Reference: INR 93.25 Lakh"
       },
       "admissionExams": [
         "NEET UG (MCC Deemed)"
@@ -148,6 +150,58 @@
       "admissionExams": [
         "NEET UG (MCC Deemed)"
       ]
+    },
+    {
+      "courseSlug": "md-ms",
+      "courseName": "MD General Medicine",
+      "degree": "MD General Medicine",
+      "stream": "Medical & Health Sciences",
+      "categorySlugs": [
+        "medical"
+      ],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified",
+        "notes": "250 MBBS seats"
+      },
+      "eligibility": {
+        "value": "MD General Medicine admission via MCC Deemed University NEET UG / PG Counselling; check detailed qualifying criteria on official portal.",
+        "sourceUrl": "https://kims.kiit.ac.in",
+        "sourceOrganization": "Official Institutional & Counselling Summary",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified",
+        "notes": "Verified Master Fee Reference: INR 63.75 Lakh"
+      },
+      "admissionExams": [
+        "NEET UG (MCC Deemed)"
+      ]
     }
   ],
   "facilities": {
@@ -190,7 +244,7 @@
       "verificationStatus": "unverified"
     },
     "selectionProcess": {
-      "value": "Merit and entrance counseling via NEET UG (MCC Deemed).",
+      "value": "MCC Deemed University NEET UG / PG Counselling",
       "sourceUrl": "https://kims.kiit.ac.in",
       "sourceOrganization": "KIMS Bhubaneswar",
       "sourceType": "official_college",
@@ -220,7 +274,7 @@
       "academicYear": null,
       "verificationStatus": "unverified"
     },
-    "feeNotes": "Check kims.kiit.ac.in for current 2026-27 tuition, hostel, and scholarship circulars."
+    "feeNotes": "MBBS: INR 93.25 Lakh | MD General Medicine: INR 63.75 Lakh. Confirm current session charges on kims.kiit.ac.in."
   },
   "placements": {
     "medianSalaryInr": {

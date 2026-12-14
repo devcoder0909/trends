@@ -1,0 +1,15 @@
+{
+  "slug": "bpt",
+  "name": "Bachelor of Physiotherapy & Allied Health Sciences (BPT / OT Tech)",
+  "shortName": "BPT / Allied",
+  "level": "Undergraduate",
+  "stream": "Allied Health Sciences",
+  "categorySlug": "paramedical",
+  "typicalDurationYears": 4,
+  "overview": "Undergraduate clinical rehabilitation and allied health science programs including Physiotherapy (BPT) and Operation Theatre Technology.",
+  "typicalEligibility": "10+2 Science (PCB) subject to Odisha Paramedical / university admission norms.",
+  "commonEntranceExams": ["Odisha Paramedical Admission", "SAAT"],
+  "careerPathways": ["Physiotherapist", "Hospital Rehabilitation Specialist", "Sports Medicine"],
+  "published": true,
+  "lastUpdated": "2026-12-14"
+}

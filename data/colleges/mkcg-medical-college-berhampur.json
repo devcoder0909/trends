@@ -7,6 +7,7 @@
   "establishedYear": 1962,
   "description": "Maharaja Krishna Chandra Gajapati (MKCG) Medical College and Hospital, established in 1962 in Berhampur, Ganjam district, is southern Odisha's primary government medical institution. Recognized by NMC and accredited with NAAC A+, it offers 250 annual MBBS seats.",
   "highlights": [
+    "Established 1962; 250 MBBS seats; primary govt medical hub for southern Odisha.",
     "Established in 1962 serving southern Odisha from Berhampur",
     "Recognized by NMC with 250 annual MBBS seats",
     "Accredited with NAAC Grade A+"
@@ -105,10 +106,12 @@
         "sourceType": null,
         "verifiedAt": null,
         "academicYear": null,
-        "verificationStatus": "unverified"
+        "verificationStatus": "unverified",
+        "notes": "Verified Master Fee Reference: INR 1.43 - 1.90 Lakh total"
       },
       "admissionExams": [
-        "NEET-UG"
+        "NEET-UG",
+        "NEET UG (OJEE / MCC)"
       ]
     }
   ],
@@ -157,12 +160,12 @@
       "verificationStatus": "unverified"
     },
     "selectionProcess": {
-      "value": "NEET-UG merit counseling through OJEE and MCC.",
-      "sourceUrl": "https://ojee.nic.in",
-      "sourceOrganization": "OJEE Cell, Government of Odisha",
-      "sourceType": "state_authority",
+      "value": "NEET UG / PG (85% State Quota & 15% AIQ)",
+      "sourceUrl": "https://www.mkcgmch.org",
+      "sourceOrganization": "MKCG Medical College, Berhampur",
+      "sourceType": "official_college",
       "verifiedAt": "2026-12-14",
-      "academicYear": "2025-26",
+      "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
     "officialAdmissionUrl": "https://www.mkcgmch.org"
@@ -187,7 +190,7 @@
       "academicYear": null,
       "verificationStatus": "unverified"
     },
-    "feeNotes": "Check official DMET Odisha / OJEE circulars for annual government MBBS tuition fees."
+    "feeNotes": "MBBS: INR 1.43 - 1.90 Lakh total. Confirm current session charges on mkcgmch.org."
   },
   "placements": {
     "medianSalaryInr": {

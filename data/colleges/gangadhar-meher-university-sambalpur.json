@@ -7,6 +7,7 @@
   "establishedYear": 1944,
   "description": "Gangadhar Meher University (GM University) in Sambalpur, Odisha began as Sambalpur College in 1944 and became a unitary state university in 2015. Accredited with NAAC Grade 'A', it offers undergraduate, postgraduate, MBA, MCA, and doctoral programs across Arts, Science, and Commerce.",
   "highlights": [
+    "Premier state university in western Odisha (formerly GM Autonomous College).",
     "Originally established in 1944; upgraded to Unitary State University in 2015",
     "Accredited with NAAC Grade 'A'",
     "Major public university serving western Odisha from Amruta Vihar, Sambalpur"
@@ -62,7 +63,8 @@
     "bsc",
     "mba",
     "mca",
-    "autonomous"
+    "autonomous",
+    "bba"
   ],
   "courses": [
     {
@@ -164,7 +166,10 @@
         "verificationStatus": "unverified"
       },
       "admissionExams": [
-        "SAMS Odisha (+3) Merit"
+        "SAMS Odisha (+3) Merit",
+        "SAMS Odisha",
+        "CPET",
+        "OJEE"
       ]
     },
     {
@@ -214,7 +219,9 @@
         "verificationStatus": "unverified"
       },
       "admissionExams": [
-        "OJEE"
+        "OJEE",
+        "SAMS Odisha",
+        "CPET"
       ]
     },
     {
@@ -264,6 +271,216 @@
         "verificationStatus": "unverified"
       },
       "admissionExams": [
+        "OJEE",
+        "SAMS Odisha",
+        "CPET"
+      ]
+    },
+    {
+      "courseSlug": "msc",
+      "courseName": "M.Sc",
+      "degree": "M.Sc",
+      "stream": "Postgraduate Studies",
+      "categorySlugs": [
+        "general-degree"
+      ],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "M.Sc admission via SAMS Odisha, CPET, OJEE; check detailed qualifying criteria on official portal.",
+        "sourceUrl": "https://www.gmuniversity.ac.in",
+        "sourceOrganization": "Official Institutional & Counselling Summary",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "SAMS Odisha",
+        "CPET",
+        "OJEE"
+      ]
+    },
+    {
+      "courseSlug": "ba",
+      "courseName": "BA",
+      "degree": "BA",
+      "stream": "Arts & Humanities",
+      "categorySlugs": [
+        "general-degree"
+      ],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "BA admission via SAMS Odisha, CPET, OJEE; check detailed qualifying criteria on official portal.",
+        "sourceUrl": "https://www.gmuniversity.ac.in",
+        "sourceOrganization": "Official Institutional & Counselling Summary",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "SAMS Odisha",
+        "CPET",
+        "OJEE"
+      ]
+    },
+    {
+      "courseSlug": "bcom",
+      "courseName": "B.Com",
+      "degree": "B.Com",
+      "stream": "Commerce & Finance",
+      "categorySlugs": [
+        "general-degree"
+      ],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "B.Com admission via SAMS Odisha, CPET, OJEE; check detailed qualifying criteria on official portal.",
+        "sourceUrl": "https://www.gmuniversity.ac.in",
+        "sourceOrganization": "Official Institutional & Counselling Summary",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "SAMS Odisha",
+        "CPET",
+        "OJEE"
+      ]
+    },
+    {
+      "courseSlug": "bba",
+      "courseName": "BBA",
+      "degree": "BBA",
+      "stream": "Management",
+      "categorySlugs": [
+        "bba"
+      ],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "BBA admission via SAMS Odisha, CPET, OJEE; check detailed qualifying criteria on official portal.",
+        "sourceUrl": "https://www.gmuniversity.ac.in",
+        "sourceOrganization": "Official Institutional & Counselling Summary",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "SAMS Odisha",
+        "CPET",
         "OJEE"
       ]
     }
@@ -314,12 +531,12 @@
       "verificationStatus": "unverified"
     },
     "selectionProcess": {
-      "value": "Merit-based selection via SAMS Odisha for UG/PG degree courses and OJEE for MBA/MCA.",
-      "sourceUrl": "https://www.samsodisha.gov.in",
-      "sourceOrganization": "SAMS Odisha",
-      "sourceType": "state_authority",
+      "value": "SAMS Odisha, CPET, OJEE",
+      "sourceUrl": "https://www.gmuniversity.ac.in",
+      "sourceOrganization": "GM University, Sambalpur",
+      "sourceType": "official_college",
       "verifiedAt": "2026-12-14",
-      "academicYear": "2025-26",
+      "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
     "officialAdmissionUrl": "https://www.gmuniversity.ac.in"

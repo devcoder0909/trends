@@ -7,6 +7,7 @@
   "establishedYear": 1943,
   "description": "Utkal University, founded in 1943 and headquartered at Vani Vihar, Bhubaneswar, is the oldest public university in Odisha. Accredited with NAAC A+, it serves as both a postgraduate teaching university offering MBA, MCA, MA, MSc, MCom, and Law programs and an affiliating university for colleges across coastal and central Odisha.",
   "highlights": [
+    "Oldest university in Odisha (est. 1943); NIRF University 101-150 (2024); 399.9-acre campus.",
     "Oldest university in Odisha (established November 27, 1943)",
     "Accredited with NAAC A+ Grade",
     "Major postgraduate teaching and affiliating state public university at Vani Vihar, Bhubaneswar"
@@ -62,7 +63,9 @@
     "mca",
     "general-degree",
     "bca",
-    "bsc"
+    "bsc",
+    "pharmacy",
+    "law"
   ],
   "courses": [
     {
@@ -216,6 +219,165 @@
       "admissionExams": [
         "CPET Odisha"
       ]
+    },
+    {
+      "courseSlug": "bpharm",
+      "courseName": "B.Pharm",
+      "degree": "B.Pharm",
+      "stream": "Pharmacy & Pharmaceutical Sciences",
+      "categorySlugs": [
+        "pharmacy"
+      ],
+      "durationYears": 4,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "B.Pharm admission via CPET, SAMS, OJEE, ULC Entrance; check detailed qualifying criteria on official portal.",
+        "sourceUrl": "https://utkaluniversity.ac.in",
+        "sourceOrganization": "Official Institutional & Counselling Summary",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified",
+        "notes": "Verified Master Fee Reference: INR 3.39 Lakh"
+      },
+      "admissionExams": [
+        "CPET Odisha",
+        "OJEE",
+        "SAMS"
+      ]
+    },
+    {
+      "courseSlug": "mpharm",
+      "courseName": "M.Pharm",
+      "degree": "M.Pharm",
+      "stream": "Pharmacy & Pharmaceutical Sciences",
+      "categorySlugs": [
+        "pharmacy"
+      ],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "M.Pharm admission via CPET, SAMS, OJEE, ULC Entrance; check detailed qualifying criteria on official portal.",
+        "sourceUrl": "https://utkaluniversity.ac.in",
+        "sourceOrganization": "Official Institutional & Counselling Summary",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified",
+        "notes": "Verified Master Fee Reference: INR 88,695"
+      },
+      "admissionExams": [
+        "CPET Odisha",
+        "OJEE",
+        "SAMS"
+      ]
+    },
+    {
+      "courseSlug": "law",
+      "courseName": "LL.B (ULC)",
+      "degree": "LL.B (ULC)",
+      "stream": "Law & Legal Studies",
+      "categorySlugs": [
+        "law"
+      ],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "LL.B (ULC) admission via CPET, SAMS, OJEE, ULC Entrance; check detailed qualifying criteria on official portal.",
+        "sourceUrl": "https://utkaluniversity.ac.in",
+        "sourceOrganization": "Official Institutional & Counselling Summary",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified",
+        "notes": "Verified Master Fee Reference: INR 6,990"
+      },
+      "admissionExams": [
+        "CPET Odisha",
+        "OJEE",
+        "SAMS"
+      ]
     }
   ],
   "facilities": {
@@ -263,12 +425,12 @@
       "verificationStatus": "unverified"
     },
     "selectionProcess": {
-      "value": "Centralized state CPET merit for PG degree courses and OJEE counseling for MBA/MCA.",
-      "sourceUrl": "https://www.samsodisha.gov.in",
-      "sourceOrganization": "SAMS Odisha",
-      "sourceType": "state_authority",
+      "value": "CPET, SAMS, OJEE, ULC Entrance",
+      "sourceUrl": "https://utkaluniversity.ac.in",
+      "sourceOrganization": "Utkal University",
+      "sourceType": "official_college",
       "verifiedAt": "2026-12-14",
-      "academicYear": "2025-26",
+      "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
     "officialAdmissionUrl": "https://utkaluniversity.ac.in"
@@ -293,7 +455,7 @@
       "academicYear": null,
       "verificationStatus": "unverified"
     },
-    "feeNotes": "Regular and self-financing department fee schedules are published in the annual Utkal University admission prospectus."
+    "feeNotes": "B.Pharm: INR 3.39 Lakh | M.Pharm: INR 88,695 | LL.B (ULC): INR 6,990. Confirm current session charges on utkaluniversity.ac.in."
   },
   "placements": {
     "medianSalaryInr": {

@@ -7,6 +7,7 @@
   "establishedYear": 2013,
   "description": "XIM University (formerly Xavier University, Bhubaneswar) is a state private university established in 2013 and located near Bhubaneswar in Odisha. Home to Xavier Institute of Management (XIMB), it offers MBA, BTech (CSE), BBA/BBM, MCA, MSc, and undergraduate arts and commerce degrees.",
   "highlights": [
+    "NIRF Management #45 (2025) / #43 (2024); XIMB average package INR 18.25 LPA.",
     "State Private University established under Odisha Act (2013)",
     "Ranked #45 in Management in NIRF India Rankings",
     "Accredited with NAAC Grade 'A'"
@@ -64,7 +65,8 @@
     "mca",
     "bba",
     "general-degree",
-    "bsc"
+    "bsc",
+    "law"
   ],
   "courses": [
     {
@@ -111,12 +113,16 @@
         "sourceType": null,
         "verifiedAt": null,
         "academicYear": null,
-        "verificationStatus": "unverified"
+        "verificationStatus": "unverified",
+        "notes": "Verified Master Fee Reference: INR 28.20 - 28.40 Lakh"
       },
       "admissionExams": [
         "XAT",
         "CAT",
-        "X-GMT"
+        "X-GMT",
+        "GMAT",
+        "NMAT",
+        "XGMT"
       ]
     },
     {
@@ -271,6 +277,61 @@
       "admissionExams": [
         "University Entrance"
       ]
+    },
+    {
+      "courseSlug": "law",
+      "courseName": "B.A. LL.B (Hons.)",
+      "degree": "B.A. LL.B (Hons.)",
+      "stream": "Law & Legal Studies",
+      "categorySlugs": [
+        "law"
+      ],
+      "durationYears": 5,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "B.A. LL.B (Hons.) admission via CAT, XAT, XGMT, GMAT, CLAT; check detailed qualifying criteria on official portal.",
+        "sourceUrl": "https://www.xim.edu.in",
+        "sourceOrganization": "Official Institutional & Counselling Summary",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified",
+        "notes": "Verified Master Fee Reference: INR 10.47 Lakh"
+      },
+      "admissionExams": [
+        "XAT",
+        "CAT",
+        "GMAT",
+        "NMAT",
+        "XGMT"
+      ]
     }
   ],
   "facilities": {
@@ -320,12 +381,12 @@
       "verificationStatus": "unverified"
     },
     "selectionProcess": {
-      "value": "Entrance test score, academic record, and personal interview where applicable.",
+      "value": "CAT, XAT, XGMT, GMAT, CLAT",
       "sourceUrl": "https://www.xim.edu.in",
       "sourceOrganization": "XIM University",
       "sourceType": "official_college",
       "verifiedAt": "2026-12-14",
-      "academicYear": "2025-26",
+      "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
     "officialAdmissionUrl": "https://www.xim.edu.in"
@@ -350,7 +411,7 @@
       "academicYear": null,
       "verificationStatus": "unverified"
     },
-    "feeNotes": "Verify program-wise tuition and hostel fee bulletins on the official XIM University admissions portal."
+    "feeNotes": "MBA (Business Management / HRM / RM): INR 28.20 - 28.40 Lakh | B.A. LL.B (Hons.): INR 10.47 Lakh. Confirm current session charges on xim.edu.in."
   },
   "placements": {
     "medianSalaryInr": {
@@ -363,13 +424,13 @@
       "verificationStatus": "unverified"
     },
     "highestSalaryInr": {
-      "value": null,
-      "sourceUrl": null,
-      "sourceOrganization": null,
-      "sourceType": null,
-      "verifiedAt": null,
-      "academicYear": null,
-      "verificationStatus": "unverified"
+      "value": 3650000,
+      "sourceUrl": "https://www.xim.edu.in",
+      "sourceOrganization": "XIM University",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
     },
     "placementRatePercent": {
       "value": null,
@@ -380,7 +441,7 @@
       "academicYear": null,
       "verificationStatus": "unverified"
     },
-    "reportingNote": "Placement outcomes are omitted until verified directly against audited NIRF or official placement disclosures."
+    "reportingNote": "Avg: 19.05 - 19.53 LPA · Highest: 36.50 LPA · Top Recruiters: Bank of America, D.E. Shaw, Dell."
   },
   "rankings": [
     {

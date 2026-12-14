@@ -7,6 +7,7 @@
   "establishedYear": 1957,
   "description": "Buxi Jagabandhu Bidyadhar (BJB) Autonomous College, established in 1957 in Bhubaneswar and granted autonomous status in 1999, is a leading NAAC 'A' grade government degree college affiliated to Utkal University. It offers BA, BSc, BCom, BBA, BCA, and postgraduate courses.",
   "highlights": [
+    "Established 1957; top-ranked government autonomous degree college in Bhubaneswar.",
     "Established in 1957; Autonomous Government College since 1999",
     "Accredited with NAAC Grade 'A'",
     "Offers regular +3 degree courses alongside self-financing BBA, BCA, and PG programs"
@@ -164,7 +165,8 @@
         "verificationStatus": "unverified"
       },
       "admissionExams": [
-        "SAMS Odisha (+3) Merit"
+        "SAMS Odisha (+3) Merit",
+        "SAMS Odisha (+3)"
       ]
     },
     {
@@ -265,6 +267,206 @@
       "admissionExams": [
         "SAMS Odisha Merit"
       ]
+    },
+    {
+      "courseSlug": "ba",
+      "courseName": "BA (Hons)",
+      "degree": "BA (Hons)",
+      "stream": "Arts & Humanities",
+      "categorySlugs": [
+        "general-degree"
+      ],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "BA (Hons) admission via SAMS Odisha (+3); check detailed qualifying criteria on official portal.",
+        "sourceUrl": "https://bjbcollege.in",
+        "sourceOrganization": "Official Institutional & Counselling Summary",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "SAMS Odisha (+3)"
+      ]
+    },
+    {
+      "courseSlug": "bcom",
+      "courseName": "B.Com (Hons)",
+      "degree": "B.Com (Hons)",
+      "stream": "Commerce & Finance",
+      "categorySlugs": [
+        "general-degree"
+      ],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "B.Com (Hons) admission via SAMS Odisha (+3); check detailed qualifying criteria on official portal.",
+        "sourceUrl": "https://bjbcollege.in",
+        "sourceOrganization": "Official Institutional & Counselling Summary",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "SAMS Odisha (+3)"
+      ]
+    },
+    {
+      "courseSlug": "msc",
+      "courseName": "M.Sc",
+      "degree": "M.Sc",
+      "stream": "Postgraduate Studies",
+      "categorySlugs": [
+        "general-degree"
+      ],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "M.Sc admission via SAMS Odisha (+3); check detailed qualifying criteria on official portal.",
+        "sourceUrl": "https://bjbcollege.in",
+        "sourceOrganization": "Official Institutional & Counselling Summary",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "SAMS Odisha (+3)"
+      ]
+    },
+    {
+      "courseSlug": "msc",
+      "courseName": "MA",
+      "degree": "MA",
+      "stream": "Postgraduate Studies",
+      "categorySlugs": [
+        "general-degree"
+      ],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "MA admission via SAMS Odisha (+3); check detailed qualifying criteria on official portal.",
+        "sourceUrl": "https://bjbcollege.in",
+        "sourceOrganization": "Official Institutional & Counselling Summary",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "SAMS Odisha (+3)"
+      ]
     }
   ],
   "facilities": {
@@ -312,12 +514,12 @@
       "verificationStatus": "unverified"
     },
     "selectionProcess": {
-      "value": "Merit-based selection via SAMS Odisha e-admission portal.",
-      "sourceUrl": "https://www.samsodisha.gov.in",
-      "sourceOrganization": "SAMS Odisha",
-      "sourceType": "state_authority",
+      "value": "SAMS Odisha (+3)",
+      "sourceUrl": "https://bjbcollege.in",
+      "sourceOrganization": "BJB Autonomous College",
+      "sourceType": "official_college",
       "verifiedAt": "2026-12-14",
-      "academicYear": "2025-26",
+      "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
     "officialAdmissionUrl": "https://bjbcollege.in"

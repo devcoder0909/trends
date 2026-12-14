@@ -1,7 +1,13 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { FLAGSHIP_SLUGS, getCollegeBySlug } from '@/lib/data/colleges';
+import {
+  FLAGSHIP_SLUGS,
+  getCollegeBySlug,
+  getMasterCollegeBySlug,
+  type MasterOfferedCourse,
+} from '@/lib/data/colleges';
+import type { CollegeCourseOffering } from '@/lib/data/types';
 import { getCollegeSubPageMetadata } from '@/lib/seo/college-meta';
 import { buildCanonical } from '@/lib/seo/meta';
 import { getSeoYear } from '@/lib/seo/year';
@@ -10,6 +16,113 @@ import { JsonLd } from '@/components/JsonLd';
 import { CollegeShell } from '@/components/CollegeShell';
 
 export const dynamicParams = false;
+
+interface MatchedCourseRow {
+  key: string;
+  title: string;
+  subtitle: string | null;
+  stream: string;
+  duration: string;
+  intake: string;
+  totalFee: string;
+  exams: string;
+  eligibility: string;
+}
+
+function normalizeCourseKey(value: string): string {
+  return value.toLowerCase().replace(/[^a-z0-9]/g, '');
+}
+
+function buildMatchedCourseRows(
+  collegeCourses: CollegeCourseOffering[],
+  masterCourses: MasterOfferedCourse[],
+  fallbackExams: string[],
+  admissionChannel: string | null | undefined,
+): MatchedCourseRow[] {
+  const usedMaster = new Set<number>();
+  const matchedIndices = new Array<number>(collegeCourses.length).fill(-1);
+
+  collegeCourses.forEach((cr, ci) => {
+    const crNameNorm = normalizeCourseKey(cr.courseName);
+    const crDegNorm = normalizeCourseKey(cr.degree);
+    const idx = masterCourses.findIndex(
+      (mc, mi) =>
+        !usedMaster.has(mi) &&
+        (normalizeCourseKey(mc.course) === crNameNorm ||
+          normalizeCourseKey(mc.course) === crDegNorm ||
+          Boolean(mc.totalFeesInr && cr.totalFeeInr.notes?.includes(mc.totalFeesInr))),
+    );
+    if (idx !== -1) {
+      usedMaster.add(idx);
+      matchedIndices[ci] = idx;
+    }
+  });
+
+  collegeCourses.forEach((cr, ci) => {
+    if (matchedIndices[ci] !== -1) return;
+    if (cr.courseSlug !== 'bsc') return;
+    const idx = masterCourses.findIndex((mc, mi) => {
+      if (usedMaster.has(mi)) return false;
+      const mcNorm = normalizeCourseKey(mc.course);
+      return mcNorm.startsWith('bsc') && !mcNorm.includes('nursing') && !mcNorm.includes('agri');
+    });
+    if (idx !== -1) {
+      usedMaster.add(idx);
+      matchedIndices[ci] = idx;
+    }
+  });
+
+  const rows: MatchedCourseRow[] = collegeCourses.map((cr, ci) => {
+    const mc = matchedIndices[ci] !== -1 ? masterCourses[matchedIndices[ci]] : null;
+    const title = mc ? mc.course : cr.courseName;
+    const subtitle =
+      mc && normalizeCourseKey(mc.course) !== normalizeCourseKey(cr.courseName) ? cr.courseName : null;
+    const duration =
+      mc?.duration && mc.duration !== 'Verify on official portal'
+        ? mc.duration
+        : cr.durationYears
+          ? `${cr.durationYears} yrs`
+          : 'Verify on official portal';
+    const totalFee = mc
+      ? mc.totalFeesInr ?? 'Verify on official portal'
+      : cr.totalFeeInr.value && cr.totalFeeInr.value > 0
+        ? `₹${cr.totalFeeInr.value.toLocaleString('en-IN')}`
+        : cr.annualFeeInr.value && cr.annualFeeInr.value > 0
+          ? `₹${cr.annualFeeInr.value.toLocaleString('en-IN')}/yr`
+          : 'Verify on official portal';
+
+    return {
+      key: `${cr.courseSlug}-${ci}`,
+      title,
+      subtitle,
+      stream: cr.stream,
+      duration,
+      intake: cr.intake.value !== null ? `${cr.intake.value} seats` : 'Not yet verified',
+      totalFee,
+      exams: cr.admissionExams.join(', ') || fallbackExams.join(', ') || 'Merit',
+      eligibility: cr.eligibility.value ?? 'Verify on official website',
+    };
+  });
+
+  masterCourses.forEach((mc, mi) => {
+    if (usedMaster.has(mi)) return;
+    rows.push({
+      key: `master-${mi}-${normalizeCourseKey(mc.course)}`,
+      title: mc.course,
+      subtitle: null,
+      stream: 'Verified Offering',
+      duration: mc.duration || 'Verify on official portal',
+      intake: 'Verify on official portal',
+      totalFee: mc.totalFeesInr ?? 'Verify on official portal',
+      exams: fallbackExams.join(', ') || 'Official counseling',
+      eligibility: admissionChannel
+        ? `Admission via ${admissionChannel}; confirm qualifying criteria on official portal.`
+        : 'Verify on official website',
+    });
+  });
+
+  return rows;
+}
 
 export async function generateStaticParams() {
   return Array.from(FLAGSHIP_SLUGS).map((slug) => ({ slug }));
@@ -32,12 +145,18 @@ export default async function CollegeCoursesPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const college = await getCollegeBySlug(slug);
+  const [college, master] = await Promise.all([getCollegeBySlug(slug), getMasterCollegeBySlug(slug)]);
   if (!college) notFound();
 
   const { academicSession } = getSeoYear();
   const focusName = college.shortName || college.name;
   const canonical = buildCanonical(`/colleges/${college.slug}/courses/`);
+  const courseRows = buildMatchedCourseRows(
+    college.courses,
+    master?.offeredCourses ?? [],
+    master?.entranceExams ?? college.admission.acceptedExams.value ?? [],
+    master?.admissionChannel,
+  );
 
   const schemas = [
     buildBreadcrumbSchema([
@@ -57,6 +176,30 @@ export default async function CollegeCoursesPage({
     >
       <JsonLd schemas={schemas} />
 
+      {(master?.admissionChannel || master?.seatIntakeSnapshot) && (
+        <section
+          aria-label="Admission channel and seat intake summary"
+          className="grid grid-cols-1 gap-3 rounded-xl border border-blue-200 bg-blue-50/70 p-4 sm:grid-cols-2"
+        >
+          {master.admissionChannel && (
+            <div>
+              <div className="text-xs font-semibold uppercase tracking-wide text-blue-800">
+                Admission Channel
+              </div>
+              <div className="mt-1 text-sm font-semibold text-slate-900">{master.admissionChannel}</div>
+            </div>
+          )}
+          {master.seatIntakeSnapshot && (
+            <div>
+              <div className="text-xs font-semibold uppercase tracking-wide text-blue-800">
+                Seat Intake Snapshot
+              </div>
+              <div className="mt-1 text-sm font-semibold text-slate-900">{master.seatIntakeSnapshot}</div>
+            </div>
+          )}
+        </section>
+      )}
+
       <section className="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-xs">
         <table className="w-full border-collapse text-left text-sm">
           <thead className="bg-slate-50 text-xs font-semibold uppercase text-slate-600">
@@ -65,19 +208,24 @@ export default async function CollegeCoursesPage({
               <th className="p-3">Stream</th>
               <th className="p-3">Duration</th>
               <th className="p-3">Verified Intake</th>
+              <th className="p-3">Verified Total Fees</th>
               <th className="p-3">Entrance Exams</th>
               <th className="p-3">Eligibility</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-200">
-            {college.courses.map((cr) => (
-              <tr key={cr.courseSlug}>
-                <td className="p-3 font-semibold text-slate-900">{cr.courseName}</td>
-                <td className="p-3">{cr.stream}</td>
-                <td className="p-3">{cr.durationYears ? `${cr.durationYears} yrs` : '—'}</td>
-                <td className="p-3">{cr.intake.value !== null ? `${cr.intake.value} seats` : 'Not yet verified'}</td>
-                <td className="p-3">{cr.admissionExams.join(', ') || 'Merit'}</td>
-                <td className="p-3 text-slate-600">{cr.eligibility.value ?? 'Verify on official website'}</td>
+            {courseRows.map((row) => (
+              <tr key={row.key}>
+                <td className="p-3 font-semibold text-slate-900">
+                  <div>{row.title}</div>
+                  {row.subtitle && <div className="text-xs font-normal text-slate-500">{row.subtitle}</div>}
+                </td>
+                <td className="p-3 text-slate-700">{row.stream}</td>
+                <td className="p-3 text-slate-700">{row.duration}</td>
+                <td className="p-3 text-slate-700">{row.intake}</td>
+                <td className="p-3 font-medium text-slate-900">{row.totalFee}</td>
+                <td className="p-3 text-slate-700">{row.exams}</td>
+                <td className="p-3 text-slate-600">{row.eligibility}</td>
               </tr>
             ))}
           </tbody>

@@ -1,0 +1,15 @@
+{
+  "slug": "md-ms",
+  "name": "Doctor of Medicine / Master of Surgery (MD / MS)",
+  "shortName": "MD / MS",
+  "level": "Postgraduate",
+  "stream": "Medical & Health Sciences",
+  "categorySlug": "medical",
+  "typicalDurationYears": 3,
+  "overview": "NMC-recognized postgraduate clinical and pre-clinical medical specialization degrees.",
+  "typicalEligibility": "MBBS degree with compulsory internship and qualifying NEET-PG / INI-CET rank.",
+  "commonEntranceExams": ["NEET-PG", "INI-CET"],
+  "careerPathways": ["Specialist Physician / Surgeon", "Super-Specialty (DM/MCh)", "Medical Faculty"],
+  "published": true,
+  "lastUpdated": "2026-12-14"
+}

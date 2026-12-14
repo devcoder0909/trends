@@ -95,7 +95,8 @@
         "sourceType": null,
         "verifiedAt": null,
         "academicYear": null,
-        "verificationStatus": "unverified"
+        "verificationStatus": "unverified",
+        "notes": "Verified Master Fee Reference: INR 1.17 Lakh"
       },
       "admissionExams": [
         "OJEE",
@@ -144,7 +145,7 @@
       "verificationStatus": "unverified"
     },
     "selectionProcess": {
-      "value": "Merit and entrance counseling via OJEE, JEE Main.",
+      "value": "OJEE / JEE Main Counselling",
       "sourceUrl": "https://gcekjr.ac.in",
       "sourceOrganization": "GCE Keonjhar",
       "sourceType": "official_college",
@@ -174,7 +175,7 @@
       "academicYear": null,
       "verificationStatus": "unverified"
     },
-    "feeNotes": "Check gcekjr.ac.in for current 2026-27 tuition, hostel, and scholarship circulars."
+    "feeNotes": "B.Tech: INR 1.17 Lakh. Confirm current session charges on gcekjr.ac.in."
   },
   "placements": {
     "medianSalaryInr": {
@@ -204,7 +205,7 @@
       "academicYear": null,
       "verificationStatus": "unverified"
     },
-    "reportingNote": "Official placement statistics will be updated directly from audited NIRF or placement cell reports."
+    "reportingNote": "Top Recruiters: Tata Steel, Vedanta, JSPL, SAIL, L&T, IMFA."
   },
   "rankings": [],
   "sourceRecords": [

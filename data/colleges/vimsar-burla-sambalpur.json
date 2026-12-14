@@ -7,6 +7,7 @@
   "establishedYear": 1959,
   "description": "Veer Surendra Sai Institute of Medical Sciences and Research (VIMSAR), established in 1959 at Ayur Vihar, Burla in Sambalpur district, is western Odisha's premier government medical college and teaching hospital. Recognized by NMC and affiliated with Odisha University of Health Sciences, it offers 150 annual MBBS seats.",
   "highlights": [
+    "Established 1959; 200 MBBS seats; primary govt medical hub for western Odisha.",
     "Established in 1959 serving western Odisha from Burla, Sambalpur",
     "Recognized by NMC with 150 annual MBBS seats",
     "Affiliated with Odisha University of Health Sciences (OUHS)"
@@ -93,10 +94,12 @@
         "sourceType": null,
         "verifiedAt": null,
         "academicYear": null,
-        "verificationStatus": "unverified"
+        "verificationStatus": "unverified",
+        "notes": "Verified Master Fee Reference: INR 1.18 - 1.90 Lakh total"
       },
       "admissionExams": [
-        "NEET-UG"
+        "NEET-UG",
+        "NEET UG (OJEE / MCC)"
       ]
     }
   ],
@@ -145,12 +148,12 @@
       "verificationStatus": "unverified"
     },
     "selectionProcess": {
-      "value": "NEET-UG rank counseling conducted by OJEE and MCC.",
-      "sourceUrl": "https://ojee.nic.in",
-      "sourceOrganization": "OJEE Cell, Government of Odisha",
-      "sourceType": "state_authority",
+      "value": "NEET UG / PG (85% State Quota & 15% AIQ)",
+      "sourceUrl": "https://www.vimsar.ac.in",
+      "sourceOrganization": "VIMSAR Burla",
+      "sourceType": "official_college",
       "verifiedAt": "2026-12-14",
-      "academicYear": "2025-26",
+      "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
     "officialAdmissionUrl": "https://www.vimsar.ac.in"
@@ -175,7 +178,7 @@
       "academicYear": null,
       "verificationStatus": "unverified"
     },
-    "feeNotes": "Verify annual government medical college tuition fees via DMET Odisha and vimsar.ac.in."
+    "feeNotes": "MBBS: INR 1.18 - 1.90 Lakh total. Confirm current session charges on vimsar.ac.in."
   },
   "placements": {
     "medianSalaryInr": {

@@ -1,0 +1,15 @@
+{
+  "slug": "mpharm",
+  "name": "Master of Pharmacy (M.Pharm)",
+  "shortName": "M.Pharm",
+  "level": "Postgraduate",
+  "stream": "Pharmacy & Pharmaceutical Sciences",
+  "categorySlug": "pharmacy",
+  "typicalDurationYears": 2,
+  "overview": "Postgraduate PCI-approved specialization in Pharmaceutics, Pharmacology, Pharmaceutical Analysis, and Quality Assurance.",
+  "typicalEligibility": "B.Pharm degree from a PCI-approved university with valid GPAT or OJEE PGAT score.",
+  "commonEntranceExams": ["GPAT", "OJEE", "SAAT"],
+  "careerPathways": ["R&D Scientist", "Clinical Trials", "Regulatory Affairs", "Pharmaceutical Production"],
+  "published": true,
+  "lastUpdated": "2026-12-14"
+}

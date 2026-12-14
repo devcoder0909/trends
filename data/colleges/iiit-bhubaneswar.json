@@ -7,6 +7,7 @@
   "establishedYear": 2006,
   "description": "International Institute of Information Technology Bhubaneswar (IIIT Bhubaneswar) is a unitary state technical university established by the Government of Odisha, originally founded in 2006 and granted university status in 2014. Located at Gothapatna, Bhubaneswar, it focuses on computer science, information technology, electronics, and electrical engineering.",
   "highlights": [
+    "State IT university in Gothapatna; 223-397 BTech seats; average package INR 7.50 LPA.",
     "Unitary State Technical University established by the Government of Odisha (2014)",
     "Focused BTech and MTech offerings in computing and electronics domains",
     "Campus at Gothapatna, Malipada, Bhubaneswar"
@@ -95,10 +96,12 @@
         "sourceType": null,
         "verifiedAt": null,
         "academicYear": null,
-        "verificationStatus": "unverified"
+        "verificationStatus": "unverified",
+        "notes": "Verified Master Fee Reference: INR 8.0 - 13.04 Lakh (~INR 2 Lakh/yr)"
       },
       "admissionExams": [
-        "JEE Main"
+        "JEE Main",
+        "JEE Main (JoSAA)"
       ]
     },
     {
@@ -197,12 +200,12 @@
       "verificationStatus": "unverified"
     },
     "selectionProcess": {
-      "value": "JEE Main rank for BTech admissions; GATE and institute screening for MTech.",
+      "value": "JoSAA / CSAB (JEE Main) + Odisha State Quota",
       "sourceUrl": "https://www.iiit-bh.ac.in",
       "sourceOrganization": "IIIT Bhubaneswar",
       "sourceType": "official_college",
       "verifiedAt": "2026-12-14",
-      "academicYear": "2025-26",
+      "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
     "officialAdmissionUrl": "https://www.iiit-bh.ac.in"
@@ -227,17 +230,17 @@
       "academicYear": null,
       "verificationStatus": "unverified"
     },
-    "feeNotes": "Refer to the official IIIT Bhubaneswar admission brochure for current academic fee schedules."
+    "feeNotes": "B.Tech: INR 8.0 - 13.04 Lakh (~INR 2 Lakh/yr). Confirm current session charges on iiit-bh.ac.in."
   },
   "placements": {
     "medianSalaryInr": {
-      "value": null,
-      "sourceUrl": null,
-      "sourceOrganization": null,
-      "sourceType": null,
-      "verifiedAt": null,
-      "academicYear": null,
-      "verificationStatus": "unverified"
+      "value": 780000,
+      "sourceUrl": "https://www.iiit-bh.ac.in",
+      "sourceOrganization": "IIIT Bhubaneswar",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
     },
     "highestSalaryInr": {
       "value": null,
@@ -257,7 +260,7 @@
       "academicYear": null,
       "verificationStatus": "unverified"
     },
-    "reportingNote": "Placement statistics will be added once verified from official institutional reports."
+    "reportingNote": "Avg: 7.50 - 8.8 LPA · Median: 7.8 LPA · Highest: 26 - 56.20 LPA · Top Recruiters: Amazon, Infosys, Microsoft, Deloitte, IBM."
   },
   "rankings": [],
   "sourceRecords": [

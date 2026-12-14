@@ -7,6 +7,7 @@
   "establishedYear": 2012,
   "description": "All India Institute of Medical Sciences Bhubaneswar (AIIMS Bhubaneswar), established in 2012 under PMSSY at Sijua, Patrapada, Bhubaneswar, is a centrally funded Institute of National Importance. Ranked #14 in Medical and #100 Overall in NIRF 2025, it admits 125 MBBS students annually via NEET-UG and MCC All-India counseling.",
   "highlights": [
+    "125 MBBS seats; INR 5,856/yr tuition; 0-year service bond; INR 26,300/month internship stipend.",
     "Institute of National Importance under the Ministry of Health & Family Welfare",
     "Ranked #14 in Medical and #100 Overall in NIRF 2025",
     "125 annual MBBS seats admitted via NEET-UG and MCC counseling"
@@ -46,7 +47,8 @@
   ],
   "accreditations": [],
   "categorySlugs": [
-    "medical"
+    "medical",
+    "nursing"
   ],
   "courses": [
     {
@@ -93,10 +95,116 @@
         "sourceType": null,
         "verifiedAt": null,
         "academicYear": null,
-        "verificationStatus": "unverified"
+        "verificationStatus": "unverified",
+        "notes": "Verified Master Fee Reference: INR 5,856 total/yr (~INR 5.85 K)"
       },
       "admissionExams": [
-        "NEET-UG"
+        "NEET-UG",
+        "NEET UG (MCC)"
+      ]
+    },
+    {
+      "courseSlug": "nursing",
+      "courseName": "B.Sc (Hons.) Nursing",
+      "degree": "B.Sc (Hons.) Nursing",
+      "stream": "Medical & Allied Health Sciences",
+      "categorySlugs": [
+        "nursing"
+      ],
+      "durationYears": 4,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified",
+        "notes": "125 MBBS seats (100% AIQ)"
+      },
+      "eligibility": {
+        "value": "B.Sc (Hons.) Nursing admission via MCC 100% AIQ (NEET UG), INI-CET, AIIMS Nursing/Paramedical; check detailed qualifying criteria on official portal.",
+        "sourceUrl": "https://aiimsbhubaneswar.nic.in",
+        "sourceOrganization": "Official Institutional & Counselling Summary",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified",
+        "notes": "Verified Master Fee Reference: INR 42.88 K total"
+      },
+      "admissionExams": [
+        "NEET UG (MCC)"
+      ]
+    },
+    {
+      "courseSlug": "md-ms",
+      "courseName": "MD / MS",
+      "degree": "MD / MS",
+      "stream": "Medical & Health Sciences",
+      "categorySlugs": [
+        "medical"
+      ],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified",
+        "notes": "125 MBBS seats (100% AIQ)"
+      },
+      "eligibility": {
+        "value": "MD / MS admission via MCC 100% AIQ (NEET UG), INI-CET, AIIMS Nursing/Paramedical; check detailed qualifying criteria on official portal.",
+        "sourceUrl": "https://aiimsbhubaneswar.nic.in",
+        "sourceOrganization": "Official Institutional & Counselling Summary",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified",
+        "notes": "Verified Master Fee Reference: INR 5.01 K - 6.8 K"
+      },
+      "admissionExams": [
+        "NEET UG (MCC)"
       ]
     }
   ],
@@ -145,12 +253,12 @@
       "verificationStatus": "unverified"
     },
     "selectionProcess": {
-      "value": "100% All-India Quota counseling conducted by MCC based on NEET-UG rank.",
+      "value": "MCC 100% AIQ (NEET UG), INI-CET, AIIMS Nursing/Paramedical",
       "sourceUrl": "https://aiimsbhubaneswar.nic.in",
       "sourceOrganization": "AIIMS Bhubaneswar",
       "sourceType": "official_college",
       "verifiedAt": "2026-12-14",
-      "academicYear": "2025-26",
+      "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
     "officialAdmissionUrl": "https://aiimsbhubaneswar.nic.in"
@@ -175,7 +283,7 @@
       "academicYear": null,
       "verificationStatus": "unverified"
     },
-    "feeNotes": "Central government subsidized MBBS fee structure; check aiimsbhubaneswar.nic.in prospectus for exact itemized academic & hostel charges."
+    "feeNotes": "MBBS: INR 5,856 total/yr (~INR 5.85 K) | B.Sc (Hons.) Nursing: INR 42.88 K total | MD / MS: INR 5.01 K - 6.8 K. Confirm current session charges on aiimsbhubaneswar.nic.in."
   },
   "placements": {
     "medianSalaryInr": {
@@ -205,7 +313,7 @@
       "academicYear": null,
       "verificationStatus": "unverified"
     },
-    "reportingNote": "Medical graduates complete compulsory rotating internship and pursue PG residency or clinical service."
+    "reportingNote": "Internship Stipend: INR 26,300/month · Service Bond: 0-year bond."
   },
   "rankings": [
     {

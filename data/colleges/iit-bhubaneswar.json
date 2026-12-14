@@ -7,6 +7,7 @@
   "establishedYear": 2008,
   "description": "Indian Institute of Technology Bhubaneswar (IIT Bhubaneswar) is a public technical Institute of National Importance established in 2008 and located at Argul, Jatni in Bhubaneswar, Odisha. It offers BTech, Dual Degree, MTech, MSc, and PhD programs across engineering and basic sciences.",
   "highlights": [
+    "NIRF Engineering #39 (2025) / #54 (2024); 654 BTech seats; Argul-Jatni campus.",
     "Institute of National Importance under the Institutes of Technology Act",
     "Ranked #39 in Engineering and #80 Overall in NIRF 2025",
     "Permanent campus at Argul, Jatni, Khordha district (Bhubaneswar)"
@@ -97,10 +98,14 @@
         "sourceType": null,
         "verifiedAt": null,
         "academicYear": null,
-        "verificationStatus": "unverified"
+        "verificationStatus": "unverified",
+        "notes": "Verified Master Fee Reference: INR 8.0 - 11.30 Lakh (tuition + institute charges)"
       },
       "admissionExams": [
-        "JEE Advanced"
+        "JEE Advanced",
+        "JEE Advanced (JoSAA)",
+        "GATE",
+        "JAM"
       ]
     },
     {
@@ -147,10 +152,13 @@
         "sourceType": null,
         "verifiedAt": null,
         "academicYear": null,
-        "verificationStatus": "unverified"
+        "verificationStatus": "unverified",
+        "notes": "Verified Master Fee Reference: As per IITBbs PG schedule"
       },
       "admissionExams": [
-        "GATE"
+        "GATE",
+        "JEE Advanced (JoSAA)",
+        "JAM"
       ]
     }
   ],
@@ -200,12 +208,12 @@
       "verificationStatus": "unverified"
     },
     "selectionProcess": {
-      "value": "National entrance examination ranking followed by JoSAA or institute counseling.",
+      "value": "JoSAA / CSAB (JEE Advanced), GATE, JAM",
       "sourceUrl": "https://www.iitbbs.ac.in",
       "sourceOrganization": "IIT Bhubaneswar",
       "sourceType": "official_college",
       "verifiedAt": "2026-12-14",
-      "academicYear": "2025-26",
+      "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
     "officialAdmissionUrl": "https://www.iitbbs.ac.in"
@@ -230,17 +238,17 @@
       "academicYear": null,
       "verificationStatus": "unverified"
     },
-    "feeNotes": "Check the official IIT Bhubaneswar academic fee notifications for current semester tuition and hostel charges."
+    "feeNotes": "B.Tech: INR 8.0 - 11.30 Lakh (tuition + institute charges) | Dual Degree (B.Tech + M.Tech): As per JoSAA / IITBbs fee structure | M.Tech / M.Sc: As per IITBbs PG schedule. Confirm current session charges on iitbbs.ac.in."
   },
   "placements": {
     "medianSalaryInr": {
-      "value": null,
-      "sourceUrl": null,
-      "sourceOrganization": null,
-      "sourceType": null,
-      "verifiedAt": null,
-      "academicYear": null,
-      "verificationStatus": "unverified"
+      "value": 1400000,
+      "sourceUrl": "https://www.iitbbs.ac.in",
+      "sourceOrganization": "IIT Bhubaneswar",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
     },
     "highestSalaryInr": {
       "value": null,
@@ -260,7 +268,7 @@
       "academicYear": null,
       "verificationStatus": "unverified"
     },
-    "reportingNote": "Placement figures are omitted until verified directly against official NIRF/Career Development Cell reports."
+    "reportingNote": "Avg: 18.9 - 19.4 LPA · Median: 14.0 LPA · Highest: 74.3 LPA (domestic) · Top Recruiters: Reliance, Flipkart, DE Shaw, Oracle, Analog Devices, Zomato."
   },
   "rankings": [
     {

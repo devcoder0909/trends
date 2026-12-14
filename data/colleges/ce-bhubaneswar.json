@@ -48,7 +48,8 @@
   "categorySlugs": [
     "engineering",
     "btech",
-    "bca"
+    "bca",
+    "mba"
   ],
   "courses": [
     {
@@ -298,7 +299,7 @@
       "verificationStatus": "unverified"
     },
     "selectionProcess": {
-      "value": "Merit and entrance counseling via OJEE, JEE Main.",
+      "value": "OJEE, JEE Main",
       "sourceUrl": "https://coeb.ac.in",
       "sourceOrganization": "COEB Bhubaneswar",
       "sourceType": "official_college",

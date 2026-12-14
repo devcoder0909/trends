@@ -49,7 +49,9 @@
     "engineering",
     "btech",
     "mba",
-    "mca"
+    "mca",
+    "general-degree",
+    "pharmacy"
   ],
   "courses": [
     {
@@ -97,7 +99,8 @@
         "sourceType": null,
         "verifiedAt": null,
         "academicYear": null,
-        "verificationStatus": "unverified"
+        "verificationStatus": "unverified",
+        "notes": "Verified Master Fee Reference: INR 2.35 Lakh"
       },
       "admissionExams": [
         "OJEE",
@@ -263,7 +266,8 @@
       "degree": "BPharm",
       "stream": "Pharmacy & Health Sciences",
       "categorySlugs": [
-        "general-degree"
+        "general-degree",
+        "pharmacy"
       ],
       "durationYears": 4,
       "mode": "Full-time",
@@ -301,7 +305,60 @@
         "sourceType": null,
         "verifiedAt": null,
         "academicYear": null,
+        "verificationStatus": "unverified",
+        "notes": "Verified Master Fee Reference: INR 3.28 Lakh"
+      },
+      "admissionExams": [
+        "OJEE",
+        "JEE Main"
+      ]
+    },
+    {
+      "courseSlug": "mpharm",
+      "courseName": "M.Pharm",
+      "degree": "M.Pharm",
+      "stream": "Pharmacy & Pharmaceutical Sciences",
+      "categorySlugs": [
+        "pharmacy"
+      ],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
         "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "M.Pharm admission via OJEE Counselling; check detailed qualifying criteria on official portal.",
+        "sourceUrl": "https://bput.ac.in",
+        "sourceOrganization": "Official Institutional & Counselling Summary",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified",
+        "notes": "Verified Master Fee Reference: INR 1.75 Lakh"
       },
       "admissionExams": [
         "OJEE",
@@ -350,7 +407,7 @@
       "verificationStatus": "unverified"
     },
     "selectionProcess": {
-      "value": "Merit and entrance counseling via OJEE, JEE Main.",
+      "value": "OJEE Counselling",
       "sourceUrl": "https://bput.ac.in",
       "sourceOrganization": "BPUT Rourkela",
       "sourceType": "official_college",
@@ -380,7 +437,7 @@
       "academicYear": null,
       "verificationStatus": "unverified"
     },
-    "feeNotes": "Check bput.ac.in for current 2026-27 tuition, hostel, and scholarship circulars."
+    "feeNotes": "B.Tech: INR 2.35 Lakh | B.Pharm: INR 3.28 Lakh | M.Pharm: INR 1.75 Lakh. Confirm current session charges on bput.ac.in."
   },
   "placements": {
     "medianSalaryInr": {

@@ -47,59 +47,10 @@
   "accreditations": [],
   "categorySlugs": [
     "engineering",
-    "btech"
+    "btech",
+    "general-degree"
   ],
   "courses": [
-    {
-      "courseSlug": "mtech",
-      "courseName": "5-Year Integrated M.Tech in Chemical Engineering",
-      "degree": "MTech",
-      "stream": "Engineering & Technology",
-      "categorySlugs": [
-        "engineering"
-      ],
-      "durationYears": 2,
-      "mode": "Full-time",
-      "intake": {
-        "value": null,
-        "sourceUrl": null,
-        "sourceOrganization": null,
-        "sourceType": null,
-        "verifiedAt": null,
-        "academicYear": null,
-        "verificationStatus": "unverified"
-      },
-      "eligibility": {
-        "value": "Admission as per ICT Bhubaneswar and statutory entrance guidelines (JEE Main (JoSAA)).",
-        "sourceUrl": "https://iocb.ictmumbai.edu.in",
-        "sourceOrganization": "ICT Bhubaneswar",
-        "sourceType": "official_college",
-        "verifiedAt": "2026-12-14",
-        "academicYear": "2026-27",
-        "verificationStatus": "verified"
-      },
-      "annualFeeInr": {
-        "value": null,
-        "sourceUrl": null,
-        "sourceOrganization": null,
-        "sourceType": null,
-        "verifiedAt": null,
-        "academicYear": null,
-        "verificationStatus": "unverified"
-      },
-      "totalFeeInr": {
-        "value": null,
-        "sourceUrl": null,
-        "sourceOrganization": null,
-        "sourceType": null,
-        "verifiedAt": null,
-        "academicYear": null,
-        "verificationStatus": "unverified"
-      },
-      "admissionExams": [
-        "JEE Main (JoSAA)"
-      ]
-    },
     {
       "courseSlug": "general-degree",
       "courseName": "Ph.D",
@@ -149,6 +100,58 @@
       "admissionExams": [
         "JEE Main (JoSAA)"
       ]
+    },
+    {
+      "courseSlug": "btech",
+      "courseName": "B.Tech / Integrated M.Tech (Chemical Engg.)",
+      "degree": "B.Tech / Integrated M.Tech (Chemical Engg.)",
+      "stream": "Engineering & Technology",
+      "categorySlugs": [
+        "engineering",
+        "btech"
+      ],
+      "durationYears": 5,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "B.Tech / Integrated M.Tech (Chemical Engg.) admission via JoSAA / CSAB (JEE Main); check detailed qualifying criteria on official portal.",
+        "sourceUrl": "https://iocb.ictmumbai.edu.in",
+        "sourceOrganization": "Official Institutional & Counselling Summary",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified",
+        "notes": "Verified Master Fee Reference: INR 8.21 Lakh"
+      },
+      "admissionExams": [
+        "JEE Main (JoSAA)"
+      ]
     }
   ],
   "facilities": {
@@ -191,7 +194,7 @@
       "verificationStatus": "unverified"
     },
     "selectionProcess": {
-      "value": "Merit and entrance counseling via JEE Main (JoSAA).",
+      "value": "JoSAA / CSAB (JEE Main)",
       "sourceUrl": "https://iocb.ictmumbai.edu.in",
       "sourceOrganization": "ICT Bhubaneswar",
       "sourceType": "official_college",
@@ -221,7 +224,7 @@
       "academicYear": null,
       "verificationStatus": "unverified"
     },
-    "feeNotes": "Check iocb.ictmumbai.edu.in for current 2026-27 tuition, hostel, and scholarship circulars."
+    "feeNotes": "B.Tech / Integrated M.Tech (Chemical Engg.): INR 8.21 Lakh. Confirm current session charges on iocb.ictmumbai.edu.in."
   },
   "placements": {
     "medianSalaryInr": {
@@ -251,7 +254,7 @@
       "academicYear": null,
       "verificationStatus": "unverified"
     },
-    "reportingNote": "Official placement statistics will be updated directly from audited NIRF or placement cell reports."
+    "reportingNote": "Top Recruiters: IOCL, Reliance, GAIL, TCS."
   },
   "rankings": [],
   "sourceRecords": [
