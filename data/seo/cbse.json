@@ -1,0 +1,446 @@
+{
+  "generatedAt": "2026-12-14",
+  "strategy": "Capture high-volume CBSE 10th & 12th board, syllabus, sample paper, and 'courses after 12th' traffic, then funnel students via contextual internal links into Odisha College Directory pages (SAMS +3, OJEE, NEET, BTech, MBBS, BBA, BCom).",
+  "officialSources": [
+    "https://cbseacademic.nic.in",
+    "https://www.cbse.gov.in",
+    "https://results.cbse.nic.in"
+  ],
+  "mainPillars": [
+    {
+      "id": "cbse-pillar-class-10",
+      "slug": "cbse-class-10",
+      "primaryKeyword": "cbse class 10",
+      "secondaryKeywords": [
+        "cbse 10th board exam",
+        "cbse class 10 subjects",
+        "cbse class 10 preparation"
+      ],
+      "searchIntent": "Informational / Hub",
+      "titleTemplate": "CBSE Class 10 {SESSION}: Syllabus, Sample Papers & Date Sheet",
+      "metaDescriptionTemplate": "Complete CBSE Class 10 {SESSION} board guide: syllabus, Maths Basic vs Standard, SQP & marking schemes, date sheet, passing marks & stream selection after 10th.",
+      "h1Template": "CBSE Class 10 Board Exam {SESSION}: Syllabus, Sample Papers & Guide",
+      "keySubjects": [
+        "English (Language & Literature / Communicative)",
+        "Mathematics (Standard & Basic)",
+        "Science",
+        "Social Science",
+        "Hindi A / Hindi B / Odia / Sanskrit",
+        "Computer Applications / Artificial Intelligence"
+      ],
+      "keyStreams": [],
+      "officialSources": [
+        "https://cbseacademic.nic.in",
+        "https://www.cbse.gov.in"
+      ],
+      "spokeLinks": [
+        "/cbse-class-10-syllabus/",
+        "/cbse-sample-papers-class-10-12/",
+        "/cbse-board-date-sheet-class-10-12/",
+        "/courses-after-10th/"
+      ]
+    },
+    {
+      "id": "cbse-pillar-class-12",
+      "slug": "cbse-class-12",
+      "primaryKeyword": "cbse class 12",
+      "secondaryKeywords": [
+        "cbse 12th board exam",
+        "cbse class 12 streams",
+        "cbse 12th subjects list"
+      ],
+      "searchIntent": "Informational / Hub",
+      "titleTemplate": "CBSE Class 12 {SESSION}: Streams, Syllabus, SQP & Date Sheet",
+      "metaDescriptionTemplate": "Everything for CBSE Class 12 {SESSION}: Science, Commerce & Arts syllabus, sample question papers, exam dates, practicals & top courses after 12th.",
+      "h1Template": "CBSE Class 12 Board Exam {SESSION}: Streams, Syllabus & Preparation",
+      "keySubjects": [],
+      "keyStreams": [
+        "Science (PCM / PCB)",
+        "Commerce (with/without Maths)",
+        "Humanities / Arts"
+      ],
+      "officialSources": [
+        "https://cbseacademic.nic.in",
+        "https://www.cbse.gov.in"
+      ],
+      "spokeLinks": [
+        "/cbse-class-12-syllabus/",
+        "/cbse-sample-papers-class-10-12/",
+        "/cbse-board-date-sheet-class-10-12/",
+        "/courses-after-12th-science/",
+        "/courses-after-12th-commerce/",
+        "/courses-after-12th-arts/"
+      ]
+    },
+    {
+      "id": "cbse-pillar-10-syllabus",
+      "slug": "cbse-class-10-syllabus",
+      "primaryKeyword": "cbse class 10 syllabus",
+      "secondaryKeywords": [
+        "cbse 10th syllabus pdf",
+        "ncert class 10 syllabus",
+        "cbse class 10 deleted syllabus"
+      ],
+      "searchIntent": "Informational / High-Volume Evergreen",
+      "titleTemplate": "CBSE Class 10 Syllabus {SESSION} - Subject-Wise PDF & Weightage",
+      "metaDescriptionTemplate": "Download unit-wise CBSE Class 10 syllabus {SESSION} for Maths (Standard & Basic), Science, Social Science, English, Hindi & Odia with exam pattern.",
+      "h1Template": "CBSE Class 10 Syllabus {SESSION} (All Subjects & Unit Weightage)",
+      "keySubjects": [],
+      "keyStreams": [],
+      "officialSources": [
+        "https://cbseacademic.nic.in"
+      ],
+      "spokeLinks": []
+    },
+    {
+      "id": "cbse-pillar-12-syllabus",
+      "slug": "cbse-class-12-syllabus",
+      "primaryKeyword": "cbse class 12 syllabus",
+      "secondaryKeywords": [
+        "cbse 12th syllabus pdf",
+        "cbse class 12 science commerce arts syllabus"
+      ],
+      "searchIntent": "Informational / High-Volume Evergreen",
+      "titleTemplate": "CBSE Class 12 Syllabus {SESSION} - PCM, PCB, Commerce & Arts",
+      "metaDescriptionTemplate": "Check latest CBSE Class 12 syllabus {SESSION} for Physics, Chemistry, Maths, Biology, Accountancy, Economics, CS & English with practical marks.",
+      "h1Template": "CBSE Class 12 Syllabus {SESSION} (Stream & Subject-Wise)",
+      "keySubjects": [],
+      "keyStreams": [],
+      "officialSources": [
+        "https://cbseacademic.nic.in"
+      ],
+      "spokeLinks": []
+    },
+    {
+      "id": "cbse-pillar-sqp",
+      "slug": "cbse-sample-papers-class-10-12",
+      "primaryKeyword": "cbse sample paper class 10 and 12",
+      "secondaryKeywords": [
+        "cbse class 10 sample paper",
+        "cbse class 12 sample paper",
+        "cbse marking scheme"
+      ],
+      "searchIntent": "Transactional / Resource Download",
+      "titleTemplate": "CBSE Sample Papers {SESSION} Class 10 & 12 - SQP & Marking Scheme",
+      "metaDescriptionTemplate": "Access official CBSE Class 10 & Class 12 Sample Question Papers (SQP) and Marking Schemes for {SESSION} from cbseacademic.nic.in with chapter-wise blueprint.",
+      "h1Template": "CBSE Class 10 & 12 Sample Question Papers & Marking Scheme ({SESSION})",
+      "keySubjects": [],
+      "keyStreams": [],
+      "officialSources": [
+        "https://cbseacademic.nic.in/sqp_classx_2026-27.html",
+        "https://cbseacademic.nic.in/SQP_CLASSXii_2026-27.html"
+      ],
+      "spokeLinks": []
+    },
+    {
+      "id": "cbse-pillar-datesheet",
+      "slug": "cbse-board-date-sheet-class-10-12",
+      "primaryKeyword": "cbse date sheet class 10 and 12",
+      "secondaryKeywords": [
+        "cbse 10th date sheet",
+        "cbse 12th date sheet",
+        "cbse board exam time table"
+      ],
+      "searchIntent": "Informational / Seasonal Spike",
+      "titleTemplate": "CBSE Date Sheet {YEAR} Class 10 & 12 - Subject-Wise Time Table",
+      "metaDescriptionTemplate": "Check CBSE Class 10 & 12 board exam date sheet {YEAR}: subject codes, 10:30 AM - 1:30 PM exam timings, practical dates & official cbse.gov.in PDF.",
+      "h1Template": "CBSE Class 10 & 12 Board Exam Date Sheet ({YEAR})",
+      "keySubjects": [],
+      "keyStreams": [],
+      "officialSources": [
+        "https://www.cbse.gov.in"
+      ],
+      "spokeLinks": []
+    }
+  ],
+  "subjectCoursePages": [
+    {
+      "id": "cbse-10-maths",
+      "classLevel": "Class 10",
+      "slug": "cbse-class-10-maths-syllabus-sample-paper",
+      "primaryKeyword": "cbse class 10 maths",
+      "secondaryKeywords": [
+        "cbse class 10 maths standard vs basic",
+        "class 10 maths sample paper"
+      ],
+      "titleTemplate": "CBSE Class 10 Maths {SESSION}: Standard vs Basic, Syllabus & SQP",
+      "subjectCodes": [
+        "041 (Standard)",
+        "241 (Basic)"
+      ],
+      "officialSources": [
+        "https://cbseacademic.nic.in",
+        "https://www.cbse.gov.in"
+      ]
+    },
+    {
+      "id": "cbse-10-science",
+      "classLevel": "Class 10",
+      "slug": "cbse-class-10-science-syllabus-sample-paper",
+      "primaryKeyword": "cbse class 10 science",
+      "secondaryKeywords": [
+        "class 10 science syllabus cbse",
+        "cbse 10th science sample paper"
+      ],
+      "titleTemplate": "CBSE Class 10 Science {SESSION}: Physics, Chem, Bio Syllabus & SQP",
+      "subjectCodes": [
+        "086"
+      ],
+      "officialSources": [
+        "https://cbseacademic.nic.in",
+        "https://www.cbse.gov.in"
+      ]
+    },
+    {
+      "id": "cbse-10-sst",
+      "classLevel": "Class 10",
+      "slug": "cbse-class-10-social-science-syllabus",
+      "primaryKeyword": "cbse class 10 social science",
+      "secondaryKeywords": [
+        "class 10 sst syllabus cbse",
+        "cbse 10th social science map work"
+      ],
+      "titleTemplate": "CBSE Class 10 Social Science {SESSION}: Syllabus, Map Work & SQP",
+      "subjectCodes": [
+        "087"
+      ],
+      "officialSources": [
+        "https://cbseacademic.nic.in",
+        "https://www.cbse.gov.in"
+      ]
+    },
+    {
+      "id": "cbse-10-english",
+      "classLevel": "Class 10",
+      "slug": "cbse-class-10-english-syllabus-sample-paper",
+      "primaryKeyword": "cbse class 10 english",
+      "secondaryKeywords": [
+        "class 10 english grammar syllabus cbse",
+        "cbse 10th english sample paper"
+      ],
+      "titleTemplate": "CBSE Class 10 English {SESSION}: Literature, Grammar & SQP",
+      "subjectCodes": [
+        "184 (Lang & Lit)",
+        "101 (Communicative)"
+      ],
+      "officialSources": [
+        "https://cbseacademic.nic.in",
+        "https://www.cbse.gov.in"
+      ]
+    },
+    {
+      "id": "cbse-12-physics",
+      "classLevel": "Class 12",
+      "slug": "cbse-class-12-physics-syllabus-sample-paper",
+      "primaryKeyword": "cbse class 12 physics",
+      "secondaryKeywords": [
+        "class 12 physics derivations cbse",
+        "cbse 12th physics sample paper"
+      ],
+      "titleTemplate": "CBSE Class 12 Physics {SESSION}: Syllabus, Weightage & Sample Paper",
+      "subjectCodes": [
+        "042"
+      ],
+      "officialSources": [
+        "https://cbseacademic.nic.in",
+        "https://www.cbse.gov.in"
+      ]
+    },
+    {
+      "id": "cbse-12-chemistry",
+      "classLevel": "Class 12",
+      "slug": "cbse-class-12-chemistry-syllabus-sample-paper",
+      "primaryKeyword": "cbse class 12 chemistry",
+      "secondaryKeywords": [
+        "class 12 chemistry organic inorganic syllabus",
+        "cbse 12th chemistry sqp"
+      ],
+      "titleTemplate": "CBSE Class 12 Chemistry {SESSION}: Syllabus, Practicals & SQP",
+      "subjectCodes": [
+        "043"
+      ],
+      "officialSources": [
+        "https://cbseacademic.nic.in",
+        "https://www.cbse.gov.in"
+      ]
+    },
+    {
+      "id": "cbse-12-maths",
+      "classLevel": "Class 12",
+      "slug": "cbse-class-12-maths-syllabus-sample-paper",
+      "primaryKeyword": "cbse class 12 maths",
+      "secondaryKeywords": [
+        "class 12 applied mathematics vs core maths",
+        "cbse 12th maths sample paper"
+      ],
+      "titleTemplate": "CBSE Class 12 Maths {SESSION}: Core vs Applied, Syllabus & SQP",
+      "subjectCodes": [
+        "041 (Mathematics)",
+        "241 (Applied Maths)"
+      ],
+      "officialSources": [
+        "https://cbseacademic.nic.in",
+        "https://www.cbse.gov.in"
+      ]
+    },
+    {
+      "id": "cbse-12-biology",
+      "classLevel": "Class 12",
+      "slug": "cbse-class-12-biology-syllabus-sample-paper",
+      "primaryKeyword": "cbse class 12 biology",
+      "secondaryKeywords": [
+        "class 12 biology ncert weightage",
+        "cbse 12th biology sample paper"
+      ],
+      "titleTemplate": "CBSE Class 12 Biology {SESSION}: Syllabus, Diagrams & Sample Paper",
+      "subjectCodes": [
+        "044"
+      ],
+      "officialSources": [
+        "https://cbseacademic.nic.in",
+        "https://www.cbse.gov.in"
+      ]
+    },
+    {
+      "id": "cbse-12-commerce",
+      "classLevel": "Class 12",
+      "slug": "cbse-class-12-accountancy-business-studies-economics",
+      "primaryKeyword": "cbse class 12 commerce subjects",
+      "secondaryKeywords": [
+        "cbse class 12 accountancy syllabus",
+        "cbse class 12 economics sample paper"
+      ],
+      "titleTemplate": "CBSE Class 12 Commerce {SESSION}: Accounts, BST & Economics SQP",
+      "subjectCodes": [
+        "055 (Accountancy)",
+        "054 (Business Studies)",
+        "030 (Economics)"
+      ],
+      "officialSources": [
+        "https://cbseacademic.nic.in",
+        "https://www.cbse.gov.in"
+      ]
+    },
+    {
+      "id": "cbse-12-cs-ip",
+      "classLevel": "Class 12",
+      "slug": "cbse-class-12-computer-science-ip-syllabus",
+      "primaryKeyword": "cbse class 12 computer science",
+      "secondaryKeywords": [
+        "cbse class 12 informatics practices python sql",
+        "cbse 12th cs sample paper"
+      ],
+      "titleTemplate": "CBSE Class 12 Computer Science & IP {SESSION}: Python, SQL & SQP",
+      "subjectCodes": [
+        "083 (Computer Science)",
+        "065 (Informatics Practices)"
+      ],
+      "officialSources": [
+        "https://cbseacademic.nic.in",
+        "https://www.cbse.gov.in"
+      ]
+    }
+  ],
+  "funnelPages": [
+    {
+      "id": "funnel-after-10th",
+      "slug": "courses-after-10th",
+      "primaryKeyword": "courses after 10th",
+      "secondaryKeywords": [
+        "stream selection after 10th cbse",
+        "diploma vs 11th science"
+      ],
+      "titleTemplate": "Courses After 10th {YEAR}: Science, Commerce, Arts & Diploma",
+      "metaDescriptionTemplate": "Confused after CBSE 10th? Compare Class 11 Science (PCM/PCB), Commerce, Humanities & Polytechnic Diploma options with career scope and Odisha admission routes.",
+      "internalCollegeFunnels": [
+        "/polytechnic-colleges-in-odisha/",
+        "/btech-colleges-odisha/",
+        "/medical-colleges-odisha/"
+      ]
+    },
+    {
+      "id": "funnel-after-12th-science",
+      "slug": "courses-after-12th-science",
+      "primaryKeyword": "courses after 12th science",
+      "secondaryKeywords": [
+        "career options after 12th pcm pcb",
+        "high salary courses after 12th science"
+      ],
+      "titleTemplate": "Courses After 12th Science {YEAR}: PCM & PCB Top Degrees",
+      "metaDescriptionTemplate": "Explore best courses after Class 12 Science (PCM & PCB) in {YEAR}: BTech, MBBS, BDS, B.Pharm, B.Sc Nursing, B.Arch, BCA & B.Sc +3 with Odisha college links.",
+      "internalCollegeFunnels": [
+        "/btech-colleges-odisha/",
+        "/medical-colleges-odisha/",
+        "/bpharm-colleges-in-odisha/",
+        "/bsc-nursing-colleges-in-odisha/",
+        "/bca-colleges-odisha/",
+        "/bsc-colleges-odisha/"
+      ]
+    },
+    {
+      "id": "funnel-after-12th-commerce",
+      "slug": "courses-after-12th-commerce",
+      "primaryKeyword": "courses after 12th commerce",
+      "secondaryKeywords": [
+        "best courses after 12th commerce with and without maths",
+        "bba vs bcom after 12th"
+      ],
+      "titleTemplate": "Courses After 12th Commerce {YEAR}: BCom, BBA, CA & Law",
+      "metaDescriptionTemplate": "Top courses after Class 12 Commerce {YEAR}: B.Com (Hons), BBA, Integrated MBA, BBA LLB, CA, CS & CMA — plus top Odisha colleges & SAMS +3 cutoffs.",
+      "internalCollegeFunnels": [
+        "/top-bcom-colleges-in-odisha/",
+        "/top-bba-colleges-in-odisha/",
+        "/law-colleges-in-odisha/"
+      ]
+    },
+    {
+      "id": "funnel-after-12th-arts",
+      "slug": "courses-after-12th-arts",
+      "primaryKeyword": "courses after 12th arts",
+      "secondaryKeywords": [
+        "career options after 12th humanities",
+        "ba vs ba llb after 12th"
+      ],
+      "titleTemplate": "Courses After 12th Arts {YEAR}: BA, Law, BHM, B.Ed & Design",
+      "metaDescriptionTemplate": "Best courses after Class 12 Arts/Humanities {YEAR}: BA (+3 Honours), BA LLB, Hotel Management, B.Ed, Journalism & Civil Services prep in Odisha.",
+      "internalCollegeFunnels": [
+        "/top-ba-colleges-in-odisha/",
+        "/law-colleges-in-odisha/",
+        "/hotel-management-colleges-in-odisha/",
+        "/bed-colleges-in-odisha/"
+      ]
+    },
+    {
+      "id": "funnel-cbse-odisha-region",
+      "slug": "cbse-bhubaneswar-region-odisha",
+      "primaryKeyword": "cbse bhubaneswar region odisha",
+      "secondaryKeywords": [
+        "cbse class 10 12 odia syllabus",
+        "cbse vs chse odisha percentage sams"
+      ],
+      "titleTemplate": "CBSE Bhubaneswar Region (Odisha) {YEAR}: Schools, Odia & SAMS",
+      "metaDescriptionTemplate": "Guide for CBSE Class 10 & 12 students in Odisha (Bhubaneswar Region): Odia MIL subject codes, SAMS +3 admission rules & OJEE/NEET eligibility.",
+      "internalCollegeFunnels": [
+        "/sams-odisha-plus-3-admission/",
+        "/ojee-counselling-odisha/",
+        "/odisha-college-scholarships/"
+      ]
+    },
+    {
+      "id": "funnel-cbse-percentage-calc",
+      "slug": "cbse-10th-12th-percentage-calculator",
+      "primaryKeyword": "cbse percentage calculator class 10 and 12",
+      "secondaryKeywords": [
+        "how to calculate cbse 12th percentage best of 5",
+        "cbse marks to percentage sams odisha"
+      ],
+      "titleTemplate": "CBSE 10th & 12th Percentage Calculator {YEAR} - Best of 5 Rule",
+      "metaDescriptionTemplate": "Calculate your CBSE Class 10 & 12 board percentage using Best-of-5 / subject rules and check eligibility for SAMS Odisha +3, JEE Main 75% & NEET 50% PCB.",
+      "internalCollegeFunnels": [
+        "/sams-odisha-plus-3-admission/",
+        "/odisha-btech-cutoff-jee-main/",
+        "/odisha-neet-ug-counselling/"
+      ]
+    }
+  ]
+}

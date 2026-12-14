@@ -103,4 +103,9 @@ test('sitemap.xml excludes draft/404 pages and covers all 68 researched keyword 
   for (const urlPath of expectedPillarPaths) {
     assert.ok(locs.has(urlPath), `Pillar/comparison URL "${urlPath}" missing from sitemap.xml`);
   }
+
+  const cbse = JSON.parse(await fs.readFile(path.resolve('data/seo/cbse.json'), 'utf8'));
+  for (const entry of [...cbse.mainPillars, ...cbse.subjectCoursePages, ...cbse.funnelPages]) {
+    assert.ok(locs.has(`/${entry.slug}/`), `CBSE URL "/${entry.slug}/" missing from sitemap.xml`);
+  }
 });

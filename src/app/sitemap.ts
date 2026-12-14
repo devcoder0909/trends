@@ -1,14 +1,16 @@
 import type { MetadataRoute } from 'next';
 import { getPublishedColleges, isFlagshipCollege } from '@/lib/data/colleges';
+import { getUnifiedCbsePages } from '@/lib/seo/cbse';
 import { getComparisonPages, getUnifiedFlatPages } from '@/lib/seo/pillars';
 import { buildCanonical } from '@/lib/seo/meta';
 
 export const dynamic = 'force-static';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [colleges, unifiedPages, comparisonPages] = await Promise.all([
+  const [colleges, unifiedPages, cbsePages, comparisonPages] = await Promise.all([
     getPublishedColleges(),
     getUnifiedFlatPages(),
+    getUnifiedCbsePages(),
     getComparisonPages(),
   ]);
 
@@ -48,6 +50,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         page.slug === 'colleges-odisha' || page.kind === 'pillar-guide'
           ? 0.9
           : 0.85,
+    });
+  }
+
+  for (const cbse of cbsePages) {
+    entries.push({
+      url: buildCanonical(`/${cbse.slug}/`),
+      lastModified: latestCollegeDate,
+      changeFrequency: 'weekly',
+      priority: cbse.kind === 'cbse-pillar' ? 0.85 : 0.8,
     });
   }
 

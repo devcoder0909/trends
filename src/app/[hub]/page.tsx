@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getCompactColleges, getPublishedColleges } from '@/lib/data/colleges';
+import { getCbsePageBySlug, getUnifiedCbsePages } from '@/lib/seo/cbse';
 import {
   getComparisonPages,
   getFlatPageBySlug,
@@ -19,12 +20,16 @@ import {
 import { JsonLd } from '@/components/JsonLd';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { DirectoryClient } from '@/components/DirectoryClient';
+import { CbsePageView } from '@/components/CbsePageView';
 
 export const dynamicParams = false;
 
 export async function generateStaticParams() {
-  const pages = await getUnifiedFlatPages();
-  return pages.map((page) => ({ hub: page.slug }));
+  const [pages, cbsePages] = await Promise.all([getUnifiedFlatPages(), getUnifiedCbsePages()]);
+  return [
+    ...pages.map((page) => ({ hub: page.slug })),
+    ...cbsePages.map((cbse) => ({ hub: cbse.slug })),
+  ];
 }
 
 export async function generateMetadata({
@@ -34,14 +39,26 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { hub: slug } = await params;
   const page = await getFlatPageBySlug(slug);
-  if (!page) return {};
+  if (page) {
+    return buildNextMetadata({
+      titleCandidates: page.titleCandidates,
+      description: page.description,
+      pathname: `/${page.slug}/`,
+      type: page.includeArticleSchema ? 'article' : 'website',
+    });
+  }
 
-  return buildNextMetadata({
-    titleCandidates: page.titleCandidates,
-    description: page.description,
-    pathname: `/${page.slug}/`,
-    type: page.includeArticleSchema ? 'article' : 'website',
-  });
+  const cbsePage = await getCbsePageBySlug(slug);
+  if (cbsePage) {
+    return buildNextMetadata({
+      titleCandidates: cbsePage.titleCandidates,
+      description: cbsePage.description,
+      pathname: `/${cbsePage.slug}/`,
+      type: 'article',
+    });
+  }
+
+  return {};
 }
 
 function formatFactLabel(key: string): string {
@@ -57,7 +74,21 @@ export default async function HubDirectoryPage({
 }) {
   const { hub: slug } = await params;
   const page = await getFlatPageBySlug(slug);
-  if (!page) notFound();
+  if (!page) {
+    const [cbsePage, allCbse, allUnified] = await Promise.all([
+      getCbsePageBySlug(slug),
+      getUnifiedCbsePages(),
+      getUnifiedFlatPages(),
+    ]);
+    if (!cbsePage) notFound();
+    return (
+      <CbsePageView
+        page={cbsePage}
+        allCbsePages={allCbse}
+        unifiedDirectoryPages={allUnified}
+      />
+    );
+  }
 
   const [allRecords, allCompact, allUnified, allComparisons] = await Promise.all([
     getPublishedColleges(),

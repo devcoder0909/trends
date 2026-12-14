@@ -111,6 +111,20 @@ export async function generateMonitoringReport() {
     // optional if pillars.json absent
   }
 
+  try {
+    const cbseRaw = await fs.readFile(path.resolve('data/seo/cbse.json'), 'utf8');
+    const cbse = JSON.parse(cbseRaw);
+    for (const c of [
+      ...(cbse.mainPillars || []),
+      ...(cbse.subjectCoursePages || []),
+      ...(cbse.funnelPages || []),
+    ]) {
+      indexableUrls.add(`/${c.slug}/`);
+    }
+  } catch {
+    // optional if cbse.json absent
+  }
+
   const flagshipSlugs = new Set([
     'iit-bhubaneswar',
     'nit-rourkela',

@@ -85,6 +85,13 @@ test('all required hubs, pillars, comparisons, courses, college profiles, and fl
     assert.equal((await fs.stat(filePath)).isFile(), true, `Missing comparison route ${cmp.fullSlug}`);
   }
 
+  // Verify all 22 CBSE Class 10 & 12 pillars, subjects, and funnels exist in out/
+  const cbse = JSON.parse(await fs.readFile(path.resolve('data/seo/cbse.json'), 'utf8'));
+  for (const entry of [...cbse.mainPillars, ...cbse.subjectCoursePages, ...cbse.funnelPages]) {
+    const filePath = path.join(outDir, entry.slug, 'index.html');
+    assert.equal((await fs.stat(filePath)).isFile(), true, `Missing CBSE route /${entry.slug}/`);
+  }
+
   // Verify all 58 institutions from odisha_important_colleges.json exist under /colleges/[slug]/
   const listData = JSON.parse(await fs.readFile(path.resolve('data/odisha_important_colleges.json'), 'utf8'));
   const aliases = pillars.aliases || {};

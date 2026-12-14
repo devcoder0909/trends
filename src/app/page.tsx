@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { getCompactColleges } from '@/lib/data/colleges';
 import { HUB_DEFINITIONS } from '@/lib/seo/hubs';
+import { getUnifiedCbsePages } from '@/lib/seo/cbse';
 import { getComparisonPages, getUnifiedFlatPages } from '@/lib/seo/pillars';
 import { buildNextMetadata, SITE_NAME, SITE_URL } from '@/lib/seo/meta';
 import { getSeoYear } from '@/lib/seo/year';
@@ -22,9 +23,10 @@ export function generateMetadata(): Metadata {
 }
 
 export default async function HomePage() {
-  const [colleges, unifiedPages, comparisonPages] = await Promise.all([
+  const [colleges, unifiedPages, cbsePages, comparisonPages] = await Promise.all([
     getCompactColleges(),
     getUnifiedFlatPages(),
+    getUnifiedCbsePages(),
     getComparisonPages(),
   ]);
 
@@ -37,6 +39,8 @@ export default async function HomePage() {
   const longtailAndFocused = unifiedPages.filter(
     (p) => p.kind === 'longtail-directory' || p.kind === 'keyword-directory',
   );
+  const cbseMainAndFunnels = cbsePages.filter((c) => c.kind === 'cbse-pillar' || c.kind === 'cbse-funnel');
+  const cbseSubjects = cbsePages.filter((c) => c.kind === 'cbse-subject');
 
   return (
     <div className="space-y-8">
@@ -204,6 +208,35 @@ export default async function HomePage() {
               className="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-800 shadow-2xs hover:border-blue-400 hover:text-blue-700"
             >
               {item.label}
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section aria-label="CBSE Board Class 10 and Class 12 Courses">
+        <h2 className="mb-3 text-xl font-bold text-slate-900">
+          CBSE Class 10 &amp; 12 Board Guides, Subjects &amp; Career Pathways ({academicSession})
+        </h2>
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+          {cbseMainAndFunnels.map((item) => (
+            <Link
+              key={item.slug}
+              href={`/${item.slug}/`}
+              className="rounded-xl border border-indigo-200 bg-white p-3.5 shadow-xs transition hover:border-indigo-400"
+            >
+              <div className="text-xs font-semibold uppercase text-indigo-700">{item.classLevel}</div>
+              <div className="mt-0.5 text-sm font-bold text-slate-900">{item.label}</div>
+            </Link>
+          ))}
+        </div>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {cbseSubjects.map((sub) => (
+            <Link
+              key={sub.slug}
+              href={`/${sub.slug}/`}
+              className="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-700 hover:border-indigo-400 hover:text-indigo-700"
+            >
+              {sub.label}
             </Link>
           ))}
         </div>
