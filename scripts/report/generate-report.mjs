@@ -125,6 +125,17 @@ export async function generateMonitoringReport() {
     // optional if cbse.json absent
   }
 
+  try {
+    const expRaw = await fs.readFile(path.resolve('data/seo/expansion.json'), 'utf8');
+    const exp = JSON.parse(expRaw);
+    for (const b of exp.chseBseBoardPillars || []) indexableUrls.add(`/${b.slug}/`);
+    for (const e of exp.entranceExamHubs || []) indexableUrls.add(e.fullSlug);
+    for (const t of exp.interactiveTools || []) indexableUrls.add(t.fullSlug);
+    for (const tr of exp.trustPages || []) indexableUrls.add(tr.fullSlug);
+  } catch {
+    // optional if expansion.json absent
+  }
+
   const flagshipSlugs = new Set([
     'iit-bhubaneswar',
     'nit-rourkela',

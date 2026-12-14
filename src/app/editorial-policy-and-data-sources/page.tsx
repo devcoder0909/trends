@@ -1,0 +1,195 @@
+import Link from 'next/link';
+import type { Metadata } from 'next';
+import { getTrustPageBySlug } from '@/lib/seo/expansion';
+import { buildCanonical, buildNextMetadata } from '@/lib/seo/meta';
+import { getSeoYear } from '@/lib/seo/year';
+import { buildBreadcrumbSchema } from '@/lib/schema/jsonld';
+import { JsonLd } from '@/components/JsonLd';
+import { Breadcrumbs } from '@/components/Breadcrumbs';
+
+const FALLBACK_OFFICIAL_PORTALS = [
+  'https://ojee.nic.in',
+  'https://degree.samsodisha.gov.in',
+  'https://samsodisha.gov.in',
+  'https://scholarship.odisha.gov.in',
+  'https://josaa.admissions.nic.in',
+  'https://mcc.nic.in',
+  'https://cbseacademic.nic.in',
+  'https://www.cbse.gov.in',
+  'https://chseodisha.nic.in',
+  'https://www.bseodisha.ac.in',
+];
+
+const PORTAL_DETAILS: Record<string, { label: string; scope: string }> = {
+  'https://ojee.nic.in': {
+    label: 'Odisha Joint Entrance Examination (OJEE)',
+    scope: 'Official BTech, Lateral Entry, MBA, MCA, MTech, B.Pharm & state counselling portal',
+  },
+  'https://degree.samsodisha.gov.in': {
+    label: 'SAMS Odisha +3 Degree Admissions',
+    scope: 'Centralized +3 Honours (BA, B.Sc, B.Com) merit lists, cutoffs & e-Admission',
+  },
+  'https://samsodisha.gov.in': {
+    label: 'Student Academic Management System (SAMS Odisha)',
+    scope: 'Official +2 Higher Secondary, ITI, Diploma & state student admission portal',
+  },
+  'https://scholarship.odisha.gov.in': {
+    label: 'Odisha State Scholarship Portal (OSSP)',
+    scope: 'e-Medhabruti, Post-Matric, and state scholarship schemes & eligibility circulars',
+  },
+  'https://josaa.admissions.nic.in': {
+    label: 'JoSAA Counselling Portal',
+    scope: 'NIT Rourkela, IIITs, IITs & GFTIs seat allocation and opening/closing ranks',
+  },
+  'https://mcc.nic.in': {
+    label: 'Medical Counselling Committee (MCC)',
+    scope: '15% All India Quota (AIQ), AIIMS Bhubaneswar & Deemed University MBBS/BDS seats',
+  },
+  'https://cbseacademic.nic.in': {
+    label: 'CBSE Academic Portal',
+    scope: 'Official Class 10 & 12 curricula, Sample Question Papers (SQP) & Marking Schemes',
+  },
+  'https://www.cbse.gov.in': {
+    label: 'Central Board of Secondary Education (CBSE)',
+    scope: 'Official board circulars, date sheets, examination bye-laws & results notices',
+  },
+  'https://chseodisha.nic.in': {
+    label: 'Council of Higher Secondary Education (CHSE Odisha)',
+    scope: 'Odisha +2 Science, Commerce & Arts syllabi, exam routines & results',
+  },
+  'https://www.bseodisha.ac.in': {
+    label: 'Board of Secondary Education (BSE Odisha)',
+    scope: 'Odisha Class 10 (HSC) syllabus, model papers, exam notifications & results',
+  },
+};
+
+export async function generateMetadata(): Promise<Metadata> {
+  const trustPage = await getTrustPageBySlug('editorial-policy-and-data-sources');
+  return buildNextMetadata({
+    titleCandidates: [
+      trustPage?.titleTemplate ?? 'Editorial Policy & Official Data Sources',
+      'Editorial Policy & Verified Odisha Data Sources',
+    ],
+    description:
+      trustPage?.metaDescriptionTemplate ??
+      'Our verification standards and official sources: OJEE, SAMS Odisha, Odisha State Scholarship Portal, JoSAA, MCC, CBSE Academic, CHSE & BSE Odisha.',
+    pathname: '/editorial-policy-and-data-sources/',
+    type: 'article',
+  });
+}
+
+export default async function EditorialPolicyPage() {
+  const trustPage = await getTrustPageBySlug('editorial-policy-and-data-sources');
+  const { academicSession, lastUpdatedDisplay } = getSeoYear();
+  const canonical = buildCanonical('/editorial-policy-and-data-sources/');
+
+  const portals =
+    trustPage && trustPage.verifiedOfficialSources.length > 0
+      ? trustPage.verifiedOfficialSources
+      : FALLBACK_OFFICIAL_PORTALS;
+
+  const breadcrumbs = [
+    { name: 'Home', url: buildCanonical('/') },
+    { name: 'Editorial Policy & Official Data Sources', url: canonical },
+  ];
+
+  return (
+    <div className="space-y-6">
+      <JsonLd schemas={[buildBreadcrumbSchema(breadcrumbs)]} />
+      <Breadcrumbs items={breadcrumbs} />
+
+      <article className="space-y-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
+        <header className="space-y-2 border-b border-slate-100 pb-5">
+          <div className="inline-flex rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">
+            Zero-Fabrication Standard · Session {academicSession} · Updated {lastUpdatedDisplay}
+          </div>
+          <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+            Editorial Policy &amp; Verified Official Data Sources
+          </h1>
+          <p className="max-w-3xl text-sm text-slate-600 sm:text-base">
+            Odisha College Directory publishes institution, board, scholarship, and counselling information sourced
+            exclusively from public statutory bodies, government admission portals, and official university domains.
+          </p>
+        </header>
+
+        <section className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+            <h2 className="text-base font-bold text-slate-900">1. Zero-Fabrication &amp; Primary Source Rule</h2>
+            <p className="mt-1.5 text-sm text-slate-600">
+              We never invent cutoff ranks, placement packages, student reviews, or star ratings. When an annual fee
+              notice or round cutoff has not been confirmed from an official <code>.gov.in</code>, <code>.nic.in</code>,{' '}
+              <code>.ac.in</code>, or <code>.edu.in</code> publication, it is left blank or marked unverified rather than
+              estimated.
+            </p>
+          </div>
+
+          <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+            <h2 className="text-base font-bold text-slate-900">2. Verification &amp; Correction Workflow</h2>
+            <p className="mt-1.5 text-sm text-slate-600">
+              Institution records cross-check NIRF rankings, NAAC accreditation grades, AISHE identifiers, UGC/AICTE/NMC
+              approvals, and state counselling participation before publication. Corrections backed by official circulars
+              can be submitted via our{' '}
+              <Link href="/contact/" className="font-semibold text-blue-700 hover:underline">
+                Contact page
+              </Link>
+              .
+            </p>
+          </div>
+        </section>
+
+        <section aria-label="Verified official government and board portals" className="space-y-3">
+          <h2 className="text-lg font-bold text-slate-900">
+            10 Verified Official Government, Counselling &amp; Board Portals
+          </h2>
+          <p className="text-sm text-slate-600">
+            Candidates should always confirm final admission schedules, seat allotments, scholarship eligibility, and
+            board exam notices directly on these official portals:
+          </p>
+
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+            {portals.map((url, idx) => {
+              const info = PORTAL_DETAILS[url];
+              return (
+                <div
+                  key={url}
+                  className="flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-50/60 p-4"
+                >
+                  <div>
+                    <div className="text-xs font-semibold text-slate-500">Official Source #{idx + 1}</div>
+                    <h3 className="mt-0.5 text-sm font-bold text-slate-900">{info?.label ?? url}</h3>
+                    {info?.scope && <p className="mt-1 text-xs text-slate-600">{info.scope}</p>}
+                  </div>
+                  <div className="mt-2.5">
+                    <a
+                      href={url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="break-all text-xs font-semibold text-blue-700 underline hover:text-blue-900"
+                    >
+                      {url} &rarr;
+                    </a>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        <footer className="flex flex-wrap gap-4 border-t border-slate-100 pt-4 text-xs font-semibold">
+          <Link href="/disclaimer/" className="text-blue-700 hover:underline">
+            Admission &amp; Cutoff Disclaimer &rarr;
+          </Link>
+          <Link href="/privacy-policy/" className="text-blue-700 hover:underline">
+            Privacy Policy &rarr;
+          </Link>
+          <Link href="/about/" className="text-blue-700 hover:underline">
+            About Us &rarr;
+          </Link>
+          <Link href="/colleges-odisha/" className="text-blue-700 hover:underline">
+            Browse Verified Odisha Colleges &rarr;
+          </Link>
+        </footer>
+      </article>
+    </div>
+  );
+}

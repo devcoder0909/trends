@@ -88,7 +88,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               </div>
               <div className="flex flex-wrap gap-4 text-xs font-medium">
                 <Link href="/about/" className="hover:text-blue-700">About</Link>
+                <Link href="/editorial-policy-and-data-sources/" className="hover:text-blue-700">Editorial Policy</Link>
                 <Link href="/contact/" className="hover:text-blue-700">Contact</Link>
+                <Link href="/privacy-policy/" className="hover:text-blue-700">Privacy</Link>
+                <Link href="/disclaimer/" className="hover:text-blue-700">Disclaimer</Link>
                 <Link href="/sitemap.xml" className="hover:text-blue-700">Sitemap</Link>
               </div>
             </div>

@@ -1,18 +1,27 @@
 import type { MetadataRoute } from 'next';
 import { getPublishedColleges, isFlagshipCollege } from '@/lib/data/colleges';
 import { getUnifiedCbsePages } from '@/lib/seo/cbse';
+import {
+  getEntranceExamHubs,
+  getInteractiveTools,
+  getUnifiedBoardPillars,
+} from '@/lib/seo/expansion';
 import { getComparisonPages, getUnifiedFlatPages } from '@/lib/seo/pillars';
 import { buildCanonical } from '@/lib/seo/meta';
 
 export const dynamic = 'force-static';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [colleges, unifiedPages, cbsePages, comparisonPages] = await Promise.all([
-    getPublishedColleges(),
-    getUnifiedFlatPages(),
-    getUnifiedCbsePages(),
-    getComparisonPages(),
-  ]);
+  const [colleges, unifiedPages, cbsePages, boardPillars, examHubs, interactiveTools, comparisonPages] =
+    await Promise.all([
+      getPublishedColleges(),
+      getUnifiedFlatPages(),
+      getUnifiedCbsePages(),
+      getUnifiedBoardPillars(),
+      getEntranceExamHubs(),
+      getInteractiveTools(),
+      getComparisonPages(),
+    ]);
 
   const latestCollegeDate =
     colleges
@@ -39,6 +48,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'monthly',
       priority: 0.4,
     },
+    {
+      url: buildCanonical('/editorial-policy-and-data-sources/'),
+      lastModified: '2026-12-14',
+      changeFrequency: 'monthly',
+      priority: 0.5,
+    },
+    {
+      url: buildCanonical('/privacy-policy/'),
+      lastModified: '2026-12-14',
+      changeFrequency: 'monthly',
+      priority: 0.4,
+    },
+    {
+      url: buildCanonical('/disclaimer/'),
+      lastModified: '2026-12-14',
+      changeFrequency: 'monthly',
+      priority: 0.4,
+    },
   ];
 
   for (const page of unifiedPages) {
@@ -59,6 +86,33 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: latestCollegeDate,
       changeFrequency: 'weekly',
       priority: cbse.kind === 'cbse-pillar' ? 0.85 : 0.8,
+    });
+  }
+
+  for (const bp of boardPillars) {
+    entries.push({
+      url: buildCanonical(`/${bp.slug}/`),
+      lastModified: latestCollegeDate,
+      changeFrequency: 'weekly',
+      priority: 0.85,
+    });
+  }
+
+  for (const exam of examHubs) {
+    entries.push({
+      url: buildCanonical(exam.fullSlug),
+      lastModified: latestCollegeDate,
+      changeFrequency: 'weekly',
+      priority: 0.85,
+    });
+  }
+
+  for (const tool of interactiveTools) {
+    entries.push({
+      url: buildCanonical(tool.fullSlug),
+      lastModified: latestCollegeDate,
+      changeFrequency: 'monthly',
+      priority: 0.8,
     });
   }
 

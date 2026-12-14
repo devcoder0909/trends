@@ -92,6 +92,21 @@ test('all required hubs, pillars, comparisons, courses, college profiles, and fl
     assert.equal((await fs.stat(filePath)).isFile(), true, `Missing CBSE route /${entry.slug}/`);
   }
 
+  // Verify Phase 7 CHSE/BSE, Entrance Exam Hubs, Interactive Tools & Trust pages exist in out/
+  const expansion = JSON.parse(await fs.readFile(path.resolve('data/seo/expansion.json'), 'utf8'));
+  for (const b of expansion.chseBseBoardPillars) {
+    assert.equal((await fs.stat(path.join(outDir, b.slug, 'index.html'))).isFile(), true, `Missing board route /${b.slug}/`);
+  }
+  for (const e of expansion.entranceExamHubs) {
+    assert.equal((await fs.stat(path.join(outDir, 'exams', e.slug, 'index.html'))).isFile(), true, `Missing exam route ${e.fullSlug}`);
+  }
+  for (const t of expansion.interactiveTools) {
+    assert.equal((await fs.stat(path.join(outDir, 'tools', t.slug, 'index.html'))).isFile(), true, `Missing tool route ${t.fullSlug}`);
+  }
+  for (const tr of expansion.trustPages) {
+    assert.equal((await fs.stat(path.join(outDir, tr.slug, 'index.html'))).isFile(), true, `Missing trust route ${tr.fullSlug}`);
+  }
+
   // Verify all 58 institutions from odisha_important_colleges.json exist under /colleges/[slug]/
   const listData = JSON.parse(await fs.readFile(path.resolve('data/odisha_important_colleges.json'), 'utf8'));
   const aliases = pillars.aliases || {};

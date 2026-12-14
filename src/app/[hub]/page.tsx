@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getCompactColleges, getPublishedColleges } from '@/lib/data/colleges';
 import { getCbsePageBySlug, getUnifiedCbsePages } from '@/lib/seo/cbse';
+import { getBoardPillarBySlug, getUnifiedBoardPillars } from '@/lib/seo/expansion';
 import {
   getComparisonPages,
   getFlatPageBySlug,
@@ -21,14 +22,20 @@ import { JsonLd } from '@/components/JsonLd';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { DirectoryClient } from '@/components/DirectoryClient';
 import { CbsePageView } from '@/components/CbsePageView';
+import { ChseBseView } from '@/components/ChseBseView';
 
 export const dynamicParams = false;
 
 export async function generateStaticParams() {
-  const [pages, cbsePages] = await Promise.all([getUnifiedFlatPages(), getUnifiedCbsePages()]);
+  const [pages, cbsePages, boardPages] = await Promise.all([
+    getUnifiedFlatPages(),
+    getUnifiedCbsePages(),
+    getUnifiedBoardPillars(),
+  ]);
   return [
     ...pages.map((page) => ({ hub: page.slug })),
     ...cbsePages.map((cbse) => ({ hub: cbse.slug })),
+    ...boardPages.map((bp) => ({ hub: bp.slug })),
   ];
 }
 
@@ -53,7 +60,19 @@ export async function generateMetadata({
     return buildNextMetadata({
       titleCandidates: cbsePage.titleCandidates,
       description: cbsePage.description,
+      descriptionExtension: 'Official CBSE syllabus, SQP papers & Odisha admission routes.',
       pathname: `/${cbsePage.slug}/`,
+      type: 'article',
+    });
+  }
+
+  const boardPage = await getBoardPillarBySlug(slug);
+  if (boardPage) {
+    return buildNextMetadata({
+      titleCandidates: boardPage.titleCandidates,
+      description: boardPage.description,
+      descriptionExtension: 'Official Odisha board routine, passing norms & SAMS portals.',
+      pathname: `/${boardPage.slug}/`,
       type: 'article',
     });
   }
@@ -75,19 +94,32 @@ export default async function HubDirectoryPage({
   const { hub: slug } = await params;
   const page = await getFlatPageBySlug(slug);
   if (!page) {
-    const [cbsePage, allCbse, allUnified] = await Promise.all([
+    const [cbsePage, allCbse, boardPage, allBoard, allUnified] = await Promise.all([
       getCbsePageBySlug(slug),
       getUnifiedCbsePages(),
+      getBoardPillarBySlug(slug),
+      getUnifiedBoardPillars(),
       getUnifiedFlatPages(),
     ]);
-    if (!cbsePage) notFound();
-    return (
-      <CbsePageView
-        page={cbsePage}
-        allCbsePages={allCbse}
-        unifiedDirectoryPages={allUnified}
-      />
-    );
+    if (cbsePage) {
+      return (
+        <CbsePageView
+          page={cbsePage}
+          allCbsePages={allCbse}
+          unifiedDirectoryPages={allUnified}
+        />
+      );
+    }
+    if (boardPage) {
+      return (
+        <ChseBseView
+          page={boardPage}
+          allBoardPillars={allBoard}
+          unifiedDirectoryPages={allUnified}
+        />
+      );
+    }
+    notFound();
   }
 
   const [allRecords, allCompact, allUnified, allComparisons] = await Promise.all([

@@ -3,6 +3,11 @@ import type { Metadata } from 'next';
 import { getCompactColleges } from '@/lib/data/colleges';
 import { HUB_DEFINITIONS } from '@/lib/seo/hubs';
 import { getUnifiedCbsePages } from '@/lib/seo/cbse';
+import {
+  getEntranceExamHubs,
+  getInteractiveTools,
+  getUnifiedBoardPillars,
+} from '@/lib/seo/expansion';
 import { getComparisonPages, getUnifiedFlatPages } from '@/lib/seo/pillars';
 import { buildNextMetadata, SITE_NAME, SITE_URL } from '@/lib/seo/meta';
 import { getSeoYear } from '@/lib/seo/year';
@@ -23,12 +28,16 @@ export function generateMetadata(): Metadata {
 }
 
 export default async function HomePage() {
-  const [colleges, unifiedPages, cbsePages, comparisonPages] = await Promise.all([
-    getCompactColleges(),
-    getUnifiedFlatPages(),
-    getUnifiedCbsePages(),
-    getComparisonPages(),
-  ]);
+  const [colleges, unifiedPages, cbsePages, boardPillars, examHubs, interactiveTools, comparisonPages] =
+    await Promise.all([
+      getCompactColleges(),
+      getUnifiedFlatPages(),
+      getUnifiedCbsePages(),
+      getUnifiedBoardPillars(),
+      getEntranceExamHubs(),
+      getInteractiveTools(),
+      getComparisonPages(),
+    ]);
 
   const { currentYear, academicSession, lastUpdatedDisplay } = getSeoYear();
   const streamHubs = HUB_DEFINITIONS.filter((h) => h.kind === 'stream' || h.kind === 'institution' || h.kind === 'ownership');
@@ -237,6 +246,56 @@ export default async function HomePage() {
               className="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-700 hover:border-indigo-400 hover:text-indigo-700"
             >
               {sub.label}
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section aria-label="BSE and CHSE Odisha Board Guides">
+        <h2 className="mb-3 text-xl font-bold text-slate-900">
+          BSE Odisha 10th, CHSE +2 &amp; SAMS Admission Guides ({academicSession})
+        </h2>
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+          {boardPillars.map((bp) => (
+            <Link
+              key={bp.slug}
+              href={`/${bp.slug}/`}
+              className="rounded-xl border border-emerald-200 bg-white p-3.5 shadow-xs transition hover:border-emerald-400"
+            >
+              <div className="text-xs font-semibold uppercase text-emerald-700">{bp.boardLevel}</div>
+              <div className="mt-0.5 text-sm font-bold text-slate-900">{bp.label}</div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section aria-label="Odisha Entrance Exam Hubs and Interactive Tools">
+        <h2 className="mb-3 text-xl font-bold text-slate-900">
+          Entrance Exam Hubs &amp; Interactive Rank / Cutoff Tools ({currentYear})
+        </h2>
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+          {examHubs.map((exam) => (
+            <Link
+              key={exam.slug}
+              href={exam.fullSlug}
+              className="rounded-xl border border-slate-200 bg-white p-3.5 shadow-xs transition hover:border-blue-400"
+            >
+              <div className="text-xs font-semibold uppercase text-blue-700">Entrance Exam Hub</div>
+              <div className="mt-0.5 text-sm font-bold text-slate-900">{exam.primaryKeyword.toUpperCase()}</div>
+            </Link>
+          ))}
+        </div>
+        <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+          {interactiveTools.map((tool) => (
+            <Link
+              key={tool.slug}
+              href={tool.fullSlug}
+              className="rounded-xl border border-amber-200 bg-amber-50/40 p-3.5 shadow-xs transition hover:border-amber-400"
+            >
+              <div className="text-xs font-semibold uppercase text-amber-800">Interactive Calculator / Checker</div>
+              <div className="mt-0.5 text-sm font-bold text-slate-900">
+                {tool.primaryKeyword.replace(/\b\w/g, (c) => c.toUpperCase())}
+              </div>
             </Link>
           ))}
         </div>

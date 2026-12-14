@@ -1,0 +1,395 @@
+{
+  "generatedAt": "2026-12-14",
+  "project": "Odisha College & Board Directory — Phase 7: Final SEO Expansion (CHSE/BSE, Exams, Tools, E-E-A-T & Next.js Wiring)",
+  "chseBseBoardPillars": [
+    {
+      "id": "board-bse-odisha-10th",
+      "slug": "bse-odisha-10th",
+      "primaryKeyword": "bse odisha 10th",
+      "secondaryKeywords": [
+        "bse odisha matric exam",
+        "bse odisha 10th syllabus",
+        "bse odisha 10th result"
+      ],
+      "titleTemplate": "BSE Odisha 10th (HSC) {YEAR}: Syllabus, Exam Dates & Result",
+      "metaDescriptionTemplate": "Complete BSE Odisha Class 10 (HSC) {YEAR} guide: syllabus, model papers, exam schedule, grading system & SAMS +2 admission next steps.",
+      "officialPortal": "https://www.bseodisha.ac.in",
+      "funnelLinks": [
+        "/sams-odisha-plus-2-admission/",
+        "/courses-after-10th/",
+        "/polytechnic-colleges-in-odisha/"
+      ]
+    },
+    {
+      "id": "board-chse-odisha-plus2",
+      "slug": "chse-odisha-plus-2",
+      "primaryKeyword": "chse odisha plus 2",
+      "secondaryKeywords": [
+        "chse odisha 12th exam",
+        "chse odisha +2 science arts commerce",
+        "chse odisha result"
+      ],
+      "titleTemplate": "CHSE Odisha +2 ({YEAR}): Date Sheet, Syllabus & Result Guide",
+      "metaDescriptionTemplate": "Everything for CHSE Odisha Class 12 (+2) {YEAR}: Science, Commerce & Arts exam routine, syllabus, passing marks & SAMS +3 / OJEE college admissions.",
+      "officialPortal": "https://chseodisha.nic.in",
+      "funnelLinks": [
+        "/chse-odisha-plus-2-syllabus-question-papers/",
+        "/sams-odisha-plus-3-admission/",
+        "/ojee-counselling-odisha/"
+      ]
+    },
+    {
+      "id": "board-chse-syllabus-pyq",
+      "slug": "chse-odisha-plus-2-syllabus-question-papers",
+      "primaryKeyword": "chse odisha +2 syllabus",
+      "secondaryKeywords": [
+        "chse odisha previous year question paper",
+        "chse +2 science syllabus pdf"
+      ],
+      "titleTemplate": "CHSE Odisha +2 Syllabus & Question Papers {SESSION} - All Streams",
+      "metaDescriptionTemplate": "Download CHSE Odisha +2 syllabus and previous year question papers for {SESSION} across Physics, Chemistry, Maths, Biology, Accountancy & Arts.",
+      "officialPortal": "https://chseodisha.nic.in",
+      "funnelLinks": []
+    },
+    {
+      "id": "board-sams-plus2-admission",
+      "slug": "sams-odisha-plus-2-admission",
+      "primaryKeyword": "sams odisha plus 2 admission",
+      "secondaryKeywords": [
+        "sams odisha +2 merit list",
+        "sams +2 cutoff marks odisha",
+        "samsodisha gov in +2"
+      ],
+      "titleTemplate": "SAMS Odisha +2 Admission {YEAR}: Merit List, Cutoff & Dates",
+      "metaDescriptionTemplate": "Check SAMS Odisha +2 (Higher Secondary) admission {YEAR} schedule, Slide/Freeze/Float rules, CAF apply steps & top junior college cutoffs.",
+      "officialPortal": "https://samsodisha.gov.in",
+      "funnelLinks": []
+    },
+    {
+      "id": "board-chse-science-after-12th",
+      "slug": "chse-odisha-plus-2-science-courses",
+      "primaryKeyword": "courses after +2 science in odisha",
+      "secondaryKeywords": [
+        "after chse +2 science options",
+        "odisha btech mbbs bsc after +2"
+      ],
+      "titleTemplate": "Courses After +2 Science in Odisha {YEAR}: BTech, MBBS & +3",
+      "metaDescriptionTemplate": "Explore top courses after CHSE Odisha +2 Science {YEAR}: BTech (OJEE/JEE), MBBS (NEET), B.Pharm, Nursing, OUAT Agriculture & SAMS +3 B.Sc.",
+      "funnelLinks": [
+        "/btech-colleges-odisha/",
+        "/medical-colleges-odisha/",
+        "/bsc-colleges-odisha/",
+        "/agriculture-colleges-in-odisha/"
+      ]
+    },
+    {
+      "id": "board-chse-commerce-arts-after-12th",
+      "slug": "chse-odisha-plus-2-commerce-arts-courses",
+      "primaryKeyword": "courses after +2 commerce and arts in odisha",
+      "secondaryKeywords": [
+        "after +2 arts best course odisha",
+        "after +2 commerce colleges in odisha"
+      ],
+      "titleTemplate": "Courses After +2 Commerce & Arts in Odisha {YEAR} - SAMS & BBA",
+      "metaDescriptionTemplate": "Best career paths after CHSE +2 Commerce & Arts {YEAR}: B.Com, BA (+3), BBA, LLB, B.Ed & Hotel Management across top Odisha colleges.",
+      "funnelLinks": [
+        "/top-bcom-colleges-in-odisha/",
+        "/top-ba-colleges-in-odisha/",
+        "/top-bba-colleges-in-odisha/",
+        "/law-colleges-in-odisha/"
+      ]
+    },
+    {
+      "id": "board-bse-chse-calculator",
+      "slug": "bse-chse-odisha-percentage-calculator",
+      "primaryKeyword": "chse odisha percentage calculator",
+      "secondaryKeywords": [
+        "bse odisha 10th percentage calculator",
+        "odisha +2 marks percentage"
+      ],
+      "titleTemplate": "BSE & CHSE Odisha Percentage Calculator {YEAR} (10th & +2)",
+      "metaDescriptionTemplate": "Calculate your BSE Odisha 10th (600 marks) and CHSE Odisha +2 (600 marks) percentage instantly and check SAMS +2 / +3 cutoff eligibility.",
+      "funnelLinks": [
+        "/sams-odisha-plus-2-admission/",
+        "/sams-odisha-plus-3-admission/"
+      ]
+    }
+  ],
+  "entranceExamHubs": [
+    {
+      "id": "exam-ojee",
+      "slug": "ojee",
+      "fullSlug": "/exams/ojee/",
+      "primaryKeyword": "ojee exam odisha",
+      "secondaryKeywords": [
+        "ojee application form",
+        "ojee syllabus",
+        "ojee participating colleges"
+      ],
+      "titleTemplate": "OJEE {YEAR}: Exam Dates, Syllabus, Cutoff & Accepting Colleges",
+      "metaDescriptionTemplate": "Complete OJEE {YEAR} guide: registration, exam pattern for BTech LE, MBA, MCA, B.Pharm & MTech, plus all participating Odisha govt & private colleges.",
+      "officialPortal": "https://ojee.nic.in",
+      "acceptingCollegeSlugs": [
+        "outr-bhubaneswar",
+        "vssut-burla-sambalpur",
+        "igit-sarang",
+        "parala-maharaja-engineering-college-berhampur",
+        "gce-keonjhar",
+        "gce-kalahandi",
+        "soa-university-bhubaneswar",
+        "cv-raman-global",
+        "silicon-university-bhubaneswar",
+        "nist-university",
+        "giet-university",
+        "trident-academy"
+      ]
+    },
+    {
+      "id": "exam-kiitee",
+      "slug": "kiitee",
+      "fullSlug": "/exams/kiitee/",
+      "primaryKeyword": "kiitee exam",
+      "secondaryKeywords": [
+        "kiitee application form",
+        "kiitee syllabus",
+        "kiit entrance exam"
+      ],
+      "titleTemplate": "KIITEE {YEAR}: Application, Exam Dates, Pattern & Courses",
+      "metaDescriptionTemplate": "Check KIITEE {YEAR} details: free online application, slot booking, syllabus, cutoff & admission to KIIT Bhubaneswar BTech, MBA, Law, BBA & Nursing.",
+      "officialPortal": "https://kiitee.kiit.ac.in",
+      "acceptingCollegeSlugs": [
+        "kiit-bhubaneswar"
+      ]
+    },
+    {
+      "id": "exam-saat",
+      "slug": "saat",
+      "fullSlug": "/exams/saat/",
+      "primaryKeyword": "saat exam soa university",
+      "secondaryKeywords": [
+        "soa saat application",
+        "iter bhubaneswar entrance exam"
+      ],
+      "titleTemplate": "SAAT {YEAR} (SOA University): Dates, Syllabus & ITER Admission",
+      "metaDescriptionTemplate": "Apply for SAAT {YEAR} for admission to SOA University (ITER, SNIL, IBCS, SPS) in Bhubaneswar across BTech, MBA, Law, Pharmacy, Nursing & Agriculture.",
+      "officialPortal": "https://www.soa.ac.in",
+      "acceptingCollegeSlugs": [
+        "soa-university-bhubaneswar"
+      ]
+    },
+    {
+      "id": "exam-jee-main-odisha",
+      "slug": "jee-main-odisha",
+      "fullSlug": "/exams/jee-main-odisha/",
+      "primaryKeyword": "jee main colleges in odisha",
+      "secondaryKeywords": [
+        "jee main odisha home state quota",
+        "odisha btech through jee main"
+      ],
+      "titleTemplate": "JEE Main {YEAR} Odisha Colleges: NIT Rourkela, OUTR & Cutoffs",
+      "metaDescriptionTemplate": "Explore Odisha engineering colleges accepting JEE Main {YEAR}: NIT Rourkela, IIIT Bhubaneswar, ICT-IOC, OUTR, VSSUT, IGIT & PMEC with Home State cutoffs.",
+      "officialPortal": "https://jeemain.nta.nic.in",
+      "acceptingCollegeSlugs": [
+        "nit-rourkela",
+        "iiit-bhubaneswar",
+        "ict-bhubaneswar",
+        "outr-bhubaneswar",
+        "vssut-burla-sambalpur",
+        "igit-sarang",
+        "parala-maharaja-engineering-college-berhampur"
+      ]
+    },
+    {
+      "id": "exam-neet-ug-odisha",
+      "slug": "neet-ug-odisha",
+      "fullSlug": "/exams/neet-ug-odisha/",
+      "primaryKeyword": "neet ug odisha colleges",
+      "secondaryKeywords": [
+        "odisha neet ug state counselling",
+        "mbbs colleges in odisha through neet"
+      ],
+      "titleTemplate": "NEET UG {YEAR} Odisha: MBBS Seat Matrix, Cutoff & Colleges",
+      "metaDescriptionTemplate": "Full NEET UG {YEAR} Odisha admission guide: 1,925 Govt MBBS seats (incl. AIIMS BBSR) & 1,100 Private/Deemed seats across SCB, MKCG, VIMSAR, KIMS & SUM.",
+      "officialPortal": "https://neet.nta.nic.in",
+      "acceptingCollegeSlugs": [
+        "aiims-bhubaneswar",
+        "scb-medical-college-cuttack",
+        "mkcg-medical-college-berhampur",
+        "vimsar-burla-sambalpur",
+        "kims-bhubaneswar",
+        "ims-sum-hospital",
+        "hitech-medical-bbsr",
+        "driems-university-cuttack"
+      ]
+    },
+    {
+      "id": "exam-xgmt-cat-odisha",
+      "slug": "xgmt-cat-xat-odisha",
+      "fullSlug": "/exams/xgmt-cat-xat-odisha/",
+      "primaryKeyword": "xgmt exam ximb",
+      "secondaryKeywords": [
+        "cat colleges in odisha",
+        "mba entrance exams in odisha"
+      ],
+      "titleTemplate": "XGMT, CAT & XAT {YEAR}: Top MBA Colleges in Odisha & Cutoffs",
+      "metaDescriptionTemplate": "Compare MBA entrance exams accepted in Odisha {YEAR}: CAT, XAT, XGMT & OJEE for IIM Sambalpur, XIMB, IMI Bhubaneswar, Birla Global & ASBM.",
+      "officialPortal": "https://xim.edu.in",
+      "acceptingCollegeSlugs": [
+        "iim-sambalpur",
+        "xim-university-bhubaneswar",
+        "imi-bhubaneswar",
+        "birla-global-university",
+        "asbm-university",
+        "kiit-bhubaneswar",
+        "soa-university-bhubaneswar"
+      ]
+    },
+    {
+      "id": "exam-clat-odisha",
+      "slug": "clat-odisha",
+      "fullSlug": "/exams/clat-odisha/",
+      "primaryKeyword": "clat colleges in odisha",
+      "secondaryKeywords": [
+        "nluo cuttack clat cutoff",
+        "law entrance exam odisha"
+      ],
+      "titleTemplate": "CLAT {YEAR} Colleges in Odisha: NLUO Cuttack, KIIT & SOA",
+      "metaDescriptionTemplate": "Check Odisha law colleges accepting CLAT {YEAR}: NLUO Cuttack, SOA (SNIL), KIIT School of Law, XIM University & Birla Global with cutoffs and fees.",
+      "officialPortal": "https://consortiumofnlus.ac.in",
+      "acceptingCollegeSlugs": [
+        "nluo-cuttack",
+        "soa-university-bhubaneswar",
+        "kiit-bhubaneswar",
+        "xim-university-bhubaneswar",
+        "birla-global-university",
+        "madhusudan-law-university"
+      ]
+    },
+    {
+      "id": "exam-ouat-entrance",
+      "slug": "ouat-entrance",
+      "fullSlug": "/exams/ouat-entrance/",
+      "primaryKeyword": "ouat entrance exam",
+      "secondaryKeywords": [
+        "ouat bhubaneswar admission",
+        "ouat syllabus and weightage"
+      ],
+      "titleTemplate": "OUAT Entrance Exam {YEAR}: Dates, Syllabus, Cutoff & Courses",
+      "metaDescriptionTemplate": "Everything about OUAT {YEAR} entrance exam for B.Sc Agriculture, BVSc & AH, Forestry & Fisheries in Bhubaneswar with weightage and application steps.",
+      "officialPortal": "https://ouat.ac.in",
+      "acceptingCollegeSlugs": [
+        "ouat-bhubaneswar"
+      ]
+    }
+  ],
+  "interactiveTools": [
+    {
+      "id": "tool-ojee-predictor",
+      "slug": "ojee-rank-college-predictor",
+      "fullSlug": "/tools/ojee-rank-college-predictor/",
+      "primaryKeyword": "ojee rank vs college predictor",
+      "titleTemplate": "OJEE Rank Predictor {YEAR} - Find Govt & Private Colleges",
+      "metaDescriptionTemplate": "Enter your OJEE / JEE Main rank and category (UR, SC, ST, SEBC, EWS, TFW) to shortlist matching Odisha BTech, MBA & MCA colleges.",
+      "toolInputs": [
+        "Exam (JEE Main / OJEE LE / OJEE MBA / OJEE MCA)",
+        "Rank",
+        "Category",
+        "Preferred Branch & City"
+      ]
+    },
+    {
+      "id": "tool-neet-odisha-checker",
+      "slug": "odisha-neet-85-quota-cutoff-checker",
+      "fullSlug": "/tools/odisha-neet-85-quota-cutoff-checker/",
+      "primaryKeyword": "odisha neet cutoff predictor",
+      "titleTemplate": "Odisha NEET {YEAR} Cutoff Checker - 85% State & Deemed Seats",
+      "metaDescriptionTemplate": "Check your chances for Odisha Govt MBBS (1,800 state seats), AIIMS Bhubaneswar (125) & Private/Deemed colleges (1,100 seats) by NEET score and category.",
+      "toolInputs": [
+        "NEET Score / AIR",
+        "Quota (85% State / 15% AIQ / Deemed)",
+        "Category"
+      ]
+    },
+    {
+      "id": "tool-sams-plus3-checker",
+      "slug": "sams-odisha-plus-3-cutoff-checker",
+      "fullSlug": "/tools/sams-odisha-plus-3-cutoff-checker/",
+      "primaryKeyword": "sams odisha +3 cutoff checker",
+      "titleTemplate": "SAMS Odisha +3 Cutoff Checker {YEAR} - Honours & Colleges",
+      "metaDescriptionTemplate": "Compare +2 percentage against SAMS Odisha +3 degree college trends for Ravenshaw, BJB Autonomous, Rama Devi, GM University & Rajdhani College.",
+      "toolInputs": [
+        "Stream (Science / Commerce / Arts)",
+        "+2 Percentage",
+        "Category",
+        "Preferred District"
+      ]
+    },
+    {
+      "id": "tool-fee-scholarship-roi",
+      "slug": "odisha-college-fee-scholarship-roi-calculator",
+      "fullSlug": "/tools/odisha-college-fee-scholarship-roi-calculator/",
+      "primaryKeyword": "odisha college fee and scholarship calculator",
+      "titleTemplate": "Odisha College Fee & e-Medhabruti ROI Calculator {YEAR}",
+      "metaDescriptionTemplate": "Calculate net college cost after e-Medhabruti (up to Rs 20,000/yr) or TFW 5% tuition waiver across Odisha BTech, MBA & Medical colleges.",
+      "toolInputs": [
+        "Course",
+        "College Type (Govt / Private)",
+        "TFW Eligibility",
+        "e-Medhabruti / OSSP Category"
+      ]
+    }
+  ],
+  "trustPages": [
+    {
+      "id": "trust-about",
+      "slug": "about",
+      "fullSlug": "/about/",
+      "titleTemplate": "About Odisha College & Board Directory",
+      "metaDescriptionTemplate": "Learn how our independent Odisha education directory helps Class 10, +2, and UG/PG aspirants compare verified colleges, cutoffs & scholarships.",
+      "verifiedOfficialSources": []
+    },
+    {
+      "id": "trust-editorial-sources",
+      "slug": "editorial-policy-and-data-sources",
+      "fullSlug": "/editorial-policy-and-data-sources/",
+      "titleTemplate": "Editorial Policy & Official Data Sources",
+      "metaDescriptionTemplate": "Our verification standards and official sources: OJEE, SAMS Odisha, Odisha State Scholarship Portal, JoSAA, MCC, CBSE Academic, CHSE & BSE Odisha.",
+      "verifiedOfficialSources": [
+        "https://ojee.nic.in",
+        "https://degree.samsodisha.gov.in",
+        "https://samsodisha.gov.in",
+        "https://scholarship.odisha.gov.in",
+        "https://josaa.admissions.nic.in",
+        "https://mcc.nic.in",
+        "https://cbseacademic.nic.in",
+        "https://www.cbse.gov.in",
+        "https://chseodisha.nic.in",
+        "https://www.bseodisha.ac.in"
+      ]
+    },
+    {
+      "id": "trust-contact",
+      "slug": "contact",
+      "fullSlug": "/contact/",
+      "titleTemplate": "Contact Us - Corrections & College Updates",
+      "metaDescriptionTemplate": "Submit college fee updates, cutoff corrections, or student queries to the Odisha College Directory editorial team.",
+      "verifiedOfficialSources": []
+    },
+    {
+      "id": "trust-privacy",
+      "slug": "privacy-policy",
+      "fullSlug": "/privacy-policy/",
+      "titleTemplate": "Privacy Policy - Odisha College Directory",
+      "metaDescriptionTemplate": "Privacy policy detailing local storage preferences, analytics, and data protection practices.",
+      "verifiedOfficialSources": []
+    },
+    {
+      "id": "trust-disclaimer",
+      "slug": "disclaimer",
+      "fullSlug": "/disclaimer/",
+      "titleTemplate": "Disclaimer - Admission & Cutoff Information",
+      "metaDescriptionTemplate": "Important notice on verifying official OJEE, SAMS, JoSAA, NEET & CBSE notifications before final admission decisions.",
+      "verifiedOfficialSources": []
+    }
+  ]
+}
