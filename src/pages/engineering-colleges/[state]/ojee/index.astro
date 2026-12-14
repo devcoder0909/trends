@@ -1,0 +1,112 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../../components/Breadcrumbs.astro';
+import ComparisonTable from '../../../../components/ComparisonTable.astro';
+import CollegeCard from '../../../../components/CollegeCard.astro';
+import FaqSection from '../../../../components/FaqSection.astro';
+import InternalLinkGrid from '../../../../components/InternalLinkGrid.astro';
+import { getDirectoryData } from '../../../../lib/data/repository';
+import { buildCanonicalUrl, createSeoMetadata } from '../../../../lib/seo/metadata';
+import { buildBreadcrumbSchema, buildDirectoryItemListSchema, buildFaqSchema } from '../../../../lib/schema/jsonld';
+
+export async function getStaticPaths() {
+  const { states, publishedColleges } = await getDirectoryData();
+  return states
+    .filter((s) =>
+      publishedColleges.some(
+        (c) =>
+          c.state === s.slug &&
+          c.categorySlugs.includes('engineering') &&
+          c.admission.acceptedExams.value?.some((e) => e.toUpperCase().includes('OJEE')),
+      ),
+    )
+    .map((state) => ({ params: { state: state.slug }, props: { state } }));
+}
+
+const { state } = Astro.props;
+const { publishedColleges } = await getDirectoryData();
+
+const ojeeEngineeringColleges = publishedColleges.filter(
+  (c) =>
+    c.state === state.slug &&
+    c.categorySlugs.includes('engineering') &&
+    c.admission.acceptedExams.value?.some((e) => e.toUpperCase().includes('OJEE')),
+);
+
+const siteBase = Astro.site?.toString() || 'https://odisha.collegesdirectory.in';
+const pathname = `/engineering-colleges/${state.slug}/ojee/`;
+const canonical = buildCanonicalUrl(pathname, siteBase);
+
+const seo = createSeoMetadata({
+  title: `OJEE Engineering Colleges List in ${state.name} (${ojeeEngineeringColleges.length})`,
+  fallbackTitle: `OJEE Engineering Colleges in ${state.name}`,
+  description: `Searchable directory of ${ojeeEngineeringColleges.length} verified engineering colleges participating in OJEE counseling in ${state.name}, with ownership and accreditation details.`,
+  pathname,
+  siteUrl: Astro.site,
+});
+
+const breadcrumbs = [
+  { name: 'Home', url: buildCanonicalUrl('/', siteBase) },
+  { name: `Engineering Colleges in ${state.name}`, url: buildCanonicalUrl(`/engineering-colleges/${state.slug}/`, siteBase) },
+  { name: 'OJEE Counseling List', url: canonical },
+];
+
+const faqs = [
+  {
+    question: `Which entrance exam is required for OJEE BTech counseling in ${state.name}?`,
+    answer: `Regular first-year BTech admissions through OJEE counseling use JEE Main ranks, while special OJEE seats (if notified) and lateral-entry BTech seats use the OJEE entrance examination.`,
+  },
+  {
+    question: `Which major government universities participate in OJEE engineering counseling?`,
+    answer: `Leading Odisha state engineering universities such as OUTR Bhubaneswar, VSSUT Burla, and Parala Maharaja Engineering College (PMEC) Berhampur admit BTech students through OJEE counseling.`,
+  },
+];
+
+const schemas = [
+  buildBreadcrumbSchema(breadcrumbs),
+  buildDirectoryItemListSchema(`OJEE Engineering Colleges in ${state.name}`, canonical, ojeeEngineeringColleges, siteBase),
+  buildFaqSchema(faqs),
+];
+
+const relatedLinks = [
+  { label: `All Engineering Colleges in ${state.name}`, href: `/engineering-colleges/${state.slug}/` },
+  { label: `BTech Lateral Entry Colleges in ${state.name}`, href: `/btech-colleges/${state.slug}/lateral-entry/` },
+  { label: `BTech Colleges in ${state.name}`, href: `/btech-colleges/${state.slug}/` },
+  { label: `OJEE Official Portal`, href: `/colleges/${state.slug}/` },
+];
+---
+
+<BaseLayout seo={seo} schemas={schemas}>
+  <Breadcrumbs items={breadcrumbs} />
+
+  <section class="hero-box">
+    <div class="badge-row">
+      <span class="badge badge-verified">{ojeeEngineeringColleges.length} Verified OJEE Engineering Colleges</span>
+      <span class="badge">Authority: ojee.nic.in</span>
+    </div>
+    <h1>OJEE Engineering Colleges List &amp; Counseling Guide ({state.name})</h1>
+    <p class="lead">
+      Verified engineering colleges and state technical universities participating in Odisha Joint Entrance Examination
+      (OJEE) centralized BTech, MTech, and lateral-entry counseling.
+    </p>
+  </section>
+
+  <ComparisonTable
+    colleges={ojeeEngineeringColleges}
+    title={`Verified OJEE Participating Engineering Institutions (${state.name})`}
+    focusCategory="Engineering"
+  />
+
+  <section style="margin-top:1.5rem;">
+    <h2>Institution Profiles</h2>
+    <div class="grid-2">
+      {ojeeEngineeringColleges.map((col) => (
+        <CollegeCard college={col} />
+      ))}
+    </div>
+  </section>
+
+  <FaqSection items={faqs} />
+
+  <InternalLinkGrid title="Related OJEE & Engineering Directories" links={relatedLinks} />
+</BaseLayout>

@@ -5,7 +5,7 @@
   "stream": "Engineering & Technology",
   "degreeLevel": "Multi-level",
   "routePattern": "state-and-city",
-  "enabledCitySlugs": ["bhubaneswar"],
+  "enabledCitySlugs": ["bhubaneswar", "cuttack", "rourkela", "sambalpur", "berhampur"],
   "overview": "Recognized engineering and technology institutions offering AICTE-approved or Institute of National Importance undergraduate and postgraduate engineering programs.",
   "typicalEntranceExams": ["JEE Main", "JEE Advanced", "GATE", "OJEE"],
   "published": true,

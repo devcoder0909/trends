@@ -1,0 +1,186 @@
+{
+  "id": "od-bhubaneswar-aiims",
+  "aisheCode": null,
+  "slug": "aiims-bhubaneswar",
+  "name": "All India Institute of Medical Sciences Bhubaneswar",
+  "shortName": "AIIMS Bhubaneswar",
+  "establishedYear": 2012,
+  "description": "All India Institute of Medical Sciences Bhubaneswar (AIIMS Bhubaneswar), established in 2012 under PMSSY at Sijua, Patrapada, Bhubaneswar, is a centrally funded Institute of National Importance. Ranked #14 in Medical and #100 Overall in NIRF 2025, it admits 125 MBBS students annually via NEET-UG and MCC All-India counseling.",
+  "highlights": [
+    "Institute of National Importance under the Ministry of Health & Family Welfare",
+    "Ranked #14 in Medical and #100 Overall in NIRF 2025",
+    "125 annual MBBS seats admitted via NEET-UG and MCC counseling"
+  ],
+  "state": "odisha",
+  "stateName": "Odisha",
+  "city": "bhubaneswar",
+  "cityName": "Bhubaneswar",
+  "district": "Khordha",
+  "address": "Sijua, Patrapada, Bhubaneswar, Khordha, Odisha",
+  "pincode": "751019",
+  "institutionType": "Central Institute (INI)",
+  "ownership": "Government",
+  "officialWebsite": "https://aiimsbhubaneswar.nic.in",
+  "officialWebsiteUnavailableReason": null,
+  "affiliation": [
+    {
+      "universityName": "Autonomous Institute of National Importance (AIIMS Act)",
+      "affiliationType": "Statutory Autonomous Medical Institute",
+      "sourceUrl": "https://aiimsbhubaneswar.nic.in",
+      "sourceOrganization": "AIIMS Bhubaneswar",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "approvals": [
+    {
+      "body": "Ministry of Health & Family Welfare / NMC",
+      "status": "Institute of National Importance",
+      "sourceUrl": "https://aiimsbhubaneswar.nic.in",
+      "sourceOrganization": "AIIMS Bhubaneswar",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "accreditations": [],
+  "categorySlugs": ["medical"],
+  "courses": [
+    {
+      "courseSlug": "mbbs",
+      "courseName": "Bachelor of Medicine and Bachelor of Surgery (MBBS)",
+      "degree": "MBBS",
+      "stream": "Medical & Health Sciences",
+      "categorySlugs": ["medical"],
+      "durationYears": 5.5,
+      "mode": "Full-time",
+      "intake": {
+        "value": 125,
+        "sourceUrl": "https://aiimsbhubaneswar.nic.in",
+        "sourceOrganization": "AIIMS Bhubaneswar",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2025-26",
+        "verificationStatus": "verified"
+      },
+      "eligibility": {
+        "value": "10+2 Physics, Chemistry, Biology, English; admission via NEET-UG and MCC All-India Quota counseling",
+        "sourceUrl": "https://aiimsbhubaneswar.nic.in",
+        "sourceOrganization": "AIIMS Bhubaneswar",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2025-26",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "totalFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "admissionExams": ["NEET-UG"]
+    }
+  ],
+  "facilities": {
+    "value": ["Tertiary Teaching Hospital", "Medical Library", "Residential Hostels"],
+    "sourceUrl": "https://aiimsbhubaneswar.nic.in",
+    "sourceOrganization": "AIIMS Bhubaneswar",
+    "sourceType": "official_college",
+    "verifiedAt": "2026-12-14",
+    "academicYear": "2025-26",
+    "verificationStatus": "verified"
+  },
+  "admission": {
+    "admissionAuthority": {
+      "value": "Medical Counselling Committee (MCC) via NEET-UG",
+      "sourceUrl": "https://aiimsbhubaneswar.nic.in",
+      "sourceOrganization": "AIIMS Bhubaneswar",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
+    },
+    "acceptedExams": {
+      "value": ["NEET-UG", "INI-CET"],
+      "sourceUrl": "https://aiimsbhubaneswar.nic.in",
+      "sourceOrganization": "AIIMS Bhubaneswar",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
+    },
+    "applicationWindow": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "selectionProcess": {
+      "value": "100% All-India Quota counseling conducted by MCC based on NEET-UG rank.",
+      "sourceUrl": "https://aiimsbhubaneswar.nic.in",
+      "sourceOrganization": "AIIMS Bhubaneswar",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
+    },
+    "officialAdmissionUrl": "https://aiimsbhubaneswar.nic.in"
+  },
+  "fees": {
+    "currency": "INR",
+    "tuitionRangeAnnual": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "hostelFeeAnnual": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "feeNotes": "Central government subsidized MBBS fee structure; check aiimsbhubaneswar.nic.in prospectus for exact itemized academic & hostel charges."
+  },
+  "placements": {
+    "medianSalaryInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "highestSalaryInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "placementRatePercent": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "reportingNote": "Medical graduates complete compulsory rotating internship and pursue PG residency or clinical service."
+  },
+  "rankings": [
+    {
+      "framework": "NIRF",
+      "category": "Medical",
+      "rank": 14,
+      "rankBand": null,
+      "year": 2025,
+      "sourceUrl": "https://www.nirfindia.org",
+      "sourceOrganization": "Ministry of Education, Government of India",
+      "sourceType": "nirf",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    },
+    {
+      "framework": "NIRF",
+      "category": "Overall",
+      "rank": 100,
+      "rankBand": null,
+      "year": 2025,
+      "sourceUrl": "https://www.nirfindia.org",
+      "sourceOrganization": "Ministry of Education, Government of India",
+      "sourceType": "nirf",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "sourceRecords": [
+    {
+      "sourceId": "official-college",
+      "sourceName": "AIIMS Bhubaneswar Official Website",
+      "sourceOrganization": "AIIMS Bhubaneswar",
+      "sourceType": "official_college",
+      "sourceUrl": "https://aiimsbhubaneswar.nic.in",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "fieldsCovered": ["identity", "address", "courses", "admissions"]
+    },
+    {
+      "sourceId": "nirf",
+      "sourceName": "NIRF Medical Rankings 2025",
+      "sourceOrganization": "Ministry of Education, Government of India",
+      "sourceType": "nirf",
+      "sourceUrl": "https://www.nirfindia.org",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025",
+      "fieldsCovered": ["rankings"]
+    }
+  ],
+  "dataStatus": "published",
+  "lastVerified": "2026-12-14",
+  "lastSubstantiveUpdate": "2026-12-14",
+  "published": true,
+  "indexable": true
+}

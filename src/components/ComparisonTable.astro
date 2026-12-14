@@ -1,0 +1,80 @@
+---
+import type { CollegeRecord } from '../lib/data/types';
+
+interface Props {
+  colleges: CollegeRecord[];
+  title?: string;
+  focusCategory?: string;
+  showIntakeForCourse?: string;
+}
+
+const { colleges, title = 'Verified Comparison Table', focusCategory, showIntakeForCourse } = Astro.props;
+
+function getBestNirf(col: CollegeRecord): string {
+  if (!col.rankings || col.rankings.length === 0) return '—';
+  const sorted = [...col.rankings].sort((a, b) => {
+    if (focusCategory) {
+      const aMatch = a.category.toLowerCase() === focusCategory.toLowerCase() ? 0 : 1;
+      const bMatch = b.category.toLowerCase() === focusCategory.toLowerCase() ? 0 : 1;
+      if (aMatch !== bMatch) return aMatch - bMatch;
+    }
+    return (a.rank ?? 999) - (b.rank ?? 999);
+  });
+  const top = sorted[0];
+  return top.rank ? `#${top.rank} (${top.category} ${top.year})` : `${top.rankBand} (${top.category} ${top.year})`;
+}
+
+function getIntakeLabel(col: CollegeRecord, courseSlug: string): string {
+  const course = col.courses.find((c) => c.courseSlug === courseSlug);
+  if (!course) return '—';
+  return course.intake.value !== null ? `${course.intake.value} seats` : 'Not yet verified';
+}
+---
+
+{colleges.length > 0 && (
+  <section aria-label={title}>
+    <h2>{title}</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Institution</th>
+            <th>City</th>
+            <th>Type &amp; Ownership</th>
+            <th>NAAC</th>
+            <th>NIRF Ranking</th>
+            {showIntakeForCourse && <th>Verified Intake</th>}
+            <th>Accepted Exams</th>
+            <th>Official Site</th>
+          </tr>
+        </thead>
+        <tbody>
+          {colleges.map((col) => {
+            const naac = col.accreditations.find((a) => a.body === 'NAAC');
+            const exams = col.admission.acceptedExams.value?.slice(0, 3).join(', ') ?? 'Not verified';
+            return (
+              <tr>
+                <td>
+                  <a href={`/college/${col.slug}/`}><strong>{col.shortName || col.name}</strong></a>
+                </td>
+                <td>{col.cityName}</td>
+                <td>{col.ownership} · {col.institutionType}</td>
+                <td>{naac ? naac.gradeOrStatus : '—'}</td>
+                <td>{getBestNirf(col)}</td>
+                {showIntakeForCourse && <td>{getIntakeLabel(col, showIntakeForCourse)}</td>}
+                <td>{exams}</td>
+                <td>
+                  {col.officialWebsite ? (
+                    <a href={col.officialWebsite} target="_blank" rel="noopener noreferrer">Official</a>
+                  ) : (
+                    '—'
+                  )}
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  </section>
+)}

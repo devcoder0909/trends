@@ -1,0 +1,116 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import ComparisonTable from '../../../components/ComparisonTable.astro';
+import DirectorySearchFilter from '../../../components/DirectorySearchFilter.astro';
+import FaqSection from '../../../components/FaqSection.astro';
+import InternalLinkGrid from '../../../components/InternalLinkGrid.astro';
+import { getDirectoryData } from '../../../lib/data/repository';
+import { buildCanonicalUrl, createSeoMetadata } from '../../../lib/seo/metadata';
+import { buildBreadcrumbSchema, buildDirectoryItemListSchema, buildFaqSchema } from '../../../lib/schema/jsonld';
+
+export async function getStaticPaths() {
+  const { states, publishedColleges } = await getDirectoryData();
+  return states
+    .filter((s) => publishedColleges.some((c) => c.state === s.slug))
+    .map((state) => ({ params: { state: state.slug }, props: { state } }));
+}
+
+const { state } = Astro.props;
+const { cities, categories, publishedColleges } = await getDirectoryData();
+
+const universityTypes = new Set([
+  'Central Institute (INI)',
+  'Central University',
+  'State Public University',
+  'Deemed University',
+  'Private University',
+]);
+
+const universities = publishedColleges.filter(
+  (c) => c.state === state.slug && universityTypes.has(c.institutionType),
+);
+
+const statePubCount = universities.filter((u) => u.institutionType === 'State Public University').length;
+const deemedCount = universities.filter((u) => u.institutionType === 'Deemed University').length;
+const privateCount = universities.filter((u) => u.institutionType === 'Private University').length;
+const iniCount = universities.filter((u) => u.institutionType === 'Central Institute (INI)').length;
+
+const siteBase = Astro.site?.toString() || 'https://odisha.collegesdirectory.in';
+const pathname = `/universities/${state.slug}/`;
+const canonical = buildCanonicalUrl(pathname, siteBase);
+
+const seo = createSeoMetadata({
+  title: `Universities in ${state.name}: State, Deemed & Private`,
+  description: `Compare ${universities.length} verified universities and INIs in ${state.name}, including state public, deemed-to-be, and UGC-recognized private universities.`,
+  pathname,
+  siteUrl: Astro.site,
+});
+
+const breadcrumbs = [
+  { name: 'Home', url: buildCanonicalUrl('/', siteBase) },
+  { name: state.name, url: buildCanonicalUrl(`/colleges/${state.slug}/`, siteBase) },
+  { name: `Universities in ${state.name}`, url: canonical },
+];
+
+const faqs = [
+  {
+    question: `What types of universities operate in ${state.name}?`,
+    answer: `Higher education in ${state.name} includes ${iniCount} centrally funded Institutes of National Importance, ${statePubCount} verified state public universities, ${deemedCount} deemed-to-be universities, and ${privateCount} verified private universities listed here.`,
+  },
+  {
+    question: `How can students verify UGC recognition for universities in ${state.name}?`,
+    answer: `Every university profile links to its official institutional domain and cites UGC or statutory Act recognition on the university verification table.`,
+  },
+];
+
+const schemas = [
+  buildBreadcrumbSchema(breadcrumbs),
+  buildDirectoryItemListSchema(`Universities in ${state.name}`, canonical, universities, siteBase),
+  buildFaqSchema(faqs),
+];
+
+const relatedLinks = [
+  { label: `All Colleges in ${state.name}`, href: `/colleges/${state.slug}/` },
+  { label: `Government Colleges in ${state.name}`, href: `/government-colleges/${state.slug}/` },
+  { label: `NIRF Ranked Colleges in ${state.name}`, href: `/colleges/${state.slug}/nirf-ranked/` },
+  { label: `Autonomous Colleges in ${state.name}`, href: `/colleges/${state.slug}/autonomous/` },
+];
+---
+
+<BaseLayout seo={seo} schemas={schemas}>
+  <Breadcrumbs items={breadcrumbs} />
+
+  <section class="hero-box">
+    <div class="badge-row">
+      <span class="badge badge-verified">{universities.length} Verified Universities &amp; INIs</span>
+      <span class="badge">State Public: {statePubCount}</span>
+      <span class="badge">Deemed: {deemedCount}</span>
+      <span class="badge">Private: {privateCount}</span>
+    </div>
+    <h1>Universities in {state.name}: State, Private &amp; Deemed</h1>
+    <p class="lead">
+      Directory of verified public universities, Institutes of National Importance, deemed-to-be universities,
+      and UGC-recognized private universities in {state.name} with NAAC grades and NIRF 2025 rankings.
+    </p>
+  </section>
+
+  <ComparisonTable
+    colleges={universities}
+    title={`Verified University Comparison Table (${state.name})`}
+    focusCategory="University"
+  />
+
+  <div style="margin-top:1.5rem;">
+    <DirectorySearchFilter
+      colleges={universities}
+      cities={cities.filter((ct) => ct.stateSlug === state.slug)}
+      categories={categories}
+      heading={`Filter Universities in ${state.name}`}
+    />
+  </div>
+
+  <FaqSection items={faqs} />
+
+  <InternalLinkGrid title="Related Higher Education Directories" links={relatedLinks} />
+</BaseLayout>

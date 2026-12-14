@@ -1,0 +1,100 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import ComparisonTable from '../../../components/ComparisonTable.astro';
+import DirectorySearchFilter from '../../../components/DirectorySearchFilter.astro';
+import FaqSection from '../../../components/FaqSection.astro';
+import InternalLinkGrid from '../../../components/InternalLinkGrid.astro';
+import { getDirectoryData } from '../../../lib/data/repository';
+import { buildCanonicalUrl, createSeoMetadata } from '../../../lib/seo/metadata';
+import { buildBreadcrumbSchema, buildDirectoryItemListSchema, buildFaqSchema } from '../../../lib/schema/jsonld';
+
+export async function getStaticPaths() {
+  const { states, publishedColleges } = await getDirectoryData();
+  return states
+    .filter((s) => publishedColleges.some((c) => c.state === s.slug && c.ownership === 'Government'))
+    .map((state) => ({ params: { state: state.slug }, props: { state } }));
+}
+
+const { state } = Astro.props;
+const { cities, categories, publishedColleges } = await getDirectoryData();
+
+const govtColleges = publishedColleges.filter(
+  (c) => c.state === state.slug && c.ownership === 'Government',
+);
+
+const siteBase = Astro.site?.toString() || 'https://odisha.collegesdirectory.in';
+const pathname = `/government-colleges/${state.slug}/`;
+const canonical = buildCanonicalUrl(pathname, siteBase);
+
+const seo = createSeoMetadata({
+  title: `Government Colleges in ${state.name} (${govtColleges.length} Verified)`,
+  description: `Browse ${govtColleges.length} verified government colleges, autonomous degree colleges, and public universities in ${state.name} with SAMS and OJEE admission details.`,
+  pathname,
+  siteUrl: Astro.site,
+});
+
+const breadcrumbs = [
+  { name: 'Home', url: buildCanonicalUrl('/', siteBase) },
+  { name: state.name, url: buildCanonicalUrl(`/colleges/${state.slug}/`, siteBase) },
+  { name: `Government Colleges in ${state.name}`, url: canonical },
+];
+
+const faqs = [
+  {
+    question: `How are government degree college admissions conducted in ${state.name}?`,
+    answer: `Undergraduate (+3 BA, BSc, BCom) and postgraduate degree admissions in Odisha government and autonomous colleges are centralized through SAMS Odisha (samsodisha.gov.in) and CPET Odisha.`,
+  },
+  {
+    question: `Which portal handles government engineering and medical admissions in ${state.name}?`,
+    answer: `State-quota seats in government engineering colleges use JEE Main ranks via OJEE counseling, while state-quota MBBS seats use NEET-UG ranks via OJEE medical counseling.`,
+  },
+];
+
+const schemas = [
+  buildBreadcrumbSchema(breadcrumbs),
+  buildDirectoryItemListSchema(`Government Colleges in ${state.name}`, canonical, govtColleges, siteBase),
+  buildFaqSchema(faqs),
+];
+
+const relatedLinks = [
+  { label: `Autonomous Colleges in ${state.name}`, href: `/colleges/${state.slug}/autonomous/` },
+  { label: `Universities in ${state.name}`, href: `/universities/${state.slug}/` },
+  { label: `OJEE Engineering Colleges in ${state.name}`, href: `/engineering-colleges/${state.slug}/ojee/` },
+  { label: `Medical Colleges in ${state.name}`, href: `/medical-colleges/${state.slug}/` },
+];
+---
+
+<BaseLayout seo={seo} schemas={schemas}>
+  <Breadcrumbs items={breadcrumbs} />
+
+  <section class="hero-box">
+    <div class="badge-row">
+      <span class="badge badge-verified">{govtColleges.length} Government Institutions</span>
+      <span class="badge">SAMS Odisha &amp; OJEE Covered</span>
+    </div>
+    <h1>Government Colleges in {state.name}: Autonomous &amp; Degree</h1>
+    <p class="lead">
+      Verified public universities, central Institutes of National Importance, government engineering and medical colleges,
+      and autonomous degree colleges across {state.name}.
+    </p>
+  </section>
+
+  <ComparisonTable
+    colleges={govtColleges}
+    title={`Verified Government Institutions in ${state.name}`}
+  />
+
+  <div style="margin-top:1.5rem;">
+    <DirectorySearchFilter
+      colleges={govtColleges}
+      cities={cities.filter((ct) => ct.stateSlug === state.slug)}
+      categories={categories}
+      heading={`Filter Government Colleges in ${state.name}`}
+    />
+  </div>
+
+  <FaqSection items={faqs} />
+
+  <InternalLinkGrid title="Related Public Institution Directories" links={relatedLinks} />
+</BaseLayout>

@@ -1,0 +1,151 @@
+{
+  "id": "od-sambalpur-vimsar-burla",
+  "aisheCode": null,
+  "slug": "vimsar-burla-sambalpur",
+  "name": "Veer Surendra Sai Institute of Medical Sciences and Research",
+  "shortName": "VIMSAR Burla",
+  "establishedYear": 1959,
+  "description": "Veer Surendra Sai Institute of Medical Sciences and Research (VIMSAR), established in 1959 at Ayur Vihar, Burla in Sambalpur district, is western Odisha's premier government medical college and teaching hospital. Recognized by NMC and affiliated with Odisha University of Health Sciences, it offers 150 annual MBBS seats.",
+  "highlights": [
+    "Established in 1959 serving western Odisha from Burla, Sambalpur",
+    "Recognized by NMC with 150 annual MBBS seats",
+    "Affiliated with Odisha University of Health Sciences (OUHS)"
+  ],
+  "state": "odisha",
+  "stateName": "Odisha",
+  "city": "sambalpur",
+  "cityName": "Sambalpur",
+  "district": "Sambalpur",
+  "address": "Ayur Vihar, Burla, Sambalpur, Odisha",
+  "pincode": "768017",
+  "institutionType": "State Government College",
+  "ownership": "Government",
+  "officialWebsite": "https://www.vimsar.ac.in",
+  "officialWebsiteUnavailableReason": null,
+  "affiliation": [
+    {
+      "universityName": "Odisha University of Health Sciences (OUHS), Bhubaneswar",
+      "affiliationType": "State Government Medical College",
+      "sourceUrl": "https://www.vimsar.ac.in",
+      "sourceOrganization": "VIMSAR Burla",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "approvals": [
+    {
+      "body": "National Medical Commission (NMC)",
+      "status": "Recognized Medical College",
+      "sourceUrl": "https://www.vimsar.ac.in",
+      "sourceOrganization": "VIMSAR Burla",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "accreditations": [],
+  "categorySlugs": ["medical"],
+  "courses": [
+    {
+      "courseSlug": "mbbs",
+      "courseName": "Bachelor of Medicine and Bachelor of Surgery (MBBS)",
+      "degree": "MBBS",
+      "stream": "Medical & Health Sciences",
+      "categorySlugs": ["medical"],
+      "durationYears": 5.5,
+      "mode": "Full-time",
+      "intake": {
+        "value": 150,
+        "sourceUrl": "https://www.vimsar.ac.in",
+        "sourceOrganization": "VIMSAR Burla",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2025-26",
+        "verificationStatus": "verified"
+      },
+      "eligibility": {
+        "value": "10+2 PCB; admission via NEET-UG through OJEE Odisha State Quota (85%) and MCC AIQ (15%)",
+        "sourceUrl": "https://ojee.nic.in",
+        "sourceOrganization": "OJEE Cell, Government of Odisha",
+        "sourceType": "state_authority",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2025-26",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "totalFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "admissionExams": ["NEET-UG"]
+    }
+  ],
+  "facilities": {
+    "value": ["Tertiary Teaching Hospital", "Medical Library", "Campus Hostels"],
+    "sourceUrl": "https://www.vimsar.ac.in",
+    "sourceOrganization": "VIMSAR Burla",
+    "sourceType": "official_college",
+    "verifiedAt": "2026-12-14",
+    "academicYear": "2025-26",
+    "verificationStatus": "verified"
+  },
+  "admission": {
+    "admissionAuthority": {
+      "value": "OJEE (85% State Quota) & MCC (15% AIQ)",
+      "sourceUrl": "https://ojee.nic.in",
+      "sourceOrganization": "OJEE Cell, Government of Odisha",
+      "sourceType": "state_authority",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
+    },
+    "acceptedExams": {
+      "value": ["NEET-UG", "NEET-PG"],
+      "sourceUrl": "https://www.vimsar.ac.in",
+      "sourceOrganization": "VIMSAR Burla",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
+    },
+    "applicationWindow": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "selectionProcess": {
+      "value": "NEET-UG rank counseling conducted by OJEE and MCC.",
+      "sourceUrl": "https://ojee.nic.in",
+      "sourceOrganization": "OJEE Cell, Government of Odisha",
+      "sourceType": "state_authority",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
+    },
+    "officialAdmissionUrl": "https://www.vimsar.ac.in"
+  },
+  "fees": {
+    "currency": "INR",
+    "tuitionRangeAnnual": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "hostelFeeAnnual": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "feeNotes": "Verify annual government medical college tuition fees via DMET Odisha and vimsar.ac.in."
+  },
+  "placements": {
+    "medianSalaryInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "highestSalaryInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "placementRatePercent": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "reportingNote": "Medical graduates complete compulsory internship and postgraduate clinical training."
+  },
+  "rankings": [],
+  "sourceRecords": [
+    {
+      "sourceId": "official-college",
+      "sourceName": "VIMSAR Burla Official Website",
+      "sourceOrganization": "VIMSAR Burla",
+      "sourceType": "official_college",
+      "sourceUrl": "https://www.vimsar.ac.in",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "fieldsCovered": ["identity", "address", "courses", "admissions"]
+    }
+  ],
+  "dataStatus": "published",
+  "lastVerified": "2026-12-14",
+  "lastSubstantiveUpdate": "2026-12-14",
+  "published": true,
+  "indexable": true
+}

@@ -1,0 +1,120 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../../components/Breadcrumbs.astro';
+import CollegeCard from '../../../../components/CollegeCard.astro';
+import InternalLinkGrid from '../../../../components/InternalLinkGrid.astro';
+import { getDirectoryData } from '../../../../lib/data/repository';
+import { buildCanonicalUrl, createSeoMetadata } from '../../../../lib/seo/metadata';
+import { buildBreadcrumbSchema, buildDirectoryItemListSchema } from '../../../../lib/schema/jsonld';
+
+export async function getStaticPaths() {
+  const { states, publishedColleges } = await getDirectoryData();
+  return states
+    .filter((s) => publishedColleges.some((c) => c.state === s.slug && c.rankings.length > 0))
+    .map((state) => ({ params: { state: state.slug }, props: { state } }));
+}
+
+const { state } = Astro.props;
+const { publishedColleges } = await getDirectoryData();
+
+const rankedColleges = publishedColleges
+  .filter((c) => c.state === state.slug && c.rankings.some((r) => r.framework === 'NIRF'))
+  .sort((a, b) => {
+    const bestA = Math.min(...a.rankings.map((r) => r.rank ?? 999));
+    const bestB = Math.min(...b.rankings.map((r) => r.rank ?? 999));
+    return bestA - bestB;
+  });
+
+const siteBase = Astro.site?.toString() || 'https://odisha.collegesdirectory.in';
+const pathname = `/colleges/${state.slug}/nirf-ranked/`;
+const canonical = buildCanonicalUrl(pathname, siteBase);
+
+const seo = createSeoMetadata({
+  title: `Top NIRF Ranked Colleges in ${state.name} (${rankedColleges.length})`,
+  description: `Compare ${rankedColleges.length} NIRF-ranked colleges and universities in ${state.name} across Overall, Engineering, Management, University, and Medical categories.`,
+  pathname,
+  siteUrl: Astro.site,
+});
+
+const breadcrumbs = [
+  { name: 'Home', url: buildCanonicalUrl('/', siteBase) },
+  { name: state.name, url: buildCanonicalUrl(`/colleges/${state.slug}/`, siteBase) },
+  { name: 'NIRF Ranked Colleges', url: canonical },
+];
+
+const schemas = [
+  buildBreadcrumbSchema(breadcrumbs),
+  buildDirectoryItemListSchema(`NIRF Ranked Colleges in ${state.name}`, canonical, rankedColleges, siteBase),
+];
+
+const relatedLinks = [
+  { label: `All Colleges in ${state.name}`, href: `/colleges/${state.slug}/` },
+  { label: `Engineering Colleges in ${state.name}`, href: `/engineering-colleges/${state.slug}/` },
+  { label: `MBA Colleges in ${state.name}`, href: `/mba-colleges/${state.slug}/` },
+  { label: `Medical Colleges in ${state.name}`, href: `/medical-colleges/${state.slug}/` },
+];
+---
+
+<BaseLayout seo={seo} schemas={schemas}>
+  <Breadcrumbs items={breadcrumbs} />
+
+  <section class="hero-box">
+    <div class="badge-row">
+      <span class="badge badge-verified">{rankedColleges.length} NIRF-Ranked Institutions</span>
+      <span class="badge">Source: nirfindia.org</span>
+    </div>
+    <h1>Top NIRF Ranked Colleges in {state.name}</h1>
+    <p class="lead">
+      Verified institutions in {state.name} with published National Institutional Ranking Framework (NIRF)
+      positions across Engineering, Management, University, Medical, and Overall categories.
+    </p>
+  </section>
+
+  <section aria-label="NIRF ranking comparison table">
+    <h2>NIRF Ranking Breakdown ({state.name})</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Institution</th>
+            <th>City</th>
+            <th>Ownership</th>
+            <th>Verified NIRF Rankings</th>
+            <th>NAAC</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rankedColleges.map((col) => {
+            const naac = col.accreditations.find((a) => a.body === 'NAAC');
+            return (
+              <tr>
+                <td>
+                  <a href={`/college/${col.slug}/`}><strong>{col.name}</strong></a>
+                </td>
+                <td>{col.cityName}</td>
+                <td>{col.ownership}</td>
+                <td>
+                  {col.rankings
+                    .map((r) => `${r.category} (${r.year}): ${r.rank ? `#${r.rank}` : r.rankBand}`)
+                    .join(' · ')}
+                </td>
+                <td>{naac ? naac.gradeOrStatus : '—'}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-label="Ranked college profiles" style="margin-top:1.5rem;">
+    <h2>Institution Profiles</h2>
+    <div class="grid-2">
+      {rankedColleges.map((col) => (
+        <CollegeCard college={col} />
+      ))}
+    </div>
+  </section>
+
+  <InternalLinkGrid title="Explore by Stream" links={relatedLinks} />
+</BaseLayout>

@@ -1,0 +1,336 @@
+{
+  "id": "od-bhubaneswar-kiit",
+  "aisheCode": null,
+  "slug": "kiit-bhubaneswar",
+  "name": "Kalinga Institute of Industrial Technology",
+  "shortName": "KIIT Bhubaneswar",
+  "establishedYear": 1992,
+  "description": "Kalinga Institute of Industrial Technology (KIIT), founded in 1992 in Patia, Bhubaneswar and conferred Deemed-to-be University status in 2004, is a multidisciplinary NAAC A++ accredited institution. Ranked #17 among Universities, #27 Overall, #36 in Engineering, #24 in Medical, and #68 in Management in NIRF 2025, it offers BTech, MTech, MBA, MCA, BCA, BBA, and MBBS programs.",
+  "highlights": [
+    "Deemed-to-be University (conferred 2004) accredited with NAAC A++ (CGPA 3.52)",
+    "NIRF 2025 Ranks: #17 University, #27 Overall, #36 Engineering, #24 Medical, #68 Management",
+    "Admissions via KIITEE, JEE Main, CAT/MAT/XAT, and NEET-UG (for KIMS MBBS)"
+  ],
+  "state": "odisha",
+  "stateName": "Odisha",
+  "city": "bhubaneswar",
+  "cityName": "Bhubaneswar",
+  "district": "Khordha",
+  "address": "KIIT Road, Patia, Bhubaneswar, Khordha, Odisha",
+  "pincode": "751024",
+  "institutionType": "Deemed University",
+  "ownership": "Private",
+  "officialWebsite": "https://kiit.ac.in",
+  "officialWebsiteUnavailableReason": null,
+  "affiliation": [
+    {
+      "universityName": "Kalinga Institute of Industrial Technology (Deemed-to-be University)",
+      "affiliationType": "Deemed University",
+      "sourceUrl": "https://kiit.ac.in",
+      "sourceOrganization": "KIIT Bhubaneswar",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "approvals": [
+    {
+      "body": "UGC & Ministry of Education",
+      "status": "Deemed-to-be University under Section 3 of UGC Act",
+      "sourceUrl": "https://kiit.ac.in",
+      "sourceOrganization": "KIIT Bhubaneswar",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "accreditations": [
+    {
+      "body": "NAAC",
+      "gradeOrStatus": "Grade A++ (CGPA 3.52)",
+      "cycleOrScope": "Institutional Accreditation",
+      "validUntil": null,
+      "sourceUrl": "https://kiit.ac.in",
+      "sourceOrganization": "KIIT Bhubaneswar",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "categorySlugs": ["engineering", "btech", "mba", "mca", "bca", "bba", "medical"],
+  "courses": [
+    {
+      "courseSlug": "btech",
+      "courseName": "Bachelor of Technology (BTech)",
+      "degree": "BTech",
+      "stream": "Engineering & Technology",
+      "categorySlugs": ["engineering", "btech"],
+      "durationYears": 4,
+      "mode": "Full-time",
+      "intake": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "eligibility": {
+        "value": "10+2 with Physics, Chemistry, and Mathematics; admission via KIITEE or JEE Main",
+        "sourceUrl": "https://kiit.ac.in",
+        "sourceOrganization": "KIIT Bhubaneswar",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2025-26",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "totalFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "admissionExams": ["KIITEE", "JEE Main"]
+    },
+    {
+      "courseSlug": "mba",
+      "courseName": "Master of Business Administration (MBA)",
+      "degree": "MBA",
+      "stream": "Management",
+      "categorySlugs": ["mba"],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "eligibility": {
+        "value": "Bachelor's degree with valid KIITEE Management / CAT / XAT / MAT / CMAT score",
+        "sourceUrl": "https://kiit.ac.in",
+        "sourceOrganization": "KIIT Bhubaneswar",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2025-26",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "totalFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "admissionExams": ["KIITEE", "CAT", "XAT", "MAT"]
+    },
+    {
+      "courseSlug": "mca",
+      "courseName": "Master of Computer Applications (MCA)",
+      "degree": "MCA",
+      "stream": "Computer Applications",
+      "categorySlugs": ["mca"],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "eligibility": {
+        "value": "BCA / BSc / relevant graduation with Mathematics; admission via KIITEE",
+        "sourceUrl": "https://kiit.ac.in",
+        "sourceOrganization": "KIIT Bhubaneswar",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2025-26",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "totalFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "admissionExams": ["KIITEE"]
+    },
+    {
+      "courseSlug": "bca",
+      "courseName": "Bachelor of Computer Applications (BCA)",
+      "degree": "BCA",
+      "stream": "Computer Applications",
+      "categorySlugs": ["bca"],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "eligibility": {
+        "value": "10+2 pass with Mathematics/Business Mathematics/Statistics per KIITEE eligibility",
+        "sourceUrl": "https://kiit.ac.in",
+        "sourceOrganization": "KIIT Bhubaneswar",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2025-26",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "totalFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "admissionExams": ["KIITEE"]
+    },
+    {
+      "courseSlug": "bba",
+      "courseName": "Bachelor of Business Administration (BBA)",
+      "degree": "BBA",
+      "stream": "Management",
+      "categorySlugs": ["bba"],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "eligibility": {
+        "value": "10+2 pass in any stream; admission via KIITEE",
+        "sourceUrl": "https://kiit.ac.in",
+        "sourceOrganization": "KIIT Bhubaneswar",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2025-26",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "totalFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "admissionExams": ["KIITEE"]
+    },
+    {
+      "courseSlug": "mbbs",
+      "courseName": "MBBS (Kalinga Institute of Medical Sciences - KIMS)",
+      "degree": "MBBS",
+      "stream": "Medical & Health Sciences",
+      "categorySlugs": ["medical"],
+      "durationYears": 5.5,
+      "mode": "Full-time",
+      "intake": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "eligibility": {
+        "value": "10+2 PCB; admission via NEET-UG and MCC Deemed University counseling",
+        "sourceUrl": "https://kiit.ac.in",
+        "sourceOrganization": "KIIT Bhubaneswar",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2025-26",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "totalFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "admissionExams": ["NEET-UG"]
+    }
+  ],
+  "facilities": {
+    "value": ["Residential University Campus", "Central Library", "KIMS Teaching Hospital", "Research & Computing Labs"],
+    "sourceUrl": "https://kiit.ac.in",
+    "sourceOrganization": "KIIT Bhubaneswar",
+    "sourceType": "official_college",
+    "verifiedAt": "2026-12-14",
+    "academicYear": "2025-26",
+    "verificationStatus": "verified"
+  },
+  "admission": {
+    "admissionAuthority": {
+      "value": "KIITEE Admissions Cell & MCC (for Medical)",
+      "sourceUrl": "https://kiit.ac.in",
+      "sourceOrganization": "KIIT Bhubaneswar",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
+    },
+    "acceptedExams": {
+      "value": ["KIITEE", "JEE Main", "CAT", "XAT", "NEET-UG"],
+      "sourceUrl": "https://kiit.ac.in",
+      "sourceOrganization": "KIIT Bhubaneswar",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
+    },
+    "applicationWindow": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "selectionProcess": {
+      "value": "KIITEE online entrance ranking and counseling; NEET-UG via MCC for MBBS.",
+      "sourceUrl": "https://kiit.ac.in",
+      "sourceOrganization": "KIIT Bhubaneswar",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
+    },
+    "officialAdmissionUrl": "https://kiit.ac.in"
+  },
+  "fees": {
+    "currency": "INR",
+    "tuitionRangeAnnual": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "hostelFeeAnnual": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "feeNotes": "Verify program-wise tuition and hostel fee notifications directly on kiit.ac.in."
+  },
+  "placements": {
+    "medianSalaryInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "highestSalaryInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "placementRatePercent": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "reportingNote": "Placement statistics are omitted until directly verified against official NIRF submitted reports."
+  },
+  "rankings": [
+    {
+      "framework": "NIRF",
+      "category": "University",
+      "rank": 17,
+      "rankBand": null,
+      "year": 2025,
+      "sourceUrl": "https://www.nirfindia.org",
+      "sourceOrganization": "Ministry of Education, Government of India",
+      "sourceType": "nirf",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    },
+    {
+      "framework": "NIRF",
+      "category": "Overall",
+      "rank": 27,
+      "rankBand": null,
+      "year": 2025,
+      "sourceUrl": "https://www.nirfindia.org",
+      "sourceOrganization": "Ministry of Education, Government of India",
+      "sourceType": "nirf",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    },
+    {
+      "framework": "NIRF",
+      "category": "Engineering",
+      "rank": 36,
+      "rankBand": null,
+      "year": 2025,
+      "sourceUrl": "https://www.nirfindia.org",
+      "sourceOrganization": "Ministry of Education, Government of India",
+      "sourceType": "nirf",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    },
+    {
+      "framework": "NIRF",
+      "category": "Medical",
+      "rank": 24,
+      "rankBand": null,
+      "year": 2025,
+      "sourceUrl": "https://www.nirfindia.org",
+      "sourceOrganization": "Ministry of Education, Government of India",
+      "sourceType": "nirf",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    },
+    {
+      "framework": "NIRF",
+      "category": "Management",
+      "rank": 68,
+      "rankBand": null,
+      "year": 2025,
+      "sourceUrl": "https://www.nirfindia.org",
+      "sourceOrganization": "Ministry of Education, Government of India",
+      "sourceType": "nirf",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "sourceRecords": [
+    {
+      "sourceId": "official-college",
+      "sourceName": "KIIT Bhubaneswar Official Website",
+      "sourceOrganization": "Kalinga Institute of Industrial Technology",
+      "sourceType": "official_college",
+      "sourceUrl": "https://kiit.ac.in",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "fieldsCovered": ["identity", "address", "accreditations", "courses"]
+    },
+    {
+      "sourceId": "nirf",
+      "sourceName": "NIRF India Rankings 2025",
+      "sourceOrganization": "Ministry of Education, Government of India",
+      "sourceType": "nirf",
+      "sourceUrl": "https://www.nirfindia.org",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025",
+      "fieldsCovered": ["rankings"]
+    }
+  ],
+  "dataStatus": "published",
+  "lastVerified": "2026-12-14",
+  "lastSubstantiveUpdate": "2026-12-14",
+  "published": true,
+  "indexable": true
+}

@@ -1,0 +1,163 @@
+{
+  "id": "od-berhampur-mkcg-medical-college",
+  "aisheCode": null,
+  "slug": "mkcg-medical-college-berhampur",
+  "name": "Maharaja Krishna Chandra Gajapati Medical College and Hospital",
+  "shortName": "MKCG Medical College, Berhampur",
+  "establishedYear": 1962,
+  "description": "Maharaja Krishna Chandra Gajapati (MKCG) Medical College and Hospital, established in 1962 in Berhampur, Ganjam district, is southern Odisha's primary government medical institution. Recognized by NMC and accredited with NAAC A+, it offers 250 annual MBBS seats.",
+  "highlights": [
+    "Established in 1962 serving southern Odisha from Berhampur",
+    "Recognized by NMC with 250 annual MBBS seats",
+    "Accredited with NAAC Grade A+"
+  ],
+  "state": "odisha",
+  "stateName": "Odisha",
+  "city": "berhampur",
+  "cityName": "Berhampur",
+  "district": "Ganjam",
+  "address": "Berhampur, Ganjam, Odisha",
+  "pincode": "760004",
+  "institutionType": "State Government College",
+  "ownership": "Government",
+  "officialWebsite": "https://www.mkcgmch.org",
+  "officialWebsiteUnavailableReason": null,
+  "affiliation": [
+    {
+      "universityName": "Odisha University of Health Sciences (OUHS), Bhubaneswar",
+      "affiliationType": "State Government Medical College",
+      "sourceUrl": "https://www.mkcgmch.org",
+      "sourceOrganization": "MKCG Medical College, Berhampur",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "approvals": [
+    {
+      "body": "National Medical Commission (NMC)",
+      "status": "Recognized Medical College",
+      "sourceUrl": "https://www.mkcgmch.org",
+      "sourceOrganization": "MKCG Medical College, Berhampur",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "accreditations": [
+    {
+      "body": "NAAC",
+      "gradeOrStatus": "Grade A+",
+      "cycleOrScope": "Institutional Accreditation",
+      "validUntil": null,
+      "sourceUrl": "https://www.mkcgmch.org",
+      "sourceOrganization": "MKCG Medical College, Berhampur",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "categorySlugs": ["medical"],
+  "courses": [
+    {
+      "courseSlug": "mbbs",
+      "courseName": "Bachelor of Medicine and Bachelor of Surgery (MBBS)",
+      "degree": "MBBS",
+      "stream": "Medical & Health Sciences",
+      "categorySlugs": ["medical"],
+      "durationYears": 5.5,
+      "mode": "Full-time",
+      "intake": {
+        "value": 250,
+        "sourceUrl": "https://www.mkcgmch.org",
+        "sourceOrganization": "MKCG Medical College, Berhampur",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2025-26",
+        "verificationStatus": "verified"
+      },
+      "eligibility": {
+        "value": "10+2 PCB; admission via NEET-UG through OJEE Odisha State Quota (85%) and MCC AIQ (15%)",
+        "sourceUrl": "https://ojee.nic.in",
+        "sourceOrganization": "OJEE Cell, Government of Odisha",
+        "sourceType": "state_authority",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2025-26",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "totalFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "admissionExams": ["NEET-UG"]
+    }
+  ],
+  "facilities": {
+    "value": ["Teaching Hospital", "Medical Library", "Student Hostels"],
+    "sourceUrl": "https://www.mkcgmch.org",
+    "sourceOrganization": "MKCG Medical College, Berhampur",
+    "sourceType": "official_college",
+    "verifiedAt": "2026-12-14",
+    "academicYear": "2025-26",
+    "verificationStatus": "verified"
+  },
+  "admission": {
+    "admissionAuthority": {
+      "value": "OJEE (85% State Quota) & MCC (15% AIQ)",
+      "sourceUrl": "https://ojee.nic.in",
+      "sourceOrganization": "OJEE Cell, Government of Odisha",
+      "sourceType": "state_authority",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
+    },
+    "acceptedExams": {
+      "value": ["NEET-UG", "NEET-PG"],
+      "sourceUrl": "https://www.mkcgmch.org",
+      "sourceOrganization": "MKCG Medical College, Berhampur",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
+    },
+    "applicationWindow": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "selectionProcess": {
+      "value": "NEET-UG merit counseling through OJEE and MCC.",
+      "sourceUrl": "https://ojee.nic.in",
+      "sourceOrganization": "OJEE Cell, Government of Odisha",
+      "sourceType": "state_authority",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
+    },
+    "officialAdmissionUrl": "https://www.mkcgmch.org"
+  },
+  "fees": {
+    "currency": "INR",
+    "tuitionRangeAnnual": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "hostelFeeAnnual": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "feeNotes": "Check official DMET Odisha / OJEE circulars for annual government MBBS tuition fees."
+  },
+  "placements": {
+    "medianSalaryInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "highestSalaryInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "placementRatePercent": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "reportingNote": "Medical graduates complete compulsory internship and postgraduate clinical training."
+  },
+  "rankings": [],
+  "sourceRecords": [
+    {
+      "sourceId": "official-college",
+      "sourceName": "MKCG Medical College Official Website",
+      "sourceOrganization": "MKCG Medical College, Berhampur",
+      "sourceType": "official_college",
+      "sourceUrl": "https://www.mkcgmch.org",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "fieldsCovered": ["identity", "address", "accreditations", "courses"]
+    }
+  ],
+  "dataStatus": "published",
+  "lastVerified": "2026-12-14",
+  "lastSubstantiveUpdate": "2026-12-14",
+  "published": true,
+  "indexable": true
+}

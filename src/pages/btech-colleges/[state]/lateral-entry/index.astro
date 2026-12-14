@@ -1,0 +1,110 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../../components/Breadcrumbs.astro';
+import ComparisonTable from '../../../../components/ComparisonTable.astro';
+import CollegeCard from '../../../../components/CollegeCard.astro';
+import FaqSection from '../../../../components/FaqSection.astro';
+import InternalLinkGrid from '../../../../components/InternalLinkGrid.astro';
+import { getDirectoryData } from '../../../../lib/data/repository';
+import { buildCanonicalUrl, createSeoMetadata } from '../../../../lib/seo/metadata';
+import { buildBreadcrumbSchema, buildDirectoryItemListSchema, buildFaqSchema } from '../../../../lib/schema/jsonld';
+
+export async function getStaticPaths() {
+  const { states, publishedColleges } = await getDirectoryData();
+  return states
+    .filter((s) =>
+      publishedColleges.some(
+        (c) =>
+          c.state === s.slug &&
+          c.categorySlugs.includes('btech') &&
+          c.admission.acceptedExams.value?.some((e) => e.toUpperCase().includes('OJEE')),
+      ),
+    )
+    .map((state) => ({ params: { state: state.slug }, props: { state } }));
+}
+
+const { state } = Astro.props;
+const { publishedColleges } = await getDirectoryData();
+
+const lateralColleges = publishedColleges.filter(
+  (c) =>
+    c.state === state.slug &&
+    c.categorySlugs.includes('btech') &&
+    c.admission.acceptedExams.value?.some((e) => e.toUpperCase().includes('OJEE')),
+);
+
+const siteBase = Astro.site?.toString() || 'https://odisha.collegesdirectory.in';
+const pathname = `/btech-colleges/${state.slug}/lateral-entry/`;
+const canonical = buildCanonicalUrl(pathname, siteBase);
+
+const seo = createSeoMetadata({
+  title: `BTech Lateral Entry Colleges in ${state.name} (OJEE)`,
+  description: `Explore ${lateralColleges.length} verified BTech colleges participating in OJEE counseling in ${state.name}, including eligibility rules for diploma and BSc graduates.`,
+  pathname,
+  siteUrl: Astro.site,
+});
+
+const breadcrumbs = [
+  { name: 'Home', url: buildCanonicalUrl('/', siteBase) },
+  { name: `BTech Colleges in ${state.name}`, url: buildCanonicalUrl(`/btech-colleges/${state.slug}/`, siteBase) },
+  { name: 'Lateral Entry (OJEE)', url: canonical },
+];
+
+const faqs = [
+  {
+    question: `How does BTech Lateral Entry admission work in ${state.name}?`,
+    answer: `Diploma holders in Engineering/Technology and eligible BSc graduates apply through OJEE Lateral Entry (LE-Tech) for direct admission into the second year (3rd semester) of BTech programs at participating state universities and colleges.`,
+  },
+  {
+    question: `Do central institutes like IIT Bhubaneswar or NIT Rourkela participate in OJEE Lateral Entry?`,
+    answer: `No. IIT Bhubaneswar (JEE Advanced) and NIT Rourkela (JEE Main via JoSAA) admit first-year students only; OJEE Lateral Entry applies to participating Odisha state universities and AICTE-approved colleges.`,
+  },
+];
+
+const schemas = [
+  buildBreadcrumbSchema(breadcrumbs),
+  buildDirectoryItemListSchema(`BTech Lateral Entry Colleges in ${state.name}`, canonical, lateralColleges, siteBase),
+  buildFaqSchema(faqs),
+];
+
+const relatedLinks = [
+  { label: `All BTech Colleges in ${state.name}`, href: `/btech-colleges/${state.slug}/` },
+  { label: `OJEE Engineering Colleges List`, href: `/engineering-colleges/${state.slug}/ojee/` },
+  { label: `BTech Colleges in Bhubaneswar`, href: `/btech-colleges/bhubaneswar/` },
+];
+---
+
+<BaseLayout seo={seo} schemas={schemas}>
+  <Breadcrumbs items={breadcrumbs} />
+
+  <section class="hero-box">
+    <div class="badge-row">
+      <span class="badge badge-verified">{lateralColleges.length} OJEE-Participating BTech Institutions</span>
+      <span class="badge">Diploma &amp; BSc to 2nd Year BTech</span>
+    </div>
+    <h1>BTech Lateral Entry Colleges in {state.name} (OJEE)</h1>
+    <p class="lead">
+      Guide to OJEE-participating engineering universities and colleges in {state.name} where diploma and eligible
+      science graduates pursue second-year lateral entry into BTech programs. Verify current branch-wise LE-Tech seat matrices on ojee.nic.in.
+    </p>
+  </section>
+
+  <ComparisonTable
+    colleges={lateralColleges}
+    title={`OJEE-Participating BTech Institutions in ${state.name}`}
+    focusCategory="Engineering"
+  />
+
+  <section style="margin-top:1.5rem;">
+    <h2>Institution Profiles</h2>
+    <div class="grid-2">
+      {lateralColleges.map((col) => (
+        <CollegeCard college={col} />
+      ))}
+    </div>
+  </section>
+
+  <FaqSection items={faqs} />
+
+  <InternalLinkGrid title="Related BTech & OJEE Directories" links={relatedLinks} />
+</BaseLayout>

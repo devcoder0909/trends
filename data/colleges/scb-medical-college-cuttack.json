@@ -1,0 +1,163 @@
+{
+  "id": "od-cuttack-scb-medical-college",
+  "aisheCode": null,
+  "slug": "scb-medical-college-cuttack",
+  "name": "Srirama Chandra Bhanja Medical College and Hospital",
+  "shortName": "SCB Medical College, Cuttack",
+  "establishedYear": 1944,
+  "description": "Srirama Chandra Bhanja (SCB) Medical College and Hospital, established in 1944 at Mangalabag in Cuttack, is Odisha's oldest and largest government medical college. Recognized by the National Medical Commission (NMC) and accredited with NAAC A++, it has an approved annual intake of 250 MBBS seats.",
+  "highlights": [
+    "Odisha's oldest government medical college (established 1944)",
+    "Recognized by NMC with 250 annual MBBS seats",
+    "Accredited with NAAC Grade A++"
+  ],
+  "state": "odisha",
+  "stateName": "Odisha",
+  "city": "cuttack",
+  "cityName": "Cuttack",
+  "district": "Cuttack",
+  "address": "Mangalabag, Cuttack, Odisha",
+  "pincode": "753007",
+  "institutionType": "State Government College",
+  "ownership": "Government",
+  "officialWebsite": "https://scbmch.in",
+  "officialWebsiteUnavailableReason": null,
+  "affiliation": [
+    {
+      "universityName": "Odisha University of Health Sciences (OUHS), Bhubaneswar",
+      "affiliationType": "State Government Medical College",
+      "sourceUrl": "https://scbmch.in",
+      "sourceOrganization": "SCB Medical College, Cuttack",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "approvals": [
+    {
+      "body": "National Medical Commission (NMC)",
+      "status": "Recognized Medical College",
+      "sourceUrl": "https://scbmch.in",
+      "sourceOrganization": "SCB Medical College, Cuttack",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "accreditations": [
+    {
+      "body": "NAAC",
+      "gradeOrStatus": "Grade A++",
+      "cycleOrScope": "Institutional Accreditation",
+      "validUntil": null,
+      "sourceUrl": "https://scbmch.in",
+      "sourceOrganization": "SCB Medical College, Cuttack",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "categorySlugs": ["medical"],
+  "courses": [
+    {
+      "courseSlug": "mbbs",
+      "courseName": "Bachelor of Medicine and Bachelor of Surgery (MBBS)",
+      "degree": "MBBS",
+      "stream": "Medical & Health Sciences",
+      "categorySlugs": ["medical"],
+      "durationYears": 5.5,
+      "mode": "Full-time",
+      "intake": {
+        "value": 250,
+        "sourceUrl": "https://scbmch.in",
+        "sourceOrganization": "SCB Medical College, Cuttack",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2025-26",
+        "verificationStatus": "verified"
+      },
+      "eligibility": {
+        "value": "10+2 PCB; admission via NEET-UG through OJEE Odisha State Quota (85%) and MCC AIQ (15%)",
+        "sourceUrl": "https://ojee.nic.in",
+        "sourceOrganization": "OJEE Cell, Government of Odisha",
+        "sourceType": "state_authority",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2025-26",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "totalFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "admissionExams": ["NEET-UG"]
+    }
+  ],
+  "facilities": {
+    "value": ["Tertiary Teaching Hospital", "Medical Library", "Hostels"],
+    "sourceUrl": "https://scbmch.in",
+    "sourceOrganization": "SCB Medical College, Cuttack",
+    "sourceType": "official_college",
+    "verifiedAt": "2026-12-14",
+    "academicYear": "2025-26",
+    "verificationStatus": "verified"
+  },
+  "admission": {
+    "admissionAuthority": {
+      "value": "OJEE (85% State Quota) & MCC (15% All-India Quota)",
+      "sourceUrl": "https://ojee.nic.in",
+      "sourceOrganization": "OJEE Cell, Government of Odisha",
+      "sourceType": "state_authority",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
+    },
+    "acceptedExams": {
+      "value": ["NEET-UG", "NEET-PG"],
+      "sourceUrl": "https://scbmch.in",
+      "sourceOrganization": "SCB Medical College, Cuttack",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
+    },
+    "applicationWindow": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "selectionProcess": {
+      "value": "NEET-UG rank counseling conducted by OJEE for state quota seats and MCC for AIQ.",
+      "sourceUrl": "https://ojee.nic.in",
+      "sourceOrganization": "OJEE Cell, Government of Odisha",
+      "sourceType": "state_authority",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
+    },
+    "officialAdmissionUrl": "https://scbmch.in"
+  },
+  "fees": {
+    "currency": "INR",
+    "tuitionRangeAnnual": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "hostelFeeAnnual": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "feeNotes": "Government medical college fees are notified annually by DMET Odisha / OJEE."
+  },
+  "placements": {
+    "medianSalaryInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "highestSalaryInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "placementRatePercent": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "reportingNote": "Medical graduates complete compulsory internship and state service / PG medical progression."
+  },
+  "rankings": [],
+  "sourceRecords": [
+    {
+      "sourceId": "official-college",
+      "sourceName": "SCB Medical College Official Website",
+      "sourceOrganization": "SCB Medical College, Cuttack",
+      "sourceType": "official_college",
+      "sourceUrl": "https://scbmch.in",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "fieldsCovered": ["identity", "address", "accreditations", "courses"]
+    }
+  ],
+  "dataStatus": "published",
+  "lastVerified": "2026-12-14",
+  "lastSubstantiveUpdate": "2026-12-14",
+  "published": true,
+  "indexable": true
+}

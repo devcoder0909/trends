@@ -1,0 +1,13 @@
+{
+  "slug": "medical",
+  "name": "Medical Colleges",
+  "shortLabel": "Medical (MBBS)",
+  "stream": "Medical & Health Sciences",
+  "degreeLevel": "Multi-level",
+  "routePattern": "state-only",
+  "enabledCitySlugs": [],
+  "overview": "National Medical Commission (NMC) recognized government, central INI, and private medical colleges offering MBBS and postgraduate medical education.",
+  "typicalEntranceExams": ["NEET-UG", "NEET-PG", "INI-CET"],
+  "published": true,
+  "lastUpdated": "2026-12-14"
+}

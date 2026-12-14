@@ -12,17 +12,38 @@ const REQUIRED_ROUTES = [
   '/colleges/odisha/rourkela/',
   '/colleges/odisha/sambalpur/',
   '/colleges/odisha/berhampur/',
+  '/colleges/odisha/nirf-ranked/',
+  '/colleges/odisha/autonomous/',
+  '/universities/odisha/',
+  '/government-colleges/odisha/',
+  '/medical-colleges/odisha/',
   '/engineering-colleges/odisha/',
+  '/engineering-colleges/odisha/ojee/',
   '/engineering-colleges/bhubaneswar/',
+  '/engineering-colleges/cuttack/',
+  '/engineering-colleges/rourkela/',
+  '/engineering-colleges/sambalpur/',
+  '/engineering-colleges/berhampur/',
   '/btech-colleges/odisha/',
+  '/btech-colleges/odisha/lateral-entry/',
+  '/btech-colleges/bhubaneswar/',
   '/mba-colleges/odisha/',
+  '/mba-colleges/odisha/ojee/',
   '/mba-colleges/bhubaneswar/',
   '/mca-colleges/odisha/',
+  '/mca-colleges/bhubaneswar/',
+  '/bca-colleges/odisha/',
+  '/bca-colleges/bhubaneswar/',
   '/courses/',
   '/courses/btech/',
   '/courses/mba/',
+  '/courses/mbbs/',
   '/college/nit-rourkela/',
   '/college/iit-bhubaneswar/',
+  '/college/kiit-bhubaneswar/',
+  '/college/soa-university-bhubaneswar/',
+  '/college/aiims-bhubaneswar/',
+  '/college/scb-medical-college-cuttack/',
 ];
 
 test('all required initial routes exist in dist/ and internal links resolve', async () => {
@@ -43,7 +64,7 @@ test('all required initial routes exist in dist/ and internal links resolve', as
   assert.equal((await fs.stat(path.join(distDir, '_headers'))).isFile(), true);
 
   const searchIndex = JSON.parse(await fs.readFile(path.join(distDir, 'search-index.json'), 'utf8'));
-  assert.equal(searchIndex.length, 17, 'Search index must contain all 17 published colleges');
+  assert.equal(searchIndex.length, 25, 'Search index must contain all 25 published colleges');
   assert.equal(
     searchIndex.some((c) => c.slug === 'christ-college-cuttack'),
     false,

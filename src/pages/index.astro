@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CollegeCard from '../components/CollegeCard.astro';
+import CollegeComparator from '../components/CollegeComparator.astro';
 import InternalLinkGrid from '../components/InternalLinkGrid.astro';
 import { getDirectoryData } from '../lib/data/repository';
 import { createSeoMetadata, SITE_BRAND, buildCanonicalUrl } from '../lib/seo/metadata';
@@ -81,6 +82,8 @@ const schemas = [buildWebsiteSchema(buildCanonicalUrl('/', siteBase), SITE_BRAND
   <InternalLinkGrid title="Popular Course Directories in Odisha" links={categoryLinks} />
 
   <InternalLinkGrid title="Explore Odisha City Directories" links={cityLinks} />
+
+  <CollegeComparator colleges={odishaColleges} />
 
   <section aria-label="Recently verified colleges">
     <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:0.5rem;">

@@ -1,0 +1,15 @@
+{
+  "slug": "mbbs",
+  "name": "Bachelor of Medicine and Bachelor of Surgery (MBBS)",
+  "shortName": "MBBS",
+  "level": "Undergraduate",
+  "stream": "Medical & Health Sciences",
+  "categorySlug": "medical",
+  "typicalDurationYears": 5.5,
+  "overview": "Undergraduate medical degree regulated by the National Medical Commission (NMC), consisting of 4.5 years of academic study plus a 1-year compulsory rotating medical internship.",
+  "typicalEligibility": "10+2 with Physics, Chemistry, Biology/Biotechnology, and English; admission strictly through NEET-UG merit and MCC/OJEE state counseling.",
+  "commonEntranceExams": ["NEET-UG"],
+  "careerPathways": ["Clinical Medical Practice", "MD / MS Postgraduate Specialization", "Public Health Services", "Medical Research"],
+  "published": true,
+  "lastUpdated": "2026-12-14"
+}

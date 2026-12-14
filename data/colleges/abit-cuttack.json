@@ -1,0 +1,187 @@
+{
+  "id": "od-cuttack-abit",
+  "aisheCode": null,
+  "slug": "abit-cuttack",
+  "name": "Ajay Binay Institute of Technology",
+  "shortName": "ABIT Cuttack",
+  "establishedYear": 1998,
+  "description": "Ajay Binay Institute of Technology (ABIT), established in 1998 at Markat Nagar (CDA Sector-1) in Cuttack, Odisha, is a private technical college offering undergraduate BTech engineering degrees alongside postgraduate MBA and MCA programs.",
+  "highlights": [
+    "Established in 1998 in CDA Sector-1, Cuttack",
+    "Offers BTech, MBA, and MCA programs via OJEE counseling",
+    "Located within Cuttack Development Authority urban campus"
+  ],
+  "state": "odisha",
+  "stateName": "Odisha",
+  "city": "cuttack",
+  "cityName": "Cuttack",
+  "district": "Cuttack",
+  "address": "11/1/A, Markat Nagar, CDA Sector-1, Cuttack, Odisha",
+  "pincode": "753014",
+  "institutionType": "Private Unaided College",
+  "ownership": "Private",
+  "officialWebsite": "https://abit.edu.in",
+  "officialWebsiteUnavailableReason": null,
+  "affiliation": [
+    {
+      "universityName": "Biju Patnaik University of Technology (BPUT), Odisha",
+      "affiliationType": "Affiliated Private Engineering College",
+      "sourceUrl": "https://abit.edu.in",
+      "sourceOrganization": "Ajay Binay Institute of Technology",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "approvals": [
+    {
+      "body": "AICTE",
+      "status": "Approved technical college",
+      "sourceUrl": "https://abit.edu.in",
+      "sourceOrganization": "Ajay Binay Institute of Technology",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "verificationStatus": "verified"
+    }
+  ],
+  "accreditations": [],
+  "categorySlugs": ["engineering", "btech", "mba", "mca"],
+  "courses": [
+    {
+      "courseSlug": "btech",
+      "courseName": "Bachelor of Technology (BTech)",
+      "degree": "BTech",
+      "stream": "Engineering & Technology",
+      "categorySlugs": ["engineering", "btech"],
+      "durationYears": 4,
+      "mode": "Full-time",
+      "intake": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "eligibility": {
+        "value": "10+2 with Physics, Chemistry, and Mathematics; JEE Main via OJEE counseling",
+        "sourceUrl": "https://abit.edu.in",
+        "sourceOrganization": "Ajay Binay Institute of Technology",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2025-26",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "totalFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "admissionExams": ["JEE Main", "OJEE"]
+    },
+    {
+      "courseSlug": "mba",
+      "courseName": "Master of Business Administration (MBA)",
+      "degree": "MBA",
+      "stream": "Management",
+      "categorySlugs": ["mba"],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "eligibility": {
+        "value": "Bachelor's degree with OJEE MBA or recognized management entrance score",
+        "sourceUrl": "https://abit.edu.in",
+        "sourceOrganization": "Ajay Binay Institute of Technology",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2025-26",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "totalFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "admissionExams": ["OJEE"]
+    },
+    {
+      "courseSlug": "mca",
+      "courseName": "Master of Computer Applications (MCA)",
+      "degree": "MCA",
+      "stream": "Computer Applications",
+      "categorySlugs": ["mca"],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "eligibility": {
+        "value": "Graduation with Mathematics; admission through OJEE MCA counseling",
+        "sourceUrl": "https://abit.edu.in",
+        "sourceOrganization": "Ajay Binay Institute of Technology",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-14",
+        "academicYear": "2025-26",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "totalFeeInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+      "admissionExams": ["OJEE"]
+    }
+  ],
+  "facilities": {
+    "value": ["Engineering Labs", "Library", "Computing Facilities"],
+    "sourceUrl": "https://abit.edu.in",
+    "sourceOrganization": "Ajay Binay Institute of Technology",
+    "sourceType": "official_college",
+    "verifiedAt": "2026-12-14",
+    "academicYear": "2025-26",
+    "verificationStatus": "verified"
+  },
+  "admission": {
+    "admissionAuthority": {
+      "value": "OJEE (Odisha Joint Entrance Examination)",
+      "sourceUrl": "https://ojee.nic.in",
+      "sourceOrganization": "OJEE Cell, Government of Odisha",
+      "sourceType": "state_authority",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
+    },
+    "acceptedExams": {
+      "value": ["JEE Main", "OJEE"],
+      "sourceUrl": "https://abit.edu.in",
+      "sourceOrganization": "Ajay Binay Institute of Technology",
+      "sourceType": "official_college",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
+    },
+    "applicationWindow": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "selectionProcess": {
+      "value": "State centralized OJEE counseling based on JEE Main or OJEE scores.",
+      "sourceUrl": "https://ojee.nic.in",
+      "sourceOrganization": "OJEE Cell, Government of Odisha",
+      "sourceType": "state_authority",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "verificationStatus": "verified"
+    },
+    "officialAdmissionUrl": "https://abit.edu.in"
+  },
+  "fees": {
+    "currency": "INR",
+    "tuitionRangeAnnual": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "hostelFeeAnnual": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "feeNotes": "Verify approved BPUT/OJEE tuition structure directly on abit.edu.in."
+  },
+  "placements": {
+    "medianSalaryInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "highestSalaryInr": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "placementRatePercent": { "value": null, "sourceUrl": null, "sourceOrganization": null, "sourceType": null, "verifiedAt": null, "academicYear": null, "verificationStatus": "unverified" },
+    "reportingNote": "No verified placement disclosure available."
+  },
+  "rankings": [],
+  "sourceRecords": [
+    {
+      "sourceId": "official-college",
+      "sourceName": "ABIT Cuttack Official Website",
+      "sourceOrganization": "Ajay Binay Institute of Technology",
+      "sourceType": "official_college",
+      "sourceUrl": "https://abit.edu.in",
+      "verifiedAt": "2026-12-14",
+      "academicYear": "2025-26",
+      "fieldsCovered": ["identity", "address", "courses", "admissions"]
+    }
+  ],
+  "dataStatus": "published",
+  "lastVerified": "2026-12-14",
+  "lastSubstantiveUpdate": "2026-12-14",
+  "published": true,
+  "indexable": true
+}

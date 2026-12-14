@@ -1,11 +1,13 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import ComparisonTable from '../../../components/ComparisonTable.astro';
 import DirectorySearchFilter from '../../../components/DirectorySearchFilter.astro';
+import FaqSection from '../../../components/FaqSection.astro';
 import InternalLinkGrid from '../../../components/InternalLinkGrid.astro';
 import { getDirectoryData } from '../../../lib/data/repository';
 import { buildCanonicalUrl, createSeoMetadata } from '../../../lib/seo/metadata';
-import { buildBreadcrumbSchema, buildDirectoryItemListSchema } from '../../../lib/schema/jsonld';
+import { buildBreadcrumbSchema, buildDirectoryItemListSchema, buildFaqSchema, type FaqItem } from '../../../lib/schema/jsonld';
 
 export async function getStaticPaths() {
   const { states, cities, categories, publishedColleges } = await getDirectoryData();
@@ -76,7 +78,7 @@ const h1Text = `${category.name} in ${locationName}`;
 const seo = createSeoMetadata({
   title: `${category.name} in ${locationName} (${matchingColleges.length} Verified)`,
   fallbackTitle: `${category.name} in ${locationName}`,
-  description: `Compare ${matchingColleges.length} verified ${category.shortLabel} institutions in ${locationName}. Review approvals, entrance exams, and official websites.`,
+  description: `Compare ${matchingColleges.length} verified ${category.shortLabel} institutions in ${locationName}. Review ownership, NIRF ranks, entrance exams, and official links.`,
   pathname,
   siteUrl: Astro.site,
 });
@@ -90,7 +92,31 @@ const breadcrumbs = [
   { name: h1Text, url: canonical },
 ];
 
+const faqs: FaqItem[] = [
+  {
+    question: `How many verified ${category.name.toLowerCase()} are listed in ${locationName}?`,
+    answer: `This directory currently lists ${matchingColleges.length} verified ${category.shortLabel} institutions in ${locationName} (${matchingColleges.filter((c) => c.ownership === 'Government').length} Government and ${matchingColleges.filter((c) => c.ownership === 'Private').length} Private).`,
+  },
+  {
+    question: `Which entrance exams are commonly accepted for ${category.shortLabel} admissions in ${locationName}?`,
+    answer: `Common entrance pathways include ${category.typicalEntranceExams.join(', ')}. Check each institution's profile and official website for current cycle admission criteria.`,
+  },
+];
+
+const specializedLinks = [
+  ...(category.slug === 'engineering' && locationType === 'state'
+    ? [{ label: `OJEE Engineering Colleges List (${state.name})`, href: `/engineering-colleges/${state.slug}/ojee/` }]
+    : []),
+  ...(category.slug === 'btech' && locationType === 'state'
+    ? [{ label: `BTech Lateral Entry Colleges (${state.name})`, href: `/btech-colleges/${state.slug}/lateral-entry/` }]
+    : []),
+  ...(category.slug === 'mba' && locationType === 'state'
+    ? [{ label: `MBA Colleges Accepting OJEE (${state.name})`, href: `/mba-colleges/${state.slug}/ojee/` }]
+    : []),
+];
+
 const relatedLinks = [
+  ...specializedLinks,
   {
     label: `All colleges in ${locationName}`,
     href: locationType === 'state' ? `/colleges/${state.slug}/` : `/colleges/${state.slug}/${locationSlug}/`,
@@ -128,7 +154,17 @@ const relatedLinks = [
 const schemas = [
   buildBreadcrumbSchema(breadcrumbs),
   buildDirectoryItemListSchema(h1Text, canonical, matchingColleges, siteBase),
+  buildFaqSchema(faqs),
 ];
+
+const focusCategory =
+  category.slug === 'engineering' || category.slug === 'btech'
+    ? 'Engineering'
+    : category.slug === 'mba'
+      ? 'Management'
+      : category.slug === 'medical'
+        ? 'Medical'
+        : undefined;
 ---
 
 <BaseLayout seo={seo} schemas={schemas}>
@@ -147,14 +183,25 @@ const schemas = [
     </div>
   </section>
 
-  <DirectorySearchFilter
+  <ComparisonTable
     colleges={matchingColleges}
-    cities={cities.filter((ct) => ct.stateSlug === state.slug)}
-    categories={categories}
-    lockedCity={locationType === 'city' ? locationSlug : ''}
-    lockedCategory={category.slug}
-    heading={`Filter ${category.name} in ${locationName}`}
+    title={category.slug === 'medical' ? `Verified Medical Colleges & MBBS Seat Matrix (${locationName})` : `${category.name} Comparison Table (${locationName})`}
+    focusCategory={focusCategory}
+    showIntakeForCourse={category.slug === 'medical' ? 'mbbs' : undefined}
   />
+
+  <div style="margin-top:1.5rem;">
+    <DirectorySearchFilter
+      colleges={matchingColleges}
+      cities={cities.filter((ct) => ct.stateSlug === state.slug)}
+      categories={categories}
+      lockedCity={locationType === 'city' ? locationSlug : ''}
+      lockedCategory={category.slug}
+      heading={`Filter ${category.name} in ${locationName}`}
+    />
+  </div>
+
+  <FaqSection items={faqs} />
 
   <InternalLinkGrid title="Related Directories" links={relatedLinks} />
 </BaseLayout>

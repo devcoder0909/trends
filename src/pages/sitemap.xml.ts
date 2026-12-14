@@ -57,6 +57,83 @@ export const GET: APIRoute = async ({ site }) => {
       priority: '0.9',
     });
 
+    entries.push({
+      loc: buildCanonicalUrl(`/universities/${state.slug}/`, siteBase),
+      lastmod: getLatestSubstantiveDate([state.lastUpdated, ...stateColleges.map((c) => c.lastSubstantiveUpdate)]),
+      changefreq: 'weekly',
+      priority: '0.8',
+    });
+
+    entries.push({
+      loc: buildCanonicalUrl(`/government-colleges/${state.slug}/`, siteBase),
+      lastmod: getLatestSubstantiveDate([state.lastUpdated, ...stateColleges.map((c) => c.lastSubstantiveUpdate)]),
+      changefreq: 'weekly',
+      priority: '0.8',
+    });
+
+    if (stateColleges.some((c) => c.rankings.some((r) => r.framework === 'NIRF'))) {
+      entries.push({
+        loc: buildCanonicalUrl(`/colleges/${state.slug}/nirf-ranked/`, siteBase),
+        lastmod: getLatestSubstantiveDate([state.lastUpdated, ...stateColleges.map((c) => c.lastSubstantiveUpdate)]),
+        changefreq: 'weekly',
+        priority: '0.8',
+      });
+    }
+
+    if (stateColleges.some((c) => c.institutionType === 'Autonomous Government College')) {
+      entries.push({
+        loc: buildCanonicalUrl(`/colleges/${state.slug}/autonomous/`, siteBase),
+        lastmod: getLatestSubstantiveDate([state.lastUpdated, ...stateColleges.map((c) => c.lastSubstantiveUpdate)]),
+        changefreq: 'weekly',
+        priority: '0.8',
+      });
+    }
+
+    if (
+      stateColleges.some(
+        (c) =>
+          c.categorySlugs.includes('engineering') &&
+          c.admission.acceptedExams.value?.some((e) => e.toUpperCase().includes('OJEE')),
+      )
+    ) {
+      entries.push({
+        loc: buildCanonicalUrl(`/engineering-colleges/${state.slug}/ojee/`, siteBase),
+        lastmod: getLatestSubstantiveDate([state.lastUpdated, ...stateColleges.map((c) => c.lastSubstantiveUpdate)]),
+        changefreq: 'weekly',
+        priority: '0.8',
+      });
+    }
+
+    if (
+      stateColleges.some(
+        (c) =>
+          c.categorySlugs.includes('btech') &&
+          c.admission.acceptedExams.value?.some((e) => e.toUpperCase().includes('OJEE')),
+      )
+    ) {
+      entries.push({
+        loc: buildCanonicalUrl(`/btech-colleges/${state.slug}/lateral-entry/`, siteBase),
+        lastmod: getLatestSubstantiveDate([state.lastUpdated, ...stateColleges.map((c) => c.lastSubstantiveUpdate)]),
+        changefreq: 'weekly',
+        priority: '0.8',
+      });
+    }
+
+    if (
+      stateColleges.some(
+        (c) =>
+          c.categorySlugs.includes('mba') &&
+          c.admission.acceptedExams.value?.some((e) => e.toUpperCase().includes('OJEE')),
+      )
+    ) {
+      entries.push({
+        loc: buildCanonicalUrl(`/mba-colleges/${state.slug}/ojee/`, siteBase),
+        lastmod: getLatestSubstantiveDate([state.lastUpdated, ...stateColleges.map((c) => c.lastSubstantiveUpdate)]),
+        changefreq: 'weekly',
+        priority: '0.8',
+      });
+    }
+
     for (const city of cities.filter((ct) => ct.stateSlug === state.slug)) {
       const cityColleges = stateColleges.filter((c) => c.city === city.slug);
       if (cityColleges.length === 0) continue;

@@ -53,6 +53,17 @@ export function getStateDirectoryLinks(
     }
   }
 
+  // Add curated high-intent Odisha discovery hubs
+  categoryLinks.push(
+    { label: `Universities in ${state.name}`, href: `/universities/${state.slug}/`, meta: 'State, Deemed & Private' },
+    { label: `Government Colleges in ${state.name}`, href: `/government-colleges/${state.slug}/`, meta: 'Public & Autonomous' },
+    { label: `NIRF Ranked Colleges in ${state.name}`, href: `/colleges/${state.slug}/nirf-ranked/`, meta: 'Official NIRF' },
+    { label: `Autonomous Colleges in ${state.name}`, href: `/colleges/${state.slug}/autonomous/`, meta: 'SAMS +3' },
+    { label: `OJEE Engineering Colleges (${state.name})`, href: `/engineering-colleges/${state.slug}/ojee/`, meta: 'Counseling' },
+    { label: `BTech Lateral Entry (${state.name})`, href: `/btech-colleges/${state.slug}/lateral-entry/`, meta: 'OJEE LE-Tech' },
+    { label: `MBA Colleges Accepting OJEE`, href: `/mba-colleges/${state.slug}/ojee/`, meta: 'State MBA' },
+  );
+
   return { cityLinks, categoryLinks };
 }
 

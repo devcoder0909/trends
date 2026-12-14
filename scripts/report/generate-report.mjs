@@ -74,6 +74,23 @@ export async function generateMonitoringReport() {
     const stateColleges = publishedColleges.filter((c) => c.state === st.slug);
     if (stateColleges.length > 0) {
       indexableUrls.add(`/colleges/${st.slug}/`);
+      indexableUrls.add(`/universities/${st.slug}/`);
+      indexableUrls.add(`/government-colleges/${st.slug}/`);
+      if (stateColleges.some((c) => c.rankings.some((r) => r.framework === 'NIRF'))) {
+        indexableUrls.add(`/colleges/${st.slug}/nirf-ranked/`);
+      }
+      if (stateColleges.some((c) => c.institutionType === 'Autonomous Government College')) {
+        indexableUrls.add(`/colleges/${st.slug}/autonomous/`);
+      }
+      if (stateColleges.some((c) => c.categorySlugs.includes('engineering') && c.admission.acceptedExams.value?.some((e) => e.toUpperCase().includes('OJEE')))) {
+        indexableUrls.add(`/engineering-colleges/${st.slug}/ojee/`);
+      }
+      if (stateColleges.some((c) => c.categorySlugs.includes('btech') && c.admission.acceptedExams.value?.some((e) => e.toUpperCase().includes('OJEE')))) {
+        indexableUrls.add(`/btech-colleges/${st.slug}/lateral-entry/`);
+      }
+      if (stateColleges.some((c) => c.categorySlugs.includes('mba') && c.admission.acceptedExams.value?.some((e) => e.toUpperCase().includes('OJEE')))) {
+        indexableUrls.add(`/mba-colleges/${st.slug}/ojee/`);
+      }
     }
     for (const ct of cities.filter((c) => c.stateSlug === st.slug)) {
       if (stateColleges.some((c) => c.city === ct.slug)) {

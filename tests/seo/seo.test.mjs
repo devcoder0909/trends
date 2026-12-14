@@ -79,8 +79,26 @@ test('sitemap.xml contains only published indexable URLs and excludes draft/404 
   const sitemapXml = await fs.readFile(path.join(distDir, 'sitemap.xml'), 'utf8');
   const locs = Array.from(sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)).map((m) => m[1]);
 
-  assert.ok(locs.length >= 25, `Expected >= 25 sitemap URLs, got ${locs.length}`);
+  assert.ok(locs.length >= 60, `Expected >= 60 sitemap URLs, got ${locs.length}`);
   assert.equal(locs.some((u) => u.includes('christ-college-cuttack')), false, 'Draft/needs_review college must not be in sitemap');
   assert.equal(locs.some((u) => u.includes('404')), false, '404 must not be in sitemap');
   assert.equal(locs.some((u) => u.includes('?')), false, 'Query URLs must not be in sitemap');
+});
+
+test('all 68 researched keywords and 50 top opportunities map 1-to-1 to built indexable URLs', async () => {
+  const distDir = path.resolve('dist');
+  const keywordData = JSON.parse(await fs.readFile(path.resolve('data/seo/keywords.json'), 'utf8'));
+  const sitemapXml = await fs.readFile(path.join(distDir, 'sitemap.xml'), 'utf8');
+  const locs = new Set(Array.from(sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)).map((m) => new URL(m[1]).pathname));
+
+  assert.equal(keywordData.keywords.length, 68);
+  assert.equal(keywordData.keywords.filter((k) => k.priorityRank !== null).length, 50);
+
+  for (const kw of keywordData.keywords) {
+    assert.ok(kw.mappedUrl.startsWith('/') && kw.mappedUrl.endsWith('/'), `Invalid mappedUrl for "${kw.keyword}": ${kw.mappedUrl}`);
+    assert.ok(locs.has(kw.mappedUrl), `Keyword "${kw.keyword}" mappedUrl "${kw.mappedUrl}" is missing from sitemap.xml`);
+    const filePath = path.join(distDir, kw.mappedUrl.slice(1), 'index.html');
+    const stat = await fs.stat(filePath);
+    assert.equal(stat.isFile(), true, `Missing built HTML for keyword "${kw.keyword}" -> ${kw.mappedUrl}`);
+  }
 });
