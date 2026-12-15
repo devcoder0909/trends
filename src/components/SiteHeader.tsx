@@ -1,10 +1,18 @@
 'use client';
 
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import type { CompactCollegeInfo } from './DirectoryProvider';
-import { ArrowRightIcon, ChevronDownIcon, ChevronRightIcon } from './Icons';
+import { useDirectory, type CompactCollegeInfo } from './DirectoryProvider';
+import {
+  ArrowRightIcon,
+  BookmarkIcon,
+  ChevronDownIcon,
+  ChevronRightIcon,
+  MenuIcon,
+  SearchIcon,
+  XIcon,
+} from './Icons';
 
 interface SiteHeaderProps {
   colleges: CompactCollegeInfo[];
@@ -28,6 +36,7 @@ interface MegaMenuCategory {
   id: string;
   label: string;
   href: string;
+  hideOnTablet?: boolean;
   sections: MegaMenuSection[];
 }
 
@@ -100,7 +109,6 @@ const MEGA_MENU: MegaMenuCategory[] = [
           { label: 'Top B.Tech Colleges in Bhubaneswar', href: '/btech-colleges-bhubaneswar/' },
           { label: 'Top M.Tech Colleges in Odisha', href: '/top-mtech-colleges-in-odisha/' },
           { label: 'Top Diploma Colleges in Odisha', href: '/top-diploma-colleges-in-odisha/' },
-          { label: 'Top Diploma Colleges in Bhubaneswar', href: '/top-diploma-colleges-in-bhubaneswar/' },
           { label: 'Polytechnic Colleges in Odisha', href: '/polytechnic-colleges-in-odisha/' },
           { label: 'Low-Fee B.Tech Colleges in Odisha', href: '/btech-colleges-odisha-low-fees/' },
         ],
@@ -205,6 +213,204 @@ const MEGA_MENU: MegaMenuCategory[] = [
           { label: 'Silicon University', href: '/colleges/silicon-university-bhubaneswar/' },
         ],
       },
+      {
+        id: 'tech-tools',
+        label: 'OJEE MCA Exams & Tools',
+        links: [
+          { label: 'OJEE Exam & Participating Colleges', href: '/exams/ojee/' },
+          { label: 'OJEE Rank Predictor Tool', href: '/tools/ojee-rank-college-predictor/' },
+          { label: 'Odisha MCA Colleges (Programmatic)', href: '/mca/' },
+          { label: 'Odisha BCA Colleges (Programmatic)', href: '/bca/' },
+        ],
+        featuredTitle: 'Quick Comparisons',
+        featuredLinks: [
+          { label: 'OUTR vs VSSUT', href: '/compare/outr-vs-vssut/' },
+          { label: 'Compare Hub', href: '/compare/' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'exams',
+    label: 'EXAMS',
+    href: '/exams/ojee/',
+    hideOnTablet: true,
+    sections: [
+      {
+        id: 'exams-state',
+        label: 'State & Engineering Exams',
+        links: [
+          { label: 'OJEE (B.Tech LE, MBA, MCA, Pharm)', href: '/exams/ojee/' },
+          { label: 'JEE Main Odisha Colleges', href: '/exams/jee-main-odisha/' },
+          { label: 'KIITEE (KIIT University)', href: '/exams/kiitee/' },
+          { label: 'SAAT (SOA University)', href: '/exams/saat/' },
+        ],
+        featuredTitle: 'Counselling Authorities',
+        featuredLinks: [
+          { label: 'OJEE Counselling Odisha', href: '/ojee-counselling-odisha/' },
+          { label: 'Odisha B.Tech Cutoff Guide', href: '/odisha-btech-cutoff-jee-main/' },
+          { label: 'SAMS Odisha +3 Admission', href: '/sams-odisha-plus-3-admission/' },
+        ],
+      },
+      {
+        id: 'exams-prof',
+        label: 'Medical, Management & Law',
+        links: [
+          { label: 'NEET UG Odisha Seat Matrix', href: '/exams/neet-ug-odisha/' },
+          { label: 'XGMT, CAT & XAT Odisha MBA', href: '/exams/xgmt-cat-xat-odisha/' },
+          { label: 'CLAT Odisha Law Colleges', href: '/exams/clat-odisha/' },
+          { label: 'OUAT Agriculture Entrance', href: '/exams/ouat-entrance/' },
+        ],
+        featuredTitle: 'Interactive Rank & Cutoff Tools',
+        featuredLinks: [
+          { label: 'OJEE Rank Predictor Tool', href: '/tools/ojee-rank-college-predictor/' },
+          { label: 'Odisha NEET 85% Quota Checker', href: '/tools/odisha-neet-85-quota-cutoff-checker/' },
+          { label: 'SAMS +3 Cutoff Checker', href: '/tools/sams-odisha-plus-3-cutoff-checker/' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'cbse',
+    label: 'CBSE',
+    href: '/cbse-board/',
+    sections: [
+      {
+        id: 'cbse-hubs',
+        label: 'Board Guides & Pillars',
+        links: [
+          { label: 'CBSE Board Main Hub', href: '/cbse-board/' },
+          { label: 'CBSE Secondary Pillar & Rules', href: '/cbse-class-10/' },
+          { label: 'CBSE Senior Secondary Pillar', href: '/cbse-class-12/' },
+          { label: 'CBSE Bhubaneswar Region Guide', href: '/cbse-bhubaneswar-region-odisha/' },
+        ],
+        featuredTitle: 'Featured CBSE Resources',
+        featuredLinks: [
+          { label: 'All Boards Hub', href: '/boards/' },
+          { label: 'Courses After Senior Secondary', href: '/courses-after-12th-science/' },
+          { label: 'Top Colleges After CBSE', href: '/colleges-odisha/' },
+        ],
+      },
+      {
+        id: 'cbse-syllabi',
+        label: 'Syllabi & Career Paths',
+        links: [
+          { label: 'CBSE Secondary Syllabus & Weights', href: '/cbse-class-10-syllabus/' },
+          { label: 'CBSE Senior Sec. Syllabus', href: '/cbse-class-12-syllabus/' },
+          { label: 'Courses After Science Stream', href: '/courses-after-12th-science/' },
+          { label: 'Odisha B.Tech Colleges', href: '/btech/' },
+        ],
+        featuredTitle: 'Subject Focus',
+        featuredLinks: [
+          { label: 'CBSE Class 12 Physics', href: '/cbse-class-12-physics/' },
+          { label: 'CBSE Class 12 Mathematics', href: '/cbse-class-12-maths/' },
+          { label: 'CBSE Class 12 Chemistry', href: '/cbse-class-12-chemistry/' },
+        ],
+      },
+      {
+        id: 'cbse-tools',
+        label: 'Tools & Date Sheets',
+        links: [
+          { label: 'CBSE Sample Question Papers (SQP)', href: '/cbse-sample-papers-class-10-12/' },
+          { label: 'CBSE Board Date Sheet & Timings', href: '/cbse-board-date-sheet-class-10-12/' },
+          { label: 'CBSE Best-of-5 Percentage Tool', href: '/cbse-10th-12th-percentage-calculator/' },
+        ],
+        featuredTitle: 'Next Steps',
+        featuredLinks: [
+          { label: 'JEE Main Odisha Hub', href: '/exams/jee-main-odisha/' },
+          { label: 'NEET UG Odisha Hub', href: '/exams/neet-ug-odisha/' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'chse',
+    label: 'CHSE',
+    href: '/chse-board/',
+    sections: [
+      {
+        id: 'chse-hubs',
+        label: 'Board Guides & SAMS',
+        links: [
+          { label: 'CHSE Odisha Board Hub', href: '/chse-board/' },
+          { label: 'CHSE +2 Passing Marks & Result', href: '/chse-odisha-plus-2/' },
+          { label: 'BSE Odisha HSC Board Hub', href: '/bse-odisha-10th/' },
+          { label: 'SAMS Odisha +2 Admission', href: '/sams-odisha-plus-2-admission/' },
+          { label: 'SAMS Odisha +3 Degree Merit', href: '/sams-odisha-plus-3-admission/' },
+        ],
+        featuredTitle: 'Quick Links',
+        featuredLinks: [
+          { label: 'All Boards Hub', href: '/boards/' },
+          { label: 'Top Autonomous Colleges', href: '/autonomous-colleges-odisha/' },
+          { label: 'OSSP Odisha Scholarships', href: '/ossp-odisha-scholarship-portal/' },
+        ],
+      },
+      {
+        id: 'chse-syllabi',
+        label: 'Syllabi & Career Paths',
+        links: [
+          { label: 'CHSE +2 Syllabus & PYQs', href: '/chse-odisha-plus-2-syllabus-question-papers/' },
+          { label: 'BSE HSC Syllabus & Model Papers', href: '/bse-odisha-10th-syllabus-question-papers/' },
+          { label: 'Courses After +2 Science', href: '/chse-odisha-plus-2-science-courses/' },
+          { label: 'Courses After +2 Commerce & Arts', href: '/chse-odisha-plus-2-commerce-arts-courses/' },
+        ],
+        featuredTitle: 'Popular Degree Streams',
+        featuredLinks: [
+          { label: 'Top B.Sc Colleges in Odisha', href: '/bsc-colleges-odisha/' },
+          { label: 'Top B.Com Colleges in Odisha', href: '/top-bcom-colleges-in-odisha/' },
+          { label: 'Top BA Colleges in Odisha', href: '/top-ba-colleges-in-odisha/' },
+        ],
+      },
+      {
+        id: 'chse-tools',
+        label: 'Tools & Cutoff Checkers',
+        links: [
+          { label: 'Odisha 600-Mark % Calculator', href: '/bse-chse-odisha-percentage-calculator/' },
+          { label: 'SAMS +3 Cutoff Checker', href: '/tools/sams-odisha-plus-3-cutoff-checker/' },
+          { label: 'OJEE Rank Predictor Tool', href: '/tools/ojee-rank-college-predictor/' },
+        ],
+        featuredTitle: 'State Scholarship Tie-Ins',
+        featuredLinks: [
+          { label: 'e-Medhabruti Eligibility Finder', href: '/ossp-odisha-scholarship-portal/' },
+          { label: 'NSP Central Scholarships', href: '/national-scholarship-portal/' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'scholarships',
+    label: 'SCHOLARSHIPS',
+    href: '/ossp-odisha-scholarship-portal/',
+    hideOnTablet: true,
+    sections: [
+      {
+        id: 'sch-ossp',
+        label: 'Odisha State Portal (OSSP)',
+        links: [
+          { label: 'OSSP Odisha Scholarship Portal', href: '/ossp-odisha-scholarship-portal/' },
+          { label: 'e-Medhabruti & Nirman Shramik', href: '/ossp-odisha-scholarship-portal/#all-schemes' },
+          { label: 'Fee & e-Medhabruti ROI Calculator', href: '/tools/odisha-college-fee-scholarship-roi-calculator/' },
+        ],
+        featuredTitle: 'Key State Schemes',
+        featuredLinks: [
+          { label: 'Post-Matric & Krishi Vidya Nidhi', href: '/ossp-odisha-scholarship-portal/#all-schemes' },
+          { label: 'NPCI & Aadhaar Seed Check', href: '/ossp-odisha-scholarship-portal/' },
+        ],
+      },
+      {
+        id: 'sch-nsp',
+        label: 'National Portal (NSP)',
+        links: [
+          { label: 'National Scholarship Portal (NSP)', href: '/national-scholarship-portal/' },
+          { label: '14-Digit OTR & FaceAuth Guide', href: '/national-scholarship-portal/#otr-faceauth' },
+          { label: 'PM-USP CSSS & AICTE Pragati', href: '/national-scholarship-portal/#nsp-schemes' },
+        ],
+        featuredTitle: 'Low-Fee & High ROI Colleges',
+        featuredLinks: [
+          { label: 'Low-Fee B.Tech Colleges in Odisha', href: '/btech-colleges-odisha-low-fees/' },
+          { label: 'Low-Fee MBA Colleges in Odisha', href: '/mba-colleges-odisha-low-fees/' },
+        ],
+      },
     ],
   },
   {
@@ -241,115 +447,41 @@ const MEGA_MENU: MegaMenuCategory[] = [
           { label: 'Berhampur Colleges', href: '/colleges-berhampur/' },
           { label: 'Balasore & Puri Colleges', href: '/colleges-balasore/' },
         ],
-        featuredTitle: 'Top Rankings',
+        featuredTitle: 'Top Rankings & India Hub',
         featuredLinks: [
           { label: 'Top 10 Colleges in Odisha', href: '/top-10-colleges-in-odisha/' },
           { label: 'Autonomous Colleges Odisha', href: '/autonomous-colleges-odisha/' },
+          { label: 'All India Colleges Directory', href: '/colleges/' },
         ],
       },
-    ],
-  },
-  {
-    id: 'exams',
-    label: 'EXAMS',
-    href: '/exams/ojee/',
-    sections: [
       {
-        id: 'exams-list',
-        label: 'Odisha & National Exams',
+        id: 'more-exams-sch',
+        label: 'Exams & Scholarships',
         links: [
-          { label: 'OJEE (B.Tech LE, MBA, MCA, Pharm)', href: '/exams/ojee/' },
-          { label: 'JEE Main Odisha Colleges', href: '/exams/jee-main-odisha/' },
-          { label: 'NEET UG Odisha Seat Matrix', href: '/exams/neet-ug-odisha/' },
-          { label: 'XGMT, CAT & XAT Odisha MBA', href: '/exams/xgmt-cat-xat-odisha/' },
-          { label: 'KIITEE (KIIT University)', href: '/exams/kiitee/' },
-          { label: 'SAAT (SOA University)', href: '/exams/saat/' },
-          { label: 'CLAT Odisha Law Colleges', href: '/exams/clat-odisha/' },
-          { label: 'OUAT Agriculture Entrance', href: '/exams/ouat-entrance/' },
-        ],
-        featuredTitle: 'Counselling & Predictors',
-        featuredLinks: [
-          { label: 'SAMS Odisha +3 Admission', href: '/sams-odisha-plus-3-admission/' },
           { label: 'OJEE Counselling Odisha', href: '/ojee-counselling-odisha/' },
-          { label: 'OJEE Rank Predictor Tool', href: '/tools/ojee-rank-college-predictor/' },
-          { label: 'SAMS +3 Cutoff Checker', href: '/tools/sams-odisha-plus-3-cutoff-checker/' },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'cbse',
-    label: 'CBSE',
-    href: '/cbse-board/',
-    sections: [
-      {
-        id: 'cbse-hubs',
-        label: 'CBSE Board Guides',
-        links: [
-          { label: 'CBSE Board Main Hub', href: '/cbse-board/' },
-          { label: 'CBSE Secondary Pillar & Rules', href: '/cbse-class-10/' },
-          { label: 'CBSE Senior Secondary Pillar', href: '/cbse-class-12/' },
-          { label: 'CBSE Sample Question Papers (SQP)', href: '/cbse-sample-papers-class-10-12/' },
-          { label: 'CBSE Board Date Sheet & Timings', href: '/cbse-board-date-sheet-class-10-12/' },
-          { label: 'CBSE Best-of-5 Percentage Tool', href: '/cbse-10th-12th-percentage-calculator/' },
-        ],
-        featuredTitle: 'CBSE Syllabi & Career Paths',
-        featuredLinks: [
-          { label: 'CBSE Secondary Syllabus & Weights', href: '/cbse-class-10-syllabus/' },
-          { label: 'CBSE Senior Sec. Syllabus', href: '/cbse-class-12-syllabus/' },
-          { label: 'CBSE Bhubaneswar Region', href: '/cbse-bhubaneswar-region-odisha/' },
-          { label: 'Courses After Science / Commerce', href: '/courses-after-12th-science/' },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'chse',
-    label: 'CHSE',
-    href: '/chse-board/',
-    sections: [
-      {
-        id: 'chse-hubs',
-        label: 'CHSE & Odisha Board Guides',
-        links: [
-          { label: 'CHSE Odisha Board Hub', href: '/chse-board/' },
-          { label: 'CHSE +2 Passing Marks & Result', href: '/chse-odisha-plus-2/' },
-          { label: 'CHSE +2 Syllabus & PYQs', href: '/chse-odisha-plus-2-syllabus-question-papers/' },
-          { label: 'BSE Odisha HSC Board Hub', href: '/bse-odisha-10th/' },
-          { label: 'BSE HSC Syllabus & Model Papers', href: '/bse-odisha-10th-syllabus-question-papers/' },
-          { label: 'Odisha 600-Mark % Calculator', href: '/bse-chse-odisha-percentage-calculator/' },
-        ],
-        featuredTitle: 'SAMS & Higher Ed Pathways',
-        featuredLinks: [
-          { label: 'SAMS Odisha +2 Admission', href: '/sams-odisha-plus-2-admission/' },
-          { label: 'SAMS Odisha +3 Degree Merit', href: '/sams-odisha-plus-3-admission/' },
-          { label: 'Courses After +2 Science', href: '/chse-odisha-plus-2-science-courses/' },
-          { label: 'Courses After +2 Commerce & Arts', href: '/chse-odisha-plus-2-commerce-arts-courses/' },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'scholarships',
-    label: 'SCHOLARSHIPS',
-    href: '/ossp-odisha-scholarship-portal/',
-    sections: [
-      {
-        id: 'sch-portals',
-        label: 'State & Central Portals',
-        links: [
           { label: 'OSSP Odisha Scholarship Portal', href: '/ossp-odisha-scholarship-portal/' },
           { label: 'National Scholarship Portal (NSP)', href: '/national-scholarship-portal/' },
-          { label: 'Fee & e-Medhabruti ROI Calculator', href: '/tools/odisha-college-fee-scholarship-roi-calculator/' },
+          { label: 'OJEE Rank & College Predictor', href: '/tools/ojee-rank-college-predictor/' },
         ],
-        featuredTitle: 'Top Schemes Covered',
+        featuredTitle: 'Compare & Methodology',
         featuredLinks: [
-          { label: 'e-Medhabruti & Nirman Shramik', href: '/ossp-odisha-scholarship-portal/#all-schemes' },
-          { label: 'PM-USP CSSS & AICTE Pragati', href: '/national-scholarship-portal/#nsp-schemes' },
+          { label: 'Compare Colleges Side-by-Side', href: '/compare/' },
+          { label: 'Editorial Policy & Sources', href: '/editorial-policy-and-data-sources/' },
         ],
       },
     ],
   },
+];
+
+const TRENDING_SEARCH_PILLS: Array<{ label: string; query?: string; href?: string }> = [
+  { label: 'IIT Bhubaneswar', href: '/colleges/iit-bhubaneswar/' },
+  { label: 'B.Tech Odisha', href: '/btech/' },
+  { label: 'OJEE Exam', href: '/exams/ojee/' },
+  { label: 'MBA / XIMB', query: 'MBA' },
+  { label: 'MBBS Odisha', href: '/medical-colleges-odisha/' },
+  { label: 'OSSP Portal', href: '/ossp-odisha-scholarship-portal/' },
+  { label: 'CBSE SQP', href: '/cbse-sample-papers-class-10-12/' },
+  { label: 'CHSE +2', href: '/chse-board/' },
 ];
 
 const QUICK_SEARCH_ROUTES: Array<{ title: string; subtitle: string; href: string; keywords: string }> = [
@@ -405,11 +537,21 @@ const QUICK_SEARCH_ROUTES: Array<{ title: string; subtitle: string; href: string
 
 export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
   const router = useRouter();
+  const { shortlistedSlugs } = useDirectory();
+
   const [searchQuery, setSearchQuery] = useState('');
   const [searchOpen, setSearchOpen] = useState(false);
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const [activeMenuId, setActiveMenuId] = useState<string | null>(null);
   const [activeSectionIdx, setActiveSectionIdx] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [expandedMobileCats, setExpandedMobileCats] = useState<Record<string, boolean>>({
+    engineering: true,
+  });
+
+  const headerRef = useRef<HTMLElement>(null);
+  const mobileSearchInputRef = useRef<HTMLInputElement>(null);
+  const openTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const activeCategory = useMemo(
@@ -418,6 +560,7 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
   );
 
   const activeSection = activeCategory?.sections[activeSectionIdx] || activeCategory?.sections[0] || null;
+  const showLeftRail = Boolean(activeCategory && activeCategory.sections.length > 1);
 
   const searchResults = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -449,18 +592,69 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
     return { hubs: matchingHubs, colleges: matchingColleges };
   }, [searchQuery, colleges]);
 
-  const handleOpenCategory = (catId: string) => {
+  // Escape & outside-click dismissal for mega-menu, search, and mobile drawer
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setActiveMenuId(null);
+        setSearchOpen(false);
+        setMobileSearchOpen(false);
+        setMobileMenuOpen(false);
+      }
+    };
+    const onPointerDown = (e: MouseEvent) => {
+      if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
+        setActiveMenuId(null);
+        setSearchOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('mousedown', onPointerDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('mousedown', onPointerDown);
+    };
+  }, []);
+
+  // Auto-focus full-screen mobile search input when opened
+  useEffect(() => {
+    if (mobileSearchOpen) {
+      const id = setTimeout(() => mobileSearchInputRef.current?.focus(), 40);
+      return () => clearTimeout(id);
+    }
+  }, [mobileSearchOpen]);
+
+  // Prevent background page scroll when mobile drawer or mobile search overlay is open
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    if (mobileMenuOpen || mobileSearchOpen) {
+      document.body.style.overflow = 'hidden';
+      return () => {
+        document.body.style.overflow = '';
+      };
+    }
+  }, [mobileMenuOpen, mobileSearchOpen]);
+
+  const clearHoverTimers = () => {
+    if (openTimerRef.current) clearTimeout(openTimerRef.current);
     if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
-    if (activeMenuId !== catId) {
+  };
+
+  // 150ms hover-intent delay prevents accidental flashes on diagonal cursor moves
+  const handleHoverOpenCategory = (catId: string) => {
+    clearHoverTimers();
+    if (activeMenuId === catId) return;
+    openTimerRef.current = setTimeout(() => {
       setActiveMenuId(catId);
       setActiveSectionIdx(0);
-    }
+    }, 150);
   };
 
   const handleScheduleClose = () => {
+    clearHoverTimers();
     closeTimerRef.current = setTimeout(() => {
       setActiveMenuId(null);
-    }, 120);
+    }, 150);
   };
 
   const handleCancelClose = () => {
@@ -469,254 +663,526 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const firstHref = searchResults.hubs[0]?.href || (searchResults.colleges[0] ? `/colleges/${searchResults.colleges[0].slug}/` : '/colleges-odisha/');
+    const firstHref =
+      searchResults.hubs[0]?.href ||
+      (searchResults.colleges[0] ? `/colleges/${searchResults.colleges[0].slug}/` : '/colleges-odisha/');
     setSearchOpen(false);
+    setMobileSearchOpen(false);
     router.push(firstHref);
   };
 
+  const toggleMobileCategory = (catId: string) => {
+    setExpandedMobileCats((prev) => ({ ...prev, [catId]: !prev[catId] }));
+  };
+
   return (
-    <header
-      className="sticky top-0 z-40 border-b border-[#e2e8f0] bg-white text-[#0f172a]"
-      onMouseLeave={handleScheduleClose}
-    >
-      {/* Top Bar: Light SaaS Navigation + Search */}
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
-        <Link href="/" className="inline-flex shrink-0 items-center gap-2.5 font-semibold text-[#0f172a]">
-          <span className="inline-grid h-9 w-9 place-items-center rounded-lg bg-[#ff5522] text-xs font-semibold text-white">
-            OC
-          </span>
-          <span className="text-sm tracking-tight sm:text-base">{siteName}</span>
-        </Link>
-
-        {/* Global Search Bar */}
-        <div className="relative order-3 w-full md:order-2 md:max-w-xl md:flex-1">
-          <form
-            onSubmit={handleSearchSubmit}
-            className="flex h-10 items-center overflow-hidden rounded-lg border border-[#e2e8f0] bg-white p-1 focus-within:border-[#ff5522]"
-          >
-            <input
-              type="search"
-              value={searchQuery}
-              onFocus={() => setSearchOpen(true)}
-              onBlur={() => setTimeout(() => setSearchOpen(false), 180)}
-              onChange={(e) => {
-                setSearchQuery(e.target.value);
-                setSearchOpen(true);
-              }}
-              aria-label="Search Colleges, Courses, Exams, CBSE, CHSE and Scholarships"
-              placeholder="Search Colleges, Courses, Exams, CBSE, CHSE & Scholarships"
-              className="w-full bg-transparent px-3 py-1 text-xs text-[#0f172a] placeholder:text-[#94a3b8] focus:outline-none sm:text-sm"
-            />
+    <>
+      <header
+        ref={headerRef}
+        className="sticky top-0 z-40 border-b border-[#e2e8f0] bg-white text-[#0f172a]"
+        onMouseLeave={handleScheduleClose}
+      >
+        {/* Mobile Sticky 56px Bar (< 768px) */}
+        <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-2 px-2.5 md:hidden">
+          <div className="flex min-w-0 items-center gap-1.5">
             <button
-              type="submit"
-              className="shrink-0 rounded-md bg-[#ff5522] px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-[#e04416] sm:text-sm"
+              type="button"
+              onClick={() => {
+                setMobileSearchOpen(false);
+                setMobileMenuOpen((prev) => !prev);
+              }}
+              aria-expanded={mobileMenuOpen}
+              aria-label="Open navigation menu"
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-[#0f172a] transition hover:bg-[#f1f5f9]"
             >
-              Search
+              <MenuIcon className="h-5 w-5" />
             </button>
-          </form>
+            <Link href="/" className="inline-flex min-w-0 items-center gap-2 font-semibold text-[#0f172a]">
+              <span className="inline-grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#ff5522] text-xs font-semibold text-white">
+                OC
+              </span>
+              <span className="truncate text-sm tracking-tight">{siteName}</span>
+            </Link>
+          </div>
 
-          {searchOpen && (
-            <div className="absolute left-0 right-0 top-full z-50 mt-2 max-h-96 overflow-y-auto rounded-xl border border-[#e2e8f0] bg-white text-[#0f172a] shadow-[0_4px_12px_rgba(15,23,42,0.08)]">
-              {searchResults.hubs.length > 0 && (
-                <div className="border-b border-[#f1f5f9] p-3">
-                  <div className="px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.3px] text-[#64748b]">
-                    Popular Portals &amp; Guides
+          <div className="flex shrink-0 items-center gap-1">
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                setMobileSearchOpen(true);
+              }}
+              aria-label="Search colleges, courses and exams"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-[#475569] transition hover:bg-[#f1f5f9] hover:text-[#ff5522]"
+            >
+              <SearchIcon className="h-5 w-5" />
+            </button>
+
+            <Link
+              href="/colleges/odisha/"
+              aria-label={`Saved shortlist (${shortlistedSlugs.length})`}
+              className="inline-flex h-11 min-w-[44px] items-center justify-center gap-1 rounded-lg px-2 text-xs font-semibold text-[#0f172a] transition hover:bg-[#fff3ee] hover:text-[#ff5522]"
+            >
+              <BookmarkIcon className="h-4 w-4 text-[#ff5522]" filled={shortlistedSlugs.length > 0} />
+              <span className="num-mono rounded-full bg-[#fff3ee] px-1.5 py-0.5 text-[11px] leading-none text-[#ff5522]">
+                {shortlistedSlugs.length}
+              </span>
+            </Link>
+          </div>
+        </div>
+
+        {/* Desktop & Tablet Top Bar (>= 768px) */}
+        <div className="mx-auto hidden max-w-7xl items-center justify-between gap-4 px-4 py-2.5 sm:px-6 md:flex lg:px-8">
+          <Link href="/" className="inline-flex shrink-0 items-center gap-2.5 font-semibold text-[#0f172a]">
+            <span className="inline-grid h-9 w-9 place-items-center rounded-lg bg-[#ff5522] text-xs font-semibold text-white">
+              OC
+            </span>
+            <span className="text-sm tracking-tight lg:text-base">{siteName}</span>
+          </Link>
+
+          {/* Desktop Global Search Bar */}
+          <div className="relative max-w-xl flex-1">
+            <form
+              onSubmit={handleSearchSubmit}
+              className="flex h-10 items-center overflow-hidden rounded-lg border border-[#e2e8f0] bg-white p-1 focus-within:border-[#ff5522]"
+            >
+              <SearchIcon className="ml-2 h-4 w-4 shrink-0 text-[#94a3b8]" />
+              <input
+                type="search"
+                value={searchQuery}
+                onFocus={() => setSearchOpen(true)}
+                onBlur={() => setTimeout(() => setSearchOpen(false), 180)}
+                onChange={(e) => {
+                  setSearchQuery(e.target.value);
+                  setSearchOpen(true);
+                }}
+                aria-label="Search Colleges, Courses, Exams, CBSE, CHSE and Scholarships"
+                placeholder="Search Colleges, Courses, Exams, CBSE, CHSE & Scholarships"
+                className="w-full bg-transparent px-2.5 py-1 text-xs text-[#0f172a] placeholder:text-[#94a3b8] focus:outline-none sm:text-sm"
+              />
+              <button
+                type="submit"
+                className="shrink-0 rounded-md bg-[#ff5522] px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-[#e04416] sm:text-sm"
+              >
+                Search
+              </button>
+            </form>
+
+            {searchOpen && (
+              <div className="absolute left-0 right-0 top-full z-50 mt-2 max-h-96 overflow-y-auto rounded-xl border border-[#e2e8f0] bg-white text-[#0f172a] shadow-[0_8px_24px_rgba(15,23,42,0.1)]">
+                {searchResults.hubs.length > 0 && (
+                  <div className="border-b border-[#f1f5f9] p-3">
+                    <div className="px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.3px] text-[#64748b]">
+                      Popular Portals &amp; Guides
+                    </div>
+                    {searchResults.hubs.map((hub) => (
+                      <Link
+                        key={hub.href}
+                        href={hub.href}
+                        onMouseDown={(e) => e.preventDefault()}
+                        onClick={() => setSearchOpen(false)}
+                        className="block rounded-lg px-3 py-2 hover:bg-[#fff3ee]"
+                      >
+                        <div className="text-xs font-semibold text-[#ff5522]">{hub.title}</div>
+                        <div className="text-[11px] text-[#475569]">{hub.subtitle}</div>
+                      </Link>
+                    ))}
                   </div>
+                )}
+
+                {searchResults.colleges.length > 0 && (
+                  <div className="p-3">
+                    <div className="px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.3px] text-[#64748b]">
+                      Verified Institutions
+                    </div>
+                    {searchResults.colleges.map((col) => (
+                      <Link
+                        key={col.slug}
+                        href={`/colleges/${col.slug}/`}
+                        onMouseDown={(e) => e.preventDefault()}
+                        onClick={() => setSearchOpen(false)}
+                        className="flex items-center justify-between rounded-lg px-3 py-2 hover:bg-[#f8fafc]"
+                      >
+                        <div>
+                          <div className="text-xs font-semibold text-[#0f172a]">{col.name}</div>
+                          <div className="text-[11px] text-[#475569]">
+                            {col.cityName} · {col.ownership}
+                          </div>
+                        </div>
+                        <ArrowRightIcon className="h-3.5 w-3.5 text-[#ff5522]" />
+                      </Link>
+                    ))}
+                  </div>
+                )}
+
+                {searchResults.hubs.length === 0 && searchResults.colleges.length === 0 && (
+                  <div className="p-4 text-xs text-[#475569]">
+                    No direct matches found. Try searching for IIT, NIT, KIIT, CBSE, CHSE, OSSP, or NSP.
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+
+          <Link
+            href="/colleges/odisha/"
+            className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-lg border border-[#e2e8f0] bg-[#f8fafc] px-3 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#ff5522]"
+          >
+            <BookmarkIcon className="h-3.5 w-3.5 text-[#ff5522]" filled={shortlistedSlugs.length > 0} />
+            <span>Saved</span>
+            <span className="num-mono rounded-full bg-white px-1.5 py-0.5 text-[11px] text-[#ff5522]">
+              {shortlistedSlugs.length}
+            </span>
+          </Link>
+        </div>
+
+        {/* Desktop & Tablet Primary Category Strip (>= 768px; collapses overflow items into MORE on 768–1024px) */}
+        <nav
+          aria-label="Primary navigation"
+          className="hidden border-t border-[#f1f5f9] bg-[#f8fafc] md:block"
+        >
+          <div className="mx-auto flex max-w-7xl flex-nowrap items-center justify-between gap-0.5 px-4 sm:px-6 lg:justify-start lg:gap-1 lg:px-8">
+            {MEGA_MENU.map((cat) => {
+              const isActive = activeMenuId === cat.id;
+              return (
+                <div
+                  key={cat.id}
+                  onMouseEnter={() => handleHoverOpenCategory(cat.id)}
+                  className={`shrink-0 ${cat.hideOnTablet ? 'hidden lg:block' : ''}`}
+                >
+                  <Link
+                    href={cat.href}
+                    onClick={() => setActiveMenuId(null)}
+                    className={`inline-flex items-center gap-1 whitespace-nowrap border-b-2 px-2.5 py-2.5 text-xs font-medium tracking-wide transition lg:px-3 ${
+                      isActive
+                        ? 'border-[#ff5522] text-[#ff5522]'
+                        : 'border-transparent text-[#1e293b] hover:border-[#ff5522] hover:text-[#ff5522]'
+                    }`}
+                  >
+                    <span>{cat.label}</span>
+                    <ChevronDownIcon className={`h-3.5 w-3.5 opacity-75 transition-transform ${isActive ? 'rotate-180' : ''}`} />
+                  </Link>
+                </div>
+              );
+            })}
+          </div>
+        </nav>
+
+        {/* Desktop & Tablet Mega-Menu Panel */}
+        {activeCategory && activeSection && (
+          <div
+            onMouseEnter={handleCancelClose}
+            onMouseLeave={handleScheduleClose}
+            className="absolute left-0 right-0 z-50 hidden border-b border-[#e2e8f0] bg-white text-[#0f172a] shadow-[0_12px_28px_rgba(15,23,42,0.12)] md:block"
+          >
+            <div className="mx-auto grid max-w-7xl grid-cols-12 px-4 sm:px-6 lg:px-8">
+              {/* Left Section Rail — hidden cleanly when category has only 1 section */}
+              {showLeftRail && (
+                <div className="col-span-3 border-r border-[#f1f5f9] bg-[#f8fafc] py-3">
+                  {activeCategory.sections.map((sec, idx) => {
+                    const selected = idx === activeSectionIdx;
+                    return (
+                      <button
+                        key={sec.id}
+                        type="button"
+                        onMouseEnter={() => setActiveSectionIdx(idx)}
+                        onClick={() => setActiveSectionIdx(idx)}
+                        className={`flex w-full items-center justify-between px-4 py-2.5 text-left text-xs font-semibold transition ${
+                          selected
+                            ? 'border-l-4 border-[#ff5522] bg-white text-[#ff5522]'
+                            : 'text-[#1e293b] hover:bg-white hover:text-[#ff5522]'
+                        }`}
+                      >
+                        <span>{sec.label}</span>
+                        <ChevronRightIcon className="h-3.5 w-3.5 text-[#64748b]" />
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+
+              {/* Middle Directory Links */}
+              <div className={`${showLeftRail ? 'col-span-5' : 'col-span-7'} border-r border-[#f1f5f9] p-5`}>
+                <div className="mb-2.5 text-[11px] font-semibold uppercase tracking-[0.3px] text-[#64748b]">
+                  {activeSection.label}
+                </div>
+                <ul className={showLeftRail ? 'space-y-1.5' : 'grid grid-cols-2 gap-1.5'}>
+                  {activeSection.links.map((item) => (
+                    <li key={item.href}>
+                      <Link
+                        href={item.href}
+                        onClick={() => setActiveMenuId(null)}
+                        className="flex items-center justify-between rounded-lg px-3 py-1.5 text-sm font-medium text-[#1e293b] transition hover:bg-[#fff3ee] hover:text-orange-600"
+                      >
+                        <span>{item.label}</span>
+                        <ChevronRightIcon className="h-3.5 w-3.5 shrink-0 opacity-40" />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Right Featured Panel */}
+              <div className={`${showLeftRail ? 'col-span-4' : 'col-span-5'} bg-[#f8fafc] p-5`}>
+                <div className="mb-2.5 text-[11px] font-semibold uppercase tracking-[0.3px] text-[#0f172a]">
+                  {activeSection.featuredTitle}
+                </div>
+                <ul className="space-y-1.5">
+                  {activeSection.featuredLinks.map((feat) => (
+                    <li key={feat.href}>
+                      <Link
+                        href={feat.href}
+                        onClick={() => setActiveMenuId(null)}
+                        className="flex items-center justify-between rounded-lg px-3 py-1.5 text-sm font-medium text-[#1e293b] transition hover:bg-white hover:text-orange-600"
+                      >
+                        <span>{feat.label}</span>
+                        <ArrowRightIcon className="h-3.5 w-3.5 shrink-0 text-[#ff5522] opacity-70" />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        )}
+      </header>
+
+      {/* Subtle Backdrop Overlay when Desktop Mega-Menu is Open */}
+      {activeCategory && (
+        <div
+          aria-hidden="true"
+          onClick={() => setActiveMenuId(null)}
+          className="fixed inset-0 top-[96px] z-30 hidden bg-slate-900/20 backdrop-blur-[1px] md:block"
+        />
+      )}
+
+      {/* Full-Screen Mobile Search Overlay (< 768px) */}
+      {mobileSearchOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Search Odisha College Directory"
+          className="fixed inset-0 z-50 flex flex-col bg-white md:hidden"
+        >
+          <div className="flex h-14 items-center gap-2 border-b border-[#e2e8f0] px-2.5">
+            <form onSubmit={handleSearchSubmit} className="relative flex flex-1 items-center">
+              <SearchIcon className="pointer-events-none absolute left-3 h-4 w-4 text-[#94a3b8]" />
+              <input
+                ref={mobileSearchInputRef}
+                type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search colleges, courses, exams, CBSE, OSSP..."
+                aria-label="Mobile directory search"
+                className="h-11 w-full rounded-lg border border-[#e2e8f0] bg-[#f8fafc] pl-9 pr-3 text-sm text-[#0f172a] placeholder:text-[#94a3b8] focus:border-[#ff5522] focus:bg-white focus:outline-none"
+              />
+            </form>
+            <button
+              type="button"
+              onClick={() => setMobileSearchOpen(false)}
+              aria-label="Close search"
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[#e2e8f0] text-[#475569] hover:text-[#0f172a]"
+            >
+              <XIcon className="h-5 w-5" />
+            </button>
+          </div>
+
+          <div className="flex-1 space-y-4 overflow-y-auto p-4">
+            <div>
+              <div className="mb-2 text-[11px] font-semibold uppercase tracking-[0.3px] text-[#64748b]">
+                Trending Quick Searches
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {TRENDING_SEARCH_PILLS.map((pill) =>
+                  pill.href ? (
+                    <Link
+                      key={pill.label}
+                      href={pill.href}
+                      onClick={() => setMobileSearchOpen(false)}
+                      className="inline-flex min-h-[36px] items-center rounded-full border border-[#e2e8f0] bg-[#f8fafc] px-3.5 py-1.5 text-xs font-semibold text-[#1e293b] hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#ff5522]"
+                    >
+                      {pill.label}
+                    </Link>
+                  ) : (
+                    <button
+                      key={pill.label}
+                      type="button"
+                      onClick={() => setSearchQuery(pill.query || pill.label)}
+                      className="inline-flex min-h-[36px] items-center rounded-full border border-[#e2e8f0] bg-[#f8fafc] px-3.5 py-1.5 text-xs font-semibold text-[#1e293b] hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#ff5522]"
+                    >
+                      {pill.label}
+                    </button>
+                  ),
+                )}
+              </div>
+            </div>
+
+            {searchResults.hubs.length > 0 && (
+              <div>
+                <div className="mb-2 text-[11px] font-semibold uppercase tracking-[0.3px] text-[#64748b]">
+                  Courses, Exams &amp; Guides
+                </div>
+                <div className="divide-y divide-[#f1f5f9] rounded-xl border border-[#e2e8f0] bg-white">
                   {searchResults.hubs.map((hub) => (
                     <Link
                       key={hub.href}
                       href={hub.href}
-                      onMouseDown={(e) => e.preventDefault()}
-                      onClick={() => setSearchOpen(false)}
-                      className="block rounded-lg px-3 py-2 hover:bg-[#fff3ee]"
+                      onClick={() => setMobileSearchOpen(false)}
+                      className="flex min-h-[44px] items-center justify-between gap-2 px-3.5 py-2.5 hover:bg-[#fff3ee]"
                     >
-                      <div className="text-xs font-semibold text-[#ff5522]">{hub.title}</div>
-                      <div className="text-[11px] text-[#475569]">{hub.subtitle}</div>
+                      <div className="min-w-0">
+                        <div className="truncate text-xs font-semibold text-[#ff5522]">{hub.title}</div>
+                        <div className="truncate text-[11px] text-[#475569]">{hub.subtitle}</div>
+                      </div>
+                      <ArrowRightIcon className="h-3.5 w-3.5 shrink-0 text-[#ff5522]" />
                     </Link>
                   ))}
                 </div>
-              )}
+              </div>
+            )}
 
-              {searchResults.colleges.length > 0 && (
-                <div className="p-3">
-                  <div className="px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.3px] text-[#64748b]">
-                    Verified Institutions
-                  </div>
+            {searchResults.colleges.length > 0 && (
+              <div>
+                <div className="mb-2 text-[11px] font-semibold uppercase tracking-[0.3px] text-[#64748b]">
+                  Matching Institutions
+                </div>
+                <div className="divide-y divide-[#f1f5f9] rounded-xl border border-[#e2e8f0] bg-white">
                   {searchResults.colleges.map((col) => (
                     <Link
                       key={col.slug}
                       href={`/colleges/${col.slug}/`}
-                      onMouseDown={(e) => e.preventDefault()}
-                      onClick={() => setSearchOpen(false)}
-                      className="flex items-center justify-between rounded-lg px-3 py-2 hover:bg-[#f8fafc]"
+                      onClick={() => setMobileSearchOpen(false)}
+                      className="flex min-h-[44px] items-center justify-between gap-2 px-3.5 py-2.5 hover:bg-[#f8fafc]"
                     >
-                      <div>
-                        <div className="text-xs font-semibold text-[#0f172a]">{col.name}</div>
-                        <div className="text-[11px] text-[#475569]">
-                          {col.cityName} · {col.ownership}
+                      <div className="min-w-0">
+                        <div className="truncate text-xs font-semibold text-[#0f172a]">{col.name}</div>
+                        <div className="truncate text-[11px] text-[#475569]">
+                          {col.cityName} · {col.ownership} · {col.courses.slice(0, 2).join(', ')}
                         </div>
                       </div>
-                      <ArrowRightIcon className="h-3.5 w-3.5 text-[#ff5522]" />
+                      <ArrowRightIcon className="h-3.5 w-3.5 shrink-0 text-[#ff5522]" />
                     </Link>
                   ))}
                 </div>
-              )}
-
-              {searchResults.hubs.length === 0 && searchResults.colleges.length === 0 && (
-                <div className="p-4 text-xs text-[#475569]">
-                  No direct matches found. Try searching for IIT, NIT, KIIT, CBSE, CHSE, OSSP, or NSP.
-                </div>
-              )}
-            </div>
-          )}
-        </div>
-
-        <button
-          type="button"
-          onClick={() => setMobileMenuOpen((prev) => !prev)}
-          aria-expanded={mobileMenuOpen}
-          aria-label="Toggle navigation menu"
-          className="order-2 rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#0f172a] hover:bg-[#f1f5f9] md:hidden"
-        >
-          {mobileMenuOpen ? 'Close' : 'Menu'}
-        </button>
-      </div>
-
-      {/* Category Strip */}
-      <nav
-        aria-label="Primary navigation"
-        className="border-t border-[#f1f5f9] bg-[#f8fafc]"
-      >
-        <div className="mx-auto flex max-w-7xl items-center gap-1 overflow-x-auto px-4 sm:px-6 lg:px-8">
-          {MEGA_MENU.map((cat) => {
-            const isActive = activeMenuId === cat.id;
-            return (
-              <div
-                key={cat.id}
-                onMouseEnter={() => handleOpenCategory(cat.id)}
-                className="shrink-0"
-              >
-                <Link
-                  href={cat.href}
-                  className={`inline-flex items-center gap-1 border-b-2 px-3 py-2.5 text-xs font-medium tracking-wide transition ${
-                    isActive
-                      ? 'border-[#ff5522] text-[#ff5522]'
-                      : 'border-transparent text-[#475569] hover:border-[#ff5522] hover:text-[#0f172a]'
-                  }`}
-                >
-                  <span>{cat.label}</span>
-                  <ChevronDownIcon className="h-3.5 w-3.5 opacity-75" />
-                </Link>
               </div>
-            );
-          })}
-        </div>
-      </nav>
+            )}
 
-      {/* Desktop Mega Menu Dropdown Panel */}
-      {activeCategory && activeSection && (
+            {searchResults.hubs.length === 0 && searchResults.colleges.length === 0 && (
+              <div className="rounded-xl border border-[#e2e8f0] bg-[#f8fafc] p-4 text-xs text-[#475569]">
+                No matches found. Try IIT, NIT, KIIT, B.Tech, MBA, NEET, OJEE, CBSE, CHSE, or OSSP.
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* Mobile Slide-Over Accordion Drawer (< 768px) */}
+      {mobileMenuOpen && (
         <div
-          onMouseEnter={handleCancelClose}
-          onMouseLeave={handleScheduleClose}
-          className="absolute left-0 right-0 z-50 hidden border-b border-[#e2e8f0] bg-white text-[#0f172a] shadow-[0_4px_12px_rgba(15,23,42,0.08)] md:block"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobile navigation drawer"
+          className="fixed inset-0 z-50 flex md:hidden"
         >
-          <div className="mx-auto grid max-w-7xl grid-cols-12 px-4 sm:px-6 lg:px-8">
-            {/* Left Section Rail */}
-            <div className="col-span-3 border-r border-[#f1f5f9] bg-[#f8fafc] py-3">
-              {activeCategory.sections.map((sec, idx) => {
-                const selected = idx === activeSectionIdx;
+          <div
+            aria-hidden="true"
+            onClick={() => setMobileMenuOpen(false)}
+            className="fixed inset-0 bg-slate-900/45 transition-opacity"
+          />
+
+          <div className="relative z-10 flex h-full w-[86vw] max-w-sm flex-col bg-white text-[#0f172a] shadow-2xl">
+            <div className="flex h-14 shrink-0 items-center justify-between border-b border-[#e2e8f0] px-4">
+              <Link
+                href="/"
+                onClick={() => setMobileMenuOpen(false)}
+                className="inline-flex items-center gap-2 font-semibold text-[#0f172a]"
+              >
+                <span className="inline-grid h-8 w-8 place-items-center rounded-lg bg-[#ff5522] text-xs font-semibold text-white">
+                  OC
+                </span>
+                <span className="text-sm">{siteName}</span>
+              </Link>
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen(false)}
+                aria-label="Close navigation menu"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-[#475569] hover:bg-[#f1f5f9] hover:text-[#0f172a]"
+              >
+                <XIcon className="h-5 w-5" />
+              </button>
+            </div>
+
+            <div className="flex-1 divide-y divide-[#f1f5f9] overflow-y-auto px-3 py-2">
+              {MEGA_MENU.map((cat) => {
+                const isOpen = Boolean(expandedMobileCats[cat.id]);
+                const allSectionLinks = cat.sections.flatMap((sec) => [
+                  ...sec.links,
+                  ...sec.featuredLinks,
+                ]);
+                const dedupedLinks = allSectionLinks.filter(
+                  (item, idx, arr) => arr.findIndex((x) => x.href === item.href) === idx,
+                );
+
                 return (
-                  <button
-                    key={sec.id}
-                    type="button"
-                    onMouseEnter={() => setActiveSectionIdx(idx)}
-                    onClick={() => setActiveSectionIdx(idx)}
-                    className={`flex w-full items-center justify-between px-4 py-2.5 text-left text-xs font-semibold transition ${
-                      selected
-                        ? 'border-l-4 border-[#ff5522] bg-white text-[#ff5522]'
-                        : 'text-[#475569] hover:bg-white hover:text-[#0f172a]'
-                    }`}
-                  >
-                    <span>{sec.label}</span>
-                    <ChevronRightIcon className="h-3.5 w-3.5 text-[#64748b]" />
-                  </button>
+                  <div key={cat.id} className="py-1">
+                    <div className="flex min-h-[44px] items-center justify-between gap-2">
+                      <Link
+                        href={cat.href}
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="flex min-h-[44px] flex-1 items-center px-2 text-sm font-semibold text-[#0f172a] hover:text-[#ff5522]"
+                      >
+                        {cat.label}
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() => toggleMobileCategory(cat.id)}
+                        aria-expanded={isOpen}
+                        aria-label={`Toggle ${cat.label} links`}
+                        className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-[#475569] hover:bg-[#f8fafc] hover:text-[#ff5522]"
+                      >
+                        <ChevronDownIcon className={`h-4 w-4 transition-transform ${isOpen ? 'rotate-180 text-[#ff5522]' : ''}`} />
+                      </button>
+                    </div>
+
+                    {isOpen && (
+                      <div className="mb-2 space-y-0.5 rounded-xl bg-[#f8fafc] p-2">
+                        {dedupedLinks.map((lnk) => (
+                          <Link
+                            key={lnk.href}
+                            href={lnk.href}
+                            onClick={() => setMobileMenuOpen(false)}
+                            className="flex min-h-[40px] items-center justify-between rounded-lg px-3 py-1.5 text-xs font-medium text-[#1e293b] hover:bg-white hover:text-[#ff5522]"
+                          >
+                            <span>{lnk.label}</span>
+                            <ChevronRightIcon className="h-3.5 w-3.5 shrink-0 text-[#94a3b8]" />
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </div>
                 );
               })}
             </div>
 
-            {/* Middle Directory Links */}
-            <div className="col-span-5 border-r border-[#f1f5f9] p-5">
-              <div className="mb-2.5 text-[11px] font-semibold uppercase tracking-[0.3px] text-[#64748b]">
-                {activeSection.label}
-              </div>
-              <ul className="space-y-1.5">
-                {activeSection.links.map((item) => (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      onClick={() => setActiveMenuId(null)}
-                      className="block rounded-lg px-3 py-1.5 text-sm font-medium text-[#0f172a] hover:bg-[#fff3ee] hover:text-[#ff5522]"
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Right Featured Panel */}
-            <div className="col-span-4 bg-[#f8fafc] p-5">
-              <div className="mb-2.5 text-[11px] font-semibold uppercase tracking-[0.3px] text-[#0f172a]">
-                {activeSection.featuredTitle}
-              </div>
-              <ul className="space-y-1.5">
-                {activeSection.featuredLinks.map((feat) => (
-                  <li key={feat.href}>
-                    <Link
-                      href={feat.href}
-                      onClick={() => setActiveMenuId(null)}
-                      className="block rounded-lg px-3 py-1.5 text-sm text-[#475569] hover:bg-white hover:text-[#ff5522]"
-                    >
-                      {feat.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+            <div className="grid grid-cols-2 gap-2 border-t border-[#e2e8f0] bg-[#f8fafc] p-3">
+              <Link
+                href="/colleges/"
+                onClick={() => setMobileMenuOpen(false)}
+                className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-[#e2e8f0] bg-white px-3 text-xs font-semibold text-[#0f172a]"
+              >
+                All India Colleges
+              </Link>
+              <Link
+                href="/compare/"
+                onClick={() => setMobileMenuOpen(false)}
+                className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#ff5522] px-3 text-xs font-semibold text-white"
+              >
+                Compare Colleges
+              </Link>
             </div>
           </div>
         </div>
       )}
-
-      {/* Mobile Menu Drawer */}
-      {mobileMenuOpen && (
-        <div className="border-t border-[#e2e8f0] bg-white px-4 py-4 text-[#0f172a] md:hidden">
-          <div className="space-y-3">
-            {MEGA_MENU.map((cat) => (
-              <div key={cat.id} className="border-b border-[#f1f5f9] pb-3 last:border-0">
-                <Link
-                  href={cat.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block text-sm font-semibold text-[#ff5522]"
-                >
-                  {cat.label}
-                </Link>
-                <div className="mt-2 flex flex-wrap gap-2">
-                  {cat.sections.flatMap((s) => s.links).slice(0, 4).map((lnk) => (
-                    <Link
-                      key={lnk.href}
-                      href={lnk.href}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="rounded-full bg-[#f1f5f9] px-3 py-1 text-xs font-semibold text-[#1e293b] hover:bg-[#fff3ee] hover:text-[#ff5522]"
-                    >
-                      {lnk.label}
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-    </header>
+    </>
   );
 }

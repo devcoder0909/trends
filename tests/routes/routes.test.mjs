@@ -140,7 +140,9 @@ test('Bhubaneswar ranking directory enforces city accuracy, Govt ownership, and 
   const mainHtml = html.match(/<main[^>]*>([\s\S]*?)<\/main>/i)?.[1] || '';
   assert.equal(mainHtml.includes('Bargarh'), false, 'Bargarh must never appear inside Bhubaneswar directory');
   assert.equal(mainHtml.includes('Panchayat College'), false);
-  assert.equal(mainHtml.includes('Merit &amp; NIRF Rank (Recommended)'), true);
+  assert.equal(mainHtml.includes('Popularity &amp; Merit Rank'), true);
+  assert.equal(mainHtml.includes('>NIRF Rank</option>'), true);
+  assert.equal(mainHtml.includes('Lowest Fees'), true);
   assert.equal(mainHtml.includes('MHA'), true);
   assert.equal(mainHtml.includes('Polytechnic'), true);
 
@@ -195,6 +197,10 @@ test('Shiksha/Collegedunia style header nav exposes CBSE & CHSE without Govt Col
   assert.equal(navMatch.includes('Universities'), false);
   assert.equal(navMatch.includes('10th'), false);
   assert.equal(navMatch.includes('12th'), false);
+  assert.equal(html.includes('aria-label="Open navigation menu"'), true);
+  assert.equal(html.includes('h-11 w-11'), true, 'Mobile header controls must meet 44x44px touch targets');
+  assert.equal(html.includes('aria-label="Search colleges, courses and exams"'), true);
+  assert.equal(navMatch.includes('hidden lg:block'), true, 'Tablet viewports must collapse overflow nav tabs into MORE');
 });
 
 test('BTech & MBA ranking pages render hybrid Card/Table view toggles, facet counts, and flagship deep links', async () => {
@@ -203,7 +209,8 @@ test('BTech & MBA ranking pages render hybrid Card/Table view toggles, facet cou
     assert.equal(html.includes('Card View'), true);
     assert.equal(html.includes('Table View'), true);
     assert.equal(html.includes('All Filters ('), true);
-    assert.equal(html.includes('OSSP / TFW Net Fee'), true);
+    assert.equal(html.includes('Site ↗'), true);
+    assert.equal(html.includes('View College'), true);
     assert.equal(html.includes('/images/colleges/'), true);
   }
 
@@ -234,10 +241,11 @@ test('programmatic course, stream, and location routes exist with clean SaaS car
     const file = path.join('out', route.slice(1), 'index.html');
     assert.equal((await fs.stat(file)).isFile(), true, `Missing programmatic route: ${route}`);
     const html = await fs.readFile(file, 'utf8');
-    assert.equal(html.includes('Site ↗'), false, `${route} must not contain Site ↗`);
-    assert.equal(html.includes('Site &nearr;'), false, `${route} must not contain Site ↗`);
+    assert.equal(html.includes('Site &nearr;'), false, `${route} must not render literal Site &nearr;`);
+    assert.equal(html.includes('Site ↗'), true, `${route} must render compact Site ↗ action`);
+    assert.equal(html.includes('Read More'), true, `${route} must render collapsible SEO Read More box`);
     assert.equal(html.includes('View College'), true, `${route} must use View College CTA`);
-    assert.equal(html.includes('All Filters ('), true, `${route} must render 2-row Collegedunia filter bar`);
+    assert.equal(html.includes('All Filters ('), true, `${route} must render 2-row filter bar`);
     if (route === '/colleges/') {
       assert.equal(html.includes('Clear All'), false, '/colleges/ must start unfiltered with 0 active filter chips');
     } else {
@@ -260,10 +268,23 @@ test('programmatic course, stream, and location routes exist with clean SaaS car
   assert.equal(sjmcHtml.includes('sjmchpuri.nic.in'), false, 'Stale sjmchpuri.nic.in URL must not appear on SJMC Puri page');
   assert.equal(sjmcHtml.includes('Puri (Puri)'), false, 'SJMC Puri H1 must not repeat (Puri)');
   assert.equal(sjmcHtml.includes('Puri, Puri'), false, 'SJMC Puri location must not repeat Puri, Puri');
+  assert.equal(sjmcHtml.includes('College page section jump navigation'), true, 'Detail page must render sticky jump nav');
+  assert.equal(sjmcHtml.includes('href="#courses-fees"'), true);
+  assert.equal(sjmcHtml.includes('href="https://sjmch.odisha.gov.in"'), true);
+
+  const bbmHtml = await fs.readFile(path.resolve('out/colleges/bb-medical-balangir/index.html'), 'utf8');
+  assert.equal(bbmHtml.includes('bbmch.nic.in'), false, 'Stale bbmch.nic.in URL must not appear on BB Medical Balangir page');
+  assert.equal(bbmHtml.includes('bbmchbalangir.odisha.gov.in'), true);
+  const bbmHighlights = bbmHtml.match(/Key Highlights[\s\S]*?<\/ul>/i)?.[0] || '';
+  assert.equal(bbmHighlights.includes('<span>Established 2018; 100 MBBS seats.</span>'), false, 'Duplicate established highlight bullet must be removed');
 
   const homeHtml = await fs.readFile(path.resolve('out/index.html'), 'utf8');
   assert.equal(homeHtml.includes('Top Ba Colleges'), false, 'Homepage must capitalize Top BA Colleges correctly');
   assert.equal(homeHtml.includes('Top BA Colleges in Odisha'), true);
+  assert.equal(homeHtml.includes('snap-x snap-mandatory'), true, 'Homepage must use compact horizontal scroll tracks');
+  assert.equal(homeHtml.includes('Scroll Featured verified Odisha colleges right'), true, 'Homepage must render horizontal carousel scroll controls');
+  assert.equal(homeHtml.includes('Site ↗'), false, 'Homepage must not render Site ↗');
+  assert.equal(homeHtml.includes('Site &nearr;'), false, 'Homepage must not render Site &nearr;');
 });
 
 test('SSR preset routes pre-hydrate hierarchical Stream, Degree, and State chips', async () => {
@@ -277,6 +298,22 @@ test('SSR preset routes pre-hydrate hierarchical Stream, Degree, and State chips
   assert.equal(engHtml.includes('Engineering'), true);
 
   const mgmtHtml = await fs.readFile(path.resolve('out/management/index.html'), 'utf8');
-  assert.equal(mgmtHtml.includes('Clear All'), true);
-  assert.equal(mgmtHtml.includes('Management'), true);
+  const mgmtVisible = mgmtHtml.replace(/<script[\s\S]*?<\/script>/gi, '');
+  assert.equal(mgmtVisible.includes('Clear All'), true);
+  assert.equal(mgmtVisible.includes('Management'), true);
+  assert.equal(mgmtVisible.includes('min-h-[2.75rem]'), true, 'Cards must enforce uniform 2-line title min-height');
+  assert.equal(mgmtVisible.includes('(reported)'), false, 'Cards must strip noisy (reported) labels');
+  assert.equal(mgmtVisible.includes('~INR'), false, 'Cards must strip redundant ~INR conversions');
+  assert.equal(mgmtVisible.includes('total/yr'), false, 'Cards must strip noisy total/yr strings');
+});
+
+test('Card fee and placement formatting stays concise on Homepage and Medical directory', async () => {
+  const homeHtml = await fs.readFile(path.resolve('out/index.html'), 'utf8');
+  const homeVisible = homeHtml.replace(/<script[\s\S]*?<\/script>/gi, '');
+  assert.equal(homeVisible.includes('~INR 5.85 K'), false);
+  assert.equal(homeVisible.includes('(program ref)'), false);
+  assert.equal(homeVisible.includes('(reported)'), false);
+  assert.equal(homeVisible.includes('₹5,856 (MBBS Total)'), true);
+  assert.equal(homeVisible.includes('₹26,300/mo Stipend'), true);
+  assert.equal(homeVisible.includes('₹21.13 Lakh (MBA)'), true);
 });

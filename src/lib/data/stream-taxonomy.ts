@@ -89,7 +89,7 @@ export const DEGREE_TO_STREAM: Record<string, string> = Object.entries(STREAM_TA
   {} as Record<string, string>,
 );
 
-export type DirectorySortKey = 'merit' | 'lowest_fee' | 'highest_avg' | 'highest_pkg';
+export type DirectorySortKey = 'merit' | 'nirf' | 'lowest_fee' | 'highest_avg' | 'highest_pkg';
 export type DirectoryViewMode = 'cards' | 'table';
 
 export interface FilterState {
@@ -141,7 +141,11 @@ export function collegeMatchesStream(c: CompactCollegeInfo, stream: string): boo
         /\bmba\b|\bpgdm\b|\bbba\b|\bmha\b|\bipm\b/.test(hay)
       );
     case 'Medical':
-      return /\bmbbs\b|\bmd\/?ms\b|\bdm\/?mch\b|\bbds\b/.test(hay) || c.streams.includes('nursing');
+      return (
+        (/\bmbbs\b|\bmd\/?ms\b|\bdm\/?mch\b|\bbds\b/.test(hay) || c.streams.includes('nursing')) &&
+        c.slug !== 'kiit-bhubaneswar' &&
+        c.slug !== 'soa-university-bhubaneswar'
+      );
     case 'Computer Applications':
       return c.streams.includes('bca') || c.streams.includes('mca') || /\bbca\b|\bmca\b/.test(hay);
     case 'Science':
@@ -206,6 +210,43 @@ export function collegeMatchesSpec(c: CompactCollegeInfo, spec: string): boolean
   if (s === 'eee') return /electrical|\beee\b/.test(hay);
   if (s === 'it') return /information technology|\bit\b/.test(hay);
   return hay.includes(s);
+}
+
+export function sortExamsForFilter(
+  exams: string[],
+  stream: string | null,
+  degree: string | null,
+): string[] {
+  const list = [...exams];
+  const d = (degree || '').toLowerCase();
+  const inferredStream = stream || (d ? DEGREE_TO_STREAM[d] || null : null);
+
+  let priorityTokens: string[] = [];
+  if (d === 'mbbs' || d === 'md/ms' || d === 'dm/mch' || d === 'bds' || inferredStream === 'Medical') {
+    priorityTokens = ['neet', 'ini-cet', 'ojee', 'mcc'];
+  } else if (d === 'b.sc nursing') {
+    priorityTokens = ['neet', 'aiims', 'sams', 'ojee'];
+  } else if (d === 'b.tech' || d === 'm.tech' || inferredStream === 'Engineering') {
+    priorityTokens = ['jee', 'ojee', 'gate', 'kiitee', 'saat'];
+  } else if (d === 'mba' || d === 'pgdm' || d === 'bba' || inferredStream === 'Management') {
+    priorityTokens = ['cat', 'xat', 'cmat', 'xgmt', 'mat', 'ojee', 'kiitee', 'saat'];
+  } else if (d === 'mca' || d === 'bca' || inferredStream === 'Computer Applications') {
+    priorityTokens = ['ojee', 'nimcet', 'cuet', 'kiitee', 'saat', 'sams'];
+  } else if (inferredStream && STREAM_TAXONOMY[inferredStream]) {
+    priorityTokens = STREAM_TAXONOMY[inferredStream].exams.map((e) => e.toLowerCase());
+  }
+
+  if (priorityTokens.length === 0) return list;
+
+  return list.sort((a, b) => {
+    const al = a.toLowerCase();
+    const bl = b.toLowerCase();
+    const ai = priorityTokens.findIndex((tok) => al.includes(tok));
+    const bi = priorityTokens.findIndex((tok) => bl.includes(tok));
+    const aRank = ai === -1 ? 999 : ai;
+    const bRank = bi === -1 ? 999 : bi;
+    return aRank - bRank;
+  });
 }
 
 export function collegeMatchesExam(c: CompactCollegeInfo, exam: string): boolean {

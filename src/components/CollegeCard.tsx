@@ -5,6 +5,12 @@ import Link from 'next/link';
 import { useDirectory, type CompactCollegeInfo } from './DirectoryProvider';
 import { CollegeLogo } from './CollegeLogo';
 import {
+  formatConciseFee,
+  formatConcisePlacement,
+  formatCoursesSummaryList,
+  pickPrimaryFeeForTokens,
+} from '@/lib/data/formatters';
+import {
   ArrowRightIcon,
   AwardIcon,
   BookmarkIcon,
@@ -49,11 +55,16 @@ export function CollegeCard({
       ]
     : college.exams;
 
+  const coursesSummary = formatCoursesSummaryList(displayCourses, 3);
+  const primaryFee =
+    pickPrimaryFeeForTokens(college.courseFees || [], college.feeSummary, priorityCourses || []) ??
+    formatConciseFee(college.feeSummary);
+  const concisePlacement = formatConcisePlacement(college.placementSummary);
   const extraTag = priorityExams?.length && displayExams.length > 0 ? displayExams[0] : null;
 
   return (
-    <article className="card-editorial-hover flex h-full flex-col justify-between p-4">
-      <div className="space-y-3">
+    <article className="card-editorial-hover flex h-full flex-col p-4">
+      <div className="space-y-3 pb-3.5">
         <div className="flex items-start gap-3">
           <CollegeLogo
             name={college.name}
@@ -84,7 +95,7 @@ export function CollegeCard({
               )}
             </div>
 
-            <h3 className="line-clamp-2 min-h-[40px] text-[15px] font-semibold leading-[1.35] text-[#0f172a]">
+            <h3 className="line-clamp-2 min-h-[2.75rem] text-[15px] font-semibold leading-[1.35] text-[#0f172a]">
               <Link href={`/colleges/${college.slug}/`} className="hover:text-[#ff5522] hover:underline">
                 {college.name}
               </Link>
@@ -98,47 +109,46 @@ export function CollegeCard({
         </div>
 
         <div className="divide-y divide-[#f1f5f9] rounded-lg border border-[#f1f5f9] bg-[#f8fafc] text-xs">
-          {displayCourses.length > 0 && (
-            <div className="flex items-center justify-between gap-2 px-3 py-2">
-              <span className="inline-flex shrink-0 items-center gap-1.5 text-[11px] font-medium text-[#64748b]">
+          {coursesSummary && (
+            <div className="flex items-center justify-between gap-4 px-3 py-2">
+              <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-[11px] font-medium text-[#64748b]">
                 <GraduationCapIcon className="h-3.5 w-3.5 text-[#94a3b8]" />
                 <span>Courses</span>
               </span>
-              <span className="truncate text-right font-medium text-[#0f172a]">
-                {displayCourses.slice(0, 3).join(', ')}
-                {displayCourses.length > 3 ? ` +${displayCourses.length - 3}` : ''}
+              <span className="whitespace-nowrap truncate text-right font-medium text-[#0f172a]">
+                {coursesSummary}
               </span>
             </div>
           )}
 
           {extraTag && (
-            <div className="flex items-center justify-between gap-2 px-3 py-2">
-              <span className="shrink-0 text-[11px] font-medium text-[#64748b]">Entrance</span>
-              <span className="truncate text-right font-medium text-[#0f172a]">{extraTag}</span>
+            <div className="flex items-center justify-between gap-4 px-3 py-2">
+              <span className="shrink-0 whitespace-nowrap text-[11px] font-medium text-[#64748b]">Entrance</span>
+              <span className="whitespace-nowrap truncate text-right font-medium text-[#0f172a]">{extraTag}</span>
             </div>
           )}
 
-          {college.feeSummary && (
-            <div className="flex items-center justify-between gap-2 px-3 py-2">
-              <span className="shrink-0 text-[11px] font-medium text-[#64748b]">Fees</span>
-              <span className="num-mono truncate text-right font-medium text-[#0f172a]">
-                {college.feeSummary}
+          {primaryFee && (
+            <div className="flex items-center justify-between gap-4 px-3 py-2">
+              <span className="shrink-0 whitespace-nowrap text-[11px] font-medium text-[#64748b]">Fees</span>
+              <span className="num-mono whitespace-nowrap text-right font-medium text-[#0f172a]">
+                {primaryFee}
               </span>
             </div>
           )}
 
-          {college.placementSummary && (
-            <div className="flex items-center justify-between gap-2 px-3 py-2">
-              <span className="shrink-0 text-[11px] font-medium text-[#64748b]">Placements</span>
-              <span className="num-mono truncate text-right font-medium text-[#15803d]">
-                {college.placementSummary}
+          {concisePlacement && (
+            <div className="flex items-center justify-between gap-4 px-3 py-2">
+              <span className="shrink-0 whitespace-nowrap text-[11px] font-medium text-[#64748b]">Placements</span>
+              <span className="num-mono whitespace-nowrap text-right font-medium text-[#15803d]">
+                {concisePlacement}
               </span>
             </div>
           )}
         </div>
       </div>
 
-      <div className="mt-3.5 flex items-center justify-between gap-2 border-t border-[#f1f5f9] pt-3">
+      <div className="mt-auto flex items-center justify-between gap-2 border-t border-[#f1f5f9] pt-3">
         <div className="flex items-center gap-1.5">
           <button
             type="button"

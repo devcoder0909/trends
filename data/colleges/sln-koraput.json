@@ -27,7 +27,7 @@
     {
       "universityName": "State Govt Medical College",
       "affiliationType": "State Government College",
-      "sourceUrl": "https://slnmch.nic.in",
+      "sourceUrl": "https://slnmch.odisha.gov.in",
       "sourceOrganization": "SLN Medical Koraput",
       "sourceType": "official_college",
       "verifiedAt": "2026-12-14",
@@ -38,7 +38,7 @@
     {
       "body": "National Medical Commission (NMC)",
       "status": "State Govt Medical College",
-      "sourceUrl": "https://slnmch.nic.in",
+      "sourceUrl": "https://slnmch.odisha.gov.in",
       "sourceOrganization": "SLN Medical Koraput",
       "sourceType": "official_college",
       "verifiedAt": "2026-12-14",
@@ -62,7 +62,7 @@
       "mode": "Full-time",
       "intake": {
         "value": 125,
-        "sourceUrl": "https://slnmch.nic.in",
+        "sourceUrl": "https://slnmch.odisha.gov.in",
         "sourceOrganization": "SLN Medical Koraput",
         "sourceType": "official_college",
         "verifiedAt": "2026-12-14",
@@ -71,7 +71,7 @@
       },
       "eligibility": {
         "value": "Admission as per SLN Medical Koraput and statutory entrance guidelines (NEET UG (OJEE / MCC)).",
-        "sourceUrl": "https://slnmch.nic.in",
+        "sourceUrl": "https://slnmch.odisha.gov.in",
         "sourceOrganization": "SLN Medical Koraput",
         "sourceType": "official_college",
         "verifiedAt": "2026-12-14",
@@ -164,7 +164,7 @@
   "admission": {
     "admissionAuthority": {
       "value": "NEET UG (OJEE / MCC)",
-      "sourceUrl": "https://slnmch.nic.in",
+      "sourceUrl": "https://slnmch.odisha.gov.in",
       "sourceOrganization": "SLN Medical Koraput",
       "sourceType": "official_college",
       "verifiedAt": "2026-12-14",
@@ -193,14 +193,14 @@
     },
     "selectionProcess": {
       "value": "NEET UG (85% State Quota & 15% AIQ)",
-      "sourceUrl": "https://slnmch.nic.in",
+      "sourceUrl": "https://slnmch.odisha.gov.in",
       "sourceOrganization": "SLN Medical Koraput",
       "sourceType": "official_college",
       "verifiedAt": "2026-12-14",
       "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
-    "officialAdmissionUrl": "https://slnmch.nic.in"
+    "officialAdmissionUrl": "https://slnmch.odisha.gov.in"
   },
   "fees": {
     "currency": "INR",
@@ -222,7 +222,7 @@
       "academicYear": null,
       "verificationStatus": "unverified"
     },
-    "feeNotes": "MBBS: INR 1.70 - 1.90 Lakh total. Confirm current session charges on slnmch.nic.in."
+    "feeNotes": "MBBS: INR 1.70 - 1.90 Lakh total. Confirm current session charges on slnmch.odisha.gov.in."
   },
   "placements": {
     "medianSalaryInr": {
@@ -261,7 +261,7 @@
       "sourceName": "SLN Medical Koraput Official Website",
       "sourceOrganization": "Saheed Laxman Nayak Medical College and Hospital, Koraput",
       "sourceType": "official_college",
-      "sourceUrl": "https://slnmch.nic.in",
+      "sourceUrl": "https://slnmch.odisha.gov.in",
       "verifiedAt": "2026-12-14",
       "academicYear": "2026-27",
       "fieldsCovered": [

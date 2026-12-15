@@ -5,13 +5,22 @@ import Link from 'next/link';
 import { useDirectory } from './DirectoryProvider';
 import { CollegeDetailsModal } from './CollegeDetailsModal';
 import { CollegeLogo } from './CollegeLogo';
+import { CollapsibleSeoIntro } from './CollapsibleSeoIntro';
 import type { CourseRankEntry, CourseTabDefinition, EnrichedRankingCollege } from '@/lib/data/course-rankings';
+import {
+  compactCourseTag,
+  formatConciseFee,
+  formatConcisePlacement,
+  formatCoursesSummaryList,
+  pickPrimaryFeeForTokens,
+} from '@/lib/data/formatters';
 import {
   buildDynamicDirectoryHeading,
   DEFAULT_FILTER_STATE,
   filterCollegesByState,
   handleDegreeChange,
   handleStreamChange,
+  sortExamsForFilter,
   STREAM_LIST,
   STREAM_TAXONOMY,
   type DirectorySortKey,
@@ -23,6 +32,7 @@ import {
   AwardIcon,
   BookmarkIcon,
   ChevronDownIcon,
+  ChevronLeftIcon,
   ChevronRightIcon,
   FilterIcon,
   LayoutGridIcon,
@@ -40,6 +50,7 @@ export interface CollegeDirectoryProps {
   initialFilters?: Partial<FilterState>;
   initialH1?: string;
   initialSubtitle?: string;
+  initialExtendedSeoText?: string;
   breadcrumbs?: Array<{ name: string; href: string }>;
   lockCity?: string;
   currentYear: number;
@@ -71,19 +82,36 @@ function resolveActiveRankingKey(f: FilterState): string {
   return 'all';
 }
 
-function formatDisplayedCourses(c: EnrichedRankingCollege, f: FilterState): string {
+const STREAM_COURSE_TOKENS: Record<string, string[]> = {
+  Engineering: ['btech', 'b.tech', 'mtech', 'm.tech', 'diploma', 'polytechnic', 'b.arch'],
+  Management: ['mba', 'pgdm', 'bba', 'mha', 'ipm'],
+  Medical: ['mbbs', 'md', 'ms', 'dm', 'nursing', 'bds'],
+  'Computer Applications': ['bca', 'mca'],
+  Science: ['bsc', 'b.sc', 'msc', 'm.sc', 'bs-ms'],
+  Law: ['llb', 'llm', 'law'],
+  Pharmacy: ['pharm'],
+  'Arts, Commerce & Agriculture': ['agricult', 'b.com', 'b.a', 'b.ed'],
+};
+
+function getOrderedCourses(c: EnrichedRankingCollege, f: FilterState): string[] {
   const list = [...c.courses];
-  const matcher = f.degree || f.stream;
-  if (matcher) {
-    const tokens = matcher.toLowerCase().split(/[\s/]+/).filter((t) => t.length >= 2);
+  const degreeTokens = f.degree ? f.degree.toLowerCase().split(/[\s/+]+/).filter((t) => t.length >= 2) : [];
+  const streamTokens = f.stream ? STREAM_COURSE_TOKENS[f.stream] || [f.stream.toLowerCase()] : [];
+  const tokens = degreeTokens.length > 0 ? degreeTokens : streamTokens;
+  if (tokens.length > 0) {
     list.sort((a, b) => {
       const am = tokens.some((t) => a.toLowerCase().includes(t)) ? 0 : 1;
       const bm = tokens.some((t) => b.toLowerCase().includes(t)) ? 0 : 1;
       return am - bm;
     });
   }
-  const top = list.slice(0, 3).join(', ');
-  return list.length > 3 ? `${top} +${list.length - 3}` : top;
+  return list;
+}
+
+function getCourseMatchTokens(f: FilterState): string[] {
+  if (f.degree) return f.degree.toLowerCase().split(/[\s/+]+/).filter((t) => t.length >= 2);
+  if (f.stream) return STREAM_COURSE_TOKENS[f.stream] || [f.stream.toLowerCase()];
+  return [];
 }
 
 export function CollegeDirectory({
@@ -92,6 +120,7 @@ export function CollegeDirectory({
   initialFilters,
   initialH1,
   initialSubtitle,
+  initialExtendedSeoText,
   breadcrumbs,
   lockCity,
   currentYear,
@@ -120,9 +149,69 @@ export function CollegeDirectory({
   const [allFiltersOpen, setAllFiltersOpen] = useState(false);
   const [visibleCount, setVisibleCount] = useState(pageSize);
   const [modalCollege, setModalCollege] = useState<EnrichedRankingCollege | null>(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(false);
+  const [isDraggingChips, setIsDraggingChips] = useState(false);
 
   const popoverWrapperRef = useRef<HTMLDivElement>(null);
   const triggerScrollRef = useRef<HTMLDivElement>(null);
+  const userToggledViewRef = useRef(false);
+  const dragStateRef = useRef({ active: false, startX: 0, scrollLeft: 0, moved: false });
+
+  // Default to Table View on desktop (>= 768px) and Card View on mobile
+  useEffect(() => {
+    if (typeof window === 'undefined' || userToggledViewRef.current) return;
+    if (window.matchMedia('(min-width: 768px)').matches) {
+      setViewMode('table');
+    }
+  }, []);
+
+  const updateScrollArrows = () => {
+    const el = triggerScrollRef.current;
+    if (!el) return;
+    setCanScrollLeft(el.scrollLeft > 4);
+    setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+  };
+
+  useEffect(() => {
+    updateScrollArrows();
+    window.addEventListener('resize', updateScrollArrows);
+    return () => window.removeEventListener('resize', updateScrollArrows);
+  }, [filters]);
+
+  // Desktop mouse drag-to-swipe for filter trigger bar (6px threshold preserves click)
+  useEffect(() => {
+    const handlePointerMove = (e: PointerEvent) => {
+      const ds = dragStateRef.current;
+      const el = triggerScrollRef.current;
+      if (!ds.active || !el) return;
+      const dx = e.clientX - ds.startX;
+      if (Math.abs(dx) > 6) {
+        ds.moved = true;
+        setIsDraggingChips(true);
+      }
+      if (ds.moved) {
+        el.scrollLeft = ds.scrollLeft - dx;
+      }
+    };
+    const handlePointerUp = () => {
+      if (dragStateRef.current.active) {
+        dragStateRef.current.active = false;
+        setIsDraggingChips(false);
+        setTimeout(() => {
+          dragStateRef.current.moved = false;
+        }, 0);
+      }
+    };
+    window.addEventListener('pointermove', handlePointerMove);
+    window.addEventListener('pointerup', handlePointerUp);
+    window.addEventListener('pointercancel', handlePointerUp);
+    return () => {
+      window.removeEventListener('pointermove', handlePointerMove);
+      window.removeEventListener('pointerup', handlePointerUp);
+      window.removeEventListener('pointercancel', handlePointerUp);
+    };
+  }, []);
 
   // Hydrate URL query parameters on mount so shared URLs open in the exact state
   useEffect(() => {
@@ -144,7 +233,7 @@ export function CollegeDirectory({
       if (sp.has('q')) next.search = sp.get('q') || '';
       if (sp.has('sort')) {
         const s = sp.get('sort') as DirectorySortKey;
-        if (['merit', 'lowest_fee', 'highest_avg', 'highest_pkg'].includes(s)) next.sortBy = s;
+        if (['merit', 'nirf', 'lowest_fee', 'highest_avg', 'highest_pkg'].includes(s)) next.sortBy = s;
       }
       return next;
     });
@@ -207,15 +296,34 @@ export function CollegeDirectory({
   const activeRankTab = courseRankings[activeRankingKey] || courseRankings.all;
 
   const rankedAndSorted = useMemo(() => {
+    const tokens = getCourseMatchTokens(filters);
     const mapped = filteredColleges.map((c) => {
       const entry: CourseRankEntry | null = activeRankTab?.entries?.[c.slug] || null;
       const isGovt = c.ownership === 'Government' || c.ownership === 'Government-Aided';
       const feeInr = entry?.feeInr ?? (activeRankingKey === 'all' ? c.primaryFeeInr : null);
-      const feeLabel = entry?.feeLabel || (activeRankingKey === 'all' ? c.feeSummary : null) || c.feeSummary || '—';
+      const entryFeeFormatted = entry?.feeLabel
+        ? formatConciseFee(entry.feeLabel, entry.courseLabel) || entry.feeLabel
+        : null;
+      const matchedPrimaryFee = pickPrimaryFeeForTokens(c.courseFees || [], c.feeSummary, tokens);
+      const cardFee = matchedPrimaryFee || entryFeeFormatted || (c.feeSummary ? formatConciseFee(c.feeSummary) : null);
+      const feeLabel = entryFeeFormatted || matchedPrimaryFee || '—';
+
       const avgPkgInr = entry?.avgPkgInr ?? c.primaryAvgInr;
       const avgPkgLabel = entry?.avgPkgLabel || '—';
       const highPkgInr = entry?.highPkgInr ?? c.primaryHighInr;
       const highPkgLabel = entry?.highPkgLabel || '—';
+      const orderedCourses = getOrderedCourses(c, filters);
+      const cardCourses = formatCoursesSummaryList(orderedCourses, 3);
+      const cardPlacement =
+        formatConcisePlacement(c.placementSummary) ||
+        ([
+          avgPkgLabel !== '—' ? `Avg ${avgPkgLabel}` : null,
+          highPkgLabel !== '—' ? `High ${highPkgLabel}` : null,
+        ]
+          .filter(Boolean)
+          .join(' · ') ||
+          null);
+
       const roiPercent =
         entry?.roiPercent ?? (avgPkgInr && feeInr ? Number(((avgPkgInr / feeInr) * 100).toFixed(2)) : null);
       const meritOrder = entry ? entry.meritRank : c.nirfRankNum ? 50 + c.nirfRankNum : isGovt ? 200 : 400;
@@ -224,7 +332,11 @@ export function CollegeDirectory({
         college: c,
         feeInr,
         feeLabel,
-        courseLabel: entry?.courseLabel || filters.degree || filters.stream || formatDisplayedCourses(c, filters),
+        cardFee,
+        cardCourses,
+        cardPlacement,
+        courseLabel: entry?.courseLabel ? compactCourseTag(entry.courseLabel) : cardCourses,
+        prioritizedExams: sortExamsForFilter(c.exams, filters.stream, filters.degree),
         avgPkgInr,
         avgPkgLabel,
         highPkgInr,
@@ -237,6 +349,12 @@ export function CollegeDirectory({
     });
 
     mapped.sort((a, b) => {
+      if (filters.sortBy === 'nirf') {
+        const ar = a.college.nirfRankNum ?? 9999;
+        const br = b.college.nirfRankNum ?? 9999;
+        if (ar !== br) return ar - br;
+        return a.meritOrder - b.meritOrder;
+      }
       if (filters.sortBy === 'lowest_fee') {
         if (a.feeInr === null && b.feeInr === null) return a.meritOrder - b.meritOrder;
         if (a.feeInr === null) return 1;
@@ -506,59 +624,86 @@ export function CollegeDirectory({
 
     return (
       <div
-        role="dialog"
-        aria-label={`Filter by ${titles[openPopover]}`}
-        className="absolute left-0 top-full z-40 mt-2 w-full max-w-md rounded-xl border border-[#e2e8f0] bg-white p-4 shadow-[0_8px_24px_rgba(15,23,42,0.1)]"
+        className="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/45 sm:static sm:inset-auto sm:block sm:bg-transparent"
+        onClick={(e) => {
+          if (e.target === e.currentTarget) {
+            setOpenPopover(null);
+            setPopoverSearch('');
+          }
+        }}
       >
-        <div className="mb-3 flex items-center justify-between gap-2">
-          <div className="relative flex-1">
-            <SearchIcon className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#94a3b8]" />
-            <input
-              type="search"
-              value={popoverSearch}
-              onChange={(e) => setPopoverSearch(e.target.value)}
-              placeholder={`FIND ${titles[openPopover].toUpperCase()}`}
-              autoFocus
-              className="h-9 w-full rounded-lg border border-[#e2e8f0] bg-[#f8fafc] pl-8 pr-3 text-xs font-medium text-[#0f172a] placeholder:text-[#94a3b8] focus:border-[#ff5522] focus:bg-white focus:outline-none"
-            />
-          </div>
-          {currentValue && (
+        <div
+          role="dialog"
+          aria-label={`Filter by ${titles[openPopover]}`}
+          className="w-full max-h-[80vh] overflow-y-auto rounded-t-2xl border-t border-[#e2e8f0] bg-white p-4 shadow-[0_8px_24px_rgba(15,23,42,0.14)] sm:absolute sm:left-0 sm:top-full sm:mt-2 sm:max-h-none sm:max-w-md sm:rounded-xl sm:border"
+        >
+          <div className="mb-2.5 flex items-center justify-between sm:hidden">
+            <span className="text-xs font-semibold uppercase tracking-wide text-[#64748b]">
+              Filter by {titles[openPopover]}
+            </span>
             <button
               type="button"
-              onClick={handleClearCurrent}
-              className="shrink-0 text-xs font-semibold text-[#ff5522] hover:underline"
+              onClick={() => {
+                setOpenPopover(null);
+                setPopoverSearch('');
+              }}
+              aria-label="Close filter sheet"
+              className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-[#e2e8f0] text-[#475569]"
             >
-              Clear
+              <XIcon className="h-3.5 w-3.5" />
             </button>
+          </div>
+
+          <div className="mb-3 flex items-center justify-between gap-2">
+            <div className="relative flex-1">
+              <SearchIcon className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#94a3b8]" />
+              <input
+                type="search"
+                value={popoverSearch}
+                onChange={(e) => setPopoverSearch(e.target.value)}
+                placeholder={`FIND ${titles[openPopover].toUpperCase()}`}
+                autoFocus
+                className="h-9 w-full rounded-lg border border-[#e2e8f0] bg-[#f8fafc] pl-8 pr-3 text-xs font-medium text-[#0f172a] placeholder:text-[#94a3b8] focus:border-[#ff5522] focus:bg-white focus:outline-none"
+              />
+            </div>
+            {currentValue && (
+              <button
+                type="button"
+                onClick={handleClearCurrent}
+                className="shrink-0 text-xs font-semibold text-[#ff5522] hover:underline"
+              >
+                Clear
+              </button>
+            )}
+          </div>
+
+          {filteredOpts.length === 0 ? (
+            <p className="py-2 text-xs text-[#64748b]">No matching {titles[openPopover].toLowerCase()} options.</p>
+          ) : (
+            <div className="flex max-h-56 flex-wrap gap-2 overflow-y-auto">
+              {filteredOpts.map((opt) => {
+                const selected = currentValue === opt.value;
+                return (
+                  <button
+                    key={opt.value}
+                    type="button"
+                    onClick={() => handleSelect(opt.value)}
+                    className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition ${
+                      selected
+                        ? 'bg-[#ff5522] text-white'
+                        : 'border border-[#e2e8f0] bg-white text-[#1e293b] hover:border-[#ffcab8] hover:text-[#ff5522]'
+                    }`}
+                  >
+                    <span>{opt.label}</span>
+                    <span className={`num-mono text-[10px] ${selected ? 'text-white/85' : 'text-[#64748b]'}`}>
+                      ({opt.count})
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
           )}
         </div>
-
-        {filteredOpts.length === 0 ? (
-          <p className="py-2 text-xs text-[#64748b]">No matching {titles[openPopover].toLowerCase()} options.</p>
-        ) : (
-          <div className="flex max-h-56 flex-wrap gap-2 overflow-y-auto">
-            {filteredOpts.map((opt) => {
-              const selected = currentValue === opt.value;
-              return (
-                <button
-                  key={opt.value}
-                  type="button"
-                  onClick={() => handleSelect(opt.value)}
-                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition ${
-                    selected
-                      ? 'bg-[#ff5522] text-white'
-                      : 'border border-[#e2e8f0] bg-white text-[#1e293b] hover:border-[#ffcab8] hover:text-[#ff5522]'
-                  }`}
-                >
-                  <span>{opt.label}</span>
-                  <span className={`num-mono text-[10px] ${selected ? 'text-white/85' : 'text-[#64748b]'}`}>
-                    ({opt.count})
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        )}
       </div>
     );
   };
@@ -617,82 +762,129 @@ export function CollegeDirectory({
           <h1 className="text-xl font-semibold tracking-[-0.4px] text-[#0f172a] sm:text-[28px] sm:leading-[1.2]">
             {shownH1}
           </h1>
-          <p className="mt-1.5 max-w-4xl text-xs leading-relaxed text-[#475569] sm:text-sm">
-            {shownSubtitle}
-          </p>
+          <CollapsibleSeoIntro
+            leadText={shownSubtitle}
+            extendedText={!hasInteracted ? initialExtendedSeoText : null}
+          />
         </section>
       )}
 
-      {/* Collegedunia-Style 2-Row Cascading Filter Bar */}
+      {/* Responsive 2-Row Cascading Filter Bar with Drag/Swipe + Mobile Bottom Sheet */}
       <section aria-label="College Filters" ref={popoverWrapperRef} className="card-editorial relative p-3 sm:p-4">
-        {/* Row 1: Filter Triggers + Right Scroll Chevron */}
-        <div className="flex items-center gap-2">
-          <div
-            ref={triggerScrollRef}
-            className="chip-scroll flex-1 py-0.5"
-          >
+        {/* Row 1: Filter Triggers + Dynamic Left/Right Scroll Arrows & Fade Masks */}
+        <div className="relative flex items-center gap-1.5">
+          {canScrollLeft && (
             <button
               type="button"
-              onClick={() => {
-                setOpenPopover(null);
-                setAllFiltersOpen((v) => !v);
+              onClick={() => triggerScrollRef.current?.scrollBy({ left: -200, behavior: 'smooth' })}
+              aria-label="Scroll filters left"
+              className="z-10 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#e2e8f0] bg-white text-[#475569] shadow-xs transition hover:border-[#ffcab8] hover:text-[#ff5522]"
+            >
+              <ChevronLeftIcon className="h-4 w-4" />
+            </button>
+          )}
+
+          <div className="relative min-w-0 flex-1">
+            {canScrollLeft && (
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 left-0 z-[5] w-6 bg-gradient-to-r from-white to-transparent"
+              />
+            )}
+
+            <div
+              ref={triggerScrollRef}
+              onScroll={updateScrollArrows}
+              onPointerDown={(e) => {
+                if (e.pointerType !== 'mouse' || !triggerScrollRef.current) return;
+                dragStateRef.current = {
+                  active: true,
+                  startX: e.clientX,
+                  scrollLeft: triggerScrollRef.current.scrollLeft,
+                  moved: false,
+                };
               }}
-              aria-expanded={allFiltersOpen}
-              className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border px-3 text-xs font-semibold transition ${
-                allFiltersOpen || activeChips.length > 0
-                  ? 'border-[#ffcab8] bg-[#fff3ee] text-[#ff5522]'
-                  : 'border-[#e2e8f0] bg-[#f8fafc] text-[#0f172a] hover:border-[#ffcab8]'
-              }`}
+              onClickCapture={(e) => {
+                if (dragStateRef.current.moved) {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  dragStateRef.current.moved = false;
+                }
+              }}
+              className={`chip-scroll py-0.5 select-none ${isDraggingChips ? 'cursor-grabbing' : 'cursor-grab'}`}
             >
-              <FilterIcon className="h-3.5 w-3.5" />
-              <span>All Filters ({colleges.length})</span>
-            </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setOpenPopover(null);
+                  setAllFiltersOpen((v) => !v);
+                }}
+                aria-expanded={allFiltersOpen}
+                className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border px-3 text-xs font-semibold transition ${
+                  allFiltersOpen || activeChips.length > 0
+                    ? 'border-[#ffcab8] bg-[#fff3ee] text-[#ff5522]'
+                    : 'border-[#e2e8f0] bg-[#f8fafc] text-[#0f172a] hover:border-[#ffcab8]'
+                }`}
+              >
+                <FilterIcon className="h-3.5 w-3.5" />
+                <span>All Filters ({colleges.length})</span>
+              </button>
 
-            {triggerPills
-              .filter((p) => !p.hidden)
-              .map((pill) => {
-                const isOpen = openPopover === pill.key;
-                const hasVal = Boolean(pill.activeValue);
-                return (
-                  <button
-                    key={pill.key}
-                    type="button"
-                    onClick={() => togglePopover(pill.key)}
-                    aria-expanded={isOpen}
-                    className={`inline-flex h-8 shrink-0 items-center gap-1 rounded-full border px-3 text-xs font-semibold transition ${
-                      isOpen || hasVal
-                        ? 'border-[#ffcab8] bg-[#fff3ee] text-[#ff5522]'
-                        : 'border-[#e2e8f0] bg-white text-[#1e293b] hover:border-[#ffcab8] hover:text-[#ff5522]'
-                    }`}
-                  >
-                    <span>{pill.activeValue ? `${pill.label}: ${pill.activeValue}` : pill.label}</span>
-                    <ChevronDownIcon className={`h-3.5 w-3.5 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
-                  </button>
-                );
-              })}
+              {triggerPills
+                .filter((p) => !p.hidden)
+                .map((pill) => {
+                  const isOpen = openPopover === pill.key;
+                  const hasVal = Boolean(pill.activeValue);
+                  return (
+                    <button
+                      key={pill.key}
+                      type="button"
+                      onClick={() => togglePopover(pill.key)}
+                      aria-expanded={isOpen}
+                      className={`inline-flex h-8 shrink-0 items-center gap-1 rounded-full border px-3 text-xs font-semibold transition ${
+                        isOpen || hasVal
+                          ? 'border-[#ffcab8] bg-[#fff3ee] text-[#ff5522]'
+                          : 'border-[#e2e8f0] bg-white text-[#1e293b] hover:border-[#ffcab8] hover:text-[#ff5522]'
+                      }`}
+                    >
+                      <span>{pill.activeValue ? `${pill.label}: ${pill.activeValue}` : pill.label}</span>
+                      <ChevronDownIcon className={`h-3.5 w-3.5 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+                    </button>
+                  );
+                })}
 
-            <button
-              type="button"
-              onClick={() => updateFilters((p) => ({ ...p, savedOnly: !p.savedOnly }))}
-              className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border px-3 text-xs font-semibold transition ${
-                filters.savedOnly
-                  ? 'border-[#ffcab8] bg-[#fff3ee] text-[#ff5522]'
-                  : 'border-[#e2e8f0] bg-white text-[#1e293b] hover:border-[#ffcab8]'
-              }`}
-            >
-              <BookmarkIcon className="h-3.5 w-3.5" filled={filters.savedOnly} />
-              <span>Saved ({shortlistedSlugs.length})</span>
-            </button>
+              <button
+                type="button"
+                onClick={() => updateFilters((p) => ({ ...p, savedOnly: !p.savedOnly }))}
+                className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border px-3 text-xs font-semibold transition ${
+                  filters.savedOnly
+                    ? 'border-[#ffcab8] bg-[#fff3ee] text-[#ff5522]'
+                    : 'border-[#e2e8f0] bg-white text-[#1e293b] hover:border-[#ffcab8]'
+                }`}
+              >
+                <BookmarkIcon className="h-3.5 w-3.5" filled={filters.savedOnly} />
+                <span>Saved ({shortlistedSlugs.length})</span>
+              </button>
+            </div>
+
+            {canScrollRight && (
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 right-0 z-[5] w-6 bg-gradient-to-l from-white to-transparent"
+              />
+            )}
           </div>
 
-          <button
-            type="button"
-            onClick={() => triggerScrollRef.current?.scrollBy({ left: 180, behavior: 'smooth' })}
-            aria-label="Scroll filters right"
-            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#e2e8f0] bg-white text-[#475569] shadow-xs hover:border-[#ffcab8] hover:text-[#ff5522]"
-          >
-            <ChevronRightIcon className="h-4 w-4" />
-          </button>
+          {canScrollRight && (
+            <button
+              type="button"
+              onClick={() => triggerScrollRef.current?.scrollBy({ left: 200, behavior: 'smooth' })}
+              aria-label="Scroll filters right"
+              className="z-10 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#e2e8f0] bg-white text-[#475569] shadow-xs transition hover:border-[#ffcab8] hover:text-[#ff5522]"
+            >
+              <ChevronRightIcon className="h-4 w-4" />
+            </button>
+          )}
         </div>
 
         {/* Searchable Popover Panel */}
@@ -815,23 +1007,29 @@ export function CollegeDirectory({
           <div className="inline-flex rounded-lg border border-[#e2e8f0] bg-[#f8fafc] p-0.5 text-xs font-semibold">
             <button
               type="button"
-              onClick={() => setViewMode('cards')}
-              className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 transition ${
-                viewMode === 'cards' ? 'bg-white text-[#ff5522] shadow-[0_1px_2px_rgba(15,23,42,0.06)]' : 'text-[#475569] hover:text-[#0f172a]'
-              }`}
-            >
-              <LayoutGridIcon className="h-3.5 w-3.5" />
-              <span>Card View</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setViewMode('table')}
+              onClick={() => {
+                userToggledViewRef.current = true;
+                setViewMode('table');
+              }}
               className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 transition ${
                 viewMode === 'table' ? 'bg-white text-[#ff5522] shadow-[0_1px_2px_rgba(15,23,42,0.06)]' : 'text-[#475569] hover:text-[#0f172a]'
               }`}
             >
               <TableIcon className="h-3.5 w-3.5" />
               <span>Table View</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                userToggledViewRef.current = true;
+                setViewMode('cards');
+              }}
+              className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 transition ${
+                viewMode === 'cards' ? 'bg-white text-[#ff5522] shadow-[0_1px_2px_rgba(15,23,42,0.06)]' : 'text-[#475569] hover:text-[#0f172a]'
+              }`}
+            >
+              <LayoutGridIcon className="h-3.5 w-3.5" />
+              <span>Card View</span>
             </button>
           </div>
 
@@ -844,7 +1042,8 @@ export function CollegeDirectory({
             onChange={(e) => updateFilters((p) => ({ ...p, sortBy: e.target.value as DirectorySortKey }))}
             className="h-8 rounded-lg border border-[#e2e8f0] bg-white px-3 text-xs font-semibold text-[#0f172a] focus:border-[#ff5522] focus:outline-none"
           >
-            <option value="merit">Merit &amp; NIRF Rank (Recommended)</option>
+            <option value="merit">Popularity &amp; Merit Rank</option>
+            <option value="nirf">NIRF Rank</option>
             <option value="lowest_fee">Lowest Fees (High ROI)</option>
             <option value="highest_avg">Highest Average Package</option>
             <option value="highest_pkg">Highest Package</option>
@@ -920,7 +1119,7 @@ export function CollegeDirectory({
                     </td>
                     <td className="whitespace-nowrap">
                       <div className="num-mono font-semibold text-[#0f172a]">
-                        {item.avgPkgLabel !== '—' ? `${item.avgPkgLabel} Avg` : '—'}
+                        {item.avgPkgLabel !== '—' ? `${item.avgPkgLabel} Avg` : item.cardPlacement || '—'}
                       </div>
                       {item.highPkgLabel !== '—' && (
                         <div className="num-mono text-xs font-semibold text-[#15803d]">{item.highPkgLabel} Highest</div>
@@ -935,11 +1134,24 @@ export function CollegeDirectory({
                       <div className="num-mono text-xs font-medium text-[#475569]">
                         {[c.nirfSummary, c.naacGrade ? `NAAC ${c.naacGrade}` : null].filter(Boolean).join(' · ') || '—'}
                       </div>
-                      <div className="mt-1.5 inline-flex items-center justify-end gap-1.5">
+                      <div className="mt-1.5 inline-flex flex-wrap items-center justify-end gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => toggleShortlist(c.slug)}
+                          aria-pressed={shortlistedSlugs.includes(c.slug)}
+                          className={`inline-flex h-7 items-center gap-1 rounded-lg px-2 text-[11px] font-semibold transition ${
+                            shortlistedSlugs.includes(c.slug)
+                              ? 'border border-[#ffcab8] bg-[#fff3ee] text-[#ff5522]'
+                              : 'border border-[#e2e8f0] bg-white text-[#475569] hover:bg-[#f1f5f9]'
+                          }`}
+                        >
+                          <BookmarkIcon className="h-3 w-3" filled={shortlistedSlugs.includes(c.slug)} />
+                          <span>{shortlistedSlugs.includes(c.slug) ? 'Saved' : 'Save'}</span>
+                        </button>
                         <button
                           type="button"
                           onClick={() => toggleCompare(c.slug)}
-                          className={`inline-flex h-7 items-center gap-1 rounded-lg px-2.5 text-[11px] font-semibold transition ${
+                          className={`inline-flex h-7 items-center gap-1 rounded-lg px-2 text-[11px] font-semibold transition ${
                             isCompared
                               ? 'bg-[#0f172a] text-white'
                               : 'border border-[#e2e8f0] bg-white text-[#0f172a] hover:bg-[#f1f5f9]'
@@ -948,9 +1160,20 @@ export function CollegeDirectory({
                           <ScaleIcon className="h-3 w-3" />
                           <span>{isCompared ? 'Added' : 'Compare'}</span>
                         </button>
+                        {c.officialWebsite && (
+                          <a
+                            href={c.officialWebsite}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`Visit official website of ${c.shortName}`}
+                            className="inline-flex h-7 items-center rounded-lg border border-[#e2e8f0] bg-white px-2 text-[11px] font-semibold text-[#475569] transition hover:border-[#ffcab8] hover:text-[#ff5522]"
+                          >
+                            {'Site ↗'}
+                          </a>
+                        )}
                         <Link
                           href={`/colleges/${c.slug}/`}
-                          className="inline-flex h-7 items-center gap-1 rounded-lg bg-[#ff5522] px-3 text-[11px] font-semibold text-white transition hover:bg-[#e04416]"
+                          className="inline-flex h-7 items-center gap-1 rounded-lg bg-[#ff5522] px-2.5 text-[11px] font-semibold text-white transition hover:bg-[#e04416]"
                         >
                           <span>View College</span>
                           <ArrowRightIcon className="h-3 w-3" />
@@ -973,8 +1196,8 @@ export function CollegeDirectory({
               const isSaved = shortlistedSlugs.includes(c.slug);
 
               return (
-                <article key={c.slug} className="card-editorial-hover flex h-full flex-col justify-between p-4">
-                  <div>
+                <article key={c.slug} className="card-editorial-hover flex h-full flex-col p-4">
+                  <div className="space-y-3 pb-3.5">
                     <div className="flex items-start justify-between gap-2.5">
                       <div className="flex min-w-0 items-start gap-3">
                         <div className="relative shrink-0">
@@ -1016,7 +1239,7 @@ export function CollegeDirectory({
                             )}
                           </div>
 
-                          <h3 className="line-clamp-2 min-h-[40px] text-[15px] font-semibold leading-snug tracking-[-0.1px] text-[#0f172a]">
+                          <h3 className="line-clamp-2 min-h-[2.75rem] text-[15px] font-semibold leading-snug tracking-[-0.1px] text-[#0f172a]">
                             <Link href={`/colleges/${c.slug}/`} className="hover:text-[#ff5522] hover:underline">
                               {c.name}
                             </Link>
@@ -1035,49 +1258,46 @@ export function CollegeDirectory({
                       )}
                     </div>
 
-                    <div className="mt-3 grid grid-cols-3 divide-x divide-[#e2e8f0] rounded-lg border border-[#f1f5f9] bg-[#f8fafc]">
-                      <div className="p-2.5 sm:px-3">
-                        <div className="text-[10px] font-semibold uppercase tracking-[0.3px] text-[#64748b]">Course &amp; Fee</div>
-                        <div className="num-mono mt-0.5 truncate text-xs font-semibold text-[#0f172a] sm:text-sm">{item.feeLabel}</div>
-                        <div className="truncate text-[11px] text-[#64748b]">{item.courseLabel}</div>
-                        {item.feeInr !== null && item.feeInr > 0 && (
-                          <Link
-                            href="/ossp-odisha-scholarship-portal/"
-                            className="mt-0.5 hidden text-[11px] font-semibold text-[#ff5522] hover:underline sm:inline-block"
-                          >
-                            OSSP / TFW Net Fee
-                          </Link>
-                        )}
-                      </div>
+                    <div className="divide-y divide-[#f1f5f9] rounded-lg border border-[#f1f5f9] bg-[#f8fafc] text-xs">
+                      {item.cardCourses && (
+                        <div className="flex items-center justify-between gap-4 px-3 py-2">
+                          <span className="shrink-0 whitespace-nowrap text-[11px] font-medium text-[#64748b]">Courses</span>
+                          <span className="whitespace-nowrap truncate text-right font-medium text-[#0f172a]">
+                            {item.cardCourses}
+                          </span>
+                        </div>
+                      )}
 
-                      <div className="p-2.5 sm:px-3">
-                        <div className="text-[10px] font-semibold uppercase tracking-[0.3px] text-[#64748b]">Placements</div>
-                        <div className="num-mono mt-0.5 truncate text-xs font-semibold text-[#0f172a] sm:text-sm">
-                          {item.avgPkgLabel !== '—' ? `${item.avgPkgLabel} Avg` : '—'}
+                      {item.cardFee && (
+                        <div className="flex items-center justify-between gap-4 px-3 py-2">
+                          <span className="shrink-0 whitespace-nowrap text-[11px] font-medium text-[#64748b]">Fees</span>
+                          <span className="num-mono whitespace-nowrap text-right font-semibold text-[#0f172a]">
+                            {item.cardFee}
+                          </span>
                         </div>
-                        <div className="num-mono truncate text-[11px] text-[#64748b]">
-                          {item.highPkgLabel !== '—' ? (
-                            <span className="font-medium text-[#15803d]">High {item.highPkgLabel}</span>
-                          ) : (
-                            'Verified profile'
-                          )}
-                          {item.placementPct !== null ? ` · ${item.placementPct}%` : ''}
-                        </div>
-                      </div>
+                      )}
 
-                      <div className="p-2.5 sm:px-3">
-                        <div className="text-[10px] font-semibold uppercase tracking-[0.3px] text-[#64748b]">Admissions</div>
-                        <div className="mt-0.5 truncate text-xs font-semibold text-[#0f172a]">
-                          {c.exams.slice(0, 2).join(', ') || 'Merit'}
+                      {item.cardPlacement && (
+                        <div className="flex items-center justify-between gap-4 px-3 py-2">
+                          <span className="shrink-0 whitespace-nowrap text-[11px] font-medium text-[#64748b]">Placements</span>
+                          <span className="num-mono whitespace-nowrap text-right font-medium text-[#15803d]">
+                            {item.cardPlacement}
+                          </span>
                         </div>
-                        <div className="truncate text-[11px] text-[#64748b]">
-                          {item.cutoffNote || 'Counseling / Merit'}
+                      )}
+
+                      {item.prioritizedExams.length > 0 && (
+                        <div className="flex items-center justify-between gap-4 px-3 py-2">
+                          <span className="shrink-0 whitespace-nowrap text-[11px] font-medium text-[#64748b]">Entrance</span>
+                          <span className="whitespace-nowrap truncate text-right font-medium text-[#0f172a]">
+                            {item.prioritizedExams.slice(0, 2).join(', ')}
+                          </span>
                         </div>
-                      </div>
+                      )}
                     </div>
                   </div>
 
-                  <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#f1f5f9] pt-3">
+                  <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-[#f1f5f9] pt-3">
                     <div className="flex flex-wrap items-center gap-1.5">
                       <button
                         type="button"
@@ -1114,6 +1334,18 @@ export function CollegeDirectory({
                       >
                         Quick Info
                       </button>
+
+                      {c.officialWebsite && (
+                        <a
+                          href={c.officialWebsite}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Visit official website of ${c.shortName}`}
+                          className="inline-flex h-8 items-center rounded-lg border border-[#e2e8f0] bg-white px-2.5 text-xs font-semibold text-[#475569] transition hover:border-[#ffcab8] hover:text-[#ff5522]"
+                        >
+                          {'Site ↗'}
+                        </a>
+                      )}
                     </div>
 
                     <Link

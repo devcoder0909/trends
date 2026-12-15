@@ -199,12 +199,17 @@ export default async function CollegeProfilePage({
     .slice(0, 3)
     .map((mc) => `${mc.course}: ${mc.totalFeesInr}`);
 
+  const officialDomain = college.officialWebsite
+    ? new URL(college.officialWebsite).hostname.replace(/^www\./, '')
+    : null;
+  const portalHint = college.officialWebsite || (officialDomain ? `https://${officialDomain}` : null);
+
   const faqs: FaqItem[] = [
     ...(feeFaqs.length > 0
       ? [
           {
             question: `What is the total fee at ${focusName} for ${academicSession}?`,
-            answer: `${feeFaqs.join('; ')}. Confirm semester charges and hostel fees on the official institutional portal.`,
+            answer: `${feeFaqs.join('; ')}. Confirm semester charges and hostel fees via ${portalHint ?? 'the official institutional portal'}.`,
           },
         ]
       : []),
@@ -220,17 +225,22 @@ export default async function CollegeProfilePage({
       question: `Which entrance exams does ${focusName} accept for ${academicSession}?`,
       answer: (() => {
         const channel = master?.admissionChannel ?? college.admission.admissionAuthority.value;
-        if (!channel || channel.toLowerCase() === exams.toLowerCase() || (exams.includes('(') && channel.includes('('))) {
+        const cleanChannel = channel ? channel.replace(/\s*\([^)]*\)/g, '').trim() : '';
+        if (
+          !cleanChannel ||
+          exams.toLowerCase().includes(cleanChannel.toLowerCase()) ||
+          cleanChannel.toLowerCase() === exams.toLowerCase()
+        ) {
           return `${college.name} admits students via ${exams}.`;
         }
-        return `${college.name} admits students via ${exams} (${channel}).`;
+        return `${college.name} admits students via ${exams} — counselling via ${cleanChannel}.`;
       })(),
     },
     ...(feeFaqs.length === 0 || (!ps?.average_package_lpa && !ps?.median_package_lpa)
       ? [
           {
             question: `Where do students apply for ${focusName} courses in Odisha?`,
-            answer: `Verify applications and official admission notices for ${courseRows.slice(0, 4).map((c) => c.title).join(', ')} through the official institutional portal and Odisha counseling authorities (OJEE / JoSAA / SAMS Odisha).`,
+            answer: `Verify applications and official admission notices for ${courseRows.slice(0, 4).map((c) => c.title).join(', ')} through ${portalHint ?? 'the official institutional portal'} and Odisha counseling authorities (OJEE / JoSAA / SAMS Odisha).`,
           },
         ]
       : []),
@@ -303,6 +313,59 @@ export default async function CollegeProfilePage({
       ? `${college.cityName}, ${college.district}`
       : `${college.cityName}, Odisha`;
 
+  const dedupedHighlights = college.highlights.filter((item, idx, arr) => {
+    const norm = item.toLowerCase().replace(/[.]+$/, '').trim();
+    const firstMatch = arr.findIndex((x) => x.toLowerCase().replace(/[.]+$/, '').trim() === norm);
+    if (firstMatch !== idx) return false;
+    return !arr.some(
+      (other, j) =>
+        j !== idx &&
+        other.length > item.length &&
+        other.toLowerCase().replace(/[.]+$/, '').trim().startsWith(norm),
+    );
+  });
+
+  const resolvedSources = college.sourceRecords.map((sr) => {
+    const href = sr.sourceType === 'official_college' && college.officialWebsite ? college.officialWebsite : sr.sourceUrl;
+    let hostLabel: string | null = null;
+    if (href) {
+      try {
+        hostLabel = new URL(href).hostname.replace(/^www\./, '');
+      } catch {
+        hostLabel = null;
+      }
+    }
+    return { ...sr, href, hostLabel };
+  });
+
+  const jumpSections = [
+    { href: '#overview', label: 'Overview' },
+    ...(courseRows.length > 0 ? [{ href: '#courses-fees', label: 'Courses & Fees' }] : []),
+    ...(hasPlacementSection ? [{ href: '#placements', label: 'Placements' }] : []),
+    { href: '#cutoffs', label: 'Cutoffs & Admissions' },
+    { href: '#sources', label: 'Approvals & Sources' },
+    { href: '#faqs', label: 'FAQs' },
+  ];
+
+  const renderLinkedAnswer = (text: string) => {
+    const parts = text.split(/(https?:\/\/[^\s)]+[^\s.,);])/g);
+    return parts.map((part, i) =>
+      /^https?:\/\//i.test(part) ? (
+        <a
+          key={`${part}-${i}`}
+          href={part}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-semibold text-[#ff5522] hover:underline"
+        >
+          {part.replace(/^https?:\/\/(www\.)?/i, '')}
+        </a>
+      ) : (
+        <span key={i}>{part}</span>
+      ),
+    );
+  };
+
   return (
     <CollegeShell
       college={college}
@@ -313,7 +376,22 @@ export default async function CollegeProfilePage({
     >
       <JsonLd schemas={schemas} />
 
-      <section aria-label="At a glance summary" className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <nav
+        aria-label="College page section jump navigation"
+        className="card-editorial sticky top-2 z-20 flex flex-nowrap items-center gap-1.5 overflow-x-auto bg-white/95 px-3 py-2 shadow-xs backdrop-blur-xs"
+      >
+        {jumpSections.map((sec) => (
+          <a
+            key={sec.href}
+            href={sec.href}
+            className="shrink-0 rounded-full border border-[#e2e8f0] bg-[#f8fafc] px-3 py-1 text-xs font-semibold text-[#1e293b] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#ff5522]"
+          >
+            {sec.label}
+          </a>
+        ))}
+      </nav>
+
+      <section id="overview" aria-label="At a glance summary" className="scroll-mt-20 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <div className="card-editorial p-4 sm:p-5">
           <div className="text-[11px] font-semibold uppercase tracking-[0.3px] text-[#64748b]">Location</div>
           <div className="mt-1.5 text-sm font-semibold text-[#0f172a]">{locationLabel}</div>
@@ -336,14 +414,14 @@ export default async function CollegeProfilePage({
         )}
       </section>
 
-      {college.highlights.length > 0 && (
+      {dedupedHighlights.length > 0 && (
         <section className="card-editorial p-5 sm:p-6">
           <h2 className="flex items-center gap-2 text-lg font-semibold tracking-[-0.2px] text-[#0f172a] sm:text-xl">
             <AwardIcon className="h-5 w-5 text-[#ff5522]" />
             <span>{focusName} Key Highlights ({currentYear})</span>
           </h2>
           <ul className="mt-3 space-y-2 text-sm leading-relaxed text-[#475569]">
-            {college.highlights.map((h) => (
+            {dedupedHighlights.map((h) => (
               <li key={h} className="flex items-start gap-2">
                 <CheckCircleIcon className="mt-1 h-4 w-4 shrink-0 text-[#15803d]" />
                 <span>{h}</span>
@@ -354,7 +432,7 @@ export default async function CollegeProfilePage({
       )}
 
       {courseRows.length > 0 && (
-        <section className="table-shell">
+        <section id="courses-fees" className="table-shell scroll-mt-20">
           <div className="border-b border-[#f1f5f9] px-5 py-3.5">
             <h2 className="flex items-center gap-2 text-lg font-semibold tracking-[-0.2px] text-[#0f172a] sm:text-xl">
               <GraduationCapIcon className="h-5 w-5 text-[#ff5522]" />
@@ -397,7 +475,7 @@ export default async function CollegeProfilePage({
       )}
 
       {hasPlacementSection && (
-        <section aria-label="Placement Highlights" className="card-editorial space-y-4 p-5 sm:p-6">
+        <section id="placements" aria-label="Placement Highlights" className="card-editorial scroll-mt-20 space-y-4 p-5 sm:p-6">
           <h2 className="flex items-center gap-2 text-lg font-semibold tracking-[-0.2px] text-[#0f172a] sm:text-xl">
             <BriefcaseIcon className="h-5 w-5 text-[#ff5522]" />
             <span>Placement Highlights ({currentYear})</span>
@@ -437,7 +515,7 @@ export default async function CollegeProfilePage({
         </section>
       )}
 
-      <section aria-label="Admissions and Entrance Details" className="card-editorial space-y-4 p-5 sm:p-6">
+      <section id="cutoffs" aria-label="Admissions and Entrance Details" className="card-editorial scroll-mt-20 space-y-4 p-5 sm:p-6">
         <h2 className="flex items-center gap-2 text-lg font-semibold tracking-[-0.2px] text-[#0f172a] sm:text-xl">
           <BuildingIcon className="h-5 w-5 text-[#ff5522]" />
           <span>Admission &amp; Entrance Process ({academicSession})</span>
@@ -472,7 +550,7 @@ export default async function CollegeProfilePage({
         </div>
       </section>
 
-      <section className="card-editorial p-5 sm:p-6">
+      <section id="sources" className="card-editorial scroll-mt-20 p-5 sm:p-6">
         <h2 className="flex items-center gap-2 text-lg font-semibold text-[#0f172a]">
           <ShieldCheckIcon className="h-5 w-5 text-[#15803d]" />
           <span>Rankings, Approvals &amp; Verification</span>
@@ -497,8 +575,27 @@ export default async function CollegeProfilePage({
           </div>
         )}
         <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#64748b]">
-          <span>
-            Sources: {college.sourceRecords.map((s) => `${s.sourceName} (${s.verifiedAt})`).join(' · ')}
+          <span className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
+            <span>Sources:</span>
+            {resolvedSources.map((s, idx) => (
+              <span key={`${s.sourceName}-${idx}`} className="inline-flex items-center gap-1">
+                {s.href ? (
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-medium text-[#ff5522] hover:underline"
+                  >
+                    {s.sourceName}
+                    {s.hostLabel ? ` (${s.hostLabel})` : ''}
+                  </a>
+                ) : (
+                  <span>{s.sourceName}</span>
+                )}
+                <span className="num-mono text-[#94a3b8]">[{s.verifiedAt}]</span>
+                {idx < resolvedSources.length - 1 && <span>·</span>}
+              </span>
+            ))}
           </span>
           <span className="num-mono">
             Last Verified: {college.lastVerified} · Reviewed by <strong className="text-[#0f172a]">{SITE_NAME} Editorial Desk</strong> (
@@ -530,13 +627,13 @@ export default async function CollegeProfilePage({
         </section>
       )}
 
-      <section aria-label="Frequently Asked Questions" className="space-y-3">
+      <section id="faqs" aria-label="Frequently Asked Questions" className="scroll-mt-20 space-y-3">
         <h2 className="text-xl font-semibold tracking-[-0.2px] text-[#0f172a]">{focusName} FAQs ({currentYear})</h2>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           {faqs.map((faq) => (
             <div key={faq.question} className="card-editorial p-5">
               <h3 className="text-sm font-semibold text-[#0f172a]">{faq.question}</h3>
-              <p className="mt-2 text-xs leading-relaxed text-[#475569]">{faq.answer}</p>
+              <p className="mt-2 text-xs leading-relaxed text-[#475569]">{renderLinkedAnswer(faq.answer)}</p>
             </div>
           ))}
         </div>

@@ -30,6 +30,7 @@ import { smartTitle } from '@/lib/seo/seo-core';
 import { JsonLd } from '@/components/JsonLd';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { CollegeDirectory } from '@/components/CollegeDirectory';
+import { CollapsibleSeoIntro } from '@/components/CollapsibleSeoIntro';
 import { CbsePageView } from '@/components/CbsePageView';
 import { ChseBseView } from '@/components/ChseBseView';
 import { ScholarshipPortalView } from '@/components/ScholarshipPortalView';
@@ -350,6 +351,7 @@ export default async function HubDirectoryPage({
             initialFilters={getPresetForSlug(page.slug, rankingConfig.lockCity)}
             initialH1={page.h1}
             initialSubtitle={page.description}
+            initialExtendedSeoText={silo.overviewSummary}
             breadcrumbs={breadcrumbs.map((b) => ({ name: b.name, href: new URL(b.url).pathname }))}
             lockCity={rankingConfig.lockCity}
             currentYear={currentYear}
@@ -409,8 +411,8 @@ export default async function HubDirectoryPage({
         <>
           <Breadcrumbs items={breadcrumbs} />
 
-          <section className="card-editorial p-6 sm:p-8">
-            <div className="mb-3 flex flex-wrap gap-2 text-xs font-medium">
+          <section className="card-editorial p-4 sm:p-6">
+            <div className="mb-2.5 flex flex-wrap gap-2 text-xs font-medium">
               <span className="rounded-full border border-[#ffcab8] bg-[#fff3ee] px-2.5 py-1 text-[#ff5522]">
                 {page.badgeLabel}
               </span>
@@ -425,10 +427,10 @@ export default async function HubDirectoryPage({
               </span>
             </div>
 
-            <h1 className="text-2xl font-semibold tracking-[-0.6px] text-[#0f172a] sm:text-3xl">
+            <h1 className="text-xl font-semibold tracking-[-0.4px] text-[#0f172a] sm:text-[28px] sm:leading-[1.2]">
               {page.h1}
             </h1>
-            <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-[#475569] sm:text-base">{page.description}</p>
+            <CollapsibleSeoIntro leadText={page.description} extendedText={silo.overviewSummary} />
 
             {page.defaultExams.length > 0 && (
               <div className="mt-4 flex flex-wrap items-center gap-1.5 text-xs">

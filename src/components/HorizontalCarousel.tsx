@@ -1,0 +1,116 @@
+'use client';
+
+import React, { useRef } from 'react';
+import Link from 'next/link';
+import { ArrowRightIcon, ChevronLeftIcon, ChevronRightIcon } from './Icons';
+
+export type IconTone = 'brand' | 'green' | 'sky' | 'slate';
+
+const TONE_CLASSES: Record<IconTone, string> = {
+  brand: 'border-[#ffcab8] bg-[#fff3ee] text-[#ff5522]',
+  green: 'border-[#bbf7d0] bg-[#f0fdf4] text-[#15803d]',
+  sky: 'border-[#bae6fd] bg-[#f0f9ff] text-[#0369a1]',
+  slate: 'border-[#e2e8f0] bg-[#f8fafc] text-[#475569]',
+};
+
+interface HorizontalCarouselProps {
+  title: React.ReactNode;
+  subtitle?: string;
+  icon?: React.ReactNode;
+  iconTone?: IconTone;
+  ariaLabel: string;
+  actionHref?: string;
+  actionLabel?: string;
+  scrollStep?: number;
+  embedded?: boolean;
+  children: React.ReactNode;
+}
+
+export function HorizontalCarousel({
+  title,
+  subtitle,
+  icon,
+  iconTone = 'brand',
+  ariaLabel,
+  actionHref,
+  actionLabel,
+  scrollStep = 320,
+  embedded = false,
+  children,
+}: HorizontalCarouselProps) {
+  const trackRef = useRef<HTMLDivElement>(null);
+
+  const scrollByAmount = (delta: number) => {
+    trackRef.current?.scrollBy({ left: delta, behavior: 'smooth' });
+  };
+
+  return (
+    <section
+      aria-label={ariaLabel}
+      className={embedded ? 'space-y-2.5' : 'space-y-3'}
+    >
+      <div className="flex items-center justify-between gap-3">
+        <div className="flex min-w-0 items-center gap-2.5">
+          {icon && (
+            <span
+              className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border ${TONE_CLASSES[iconTone]}`}
+            >
+              {icon}
+            </span>
+          )}
+          <div className="min-w-0">
+            <h2
+              className={
+                embedded
+                  ? 'truncate text-sm font-semibold text-[#0f172a] sm:text-base'
+                  : 'truncate text-base font-semibold tracking-[-0.2px] text-[#0f172a] sm:text-lg'
+              }
+            >
+              {title}
+            </h2>
+            {subtitle && (
+              <p className="truncate text-xs text-[#64748b]">{subtitle}</p>
+            )}
+          </div>
+        </div>
+
+        <div className="flex shrink-0 items-center gap-2">
+          {actionHref && actionLabel && (
+            <Link
+              href={actionHref}
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[#ff5522] hover:underline sm:text-[13px]"
+            >
+              <span>{actionLabel}</span>
+              <ArrowRightIcon className="h-3.5 w-3.5" />
+            </Link>
+          )}
+          <div className="hidden items-center gap-1 sm:flex">
+            <button
+              type="button"
+              onClick={() => scrollByAmount(-scrollStep)}
+              aria-label={`Scroll ${ariaLabel} left`}
+              className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-[#e2e8f0] bg-white text-[#475569] transition hover:border-[#ffcab8] hover:text-[#ff5522]"
+            >
+              <ChevronLeftIcon className="h-3.5 w-3.5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollByAmount(scrollStep)}
+              aria-label={`Scroll ${ariaLabel} right`}
+              className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-[#e2e8f0] bg-white text-[#475569] transition hover:border-[#ffcab8] hover:text-[#ff5522]"
+            >
+              <ChevronRightIcon className="h-3.5 w-3.5" />
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div
+        ref={trackRef}
+        className="flex flex-nowrap items-stretch gap-3 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
+        {children}
+      </div>
+    </section>
+  );
+}

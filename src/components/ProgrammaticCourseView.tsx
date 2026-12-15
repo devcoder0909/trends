@@ -121,6 +121,7 @@ export function ProgrammaticCourseView({
         initialFilters={preset}
         initialH1={data.h1}
         initialSubtitle={data.introParagraph}
+        initialExtendedSeoText={data.courseMeta?.overview}
         breadcrumbs={breadcrumbs.map((b) => ({ name: b.name, href: new URL(b.url).pathname }))}
         lockCity={data.cityName ?? undefined}
         currentYear={currentYear}

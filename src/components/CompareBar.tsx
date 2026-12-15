@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { useDirectory } from './DirectoryProvider';
 import { CollegeLogo } from './CollegeLogo';
-import { BookmarkIcon, ScaleIcon, XIcon } from './Icons';
+import { ArrowRightIcon, BookmarkIcon, ScaleIcon, XIcon } from './Icons';
 
 export function CompareBar() {
   const {
@@ -34,7 +34,9 @@ export function CompareBar() {
 
   return (
     <>
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#e2e8f0] bg-white text-[#0f172a] shadow-[0_4px_12px_rgba(15,23,42,0.08)]">
+      {/* Reserve bottom space safely above fixed tray when Compare / Saved bar is active */}
+      <div aria-hidden="true" className="h-28 sm:h-20" />
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#e2e8f0] bg-white pb-[env(safe-area-inset-bottom)] text-[#0f172a] shadow-[0_4px_12px_rgba(15,23,42,0.08)]">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-center gap-3 text-sm">
             {shortlistItems.length > 0 && (
@@ -87,10 +89,18 @@ export function CompareBar() {
                 type="button"
                 onClick={() => setCompareDrawerOpen(true)}
                 disabled={compareItems.length < 2}
-                className="rounded-lg bg-[#ff5522] px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-[#e04416] disabled:cursor-not-allowed disabled:bg-[#94a3b8]"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#ff5522] px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-[#e04416] disabled:cursor-not-allowed disabled:bg-[#94a3b8]"
               >
-                {compareItems.length < 2 ? 'Select 1 more to compare' : 'Compare Side-by-Side'}
+                <span>{compareItems.length < 2 ? 'Select 1 more to compare' : 'Compare Now'}</span>
+                {compareItems.length >= 2 && <ArrowRightIcon className="h-3.5 w-3.5" />}
               </button>
+              <Link
+                href="/compare/"
+                className="inline-flex items-center gap-1 rounded-lg border border-[#e2e8f0] bg-white px-3 py-1.5 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:text-[#ff5522]"
+              >
+                <span>Compare Hub</span>
+                <ArrowRightIcon className="h-3 w-3" />
+              </Link>
             </div>
           )}
         </div>
@@ -184,7 +194,11 @@ export function CompareBar() {
                   <tr>
                     <td className="p-3.5 font-semibold text-[#475569]">City &amp; District</td>
                     {compareItems.map((c) => (
-                      <td key={c.slug} className="p-3.5 text-[#0f172a]">{c.cityName}, {c.district}</td>
+                      <td key={c.slug} className="p-3.5 text-[#0f172a]">
+                        {c.district && c.district.toLowerCase() !== c.cityName.toLowerCase()
+                          ? `${c.cityName}, ${c.district}`
+                          : `${c.cityName}, Odisha`}
+                      </td>
                     ))}
                   </tr>
                   <tr>

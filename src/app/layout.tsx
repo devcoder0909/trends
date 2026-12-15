@@ -35,10 +35,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           Skip to content
         </a>
 
-        <SiteHeader colleges={compactColleges} siteName={SITE_NAME} />
-
         <DirectoryProvider colleges={compactColleges}>
-          <main id="main-content" className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 pb-24 sm:px-6 lg:px-8">
+          <SiteHeader colleges={compactColleges} siteName={SITE_NAME} />
+          <main id="main-content" className="mx-auto w-full max-w-7xl flex-1 px-4 py-5 pb-12 sm:px-6 lg:px-8">
             {children}
           </main>
           <CompareBar />

@@ -26,7 +26,7 @@
     {
       "universityName": "Government Degree College (NAAC A)",
       "affiliationType": "State Government College",
-      "sourceUrl": "https://rajdhanicollege.org",
+      "sourceUrl": "https://rajdhanicollege.org.in",
       "sourceOrganization": "Rajdhani College",
       "sourceType": "official_college",
       "verifiedAt": "2026-12-14",
@@ -37,7 +37,7 @@
     {
       "body": "UGC / Statutory Regulatory Body",
       "status": "Government Degree College (NAAC A)",
-      "sourceUrl": "https://rajdhanicollege.org",
+      "sourceUrl": "https://rajdhanicollege.org.in",
       "sourceOrganization": "Rajdhani College",
       "sourceType": "official_college",
       "verifiedAt": "2026-12-14",
@@ -50,7 +50,7 @@
       "gradeOrStatus": "Grade A",
       "cycleOrScope": "Institutional Accreditation",
       "validUntil": null,
-      "sourceUrl": "https://rajdhanicollege.org",
+      "sourceUrl": "https://rajdhanicollege.org.in",
       "sourceOrganization": "Rajdhani College",
       "sourceType": "official_college",
       "verifiedAt": "2026-12-14",
@@ -87,7 +87,7 @@
       },
       "eligibility": {
         "value": "Admission as per Rajdhani College and statutory entrance guidelines (SAMS Odisha (+3)).",
-        "sourceUrl": "https://rajdhanicollege.org",
+        "sourceUrl": "https://rajdhanicollege.org.in",
         "sourceOrganization": "Rajdhani College",
         "sourceType": "official_college",
         "verifiedAt": "2026-12-14",
@@ -137,7 +137,7 @@
       },
       "eligibility": {
         "value": "Admission as per Rajdhani College and statutory entrance guidelines (SAMS Odisha (+3)).",
-        "sourceUrl": "https://rajdhanicollege.org",
+        "sourceUrl": "https://rajdhanicollege.org.in",
         "sourceOrganization": "Rajdhani College",
         "sourceType": "official_college",
         "verifiedAt": "2026-12-14",
@@ -187,7 +187,7 @@
       },
       "eligibility": {
         "value": "Admission as per Rajdhani College and statutory entrance guidelines (SAMS Odisha (+3)).",
-        "sourceUrl": "https://rajdhanicollege.org",
+        "sourceUrl": "https://rajdhanicollege.org.in",
         "sourceOrganization": "Rajdhani College",
         "sourceType": "official_college",
         "verifiedAt": "2026-12-14",
@@ -484,7 +484,7 @@
   "admission": {
     "admissionAuthority": {
       "value": "SAMS Odisha (+3)",
-      "sourceUrl": "https://rajdhanicollege.org",
+      "sourceUrl": "https://rajdhanicollege.org.in",
       "sourceOrganization": "Rajdhani College",
       "sourceType": "official_college",
       "verifiedAt": "2026-12-14",
@@ -514,14 +514,14 @@
     },
     "selectionProcess": {
       "value": "Merit and entrance counseling via SAMS Odisha (+3).",
-      "sourceUrl": "https://rajdhanicollege.org",
+      "sourceUrl": "https://rajdhanicollege.org.in",
       "sourceOrganization": "Rajdhani College",
       "sourceType": "official_college",
       "verifiedAt": "2026-12-14",
       "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
-    "officialAdmissionUrl": "https://rajdhanicollege.org"
+    "officialAdmissionUrl": "https://rajdhanicollege.org.in"
   },
   "fees": {
     "currency": "INR",
@@ -543,7 +543,7 @@
       "academicYear": null,
       "verificationStatus": "unverified"
     },
-    "feeNotes": "Check rajdhanicollege.org for current 2026-27 tuition, hostel, and scholarship circulars."
+    "feeNotes": "Check rajdhanicollege.org.in for current 2026-27 tuition, hostel, and scholarship circulars."
   },
   "placements": {
     "medianSalaryInr": {
@@ -582,7 +582,7 @@
       "sourceName": "Rajdhani College Official Website",
       "sourceOrganization": "Rajdhani College, Bhubaneswar",
       "sourceType": "official_college",
-      "sourceUrl": "https://rajdhanicollege.org",
+      "sourceUrl": "https://rajdhanicollege.org.in",
       "verifiedAt": "2026-12-14",
       "academicYear": "2026-27",
       "fieldsCovered": [

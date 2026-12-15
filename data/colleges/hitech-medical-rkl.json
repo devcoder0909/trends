@@ -27,7 +27,7 @@
     {
       "universityName": "Private Medical College",
       "affiliationType": "Private Unaided College",
-      "sourceUrl": "https://hi-techmedicalrourkela.org",
+      "sourceUrl": "https://hi-techmedicalrkl.org",
       "sourceOrganization": "Hi-Tech Medical Rourkela",
       "sourceType": "official_college",
       "verifiedAt": "2026-12-14",
@@ -38,7 +38,7 @@
     {
       "body": "National Medical Commission (NMC)",
       "status": "Private Medical College",
-      "sourceUrl": "https://hi-techmedicalrourkela.org",
+      "sourceUrl": "https://hi-techmedicalrkl.org",
       "sourceOrganization": "Hi-Tech Medical Rourkela",
       "sourceType": "official_college",
       "verifiedAt": "2026-12-14",
@@ -62,7 +62,7 @@
       "mode": "Full-time",
       "intake": {
         "value": 100,
-        "sourceUrl": "https://hi-techmedicalrourkela.org",
+        "sourceUrl": "https://hi-techmedicalrkl.org",
         "sourceOrganization": "Hi-Tech Medical Rourkela",
         "sourceType": "official_college",
         "verifiedAt": "2026-12-14",
@@ -71,7 +71,7 @@
       },
       "eligibility": {
         "value": "Admission as per Hi-Tech Medical Rourkela and statutory entrance guidelines (NEET UG (OJEE State)).",
-        "sourceUrl": "https://hi-techmedicalrourkela.org",
+        "sourceUrl": "https://hi-techmedicalrkl.org",
         "sourceOrganization": "Hi-Tech Medical Rourkela",
         "sourceType": "official_college",
         "verifiedAt": "2026-12-14",
@@ -165,7 +165,7 @@
   "admission": {
     "admissionAuthority": {
       "value": "NEET UG (OJEE State)",
-      "sourceUrl": "https://hi-techmedicalrourkela.org",
+      "sourceUrl": "https://hi-techmedicalrkl.org",
       "sourceOrganization": "Hi-Tech Medical Rourkela",
       "sourceType": "official_college",
       "verifiedAt": "2026-12-14",
@@ -195,14 +195,14 @@
     },
     "selectionProcess": {
       "value": "OJEE / DMET Odisha Private MBBS Counselling",
-      "sourceUrl": "https://hi-techmedicalrourkela.org",
+      "sourceUrl": "https://hi-techmedicalrkl.org",
       "sourceOrganization": "Hi-Tech Medical Rourkela",
       "sourceType": "official_college",
       "verifiedAt": "2026-12-14",
       "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
-    "officialAdmissionUrl": "https://hi-techmedicalrourkela.org"
+    "officialAdmissionUrl": "https://hi-techmedicalrkl.org"
   },
   "fees": {
     "currency": "INR",
@@ -224,7 +224,7 @@
       "academicYear": null,
       "verificationStatus": "unverified"
     },
-    "feeNotes": "MBBS: INR 34.16 - 42.7 Lakh. Confirm current session charges on hi-techmedicalrourkela.org."
+    "feeNotes": "MBBS: INR 34.16 - 42.7 Lakh. Confirm current session charges on hi-techmedicalrkl.org."
   },
   "placements": {
     "medianSalaryInr": {
@@ -263,7 +263,7 @@
       "sourceName": "Hi-Tech Medical Rourkela Official Website",
       "sourceOrganization": "Hi-Tech Medical College and Hospital, Rourkela",
       "sourceType": "official_college",
-      "sourceUrl": "https://hi-techmedicalrourkela.org",
+      "sourceUrl": "https://hi-techmedicalrkl.org",
       "verifiedAt": "2026-12-14",
       "academicYear": "2026-27",
       "fieldsCovered": [

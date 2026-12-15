@@ -27,7 +27,7 @@
     {
       "universityName": "State Govt Medical College",
       "affiliationType": "State Government College",
-      "sourceUrl": "https://bbmch.nic.in",
+      "sourceUrl": "https://bbmchbalangir.odisha.gov.in",
       "sourceOrganization": "Bhima Bhoi Medical Balangir",
       "sourceType": "official_college",
       "verifiedAt": "2026-12-14",
@@ -38,7 +38,7 @@
     {
       "body": "National Medical Commission (NMC)",
       "status": "State Govt Medical College",
-      "sourceUrl": "https://bbmch.nic.in",
+      "sourceUrl": "https://bbmchbalangir.odisha.gov.in",
       "sourceOrganization": "Bhima Bhoi Medical Balangir",
       "sourceType": "official_college",
       "verifiedAt": "2026-12-14",
@@ -62,7 +62,7 @@
       "mode": "Full-time",
       "intake": {
         "value": 100,
-        "sourceUrl": "https://bbmch.nic.in",
+        "sourceUrl": "https://bbmchbalangir.odisha.gov.in",
         "sourceOrganization": "Bhima Bhoi Medical Balangir",
         "sourceType": "official_college",
         "verifiedAt": "2026-12-14",
@@ -71,7 +71,7 @@
       },
       "eligibility": {
         "value": "Admission as per Bhima Bhoi Medical Balangir and statutory entrance guidelines (NEET UG (OJEE / MCC)).",
-        "sourceUrl": "https://bbmch.nic.in",
+        "sourceUrl": "https://bbmchbalangir.odisha.gov.in",
         "sourceOrganization": "Bhima Bhoi Medical Balangir",
         "sourceType": "official_college",
         "verifiedAt": "2026-12-14",
@@ -164,7 +164,7 @@
   "admission": {
     "admissionAuthority": {
       "value": "NEET UG (OJEE / MCC)",
-      "sourceUrl": "https://bbmch.nic.in",
+      "sourceUrl": "https://bbmchbalangir.odisha.gov.in",
       "sourceOrganization": "Bhima Bhoi Medical Balangir",
       "sourceType": "official_college",
       "verifiedAt": "2026-12-14",
@@ -193,14 +193,14 @@
     },
     "selectionProcess": {
       "value": "NEET UG (85% State Quota & 15% AIQ)",
-      "sourceUrl": "https://bbmch.nic.in",
+      "sourceUrl": "https://bbmchbalangir.odisha.gov.in",
       "sourceOrganization": "Bhima Bhoi Medical Balangir",
       "sourceType": "official_college",
       "verifiedAt": "2026-12-14",
       "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
-    "officialAdmissionUrl": "https://bbmch.nic.in"
+    "officialAdmissionUrl": "https://bbmchbalangir.odisha.gov.in"
   },
   "fees": {
     "currency": "INR",
@@ -222,7 +222,7 @@
       "academicYear": null,
       "verificationStatus": "unverified"
     },
-    "feeNotes": "MBBS: INR 1.91 Lakh total. Confirm current session charges on bbmch.nic.in."
+    "feeNotes": "MBBS: INR 1.91 Lakh total. Confirm current session charges on bbmchbalangir.odisha.gov.in."
   },
   "placements": {
     "medianSalaryInr": {
@@ -261,7 +261,7 @@
       "sourceName": "Bhima Bhoi Medical Balangir Official Website",
       "sourceOrganization": "Bhima Bhoi Medical College and Hospital, Balangir",
       "sourceType": "official_college",
-      "sourceUrl": "https://bbmch.nic.in",
+      "sourceUrl": "https://bbmchbalangir.odisha.gov.in",
       "verifiedAt": "2026-12-14",
       "academicYear": "2026-27",
       "fieldsCovered": [

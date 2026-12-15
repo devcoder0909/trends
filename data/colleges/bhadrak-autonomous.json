@@ -26,7 +26,7 @@
     {
       "universityName": "Government Autonomous College (NAAC A)",
       "affiliationType": "Autonomous Government College",
-      "sourceUrl": "https://bhadrakcollege.nic.in",
+      "sourceUrl": "https://bhadrakcollege.ac.in",
       "sourceOrganization": "Bhadrak Autonomous College",
       "sourceType": "official_college",
       "verifiedAt": "2026-12-14",
@@ -37,7 +37,7 @@
     {
       "body": "UGC / Statutory Regulatory Body",
       "status": "Government Autonomous College (NAAC A)",
-      "sourceUrl": "https://bhadrakcollege.nic.in",
+      "sourceUrl": "https://bhadrakcollege.ac.in",
       "sourceOrganization": "Bhadrak Autonomous College",
       "sourceType": "official_college",
       "verifiedAt": "2026-12-14",
@@ -50,7 +50,7 @@
       "gradeOrStatus": "Grade A",
       "cycleOrScope": "Institutional Accreditation",
       "validUntil": null,
-      "sourceUrl": "https://bhadrakcollege.nic.in",
+      "sourceUrl": "https://bhadrakcollege.ac.in",
       "sourceOrganization": "Bhadrak Autonomous College",
       "sourceType": "official_college",
       "verifiedAt": "2026-12-14",
@@ -89,7 +89,7 @@
       },
       "eligibility": {
         "value": "Admission as per Bhadrak Autonomous College and statutory entrance guidelines (SAMS Odisha (+3), OJEE (MCA)).",
-        "sourceUrl": "https://bhadrakcollege.nic.in",
+        "sourceUrl": "https://bhadrakcollege.ac.in",
         "sourceOrganization": "Bhadrak Autonomous College",
         "sourceType": "official_college",
         "verifiedAt": "2026-12-14",
@@ -140,7 +140,7 @@
       },
       "eligibility": {
         "value": "Admission as per Bhadrak Autonomous College and statutory entrance guidelines (SAMS Odisha (+3), OJEE (MCA)).",
-        "sourceUrl": "https://bhadrakcollege.nic.in",
+        "sourceUrl": "https://bhadrakcollege.ac.in",
         "sourceOrganization": "Bhadrak Autonomous College",
         "sourceType": "official_college",
         "verifiedAt": "2026-12-14",
@@ -191,7 +191,7 @@
       },
       "eligibility": {
         "value": "Admission as per Bhadrak Autonomous College and statutory entrance guidelines (SAMS Odisha (+3), OJEE (MCA)).",
-        "sourceUrl": "https://bhadrakcollege.nic.in",
+        "sourceUrl": "https://bhadrakcollege.ac.in",
         "sourceOrganization": "Bhadrak Autonomous College",
         "sourceType": "official_college",
         "verifiedAt": "2026-12-14",
@@ -242,7 +242,7 @@
       },
       "eligibility": {
         "value": "Admission as per Bhadrak Autonomous College and statutory entrance guidelines (SAMS Odisha (+3), OJEE (MCA)).",
-        "sourceUrl": "https://bhadrakcollege.nic.in",
+        "sourceUrl": "https://bhadrakcollege.ac.in",
         "sourceOrganization": "Bhadrak Autonomous College",
         "sourceType": "official_college",
         "verifiedAt": "2026-12-14",
@@ -294,7 +294,7 @@
       },
       "eligibility": {
         "value": "Admission as per Bhadrak Autonomous College and statutory entrance guidelines (SAMS Odisha (+3), OJEE (MCA)).",
-        "sourceUrl": "https://bhadrakcollege.nic.in",
+        "sourceUrl": "https://bhadrakcollege.ac.in",
         "sourceOrganization": "Bhadrak Autonomous College",
         "sourceType": "official_college",
         "verifiedAt": "2026-12-14",
@@ -493,7 +493,7 @@
   "admission": {
     "admissionAuthority": {
       "value": "SAMS Odisha (+3), OJEE (MCA)",
-      "sourceUrl": "https://bhadrakcollege.nic.in",
+      "sourceUrl": "https://bhadrakcollege.ac.in",
       "sourceOrganization": "Bhadrak Autonomous College",
       "sourceType": "official_college",
       "verifiedAt": "2026-12-14",
@@ -524,14 +524,14 @@
     },
     "selectionProcess": {
       "value": "Merit and entrance counseling via SAMS Odisha (+3), OJEE (MCA).",
-      "sourceUrl": "https://bhadrakcollege.nic.in",
+      "sourceUrl": "https://bhadrakcollege.ac.in",
       "sourceOrganization": "Bhadrak Autonomous College",
       "sourceType": "official_college",
       "verifiedAt": "2026-12-14",
       "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
-    "officialAdmissionUrl": "https://bhadrakcollege.nic.in"
+    "officialAdmissionUrl": "https://bhadrakcollege.ac.in"
   },
   "fees": {
     "currency": "INR",
@@ -553,7 +553,7 @@
       "academicYear": null,
       "verificationStatus": "unverified"
     },
-    "feeNotes": "Check bhadrakcollege.nic.in for current 2026-27 tuition, hostel, and scholarship circulars."
+    "feeNotes": "Check bhadrakcollege.ac.in for current 2026-27 tuition, hostel, and scholarship circulars."
   },
   "placements": {
     "medianSalaryInr": {
@@ -592,7 +592,7 @@
       "sourceName": "Bhadrak Autonomous College Official Website",
       "sourceOrganization": "Bhadrak Autonomous College",
       "sourceType": "official_college",
-      "sourceUrl": "https://bhadrakcollege.nic.in",
+      "sourceUrl": "https://bhadrakcollege.ac.in",
       "verifiedAt": "2026-12-14",
       "academicYear": "2026-27",
       "fieldsCovered": [

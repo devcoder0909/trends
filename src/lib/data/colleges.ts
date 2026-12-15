@@ -2,6 +2,12 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import type { CollegeRecord } from './types';
 import { evaluateCollegeEligibility } from '../validation/indexing-gate';
+import {
+  compactCourseTag,
+  formatConciseFee,
+  formatConcisePlacement,
+  type CourseFeeEntry,
+} from './formatters';
 
 const DATA_ROOT = path.resolve(process.cwd(), 'data');
 
@@ -233,30 +239,23 @@ export function extractCollegeDisplayStats(
   const feeMatch = text.match(/(?:fees?|tuition)[^.;]*(?:INR|₹)\s*[\d.,]+[^\s.;]*(?:\s*-\s*(?:INR|₹)?\s*[\d.,]+\w*)?[^.;]*/i);
   const placementMatch = text.match(/(?:average|median)\s+(?:MBA\s+|BCA\s+)?package[^.;]*(?:INR|₹)\s*[\d.,]+\s*LPA/i);
 
-  const masterFees = (masterEntry?.offeredCourses || [])
-    .filter((oc) => oc.totalFeesInr)
-    .slice(0, 2)
-    .map((oc) => `${oc.course}: ${oc.totalFeesInr}`)
-    .join(' · ');
+  const firstMasterFeeEntry = (masterEntry?.offeredCourses || []).find(
+    (oc) => formatConciseFee(oc.totalFeesInr, oc.course) !== null,
+  );
+  const masterFees = firstMasterFeeEntry
+    ? formatConciseFee(firstMasterFeeEntry.totalFeesInr, firstMasterFeeEntry.course)
+    : null;
 
-  let masterPlacement: string | null = null;
-  if (masterEntry?.placementsSummary) {
-    const ps = masterEntry.placementsSummary;
-    const parts = [
-      ps.average_package_lpa ? `Avg ${ps.average_package_lpa}` : null,
-      ps.median_package_lpa ? `Median ${ps.median_package_lpa}` : null,
-      ps.highest_package_lpa ? `Highest ${ps.highest_package_lpa}` : null,
-      ps.internship_stipend ? `Stipend ${ps.internship_stipend}` : null,
-    ].filter(Boolean);
-    if (parts.length > 0) masterPlacement = parts.join(' · ');
-  }
+  const masterPlacement = masterEntry?.placementsSummary
+    ? formatConcisePlacement(masterEntry.placementsSummary)
+    : null;
 
   return {
     nirfSummary,
     naacGrade: naac,
     seatSummary: masterEntry?.seatIntakeSnapshot || (seatMatch ? seatMatch[1].trim() : null),
-    feeSummary: masterFees || (feeMatch ? feeMatch[0].trim() : null),
-    placementSummary: masterPlacement || (placementMatch ? placementMatch[0].trim() : null),
+    feeSummary: masterFees || (feeMatch ? formatConciseFee(feeMatch[0].trim()) : null),
+    placementSummary: masterPlacement || (placementMatch ? formatConcisePlacement(placementMatch[0].trim()) : null),
   };
 }
 
@@ -276,6 +275,29 @@ export async function getCompactColleges() {
         ...(master?.offeredCourses || []).map((oc) => oc.course),
       ]),
     );
+    const courseFees: CourseFeeEntry[] = [];
+    for (const oc of master?.offeredCourses || []) {
+      const formatted = formatConciseFee(oc.totalFeesInr, oc.course);
+      if (formatted) {
+        courseFees.push({ course: compactCourseTag(oc.course), fee: formatted });
+      }
+    }
+    if (courseFees.length === 0) {
+      for (const cr of c.courses) {
+        const val = cr.totalFeeInr.value && cr.totalFeeInr.value > 0
+          ? `₹${cr.totalFeeInr.value.toLocaleString('en-IN')}`
+          : cr.annualFeeInr.value && cr.annualFeeInr.value > 0
+            ? `₹${cr.annualFeeInr.value.toLocaleString('en-IN')}/yr`
+            : cr.totalFeeInr.notes || null;
+        const formatted = formatConciseFee(val, cr.degree || cr.courseName);
+        if (formatted) {
+          courseFees.push({ course: compactCourseTag(cr.degree || cr.courseName), fee: formatted });
+        }
+      }
+    }
+    const cleanCourses = Array.from(
+      new Set(c.courses.map((cr) => compactCourseTag(cr.degree))),
+    );
     return {
       slug: c.slug,
       name: c.name,
@@ -287,11 +309,12 @@ export async function getCompactColleges() {
       institutionType: c.institutionType,
       naacGrade: stats.naacGrade,
       nirfSummary: stats.nirfSummary,
-      feeSummary: stats.feeSummary,
+      feeSummary: courseFees[0]?.fee ?? stats.feeSummary,
+      courseFees,
       seatSummary: stats.seatSummary,
       placementSummary: stats.placementSummary,
       exams: c.admission.acceptedExams.value ?? [],
-      courses: c.courses.map((cr) => cr.degree),
+      courses: cleanCourses,
       courseTitles,
       streams: c.categorySlugs,
       officialWebsite: c.officialWebsite,
