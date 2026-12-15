@@ -54,14 +54,14 @@ export function CompareBar() {
                 {compareItems.map((c) => (
                   <span
                     key={c.slug}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-[#99f6e4] bg-[#f0fdfa] px-3 py-1 text-xs font-semibold text-[#0f766e]"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#ffcab8] bg-[#fff3ee] px-3 py-1 text-xs font-semibold text-[#ff5522]"
                   >
                     {c.shortName}
                     <button
                       type="button"
                       onClick={() => toggleCompare(c.slug)}
                       aria-label={`Remove ${c.shortName} from compare`}
-                      className="text-[#0f766e] hover:text-[#0f172a]"
+                      className="text-[#ff5522] hover:text-[#0f172a]"
                     >
                       &times;
                     </button>
@@ -84,7 +84,7 @@ export function CompareBar() {
                 type="button"
                 onClick={() => setCompareDrawerOpen(true)}
                 disabled={compareItems.length < 2}
-                className="rounded-lg bg-[#0f766e] px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-[#115e59] disabled:cursor-not-allowed disabled:bg-[#94a3b8]"
+                className="rounded-lg bg-[#ff5522] px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-[#e04416] disabled:cursor-not-allowed disabled:bg-[#94a3b8]"
               >
                 {compareItems.length < 2 ? 'Select 1 more to compare' : 'Compare Side-by-Side'}
               </button>
@@ -113,7 +113,7 @@ export function CompareBar() {
                     key={c.slug}
                     className="inline-flex items-center gap-2 rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-1.5 text-xs"
                   >
-                    <Link href={`/colleges/${c.slug}/`} className="font-semibold text-[#0f766e] hover:underline">
+                    <Link href={`/colleges/${c.slug}/`} className="font-semibold text-[#ff5522] hover:underline">
                       {c.shortName} ({c.cityName})
                     </Link>
                     <button
@@ -161,7 +161,7 @@ export function CompareBar() {
                         <Link
                           href={`/colleges/${c.slug}/`}
                           onClick={() => setCompareDrawerOpen(false)}
-                          className="inline-flex items-center gap-2 text-[#0f766e] hover:underline"
+                          className="inline-flex items-center gap-2 text-[#ff5522] hover:underline"
                         >
                           <CollegeLogo
                             name={c.name}
@@ -192,7 +192,7 @@ export function CompareBar() {
                   <tr>
                     <td className="p-3.5 font-semibold text-[#475569]">NIRF Rank</td>
                     {compareItems.map((c) => (
-                      <td key={c.slug} className="num-mono p-3.5 text-[#0f766e]">{c.nirfSummary ?? 'Not listed'}</td>
+                      <td key={c.slug} className="num-mono p-3.5 text-[#ff5522]">{c.nirfSummary ?? 'Not listed'}</td>
                     ))}
                   </tr>
                   <tr>
@@ -234,7 +234,7 @@ export function CompareBar() {
                             href={c.officialWebsite}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-[#0f766e] hover:underline"
+                            className="text-[#ff5522] hover:underline"
                           >
                             {new URL(c.officialWebsite).hostname}
                           </a>

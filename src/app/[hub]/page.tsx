@@ -294,7 +294,7 @@ export default async function HubDirectoryPage({
 
           <section className="card-editorial p-6 sm:p-8">
             <div className="mb-3 flex flex-wrap gap-2 text-xs font-medium">
-              <span className="rounded-full border border-[#99f6e4] bg-[#f0fdfa] px-2.5 py-1 text-[#0f766e]">
+              <span className="rounded-full border border-[#ffcab8] bg-[#fff3ee] px-2.5 py-1 text-[#ff5522]">
                 {page.badgeLabel}
               </span>
               <span className="num-mono rounded-full bg-[#f0fdf4] px-2.5 py-1 text-[#15803d]">
@@ -350,7 +350,7 @@ export default async function HubDirectoryPage({
                             href={value.trim()}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="break-all text-[#0f766e] hover:underline"
+                            className="break-all text-[#ff5522] hover:underline"
                           >
                             {value.trim()}
                           </a>
@@ -392,7 +392,7 @@ export default async function HubDirectoryPage({
                         </td>
                       )}
                       <td className="p-3.5 font-semibold text-[#0f172a]">
-                        <Link href={`/colleges/${c.slug}/`} className="text-[#0f766e] hover:underline">
+                        <Link href={`/colleges/${c.slug}/`} className="text-[#ff5522] hover:underline">
                           {c.shortName}
                         </Link>
                       </td>
@@ -410,7 +410,7 @@ export default async function HubDirectoryPage({
                             href={c.officialWebsite}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-[#0f766e] hover:underline"
+                            className="text-[#ff5522] hover:underline"
                           >
                             {new URL(c.officialWebsite).hostname}
                           </a>
@@ -462,7 +462,7 @@ export default async function HubDirectoryPage({
               <Link
                 key={cmp.slug}
                 href={cmp.fullSlug}
-                className="card-editorial-hover flex items-center justify-between px-5 py-3.5 text-sm font-medium text-[#0f766e]"
+                className="card-editorial-hover flex items-center justify-between px-5 py-3.5 text-sm font-medium text-[#ff5522]"
               >
                 <span>{cmp.primaryKeyword.replace(/\b\w/g, (ch) => ch.toUpperCase())}</span>
                 <span>&rarr;</span>
@@ -494,7 +494,7 @@ export default async function HubDirectoryPage({
               <Link
                 key={rp.slug}
                 href={`/${rp.slug}/`}
-                className="card-editorial-hover flex items-center justify-between px-4 py-3.5 text-sm font-medium text-[#0f766e]"
+                className="card-editorial-hover flex items-center justify-between px-4 py-3.5 text-sm font-medium text-[#ff5522]"
               >
                 <span>{rp.label}</span>
                 <span>&rarr;</span>

@@ -101,7 +101,7 @@ export default async function CbseBoardHubPage() {
 
       <section className="card-editorial p-6 sm:p-8">
         <div className="mb-3 flex flex-wrap gap-2 text-xs font-medium">
-          <span className="rounded-full border border-[#99f6e4] bg-[#f0fdfa] px-2.5 py-1 text-[#0f766e]">
+          <span className="rounded-full border border-[#ffcab8] bg-[#fff3ee] px-2.5 py-1 text-[#ff5522]">
             Dedicated CBSE Hub
           </span>
           <span className="num-mono rounded-full bg-[#f1f5f9] px-3 py-1 text-[#0f172a]">
@@ -116,7 +116,7 @@ export default async function CbseBoardHubPage() {
         <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-[#475569] sm:text-base">{description}</p>
 
         <div className="mt-4 flex flex-wrap gap-2">
-          <a href="#cbse-comparison" className="rounded-full bg-[#f1f5f9] px-3.5 py-1.5 text-xs font-medium text-[#0f766e] hover:bg-[#e2e8f0]">
+          <a href="#cbse-comparison" className="rounded-full bg-[#f1f5f9] px-3.5 py-1.5 text-xs font-medium text-[#ff5522] hover:bg-[#e2e8f0]">
             Class 10 vs 12 Rules
           </a>
           <a href="#cbse-pillars" className="rounded-full bg-[#f1f5f9] px-3.5 py-1.5 text-xs font-medium text-[#0f172a] hover:bg-[#e2e8f0]">
@@ -185,11 +185,11 @@ export default async function CbseBoardHubPage() {
               className="card-editorial-hover flex flex-col justify-between p-5"
             >
               <div>
-                <div className="text-[11px] font-medium uppercase tracking-wide text-[#0f766e]">{cp.classLevel}</div>
+                <div className="text-[11px] font-medium uppercase tracking-wide text-[#ff5522]">{cp.classLevel}</div>
                 <div className="mt-1.5 text-sm font-semibold text-[#0f172a]">{cp.label}</div>
                 <p className="mt-1.5 text-xs text-[#475569] line-clamp-2">{cp.description}</p>
               </div>
-              <div className="mt-3 text-xs font-medium text-[#0f766e]">Open CBSE Guide &rarr;</div>
+              <div className="mt-3 text-xs font-medium text-[#ff5522]">Open CBSE Guide &rarr;</div>
             </Link>
           ))}
         </div>
@@ -204,7 +204,7 @@ export default async function CbseBoardHubPage() {
             <Link
               key={sub.slug}
               href={`/${sub.slug}/`}
-              className="card-editorial-hover p-4 text-sm font-semibold text-[#0f172a] hover:text-[#0f766e]"
+              className="card-editorial-hover p-4 text-sm font-semibold text-[#0f172a] hover:text-[#ff5522]"
             >
               <div>{sub.label}</div>
               <div className="num-mono mt-1 text-xs font-normal text-[#475569]">Code: {sub.subjectCodes.join(', ')}</div>
@@ -222,7 +222,7 @@ export default async function CbseBoardHubPage() {
             <Link
               key={sub.slug}
               href={`/${sub.slug}/`}
-              className="card-editorial-hover p-4 text-sm font-semibold text-[#0f172a] hover:text-[#0f766e]"
+              className="card-editorial-hover p-4 text-sm font-semibold text-[#0f172a] hover:text-[#ff5522]"
             >
               <div>{sub.label}</div>
               <div className="num-mono mt-1 text-xs font-normal text-[#475569]">Code: {sub.subjectCodes.join(', ')}</div>
@@ -247,7 +247,7 @@ export default async function CbseBoardHubPage() {
                 <div className="mt-1.5 text-sm font-semibold text-[#0f172a]">{fp.label}</div>
                 <p className="mt-1.5 text-xs text-[#475569] line-clamp-2">{fp.description}</p>
               </div>
-              <div className="mt-3 text-xs font-medium text-[#0f766e]">Explore Guide &rarr;</div>
+              <div className="mt-3 text-xs font-medium text-[#ff5522]">Explore Guide &rarr;</div>
             </Link>
           ))}
         </div>
@@ -265,7 +265,7 @@ export default async function CbseBoardHubPage() {
         </div>
         <div className="pt-2 text-xs text-[#475569]">
           Comparing CBSE against Odisha State Board norms?{' '}
-          <Link href="/boards/" className="font-medium text-[#0f766e] hover:underline">
+          <Link href="/boards/" className="font-medium text-[#ff5522] hover:underline">
             View Side-by-Side Board Comparison Matrix &rarr;
           </Link>
         </div>

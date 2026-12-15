@@ -30,7 +30,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <body className="flex min-h-screen flex-col bg-[#f8fafc] text-[#0f172a]">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-[#0f766e] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-[#ff5522] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
         >
           Skip to content
         </a>
@@ -55,34 +55,34 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 </p>
               </div>
               <div className="flex flex-wrap gap-4 text-xs font-medium text-[#475569]">
-                <Link href="/about/" className="hover:text-[#0f766e]">About</Link>
-                <Link href="/editorial-policy-and-data-sources/" className="hover:text-[#0f766e]">Editorial Policy</Link>
-                <Link href="/contact/" className="hover:text-[#0f766e]">Contact</Link>
-                <Link href="/privacy-policy/" className="hover:text-[#0f766e]">Privacy</Link>
-                <Link href="/disclaimer/" className="hover:text-[#0f766e]">Disclaimer</Link>
-                <Link href="/sitemap.xml" className="hover:text-[#0f766e]">Sitemap</Link>
+                <Link href="/about/" className="hover:text-[#ff5522]">About</Link>
+                <Link href="/editorial-policy-and-data-sources/" className="hover:text-[#ff5522]">Editorial Policy</Link>
+                <Link href="/contact/" className="hover:text-[#ff5522]">Contact</Link>
+                <Link href="/privacy-policy/" className="hover:text-[#ff5522]">Privacy</Link>
+                <Link href="/disclaimer/" className="hover:text-[#ff5522]">Disclaimer</Link>
+                <Link href="/sitemap.xml" className="hover:text-[#ff5522]">Sitemap</Link>
               </div>
             </div>
 
             <div className="grid grid-cols-2 gap-3 border-t border-[#e2e8f0] pt-5 text-xs text-[#475569] sm:grid-cols-3 md:grid-cols-6">
-              <Link href="/colleges-bhubaneswar/" className="hover:text-[#0f766e]">Bhubaneswar Colleges</Link>
-              <Link href="/colleges-cuttack/" className="hover:text-[#0f766e]">Cuttack Colleges</Link>
-              <Link href="/colleges-rourkela/" className="hover:text-[#0f766e]">Rourkela Colleges</Link>
-              <Link href="/colleges-sambalpur/" className="hover:text-[#0f766e]">Sambalpur Colleges</Link>
-              <Link href="/colleges-berhampur/" className="hover:text-[#0f766e]">Berhampur Colleges</Link>
-              <Link href="/autonomous-colleges-odisha/" className="hover:text-[#0f766e]">Autonomous Colleges</Link>
-              <Link href="/btech-colleges-odisha/" className="hover:text-[#0f766e]">BTech Colleges</Link>
-              <Link href="/bca-colleges-odisha/" className="hover:text-[#0f766e]">BCA Colleges</Link>
-              <Link href="/bsc-colleges-odisha/" className="hover:text-[#0f766e]">BSc Colleges</Link>
-              <Link href="/private-colleges-odisha/" className="hover:text-[#0f766e]">Private Colleges</Link>
-              <Link href="/cbse-board/" className="hover:text-[#0f766e]">CBSE Board Hub</Link>
-              <Link href="/chse-board/" className="hover:text-[#0f766e]">CHSE Board Hub</Link>
-              <Link href="/ossp-odisha-scholarship-portal/" className="hover:text-[#0f766e]">OSSP Scholarship Portal</Link>
-              <Link href="/national-scholarship-portal/" className="hover:text-[#0f766e]">National Scholarship Portal (NSP)</Link>
-              <Link href="/chse-odisha-plus-2/" className="hover:text-[#0f766e]">CHSE Odisha +2</Link>
-              <Link href="/bse-odisha-10th/" className="hover:text-[#0f766e]">BSE Odisha 10th</Link>
-              <Link href="/cbse-class-10/" className="hover:text-[#0f766e]">CBSE Class 10</Link>
-              <Link href="/cbse-class-12/" className="hover:text-[#0f766e]">CBSE Class 12</Link>
+              <Link href="/colleges-bhubaneswar/" className="hover:text-[#ff5522]">Bhubaneswar Colleges</Link>
+              <Link href="/colleges-cuttack/" className="hover:text-[#ff5522]">Cuttack Colleges</Link>
+              <Link href="/colleges-rourkela/" className="hover:text-[#ff5522]">Rourkela Colleges</Link>
+              <Link href="/colleges-sambalpur/" className="hover:text-[#ff5522]">Sambalpur Colleges</Link>
+              <Link href="/colleges-berhampur/" className="hover:text-[#ff5522]">Berhampur Colleges</Link>
+              <Link href="/autonomous-colleges-odisha/" className="hover:text-[#ff5522]">Autonomous Colleges</Link>
+              <Link href="/btech-colleges-odisha/" className="hover:text-[#ff5522]">BTech Colleges</Link>
+              <Link href="/bca-colleges-odisha/" className="hover:text-[#ff5522]">BCA Colleges</Link>
+              <Link href="/bsc-colleges-odisha/" className="hover:text-[#ff5522]">BSc Colleges</Link>
+              <Link href="/private-colleges-odisha/" className="hover:text-[#ff5522]">Private Colleges</Link>
+              <Link href="/cbse-board/" className="hover:text-[#ff5522]">CBSE Board Hub</Link>
+              <Link href="/chse-board/" className="hover:text-[#ff5522]">CHSE Board Hub</Link>
+              <Link href="/ossp-odisha-scholarship-portal/" className="hover:text-[#ff5522]">OSSP Scholarship Portal</Link>
+              <Link href="/national-scholarship-portal/" className="hover:text-[#ff5522]">National Scholarship Portal (NSP)</Link>
+              <Link href="/chse-odisha-plus-2/" className="hover:text-[#ff5522]">CHSE Odisha +2</Link>
+              <Link href="/bse-odisha-10th/" className="hover:text-[#ff5522]">BSE Odisha 10th</Link>
+              <Link href="/cbse-class-10/" className="hover:text-[#ff5522]">CBSE Class 10</Link>
+              <Link href="/cbse-class-12/" className="hover:text-[#ff5522]">CBSE Class 12</Link>
             </div>
           </div>
         </footer>

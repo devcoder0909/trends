@@ -184,7 +184,7 @@ export default async function ChseBoardHubPage() {
                 <div className="mt-1.5 text-sm font-semibold text-[#0f172a]">{bp.label}</div>
                 <p className="mt-1.5 text-xs text-[#475569] line-clamp-2">{bp.description}</p>
               </div>
-              <div className="mt-3 text-xs font-medium text-[#0f766e]">Open CHSE Guide &rarr;</div>
+              <div className="mt-3 text-xs font-medium text-[#ff5522]">Open CHSE Guide &rarr;</div>
             </Link>
           ))}
         </div>
@@ -195,13 +195,13 @@ export default async function ChseBoardHubPage() {
           Odisha College Admissions &amp; OSSP Scholarships After 10th / +2 (<span className="num-mono">{currentYear}</span>)
         </h2>
         <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <Link href="/sams-odisha-plus-2-admission/" className="card-editorial-hover p-4 text-sm font-semibold text-[#0f766e]">
+          <Link href="/sams-odisha-plus-2-admission/" className="card-editorial-hover p-4 text-sm font-semibold text-[#ff5522]">
             SAMS +2 Admission &rarr;
           </Link>
-          <Link href="/sams-odisha-plus-3-admission/" className="card-editorial-hover p-4 text-sm font-semibold text-[#0f766e]">
+          <Link href="/sams-odisha-plus-3-admission/" className="card-editorial-hover p-4 text-sm font-semibold text-[#ff5522]">
             SAMS +3 Degree Merit &rarr;
           </Link>
-          <Link href="/ojee-counselling-odisha/" className="card-editorial-hover p-4 text-sm font-semibold text-[#0f766e]">
+          <Link href="/ojee-counselling-odisha/" className="card-editorial-hover p-4 text-sm font-semibold text-[#ff5522]">
             OJEE Counselling Guide &rarr;
           </Link>
           <Link href="/ossp-odisha-scholarship-portal/" className="card-editorial-hover p-4 text-sm font-semibold text-[#15803d]">
@@ -222,7 +222,7 @@ export default async function ChseBoardHubPage() {
         </div>
         <div className="pt-2 text-xs text-[#475569]">
           Comparing CHSE +2 &amp; BSE 10th with national board norms?{' '}
-          <Link href="/boards/" className="font-medium text-[#0f766e] hover:underline">
+          <Link href="/boards/" className="font-medium text-[#ff5522] hover:underline">
             View Side-by-Side Board Comparison Matrix &rarr;
           </Link>
         </div>

@@ -146,7 +146,7 @@ function OjeePredictorTool({ colleges }: { colleges: CompactCollege[] }) {
             href="https://ojee.nic.in"
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-full bg-[#f1f5f9] px-3.5 py-1.5 text-xs font-medium text-[#0f766e] hover:bg-[#e2e8f0]"
+            className="rounded-full bg-[#f1f5f9] px-3.5 py-1.5 text-xs font-medium text-[#ff5522] hover:bg-[#e2e8f0]"
           >
             Official Portal: ojee.nic.in &rarr;
           </a>
@@ -161,7 +161,7 @@ function OjeePredictorTool({ colleges }: { colleges: CompactCollege[] }) {
               id="ojee-track"
               value={track}
               onChange={(e) => setTrack(e.target.value as OjeeTrack)}
-              className="w-full rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-sm text-[#0f172a] focus:border-[#0f766e] focus:bg-white focus:outline-none"
+              className="w-full rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-sm text-[#0f172a] focus:border-[#ff5522] focus:bg-white focus:outline-none"
             >
               {OJEE_TRACKS.map((t) => (
                 <option key={t} value={t}>
@@ -186,7 +186,7 @@ function OjeePredictorTool({ colleges }: { colleges: CompactCollege[] }) {
                 if (v === '' || /^\d+$/.test(v)) setRankInput(v);
               }}
               placeholder="e.g. 25000"
-              className="num-mono w-full rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-sm text-[#0f172a] focus:border-[#0f766e] focus:bg-white focus:outline-none"
+              className="num-mono w-full rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-sm text-[#0f172a] focus:border-[#ff5522] focus:bg-white focus:outline-none"
             />
           </div>
 
@@ -198,7 +198,7 @@ function OjeePredictorTool({ colleges }: { colleges: CompactCollege[] }) {
               id="ojee-cat"
               value={category}
               onChange={(e) => setCategory(e.target.value as OjeeCategory)}
-              className="w-full rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-sm text-[#0f172a] focus:border-[#0f766e] focus:bg-white focus:outline-none"
+              className="w-full rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-sm text-[#0f172a] focus:border-[#ff5522] focus:bg-white focus:outline-none"
             >
               {OJEE_CATEGORIES.map((cat) => (
                 <option key={cat} value={cat}>
@@ -216,7 +216,7 @@ function OjeePredictorTool({ colleges }: { colleges: CompactCollege[] }) {
               id="ojee-own"
               value={ownership}
               onChange={(e) => setOwnership(e.target.value as OwnershipFilter)}
-              className="w-full rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-sm text-[#0f172a] focus:border-[#0f766e] focus:bg-white focus:outline-none"
+              className="w-full rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-sm text-[#0f172a] focus:border-[#ff5522] focus:bg-white focus:outline-none"
             >
               <option value="All">All (Govt &amp; Private)</option>
               <option value="Government">Government / Public</option>
@@ -232,7 +232,7 @@ function OjeePredictorTool({ colleges }: { colleges: CompactCollege[] }) {
               id="ojee-city"
               value={activeCity}
               onChange={(e) => setCity(e.target.value)}
-              className="w-full rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-sm text-[#0f172a] focus:border-[#0f766e] focus:bg-white focus:outline-none"
+              className="w-full rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-sm text-[#0f172a] focus:border-[#ff5522] focus:bg-white focus:outline-none"
             >
               <option value="All">All Cities ({cities.length})</option>
               {cities.map((ct) => (
@@ -281,7 +281,7 @@ function OjeePredictorTool({ colleges }: { colleges: CompactCollege[] }) {
                 href="https://ojee.nic.in"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-medium text-[#0f766e] hover:underline"
+                className="font-medium text-[#ff5522] hover:underline"
               >
                 ojee.nic.in
               </a>{' '}
@@ -290,7 +290,7 @@ function OjeePredictorTool({ colleges }: { colleges: CompactCollege[] }) {
                 href="https://josaa.admissions.nic.in"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-medium text-[#0f766e] hover:underline"
+                className="font-medium text-[#ff5522] hover:underline"
               >
                 josaa.admissions.nic.in
               </a>{' '}
@@ -304,7 +304,7 @@ function OjeePredictorTool({ colleges }: { colleges: CompactCollege[] }) {
             Showing <strong className="num-mono text-[#0f172a]">{filtered.length}</strong> verified Odisha colleges
             for <strong className="text-[#0f172a]">{track}</strong> (<span className="num-mono">{govtCount}</span> Govt/Public, <span className="num-mono">{pvtCount}</span> Private)
           </span>
-          <div className="flex flex-wrap gap-3 font-medium text-[#0f766e]">
+          <div className="flex flex-wrap gap-3 font-medium text-[#ff5522]">
             <Link href="/ojee-counselling-odisha/" className="hover:underline">
               OJEE Counselling Guide &rarr;
             </Link>
@@ -391,7 +391,7 @@ function NeetOdishaCheckerTool({ colleges }: { colleges: CompactCollege[] }) {
             </Link>
             <Link
               href="/odisha-neet-ug-counselling/"
-              className="rounded-full bg-[#f1f5f9] px-3.5 py-1.5 text-[#0f766e] hover:bg-[#e2e8f0]"
+              className="rounded-full bg-[#f1f5f9] px-3.5 py-1.5 text-[#ff5522] hover:bg-[#e2e8f0]"
             >
               NEET UG Counselling &rarr;
             </Link>
@@ -425,7 +425,7 @@ function NeetOdishaCheckerTool({ colleges }: { colleges: CompactCollege[] }) {
               id="neet-quota"
               value={quota}
               onChange={(e) => setQuota(e.target.value as NeetQuota)}
-              className="w-full rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-sm text-[#0f172a] focus:border-[#0f766e] focus:bg-white focus:outline-none"
+              className="w-full rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-sm text-[#0f172a] focus:border-[#ff5522] focus:bg-white focus:outline-none"
             >
               {NEET_QUOTAS.map((q) => (
                 <option key={q} value={q}>
@@ -443,7 +443,7 @@ function NeetOdishaCheckerTool({ colleges }: { colleges: CompactCollege[] }) {
               id="neet-cat"
               value={category}
               onChange={(e) => setCategory(e.target.value as NeetCategory)}
-              className="w-full rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-sm text-[#0f172a] focus:border-[#0f766e] focus:bg-white focus:outline-none"
+              className="w-full rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-sm text-[#0f172a] focus:border-[#ff5522] focus:bg-white focus:outline-none"
             >
               {NEET_CATEGORIES.map((c) => (
                 <option key={c} value={c}>
@@ -475,7 +475,7 @@ function NeetOdishaCheckerTool({ colleges }: { colleges: CompactCollege[] }) {
                 }
               }}
               placeholder="e.g. 580"
-              className="num-mono w-full rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-sm text-[#0f172a] focus:border-[#0f766e] focus:bg-white focus:outline-none"
+              className="num-mono w-full rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-sm text-[#0f172a] focus:border-[#ff5522] focus:bg-white focus:outline-none"
             />
           </div>
         </div>
@@ -490,7 +490,7 @@ function NeetOdishaCheckerTool({ colleges }: { colleges: CompactCollege[] }) {
             Showing <strong className="num-mono text-[#0f172a]">{filtered.length}</strong> verified Odisha medical
             institutions for <strong className="text-[#0f172a]">{quota}</strong>
           </span>
-          <div className="flex flex-wrap gap-3 font-medium text-[#0f766e]">
+          <div className="flex flex-wrap gap-3 font-medium text-[#ff5522]">
             <a href="https://ojee.nic.in" target="_blank" rel="noopener noreferrer" className="hover:underline">
               OJEE Medical Counselling &rarr;
             </a>
@@ -583,7 +583,7 @@ function SamsPlus3CheckerTool({ colleges }: { colleges: CompactCollege[] }) {
     if (pct >= 70) {
       return {
         tier: 'Strong Mid-to-Upper Tier (70% - 84.9%)',
-        tone: 'border-[#e2e8f0] bg-[#f8fafc] text-[#0f766e]',
+        tone: 'border-[#e2e8f0] bg-[#f8fafc] text-[#ff5522]',
         note: `With ${pct}% (${category}), list a balanced CAF preference order across autonomous colleges and district government degree colleges, and actively use Slide / Float across Round 1 and Round 2 on SAMS Odisha.`,
       };
     }
@@ -619,7 +619,7 @@ function SamsPlus3CheckerTool({ colleges }: { colleges: CompactCollege[] }) {
           <div className="flex flex-wrap gap-2 text-xs font-medium">
             <Link
               href="/sams-odisha-plus-3-admission/"
-              className="rounded-full bg-[#f1f5f9] px-3.5 py-1.5 text-[#0f766e] hover:bg-[#e2e8f0]"
+              className="rounded-full bg-[#f1f5f9] px-3.5 py-1.5 text-[#ff5522] hover:bg-[#e2e8f0]"
             >
               SAMS +3 Admission Guide &rarr;
             </Link>
@@ -643,7 +643,7 @@ function SamsPlus3CheckerTool({ colleges }: { colleges: CompactCollege[] }) {
               id="sams-stream"
               value={stream}
               onChange={(e) => setStream(e.target.value as SamsStream)}
-              className="w-full rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-sm text-[#0f172a] focus:border-[#0f766e] focus:bg-white focus:outline-none"
+              className="w-full rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-sm text-[#0f172a] focus:border-[#ff5522] focus:bg-white focus:outline-none"
             >
               {SAMS_STREAMS.map((st) => (
                 <option key={st} value={st}>
@@ -677,7 +677,7 @@ function SamsPlus3CheckerTool({ colleges }: { colleges: CompactCollege[] }) {
                 }
               }}
               placeholder="e.g. 78"
-              className="num-mono w-full rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-sm text-[#0f172a] focus:border-[#0f766e] focus:bg-white focus:outline-none"
+              className="num-mono w-full rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-sm text-[#0f172a] focus:border-[#ff5522] focus:bg-white focus:outline-none"
             />
           </div>
 
@@ -689,7 +689,7 @@ function SamsPlus3CheckerTool({ colleges }: { colleges: CompactCollege[] }) {
               id="sams-cat"
               value={category}
               onChange={(e) => setCategory(e.target.value as SamsCategory)}
-              className="w-full rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-sm text-[#0f172a] focus:border-[#0f766e] focus:bg-white focus:outline-none"
+              className="w-full rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-sm text-[#0f172a] focus:border-[#ff5522] focus:bg-white focus:outline-none"
             >
               {SAMS_CATEGORIES.map((cat) => (
                 <option key={cat} value={cat}>
@@ -707,7 +707,7 @@ function SamsPlus3CheckerTool({ colleges }: { colleges: CompactCollege[] }) {
               id="sams-city"
               value={activeCity}
               onChange={(e) => setCity(e.target.value)}
-              className="w-full rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-sm text-[#0f172a] focus:border-[#0f766e] focus:bg-white focus:outline-none"
+              className="w-full rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-sm text-[#0f172a] focus:border-[#ff5522] focus:bg-white focus:outline-none"
             >
               <option value="All">All Cities ({cities.length})</option>
               {cities.map((ct) => (
@@ -730,7 +730,7 @@ function SamsPlus3CheckerTool({ colleges }: { colleges: CompactCollege[] }) {
               href="https://degree.samsodisha.gov.in"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#0f766e] hover:underline"
+              className="text-[#ff5522] hover:underline"
             >
               degree.samsodisha.gov.in
             </a>
@@ -743,7 +743,7 @@ function SamsPlus3CheckerTool({ colleges }: { colleges: CompactCollege[] }) {
             Showing <strong className="num-mono text-[#0f172a]">{filtered.length}</strong> verified SAMS Odisha
             universities &amp; degree colleges for <strong className="text-[#0f172a]">{stream}</strong>
           </span>
-          <Link href="/autonomous-colleges-odisha/" className="font-medium text-[#0f766e] hover:underline">
+          <Link href="/autonomous-colleges-odisha/" className="font-medium text-[#ff5522] hover:underline">
             Explore Autonomous Colleges &rarr;
           </Link>
         </div>
@@ -862,7 +862,7 @@ function FeeScholarshipRoiTool({ colleges }: { colleges: CompactCollege[] }) {
               href="https://scholarship.odisha.gov.in"
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-full bg-[#f1f5f9] px-3.5 py-1.5 text-[#0f766e] hover:bg-[#e2e8f0]"
+              className="rounded-full bg-[#f1f5f9] px-3.5 py-1.5 text-[#ff5522] hover:bg-[#e2e8f0]"
             >
               scholarship.odisha.gov.in &rarr;
             </a>
@@ -878,7 +878,7 @@ function FeeScholarshipRoiTool({ colleges }: { colleges: CompactCollege[] }) {
               id="roi-course"
               value={course}
               onChange={(e) => setCourse(e.target.value as RoiCourse)}
-              className="w-full rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-sm text-[#0f172a] focus:border-[#0f766e] focus:bg-white focus:outline-none"
+              className="w-full rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-sm text-[#0f172a] focus:border-[#ff5522] focus:bg-white focus:outline-none"
             >
               {ROI_COURSES.map((cr) => (
                 <option key={cr} value={cr}>
@@ -896,7 +896,7 @@ function FeeScholarshipRoiTool({ colleges }: { colleges: CompactCollege[] }) {
               id="roi-own"
               value={ownership}
               onChange={(e) => handleOwnershipChange(e.target.value as RoiOwnership)}
-              className="w-full rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-sm text-[#0f172a] focus:border-[#0f766e] focus:bg-white focus:outline-none"
+              className="w-full rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-sm text-[#0f172a] focus:border-[#ff5522] focus:bg-white focus:outline-none"
             >
               <option value="Government">Government</option>
               <option value="Private">Private</option>
@@ -919,7 +919,7 @@ function FeeScholarshipRoiTool({ colleges }: { colleges: CompactCollege[] }) {
                 if (v === '' || /^\d+$/.test(v)) setAnnualTuitionInput(v);
               }}
               placeholder="e.g. 60000"
-              className="num-mono w-full rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-sm text-[#0f172a] focus:border-[#0f766e] focus:bg-white focus:outline-none"
+              className="num-mono w-full rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-sm text-[#0f172a] focus:border-[#ff5522] focus:bg-white focus:outline-none"
             />
           </div>
 
@@ -931,7 +931,7 @@ function FeeScholarshipRoiTool({ colleges }: { colleges: CompactCollege[] }) {
               id="roi-schol"
               value={scholarshipTier}
               onChange={(e) => setScholarshipTier(e.target.value as ScholarshipTier)}
-              className="w-full rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-sm text-[#0f172a] focus:border-[#0f766e] focus:bg-white focus:outline-none"
+              className="w-full rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-sm text-[#0f172a] focus:border-[#ff5522] focus:bg-white focus:outline-none"
             >
               {SCHOLARSHIP_TIERS.map((tier) => (
                 <option key={tier} value={tier}>
@@ -948,7 +948,7 @@ function FeeScholarshipRoiTool({ colleges }: { colleges: CompactCollege[] }) {
               type="checkbox"
               checked={tfwEnabled}
               onChange={(e) => setTfwEnabled(e.target.checked)}
-              className="h-4 w-4 rounded accent-[#0f766e]"
+              className="h-4 w-4 rounded accent-[#ff5522]"
             />
             <span>Apply TFW 5% Supernumerary Seat (100% Tuition Waiver Scenario)</span>
           </label>
@@ -988,7 +988,7 @@ function FeeScholarshipRoiTool({ colleges }: { colleges: CompactCollege[] }) {
 
           <div className="rounded-xl border border-[#f1f5f9] bg-[#f8fafc] p-4">
             <p className="text-[11px] font-medium uppercase tracking-wide text-[#475569]">Net Estimated Tuition Cost</p>
-            <p className="num-mono mt-1.5 text-2xl font-medium text-[#0f766e]">
+            <p className="num-mono mt-1.5 text-2xl font-medium text-[#ff5522]">
               {formatInr(calculations.netEstimatedTuition)}
             </p>
             <p className="num-mono mt-1 text-xs text-[#475569]">
@@ -1009,7 +1009,7 @@ function FeeScholarshipRoiTool({ colleges }: { colleges: CompactCollege[] }) {
               href="https://scholarship.odisha.gov.in"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium text-[#0f766e] hover:underline"
+              className="font-medium text-[#ff5522] hover:underline"
             >
               scholarship.odisha.gov.in
             </a>
@@ -1022,7 +1022,7 @@ function FeeScholarshipRoiTool({ colleges }: { colleges: CompactCollege[] }) {
             Showing <strong className="num-mono text-[#0f172a]">{matchingColleges.length}</strong> verified{' '}
             {ownership} Odisha colleges offering <strong className="text-[#0f172a]">{course}</strong>
           </span>
-          <Link href="/btech-colleges-odisha-low-fees/" className="font-medium text-[#0f766e] hover:underline">
+          <Link href="/btech-colleges-odisha-low-fees/" className="font-medium text-[#ff5522] hover:underline">
             Low-Fee BTech Colleges in Odisha &rarr;
           </Link>
         </div>

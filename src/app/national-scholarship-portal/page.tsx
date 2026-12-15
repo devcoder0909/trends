@@ -123,7 +123,7 @@ export default async function NationalScholarshipPortalPage() {
 
       <section className="card-editorial p-6 sm:p-8">
         <div className="mb-3 flex flex-wrap gap-2 text-xs font-medium">
-          <span className="rounded-full border border-[#99f6e4] bg-[#f0fdfa] px-2.5 py-1 text-[#0f766e]">
+          <span className="rounded-full border border-[#ffcab8] bg-[#fff3ee] px-2.5 py-1 text-[#ff5522]">
             Central Government Pillar
           </span>
           <span className="num-mono rounded-full bg-[#f1f5f9] px-3 py-1 text-[#0f172a]">
@@ -142,7 +142,7 @@ export default async function NationalScholarshipPortalPage() {
             href={dataset.officialPortalUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#0f766e] px-5 py-2 text-xs font-medium text-white transition hover:bg-[#115e59]"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#ff5522] px-5 py-2 text-xs font-medium text-white transition hover:bg-[#e04416]"
           >
             Official NSP Portal: scholarships.gov.in &rarr;
           </a>
@@ -211,7 +211,7 @@ export default async function NationalScholarshipPortalPage() {
             <tbody className="divide-y divide-[#e2e8f0]">
               {dataset.schemes.map((s) => (
                 <tr key={s.id} className="hover:bg-[#f8fafc]">
-                  <td className="p-3.5 font-semibold text-[#0f766e]">
+                  <td className="p-3.5 font-semibold text-[#ff5522]">
                     <a href={`#${s.id}`} className="hover:underline">
                       {s.name}
                     </a>
@@ -244,7 +244,7 @@ export default async function NationalScholarshipPortalPage() {
                     {s.amount}
                   </span>
                 </div>
-                <div className="mt-1 text-xs font-medium text-[#0f766e]">{s.agency}</div>
+                <div className="mt-1 text-xs font-medium text-[#ff5522]">{s.agency}</div>
                 <p className="mt-2.5 text-xs leading-relaxed text-[#475569]">
                   <strong className="text-[#0f172a]">Eligibility:</strong> {s.eligibility}
                 </p>
@@ -275,7 +275,7 @@ export default async function NationalScholarshipPortalPage() {
         <ol className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2">
           {dataset.otrSteps.map((step) => (
             <li key={step.step} className="rounded-xl border border-[#f1f5f9] bg-[#f8fafc] p-4">
-              <div className="num-mono text-xs font-semibold uppercase text-[#0f766e]">Step {step.step}</div>
+              <div className="num-mono text-xs font-semibold uppercase text-[#ff5522]">Step {step.step}</div>
               <div className="mt-0.5 text-sm font-semibold text-[#0f172a]">{step.title}</div>
               <p className="mt-1 text-xs leading-relaxed text-[#475569]">{step.detail}</p>
             </li>
@@ -322,7 +322,7 @@ export default async function NationalScholarshipPortalPage() {
               </li>
               <li>
                 <strong className="text-[#0f172a]">Use OSSP (scholarship.odisha.gov.in)</strong> for Odisha state schemes:{' '}
-                <Link href="/ossp-odisha-scholarship-portal/" className="font-medium text-[#0f766e] hover:underline">
+                <Link href="/ossp-odisha-scholarship-portal/" className="font-medium text-[#ff5522] hover:underline">
                   e-Medhabruti, Post-Matric Odisha, Gopabandhu GSSY, Nirman Shramik &amp; Krishi Vidya Nidhi
                 </Link>
                 .
@@ -338,7 +338,7 @@ export default async function NationalScholarshipPortalPage() {
             <div className="mt-3.5 flex flex-wrap gap-2">
               <Link
                 href="/tools/odisha-college-fee-scholarship-roi-calculator/"
-                className="rounded-lg bg-[#0f766e] px-4 py-2 text-xs font-medium text-white transition hover:bg-[#115e59]"
+                className="rounded-lg bg-[#ff5522] px-4 py-2 text-xs font-medium text-white transition hover:bg-[#e04416]"
               >
                 Fee &amp; Scholarship ROI Calculator &rarr;
               </Link>

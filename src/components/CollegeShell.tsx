@@ -73,7 +73,7 @@ export async function CollegeShell({ college, activeTab, h1, subtitle, logoUrl, 
             </span>
           )}
           {nirf && (
-            <span className="num-mono rounded bg-[#f0fdfa] px-2.5 py-1 text-[#0f766e]">
+            <span className="num-mono rounded bg-[#fff3ee] px-2.5 py-1 text-[#ff5522]">
               NIRF {nirf.year} {nirf.category} {nirf.rank ? `#${nirf.rank}` : `(${nirf.rankBand})`}
             </span>
           )}
@@ -106,7 +106,7 @@ export async function CollegeShell({ college, activeTab, h1, subtitle, logoUrl, 
               href={college.officialWebsite}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-lg bg-[#0f766e] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#115e59]"
+              className="rounded-lg bg-[#ff5522] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#e04416]"
             >
               Visit Official Website ({new URL(college.officialWebsite).hostname}) &rarr;
             </a>
@@ -121,7 +121,7 @@ export async function CollegeShell({ college, activeTab, h1, subtitle, logoUrl, 
                 href={t.href}
                 className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
                   activeTab === t.key
-                    ? 'border border-[#99f6e4] bg-[#f0fdfa] text-[#0f766e]'
+                    ? 'border border-[#ffcab8] bg-[#fff3ee] text-[#ff5522]'
                     : 'bg-[#f1f5f9] text-[#1e293b] hover:bg-[#e2e8f0]'
                 }`}
               >

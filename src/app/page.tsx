@@ -52,60 +52,60 @@ export default async function HomePage() {
   const cbseSubjects = cbsePages.filter((c) => c.kind === 'cbse-subject');
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-5">
       <JsonLd schemas={[buildWebsiteSchema(SITE_URL, SITE_NAME)]} />
 
-      <section className="rounded-xl border border-[#e2e8f0] bg-white p-6 text-[#0f172a] sm:p-10">
-        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+      <section className="rounded-lg border border-[#e2e8f0] bg-white p-5 text-[#0f172a] sm:p-6">
+        <div className="grid grid-cols-1 items-center gap-5 lg:grid-cols-12">
           <div className="lg:col-span-8">
-            <div className="mb-4 flex flex-wrap gap-2 text-xs font-semibold">
-              <span className="rounded bg-[#f0fdf4] px-2.5 py-1 text-[#15803d]">
+            <div className="chip-scroll mb-3 text-xs font-semibold">
+              <span className="shrink-0 rounded bg-[#f0fdf4] px-2.5 py-0.5 text-[#15803d]">
                 <span className="num-mono">{colleges.length}</span> Verified Institutions
               </span>
-              <span className="rounded border border-[#99f6e4] bg-[#f0fdfa] px-2.5 py-1 text-[#0f766e]">
+              <span className="shrink-0 rounded border border-[#ffcab8] bg-[#fff3ee] px-2.5 py-0.5 text-[#ff5522]">
                 Session <span className="num-mono">{academicSession}</span>
               </span>
-              <span className="rounded bg-[#f1f5f9] px-2.5 py-1 text-[#475569]">
+              <span className="shrink-0 rounded bg-[#f1f5f9] px-2.5 py-0.5 text-[#475569]">
                 Updated <span className="num-mono">{lastUpdatedDisplay}</span>
               </span>
             </div>
 
-            <h1 className="text-3xl font-semibold tracking-[-0.8px] text-[#0f172a] sm:text-[40px] sm:leading-[1.15]">
+            <h1 className="text-2xl font-semibold tracking-[-0.6px] text-[#0f172a] sm:text-[34px] sm:leading-[1.15]">
               Top Colleges in Odisha <span className="num-mono">{currentYear}</span> - Govt, Private &amp; INI Directory
             </h1>
-            <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-[#475569]">
+            <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-[#475569]">
               Discover, filter, and compare Odisha&apos;s verified engineering, medical, law, pharmacy, nursing, MBA, MCA, BCA,
               and autonomous degree colleges across JoSAA, OJEE, NEET-UG, CLAT, and SAMS Odisha portals.
             </p>
 
-            <div className="mt-6 flex flex-wrap gap-2.5">
+            <div className="chip-scroll mt-4 pb-0.5">
               <Link
                 href="/colleges-bhubaneswar/"
-                className="rounded-lg bg-[#0f766e] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#115e59]"
+                className="shrink-0 rounded-lg bg-[#ff5522] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#e04416]"
               >
                 Bhubaneswar Rankings (12 Courses)
               </Link>
               <Link
                 href="/colleges-odisha/"
-                className="rounded-lg border border-[#e2e8f0] bg-white px-4 py-2.5 text-sm font-semibold text-[#0f172a] transition hover:bg-[#f1f5f9]"
+                className="shrink-0 rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-xs font-semibold text-[#0f172a] transition hover:bg-[#f1f5f9]"
               >
                 Browse All {colleges.length} Odisha Colleges
               </Link>
               <Link
                 href="/top-10-colleges-in-odisha/"
-                className="rounded-lg border border-[#e2e8f0] bg-white px-4 py-2.5 text-sm font-semibold text-[#0f172a] transition hover:bg-[#f1f5f9]"
+                className="shrink-0 rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-xs font-semibold text-[#0f172a] transition hover:bg-[#f1f5f9]"
               >
                 Top 10 Colleges {currentYear}
               </Link>
               <Link
                 href="/government-colleges-odisha/"
-                className="rounded-lg border border-[#e2e8f0] bg-white px-4 py-2.5 text-sm font-semibold text-[#0f172a] transition hover:bg-[#f1f5f9]"
+                className="shrink-0 rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-xs font-semibold text-[#0f172a] transition hover:bg-[#f1f5f9]"
               >
                 Government Colleges
               </Link>
               <Link
                 href="/private-colleges-odisha/"
-                className="rounded-lg border border-[#e2e8f0] bg-white px-4 py-2.5 text-sm font-semibold text-[#0f172a] transition hover:bg-[#f1f5f9]"
+                className="shrink-0 rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-xs font-semibold text-[#0f172a] transition hover:bg-[#f1f5f9]"
               >
                 Private &amp; Deemed
               </Link>
@@ -131,7 +131,7 @@ export default async function HomePage() {
               </div>
               <div className="flex items-baseline justify-between">
                 <span className="text-xs font-medium text-[#475569]">Scholarships &amp; Fee Waivers</span>
-                <Link href="/ossp-odisha-scholarship-portal/" className="text-xs font-semibold text-[#0f766e] hover:underline">
+                <Link href="/ossp-odisha-scholarship-portal/" className="text-xs font-semibold text-[#ff5522] hover:underline">
                   OSSP + NSP &rarr;
                 </Link>
               </div>
@@ -151,7 +151,7 @@ export default async function HomePage() {
               href={`/${guide.slug}/`}
               className="card-editorial-hover p-5"
             >
-              <div className="text-[11px] font-semibold uppercase tracking-[0.3px] text-[#0f766e]">{guide.badgeLabel}</div>
+              <div className="text-[11px] font-semibold uppercase tracking-[0.3px] text-[#ff5522]">{guide.badgeLabel}</div>
               <div className="mt-1.5 text-base font-semibold text-[#0f172a]">{guide.h1}</div>
               <div className="mt-1.5 text-xs text-[#475569]">Keyword: {guide.primaryKeyword}</div>
             </Link>
@@ -185,7 +185,7 @@ export default async function HomePage() {
               className="card-editorial-hover p-4"
             >
               <div className="font-semibold text-[#0f172a]">{cw.label.replace(' Colleges in Odisha', '')}</div>
-              <div className="num-mono mt-1.5 text-xs font-medium text-[#0f766e]">
+              <div className="num-mono mt-1.5 text-xs font-medium text-[#ff5522]">
                 Explore {cw.rankedRefs.length} colleges &rarr;
               </div>
             </Link>
@@ -200,10 +200,10 @@ export default async function HomePage() {
             <Link
               key={list.slug}
               href={`/${list.slug}/`}
-              className="card-editorial-hover flex items-center justify-between px-5 py-3.5 text-sm font-semibold text-[#0f172a] hover:text-[#0f766e]"
+              className="card-editorial-hover flex items-center justify-between px-5 py-3.5 text-sm font-semibold text-[#0f172a] hover:text-[#ff5522]"
             >
               <span>{list.label}</span>
-              <span className="text-[#0f766e]">&rarr;</span>
+              <span className="text-[#ff5522]">&rarr;</span>
             </Link>
           ))}
         </div>
@@ -218,7 +218,7 @@ export default async function HomePage() {
               href={cmp.fullSlug}
               className="card-editorial-hover p-4"
             >
-              <div className="text-sm font-semibold text-[#0f766e]">
+              <div className="text-sm font-semibold text-[#ff5522]">
                 {cmp.primaryKeyword.replace(/\b\w/g, (ch) => ch.toUpperCase())}
               </div>
               <div className="mt-1.5 text-xs text-[#475569]">
@@ -239,20 +239,22 @@ export default async function HomePage() {
               className="card-editorial-hover p-4 text-center"
             >
               <div className="font-semibold text-[#0f172a]">{hub.label.replace('Colleges in ', '')}</div>
-              <div className="mt-1 text-xs font-semibold text-[#0f766e]">Explore &rarr;</div>
+              <div className="mt-1 text-xs font-semibold text-[#ff5522]">Explore &rarr;</div>
             </Link>
           ))}
         </div>
       </section>
 
       <section aria-label="Focused and long-tail Odisha college directories">
-        <h2 className="mb-4 text-2xl font-semibold tracking-[-0.4px] text-[#0f172a]">Focused Entrance, Low-Fee &amp; City Stream Directories</h2>
-        <div className="flex flex-wrap gap-2">
+        <h2 className="mb-3 text-lg font-semibold tracking-[-0.2px] text-[#0f172a] sm:text-xl">
+          Focused Entrance, Low-Fee &amp; City Stream Directories
+        </h2>
+        <div className="chip-scroll pb-1">
           {longtailAndFocused.map((item) => (
             <Link
               key={item.slug}
               href={`/${item.slug}/`}
-              className="rounded-full bg-[#f1f5f9] px-3.5 py-1.5 text-xs font-semibold text-[#1e293b] transition hover:border-[#99f6e4] hover:bg-[#f0fdfa] hover:text-[#0f766e]"
+              className="shrink-0 rounded-full border border-[#e2e8f0] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#1e293b] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#ff5522]"
             >
               {item.label}
             </Link>
@@ -265,7 +267,7 @@ export default async function HomePage() {
           <h2 className="text-2xl font-semibold tracking-[-0.4px] text-[#0f172a]">
             CBSE Class 10 &amp; 12 Board Guides, Subjects &amp; Career Pathways (<span className="num-mono">{academicSession}</span>)
           </h2>
-          <Link href="/cbse-board/" className="text-sm font-semibold text-[#0f766e] hover:underline">
+          <Link href="/cbse-board/" className="text-sm font-semibold text-[#ff5522] hover:underline">
             Explore Full CBSE Board Hub &rarr;
           </Link>
         </div>
@@ -276,7 +278,7 @@ export default async function HomePage() {
               href={`/${item.slug}/`}
               className="card-editorial-hover p-4"
             >
-              <div className="text-[11px] font-semibold uppercase tracking-[0.3px] text-[#0f766e]">{item.classLevel}</div>
+              <div className="text-[11px] font-semibold uppercase tracking-[0.3px] text-[#ff5522]">{item.classLevel}</div>
               <div className="mt-1 text-sm font-semibold text-[#0f172a]">{item.label}</div>
             </Link>
           ))}
@@ -286,7 +288,7 @@ export default async function HomePage() {
             <Link
               key={sub.slug}
               href={`/${sub.slug}/`}
-              className="rounded-full bg-[#f1f5f9] px-3.5 py-1.5 text-xs font-semibold text-[#1e293b] transition hover:bg-[#f0fdfa] hover:text-[#0f766e]"
+              className="rounded-full bg-[#f1f5f9] px-3.5 py-1.5 text-xs font-semibold text-[#1e293b] transition hover:bg-[#fff3ee] hover:text-[#ff5522]"
             >
               {sub.label}
             </Link>
@@ -299,7 +301,7 @@ export default async function HomePage() {
           <h2 className="text-2xl font-semibold tracking-[-0.4px] text-[#0f172a]">
             BSE Odisha 10th, CHSE +2 &amp; SAMS Admission Guides (<span className="num-mono">{academicSession}</span>)
           </h2>
-          <Link href="/chse-board/" className="text-sm font-semibold text-[#0f766e] hover:underline">
+          <Link href="/chse-board/" className="text-sm font-semibold text-[#ff5522] hover:underline">
             Explore Full CHSE &amp; BSE Odisha Hub &rarr;
           </Link>
         </div>
@@ -328,7 +330,7 @@ export default async function HomePage() {
               href={exam.fullSlug}
               className="card-editorial-hover p-4"
             >
-              <div className="text-[11px] font-semibold uppercase tracking-[0.3px] text-[#0f766e]">Entrance Exam Hub</div>
+              <div className="text-[11px] font-semibold uppercase tracking-[0.3px] text-[#ff5522]">Entrance Exam Hub</div>
               <div className="mt-1 text-sm font-semibold text-[#0f172a]">{exam.primaryKeyword.toUpperCase()}</div>
             </Link>
           ))}
@@ -367,7 +369,7 @@ export default async function HomePage() {
                 Interactive eligibility finder for e-Medhabruti, Gopabandhu GSSY, Nirman Shramik, Green Passage &amp; Krishi Vidya Nidhi.
               </p>
             </div>
-            <div className="mt-3 text-xs font-semibold text-[#0f766e]">Open OSSP Portal Guide &rarr;</div>
+            <div className="mt-3 text-xs font-semibold text-[#ff5522]">Open OSSP Portal Guide &rarr;</div>
           </Link>
 
           <Link
@@ -383,7 +385,7 @@ export default async function HomePage() {
                 Complete guide for PM-USP CSSS, AICTE Pragati/Saksham/Swanath, NMMS, PM-YASASVI, UGC Ishan Uday &amp; FaceAuth.
               </p>
             </div>
-            <div className="mt-3 text-xs font-semibold text-[#0f766e]">Open NSP Portal Guide &rarr;</div>
+            <div className="mt-3 text-xs font-semibold text-[#ff5522]">Open NSP Portal Guide &rarr;</div>
           </Link>
         </div>
       </section>

@@ -21,7 +21,7 @@ export default function ContactPage() {
         All updates undergo schema, duplicate, and source-URL verification before publication.
       </p>
       <p>
-        <Link href="/" className="rounded-full bg-[#f1f5f9] px-4 py-2 text-sm font-medium text-[#0f766e] hover:bg-[#e2e8f0]">
+        <Link href="/" className="rounded-full bg-[#f1f5f9] px-4 py-2 text-sm font-medium text-[#ff5522] hover:bg-[#e2e8f0]">
           Return to Odisha College Directory &rarr;
         </Link>
       </p>

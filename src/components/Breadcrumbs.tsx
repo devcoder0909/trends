@@ -16,7 +16,7 @@ export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
                   {item.name}
                 </span>
               ) : (
-                <Link href={hrefPath} className="hover:text-[#0f766e] hover:underline">
+                <Link href={hrefPath} className="hover:text-[#ff5522] hover:underline">
                   {item.name}
                 </Link>
               )}

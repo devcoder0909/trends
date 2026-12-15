@@ -78,7 +78,7 @@ export function NspFinderClient({ schemes }: NspFinderClientProps) {
           <select
             value={selectedLevel}
             onChange={(e) => setSelectedLevel(e.target.value)}
-            className="rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-sm font-normal text-[#0f172a] focus:border-[#0f766e] focus:outline-none"
+            className="rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-sm font-normal text-[#0f172a] focus:border-[#ff5522] focus:outline-none"
           >
             {LEVELS.map((lvl) => (
               <option key={lvl} value={lvl}>
@@ -93,7 +93,7 @@ export function NspFinderClient({ schemes }: NspFinderClientProps) {
           <select
             value={selectedProfile}
             onChange={(e) => setSelectedProfile(e.target.value)}
-            className="rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-sm font-normal text-[#0f172a] focus:border-[#0f766e] focus:outline-none"
+            className="rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-sm font-normal text-[#0f172a] focus:border-[#ff5522] focus:outline-none"
           >
             {PROFILES.map((prof) => (
               <option key={prof} value={prof}>
@@ -108,7 +108,7 @@ export function NspFinderClient({ schemes }: NspFinderClientProps) {
           <select
             value={incomeBandRupees}
             onChange={(e) => setIncomeBandRupees(Number(e.target.value))}
-            className="rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-sm font-normal text-[#0f172a] focus:border-[#0f766e] focus:outline-none"
+            className="rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-sm font-normal text-[#0f172a] focus:border-[#ff5522] focus:outline-none"
           >
             {INCOME_BANDS.map((b) => (
               <option key={b.label} value={b.maxRupees}>
@@ -127,7 +127,7 @@ export function NspFinderClient({ schemes }: NspFinderClientProps) {
         {matching.length === 0 ? (
           <div className="card-editorial p-4 text-sm text-[#475569]">
             No central NSP scheme matched this exact combination. Remember: students domiciled in Odisha can also check{' '}
-            <Link href="/ossp-odisha-scholarship-portal/" className="font-medium text-[#0f766e] hover:underline">
+            <Link href="/ossp-odisha-scholarship-portal/" className="font-medium text-[#ff5522] hover:underline">
               OSSP Odisha State Scholarships (e-Medhabruti up to Rs 8L / Nirman Shramik / Krishi Vidya Nidhi)
             </Link>{' '}
             or check institution-specific schemes on{' '}
@@ -135,7 +135,7 @@ export function NspFinderClient({ schemes }: NspFinderClientProps) {
               href="https://scholarships.gov.in"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium text-[#0f766e] hover:underline"
+              className="font-medium text-[#ff5522] hover:underline"
             >
               scholarships.gov.in
             </a>
@@ -151,7 +151,7 @@ export function NspFinderClient({ schemes }: NspFinderClientProps) {
                     {s.amount}
                   </span>
                 </div>
-                <div className="mt-1 text-xs font-medium text-[#0f766e]">{s.agency}</div>
+                <div className="mt-1 text-xs font-medium text-[#ff5522]">{s.agency}</div>
                 <p className="mt-2 text-xs leading-relaxed text-[#475569]">{s.eligibility}</p>
                 <div className="num-mono mt-1.5 text-xs font-medium text-[#0f172a]">Income Limit: {s.incomeLimitLabel}</div>
               </div>

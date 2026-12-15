@@ -305,7 +305,7 @@ export default async function InteractiveToolPage({
 
       <section className="card-editorial p-6 sm:p-8">
         <div className="mb-3 flex flex-wrap gap-2 text-xs font-medium">
-          <span className="rounded-full border border-[#99f6e4] bg-[#f0fdfa] px-2.5 py-1 text-[#0f766e]">
+          <span className="rounded-full border border-[#ffcab8] bg-[#fff3ee] px-2.5 py-1 text-[#ff5522]">
             {cfg.badge}
           </span>
           <span className="num-mono rounded-full bg-[#f1f5f9] px-3 py-1 text-[#475569]">
@@ -375,7 +375,7 @@ export default async function InteractiveToolPage({
               >
                 <p className="text-sm font-semibold text-[#0f172a]">{otherTitle}</p>
                 <p className="mt-1.5 line-clamp-2 text-xs text-[#475569]">{otherDesc}</p>
-                <span className="mt-3 inline-block text-xs font-medium text-[#0f766e]">
+                <span className="mt-3 inline-block text-xs font-medium text-[#ff5522]">
                   Open Tool &rarr;
                 </span>
               </Link>

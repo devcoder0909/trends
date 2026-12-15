@@ -102,7 +102,7 @@ export default async function BoardsHubPage() {
 
       <section className="card-editorial p-6 sm:p-8">
         <div className="mb-3 flex flex-wrap gap-2 text-xs font-medium">
-          <span className="rounded-full border border-[#99f6e4] bg-[#f0fdfa] px-2.5 py-1 text-[#0f766e]">
+          <span className="rounded-full border border-[#ffcab8] bg-[#fff3ee] px-2.5 py-1 text-[#ff5522]">
             Master Board Hub
           </span>
           <span className="rounded-full bg-[#f0fdf4] px-2.5 py-1 text-[#15803d]">
@@ -120,7 +120,7 @@ export default async function BoardsHubPage() {
           <a href="#odisha-board" className="rounded-full bg-[#f1f5f9] px-3.5 py-1.5 text-xs font-medium text-[#15803d] hover:bg-[#e2e8f0]">
             BSE 10th &amp; CHSE +2
           </a>
-          <a href="#cbse-board" className="rounded-full bg-[#f1f5f9] px-3.5 py-1.5 text-xs font-medium text-[#0f766e] hover:bg-[#e2e8f0]">
+          <a href="#cbse-board" className="rounded-full bg-[#f1f5f9] px-3.5 py-1.5 text-xs font-medium text-[#ff5522] hover:bg-[#e2e8f0]">
             CBSE Class 10 &amp; 12
           </a>
           <a href="#cbse-subjects" className="rounded-full bg-[#f1f5f9] px-3.5 py-1.5 text-xs font-medium text-[#0f172a] hover:bg-[#e2e8f0]">
@@ -204,7 +204,7 @@ export default async function BoardsHubPage() {
                 <div className="mt-1.5 text-sm font-semibold text-[#0f172a]">{bp.label}</div>
                 <p className="mt-1.5 text-xs text-[#475569] line-clamp-2">{bp.description}</p>
               </div>
-              <div className="mt-3 text-xs font-medium text-[#0f766e]">Open Guide &rarr;</div>
+              <div className="mt-3 text-xs font-medium text-[#ff5522]">Open Guide &rarr;</div>
             </Link>
           ))}
         </div>
@@ -222,11 +222,11 @@ export default async function BoardsHubPage() {
               className="card-editorial-hover flex flex-col justify-between p-5"
             >
               <div>
-                <div className="text-[11px] font-medium uppercase tracking-wide text-[#0f766e]">{cp.classLevel}</div>
+                <div className="text-[11px] font-medium uppercase tracking-wide text-[#ff5522]">{cp.classLevel}</div>
                 <div className="mt-1.5 text-sm font-semibold text-[#0f172a]">{cp.label}</div>
                 <p className="mt-1.5 text-xs text-[#475569] line-clamp-2">{cp.description}</p>
               </div>
-              <div className="mt-3 text-xs font-medium text-[#0f766e]">Open Guide &rarr;</div>
+              <div className="mt-3 text-xs font-medium text-[#ff5522]">Open Guide &rarr;</div>
             </Link>
           ))}
         </div>
@@ -244,7 +244,7 @@ export default async function BoardsHubPage() {
               <Link
                 key={sub.slug}
                 href={`/${sub.slug}/`}
-                className="card-editorial-hover p-4 text-sm font-semibold text-[#0f172a] hover:text-[#0f766e]"
+                className="card-editorial-hover p-4 text-sm font-semibold text-[#0f172a] hover:text-[#ff5522]"
               >
                 <div>{sub.label}</div>
                 <div className="num-mono mt-1 text-xs font-normal text-[#475569]">Code: {sub.subjectCodes.join(', ')}</div>
@@ -260,7 +260,7 @@ export default async function BoardsHubPage() {
               <Link
                 key={sub.slug}
                 href={`/${sub.slug}/`}
-                className="card-editorial-hover p-4 text-sm font-semibold text-[#0f172a] hover:text-[#0f766e]"
+                className="card-editorial-hover p-4 text-sm font-semibold text-[#0f172a] hover:text-[#ff5522]"
               >
                 <div>{sub.label}</div>
                 <div className="num-mono mt-1 text-xs font-normal text-[#475569]">Code: {sub.subjectCodes.join(', ')}</div>

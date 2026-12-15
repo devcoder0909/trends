@@ -179,17 +179,17 @@ export default async function CollegeFeesPage({
         </p>
         <Link
           href="/tools/odisha-college-fee-scholarship-roi-calculator/"
-          className="mt-4 inline-flex items-center rounded-lg bg-[#0f766e] px-4 py-2 text-xs font-medium text-white transition hover:bg-[#115e59]"
+          className="mt-4 inline-flex items-center rounded-lg bg-[#ff5522] px-4 py-2 text-xs font-medium text-white transition hover:bg-[#e04416]"
         >
           Open Odisha Fee, e-Medhabruti &amp; TFW ROI Calculator &rarr;
         </Link>
       </section>
 
       <div className="flex flex-wrap gap-3 text-sm font-medium">
-        <Link href={`/colleges/${college.slug}/cutoff/`} className="rounded-full bg-[#f1f5f9] px-4 py-2 text-[#0f766e] hover:bg-[#e2e8f0]">
+        <Link href={`/colleges/${college.slug}/cutoff/`} className="rounded-full bg-[#f1f5f9] px-4 py-2 text-[#ff5522] hover:bg-[#e2e8f0]">
           View {focusName} Cutoffs &rarr;
         </Link>
-        <Link href={`/colleges/${college.slug}/placements/`} className="rounded-full bg-[#f1f5f9] px-4 py-2 text-[#0f766e] hover:bg-[#e2e8f0]">
+        <Link href={`/colleges/${college.slug}/placements/`} className="rounded-full bg-[#f1f5f9] px-4 py-2 text-[#ff5522] hover:bg-[#e2e8f0]">
           View {focusName} Placements &rarr;
         </Link>
       </div>

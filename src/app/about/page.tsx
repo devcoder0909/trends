@@ -24,7 +24,7 @@ export default function AboutPage() {
         verified from an official notice, they are marked as unverified rather than estimated.
       </p>
       <p>
-        <Link href="/colleges-odisha/" className="rounded-full bg-[#f1f5f9] px-4 py-2 text-sm font-medium text-[#0f766e] hover:bg-[#e2e8f0]">
+        <Link href="/colleges-odisha/" className="rounded-full bg-[#f1f5f9] px-4 py-2 text-sm font-medium text-[#ff5522] hover:bg-[#e2e8f0]">
           Explore verified Odisha colleges &rarr;
         </Link>
       </p>

@@ -67,7 +67,7 @@ export function ScholarshipFinderClient({ schemes }: ScholarshipFinderClientProp
         </div>
         <Link
           href="/tools/odisha-college-fee-scholarship-roi-calculator/"
-          className="rounded-lg bg-[#0f766e] px-4 py-2 text-xs font-medium text-white transition hover:bg-[#115e59]"
+          className="rounded-lg bg-[#ff5522] px-4 py-2 text-xs font-medium text-white transition hover:bg-[#e04416]"
         >
           Open Net Fee &amp; ROI Calculator &rarr;
         </Link>
@@ -79,7 +79,7 @@ export function ScholarshipFinderClient({ schemes }: ScholarshipFinderClientProp
           <select
             value={selectedLevel}
             onChange={(e) => setSelectedLevel(e.target.value)}
-            className="rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-sm font-normal text-[#0f172a] focus:border-[#0f766e] focus:outline-none"
+            className="rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-sm font-normal text-[#0f172a] focus:border-[#ff5522] focus:outline-none"
           >
             {LEVELS.map((lvl) => (
               <option key={lvl} value={lvl}>
@@ -94,7 +94,7 @@ export function ScholarshipFinderClient({ schemes }: ScholarshipFinderClientProp
           <select
             value={selectedCategory}
             onChange={(e) => setSelectedCategory(e.target.value)}
-            className="rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-sm font-normal text-[#0f172a] focus:border-[#0f766e] focus:outline-none"
+            className="rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-sm font-normal text-[#0f172a] focus:border-[#ff5522] focus:outline-none"
           >
             {CATEGORIES.map((cat) => (
               <option key={cat} value={cat}>
@@ -109,7 +109,7 @@ export function ScholarshipFinderClient({ schemes }: ScholarshipFinderClientProp
           <select
             value={incomeBandRupees}
             onChange={(e) => setIncomeBandRupees(Number(e.target.value))}
-            className="rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-sm font-normal text-[#0f172a] focus:border-[#0f766e] focus:outline-none"
+            className="rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-sm font-normal text-[#0f172a] focus:border-[#ff5522] focus:outline-none"
           >
             {INCOME_BRACKETS.map((b) => (
               <option key={b.label} value={b.maxRupees}>
@@ -128,7 +128,7 @@ export function ScholarshipFinderClient({ schemes }: ScholarshipFinderClientProp
             step={0.5}
             value={marksPercent}
             onChange={(e) => setMarksPercent(e.target.value)}
-            className="num-mono rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-sm font-normal text-[#0f172a] focus:border-[#0f766e] focus:outline-none"
+            className="num-mono rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-sm font-normal text-[#0f172a] focus:border-[#ff5522] focus:outline-none"
           />
         </label>
       </div>
@@ -146,7 +146,7 @@ export function ScholarshipFinderClient({ schemes }: ScholarshipFinderClientProp
               href="https://scholarship.odisha.gov.in"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium text-[#0f766e] hover:underline"
+              className="font-medium text-[#ff5522] hover:underline"
             >
               scholarship.odisha.gov.in
             </a>
@@ -162,7 +162,7 @@ export function ScholarshipFinderClient({ schemes }: ScholarshipFinderClientProp
                     {s.benefitAmount}
                   </span>
                 </div>
-                <div className="mt-1 text-xs font-medium text-[#0f766e]">{s.department}</div>
+                <div className="mt-1 text-xs font-medium text-[#ff5522]">{s.department}</div>
                 <div className="mt-2 text-xs leading-relaxed text-[#475569]">
                   <strong className="text-[#0f172a]">Requirement:</strong> {s.minMarksLabel} · {s.incomeLimitLabel}
                 </div>

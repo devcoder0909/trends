@@ -18,7 +18,7 @@ export default function NotFound() {
         The college or directory page you requested does not exist or has not met publication verification gates.
       </p>
       <div className="mt-5 flex flex-wrap gap-3">
-        <Link href="/" className="rounded-lg bg-[#0f766e] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#115e59]">
+        <Link href="/" className="rounded-lg bg-[#ff5522] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#e04416]">
           Back to Homepage
         </Link>
         <Link

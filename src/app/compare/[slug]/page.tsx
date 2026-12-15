@@ -183,7 +183,7 @@ export default async function CollegeComparisonPage({
 
       <section className="card-editorial p-6 sm:p-8">
         <div className="mb-3 flex flex-wrap gap-2 text-xs font-medium">
-          <span className="rounded-full border border-[#99f6e4] bg-[#f0fdfa] px-2.5 py-1 text-[#0f766e]">
+          <span className="rounded-full border border-[#ffcab8] bg-[#fff3ee] px-2.5 py-1 text-[#ff5522]">
             Side-by-Side Comparison
           </span>
           <span className="num-mono rounded-full bg-[#f1f5f9] px-3 py-1 text-[#475569]">
@@ -220,7 +220,7 @@ export default async function CollegeComparisonPage({
                   )}
                 </div>
                 <h2 className="text-lg font-medium tracking-[-0.01em] text-[#0f172a]">
-                  <Link href={`/colleges/${col.slug}/`} className="hover:text-[#0f766e] hover:underline">
+                  <Link href={`/colleges/${col.slug}/`} className="hover:text-[#ff5522] hover:underline">
                     {col.name}
                   </Link>
                 </h2>
@@ -230,7 +230,7 @@ export default async function CollegeComparisonPage({
               <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#e2e8f0] pt-3.5">
                 <Link
                   href={`/colleges/${col.slug}/`}
-                  className="text-sm font-medium text-[#0f766e] hover:underline"
+                  className="text-sm font-medium text-[#ff5522] hover:underline"
                 >
                   Full {cardShort} Profile &rarr;
                 </Link>
@@ -280,7 +280,7 @@ export default async function CollegeComparisonPage({
                     href={colA.officialWebsite}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#0f766e] hover:underline"
+                    className="text-[#ff5522] hover:underline"
                   >
                     {colA.officialWebsite}
                   </a>
@@ -294,7 +294,7 @@ export default async function CollegeComparisonPage({
                     href={colB.officialWebsite}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#0f766e] hover:underline"
+                    className="text-[#ff5522] hover:underline"
                   >
                     {colB.officialWebsite}
                   </a>
@@ -325,7 +325,7 @@ export default async function CollegeComparisonPage({
           {parentPillarPage && (
             <Link
               href={`/${parentPillarPage.slug}/`}
-              className="card-editorial-hover flex items-center justify-between bg-[#f8fafc] px-5 py-3.5 text-sm font-medium text-[#0f766e]"
+              className="card-editorial-hover flex items-center justify-between bg-[#f8fafc] px-5 py-3.5 text-sm font-medium text-[#ff5522]"
             >
               <span>{parentPillarPage.label} Guide</span>
               <span>&rarr;</span>
@@ -335,7 +335,7 @@ export default async function CollegeComparisonPage({
             <Link
               key={item.slug}
               href={item.fullSlug}
-              className="card-editorial-hover flex items-center justify-between px-5 py-3.5 text-sm font-medium text-[#0f766e]"
+              className="card-editorial-hover flex items-center justify-between px-5 py-3.5 text-sm font-medium text-[#ff5522]"
             >
               <span>{item.primaryKeyword.replace(/\b\w/g, (ch) => ch.toUpperCase())}</span>
               <span>&rarr;</span>

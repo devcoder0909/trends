@@ -383,18 +383,18 @@ export function RankingDirectoryClient({
       : `${headlinePrefix}: Fees, Placements, Rankings & Cutoff`;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       {defaultHeader && (
-        <section className="card-editorial p-6 sm:p-8">
-          <nav aria-label="Dynamic Breadcrumb" className="mb-3 flex flex-wrap items-center gap-1.5 text-xs text-[#475569]">
+        <section className="card-editorial p-4 sm:p-5">
+          <nav aria-label="Dynamic Breadcrumb" className="chip-scroll mb-2 text-xs text-[#475569]">
             {siloBreadcrumbs && siloBreadcrumbs.length >= 2 && activeCourseKey === initialCourseKey ? (
               siloBreadcrumbs.map((crumb, idx) => (
                 <React.Fragment key={crumb.href}>
-                  {idx > 0 && <span className="text-[#94a3b8]">&rsaquo;</span>}
+                  {idx > 0 && <span className="shrink-0 text-[#94a3b8]">&rsaquo;</span>}
                   {idx === siloBreadcrumbs.length - 1 ? (
-                    <span className="font-semibold text-[#0f172a]">{crumb.name}</span>
+                    <span className="shrink-0 font-semibold text-[#0f172a]">{crumb.name}</span>
                   ) : (
-                    <Link href={crumb.href} className="font-medium text-[#0f766e] hover:underline">
+                    <Link href={crumb.href} className="shrink-0 font-medium text-[#ff5522] hover:underline">
                       {crumb.name}
                     </Link>
                   )}
@@ -402,43 +402,42 @@ export function RankingDirectoryClient({
               ))
             ) : (
               <>
-                <Link href="/" className="font-medium text-[#0f766e] hover:underline">
+                <Link href="/" className="shrink-0 font-medium text-[#ff5522] hover:underline">
                   Home
                 </Link>
-                <span className="text-[#94a3b8]">&rsaquo;</span>
-                <span>{geographyLabel}</span>
-                <span className="text-[#94a3b8]">&rsaquo;</span>
-                <span className="font-semibold text-[#0f172a]">{courseDisplayLabel}</span>
+                <span className="shrink-0 text-[#94a3b8]">&rsaquo;</span>
+                <span className="shrink-0">{geographyLabel}</span>
+                <span className="shrink-0 text-[#94a3b8]">&rsaquo;</span>
+                <span className="shrink-0 font-semibold text-[#0f172a]">{courseDisplayLabel}</span>
               </>
             )}
           </nav>
 
-          <div className="mb-3.5 flex flex-wrap gap-2 text-xs font-semibold">
-            <span className="rounded bg-[#f0fdf4] px-2.5 py-1 text-[#15803d]">
+          <div className="chip-scroll mb-2.5 text-xs font-semibold">
+            <span className="shrink-0 rounded bg-[#f0fdf4] px-2.5 py-0.5 text-[#15803d]">
               Verified Data · Updated <span className="num-mono">{lastUpdatedDisplay}</span>
             </span>
-            <span className="rounded border border-[#99f6e4] bg-[#f0fdfa] px-2.5 py-1 text-[#0f766e]">
+            <span className="shrink-0 rounded border border-[#ffcab8] bg-[#fff3ee] px-2.5 py-0.5 text-[#ff5522]">
               Session <span className="num-mono">{academicSession}</span>
             </span>
-            <span className="rounded bg-[#f1f5f9] px-2.5 py-1 text-[#475569]">
+            <span className="shrink-0 rounded bg-[#f1f5f9] px-2.5 py-0.5 text-[#475569]">
               Zero Ads · Pure Merit &amp; ROI Ranked
             </span>
           </div>
 
-          <h1 className="text-2xl font-semibold tracking-[-0.6px] text-[#0f172a] sm:text-[32px] sm:leading-[1.2]">
+          <h1 className="text-xl font-semibold tracking-[-0.4px] text-[#0f172a] sm:text-[28px] sm:leading-[1.2]">
             {effectiveH1}
           </h1>
-          <p className="mt-2.5 max-w-4xl text-sm leading-relaxed text-[#475569]">
+          <p className="mt-1.5 max-w-4xl text-xs leading-relaxed text-[#475569] sm:text-sm">
             Compare verified {activeTab.slugKey === 'all' ? 'colleges' : activeTab.courseTitle} in {geographyLabel} ranked transparently
             by NIRF, entrance cutoffs, and ROI without paid listing clutter burying Government or State Autonomous institutions.
-            Switch courses below or toggle between Card View and Comparison Table View.
           </p>
         </section>
       )}
 
-      {/* Course Switcher Tabs (12 Views) */}
-      <section aria-label="Course Switcher Tabs" className="card-editorial p-3.5 sm:p-4">
-        <div className="flex flex-wrap gap-2">
+      {/* Course Switcher Tabs (12 Views - Horizontal Scroll) */}
+      <section aria-label="Course Switcher Tabs" className="card-editorial px-3 py-2.5">
+        <div className="chip-scroll">
           {courseTabs.map((tab) => {
             const isActive = tab.slugKey === activeTab.slugKey;
             const count = tabCounts[tab.slugKey] ?? 0;
@@ -448,16 +447,16 @@ export function RankingDirectoryClient({
                 key={tab.slugKey}
                 type="button"
                 onClick={() => setActiveCourseKey(tab.slugKey)}
-                className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+                className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold transition ${
                   isActive
-                    ? 'border border-[#99f6e4] bg-[#f0fdfa] text-[#0f766e]'
+                    ? 'border border-[#ffcab8] bg-[#fff3ee] text-[#ff5522]'
                     : 'border border-transparent bg-[#f1f5f9] text-[#1e293b] hover:bg-[#e2e8f0]'
                 }`}
               >
                 <span>{labelText}</span>
                 <span
                   className={`num-mono rounded-full px-1.5 py-0.2 text-[11px] ${
-                    isActive ? 'bg-[#0f766e] text-white' : 'bg-white text-[#64748b]'
+                    isActive ? 'bg-[#ff5522] text-white' : 'bg-white text-[#64748b]'
                   }`}
                 >
                   {count}
@@ -469,59 +468,59 @@ export function RankingDirectoryClient({
       </section>
 
       {/* Key Highlights KPI Strip */}
-      <section aria-label="Key Highlights KPI Strip" className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
-        <div className="card-editorial p-4">
-          <div className="text-[11px] font-semibold uppercase tracking-[0.3px] text-[#64748b]">Total Colleges Found</div>
-          <div className="num-mono mt-1.5 text-xl font-semibold text-[#0f172a]">{kpi.total} Verified</div>
-          <div className="mt-1 text-xs text-[#475569]">
+      <section aria-label="Key Highlights KPI Strip" className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
+        <div className="card-editorial p-3">
+          <div className="text-[11px] font-semibold uppercase tracking-[0.2px] text-[#64748b]">Total Colleges Found</div>
+          <div className="num-mono mt-1 text-lg font-semibold text-[#0f172a]">{kpi.total} Verified</div>
+          <div className="mt-0.5 text-xs text-[#475569]">
             Govt: <span className="num-mono font-semibold text-[#0f172a]">{kpi.govtCount}</span> · Private:{' '}
             <span className="num-mono font-semibold text-[#0f172a]">{kpi.pvtCount}</span>
           </div>
         </div>
 
-        <div className="card-editorial p-4">
-          <div className="text-[11px] font-semibold uppercase tracking-[0.3px] text-[#64748b]">Course Fee Range</div>
-          <div className="num-mono mt-1.5 text-base font-semibold text-[#0f172a]">{kpi.feeRange}</div>
-          <div className="mt-1 text-xs text-[#475569]">Cheapest Govt to Top Private</div>
+        <div className="card-editorial p-3">
+          <div className="text-[11px] font-semibold uppercase tracking-[0.2px] text-[#64748b]">Course Fee Range</div>
+          <div className="num-mono mt-1 text-sm font-semibold text-[#0f172a]">{kpi.feeRange}</div>
+          <div className="mt-0.5 text-xs text-[#475569]">Cheapest Govt to Private</div>
         </div>
 
-        <div className="card-editorial p-4">
-          <div className="text-[11px] font-semibold uppercase tracking-[0.3px] text-[#64748b]">Avg &amp; Highest Package</div>
-          <div className="num-mono mt-1.5 text-sm font-semibold text-[#0f172a]">{kpi.pkgRange}</div>
-          <div className="mt-1 text-xs text-[#475569]">Reported verified campus outcomes</div>
+        <div className="card-editorial p-3">
+          <div className="text-[11px] font-semibold uppercase tracking-[0.2px] text-[#64748b]">Avg &amp; Highest Package</div>
+          <div className="num-mono mt-1 text-xs font-semibold text-[#0f172a]">{kpi.pkgRange}</div>
+          <div className="mt-0.5 text-xs text-[#475569]">Reported campus outcomes</div>
         </div>
 
-        <div className="card-editorial p-4">
-          <div className="text-[11px] font-semibold uppercase tracking-[0.3px] text-[#64748b]">Top Entrance Exams</div>
-          <div className="mt-1.5 text-xs font-semibold leading-snug text-[#0f172a]">
+        <div className="card-editorial p-3">
+          <div className="text-[11px] font-semibold uppercase tracking-[0.2px] text-[#64748b]">Top Entrance Exams</div>
+          <div className="mt-1 text-xs font-semibold leading-snug text-[#0f172a]">
             {activeTab.topExams.slice(0, 4).join(', ')}
           </div>
-          <div className="mt-1 text-xs text-[#475569]">Counseling &amp; merit routes</div>
+          <div className="mt-0.5 text-xs text-[#475569]">Counseling &amp; merit routes</div>
         </div>
 
-        <div className="card-editorial bg-[#f8fafc] p-4">
-          <div className="text-[11px] font-semibold uppercase tracking-[0.3px] text-[#64748b]">Best ROI / Govt Value</div>
-          <div className="num-mono mt-1.5 text-sm font-semibold text-[#15803d]">{kpi.bestRoiLabel}</div>
-          <div className="mt-1 text-xs text-[#475569]">Avg Package ÷ Total Fee</div>
+        <div className="card-editorial col-span-2 bg-[#f8fafc] p-3 sm:col-span-1">
+          <div className="text-[11px] font-semibold uppercase tracking-[0.2px] text-[#64748b]">Best ROI / Govt Value</div>
+          <div className="num-mono mt-1 text-sm font-semibold text-[#15803d]">{kpi.bestRoiLabel}</div>
+          <div className="mt-0.5 text-xs text-[#475569]">Avg Package ÷ Total Fee</div>
         </div>
       </section>
 
-      {/* Jump-Link TOC Bar */}
-      <nav aria-label="Quick section jump links" className="card-editorial flex flex-wrap items-center gap-2 px-4 py-3 text-xs font-semibold">
-        <span className="text-[#64748b]">Jump to:</span>
-        <a href="#ranked-list" className="rounded-full bg-[#f1f5f9] px-3 py-1 text-[#1e293b] transition hover:bg-[#f0fdfa] hover:text-[#0f766e]">
+      {/* Jump-Link TOC Bar (Horizontal Scroll) */}
+      <nav aria-label="Quick section jump links" className="card-editorial chip-scroll px-3 py-2 text-xs font-semibold">
+        <span className="shrink-0 text-[#64748b]">Jump to:</span>
+        <a href="#ranked-list" className="shrink-0 rounded-full bg-[#f1f5f9] px-3 py-1 text-[#1e293b] transition hover:bg-[#fff3ee] hover:text-[#ff5522]">
           Ranked List
         </a>
-        <a href="#comparison-summary" className="rounded-full bg-[#f1f5f9] px-3 py-1 text-[#1e293b] transition hover:bg-[#f0fdfa] hover:text-[#0f766e]">
+        <a href="#comparison-summary" className="shrink-0 rounded-full bg-[#f1f5f9] px-3 py-1 text-[#1e293b] transition hover:bg-[#fff3ee] hover:text-[#ff5522]">
           Top 10 Comparison Table
         </a>
-        <a href="#cheapest-roi" className="rounded-full bg-[#f1f5f9] px-3 py-1 text-[#1e293b] transition hover:bg-[#f0fdfa] hover:text-[#0f766e]">
+        <a href="#cheapest-roi" className="shrink-0 rounded-full bg-[#f1f5f9] px-3 py-1 text-[#1e293b] transition hover:bg-[#fff3ee] hover:text-[#ff5522]">
           Cheapest &amp; Best ROI
         </a>
-        <a href="#entrance-cutoffs" className="rounded-full bg-[#f1f5f9] px-3 py-1 text-[#1e293b] transition hover:bg-[#f0fdfa] hover:text-[#0f766e]">
+        <a href="#entrance-cutoffs" className="shrink-0 rounded-full bg-[#f1f5f9] px-3 py-1 text-[#1e293b] transition hover:bg-[#fff3ee] hover:text-[#ff5522]">
           Entrance Cutoffs
         </a>
-        <a href="#faqs" className="rounded-full bg-[#f1f5f9] px-3 py-1 text-[#1e293b] transition hover:bg-[#f0fdfa] hover:text-[#0f766e]">
+        <a href="#faqs" className="shrink-0 rounded-full bg-[#f1f5f9] px-3 py-1 text-[#1e293b] transition hover:bg-[#fff3ee] hover:text-[#ff5522]">
           FAQs
         </a>
       </nav>
@@ -552,7 +551,7 @@ export function RankingDirectoryClient({
                 onClick={() => setSummaryTab(key)}
                 className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
                   summaryTab === key
-                    ? 'border border-[#99f6e4] bg-[#f0fdfa] text-[#0f766e]'
+                    ? 'border border-[#ffcab8] bg-[#fff3ee] text-[#ff5522]'
                     : 'border border-transparent bg-[#f1f5f9] text-[#1e293b] hover:bg-[#e2e8f0]'
                 }`}
               >
@@ -581,9 +580,9 @@ export function RankingDirectoryClient({
                   item.college.ownership === 'Government-Aided';
                 return (
                   <tr key={item.college.slug} className="transition hover:bg-[#f8fafc]">
-                    <td className="num-mono p-3.5 font-semibold text-[#0f766e]">#{idx + 1}</td>
+                    <td className="num-mono p-3.5 font-semibold text-[#ff5522]">#{idx + 1}</td>
                     <td className="p-3.5 font-semibold text-[#0f172a]">
-                      <Link href={`/colleges/${item.college.slug}/`} className="text-[#0f766e] hover:underline">
+                      <Link href={`/colleges/${item.college.slug}/`} className="text-[#ff5522] hover:underline">
                         {item.college.shortName}
                       </Link>
                       {!lockCity && <span className="ml-1.5 text-xs font-normal text-[#64748b]">({item.college.cityName})</span>}
@@ -629,7 +628,7 @@ export function RankingDirectoryClient({
               <button
                 type="button"
                 onClick={resetAll}
-                className="text-xs font-semibold text-[#0f766e] hover:underline"
+                className="text-xs font-semibold text-[#ff5522] hover:underline"
               >
                 Reset All
               </button>
@@ -645,7 +644,7 @@ export function RankingDirectoryClient({
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="e.g. OUTR, KIIT, XIMB..."
-                className="h-9 w-full rounded-lg border border-[#e2e8f0] bg-white px-3 text-xs text-[#0f172a] placeholder:text-[#94a3b8] focus:border-[#0f766e] focus:outline-none"
+                className="h-9 w-full rounded-lg border border-[#e2e8f0] bg-white px-3 text-xs text-[#0f172a] placeholder:text-[#94a3b8] focus:border-[#ff5522] focus:outline-none"
               />
             </div>
 
@@ -662,7 +661,7 @@ export function RankingDirectoryClient({
                   id="rank-city"
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
-                  className="h-9 w-full rounded-lg border border-[#e2e8f0] bg-white px-3 text-xs text-[#0f172a] focus:border-[#0f766e] focus:outline-none"
+                  className="h-9 w-full rounded-lg border border-[#e2e8f0] bg-white px-3 text-xs text-[#0f172a] focus:border-[#ff5522] focus:outline-none"
                 >
                   <option value="">All Odisha Cities</option>
                   {cities.map((ct) => (
@@ -690,7 +689,7 @@ export function RankingDirectoryClient({
                       name="ownership-filter"
                       checked={ownership === val}
                       onChange={() => setOwnership(val)}
-                      className="accent-[#0f766e]"
+                      className="accent-[#ff5522]"
                     />
                     <span>{label}</span>
                   </label>
@@ -706,7 +705,7 @@ export function RankingDirectoryClient({
                 id="rank-feeband"
                 value={feeBand}
                 onChange={(e) => setFeeBand(e.target.value as FeeBandKey)}
-                className="h-9 w-full rounded-lg border border-[#e2e8f0] bg-white px-3 text-xs text-[#0f172a] focus:border-[#0f766e] focus:outline-none"
+                className="h-9 w-full rounded-lg border border-[#e2e8f0] bg-white px-3 text-xs text-[#0f172a] focus:border-[#ff5522] focus:outline-none"
               >
                 {FEE_BANDS.map((fb) => (
                   <option key={fb.key} value={fb.key}>
@@ -724,7 +723,7 @@ export function RankingDirectoryClient({
                 id="rank-naac"
                 value={naacGrade}
                 onChange={(e) => setNaacGrade(e.target.value)}
-                className="h-9 w-full rounded-lg border border-[#e2e8f0] bg-white px-3 text-xs text-[#0f172a] focus:border-[#0f766e] focus:outline-none"
+                className="h-9 w-full rounded-lg border border-[#e2e8f0] bg-white px-3 text-xs text-[#0f172a] focus:border-[#ff5522] focus:outline-none"
               >
                 <option value="">All NAAC Grades</option>
                 {NAAC_OPTIONS.map((g) => (
@@ -743,7 +742,7 @@ export function RankingDirectoryClient({
                 id="rank-exam"
                 value={examFilter}
                 onChange={(e) => setExamFilter(e.target.value)}
-                className="h-9 w-full rounded-lg border border-[#e2e8f0] bg-white px-3 text-xs text-[#0f172a] focus:border-[#0f766e] focus:outline-none"
+                className="h-9 w-full rounded-lg border border-[#e2e8f0] bg-white px-3 text-xs text-[#0f172a] focus:border-[#ff5522] focus:outline-none"
               >
                 <option value="">All Entrance Exams</option>
                 {EXAM_OPTIONS.map((ex) => (
@@ -760,7 +759,7 @@ export function RankingDirectoryClient({
                 onClick={() => setSavedOnly((v) => !v)}
                 className={`w-full rounded-lg px-3.5 py-2 text-xs font-semibold transition ${
                   savedOnly
-                    ? 'border border-[#99f6e4] bg-[#f0fdfa] text-[#0f766e]'
+                    ? 'border border-[#ffcab8] bg-[#fff3ee] text-[#ff5522]'
                     : 'border border-[#e2e8f0] bg-white text-[#0f172a] hover:bg-[#f1f5f9]'
                 }`}
               >
@@ -778,7 +777,7 @@ export function RankingDirectoryClient({
           <div className="card-editorial space-y-3 p-4">
             <div className="flex flex-wrap items-center justify-between gap-2.5">
               <div className="text-sm font-medium text-[#0f172a]">
-                Found <span className="num-mono font-semibold text-[#0f766e]">{filteredAndSorted.length}</span> verified{' '}
+                Found <span className="num-mono font-semibold text-[#ff5522]">{filteredAndSorted.length}</span> verified{' '}
                 {activeTab.slugKey === 'all' ? '' : activeTab.tabLabel} colleges in {geographyLabel}
               </div>
 
@@ -788,7 +787,7 @@ export function RankingDirectoryClient({
                     type="button"
                     onClick={() => setViewMode('cards')}
                     className={`rounded-md px-3 py-1 transition ${
-                      viewMode === 'cards' ? 'bg-white text-[#0f766e] shadow-[0_1px_2px_rgba(15,23,42,0.06)]' : 'text-[#475569] hover:text-[#0f172a]'
+                      viewMode === 'cards' ? 'bg-white text-[#ff5522] shadow-[0_1px_2px_rgba(15,23,42,0.06)]' : 'text-[#475569] hover:text-[#0f172a]'
                     }`}
                   >
                     Card View
@@ -797,7 +796,7 @@ export function RankingDirectoryClient({
                     type="button"
                     onClick={() => setViewMode('table')}
                     className={`rounded-md px-3 py-1 transition ${
-                      viewMode === 'table' ? 'bg-white text-[#0f766e] shadow-[0_1px_2px_rgba(15,23,42,0.06)]' : 'text-[#475569] hover:text-[#0f172a]'
+                      viewMode === 'table' ? 'bg-white text-[#ff5522] shadow-[0_1px_2px_rgba(15,23,42,0.06)]' : 'text-[#475569] hover:text-[#0f172a]'
                     }`}
                   >
                     Table View
@@ -811,7 +810,7 @@ export function RankingDirectoryClient({
                   id="rank-sort"
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value as SortKey)}
-                  className="h-8 rounded-lg border border-[#e2e8f0] bg-white px-3 text-xs font-semibold text-[#0f172a] focus:border-[#0f766e] focus:outline-none"
+                  className="h-8 rounded-lg border border-[#e2e8f0] bg-white px-3 text-xs font-semibold text-[#0f172a] focus:border-[#ff5522] focus:outline-none"
                 >
                   <option value="merit">Merit &amp; NIRF Rank (Recommended)</option>
                   <option value="lowest_fee">Lowest Fees (High ROI)</option>
@@ -822,14 +821,14 @@ export function RankingDirectoryClient({
             </div>
 
             {activeFilters.length > 0 && (
-              <div className="flex flex-wrap items-center gap-1.5 border-t border-[#f1f5f9] pt-2.5 text-xs">
-                <span className="text-[#64748b]">Active:</span>
+              <div className="chip-scroll border-t border-[#f1f5f9] pt-2 text-xs">
+                <span className="shrink-0 text-[#64748b]">Active:</span>
                 {activeFilters.map((chip) => (
                   <button
                     key={chip.key}
                     type="button"
                     onClick={chip.clear}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-[#99f6e4] bg-[#f0fdfa] px-3 py-1 font-semibold text-[#0f766e] hover:bg-[#e2e8f0]"
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#ffcab8] bg-[#fff3ee] px-3 py-0.5 font-semibold text-[#ff5522] hover:bg-[#ffe4d9]"
                   >
                     <span>{chip.label}</span>
                     <span aria-hidden="true">&times;</span>
@@ -838,7 +837,7 @@ export function RankingDirectoryClient({
                 <button
                   type="button"
                   onClick={resetAll}
-                  className="ml-1 font-semibold text-[#0f766e] hover:underline"
+                  className="ml-1 shrink-0 font-semibold text-[#ff5522] hover:underline"
                 >
                   Clear All
                 </button>
@@ -870,7 +869,7 @@ export function RankingDirectoryClient({
                     const isCompared = compareSlugs.includes(c.slug);
                     return (
                       <tr key={c.slug} className="align-top transition hover:bg-[#f8fafc]">
-                        <td className="num-mono p-3.5 font-semibold text-[#0f766e]">#{idx + 1}</td>
+                        <td className="num-mono p-3.5 font-semibold text-[#ff5522]">#{idx + 1}</td>
                         <td className="p-3.5">
                           <div className="flex items-start gap-3">
                             <CollegeLogo
@@ -882,7 +881,7 @@ export function RankingDirectoryClient({
                               className="mt-0.5"
                             />
                             <div>
-                              <Link href={`/colleges/${c.slug}/`} className="font-semibold text-[#0f766e] hover:underline">
+                              <Link href={`/colleges/${c.slug}/`} className="font-semibold text-[#ff5522] hover:underline">
                                 {c.name}
                               </Link>
                               <div className="mt-0.5 text-xs text-[#475569]">
@@ -892,7 +891,7 @@ export function RankingDirectoryClient({
                                 </span>
                               </div>
                               {c.isFlagship && (
-                                <div className="mt-1.5 flex flex-wrap gap-2 text-[11px] font-semibold text-[#0f766e]">
+                                <div className="mt-1.5 flex flex-wrap gap-2 text-[11px] font-semibold text-[#ff5522]">
                                   <Link href={`/colleges/${c.slug}/courses/`} className="hover:underline">Courses</Link>
                                   <span className="text-[#e2e8f0]">·</span>
                                   <Link href={`/colleges/${c.slug}/fees/`} className="hover:underline">Fees</Link>
@@ -911,7 +910,7 @@ export function RankingDirectoryClient({
                           {item.feeInr !== null && item.feeInr > 0 && (
                             <Link
                               href="/ossp-odisha-scholarship-portal/"
-                              className="mt-1 inline-block text-[11px] font-semibold text-[#0f766e] hover:underline"
+                              className="mt-1 inline-block text-[11px] font-semibold text-[#ff5522] hover:underline"
                             >
                               e-Medhabruti / TFW Net ROI &rarr;
                             </Link>
@@ -940,7 +939,7 @@ export function RankingDirectoryClient({
                               onClick={() => toggleCompare(c.slug)}
                               className={`rounded-lg px-2.5 py-1 text-[11px] font-semibold transition ${
                                 isCompared
-                                  ? 'bg-[#0f766e] text-white'
+                                  ? 'bg-[#ff5522] text-white'
                                   : 'border border-[#e2e8f0] bg-white text-[#0f172a] hover:bg-[#f1f5f9]'
                               }`}
                             >
@@ -949,7 +948,7 @@ export function RankingDirectoryClient({
                             <button
                               type="button"
                               onClick={() => setModalCollege(c)}
-                              className="rounded-lg bg-[#0f766e] px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-[#115e59]"
+                              className="rounded-lg bg-[#ff5522] px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-[#e04416]"
                             >
                               Details
                             </button>
@@ -971,13 +970,13 @@ export function RankingDirectoryClient({
                 const isSaved = shortlistedSlugs.includes(c.slug);
 
                 return (
-                  <article key={c.slug} className="card-editorial-hover p-5">
-                    <div className="flex flex-wrap items-start justify-between gap-3">
-                      <div className="flex items-start gap-3">
+                  <article key={c.slug} className="card-editorial-hover p-3.5 sm:p-4">
+                    <div className="flex items-start justify-between gap-2.5">
+                      <div className="flex min-w-0 items-start gap-2.5">
                         <div
-                          className={`num-mono grid h-9 w-9 shrink-0 place-items-center rounded-lg border text-xs font-semibold sm:h-11 sm:w-11 ${
+                          className={`num-mono grid h-9 w-9 shrink-0 place-items-center rounded-lg border text-xs font-semibold sm:h-10 sm:w-10 ${
                             idx < 3
-                              ? 'border-[#99f6e4] bg-[#f0fdfa] text-[#0f766e]'
+                              ? 'border-[#ffcab8] bg-[#fff3ee] text-[#ff5522]'
                               : 'border-[#e2e8f0] bg-[#f8fafc] text-[#475569]'
                           }`}
                         >
@@ -992,55 +991,55 @@ export function RankingDirectoryClient({
                           size="md"
                         />
 
-                        <div>
-                          <div className="mb-1.5 flex flex-wrap items-center gap-1.5 text-[11px] font-semibold">
+                        <div className="min-w-0">
+                          <div className="chip-scroll mb-1 text-[11px] font-semibold">
                             <span
-                              className={`rounded px-2 py-0.5 ${
+                              className={`shrink-0 rounded px-2 py-0.5 ${
                                 isGovt ? 'bg-[#f0fdf4] text-[#15803d]' : 'bg-[#f1f5f9] text-[#1e293b]'
                               }`}
                             >
                               {c.ownershipDisplay}
                             </span>
                             {c.naacGrade && (
-                              <span className="num-mono rounded bg-[#f0fdf4] px-2 py-0.5 text-[#15803d]">
+                              <span className="num-mono shrink-0 rounded bg-[#f0fdf4] px-2 py-0.5 text-[#15803d]">
                                 NAAC {c.naacGrade}
                               </span>
                             )}
                             {c.nirfSummary && (
-                              <span className="num-mono rounded bg-[#f0fdfa] px-2 py-0.5 text-[#0f766e]">
+                              <span className="num-mono shrink-0 rounded bg-[#fff3ee] px-2 py-0.5 text-[#ff5522]">
                                 {c.nirfSummary}
                               </span>
                             )}
                           </div>
 
-                          <h3 className="text-base font-semibold tracking-[-0.1px] text-[#0f172a] sm:text-lg">
-                            <Link href={`/colleges/${c.slug}/`} className="hover:text-[#0f766e] hover:underline">
+                          <h3 className="text-[15px] font-semibold leading-snug tracking-[-0.1px] text-[#0f172a] sm:text-base">
+                            <Link href={`/colleges/${c.slug}/`} className="hover:text-[#ff5522] hover:underline">
                               {c.name}
                             </Link>
                           </h3>
-                          <p className="text-xs text-[#475569]">
+                          <p className="truncate text-xs text-[#475569]">
                             {c.cityName}, {c.district} · {c.institutionType}
                           </p>
                         </div>
                       </div>
 
                       {item.roiPercent !== null && item.roiPercent >= 70 && (
-                        <span className="num-mono rounded bg-[#f0fdf4] px-2.5 py-1 text-xs font-semibold text-[#15803d]">
+                        <span className="num-mono shrink-0 rounded bg-[#f0fdf4] px-2 py-0.5 text-[11px] font-semibold text-[#15803d]">
                           {item.roiPercent}% ROI
                         </span>
                       )}
                     </div>
 
                     {/* 3-Column Metrics Strip */}
-                    <div className="mt-4 grid grid-cols-1 gap-3 rounded-lg border border-[#f1f5f9] bg-[#f8fafc] p-4 sm:grid-cols-3">
+                    <div className="mt-2.5 grid grid-cols-1 gap-2 rounded-lg border border-[#f1f5f9] bg-[#f8fafc] p-2.5 sm:grid-cols-3 sm:p-3">
                       <div>
-                        <div className="text-[11px] font-semibold uppercase tracking-[0.3px] text-[#64748b]">Course Fees</div>
-                        <div className="num-mono mt-1 text-sm font-semibold text-[#0f172a]">{item.feeLabel}</div>
-                        <div className="text-xs text-[#475569]">{item.courseLabel} Total Fee</div>
+                        <div className="text-[11px] font-semibold uppercase tracking-[0.2px] text-[#64748b]">Course Fees</div>
+                        <div className="num-mono mt-0.5 text-sm font-semibold text-[#0f172a]">{item.feeLabel}</div>
+                        <div className="text-[11px] text-[#475569]">{item.courseLabel} Total Fee</div>
                         {item.feeInr !== null && item.feeInr > 0 && (
                           <Link
                             href="/ossp-odisha-scholarship-portal/"
-                            className="mt-1 inline-block text-[11px] font-semibold text-[#0f766e] hover:underline"
+                            className="mt-0.5 inline-block text-[11px] font-semibold text-[#ff5522] hover:underline"
                           >
                             OSSP e-Medhabruti / TFW &rarr;
                           </Link>
@@ -1048,11 +1047,11 @@ export function RankingDirectoryClient({
                       </div>
 
                       <div>
-                        <div className="text-[11px] font-semibold uppercase tracking-[0.3px] text-[#64748b]">Placements</div>
-                        <div className="num-mono mt-1 text-sm font-semibold text-[#0f172a]">
+                        <div className="text-[11px] font-semibold uppercase tracking-[0.2px] text-[#64748b]">Placements</div>
+                        <div className="num-mono mt-0.5 text-sm font-semibold text-[#0f172a]">
                           {item.avgPkgLabel !== 'Verify Report' ? `${item.avgPkgLabel} Avg` : 'Check Placement Report'}
                         </div>
-                        <div className="num-mono text-xs text-[#475569]">
+                        <div className="num-mono text-[11px] text-[#475569]">
                           {item.highPkgLabel !== '—' ? (
                             <span className="text-[#15803d]">Highest: {item.highPkgLabel}</span>
                           ) : (
@@ -1063,11 +1062,11 @@ export function RankingDirectoryClient({
                       </div>
 
                       <div>
-                        <div className="text-[11px] font-semibold uppercase tracking-[0.3px] text-[#64748b]">Admissions &amp; Cutoffs</div>
-                        <div className="mt-1 text-xs font-semibold text-[#0f172a]">
+                        <div className="text-[11px] font-semibold uppercase tracking-[0.2px] text-[#64748b]">Admissions &amp; Cutoffs</div>
+                        <div className="mt-0.5 text-xs font-semibold text-[#0f172a]">
                           {item.exams.slice(0, 3).join(', ') || 'Merit / Counseling'}
                         </div>
-                        <div className="text-xs text-[#475569]">
+                        <div className="text-[11px] text-[#475569]">
                           {item.cutoffNote || c.seatSummary || 'State & Central Counseling'}
                         </div>
                       </div>
@@ -1075,21 +1074,21 @@ export function RankingDirectoryClient({
 
                     {/* Direct Flagship Deep-Links */}
                     {c.isFlagship && (
-                      <div className="mt-3.5 flex flex-wrap items-center gap-2 border-b border-[#f1f5f9] pb-3 text-xs font-semibold text-[#0f766e]">
-                        <Link href={`/colleges/${c.slug}/`} className="hover:underline">Admissions</Link>
+                      <div className="chip-scroll mt-2.5 border-b border-[#f1f5f9] pb-2 text-xs font-semibold text-[#ff5522]">
+                        <Link href={`/colleges/${c.slug}/`} className="shrink-0 hover:underline">Admissions</Link>
                         <span className="text-[#e2e8f0]">&bull;</span>
-                        <Link href={`/colleges/${c.slug}/courses/`} className="hover:underline">Courses</Link>
+                        <Link href={`/colleges/${c.slug}/courses/`} className="shrink-0 hover:underline">Courses</Link>
                         <span className="text-[#e2e8f0]">&bull;</span>
-                        <Link href={`/colleges/${c.slug}/fees/`} className="hover:underline">Fees</Link>
+                        <Link href={`/colleges/${c.slug}/fees/`} className="shrink-0 hover:underline">Fees</Link>
                         <span className="text-[#e2e8f0]">&bull;</span>
-                        <Link href={`/colleges/${c.slug}/placements/`} className="hover:underline">Placements</Link>
+                        <Link href={`/colleges/${c.slug}/placements/`} className="shrink-0 hover:underline">Placements</Link>
                         <span className="text-[#e2e8f0]">&bull;</span>
-                        <Link href={`/colleges/${c.slug}/cutoff/`} className="hover:underline">Cutoff</Link>
+                        <Link href={`/colleges/${c.slug}/cutoff/`} className="shrink-0 hover:underline">Cutoff</Link>
                       </div>
                     )}
 
                     {/* Card Action Row */}
-                    <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2.5">
+                    <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
                       <div className="flex flex-wrap items-center gap-2">
                         <button
                           type="button"
@@ -1097,7 +1096,7 @@ export function RankingDirectoryClient({
                           aria-pressed={isCompared}
                           className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition ${
                             isCompared
-                              ? 'bg-[#0f766e] text-white'
+                              ? 'bg-[#ff5522] text-white'
                               : 'border border-[#e2e8f0] bg-white text-[#0f172a] hover:bg-[#f1f5f9]'
                           }`}
                         >
@@ -1107,7 +1106,7 @@ export function RankingDirectoryClient({
                         <button
                           type="button"
                           onClick={() => setModalCollege(c)}
-                          className="rounded-lg bg-[#0f766e] px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-[#115e59]"
+                          className="rounded-lg bg-[#ff5522] px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-[#e04416]"
                         >
                           View Details
                         </button>
@@ -1118,7 +1117,7 @@ export function RankingDirectoryClient({
                           aria-pressed={isSaved}
                           className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                             isSaved
-                              ? 'border border-[#99f6e4] bg-[#f0fdfa] text-[#0f766e]'
+                              ? 'border border-[#ffcab8] bg-[#fff3ee] text-[#ff5522]'
                               : 'border border-[#e2e8f0] bg-white text-[#475569] hover:bg-[#f1f5f9] hover:text-[#0f172a]'
                           }`}
                         >
@@ -1127,7 +1126,7 @@ export function RankingDirectoryClient({
                       </div>
 
                       <div className="flex items-center gap-3 text-xs">
-                        <Link href={`/colleges/${c.slug}/`} className="font-semibold text-[#0f766e] hover:underline">
+                        <Link href={`/colleges/${c.slug}/`} className="font-semibold text-[#ff5522] hover:underline">
                           Full Page &rarr;
                         </Link>
                         {c.officialWebsite && (
@@ -1135,7 +1134,7 @@ export function RankingDirectoryClient({
                             href={c.officialWebsite}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-[#475569] hover:text-[#0f766e] hover:underline"
+                            className="text-[#475569] hover:text-[#ff5522] hover:underline"
                           >
                             {new URL(c.officialWebsite).hostname} &nearr;
                           </a>
@@ -1160,7 +1159,7 @@ export function RankingDirectoryClient({
             {kpi.cheapestGovtItem && (
               <li>
                 <strong className="font-semibold text-[#0f172a]">Most Affordable Government Option:</strong>{' '}
-                <Link href={`/colleges/${kpi.cheapestGovtItem.college.slug}/`} className="font-semibold text-[#0f766e] hover:underline">
+                <Link href={`/colleges/${kpi.cheapestGovtItem.college.slug}/`} className="font-semibold text-[#ff5522] hover:underline">
                   {kpi.cheapestGovtItem.college.name}
                 </Link>{' '}
                 (<span className="num-mono">{kpi.cheapestGovtItem.feeLabel}</span> · Strictly verified{' '}
@@ -1170,7 +1169,7 @@ export function RankingDirectoryClient({
             {kpi.bestRoiItem && (
               <li>
                 <strong className="font-semibold text-[#0f172a]">Top Verified ROI Pick:</strong>{' '}
-                <Link href={`/colleges/${kpi.bestRoiItem.college.slug}/`} className="font-semibold text-[#0f766e] hover:underline">
+                <Link href={`/colleges/${kpi.bestRoiItem.college.slug}/`} className="font-semibold text-[#ff5522] hover:underline">
                   {kpi.bestRoiItem.college.name}
                 </Link>{' '}
                 — <strong className="num-mono text-[#15803d]">{kpi.bestRoiItem.roiPercent}% ROI</strong> (
@@ -1191,13 +1190,13 @@ export function RankingDirectoryClient({
           </h2>
           <p className="mt-2.5 text-sm leading-relaxed text-[#475569]">{activeTab.cutoffSummary}</p>
           <div className="mt-4 flex flex-wrap gap-2 text-xs font-semibold">
-            <Link href="/tools/ojee-rank-college-predictor/" className="rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-1.5 text-[#0f766e] transition hover:bg-[#f0fdfa]">
+            <Link href="/tools/ojee-rank-college-predictor/" className="rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-1.5 text-[#ff5522] transition hover:bg-[#fff3ee]">
               OJEE Rank Predictor &rarr;
             </Link>
-            <Link href="/tools/sams-odisha-plus-3-cutoff-checker/" className="rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-1.5 text-[#0f766e] transition hover:bg-[#f0fdfa]">
+            <Link href="/tools/sams-odisha-plus-3-cutoff-checker/" className="rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-1.5 text-[#ff5522] transition hover:bg-[#fff3ee]">
               SAMS +3 Cutoff Checker &rarr;
             </Link>
-            <Link href="/tools/odisha-college-fee-scholarship-roi-calculator/" className="rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-1.5 text-[#0f766e] transition hover:bg-[#f0fdfa]">
+            <Link href="/tools/odisha-college-fee-scholarship-roi-calculator/" className="rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-1.5 text-[#ff5522] transition hover:bg-[#fff3ee]">
               Fee &amp; e-Medhabruti Calculator &rarr;
             </Link>
           </div>

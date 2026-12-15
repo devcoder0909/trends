@@ -129,7 +129,7 @@ export default async function EditorialPolicyPage() {
               Institution records cross-check NIRF rankings, NAAC accreditation grades, AISHE identifiers, UGC/AICTE/NMC
               approvals, and state counselling participation before publication. Corrections backed by official circulars
               can be submitted via our{' '}
-              <Link href="/contact/" className="font-medium text-[#0f766e] hover:underline">
+              <Link href="/contact/" className="font-medium text-[#ff5522] hover:underline">
                 Contact page
               </Link>
               .
@@ -164,7 +164,7 @@ export default async function EditorialPolicyPage() {
                       href={url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="break-all text-xs font-medium text-[#0f766e] hover:underline"
+                      className="break-all text-xs font-medium text-[#ff5522] hover:underline"
                     >
                       {url} &rarr;
                     </a>
@@ -176,16 +176,16 @@ export default async function EditorialPolicyPage() {
         </section>
 
         <footer className="flex flex-wrap gap-4 border-t border-[#e2e8f0] pt-4 text-xs font-medium">
-          <Link href="/disclaimer/" className="text-[#0f766e] hover:underline">
+          <Link href="/disclaimer/" className="text-[#ff5522] hover:underline">
             Admission &amp; Cutoff Disclaimer &rarr;
           </Link>
-          <Link href="/privacy-policy/" className="text-[#0f766e] hover:underline">
+          <Link href="/privacy-policy/" className="text-[#ff5522] hover:underline">
             Privacy Policy &rarr;
           </Link>
-          <Link href="/about/" className="text-[#0f766e] hover:underline">
+          <Link href="/about/" className="text-[#ff5522] hover:underline">
             About Us &rarr;
           </Link>
-          <Link href="/colleges-odisha/" className="text-[#0f766e] hover:underline">
+          <Link href="/colleges-odisha/" className="text-[#ff5522] hover:underline">
             Browse Verified Odisha Colleges &rarr;
           </Link>
         </footer>

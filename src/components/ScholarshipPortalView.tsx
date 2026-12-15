@@ -144,7 +144,7 @@ export function ScholarshipPortalView({
             href={dataset.officialPortalUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#0f766e] px-5 py-2 text-xs font-medium text-white transition hover:bg-[#115e59]"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#ff5522] px-5 py-2 text-xs font-medium text-white transition hover:bg-[#e04416]"
           >
             Official Portal: scholarship.odisha.gov.in &rarr;
           </a>
@@ -156,18 +156,18 @@ export function ScholarshipPortalView({
           </Link>
           <Link
             href="/national-scholarship-portal/"
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#f1f5f9] px-5 py-2 text-xs font-medium text-[#0f766e] transition hover:bg-[#e2e8f0]"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#f1f5f9] px-5 py-2 text-xs font-medium text-[#ff5522] transition hover:bg-[#e2e8f0]"
           >
             Central Schemes: National Scholarship Portal (NSP) &rarr;
           </Link>
         </div>
 
-        <nav aria-label="Scholarship page sections" className="mt-4 flex flex-wrap gap-2">
+        <nav aria-label="Scholarship page sections" className="chip-scroll mt-3.5 pb-0.5">
           {tocLinks.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="rounded-full bg-[#f1f5f9] px-3.5 py-1.5 text-xs font-medium text-[#0f172a] transition hover:bg-[#e2e8f0]"
+              className="shrink-0 rounded-full bg-[#f1f5f9] px-3.5 py-1.5 text-xs font-medium text-[#0f172a] transition hover:bg-[#fff3ee] hover:text-[#ff5522]"
             >
               {item.label}
             </a>
@@ -270,7 +270,7 @@ export function ScholarshipPortalView({
             <tbody className="divide-y divide-[#e2e8f0]">
               {dataset.schemes.map((s) => (
                 <tr key={s.id} className="hover:bg-[#f8fafc]">
-                  <td className="p-3.5 font-semibold text-[#0f766e]">
+                  <td className="p-3.5 font-semibold text-[#ff5522]">
                     <a href={`#${s.id}`} className="hover:underline">
                       {s.name}
                     </a>
@@ -304,7 +304,7 @@ export function ScholarshipPortalView({
                     {s.benefitAmount}
                   </span>
                 </div>
-                <div className="mt-1 text-xs font-medium text-[#0f766e]">{s.department}</div>
+                <div className="mt-1 text-xs font-medium text-[#ff5522]">{s.department}</div>
                 <dl className="mt-3 space-y-1.5 text-xs text-[#475569]">
                   <div>
                     <dt className="inline font-semibold text-[#0f172a]">Domicile / Group: </dt>
@@ -349,7 +349,7 @@ export function ScholarshipPortalView({
         <ol className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2">
           {dataset.applicationSteps.map((step) => (
             <li key={step.step} className="rounded-xl border border-[#f1f5f9] bg-[#f8fafc] p-4">
-              <div className="num-mono text-xs font-semibold uppercase text-[#0f766e]">Step {step.step}</div>
+              <div className="num-mono text-xs font-semibold uppercase text-[#ff5522]">Step {step.step}</div>
               <div className="mt-0.5 text-sm font-semibold text-[#0f172a]">{step.title}</div>
               <p className="mt-1 text-xs leading-relaxed text-[#475569]">{step.detail}</p>
             </li>
@@ -381,7 +381,7 @@ export function ScholarshipPortalView({
               Explore government universities, engineering, medical, and SAMS +3 autonomous institutions participating in OSSP &amp; TFW.
             </p>
           </div>
-          <Link href="/ojee-counselling-odisha/" className="text-sm font-medium text-[#0f766e] hover:underline">
+          <Link href="/ojee-counselling-odisha/" className="text-sm font-medium text-[#ff5522] hover:underline">
             OJEE TFW &amp; Counselling Guide &rarr;
           </Link>
         </div>
@@ -409,7 +409,7 @@ export function ScholarshipPortalView({
               <Link
                 key={rp.slug}
                 href={`/${rp.slug}/`}
-                className="card-editorial-hover flex items-center justify-between px-4 py-3.5 text-sm font-medium text-[#0f766e]"
+                className="card-editorial-hover flex items-center justify-between px-4 py-3.5 text-sm font-medium text-[#ff5522]"
               >
                 <span>{rp.label}</span>
                 <span>&rarr;</span>

@@ -147,7 +147,7 @@ export function ChseBseView({ page, allBoardPillars, unifiedDirectoryPages }: Ch
 
       <section className="card-editorial p-6 sm:p-8">
         <div className="mb-3 flex flex-wrap gap-2 text-xs font-medium">
-          <span className="rounded-full border border-[#99f6e4] bg-[#f0fdfa] px-2.5 py-1 text-[#0f766e]">
+          <span className="rounded-full border border-[#ffcab8] bg-[#fff3ee] px-2.5 py-1 text-[#ff5522]">
             {page.badgeLabel}
           </span>
           <span className="rounded-full bg-[#f0fdf4] px-2.5 py-1 text-[#15803d]">
@@ -182,7 +182,7 @@ export function ChseBseView({ page, allBoardPillars, unifiedDirectoryPages }: Ch
               href={page.officialPortal}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-1 inline-block break-all text-sm font-semibold text-[#0f766e] hover:underline"
+              className="mt-1 inline-block break-all text-sm font-semibold text-[#ff5522] hover:underline"
             >
               {page.officialPortal}
             </a>
@@ -190,19 +190,19 @@ export function ChseBseView({ page, allBoardPillars, unifiedDirectoryPages }: Ch
           <ul className="mt-3 space-y-1.5 text-xs text-[#475569]">
             <li className="flex items-center justify-between gap-2 border-b border-[#e2e8f0] pb-1.5">
               <span>BSE Odisha (10th HSC)</span>
-              <a href="https://www.bseodisha.ac.in" target="_blank" rel="noopener noreferrer" className="font-medium text-[#0f766e] hover:underline">
+              <a href="https://www.bseodisha.ac.in" target="_blank" rel="noopener noreferrer" className="font-medium text-[#ff5522] hover:underline">
                 www.bseodisha.ac.in
               </a>
             </li>
             <li className="flex items-center justify-between gap-2 border-b border-[#e2e8f0] pb-1.5">
               <span>CHSE Odisha (+2 Council)</span>
-              <a href="https://chseodisha.nic.in" target="_blank" rel="noopener noreferrer" className="font-medium text-[#0f766e] hover:underline">
+              <a href="https://chseodisha.nic.in" target="_blank" rel="noopener noreferrer" className="font-medium text-[#ff5522] hover:underline">
                 chseodisha.nic.in
               </a>
             </li>
             <li className="flex items-center justify-between gap-2">
               <span>SAMS Odisha (+2 &amp; +3)</span>
-              <a href="https://samsodisha.gov.in" target="_blank" rel="noopener noreferrer" className="font-medium text-[#0f766e] hover:underline">
+              <a href="https://samsodisha.gov.in" target="_blank" rel="noopener noreferrer" className="font-medium text-[#ff5522] hover:underline">
                 samsodisha.gov.in
               </a>
             </li>
@@ -236,13 +236,13 @@ export function ChseBseView({ page, allBoardPillars, unifiedDirectoryPages }: Ch
               <Link
                 key={card.href}
                 href={card.href}
-                className="card-editorial-hover flex items-center justify-between px-4 py-3.5 text-sm font-semibold text-[#0f172a] hover:text-[#0f766e]"
+                className="card-editorial-hover flex items-center justify-between px-4 py-3.5 text-sm font-semibold text-[#0f172a] hover:text-[#ff5522]"
               >
                 <div>
                   <div>{card.title}</div>
                   <div className="text-xs font-normal text-[#475569]">{card.meta}</div>
                 </div>
-                <span className="text-[#0f766e]">&rarr;</span>
+                <span className="text-[#ff5522]">&rarr;</span>
               </Link>
             ))}
           </div>
@@ -259,7 +259,7 @@ export function ChseBseView({ page, allBoardPillars, unifiedDirectoryPages }: Ch
               <Link
                 key={sibling.slug}
                 href={`/${sibling.slug}/`}
-                className="card-editorial-hover flex items-center justify-between px-4 py-3.5 text-sm font-medium text-[#0f766e]"
+                className="card-editorial-hover flex items-center justify-between px-4 py-3.5 text-sm font-medium text-[#ff5522]"
               >
                 <div>
                   <div>{sibling.label}</div>

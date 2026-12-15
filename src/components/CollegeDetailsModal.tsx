@@ -70,7 +70,7 @@ export function CollegeDetailsModal({
                   </span>
                 )}
                 {college.nirfSummary && (
-                  <span className="num-mono rounded bg-[#f0fdfa] px-2 py-0.5 text-[#0f766e]">
+                  <span className="num-mono rounded bg-[#fff3ee] px-2 py-0.5 text-[#ff5522]">
                     {college.nirfSummary}
                   </span>
                 )}
@@ -102,7 +102,7 @@ export function CollegeDetailsModal({
                 {college.admissionChannel || college.exams.join(', ') || 'Verify on official portal'}
               </div>
               {college.cutoffSnapshot && (
-                <div className="mt-1.5 text-xs text-[#0f766e]">
+                <div className="mt-1.5 text-xs text-[#ff5522]">
                   <strong className="font-semibold">Cutoff Snapshot:</strong> {college.cutoffSnapshot}
                 </div>
               )}
@@ -165,7 +165,7 @@ export function CollegeDetailsModal({
             <div className="flex flex-wrap gap-2">
               <Link
                 href={`/colleges/${college.slug}/`}
-                className="rounded-lg bg-[#0f766e] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#115e59]"
+                className="rounded-lg bg-[#ff5522] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#e04416]"
               >
                 Open Full College Profile &rarr;
               </Link>
@@ -174,7 +174,7 @@ export function CollegeDetailsModal({
                 onClick={() => onToggleCompare(college.slug)}
                 className={`rounded-lg px-4 py-2 text-xs font-semibold transition ${
                   isCompared
-                    ? 'bg-[#0f766e] text-white'
+                    ? 'bg-[#ff5522] text-white'
                     : 'border border-[#e2e8f0] bg-white text-[#0f172a] hover:bg-[#f1f5f9]'
                 }`}
               >
@@ -187,7 +187,7 @@ export function CollegeDetailsModal({
                 href={college.officialWebsite}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-xs font-semibold text-[#0f766e] hover:underline"
+                className="text-xs font-semibold text-[#ff5522] hover:underline"
               >
                 Official Portal ({new URL(college.officialWebsite).hostname}) &nearr;
               </a>

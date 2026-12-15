@@ -120,7 +120,7 @@ export function CbsePercentageCalculator() {
             onClick={() => handleClassSwitch('10')}
             className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
               boardClass === '10'
-                ? 'bg-[#0f766e] text-white'
+                ? 'bg-[#ff5522] text-white'
                 : 'bg-[#f1f5f9] text-[#0f172a] hover:bg-[#e2e8f0]'
             }`}
           >
@@ -131,7 +131,7 @@ export function CbsePercentageCalculator() {
             onClick={() => handleClassSwitch('12')}
             className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
               boardClass === '12'
-                ? 'bg-[#0f766e] text-white'
+                ? 'bg-[#ff5522] text-white'
                 : 'bg-[#f1f5f9] text-[#0f172a] hover:bg-[#e2e8f0]'
             }`}
           >
@@ -161,7 +161,7 @@ export function CbsePercentageCalculator() {
                   value={sub.marks}
                   onChange={(e) => handleMarkChange(sub.id, e.target.value)}
                   placeholder="0-100"
-                  className="num-mono w-full rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-1.5 text-sm font-medium text-[#0f172a] focus:border-[#0f766e] focus:outline-none"
+                  className="num-mono w-full rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-1.5 text-sm font-medium text-[#0f172a] focus:border-[#ff5522] focus:outline-none"
                 />
                 <span className="num-mono text-xs font-medium text-[#475569]">/ 100</span>
               </div>
@@ -175,7 +175,7 @@ export function CbsePercentageCalculator() {
               <div className="grid grid-cols-2 gap-3">
                 <div className="card-editorial p-3.5">
                   <div className="text-[11px] font-medium uppercase tracking-wide text-[#475569]">Best-of-5 Score</div>
-                  <div className="num-mono mt-1 text-2xl font-medium text-[#0f766e]">{stats.best5Pct}%</div>
+                  <div className="num-mono mt-1 text-2xl font-medium text-[#ff5522]">{stats.best5Pct}%</div>
                   <div className="num-mono text-xs text-[#475569]">{stats.best5Sum} / 500</div>
                 </div>
                 <div className="card-editorial p-3.5">
@@ -226,7 +226,7 @@ export function CbsePercentageCalculator() {
                     </div>
                   )}
                   <div className="pt-1">
-                    <Link href="/sams-odisha-plus-3-admission/" className="font-medium text-[#0f766e] hover:underline">
+                    <Link href="/sams-odisha-plus-3-admission/" className="font-medium text-[#ff5522] hover:underline">
                       Check SAMS Odisha +3 Cutoffs &rarr;
                     </Link>
                   </div>

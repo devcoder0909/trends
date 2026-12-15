@@ -65,7 +65,7 @@ export function CollegeLogo({
       ) : (
         <span
           aria-hidden="true"
-          className={`num-mono font-semibold tracking-tight ${isGovt ? 'text-[#0f766e]' : 'text-[#334155]'}`}
+          className={`num-mono font-semibold tracking-tight ${isGovt ? 'text-[#ff5522]' : 'text-[#334155]'}`}
         >
           {monogram}
         </span>

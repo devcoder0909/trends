@@ -280,7 +280,7 @@ export default async function CollegeProfilePage({
         </div>
         <div className="card-editorial p-5">
           <div className="text-[11px] font-semibold uppercase tracking-[0.3px] text-[#64748b]">NIRF / NAAC</div>
-          <div className="num-mono mt-1.5 text-sm font-medium text-[#0f766e]">
+          <div className="num-mono mt-1.5 text-sm font-medium text-[#ff5522]">
             {[stats.nirfSummary, stats.naacGrade ? `NAAC ${stats.naacGrade}` : null].filter(Boolean).join(' · ') ||
               'Not listed'}
           </div>
@@ -423,7 +423,7 @@ export default async function CollegeProfilePage({
                   href={src.sourceUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#0f766e] hover:underline"
+                  className="text-[#ff5522] hover:underline"
                 >
                   {src.sourceUrl}
                 </a>
@@ -455,7 +455,7 @@ export default async function CollegeProfilePage({
             <Link
               key={hl.href}
               href={hl.href}
-              className="rounded-full bg-[#f1f5f9] px-3.5 py-1.5 text-xs font-semibold text-[#1e293b] transition hover:border-[#99f6e4] hover:bg-[#f0fdfa] hover:text-[#0f766e]"
+              className="rounded-full bg-[#f1f5f9] px-3.5 py-1.5 text-xs font-semibold text-[#1e293b] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#ff5522]"
             >
               {hl.label}
             </Link>

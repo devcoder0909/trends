@@ -71,13 +71,13 @@ export function DirectoryClient({ colleges, heading = 'Search & Filter Colleges'
       <div className="card-editorial p-5 sm:p-6">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-xl font-semibold tracking-[-0.2px] text-[#0f172a]">{heading}</h2>
-          <span className="num-mono rounded bg-[#f0fdfa] px-2.5 py-1 text-xs font-medium text-[#0f766e]">
+          <span className="num-mono rounded bg-[#fff3ee] px-2.5 py-1 text-xs font-medium text-[#ff5522]">
             {filtered.length} / {colleges.length} verified
           </span>
         </div>
 
         {/* Quick Ownership Pills */}
-        <div className="mb-4 flex flex-wrap items-center gap-2">
+        <div className="chip-scroll mb-3">
           {(
             [
               ['All', 'All Colleges'],
@@ -89,9 +89,9 @@ export function DirectoryClient({ colleges, heading = 'Search & Filter Colleges'
               key={val}
               type="button"
               onClick={() => setOwnership(val)}
-              className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+              className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
                 ownership === val
-                  ? 'border border-[#99f6e4] bg-[#f0fdfa] text-[#0f766e]'
+                  ? 'border border-[#ffcab8] bg-[#fff3ee] text-[#ff5522]'
                   : 'border border-transparent bg-[#f1f5f9] text-[#1e293b] hover:bg-[#e2e8f0]'
               }`}
             >
@@ -102,9 +102,9 @@ export function DirectoryClient({ colleges, heading = 'Search & Filter Colleges'
           <button
             type="button"
             onClick={() => setSavedOnly((v) => !v)}
-            className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+            className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
               savedOnly
-                ? 'border border-[#99f6e4] bg-[#f0fdfa] text-[#0f766e]'
+                ? 'border border-[#ffcab8] bg-[#fff3ee] text-[#ff5522]'
                 : 'border border-[#e2e8f0] bg-white text-[#1e293b] hover:bg-[#f1f5f9]'
             }`}
           >
@@ -123,7 +123,7 @@ export function DirectoryClient({ colleges, heading = 'Search & Filter Colleges'
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="e.g. NIT Rourkela, BTech, MBBS, OJEE..."
-              className="h-10 w-full rounded-lg border border-[#e2e8f0] bg-white px-3.5 text-sm text-[#0f172a] placeholder:text-[#94a3b8] focus:border-[#0f766e] focus:outline-none"
+              className="h-10 w-full rounded-lg border border-[#e2e8f0] bg-white px-3.5 text-sm text-[#0f172a] placeholder:text-[#94a3b8] focus:border-[#ff5522] focus:outline-none"
             />
           </div>
 
@@ -136,7 +136,7 @@ export function DirectoryClient({ colleges, heading = 'Search & Filter Colleges'
                 id="dir-city"
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
-                className="h-10 w-full rounded-lg border border-[#e2e8f0] bg-white px-3.5 text-sm text-[#0f172a] focus:border-[#0f766e] focus:outline-none"
+                className="h-10 w-full rounded-lg border border-[#e2e8f0] bg-white px-3.5 text-sm text-[#0f172a] focus:border-[#ff5522] focus:outline-none"
               >
                 <option value="">All cities</option>
                 {cities.map((ct) => (
@@ -156,7 +156,7 @@ export function DirectoryClient({ colleges, heading = 'Search & Filter Colleges'
               id="dir-stream"
               value={stream}
               onChange={(e) => setStream(e.target.value)}
-              className="h-10 w-full rounded-lg border border-[#e2e8f0] bg-white px-3.5 text-sm text-[#0f172a] focus:border-[#0f766e] focus:outline-none"
+              className="h-10 w-full rounded-lg border border-[#e2e8f0] bg-white px-3.5 text-sm text-[#0f172a] focus:border-[#ff5522] focus:outline-none"
             >
               <option value="">All streams</option>
               {STREAM_OPTIONS.map((st) => (
@@ -175,7 +175,7 @@ export function DirectoryClient({ colleges, heading = 'Search & Filter Colleges'
               id="dir-exam"
               value={exam}
               onChange={(e) => setExam(e.target.value)}
-              className="h-10 w-full rounded-lg border border-[#e2e8f0] bg-white px-3.5 text-sm text-[#0f172a] focus:border-[#0f766e] focus:outline-none"
+              className="h-10 w-full rounded-lg border border-[#e2e8f0] bg-white px-3.5 text-sm text-[#0f172a] focus:border-[#ff5522] focus:outline-none"
             >
               <option value="">All exams</option>
               {EXAM_OPTIONS.map((ex) => (
@@ -188,23 +188,23 @@ export function DirectoryClient({ colleges, heading = 'Search & Filter Colleges'
         </div>
 
         {activeChips.length > 0 && (
-          <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[#f1f5f9] pt-3 text-xs">
-            <span className="font-medium text-[#64748b]">Active filters:</span>
+          <div className="chip-scroll mt-3 border-t border-[#f1f5f9] pt-2.5 text-xs">
+            <span className="shrink-0 font-medium text-[#64748b]">Active filters:</span>
             {activeChips.map((chip) => (
               <button
                 key={chip.key}
                 type="button"
                 onClick={chip.clear}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#99f6e4] bg-[#f0fdfa] px-3 py-1 font-semibold text-[#0f766e] transition hover:bg-[#e2e8f0]"
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#ffcab8] bg-[#fff3ee] px-3 py-1 font-semibold text-[#ff5522] transition hover:bg-[#ffe4d9]"
               >
                 <span>{chip.label}</span>
-                <span aria-hidden="true" className="text-[#0f766e]">&times;</span>
+                <span aria-hidden="true" className="text-[#ff5522]">&times;</span>
               </button>
             ))}
             <button
               type="button"
               onClick={resetAll}
-              className="ml-1 font-semibold text-[#0f766e] hover:underline"
+              className="ml-1 shrink-0 font-semibold text-[#ff5522] hover:underline"
             >
               Clear all
             </button>
@@ -213,11 +213,11 @@ export function DirectoryClient({ colleges, heading = 'Search & Filter Colleges'
       </div>
 
       {filtered.length === 0 ? (
-        <div className="card-editorial p-8 text-center text-sm text-[#475569]">
+        <div className="card-editorial p-6 text-center text-sm text-[#475569]">
           No colleges match your selected filters. Try resetting one or more filters.
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((college) => (
             <CollegeCard key={college.slug} college={college} />
           ))}

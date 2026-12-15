@@ -183,7 +183,7 @@ export default async function CollegeCoursesPage({
         >
           {master.admissionChannel && (
             <div>
-              <div className="text-[11px] font-medium uppercase tracking-wide text-[#0f766e]">
+              <div className="text-[11px] font-medium uppercase tracking-wide text-[#ff5522]">
                 Admission Channel
               </div>
               <div className="mt-1 text-sm font-semibold text-[#0f172a]">{master.admissionChannel}</div>
@@ -233,10 +233,10 @@ export default async function CollegeCoursesPage({
       </section>
 
       <div className="flex flex-wrap gap-3 text-sm font-medium">
-        <Link href={`/colleges/${college.slug}/fees/`} className="rounded-full bg-[#f1f5f9] px-4 py-2 text-[#0f766e] hover:bg-[#e2e8f0]">
+        <Link href={`/colleges/${college.slug}/fees/`} className="rounded-full bg-[#f1f5f9] px-4 py-2 text-[#ff5522] hover:bg-[#e2e8f0]">
           View {focusName} Fees &rarr;
         </Link>
-        <Link href={`/colleges/${college.slug}/cutoff/`} className="rounded-full bg-[#f1f5f9] px-4 py-2 text-[#0f766e] hover:bg-[#e2e8f0]">
+        <Link href={`/colleges/${college.slug}/cutoff/`} className="rounded-full bg-[#f1f5f9] px-4 py-2 text-[#ff5522] hover:bg-[#e2e8f0]">
           View {focusName} Cutoffs &rarr;
         </Link>
       </div>

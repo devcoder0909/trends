@@ -479,7 +479,7 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
       {/* Top Bar: Light SaaS Navigation + Search */}
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
         <Link href="/" className="inline-flex shrink-0 items-center gap-2.5 font-semibold text-[#0f172a]">
-          <span className="inline-grid h-9 w-9 place-items-center rounded-lg bg-[#0f766e] text-xs font-semibold text-white">
+          <span className="inline-grid h-9 w-9 place-items-center rounded-lg bg-[#ff5522] text-xs font-semibold text-white">
             OC
           </span>
           <span className="text-sm tracking-tight sm:text-base">{siteName}</span>
@@ -489,7 +489,7 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
         <div className="relative order-3 w-full md:order-2 md:max-w-xl md:flex-1">
           <form
             onSubmit={handleSearchSubmit}
-            className="flex h-10 items-center overflow-hidden rounded-lg border border-[#e2e8f0] bg-white p-1 focus-within:border-[#0f766e]"
+            className="flex h-10 items-center overflow-hidden rounded-lg border border-[#e2e8f0] bg-white p-1 focus-within:border-[#ff5522]"
           >
             <input
               type="search"
@@ -506,7 +506,7 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
             />
             <button
               type="submit"
-              className="shrink-0 rounded-md bg-[#0f766e] px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-[#115e59] sm:text-sm"
+              className="shrink-0 rounded-md bg-[#ff5522] px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-[#e04416] sm:text-sm"
             >
               Search
             </button>
@@ -525,9 +525,9 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
                       href={hub.href}
                       onMouseDown={(e) => e.preventDefault()}
                       onClick={() => setSearchOpen(false)}
-                      className="block rounded-lg px-3 py-2 hover:bg-[#f0fdfa]"
+                      className="block rounded-lg px-3 py-2 hover:bg-[#fff3ee]"
                     >
-                      <div className="text-xs font-semibold text-[#0f766e]">{hub.title}</div>
+                      <div className="text-xs font-semibold text-[#ff5522]">{hub.title}</div>
                       <div className="text-[11px] text-[#475569]">{hub.subtitle}</div>
                     </Link>
                   ))}
@@ -553,7 +553,7 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
                           {col.cityName} · {col.ownership}
                         </div>
                       </div>
-                      <span className="text-[11px] font-semibold text-[#0f766e]">&rarr;</span>
+                      <span className="text-[11px] font-semibold text-[#ff5522]">&rarr;</span>
                     </Link>
                   ))}
                 </div>
@@ -597,8 +597,8 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
                   href={cat.href}
                   className={`inline-flex items-center gap-1 border-b-2 px-3 py-2.5 text-xs font-medium tracking-wide transition ${
                     isActive
-                      ? 'border-[#0f766e] text-[#0f766e]'
-                      : 'border-transparent text-[#475569] hover:border-[#0f766e] hover:text-[#0f172a]'
+                      ? 'border-[#ff5522] text-[#ff5522]'
+                      : 'border-transparent text-[#475569] hover:border-[#ff5522] hover:text-[#0f172a]'
                   }`}
                 >
                   <span>{cat.label}</span>
@@ -632,7 +632,7 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
                     onClick={() => setActiveSectionIdx(idx)}
                     className={`flex w-full items-center justify-between px-4 py-2.5 text-left text-xs font-semibold transition ${
                       selected
-                        ? 'border-l-4 border-[#0f766e] bg-white text-[#0f766e]'
+                        ? 'border-l-4 border-[#ff5522] bg-white text-[#ff5522]'
                         : 'text-[#475569] hover:bg-white hover:text-[#0f172a]'
                     }`}
                   >
@@ -654,7 +654,7 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
                     <Link
                       href={item.href}
                       onClick={() => setActiveMenuId(null)}
-                      className="block rounded-lg px-3 py-1.5 text-sm font-medium text-[#0f172a] hover:bg-[#f0fdfa] hover:text-[#0f766e]"
+                      className="block rounded-lg px-3 py-1.5 text-sm font-medium text-[#0f172a] hover:bg-[#fff3ee] hover:text-[#ff5522]"
                     >
                       {item.label}
                     </Link>
@@ -674,7 +674,7 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
                     <Link
                       href={feat.href}
                       onClick={() => setActiveMenuId(null)}
-                      className="block rounded-lg px-3 py-1.5 text-sm text-[#475569] hover:bg-white hover:text-[#0f766e]"
+                      className="block rounded-lg px-3 py-1.5 text-sm text-[#475569] hover:bg-white hover:text-[#ff5522]"
                     >
                       {feat.label}
                     </Link>
@@ -695,7 +695,7 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
                 <Link
                   href={cat.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="block text-sm font-semibold text-[#0f766e]"
+                  className="block text-sm font-semibold text-[#ff5522]"
                 >
                   {cat.label}
                 </Link>
@@ -705,7 +705,7 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
                       key={lnk.href}
                       href={lnk.href}
                       onClick={() => setMobileMenuOpen(false)}
-                      className="rounded-full bg-[#f1f5f9] px-3 py-1 text-xs font-semibold text-[#1e293b] hover:bg-[#f0fdfa] hover:text-[#0f766e]"
+                      className="rounded-full bg-[#f1f5f9] px-3 py-1 text-xs font-semibold text-[#1e293b] hover:bg-[#fff3ee] hover:text-[#ff5522]"
                     >
                       {lnk.label}
                     </Link>

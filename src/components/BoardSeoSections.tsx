@@ -118,13 +118,13 @@ export function BoardSeoSections({ rich, topicKeywords, childrenAfterOverview }:
               <Link
                 key={link.href}
                 href={link.href}
-                className="card-editorial-hover flex items-center justify-between bg-[#f8fafc] px-5 py-4 text-sm font-semibold text-[#0f172a] hover:text-[#0f766e]"
+                className="card-editorial-hover flex items-center justify-between bg-[#f8fafc] px-5 py-4 text-sm font-semibold text-[#0f172a] hover:text-[#ff5522]"
               >
                 <div>
                   <div>{link.title}</div>
                   <div className="text-xs font-normal text-[#475569]">{link.subtitle}</div>
                 </div>
-                <span className="text-[#0f766e]">&rarr;</span>
+                <span className="text-[#ff5522]">&rarr;</span>
               </Link>
             ))}
           </div>
