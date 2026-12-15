@@ -229,9 +229,14 @@ export default async function HomePage() {
       </section>
 
       <section aria-label="CBSE Board Class 10 and Class 12 Courses">
-        <h2 className="mb-3 text-xl font-bold text-slate-900">
-          CBSE Class 10 &amp; 12 Board Guides, Subjects &amp; Career Pathways ({academicSession})
-        </h2>
+        <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="text-xl font-bold text-slate-900">
+            CBSE Class 10 &amp; 12 Board Guides, Subjects &amp; Career Pathways ({academicSession})
+          </h2>
+          <Link href="/boards/" className="text-sm font-semibold text-indigo-700 hover:underline">
+            All CBSE &amp; Odisha Board Guides &rarr;
+          </Link>
+        </div>
         <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
           {cbseMainAndFunnels.map((item) => (
             <Link

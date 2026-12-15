@@ -99,8 +99,9 @@ export async function getUnifiedBoardPillars(): Promise<UnifiedBoardPillarPage[]
   return ds.chseBseBoardPillars.map((p) => {
     const rawTitle = applySeoTokens(p.titleTemplate);
     const compactMap: Record<string, string> = {
-      'board-bse-odisha-10th': `BSE Odisha 10th (HSC) ${currentYear}: Syllabus & Result`,
-      'board-chse-odisha-plus2': `CHSE Odisha +2 (${currentYear}): Syllabus & Result Guide`,
+      'board-bse-odisha-10th': `BSE Odisha 10th (HSC) ${currentYear}: Result & Exam Guide`,
+      'board-bse-10th-syllabus-pyq': `BSE Odisha 10th Syllabus & Model Papers ${academicSession}`,
+      'board-chse-odisha-plus2': `CHSE Odisha +2 (${currentYear}): Result & Passing Marks`,
       'board-chse-syllabus-pyq': `CHSE +2 Syllabus & Question Papers ${academicSession}`,
       'board-sams-plus2-admission': `SAMS Odisha +2 Admission ${currentYear}: Merit & Dates`,
       'board-chse-science-after-12th': `Courses After +2 Science Odisha ${currentYear}: BTech & MBBS`,

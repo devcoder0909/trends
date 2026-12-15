@@ -13,13 +13,17 @@
       "primaryKeyword": "cbse class 10",
       "secondaryKeywords": [
         "cbse 10th board exam",
-        "cbse class 10 subjects",
-        "cbse class 10 preparation"
+        "cbse class 10 result",
+        "cbse class 10 passing marks",
+        "cbse class 10 grading system",
+        "cbse 10th best of 5 rule",
+        "cbse 10th compartment exam",
+        "cbse class 10 subjects"
       ],
       "searchIntent": "Informational / Hub",
-      "titleTemplate": "CBSE Class 10 {SESSION}: Syllabus, Sample Papers & Date Sheet",
-      "metaDescriptionTemplate": "Complete CBSE Class 10 {SESSION} board guide: syllabus, Maths Basic vs Standard, SQP & marking schemes, date sheet, passing marks & stream selection after 10th.",
-      "h1Template": "CBSE Class 10 Board Exam {SESSION}: Syllabus, Sample Papers & Guide",
+      "titleTemplate": "CBSE Class 10 {SESSION}: Syllabus, Passing Marks & Date Sheet",
+      "metaDescriptionTemplate": "Complete CBSE Class 10 {SESSION} board guide: syllabus, 80+20 passing marks, Best-of-5 percentage, Maths Basic vs Standard, SQP & stream options after 10th.",
+      "h1Template": "CBSE Class 10 Board Exam {SESSION}: Syllabus, Passing Marks & Guide",
       "keySubjects": [
         "English (Language & Literature / Communicative)",
         "Mathematics (Standard & Basic)",
@@ -46,13 +50,17 @@
       "primaryKeyword": "cbse class 12",
       "secondaryKeywords": [
         "cbse 12th board exam",
+        "cbse class 12 result",
+        "cbse 12th passing marks theory and practical",
+        "cbse class 12 75 percent criteria jee",
+        "cbse 12th 50 percent pcb neet",
         "cbse class 12 streams",
         "cbse 12th subjects list"
       ],
       "searchIntent": "Informational / Hub",
-      "titleTemplate": "CBSE Class 12 {SESSION}: Streams, Syllabus, SQP & Date Sheet",
-      "metaDescriptionTemplate": "Everything for CBSE Class 12 {SESSION}: Science, Commerce & Arts syllabus, sample question papers, exam dates, practicals & top courses after 12th.",
-      "h1Template": "CBSE Class 12 Board Exam {SESSION}: Streams, Syllabus & Preparation",
+      "titleTemplate": "CBSE Class 12 {SESSION}: Passing Marks, Streams & SQP",
+      "metaDescriptionTemplate": "Complete CBSE Class 12 {SESSION} guide: 70+30/80+20 passing marks, theory & practical rules, JEE 75% & NEET 50% PCB norms, SQP & courses after 12th.",
+      "h1Template": "CBSE Class 12 Board Exam {SESSION}: Passing Marks, Streams & Guide",
       "keySubjects": [],
       "keyStreams": [
         "Science (PCM / PCB)",

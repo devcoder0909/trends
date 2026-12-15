@@ -105,13 +105,20 @@ test('sitemap.xml excludes draft/404 pages and covers all 68 researched keyword 
   }
 
   const cbse = JSON.parse(await fs.readFile(path.resolve('data/seo/cbse.json'), 'utf8'));
+  const boardPrimaryKeywords = new Set();
   for (const entry of [...cbse.mainPillars, ...cbse.subjectCoursePages, ...cbse.funnelPages]) {
     assert.ok(locs.has(`/${entry.slug}/`), `CBSE URL "/${entry.slug}/" missing from sitemap.xml`);
+    assert.equal(boardPrimaryKeywords.has(entry.primaryKeyword), false, `Duplicate primaryKeyword "${entry.primaryKeyword}"`);
+    boardPrimaryKeywords.add(entry.primaryKeyword);
   }
+
+  assert.ok(locs.has('/boards/'), '/boards/ master board hub missing from sitemap.xml');
 
   const expansion = JSON.parse(await fs.readFile(path.resolve('data/seo/expansion.json'), 'utf8'));
   for (const b of expansion.chseBseBoardPillars) {
     assert.ok(locs.has(`/${b.slug}/`), `CHSE/BSE URL "/${b.slug}/" missing from sitemap.xml`);
+    assert.equal(boardPrimaryKeywords.has(b.primaryKeyword), false, `Duplicate primaryKeyword "${b.primaryKeyword}"`);
+    boardPrimaryKeywords.add(b.primaryKeyword);
   }
   for (const e of expansion.entranceExamHubs) {
     assert.ok(locs.has(e.fullSlug), `Exam hub URL "${e.fullSlug}" missing from sitemap.xml`);

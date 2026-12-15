@@ -7,10 +7,12 @@ import {
   buildArticleSchema,
   buildBreadcrumbSchema,
   buildFaqSchema,
-  type FaqItem,
+  buildSimpleItemListSchema,
 } from '@/lib/schema/jsonld';
+import { getBoardPillarRichContent } from '@/lib/seo/board-content';
 import { JsonLd } from './JsonLd';
 import { Breadcrumbs } from './Breadcrumbs';
+import { BoardSeoSections } from './BoardSeoSections';
 import { OdishaBoardPercentageCalculator } from './OdishaBoardPercentageCalculator';
 
 interface ChseBseViewProps {
@@ -70,6 +72,7 @@ function getPatternNotes(page: UnifiedBoardPillarPage): string[] {
 export function ChseBseView({ page, allBoardPillars, unifiedDirectoryPages }: ChseBseViewProps) {
   const { currentYear, academicSession, lastUpdatedDisplay, lastUpdatedIso } = getSeoYear();
   const canonical = buildCanonical(`/${page.slug}/`);
+  const rich = getBoardPillarRichContent(page.slug, { currentYear, academicSession });
 
   const boardByPath = new Map(allBoardPillars.map((p) => [`/${p.slug}/`, p]));
   const dirByPath = new Map(unifiedDirectoryPages.map((p) => [`/${p.slug}/`, p]));
@@ -77,43 +80,18 @@ export function ChseBseView({ page, allBoardPillars, unifiedDirectoryPages }: Ch
   const parentCrumb =
     page.slug === 'bse-odisha-10th' || page.slug === 'chse-odisha-plus-2'
       ? null
-      : page.slug === 'sams-odisha-plus-2-admission'
+      : page.slug === 'sams-odisha-plus-2-admission' || page.slug === 'bse-odisha-10th-syllabus-question-papers'
         ? { name: 'BSE Odisha 10th', url: buildCanonical('/bse-odisha-10th/') }
         : { name: 'CHSE Odisha +2', url: buildCanonical('/chse-odisha-plus-2/') };
 
   const breadcrumbs = [
     { name: 'Home', url: buildCanonical('/') },
+    { name: 'CBSE & Odisha Boards', url: buildCanonical('/boards/') },
     ...(parentCrumb ? [parentCrumb] : []),
     { name: page.label, url: canonical },
   ];
 
-  const faqs: FaqItem[] = [
-    {
-      question: `Where can students verify official ${page.label} notifications for ${academicSession}?`,
-      answer: `Official date sheets, syllabi, sample question papers, and merit schedules are published directly on ${page.officialPortal} and samsodisha.gov.in.`,
-    },
-    {
-      question: `How are BSE Odisha 10th and CHSE +2 percentages calculated out of 600 marks?`,
-      answer: `Both BSE Odisha Class 10 (HSC) and CHSE Odisha +2 follow a 600-mark structure across 6 subjects of 100 marks each. Division thresholds are 1st Division (>= 60%), 2nd Division (>= 45%), and 3rd Division (>= 33%).`,
-    },
-    {
-      question: `How does ${page.label} connect to SAMS Odisha and entrance admissions (${currentYear})?`,
-      answer: `Class 10 HSC marks determine SAMS Odisha +2 Higher Secondary allotment (samsodisha.gov.in), while Class 12 (+2) marks determine SAMS +3 Honours cutoffs (degree.samsodisha.gov.in) and eligibility for OJEE, JEE Main, NEET-UG, and OUAT.`,
-    },
-  ];
-
-  const schemas = [
-    buildBreadcrumbSchema(breadcrumbs),
-    buildFaqSchema(faqs),
-    buildArticleSchema({
-      headline: page.h1,
-      description: page.description,
-      canonicalUrl: canonical,
-      dateModified: lastUpdatedIso,
-      publisherName: SITE_NAME,
-      siteUrl: SITE_URL,
-    }),
-  ];
+  const faqs = rich.faqs;
 
   const funnelCards = page.funnelLinks.map((urlPath) => {
     const boardTarget = boardByPath.get(urlPath);
@@ -138,6 +116,30 @@ export function ChseBseView({ page, allBoardPillars, unifiedDirectoryPages }: Ch
   const siblingPages = allBoardPillars.filter((p) => p.slug !== page.slug);
   const patternNotes = getPatternNotes(page);
 
+  const listItems = [
+    ...funnelCards.map((fc) => ({ name: fc.title, url: buildCanonical(fc.href) })),
+    ...siblingPages.map((sb) => ({ name: sb.label, url: buildCanonical(`/${sb.slug}/`) })),
+  ];
+
+  const schemas: Record<string, unknown>[] = [
+    buildBreadcrumbSchema(breadcrumbs),
+    buildFaqSchema(faqs),
+    buildArticleSchema({
+      headline: page.h1,
+      description: page.description,
+      canonicalUrl: canonical,
+      dateModified: lastUpdatedIso,
+      publisherName: SITE_NAME,
+      siteUrl: SITE_URL,
+      keywords: [page.primaryKeyword, ...page.secondaryKeywords],
+      aboutName: page.label,
+    }),
+  ];
+
+  if (listItems.length > 0) {
+    schemas.push(buildSimpleItemListSchema(`${page.label} Guides & Admission Pathways`, canonical, listItems));
+  }
+
   return (
     <div className="space-y-7">
       <JsonLd schemas={schemas} />
@@ -160,23 +162,13 @@ export function ChseBseView({ page, allBoardPillars, unifiedDirectoryPages }: Ch
           {page.h1}
         </h1>
         <p className="mt-2 max-w-3xl text-sm text-slate-600 sm:text-base">{page.description}</p>
-
-        {page.secondaryKeywords.length > 0 && (
-          <div className="mt-4 flex flex-wrap items-center gap-1.5 text-xs">
-            <span className="font-semibold text-slate-700">Focus Topics:</span>
-            {page.secondaryKeywords.map((kw) => (
-              <span
-                key={kw}
-                className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-0.5 font-medium text-slate-700"
-              >
-                {kw}
-              </span>
-            ))}
-          </div>
-        )}
       </section>
 
-      {page.isCalculator && <OdishaBoardPercentageCalculator />}
+      <BoardSeoSections
+        rich={rich}
+        topicKeywords={[page.primaryKeyword, ...page.secondaryKeywords]}
+        childrenAfterOverview={page.isCalculator ? <OdishaBoardPercentageCalculator /> : undefined}
+      />
 
       <section aria-label="Official portal and exam pattern notes" className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
@@ -229,8 +221,9 @@ export function ChseBseView({ page, allBoardPillars, unifiedDirectoryPages }: Ch
 
       {funnelCards.length > 0 && (
         <section
+          id="admission-pathways"
           aria-label="Next step Odisha admission funnels"
-          className="rounded-2xl border border-emerald-200 bg-emerald-50/40 p-5 shadow-xs"
+          className="rounded-2xl border border-emerald-200 bg-emerald-50/40 p-5 shadow-xs scroll-mt-20"
         >
           <h2 className="mb-1 text-lg font-bold text-slate-900">
             Next Step: Odisha Admission Funnels ({currentYear})
@@ -279,7 +272,7 @@ export function ChseBseView({ page, allBoardPillars, unifiedDirectoryPages }: Ch
         </section>
       )}
 
-      <section aria-label="Frequently Asked Questions" className="space-y-3">
+      <section id="faqs" aria-label="Frequently Asked Questions" className="space-y-3 scroll-mt-20">
         <h2 className="text-xl font-bold text-slate-900">Frequently Asked Questions ({currentYear})</h2>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {faqs.map((faq) => (

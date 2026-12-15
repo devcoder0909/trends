@@ -46,6 +46,8 @@ const REQUIRED_ROUTES = [
   '/colleges/aiims-bhubaneswar/',
   '/colleges/nluo-cuttack/',
   '/colleges/madhusudan-law-university/',
+  '/boards/',
+  '/bse-odisha-10th-syllabus-question-papers/',
   '/about/',
   '/contact/',
 ];

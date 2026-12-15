@@ -8,16 +8,40 @@
       "primaryKeyword": "bse odisha 10th",
       "secondaryKeywords": [
         "bse odisha matric exam",
-        "bse odisha 10th syllabus",
-        "bse odisha 10th result"
+        "bse odisha 10th result",
+        "bse odisha 10th passing marks",
+        "bse odisha 10th grading system",
+        "bse odisha 10th division marks",
+        "bse odisha hsc time table"
       ],
-      "titleTemplate": "BSE Odisha 10th (HSC) {YEAR}: Syllabus, Exam Dates & Result",
-      "metaDescriptionTemplate": "Complete BSE Odisha Class 10 (HSC) {YEAR} guide: syllabus, model papers, exam schedule, grading system & SAMS +2 admission next steps.",
+      "titleTemplate": "BSE Odisha 10th (HSC) {YEAR}: Result, Syllabus & Exam Dates",
+      "metaDescriptionTemplate": "Complete BSE Odisha Class 10 (HSC) {YEAR} guide: 600-mark pattern, passing marks, A1-F grading, division rules, syllabus & SAMS +2 admission steps.",
       "officialPortal": "https://www.bseodisha.ac.in",
       "funnelLinks": [
+        "/bse-odisha-10th-syllabus-question-papers/",
         "/sams-odisha-plus-2-admission/",
+        "/bse-chse-odisha-percentage-calculator/",
         "/courses-after-10th/",
         "/polytechnic-colleges-in-odisha/"
+      ]
+    },
+    {
+      "id": "board-bse-10th-syllabus-pyq",
+      "slug": "bse-odisha-10th-syllabus-question-papers",
+      "primaryKeyword": "bse odisha 10th syllabus",
+      "secondaryKeywords": [
+        "bse odisha class 10 previous year question paper",
+        "bse odisha 10th model question paper",
+        "bse odisha hsc 600 mark exam pattern",
+        "odisha 10th matric syllabus pdf"
+      ],
+      "titleTemplate": "BSE Odisha 10th Syllabus & Model Papers {SESSION} - HSC",
+      "metaDescriptionTemplate": "Check BSE Odisha Class 10 (HSC) syllabus, 600-mark objective/subjective split, subject weightage & model question papers for {SESSION} exams.",
+      "officialPortal": "https://www.bseodisha.ac.in",
+      "funnelLinks": [
+        "/bse-odisha-10th/",
+        "/sams-odisha-plus-2-admission/",
+        "/bse-chse-odisha-percentage-calculator/"
       ]
     },
     {
@@ -26,16 +50,22 @@
       "primaryKeyword": "chse odisha plus 2",
       "secondaryKeywords": [
         "chse odisha 12th exam",
-        "chse odisha +2 science arts commerce",
-        "chse odisha result"
+        "chse odisha +2 result",
+        "chse odisha +2 passing marks",
+        "chse odisha 4th optional rule",
+        "chse +2 time table science arts commerce",
+        "chse odisha +2 division marks"
       ],
-      "titleTemplate": "CHSE Odisha +2 ({YEAR}): Date Sheet, Syllabus & Result Guide",
-      "metaDescriptionTemplate": "Everything for CHSE Odisha Class 12 (+2) {YEAR}: Science, Commerce & Arts exam routine, syllabus, passing marks & SAMS +3 / OJEE college admissions.",
+      "titleTemplate": "CHSE Odisha +2 ({YEAR}): Result, Passing Marks & Syllabus",
+      "metaDescriptionTemplate": "Everything for CHSE Odisha Class 12 (+2) {YEAR}: Science, Commerce & Arts pattern, 4th optional rule, passing marks, result & SAMS +3 / OJEE admissions.",
       "officialPortal": "https://chseodisha.nic.in",
       "funnelLinks": [
         "/chse-odisha-plus-2-syllabus-question-papers/",
         "/sams-odisha-plus-3-admission/",
-        "/ojee-counselling-odisha/"
+        "/ojee-counselling-odisha/",
+        "/bse-chse-odisha-percentage-calculator/",
+        "/chse-odisha-plus-2-science-courses/",
+        "/chse-odisha-plus-2-commerce-arts-courses/"
       ]
     },
     {

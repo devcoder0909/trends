@@ -117,6 +117,26 @@ export function buildFaqSchema(items: FaqItem[]): Record<string, unknown> {
   };
 }
 
+export function buildSimpleItemListSchema(
+  title: string,
+  canonicalUrl: string,
+  items: Array<{ name: string; url: string }>,
+): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: title,
+    url: canonicalUrl,
+    numberOfItems: items.length,
+    itemListElement: items.map((item, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: item.name,
+      url: item.url,
+    })),
+  };
+}
+
 export function buildArticleSchema(input: {
   headline: string;
   description: string;
@@ -124,6 +144,8 @@ export function buildArticleSchema(input: {
   dateModified: string;
   publisherName: string;
   siteUrl: string;
+  keywords?: string[];
+  aboutName?: string;
 }): Record<string, unknown> {
   return {
     '@context': 'https://schema.org',
@@ -132,6 +154,8 @@ export function buildArticleSchema(input: {
     description: input.description,
     url: input.canonicalUrl,
     dateModified: input.dateModified,
+    ...(input.keywords && input.keywords.length > 0 ? { keywords: input.keywords.join(', ') } : {}),
+    ...(input.aboutName ? { about: { '@type': 'Thing', name: input.aboutName } } : {}),
     author: {
       '@type': 'Organization',
       name: input.publisherName,

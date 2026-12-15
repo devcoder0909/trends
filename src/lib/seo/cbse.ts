@@ -128,6 +128,8 @@ export async function getUnifiedCbsePages(): Promise<UnifiedCbsePage[]> {
         applySeoTokens(p.titleTemplate),
         applySeoTokens(p.titleTemplate)
           .replace(/Sample Papers & Date Sheet/i, 'Syllabus & SQP')
+          .replace(/Syllabus, Passing Marks & Date Sheet/i, 'Syllabus & Passing Marks')
+          .replace(/Passing Marks, Streams & SQP/i, 'Streams & Passing Marks')
           .replace(/Streams, Syllabus, SQP & Date Sheet/i, 'Syllabus & Streams')
           .replace(/Subject-Wise PDF & Weightage/i, 'Subject-Wise PDF')
           .replace(/SQP & Marking Scheme/i, 'SQP & Blueprint')

@@ -7,10 +7,12 @@ import {
   buildArticleSchema,
   buildBreadcrumbSchema,
   buildFaqSchema,
-  type FaqItem,
+  buildSimpleItemListSchema,
 } from '@/lib/schema/jsonld';
+import { getBoardPillarRichContent } from '@/lib/seo/board-content';
 import { JsonLd } from './JsonLd';
 import { Breadcrumbs } from './Breadcrumbs';
+import { BoardSeoSections } from './BoardSeoSections';
 import { CbsePercentageCalculator } from './CbsePercentageCalculator';
 
 interface CbsePageViewProps {
@@ -22,6 +24,7 @@ interface CbsePageViewProps {
 export function CbsePageView({ page, allCbsePages, unifiedDirectoryPages }: CbsePageViewProps) {
   const { currentYear, academicSession, lastUpdatedDisplay, lastUpdatedIso } = getSeoYear();
   const canonical = buildCanonical(`/${page.slug}/`);
+  const rich = getBoardPillarRichContent(page.slug, { currentYear, academicSession });
 
   const cbseByPath = new Map(allCbsePages.map((p) => [`/${p.slug}/`, p]));
   const dirByPath = new Map(unifiedDirectoryPages.map((p) => [`/${p.slug}/`, p]));
@@ -35,38 +38,14 @@ export function CbsePageView({ page, allCbsePages, unifiedDirectoryPages }: Cbse
 
   const breadcrumbs = [
     { name: 'Home', url: buildCanonical('/') },
+    { name: 'CBSE & Odisha Boards', url: buildCanonical('/boards/') },
     ...(parentCrumb ? [parentCrumb] : []),
     { name: page.label, url: canonical },
   ];
 
-  const faqs: FaqItem[] = [
-    {
-      question: `Where can students verify the official CBSE ${page.classLevel} syllabus & sample papers (${academicSession})?`,
-      answer: `Official curriculum PDFs, Subject-wise Sample Question Papers (SQP), Marking Schemes, and circulars are published directly on cbseacademic.nic.in and cbse.gov.in.`,
-    },
-    {
-      question: `How does ${page.label} connect to college admissions in Odisha (${currentYear})?`,
-      answer: `CBSE Class 10 & Class 12 scores determine eligibility for SAMS Odisha +3 admissions, OJEE (BTech/Pharmacy/MBA), JEE Main 75% criteria, NEET-UG 50% PCB norms, and CLAT.`,
-    },
-  ];
+  const faqs = rich.faqs;
 
-  const schemas = [
-    buildBreadcrumbSchema(breadcrumbs),
-    buildFaqSchema(faqs),
-    buildArticleSchema({
-      headline: page.h1,
-      description: page.description,
-      canonicalUrl: canonical,
-      dateModified: lastUpdatedIso,
-      publisherName: SITE_NAME,
-      siteUrl: SITE_URL,
-    }),
-  ];
-
-  const class10Subjects = allCbsePages.filter((p) => p.kind === 'cbse-subject' && p.classLevel === 'Class 10');
-  const class12Subjects = allCbsePages.filter((p) => p.kind === 'cbse-subject' && p.classLevel === 'Class 12');
-
-  const spokeCards = page.spokeLinks
+  const cbseByPathList = page.spokeLinks
     .map((p) => cbseByPath.get(p))
     .filter((p): p is NonNullable<typeof p> => Boolean(p))
     .filter((p) => p.slug !== page.slug);
@@ -86,6 +65,34 @@ export function CbsePageView({ page, allCbsePages, unifiedDirectoryPages }: Cbse
       meta: 'Odisha Admission Hub',
     };
   });
+
+  const listItems = [
+    ...cbseByPathList.map((sp) => ({ name: sp.label, url: buildCanonical(`/${sp.slug}/`) })),
+    ...funnelCards.map((fc) => ({ name: fc.title, url: buildCanonical(fc.href) })),
+  ];
+
+  const schemas: Record<string, unknown>[] = [
+    buildBreadcrumbSchema(breadcrumbs),
+    buildFaqSchema(faqs),
+    buildArticleSchema({
+      headline: page.h1,
+      description: page.description,
+      canonicalUrl: canonical,
+      dateModified: lastUpdatedIso,
+      publisherName: SITE_NAME,
+      siteUrl: SITE_URL,
+      keywords: [page.primaryKeyword, ...page.secondaryKeywords],
+      aboutName: page.label,
+    }),
+  ];
+
+  if (listItems.length > 0) {
+    schemas.push(buildSimpleItemListSchema(`${page.label} Guides & Admission Pathways`, canonical, listItems));
+  }
+
+  const class10Subjects = allCbsePages.filter((p) => p.kind === 'cbse-subject' && p.classLevel === 'Class 10');
+  const class12Subjects = allCbsePages.filter((p) => p.kind === 'cbse-subject' && p.classLevel === 'Class 12');
+  const spokeCards = cbseByPathList;
 
   const isSciencePractical =
     page.slug.includes('physics') ||
@@ -131,25 +138,33 @@ export function CbsePageView({ page, allCbsePages, unifiedDirectoryPages }: Cbse
         )}
       </section>
 
-      {page.isCalculator && <CbsePercentageCalculator />}
+      <BoardSeoSections
+        rich={rich}
+        topicKeywords={[page.primaryKeyword, ...page.secondaryKeywords]}
+        childrenAfterOverview={
+          <>
+            {page.isCalculator && <CbsePercentageCalculator />}
 
-      {(page.keySubjects.length > 0 || page.keyStreams.length > 0) && (
-        <section aria-label="Core CBSE subjects and streams" className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-          <h2 className="mb-3 text-lg font-bold text-slate-900">
-            {page.keySubjects.length > 0 ? 'Core CBSE Class 10 Subjects Covered' : 'CBSE Class 12 Academic Streams'}
-          </h2>
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-            {[...page.keySubjects, ...page.keyStreams].map((item) => (
-              <div
-                key={item}
-                className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-800"
-              >
-                {item}
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
+            {(page.keySubjects.length > 0 || page.keyStreams.length > 0) && (
+              <section aria-label="Core CBSE subjects and streams" className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+                <h2 className="mb-3 text-lg font-bold text-slate-900">
+                  {page.keySubjects.length > 0 ? 'Core CBSE Class 10 Subjects Covered' : 'CBSE Class 12 Academic Streams'}
+                </h2>
+                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+                  {[...page.keySubjects, ...page.keyStreams].map((item) => (
+                    <div
+                      key={item}
+                      className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-800"
+                    >
+                      {item}
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
+          </>
+        }
+      />
 
       <section aria-label="Official CBSE framework and sources" className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
@@ -196,8 +211,9 @@ export function CbsePageView({ page, allCbsePages, unifiedDirectoryPages }: Cbse
 
       {funnelCards.length > 0 && (
         <section
+          id="admission-pathways"
           aria-label="College admission and career pathways in Odisha"
-          className="rounded-2xl border border-emerald-200 bg-emerald-50/40 p-5 shadow-xs"
+          className="rounded-2xl border border-emerald-200 bg-emerald-50/40 p-5 shadow-xs scroll-mt-20"
         >
           <h2 className="mb-1 text-lg font-bold text-slate-900">
             Next Step: Admissions &amp; Top Colleges in Odisha ({currentYear})
@@ -277,7 +293,7 @@ export function CbsePageView({ page, allCbsePages, unifiedDirectoryPages }: Cbse
         </section>
       )}
 
-      <section aria-label="Frequently Asked Questions" className="space-y-3">
+      <section id="faqs" aria-label="Frequently Asked Questions" className="space-y-3 scroll-mt-20">
         <h2 className="text-xl font-bold text-slate-900">Frequently Asked Questions ({currentYear})</h2>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {faqs.map((faq) => (
