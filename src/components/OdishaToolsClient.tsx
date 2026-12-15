@@ -131,14 +131,14 @@ function OjeePredictorTool({ colleges }: { colleges: CompactCollege[] }) {
     <div className="space-y-6">
       <section
         aria-label="OJEE Rank and College Shortlister"
-        className="rounded-2xl border border-blue-200 bg-white p-5 shadow-xs sm:p-6"
+        className="card-editorial p-5 sm:p-6"
       >
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#dee1e6] pb-4">
           <div>
-            <h2 className="text-lg font-bold text-slate-900">
+            <h2 className="text-lg font-medium tracking-[-0.01em] text-[#0a0b0d]">
               OJEE &amp; JEE Main Odisha College Shortlister
             </h2>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-[#5b616e]">
               Filter verified Odisha institutes by exam track, category reservation, ownership, and city.
             </p>
           </div>
@@ -146,7 +146,7 @@ function OjeePredictorTool({ colleges }: { colleges: CompactCollege[] }) {
             href="https://ojee.nic.in"
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-lg border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-800 hover:bg-blue-100"
+            className="rounded-full bg-[#eef0f3] px-3.5 py-1.5 text-xs font-medium text-[#0052ff] hover:bg-[#dee1e6]"
           >
             Official Portal: ojee.nic.in &rarr;
           </a>
@@ -154,14 +154,14 @@ function OjeePredictorTool({ colleges }: { colleges: CompactCollege[] }) {
 
         <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
           <div>
-            <label htmlFor="ojee-track" className="mb-1 block text-xs font-semibold text-slate-600">
+            <label htmlFor="ojee-track" className="mb-1.5 block text-xs font-medium text-[#5b616e]">
               Exam Track
             </label>
             <select
               id="ojee-track"
               value={track}
               onChange={(e) => setTrack(e.target.value as OjeeTrack)}
-              className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm text-slate-900"
+              className="w-full rounded-full border border-[#dee1e6] bg-[#f7f7f7] px-3.5 py-2 text-sm text-[#0a0b0d] focus:border-[#0052ff] focus:bg-white focus:outline-none"
             >
               {OJEE_TRACKS.map((t) => (
                 <option key={t} value={t}>
@@ -172,7 +172,7 @@ function OjeePredictorTool({ colleges }: { colleges: CompactCollege[] }) {
           </div>
 
           <div>
-            <label htmlFor="ojee-rank" className="mb-1 block text-xs font-semibold text-slate-600">
+            <label htmlFor="ojee-rank" className="mb-1.5 block text-xs font-medium text-[#5b616e]">
               Rank (Optional)
             </label>
             <input
@@ -186,19 +186,19 @@ function OjeePredictorTool({ colleges }: { colleges: CompactCollege[] }) {
                 if (v === '' || /^\d+$/.test(v)) setRankInput(v);
               }}
               placeholder="e.g. 25000"
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-blue-600 focus:outline-none"
+              className="num-mono w-full rounded-full border border-[#dee1e6] bg-[#f7f7f7] px-3.5 py-2 text-sm text-[#0a0b0d] focus:border-[#0052ff] focus:bg-white focus:outline-none"
             />
           </div>
 
           <div>
-            <label htmlFor="ojee-cat" className="mb-1 block text-xs font-semibold text-slate-600">
+            <label htmlFor="ojee-cat" className="mb-1.5 block text-xs font-medium text-[#5b616e]">
               Category / Quota
             </label>
             <select
               id="ojee-cat"
               value={category}
               onChange={(e) => setCategory(e.target.value as OjeeCategory)}
-              className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm text-slate-900"
+              className="w-full rounded-full border border-[#dee1e6] bg-[#f7f7f7] px-3.5 py-2 text-sm text-[#0a0b0d] focus:border-[#0052ff] focus:bg-white focus:outline-none"
             >
               {OJEE_CATEGORIES.map((cat) => (
                 <option key={cat} value={cat}>
@@ -209,14 +209,14 @@ function OjeePredictorTool({ colleges }: { colleges: CompactCollege[] }) {
           </div>
 
           <div>
-            <label htmlFor="ojee-own" className="mb-1 block text-xs font-semibold text-slate-600">
+            <label htmlFor="ojee-own" className="mb-1.5 block text-xs font-medium text-[#5b616e]">
               Ownership
             </label>
             <select
               id="ojee-own"
               value={ownership}
               onChange={(e) => setOwnership(e.target.value as OwnershipFilter)}
-              className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm text-slate-900"
+              className="w-full rounded-full border border-[#dee1e6] bg-[#f7f7f7] px-3.5 py-2 text-sm text-[#0a0b0d] focus:border-[#0052ff] focus:bg-white focus:outline-none"
             >
               <option value="All">All (Govt &amp; Private)</option>
               <option value="Government">Government / Public</option>
@@ -225,14 +225,14 @@ function OjeePredictorTool({ colleges }: { colleges: CompactCollege[] }) {
           </div>
 
           <div>
-            <label htmlFor="ojee-city" className="mb-1 block text-xs font-semibold text-slate-600">
+            <label htmlFor="ojee-city" className="mb-1.5 block text-xs font-medium text-[#5b616e]">
               Preferred City
             </label>
             <select
               id="ojee-city"
               value={activeCity}
               onChange={(e) => setCity(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm text-slate-900"
+              className="w-full rounded-full border border-[#dee1e6] bg-[#f7f7f7] px-3.5 py-2 text-sm text-[#0a0b0d] focus:border-[#0052ff] focus:bg-white focus:outline-none"
             >
               <option value="All">All Cities ({cities.length})</option>
               {cities.map((ct) => (
@@ -245,23 +245,23 @@ function OjeePredictorTool({ colleges }: { colleges: CompactCollege[] }) {
         </div>
 
         <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2">
-          <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs text-slate-700">
-            <p className="font-bold text-slate-900">
+          <div className="rounded-2xl border border-[#eef0f3] bg-[#f7f7f7] p-4 text-xs text-[#5b616e]">
+            <p className="font-semibold text-[#0a0b0d]">
               Selected Reservation &amp; TFW Context ({category})
             </p>
             <ul className="mt-2 list-disc space-y-1 pl-4">
               <li>
-                Odisha state counselling reservation norms: <strong>SC 16.25%</strong>,{' '}
-                <strong>ST 22.5%</strong>, <strong>SEBC 11.25%</strong>, <strong>EWS 10%</strong>, and{' '}
-                <strong>PwBD 5% horizontal</strong>.
+                Odisha state counselling reservation norms: <strong className="text-[#0a0b0d]">SC 16.25%</strong>,{' '}
+                <strong className="text-[#0a0b0d]">ST 22.5%</strong>, <strong className="text-[#0a0b0d]">SEBC 11.25%</strong>, <strong className="text-[#0a0b0d]">EWS 10%</strong>, and{' '}
+                <strong className="text-[#0a0b0d]">PwBD 5% horizontal</strong>.
               </li>
               <li>
-                <strong>TFW (Tuition Fee Waiver):</strong> 5% supernumerary seats in participating
+                <strong className="text-[#0a0b0d]">TFW (Tuition Fee Waiver):</strong> 5% supernumerary seats in participating
                 private/self-financing colleges provide a full tuition waiver (subject to family income
                 and OJEE brochure norms).
               </li>
               {category === 'TFW (5% Supernumerary)' && (
-                <li className="font-semibold text-emerald-800">
+                <li className="font-medium text-[#05b169]">
                   Tip: Keep TFW choices ordered ahead of non-TFW seats during OJEE choice filling if you
                   meet the income ceiling.
                 </li>
@@ -269,8 +269,8 @@ function OjeePredictorTool({ colleges }: { colleges: CompactCollege[] }) {
             </ul>
           </div>
 
-          <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-4 text-xs text-amber-950">
-            <p className="font-bold">Official OR/CR Verification Notice</p>
+          <div className="rounded-2xl border border-[#eef0f3] bg-[#f7f7f7] p-4 text-xs text-[#5b616e]">
+            <p className="font-semibold text-[#0a0b0d]">Official OR/CR Verification Notice</p>
             <p className="mt-1.5 leading-relaxed">
               {parsedRank
                 ? `Entered Rank: ${parsedRank.toLocaleString('en-IN')} (${track}, ${category}). `
@@ -281,7 +281,7 @@ function OjeePredictorTool({ colleges }: { colleges: CompactCollege[] }) {
                 href="https://ojee.nic.in"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-semibold underline"
+                className="font-medium text-[#0052ff] hover:underline"
               >
                 ojee.nic.in
               </a>{' '}
@@ -290,7 +290,7 @@ function OjeePredictorTool({ colleges }: { colleges: CompactCollege[] }) {
                 href="https://josaa.admissions.nic.in"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-semibold underline"
+                className="font-medium text-[#0052ff] hover:underline"
               >
                 josaa.admissions.nic.in
               </a>{' '}
@@ -299,12 +299,12 @@ function OjeePredictorTool({ colleges }: { colleges: CompactCollege[] }) {
           </div>
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3 text-xs text-slate-600">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#dee1e6] pt-3.5 text-xs text-[#5b616e]">
           <span>
-            Showing <strong className="text-slate-900">{filtered.length}</strong> verified Odisha colleges
-            for <strong>{track}</strong> ({govtCount} Govt/Public, {pvtCount} Private)
+            Showing <strong className="num-mono text-[#0a0b0d]">{filtered.length}</strong> verified Odisha colleges
+            for <strong className="text-[#0a0b0d]">{track}</strong> (<span className="num-mono">{govtCount}</span> Govt/Public, <span className="num-mono">{pvtCount}</span> Private)
           </span>
-          <div className="flex flex-wrap gap-3 font-semibold text-blue-700">
+          <div className="flex flex-wrap gap-3 font-medium text-[#0052ff]">
             <Link href="/ojee-counselling-odisha/" className="hover:underline">
               OJEE Counselling Guide &rarr;
             </Link>
@@ -316,7 +316,7 @@ function OjeePredictorTool({ colleges }: { colleges: CompactCollege[] }) {
       </section>
 
       {filtered.length === 0 ? (
-        <div className="rounded-xl border border-slate-200 bg-white p-6 text-center text-sm text-slate-600">
+        <div className="card-editorial p-6 text-center text-sm text-[#5b616e]">
           No verified colleges match that city/ownership filter for {track}. Try selecting All Cities or All
           Ownership.
         </div>
@@ -371,27 +371,27 @@ function NeetOdishaCheckerTool({ colleges }: { colleges: CompactCollege[] }) {
     <div className="space-y-6">
       <section
         aria-label="Odisha NEET-UG Quota and Seat Checker"
-        className="rounded-2xl border border-emerald-200 bg-white p-5 shadow-xs sm:p-6"
+        className="card-editorial p-5 sm:p-6"
       >
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#dee1e6] pb-4">
           <div>
-            <h2 className="text-lg font-bold text-slate-900">
+            <h2 className="text-lg font-medium tracking-[-0.01em] text-[#0a0b0d]">
               Odisha NEET-UG MBBS Quota &amp; College Checker
             </h2>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-[#5b616e]">
               Compare 85% State Govt, 15% AIQ / AIIMS Bhubaneswar, and Private / Deemed medical seats in Odisha.
             </p>
           </div>
-          <div className="flex flex-wrap gap-2 text-xs font-semibold">
+          <div className="flex flex-wrap gap-2 text-xs font-medium">
             <Link
               href="/odisha-mbbs-seat-matrix/"
-              className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-emerald-800 hover:bg-emerald-100"
+              className="rounded-full bg-[#eef0f3] px-3.5 py-1.5 text-[#05b169] hover:bg-[#dee1e6]"
             >
               MBBS Seat Matrix &rarr;
             </Link>
             <Link
               href="/odisha-neet-ug-counselling/"
-              className="rounded-lg border border-blue-200 bg-blue-50 px-3 py-1.5 text-blue-800 hover:bg-blue-100"
+              className="rounded-full bg-[#eef0f3] px-3.5 py-1.5 text-[#0052ff] hover:bg-[#dee1e6]"
             >
               NEET UG Counselling &rarr;
             </Link>
@@ -399,33 +399,33 @@ function NeetOdishaCheckerTool({ colleges }: { colleges: CompactCollege[] }) {
         </div>
 
         <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-          <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
-            <p className="text-xs font-semibold text-slate-500">State Govt MBBS Intake</p>
-            <p className="mt-1 text-xl font-extrabold text-slate-900">1,800 State Govt seats</p>
-            <p className="mt-0.5 text-xs text-slate-600">SCB, MKCG, VIMSAR &amp; State GMCs (85% State / 15% AIQ)</p>
+          <div className="rounded-2xl border border-[#eef0f3] bg-[#f7f7f7] p-4">
+            <p className="text-[11px] font-medium uppercase tracking-wide text-[#5b616e]">State Govt MBBS Intake</p>
+            <p className="num-mono mt-1.5 text-xl font-medium text-[#0a0b0d]">1,800 State Govt seats</p>
+            <p className="mt-1 text-xs text-[#5b616e]">SCB, MKCG, VIMSAR &amp; State GMCs (85% State / 15% AIQ)</p>
           </div>
-          <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
-            <p className="text-xs font-semibold text-slate-500">Central Institute (100% AIQ)</p>
-            <p className="mt-1 text-xl font-extrabold text-slate-900">125 AIIMS Bhubaneswar</p>
-            <p className="mt-0.5 text-xs text-slate-600">MCC 100% AIQ · INR 5,856/yr · 0-yr service bond</p>
+          <div className="rounded-2xl border border-[#eef0f3] bg-[#f7f7f7] p-4">
+            <p className="text-[11px] font-medium uppercase tracking-wide text-[#5b616e]">Central Institute (100% AIQ)</p>
+            <p className="num-mono mt-1.5 text-xl font-medium text-[#05b169]">125 AIIMS Bhubaneswar</p>
+            <p className="mt-1 text-xs text-[#5b616e]">MCC 100% AIQ · INR 5,856/yr · 0-yr service bond</p>
           </div>
-          <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
-            <p className="text-xs font-semibold text-slate-500">Private &amp; Deemed Intake</p>
-            <p className="mt-1 text-xl font-extrabold text-slate-900">1,100 Private/Deemed</p>
-            <p className="mt-0.5 text-xs text-slate-600">IMS &amp; SUM, KIMS, Hi-Tech BBSR/RKL, DRIEMS</p>
+          <div className="rounded-2xl border border-[#eef0f3] bg-[#f7f7f7] p-4">
+            <p className="text-[11px] font-medium uppercase tracking-wide text-[#5b616e]">Private &amp; Deemed Intake</p>
+            <p className="num-mono mt-1.5 text-xl font-medium text-[#0a0b0d]">1,100 Private/Deemed</p>
+            <p className="mt-1 text-xs text-[#5b616e]">IMS &amp; SUM, KIMS, Hi-Tech BBSR/RKL, DRIEMS</p>
           </div>
         </div>
 
         <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
           <div>
-            <label htmlFor="neet-quota" className="mb-1 block text-xs font-semibold text-slate-600">
+            <label htmlFor="neet-quota" className="mb-1.5 block text-xs font-medium text-[#5b616e]">
               Counselling Quota
             </label>
             <select
               id="neet-quota"
               value={quota}
               onChange={(e) => setQuota(e.target.value as NeetQuota)}
-              className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm text-slate-900"
+              className="w-full rounded-full border border-[#dee1e6] bg-[#f7f7f7] px-3.5 py-2 text-sm text-[#0a0b0d] focus:border-[#0052ff] focus:bg-white focus:outline-none"
             >
               {NEET_QUOTAS.map((q) => (
                 <option key={q} value={q}>
@@ -436,14 +436,14 @@ function NeetOdishaCheckerTool({ colleges }: { colleges: CompactCollege[] }) {
           </div>
 
           <div>
-            <label htmlFor="neet-cat" className="mb-1 block text-xs font-semibold text-slate-600">
+            <label htmlFor="neet-cat" className="mb-1.5 block text-xs font-medium text-[#5b616e]">
               Category
             </label>
             <select
               id="neet-cat"
               value={category}
               onChange={(e) => setCategory(e.target.value as NeetCategory)}
-              className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm text-slate-900"
+              className="w-full rounded-full border border-[#dee1e6] bg-[#f7f7f7] px-3.5 py-2 text-sm text-[#0a0b0d] focus:border-[#0052ff] focus:bg-white focus:outline-none"
             >
               {NEET_CATEGORIES.map((c) => (
                 <option key={c} value={c}>
@@ -454,7 +454,7 @@ function NeetOdishaCheckerTool({ colleges }: { colleges: CompactCollege[] }) {
           </div>
 
           <div>
-            <label htmlFor="neet-score" className="mb-1 block text-xs font-semibold text-slate-600">
+            <label htmlFor="neet-score" className="mb-1.5 block text-xs font-medium text-[#5b616e]">
               NEET-UG Score (0 - 720)
             </label>
             <input
@@ -475,22 +475,22 @@ function NeetOdishaCheckerTool({ colleges }: { colleges: CompactCollege[] }) {
                 }
               }}
               placeholder="e.g. 580"
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none"
+              className="num-mono w-full rounded-full border border-[#dee1e6] bg-[#f7f7f7] px-3.5 py-2 text-sm text-[#0a0b0d] focus:border-[#0052ff] focus:bg-white focus:outline-none"
             />
           </div>
         </div>
 
-        <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50/70 p-4 text-xs text-amber-950">
-          <p className="font-bold">Quota &amp; Official Cutoff Verification</p>
+        <div className="mt-4 rounded-2xl border border-[#eef0f3] bg-[#f7f7f7] p-4 text-xs text-[#5b616e]">
+          <p className="font-semibold text-[#0a0b0d]">Quota &amp; Official Cutoff Verification</p>
           <p className="mt-1 leading-relaxed">{scoreGuidance}</p>
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3 text-xs text-slate-600">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#dee1e6] pt-3.5 text-xs text-[#5b616e]">
           <span>
-            Showing <strong className="text-slate-900">{filtered.length}</strong> verified Odisha medical
-            institutions for <strong>{quota}</strong>
+            Showing <strong className="num-mono text-[#0a0b0d]">{filtered.length}</strong> verified Odisha medical
+            institutions for <strong className="text-[#0a0b0d]">{quota}</strong>
           </span>
-          <div className="flex flex-wrap gap-3 font-semibold text-blue-700">
+          <div className="flex flex-wrap gap-3 font-medium text-[#0052ff]">
             <a href="https://ojee.nic.in" target="_blank" rel="noopener noreferrer" className="hover:underline">
               OJEE Medical Counselling &rarr;
             </a>
@@ -569,34 +569,34 @@ function SamsPlus3CheckerTool({ colleges }: { colleges: CompactCollege[] }) {
     if (pct === null || Number.isNaN(pct)) {
       return {
         tier: 'Enter your +2 Percentage',
-        tone: 'border-slate-200 bg-slate-50 text-slate-800',
+        tone: 'border-[#dee1e6] bg-[#f7f7f7] text-[#0a0b0d]',
         note: 'Provide your CHSE / CBSE / ISC Class 12 percentage (0-100) to review SAMS Odisha +3 competitiveness guidance.',
       };
     }
     if (pct >= 85) {
       return {
         tier: 'High Competitiveness Tier (>= 85%)',
-        tone: 'border-emerald-200 bg-emerald-50 text-emerald-950',
+        tone: 'border-[#dee1e6] bg-[#f7f7f7] text-[#05b169]',
         note: `With ${pct}% (${category}), you are generally in a competitive bracket for Round 1 Honours preferences at flagship autonomous & unitary hubs (such as Ravenshaw, BJB Autonomous, Rama Devi, and GM University), subject to honours seat intake and reservation weightage.`,
       };
     }
     if (pct >= 70) {
       return {
         tier: 'Strong Mid-to-Upper Tier (70% - 84.9%)',
-        tone: 'border-blue-200 bg-blue-50 text-blue-950',
+        tone: 'border-[#dee1e6] bg-[#f7f7f7] text-[#0052ff]',
         note: `With ${pct}% (${category}), list a balanced CAF preference order across autonomous colleges and district government degree colleges, and actively use Slide / Float across Round 1 and Round 2 on SAMS Odisha.`,
       };
     }
     if (pct >= 50) {
       return {
         tier: 'Balanced & Spot-Round Tier (50% - 69.9%)',
-        tone: 'border-amber-200 bg-amber-50 text-amber-950',
+        tone: 'border-[#dee1e6] bg-[#f7f7f7] text-[#0a0b0d]',
         note: `With ${pct}% (${category}), maximize CAF choices across Government, Government-Aided, and district degree colleges and monitor Round 2 and Spot selection lists on degree.samsodisha.gov.in.`,
       };
     }
     return {
       tier: 'Foundational Eligibility Check (< 50%)',
-      tone: 'border-rose-200 bg-rose-50 text-rose-950',
+      tone: 'border-[#dee1e6] bg-[#f7f7f7] text-[#5b616e]',
       note: `With ${pct}% (${category}), verify stream-specific minimum pass and Honours eligibility criteria in the official SAMS +3 Common Prospectus before locking CAF preferences.`,
     };
   }, [pct, category]);
@@ -605,21 +605,21 @@ function SamsPlus3CheckerTool({ colleges }: { colleges: CompactCollege[] }) {
     <div className="space-y-6">
       <section
         aria-label="SAMS Odisha +3 Honours and College Checker"
-        className="rounded-2xl border border-indigo-200 bg-white p-5 shadow-xs sm:p-6"
+        className="card-editorial p-5 sm:p-6"
       >
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#dee1e6] pb-4">
           <div>
-            <h2 className="text-lg font-bold text-slate-900">
+            <h2 className="text-lg font-medium tracking-[-0.01em] text-[#0a0b0d]">
               SAMS Odisha +3 Degree &amp; Autonomous College Checker
             </h2>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-[#5b616e]">
               Match your +2 stream, percentage, and preferred district with Odisha universities &amp; autonomous colleges.
             </p>
           </div>
-          <div className="flex flex-wrap gap-2 text-xs font-semibold">
+          <div className="flex flex-wrap gap-2 text-xs font-medium">
             <Link
               href="/sams-odisha-plus-3-admission/"
-              className="rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-indigo-800 hover:bg-indigo-100"
+              className="rounded-full bg-[#eef0f3] px-3.5 py-1.5 text-[#0052ff] hover:bg-[#dee1e6]"
             >
               SAMS +3 Admission Guide &rarr;
             </Link>
@@ -627,7 +627,7 @@ function SamsPlus3CheckerTool({ colleges }: { colleges: CompactCollege[] }) {
               href="https://degree.samsodisha.gov.in"
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-lg border border-blue-200 bg-blue-50 px-3 py-1.5 text-blue-800 hover:bg-blue-100"
+              className="rounded-full bg-[#eef0f3] px-3.5 py-1.5 text-[#0a0b0d] hover:bg-[#dee1e6]"
             >
               degree.samsodisha.gov.in &rarr;
             </a>
@@ -636,14 +636,14 @@ function SamsPlus3CheckerTool({ colleges }: { colleges: CompactCollege[] }) {
 
         <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <label htmlFor="sams-stream" className="mb-1 block text-xs font-semibold text-slate-600">
+            <label htmlFor="sams-stream" className="mb-1.5 block text-xs font-medium text-[#5b616e]">
               +3 Stream
             </label>
             <select
               id="sams-stream"
               value={stream}
               onChange={(e) => setStream(e.target.value as SamsStream)}
-              className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm text-slate-900"
+              className="w-full rounded-full border border-[#dee1e6] bg-[#f7f7f7] px-3.5 py-2 text-sm text-[#0a0b0d] focus:border-[#0052ff] focus:bg-white focus:outline-none"
             >
               {SAMS_STREAMS.map((st) => (
                 <option key={st} value={st}>
@@ -654,7 +654,7 @@ function SamsPlus3CheckerTool({ colleges }: { colleges: CompactCollege[] }) {
           </div>
 
           <div>
-            <label htmlFor="sams-pct" className="mb-1 block text-xs font-semibold text-slate-600">
+            <label htmlFor="sams-pct" className="mb-1.5 block text-xs font-medium text-[#5b616e]">
               +2 Percentage (0 - 100)
             </label>
             <input
@@ -677,19 +677,19 @@ function SamsPlus3CheckerTool({ colleges }: { colleges: CompactCollege[] }) {
                 }
               }}
               placeholder="e.g. 78"
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-indigo-600 focus:outline-none"
+              className="num-mono w-full rounded-full border border-[#dee1e6] bg-[#f7f7f7] px-3.5 py-2 text-sm text-[#0a0b0d] focus:border-[#0052ff] focus:bg-white focus:outline-none"
             />
           </div>
 
           <div>
-            <label htmlFor="sams-cat" className="mb-1 block text-xs font-semibold text-slate-600">
+            <label htmlFor="sams-cat" className="mb-1.5 block text-xs font-medium text-[#5b616e]">
               Category
             </label>
             <select
               id="sams-cat"
               value={category}
               onChange={(e) => setCategory(e.target.value as SamsCategory)}
-              className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm text-slate-900"
+              className="w-full rounded-full border border-[#dee1e6] bg-[#f7f7f7] px-3.5 py-2 text-sm text-[#0a0b0d] focus:border-[#0052ff] focus:bg-white focus:outline-none"
             >
               {SAMS_CATEGORIES.map((cat) => (
                 <option key={cat} value={cat}>
@@ -700,14 +700,14 @@ function SamsPlus3CheckerTool({ colleges }: { colleges: CompactCollege[] }) {
           </div>
 
           <div>
-            <label htmlFor="sams-city" className="mb-1 block text-xs font-semibold text-slate-600">
+            <label htmlFor="sams-city" className="mb-1.5 block text-xs font-medium text-[#5b616e]">
               Preferred District / City
             </label>
             <select
               id="sams-city"
               value={activeCity}
               onChange={(e) => setCity(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm text-slate-900"
+              className="w-full rounded-full border border-[#dee1e6] bg-[#f7f7f7] px-3.5 py-2 text-sm text-[#0a0b0d] focus:border-[#0052ff] focus:bg-white focus:outline-none"
             >
               <option value="All">All Cities ({cities.length})</option>
               {cities.map((ct) => (
@@ -719,10 +719,10 @@ function SamsPlus3CheckerTool({ colleges }: { colleges: CompactCollege[] }) {
           </div>
         </div>
 
-        <div className={`mt-4 rounded-xl border p-4 text-xs ${tierGuidance.tone}`}>
-          <p className="font-bold">{tierGuidance.tier}</p>
-          <p className="mt-1 leading-relaxed">{tierGuidance.note}</p>
-          <p className="mt-2 font-medium opacity-90">
+        <div className={`mt-4 rounded-2xl border p-4 text-xs ${tierGuidance.tone}`}>
+          <p className="font-semibold">{tierGuidance.tier}</p>
+          <p className="mt-1 leading-relaxed text-[#5b616e]">{tierGuidance.note}</p>
+          <p className="mt-2 font-medium text-[#5b616e]">
             Official SAMS rules: Slide / Freeze / Float options apply during Round 1 &amp; Round 2 allotment;
             NEP 2020 Major + Minor subjects are finalized at college reporting. Confirm subject-wise merit
             cutoffs directly on{' '}
@@ -730,7 +730,7 @@ function SamsPlus3CheckerTool({ colleges }: { colleges: CompactCollege[] }) {
               href="https://degree.samsodisha.gov.in"
               target="_blank"
               rel="noopener noreferrer"
-              className="underline"
+              className="text-[#0052ff] hover:underline"
             >
               degree.samsodisha.gov.in
             </a>
@@ -738,12 +738,12 @@ function SamsPlus3CheckerTool({ colleges }: { colleges: CompactCollege[] }) {
           </p>
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3 text-xs text-slate-600">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#dee1e6] pt-3.5 text-xs text-[#5b616e]">
           <span>
-            Showing <strong className="text-slate-900">{filtered.length}</strong> verified SAMS Odisha
-            universities &amp; degree colleges for <strong>{stream}</strong>
+            Showing <strong className="num-mono text-[#0a0b0d]">{filtered.length}</strong> verified SAMS Odisha
+            universities &amp; degree colleges for <strong className="text-[#0a0b0d]">{stream}</strong>
           </span>
-          <Link href="/autonomous-colleges-odisha/" className="font-semibold text-blue-700 hover:underline">
+          <Link href="/autonomous-colleges-odisha/" className="font-medium text-[#0052ff] hover:underline">
             Explore Autonomous Colleges &rarr;
           </Link>
         </div>
@@ -840,21 +840,21 @@ function FeeScholarshipRoiTool({ colleges }: { colleges: CompactCollege[] }) {
     <div className="space-y-6">
       <section
         aria-label="Odisha College Fee and Scholarship ROI Calculator"
-        className="rounded-2xl border border-amber-200 bg-white p-5 shadow-xs sm:p-6"
+        className="card-editorial p-5 sm:p-6"
       >
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#dee1e6] pb-4">
           <div>
-            <h2 className="text-lg font-bold text-slate-900">
+            <h2 className="text-lg font-medium tracking-[-0.01em] text-[#0a0b0d]">
               Odisha College Fee, TFW &amp; e-Medhabruti ROI Calculator
             </h2>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-[#5b616e]">
               Estimate total tuition across course duration after Odisha TFW 5% waiver and OSSP scholarships.
             </p>
           </div>
-          <div className="flex flex-wrap gap-2 text-xs font-semibold">
+          <div className="flex flex-wrap gap-2 text-xs font-medium">
             <Link
               href="/ossp-odisha-scholarship-portal/"
-              className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-1.5 text-amber-900 hover:bg-amber-100"
+              className="rounded-full bg-[#eef0f3] px-3.5 py-1.5 text-[#05b169] hover:bg-[#dee1e6]"
             >
               Odisha Scholarships Guide &rarr;
             </Link>
@@ -862,7 +862,7 @@ function FeeScholarshipRoiTool({ colleges }: { colleges: CompactCollege[] }) {
               href="https://scholarship.odisha.gov.in"
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-lg border border-blue-200 bg-blue-50 px-3 py-1.5 text-blue-800 hover:bg-blue-100"
+              className="rounded-full bg-[#eef0f3] px-3.5 py-1.5 text-[#0052ff] hover:bg-[#dee1e6]"
             >
               scholarship.odisha.gov.in &rarr;
             </a>
@@ -871,14 +871,14 @@ function FeeScholarshipRoiTool({ colleges }: { colleges: CompactCollege[] }) {
 
         <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <label htmlFor="roi-course" className="mb-1 block text-xs font-semibold text-slate-600">
-              Course ({durationYears} yrs)
+            <label htmlFor="roi-course" className="mb-1.5 block text-xs font-medium text-[#5b616e]">
+              Course (<span className="num-mono">{durationYears}</span> yrs)
             </label>
             <select
               id="roi-course"
               value={course}
               onChange={(e) => setCourse(e.target.value as RoiCourse)}
-              className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm text-slate-900"
+              className="w-full rounded-full border border-[#dee1e6] bg-[#f7f7f7] px-3.5 py-2 text-sm text-[#0a0b0d] focus:border-[#0052ff] focus:bg-white focus:outline-none"
             >
               {ROI_COURSES.map((cr) => (
                 <option key={cr} value={cr}>
@@ -889,14 +889,14 @@ function FeeScholarshipRoiTool({ colleges }: { colleges: CompactCollege[] }) {
           </div>
 
           <div>
-            <label htmlFor="roi-own" className="mb-1 block text-xs font-semibold text-slate-600">
+            <label htmlFor="roi-own" className="mb-1.5 block text-xs font-medium text-[#5b616e]">
               Institution Ownership
             </label>
             <select
               id="roi-own"
               value={ownership}
               onChange={(e) => handleOwnershipChange(e.target.value as RoiOwnership)}
-              className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm text-slate-900"
+              className="w-full rounded-full border border-[#dee1e6] bg-[#f7f7f7] px-3.5 py-2 text-sm text-[#0a0b0d] focus:border-[#0052ff] focus:bg-white focus:outline-none"
             >
               <option value="Government">Government</option>
               <option value="Private">Private</option>
@@ -904,7 +904,7 @@ function FeeScholarshipRoiTool({ colleges }: { colleges: CompactCollege[] }) {
           </div>
 
           <div>
-            <label htmlFor="roi-tuition" className="mb-1 block text-xs font-semibold text-slate-600">
+            <label htmlFor="roi-tuition" className="mb-1.5 block text-xs font-medium text-[#5b616e]">
               Annual Tuition (INR)
             </label>
             <input
@@ -919,19 +919,19 @@ function FeeScholarshipRoiTool({ colleges }: { colleges: CompactCollege[] }) {
                 if (v === '' || /^\d+$/.test(v)) setAnnualTuitionInput(v);
               }}
               placeholder="e.g. 60000"
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-amber-600 focus:outline-none"
+              className="num-mono w-full rounded-full border border-[#dee1e6] bg-[#f7f7f7] px-3.5 py-2 text-sm text-[#0a0b0d] focus:border-[#0052ff] focus:bg-white focus:outline-none"
             />
           </div>
 
           <div>
-            <label htmlFor="roi-schol" className="mb-1 block text-xs font-semibold text-slate-600">
+            <label htmlFor="roi-schol" className="mb-1.5 block text-xs font-medium text-[#5b616e]">
               e-Medhabruti / OSSP Tier
             </label>
             <select
               id="roi-schol"
               value={scholarshipTier}
               onChange={(e) => setScholarshipTier(e.target.value as ScholarshipTier)}
-              className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm text-slate-900"
+              className="w-full rounded-full border border-[#dee1e6] bg-[#f7f7f7] px-3.5 py-2 text-sm text-[#0a0b0d] focus:border-[#0052ff] focus:bg-white focus:outline-none"
             >
               {SCHOLARSHIP_TIERS.map((tier) => (
                 <option key={tier} value={tier}>
@@ -942,42 +942,42 @@ function FeeScholarshipRoiTool({ colleges }: { colleges: CompactCollege[] }) {
           </div>
         </div>
 
-        <div className="mt-3 flex flex-wrap items-center gap-3">
-          <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-800">
+        <div className="mt-3.5 flex flex-wrap items-center gap-3">
+          <label className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#dee1e6] bg-[#f7f7f7] px-4 py-2 text-xs font-medium text-[#0a0b0d]">
             <input
               type="checkbox"
               checked={tfwEnabled}
               onChange={(e) => setTfwEnabled(e.target.checked)}
-              className="h-4 w-4 rounded border-slate-300 text-emerald-700"
+              className="h-4 w-4 rounded accent-[#0052ff]"
             />
             <span>Apply TFW 5% Supernumerary Seat (100% Tuition Waiver Scenario)</span>
           </label>
-          <span className="text-xs text-slate-500">
+          <span className="text-xs text-[#5b616e]">
             Hostel, mess, and exam fees remain separate from tuition waivers.
           </span>
         </div>
 
         <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
-          <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-            <p className="text-xs font-semibold text-slate-500">
+          <div className="rounded-2xl border border-[#eef0f3] bg-[#f7f7f7] p-4">
+            <p className="text-[11px] font-medium uppercase tracking-wide text-[#5b616e]">
               Gross Total Tuition ({durationYears} yrs)
             </p>
-            <p className="mt-1 text-2xl font-extrabold text-slate-900">
+            <p className="num-mono mt-1.5 text-2xl font-medium text-[#0a0b0d]">
               {formatInr(calculations.grossTotalFee)}
             </p>
-            <p className="mt-1 text-xs text-slate-600">
+            <p className="num-mono mt-1 text-xs text-[#5b616e]">
               {formatInr(parsedAnnualTuition)} / year &times; {durationYears} years
             </p>
           </div>
 
-          <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-4">
-            <p className="text-xs font-semibold text-emerald-800">
+          <div className="rounded-2xl border border-[#eef0f3] bg-[#f7f7f7] p-4">
+            <p className="text-[11px] font-medium uppercase tracking-wide text-[#5b616e]">
               Estimated Waiver &amp; Scholarship Support
             </p>
-            <p className="mt-1 text-2xl font-extrabold text-emerald-900">
+            <p className="num-mono mt-1.5 text-2xl font-medium text-[#05b169]">
               {formatInr(calculations.tfwDeduction + calculations.effectiveScholarship)}
             </p>
-            <p className="mt-1 text-xs text-emerald-800">
+            <p className="mt-1 text-xs text-[#5b616e]">
               {tfwEnabled
                 ? `Includes 100% TFW tuition waiver (${formatInr(calculations.tfwDeduction)})`
                 : calculations.annualScholarship > 0
@@ -986,30 +986,30 @@ function FeeScholarshipRoiTool({ colleges }: { colleges: CompactCollege[] }) {
             </p>
           </div>
 
-          <div className="rounded-xl border border-blue-200 bg-blue-50/70 p-4">
-            <p className="text-xs font-semibold text-blue-800">Net Estimated Tuition Cost</p>
-            <p className="mt-1 text-2xl font-extrabold text-blue-950">
+          <div className="rounded-2xl border border-[#eef0f3] bg-[#f7f7f7] p-4">
+            <p className="text-[11px] font-medium uppercase tracking-wide text-[#5b616e]">Net Estimated Tuition Cost</p>
+            <p className="num-mono mt-1.5 text-2xl font-medium text-[#0052ff]">
               {formatInr(calculations.netEstimatedTuition)}
             </p>
-            <p className="mt-1 text-xs text-blue-800">
+            <p className="num-mono mt-1 text-xs text-[#5b616e]">
               Approx. {formatInr(Math.round(calculations.netEstimatedTuition / durationYears))}/year net
               tuition
             </p>
           </div>
         </div>
 
-        <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs text-slate-700">
-          <p className="font-bold text-slate-900">OSSP &amp; TFW Eligibility Notes</p>
+        <div className="mt-4 rounded-2xl border border-[#eef0f3] bg-[#f7f7f7] p-4 text-xs text-[#5b616e]">
+          <p className="font-semibold text-[#0a0b0d]">OSSP &amp; TFW Eligibility Notes</p>
           <p className="mt-1 leading-relaxed">{calculations.scholarshipNote}</p>
           <p className="mt-1.5 leading-relaxed">
-            Student bank accounts must be <strong>Aadhaar NPCI-mapped / DBT-enabled</strong> for OSSP
+            Student bank accounts must be <strong className="text-[#0a0b0d]">Aadhaar NPCI-mapped / DBT-enabled</strong> for OSSP
             disbursement, and students should verify non-duplication rules if combining TFW with state
             scholarships on{' '}
             <a
               href="https://scholarship.odisha.gov.in"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-blue-700 underline"
+              className="font-medium text-[#0052ff] hover:underline"
             >
               scholarship.odisha.gov.in
             </a>
@@ -1017,12 +1017,12 @@ function FeeScholarshipRoiTool({ colleges }: { colleges: CompactCollege[] }) {
           </p>
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3 text-xs text-slate-600">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#dee1e6] pt-3.5 text-xs text-[#5b616e]">
           <span>
-            Showing <strong className="text-slate-900">{matchingColleges.length}</strong> verified{' '}
-            {ownership} Odisha colleges offering <strong>{course}</strong>
+            Showing <strong className="num-mono text-[#0a0b0d]">{matchingColleges.length}</strong> verified{' '}
+            {ownership} Odisha colleges offering <strong className="text-[#0a0b0d]">{course}</strong>
           </span>
-          <Link href="/btech-colleges-odisha-low-fees/" className="font-semibold text-blue-700 hover:underline">
+          <Link href="/btech-colleges-odisha-low-fees/" className="font-medium text-[#0052ff] hover:underline">
             Low-Fee BTech Colleges in Odisha &rarr;
           </Link>
         </div>
@@ -1049,7 +1049,7 @@ export function OdishaToolsClient({ toolId, colleges }: OdishaToolsClientProps) 
       return <FeeScholarshipRoiTool colleges={colleges} />;
     default:
       return (
-        <div className="rounded-xl border border-slate-200 bg-white p-6 text-sm text-slate-600">
+        <div className="card-editorial p-6 text-sm text-[#5b616e]">
           Interactive tool configuration not found for ID: {toolId}.
         </div>
       );

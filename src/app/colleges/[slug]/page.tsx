@@ -462,7 +462,7 @@ export default async function CollegeProfilePage({
 
       {relatedCompact.length > 0 && (
         <section aria-label="Similar colleges">
-          <h2 className="mb-3 text-lg font-bold text-slate-900">Compare Similar Odisha Colleges</h2>
+          <h2 className="mb-3 text-lg font-medium tracking-[-0.01em] text-[#0a0b0d]">Compare Similar Odisha Colleges</h2>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             {relatedCompact.map((rc) => (
               <CollegeCard key={rc.slug} college={rc} />

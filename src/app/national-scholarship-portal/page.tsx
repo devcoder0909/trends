@@ -121,34 +121,34 @@ export default async function NationalScholarshipPortalPage() {
       <JsonLd schemas={schemas} />
       <Breadcrumbs items={breadcrumbs} />
 
-      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-        <div className="mb-3 flex flex-wrap gap-2 text-xs font-semibold">
-          <span className="rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-blue-800">
+      <section className="card-editorial p-6 sm:p-8">
+        <div className="mb-3 flex flex-wrap gap-2 text-xs font-medium">
+          <span className="rounded-full bg-[#eef0f3] px-3 py-1 text-[#0052ff]">
             Central Government Pillar
           </span>
-          <span className="rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-indigo-800">
+          <span className="num-mono rounded-full bg-[#eef0f3] px-3 py-1 text-[#0a0b0d]">
             {dataset.schemes.length} National Schemes · OTR + FaceAuth
           </span>
-          <span className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-emerald-800">
+          <span className="num-mono rounded-full bg-[#eef0f3] px-3 py-1 text-[#05b169]">
             Session {academicSession} · Updated {lastUpdatedDisplay}
           </span>
         </div>
 
-        <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">{h1}</h1>
-        <p className="mt-2 max-w-3xl text-sm text-slate-600 sm:text-base">{description}</p>
+        <h1 className="text-2xl font-normal tracking-[-0.02em] text-[#0a0b0d] sm:text-3xl">{h1}</h1>
+        <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-[#5b616e] sm:text-base">{description}</p>
 
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <a
             href={dataset.officialPortalUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-blue-700 px-4 py-2 text-xs font-bold text-white transition hover:bg-blue-800"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#0052ff] px-5 py-2 text-xs font-medium text-white transition hover:bg-[#003ecc]"
           >
             Official NSP Portal: scholarships.gov.in &rarr;
           </a>
           <Link
             href="/ossp-odisha-scholarship-portal/"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-2 text-xs font-bold text-emerald-800 hover:border-emerald-500"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#eef0f3] px-5 py-2 text-xs font-medium text-[#05b169] transition hover:bg-[#dee1e6]"
           >
             Odisha Students: Open OSSP State Portal Guide &rarr;
           </Link>
@@ -159,7 +159,7 @@ export default async function NationalScholarshipPortalPage() {
             <a
               key={item.href}
               href={item.href}
-              className="rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-blue-400 hover:text-blue-700"
+              className="rounded-full bg-[#eef0f3] px-3.5 py-1.5 text-xs font-medium text-[#0a0b0d] transition hover:bg-[#dee1e6]"
             >
               {item.label}
             </a>
@@ -168,57 +168,57 @@ export default async function NationalScholarshipPortalPage() {
       </section>
 
       <section aria-label="National Scholarship Portal highlights" className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
-          <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Official Gateway</div>
-          <div className="mt-1 text-sm font-bold text-slate-900">scholarships.gov.in (NSP)</div>
+        <div className="card-editorial p-4">
+          <div className="text-[11px] font-medium uppercase tracking-wide text-[#5b616e]">Official Gateway</div>
+          <div className="mt-1.5 text-sm font-semibold text-[#0a0b0d]">scholarships.gov.in (NSP)</div>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
-          <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Mandatory Student ID</div>
-          <div className="mt-1 text-sm font-bold text-slate-900">14-Digit OTR + Aadhaar FaceAuth</div>
+        <div className="card-editorial p-4">
+          <div className="text-[11px] font-medium uppercase tracking-wide text-[#5b616e]">Mandatory Student ID</div>
+          <div className="num-mono mt-1.5 text-sm font-medium text-[#0a0b0d]">14-Digit OTR + Aadhaar FaceAuth</div>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
-          <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">AICTE / CSSS Awards</div>
-          <div className="mt-1 text-sm font-bold text-slate-900">Rs 12K–Rs 50K/yr (up to Rs 1.25L+ School/College)</div>
+        <div className="card-editorial p-4">
+          <div className="text-[11px] font-medium uppercase tracking-wide text-[#5b616e]">AICTE / CSSS Awards</div>
+          <div className="num-mono mt-1.5 text-sm font-medium text-[#05b169]">Rs 12K–Rs 50K/yr (up to Rs 1.25L+ School/College)</div>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
-          <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Disbursement Track</div>
-          <div className="mt-1 text-sm font-bold text-slate-900">PFMS Aadhaar-Seeded DBT</div>
+        <div className="card-editorial p-4">
+          <div className="text-[11px] font-medium uppercase tracking-wide text-[#5b616e]">Disbursement Track</div>
+          <div className="mt-1.5 text-sm font-semibold text-[#0a0b0d]">PFMS Aadhaar-Seeded DBT</div>
         </div>
       </section>
 
       <NspFinderClient schemes={dataset.schemes} />
 
-      <section id="nsp-schemes" aria-label="All National Scholarship Portal Central Schemes" className="space-y-3 scroll-mt-20">
+      <section id="nsp-schemes" aria-label="All National Scholarship Portal Central Schemes" className="space-y-3 scroll-mt-24">
         <div>
-          <h2 className="text-xl font-bold text-slate-900">
-            All Major National Scholarship Portal (NSP) Schemes: Eligibility, Income Limit &amp; Amount ({currentYear})
+          <h2 className="text-xl font-normal tracking-[-0.015em] text-[#0a0b0d]">
+            All Major National Scholarship Portal (NSP) Schemes: Eligibility, Income Limit &amp; Amount (<span className="num-mono">{currentYear}</span>)
           </h2>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-[#5b616e]">
             Clean, ad-free comparison of Central Sector, AICTE, UGC, Minority, SC/ST &amp; OBC scholarships hosted on scholarships.gov.in.
           </p>
         </div>
 
-        <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-xs">
+        <div className="card-editorial overflow-x-auto overflow-hidden">
           <table className="w-full border-collapse text-left text-sm">
-            <thead className="bg-slate-50 text-xs font-semibold uppercase text-slate-600">
-              <tr className="border-b border-slate-200">
+            <thead className="bg-[#f7f7f7] text-xs font-medium uppercase tracking-wide text-[#5b616e]">
+              <tr className="border-b border-[#dee1e6]">
                 <th className="p-3.5">Scheme Name</th>
                 <th className="p-3.5">Ministry / Agency</th>
                 <th className="p-3.5">Income Limit</th>
                 <th className="p-3.5">Scholarship Amount</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-200">
+            <tbody className="divide-y divide-[#dee1e6]">
               {dataset.schemes.map((s) => (
-                <tr key={s.id} className="hover:bg-slate-50">
-                  <td className="p-3.5 font-semibold text-blue-700">
+                <tr key={s.id} className="hover:bg-[#f7f7f7]">
+                  <td className="p-3.5 font-semibold text-[#0052ff]">
                     <a href={`#${s.id}`} className="hover:underline">
                       {s.name}
                     </a>
                   </td>
-                  <td className="p-3.5 text-slate-700">{s.agency}</td>
-                  <td className="p-3.5 text-slate-700">{s.incomeLimitLabel}</td>
-                  <td className="p-3.5 font-semibold text-emerald-800">{s.amount}</td>
+                  <td className="p-3.5 text-[#5b616e]">{s.agency}</td>
+                  <td className="num-mono p-3.5 text-[#5b616e]">{s.incomeLimitLabel}</td>
+                  <td className="num-mono p-3.5 font-medium text-[#05b169]">{s.amount}</td>
                 </tr>
               ))}
             </tbody>
@@ -227,34 +227,34 @@ export default async function NationalScholarshipPortalPage() {
       </section>
 
       <section aria-label="Detailed NSP Scheme Rules and Required Documents" className="space-y-4">
-        <h2 className="text-xl font-bold text-slate-900">
-          NSP Scheme-Wise Eligibility &amp; Mandatory Document Checklists ({academicSession})
+        <h2 className="text-xl font-normal tracking-[-0.015em] text-[#0a0b0d]">
+          NSP Scheme-Wise Eligibility &amp; Mandatory Document Checklists (<span className="num-mono">{academicSession}</span>)
         </h2>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {dataset.schemes.map((s) => (
             <article
               key={s.id}
               id={s.id}
-              className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs scroll-mt-20"
+              className="card-editorial flex flex-col justify-between p-5 scroll-mt-24"
             >
               <div>
                 <div className="flex flex-wrap items-start justify-between gap-2">
-                  <h3 className="text-base font-bold text-slate-900">{s.name}</h3>
-                  <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-emerald-800">
+                  <h3 className="text-base font-semibold text-[#0a0b0d]">{s.name}</h3>
+                  <span className="num-mono rounded-full bg-[#eef0f3] px-3 py-0.5 text-xs font-medium text-[#05b169]">
                     {s.amount}
                   </span>
                 </div>
-                <div className="mt-1 text-xs font-semibold text-blue-700">{s.agency}</div>
-                <p className="mt-2.5 text-xs leading-relaxed text-slate-700">
-                  <strong>Eligibility:</strong> {s.eligibility}
+                <div className="mt-1 text-xs font-medium text-[#0052ff]">{s.agency}</div>
+                <p className="mt-2.5 text-xs leading-relaxed text-[#5b616e]">
+                  <strong className="text-[#0a0b0d]">Eligibility:</strong> {s.eligibility}
                 </p>
-                <p className="mt-1 text-xs text-slate-700">
-                  <strong>Income Ceiling:</strong> {s.incomeLimitLabel}
+                <p className="mt-1 text-xs text-[#5b616e]">
+                  <strong className="text-[#0a0b0d]">Income Ceiling:</strong> <span className="num-mono">{s.incomeLimitLabel}</span>
                 </p>
               </div>
-              <div className="mt-3 border-t border-slate-100 pt-2.5">
-                <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Required Documents</div>
-                <ul className="mt-1 list-disc space-y-0.5 pl-4 text-xs text-slate-600">
+              <div className="mt-3 border-t border-[#dee1e6] pt-3">
+                <div className="text-[11px] font-medium uppercase tracking-wide text-[#5b616e]">Required Documents</div>
+                <ul className="mt-1.5 list-disc space-y-0.5 pl-4 text-xs text-[#5b616e]">
                   {s.documents.map((doc) => (
                     <li key={doc}>{doc}</li>
                   ))}
@@ -265,64 +265,64 @@ export default async function NationalScholarshipPortalPage() {
         </div>
       </section>
 
-      <section id="nsp-otr" aria-label="NSP 14-Digit OTR Registration, FaceAuth and Login Steps" className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs scroll-mt-20">
-        <h2 className="text-xl font-bold text-slate-900">
-          How to Complete NSP 14-Digit OTR Registration, Aadhaar FaceAuth &amp; Login ({currentYear})
+      <section id="nsp-otr" aria-label="NSP 14-Digit OTR Registration, FaceAuth and Login Steps" className="card-editorial scroll-mt-24 p-6">
+        <h2 className="text-xl font-normal tracking-[-0.015em] text-[#0a0b0d]">
+          How to Complete NSP 14-Digit OTR Registration, Aadhaar FaceAuth &amp; Login (<span className="num-mono">{currentYear}</span>)
         </h2>
-        <p className="mt-1 text-sm text-slate-600">
+        <p className="mt-1 text-sm text-[#5b616e]">
           All fresh and renewal NSP applicants require a lifelong 14-digit One Time Registration (OTR) number activated via FaceAuth.
         </p>
         <ol className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2">
           {dataset.otrSteps.map((step) => (
-            <li key={step.step} className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-              <div className="text-xs font-bold uppercase text-blue-700">Step {step.step}</div>
-              <div className="mt-0.5 text-sm font-bold text-slate-900">{step.title}</div>
-              <p className="mt-1 text-xs leading-relaxed text-slate-600">{step.detail}</p>
+            <li key={step.step} className="rounded-2xl border border-[#eef0f3] bg-[#f7f7f7] p-4">
+              <div className="num-mono text-xs font-semibold uppercase text-[#0052ff]">Step {step.step}</div>
+              <div className="mt-0.5 text-sm font-semibold text-[#0a0b0d]">{step.title}</div>
+              <p className="mt-1 text-xs leading-relaxed text-[#5b616e]">{step.detail}</p>
             </li>
           ))}
         </ol>
       </section>
 
-      <section id="nsp-pfms" aria-label="NSP PFMS Payment Tracking and Aadhaar Seeding" className="rounded-2xl border border-amber-200 bg-amber-50/40 p-6 shadow-xs scroll-mt-20">
-        <h2 className="text-xl font-bold text-slate-900">
+      <section id="nsp-pfms" aria-label="NSP PFMS Payment Tracking and Aadhaar Seeding" className="card-editorial scroll-mt-24 bg-[#f7f7f7] p-6">
+        <h2 className="text-xl font-normal tracking-[-0.015em] text-[#0a0b0d]">
           NSP Application Tracking &amp; PFMS DBT Payment Status Troubleshooting
         </h2>
         <div className="mt-3 grid grid-cols-1 gap-4 md:grid-cols-2">
-          <div className="rounded-xl border border-amber-200 bg-white p-4">
-            <h3 className="text-sm font-bold text-slate-900">PFMS &ldquo;Track Your Payment&rdquo; Steps</h3>
-            <ul className="mt-2 list-disc space-y-1.5 pl-4 text-xs text-slate-700">
-              <li>Visit <strong>scholarships.gov.in</strong> and click <strong>Track Your Payment</strong> (redirects to PFMS NSP tracking).</li>
-              <li>Enter your <strong>NSP Application ID</strong> or Aadhaar-linked <strong>Bank Account Number</strong> + word verification.</li>
+          <div className="card-editorial p-5">
+            <h3 className="text-sm font-semibold text-[#0a0b0d]">PFMS &ldquo;Track Your Payment&rdquo; Steps</h3>
+            <ul className="mt-2 list-disc space-y-1.5 pl-4 text-xs leading-relaxed text-[#5b616e]">
+              <li>Visit <strong className="text-[#0a0b0d]">scholarships.gov.in</strong> and click <strong className="text-[#0a0b0d]">Track Your Payment</strong> (redirects to PFMS NSP tracking).</li>
+              <li>Enter your <strong className="text-[#0a0b0d]">NSP Application ID</strong> or Aadhaar-linked <strong className="text-[#0a0b0d]">Bank Account Number</strong> + word verification.</li>
               <li>Inspect current stage: <em>Institute Verified &rarr; District/State Verified &rarr; Merit Selected &rarr; Sent to PFMS &rarr; Credited</em>.</li>
             </ul>
           </div>
-          <div className="rounded-xl border border-amber-200 bg-white p-4">
-            <h3 className="text-sm font-bold text-slate-900">Prevent DBT Rejection (Aadhaar + NPCI Seeding)</h3>
-            <ul className="mt-2 list-disc space-y-1.5 pl-4 text-xs text-slate-700">
-              <li>Use the <strong>Check Aadhaar Seeding Status</strong> option on NSP before locking your application.</li>
-              <li>Your bank account must be <strong>NPCI DBT-mapped</strong> (not just Aadhaar e-KYC linked) because NSP pays solely via Aadhaar Payment Bridge.</li>
+          <div className="card-editorial p-5">
+            <h3 className="text-sm font-semibold text-[#0a0b0d]">Prevent DBT Rejection (Aadhaar + NPCI Seeding)</h3>
+            <ul className="mt-2 list-disc space-y-1.5 pl-4 text-xs leading-relaxed text-[#5b616e]">
+              <li>Use the <strong className="text-[#0a0b0d]">Check Aadhaar Seeding Status</strong> option on NSP before locking your application.</li>
+              <li>Your bank account must be <strong className="text-[#0a0b0d]">NPCI DBT-mapped</strong> (not just Aadhaar e-KYC linked) because NSP pays solely via Aadhaar Payment Bridge.</li>
               <li>Ensure student Name &amp; DOB match identically across Aadhaar, Board Marksheet &amp; OTR profile.</li>
             </ul>
           </div>
         </div>
       </section>
 
-      <section id="nsp-vs-ossp" aria-label="NSP Central vs State Portals and Competitive Clarity" className="space-y-4 scroll-mt-20">
-        <h2 className="text-xl font-bold text-slate-900">
+      <section id="nsp-vs-ossp" aria-label="NSP Central vs State Portals and Competitive Clarity" className="space-y-4 scroll-mt-24">
+        <h2 className="text-xl font-normal tracking-[-0.015em] text-[#0a0b0d]">
           National Scholarship Portal (NSP) vs Odisha OSSP &amp; Top College Financing
         </h2>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-            <h3 className="text-base font-bold text-slate-900">When to Use NSP vs OSSP Odisha?</h3>
-            <ul className="mt-2.5 list-disc space-y-1.5 pl-5 text-sm text-slate-700">
+          <div className="card-editorial p-5">
+            <h3 className="text-base font-semibold text-[#0a0b0d]">When to Use NSP vs OSSP Odisha?</h3>
+            <ul className="mt-2.5 list-disc space-y-1.5 pl-5 text-sm text-[#5b616e]">
               <li>
-                <strong>Use NSP (scholarships.gov.in)</strong> for <strong>PM-USP CSSS (&gt;80th %ile)</strong>,{' '}
-                <strong>AICTE Pragati / Saksham / Swanath (Rs 50K/yr)</strong>, <strong>UGC Ishan Uday</strong>, <strong>NMMS</strong>, and{' '}
-                <strong>PM-YASASVI / Top Class SC-ST</strong>.
+                <strong className="text-[#0a0b0d]">Use NSP (scholarships.gov.in)</strong> for <strong className="text-[#0a0b0d]">PM-USP CSSS (&gt;80th %ile)</strong>,{' '}
+                <strong className="text-[#0a0b0d]">AICTE Pragati / Saksham / Swanath (Rs 50K/yr)</strong>, <strong className="text-[#0a0b0d]">UGC Ishan Uday</strong>, <strong className="text-[#0a0b0d]">NMMS</strong>, and{' '}
+                <strong className="text-[#0a0b0d]">PM-YASASVI / Top Class SC-ST</strong>.
               </li>
               <li>
-                <strong>Use OSSP (scholarship.odisha.gov.in)</strong> for Odisha state schemes:{' '}
-                <Link href="/ossp-odisha-scholarship-portal/" className="font-semibold text-blue-700 underline">
+                <strong className="text-[#0a0b0d]">Use OSSP (scholarship.odisha.gov.in)</strong> for Odisha state schemes:{' '}
+                <Link href="/ossp-odisha-scholarship-portal/" className="font-medium text-[#0052ff] hover:underline">
                   e-Medhabruti, Post-Matric Odisha, Gopabandhu GSSY, Nirman Shramik &amp; Krishi Vidya Nidhi
                 </Link>
                 .
@@ -330,21 +330,21 @@ export default async function NationalScholarshipPortalPage() {
             </ul>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-            <h3 className="text-base font-bold text-slate-900">Check Net College Tuition ROI</h3>
-            <p className="mt-2 text-sm text-slate-600">
+          <div className="card-editorial p-5">
+            <h3 className="text-base font-semibold text-[#0a0b0d]">Check Net College Tuition ROI</h3>
+            <p className="mt-2 text-sm leading-relaxed text-[#5b616e]">
               Combine central/state scholarships with 5% supernumerary OJEE Tuition Fee Waiver (TFW) seats across premier engineering, medical, and university campuses.
             </p>
-            <div className="mt-3 flex flex-wrap gap-2">
+            <div className="mt-3.5 flex flex-wrap gap-2">
               <Link
                 href="/tools/odisha-college-fee-scholarship-roi-calculator/"
-                className="rounded-lg bg-indigo-700 px-3.5 py-2 text-xs font-bold text-white hover:bg-indigo-800"
+                className="rounded-full bg-[#0052ff] px-4 py-2 text-xs font-medium text-white transition hover:bg-[#003ecc]"
               >
                 Fee &amp; Scholarship ROI Calculator &rarr;
               </Link>
               <Link
                 href="/cbse-board/"
-                className="rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-bold text-slate-800 hover:border-blue-400"
+                className="rounded-full bg-[#eef0f3] px-4 py-2 text-xs font-medium text-[#0a0b0d] transition hover:bg-[#dee1e6]"
               >
                 CBSE 80th %ile &amp; Class 12 Hub &rarr;
               </Link>
@@ -353,13 +353,13 @@ export default async function NationalScholarshipPortalPage() {
         </div>
       </section>
 
-      <section id="faqs" aria-label="Frequently Asked Questions" className="space-y-3 scroll-mt-20">
-        <h2 className="text-xl font-bold text-slate-900">NSP Frequently Asked Questions ({currentYear})</h2>
+      <section id="faqs" aria-label="Frequently Asked Questions" className="space-y-3 scroll-mt-24">
+        <h2 className="text-xl font-normal tracking-[-0.015em] text-[#0a0b0d]">NSP Frequently Asked Questions (<span className="num-mono">{currentYear}</span>)</h2>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {faqs.map((faq) => (
-            <div key={faq.question} className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
-              <h3 className="text-sm font-bold text-slate-900">{faq.question}</h3>
-              <p className="mt-1.5 text-sm text-slate-600">{faq.answer}</p>
+            <div key={faq.question} className="card-editorial p-5">
+              <h3 className="text-sm font-semibold text-[#0a0b0d]">{faq.question}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-[#5b616e]">{faq.answer}</p>
             </div>
           ))}
         </div>

@@ -214,31 +214,31 @@ export default async function EntranceExamHubPage({
       <JsonLd schemas={schemas} />
       <Breadcrumbs items={breadcrumbs} />
 
-      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-        <div className="mb-3 flex flex-wrap gap-2 text-xs font-semibold">
-          <span className="rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-indigo-800">
+      <section className="card-editorial p-6 sm:p-8">
+        <div className="mb-3 flex flex-wrap gap-2 text-xs font-medium">
+          <span className="rounded-full bg-[#eef0f3] px-3 py-1 text-[#0052ff]">
             Odisha Entrance Exam Hub
           </span>
-          <span className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-emerald-800">
+          <span className="num-mono rounded-full bg-[#eef0f3] px-3 py-1 text-[#05b169]">
             {acceptingCompact.length} Accepting Verified Colleges
           </span>
-          <span className="rounded-full border border-slate-200 bg-slate-100 px-3 py-1 text-slate-700">
+          <span className="num-mono rounded-full bg-[#eef0f3] px-3 py-1 text-[#0a0b0d]">
             Govt: {govtCount} · Private/Deemed: {pvtCount}
           </span>
-          <span className="rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-blue-800">
+          <span className="num-mono rounded-full bg-[#eef0f3] px-3 py-1 text-[#5b616e]">
             Session {academicSession} · Updated {lastUpdatedDisplay}
           </span>
         </div>
 
-        <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">{h1}</h1>
-        <p className="mt-2 max-w-3xl text-sm text-slate-600 sm:text-base">{description}</p>
+        <h1 className="text-2xl font-normal tracking-[-0.02em] text-[#0a0b0d] sm:text-3xl">{h1}</h1>
+        <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-[#5b616e] sm:text-base">{description}</p>
 
         <div className="mt-5 flex flex-wrap items-center gap-3">
           <a
             href={exam.officialPortal}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white shadow-2xs transition hover:bg-blue-800"
+            className="inline-flex items-center gap-2 rounded-full bg-[#0052ff] px-5 py-2 text-sm font-medium text-white transition hover:bg-[#003ecc]"
           >
             <span>Official Exam Portal ({portalHost})</span>
             <span aria-hidden="true">&#8599;</span>
@@ -249,7 +249,7 @@ export default async function EntranceExamHubPage({
               {exam.secondaryKeywords.map((kw) => (
                 <span
                   key={kw}
-                  className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-medium text-slate-700"
+                  className="rounded-full bg-[#eef0f3] px-3 py-1 font-medium text-[#0a0b0d]"
                 >
                   {kw}
                 </span>
@@ -261,27 +261,27 @@ export default async function EntranceExamHubPage({
 
       <section aria-label={`Verified Odisha colleges accepting ${examLabel}`} className="space-y-3">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="text-xl font-bold text-slate-900">
-            Verified Odisha Colleges Accepting {examLabel} ({currentYear})
+          <h2 className="text-xl font-normal tracking-[-0.015em] text-[#0a0b0d]">
+            Verified Odisha Colleges Accepting {examLabel} (<span className="num-mono">{currentYear}</span>)
           </h2>
-          <span className="text-xs font-medium text-slate-500">
+          <span className="num-mono text-xs font-medium text-[#5b616e]">
             Ordered by curated relevance · {acceptingCompact.length} institutes
           </span>
         </div>
 
-        <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-xs">
+        <div className="card-editorial overflow-x-auto overflow-hidden">
           <table className="w-full border-collapse text-left text-sm">
-            <thead className="bg-slate-50 text-xs font-semibold uppercase text-slate-600">
-              <tr className="border-b border-slate-200">
-                <th className="p-3">College</th>
-                <th className="p-3">City</th>
-                <th className="p-3">Ownership</th>
-                <th className="p-3">NIRF / NAAC</th>
-                <th className="p-3">Courses</th>
-                <th className="p-3">Official Domain</th>
+            <thead className="bg-[#f7f7f7] text-xs font-medium uppercase tracking-wide text-[#5b616e]">
+              <tr className="border-b border-[#dee1e6]">
+                <th className="p-3.5">College</th>
+                <th className="p-3.5">City</th>
+                <th className="p-3.5">Ownership</th>
+                <th className="p-3.5">NIRF / NAAC</th>
+                <th className="p-3.5">Courses</th>
+                <th className="p-3.5">Official Domain</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-200">
+            <tbody className="divide-y divide-[#dee1e6]">
               {acceptingCompact.map((college) => {
                 const accreditationSummary = [
                   college.nirfSummary,
@@ -291,25 +291,25 @@ export default async function EntranceExamHubPage({
                   .join(' · ');
 
                 return (
-                  <tr key={college.slug} className="hover:bg-slate-50">
-                    <td className="p-3 font-semibold text-slate-900">
-                      <Link href={`/colleges/${college.slug}/`} className="text-blue-700 hover:underline">
+                  <tr key={college.slug} className="hover:bg-[#f7f7f7]">
+                    <td className="p-3.5 font-semibold text-[#0a0b0d]">
+                      <Link href={`/colleges/${college.slug}/`} className="text-[#0052ff] hover:underline">
                         {college.name}
                       </Link>
                     </td>
-                    <td className="p-3 text-slate-700">{college.cityName}</td>
-                    <td className="p-3 text-slate-700">{college.ownership}</td>
-                    <td className="p-3 text-slate-700">{accreditationSummary || '—'}</td>
-                    <td className="p-3 text-slate-700">
+                    <td className="p-3.5 text-[#5b616e]">{college.cityName}</td>
+                    <td className="p-3.5 text-[#5b616e]">{college.ownership}</td>
+                    <td className="num-mono p-3.5 text-[#5b616e]">{accreditationSummary || '—'}</td>
+                    <td className="p-3.5 text-[#5b616e]">
                       {college.courses.length > 0 ? college.courses.slice(0, 4).join(', ') : '—'}
                     </td>
-                    <td className="p-3">
+                    <td className="p-3.5">
                       {college.officialWebsite ? (
                         <a
                           href={college.officialWebsite}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-blue-700 hover:underline"
+                          className="text-[#0052ff] hover:underline"
                         >
                           {getHostname(college.officialWebsite)}
                         </a>
@@ -329,27 +329,27 @@ export default async function EntranceExamHubPage({
 
       {orderedTools.length > 0 && (
         <section aria-label="Related interactive predictors and calculators" className="space-y-3">
-          <h2 className="text-lg font-bold text-slate-900">
-            Interactive Predictors &amp; Fee Calculators ({currentYear})
+          <h2 className="text-lg font-normal tracking-[-0.01em] text-[#0a0b0d]">
+            Interactive Predictors &amp; Fee Calculators (<span className="num-mono">{currentYear}</span>)
           </h2>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {orderedTools.map((tool) => (
               <Link
                 key={tool.id}
                 href={tool.fullSlug}
-                className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-4 shadow-2xs transition hover:border-blue-400"
+                className="card-editorial-hover flex flex-col justify-between p-5"
               >
                 <div>
-                  <div className="text-sm font-bold text-blue-700">
+                  <div className="text-sm font-semibold text-[#0052ff]">
                     {applySeoTokens(tool.titleTemplate)}
                   </div>
-                  <p className="mt-1 text-xs text-slate-600">
+                  <p className="mt-1.5 text-xs text-[#5b616e]">
                     {applySeoTokens(tool.metaDescriptionTemplate)}
                   </p>
                 </div>
-                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[#5b616e]">
                   <span>Inputs: {tool.toolInputs.join(' · ')}</span>
-                  <span className="font-semibold text-blue-700">Open Tool &rarr;</span>
+                  <span className="font-medium text-[#0052ff]">Open Tool &rarr;</span>
                 </div>
               </Link>
             ))}
@@ -359,23 +359,23 @@ export default async function EntranceExamHubPage({
 
       {otherExams.length > 0 && (
         <section aria-label="Other Odisha entrance exam hubs" className="space-y-3">
-          <h2 className="text-lg font-bold text-slate-900">
-            Explore Other Odisha Entrance Exam Hubs ({currentYear})
+          <h2 className="text-lg font-normal tracking-[-0.01em] text-[#0a0b0d]">
+            Explore Other Odisha Entrance Exam Hubs (<span className="num-mono">{currentYear}</span>)
           </h2>
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
             {otherExams.map((other) => (
               <Link
                 key={other.id}
                 href={other.fullSlug}
-                className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-900 shadow-2xs transition hover:border-blue-400 hover:text-blue-700"
+                className="card-editorial-hover flex items-center justify-between px-4 py-3.5 text-sm font-semibold text-[#0a0b0d] hover:text-[#0052ff]"
               >
                 <div>
                   <div>{formatExamLabel(other.slug)}</div>
-                  <div className="text-xs font-normal text-slate-500">
+                  <div className="num-mono text-xs font-normal text-[#5b616e]">
                     {other.acceptingCollegeSlugs.length} Verified Colleges · {getHostname(other.officialPortal)}
                   </div>
                 </div>
-                <span className="text-blue-700">&rarr;</span>
+                <span className="text-[#0052ff]">&rarr;</span>
               </Link>
             ))}
           </div>
@@ -383,12 +383,12 @@ export default async function EntranceExamHubPage({
       )}
 
       <section aria-label="Frequently Asked Questions" className="space-y-3">
-        <h2 className="text-xl font-bold text-slate-900">Frequently Asked Questions ({currentYear})</h2>
+        <h2 className="text-xl font-normal tracking-[-0.015em] text-[#0a0b0d]">Frequently Asked Questions (<span className="num-mono">{currentYear}</span>)</h2>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           {faqs.map((faq) => (
-            <div key={faq.question} className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
-              <h3 className="text-sm font-bold text-slate-900">{faq.question}</h3>
-              <p className="mt-1.5 text-sm text-slate-600">{faq.answer}</p>
+            <div key={faq.question} className="card-editorial p-5">
+              <h3 className="text-sm font-semibold text-[#0a0b0d]">{faq.question}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-[#5b616e]">{faq.answer}</p>
             </div>
           ))}
         </div>

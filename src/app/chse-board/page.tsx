@@ -95,134 +95,134 @@ export default async function ChseBoardHubPage() {
       <JsonLd schemas={schemas} />
       <Breadcrumbs items={breadcrumbs} />
 
-      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-        <div className="mb-3 flex flex-wrap gap-2 text-xs font-semibold">
-          <span className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-emerald-800">
+      <section className="card-editorial p-6 sm:p-8">
+        <div className="mb-3 flex flex-wrap gap-2 text-xs font-medium">
+          <span className="rounded-full bg-[#eef0f3] px-3 py-1 text-[#05b169]">
             Dedicated CHSE &amp; Odisha Board Hub
           </span>
-          <span className="rounded-full border border-slate-200 bg-slate-100 px-3 py-1 text-slate-700">
+          <span className="num-mono rounded-full bg-[#eef0f3] px-3 py-1 text-[#0a0b0d]">
             {odishaPillars.length} CHSE &amp; BSE Guides
           </span>
-          <span className="rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-blue-800">
+          <span className="num-mono rounded-full bg-[#eef0f3] px-3 py-1 text-[#5b616e]">
             Session {academicSession} · Updated {lastUpdatedDisplay}
           </span>
         </div>
 
-        <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">{h1}</h1>
-        <p className="mt-2 max-w-3xl text-sm text-slate-600 sm:text-base">{description}</p>
+        <h1 className="text-2xl font-normal tracking-[-0.02em] text-[#0a0b0d] sm:text-3xl">{h1}</h1>
+        <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-[#5b616e] sm:text-base">{description}</p>
 
         <div className="mt-4 flex flex-wrap gap-2">
-          <a href="#bse-vs-chse" className="rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1.5 text-xs font-semibold text-emerald-800 hover:border-emerald-400">
+          <a href="#bse-vs-chse" className="rounded-full bg-[#eef0f3] px-3.5 py-1.5 text-xs font-medium text-[#05b169] hover:bg-[#dee1e6]">
             CHSE +2 vs BSE 10th
           </a>
-          <a href="#odisha-board-guides" className="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 hover:border-blue-400">
+          <a href="#odisha-board-guides" className="rounded-full bg-[#eef0f3] px-3.5 py-1.5 text-xs font-medium text-[#0a0b0d] hover:bg-[#dee1e6]">
             All CHSE &amp; BSE Guides
           </a>
-          <a href="#sams-pathways" className="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 hover:border-blue-400">
+          <a href="#sams-pathways" className="rounded-full bg-[#eef0f3] px-3.5 py-1.5 text-xs font-medium text-[#0a0b0d] hover:bg-[#dee1e6]">
             SAMS +2 / +3 &amp; OSSP Links
           </a>
         </div>
       </section>
 
-      <section id="bse-vs-chse" aria-label="CHSE Odisha +2 vs BSE Odisha 10th Rules" className="space-y-3 scroll-mt-20">
-        <h2 className="text-xl font-bold text-slate-900">
-          CHSE Odisha +2 vs BSE Odisha 10th (HSC) Pattern, Division &amp; Passing Norms ({currentYear})
+      <section id="bse-vs-chse" aria-label="CHSE Odisha +2 vs BSE Odisha 10th Rules" className="space-y-3 scroll-mt-24">
+        <h2 className="text-xl font-normal tracking-[-0.015em] text-[#0a0b0d]">
+          CHSE Odisha +2 vs BSE Odisha 10th (HSC) Pattern, Division &amp; Passing Norms (<span className="num-mono">{currentYear}</span>)
         </h2>
-        <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-xs">
+        <div className="card-editorial overflow-x-auto overflow-hidden">
           <table className="w-full border-collapse text-left text-sm">
-            <thead className="bg-slate-50 text-xs font-semibold uppercase text-slate-600">
-              <tr className="border-b border-slate-200">
+            <thead className="bg-[#f7f7f7] text-xs font-medium uppercase tracking-wide text-[#5b616e]">
+              <tr className="border-b border-[#dee1e6]">
                 <th className="p-3.5">Parameter</th>
                 <th className="p-3.5">CHSE Odisha +2 (Class 12)</th>
                 <th className="p-3.5">BSE Odisha 10th (HSC Matric)</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-200">
-              <tr className="hover:bg-slate-50">
-                <td className="p-3.5 font-semibold text-slate-900">Official Board Portal</td>
-                <td className="p-3.5 text-slate-700">chseodisha.nic.in</td>
-                <td className="p-3.5 text-slate-700">www.bseodisha.ac.in</td>
+            <tbody className="divide-y divide-[#dee1e6]">
+              <tr className="hover:bg-[#f7f7f7]">
+                <td className="p-3.5 font-semibold text-[#0a0b0d]">Official Board Portal</td>
+                <td className="p-3.5 text-[#5b616e]">chseodisha.nic.in</td>
+                <td className="p-3.5 text-[#5b616e]">www.bseodisha.ac.in</td>
               </tr>
-              <tr className="hover:bg-slate-50">
-                <td className="p-3.5 font-semibold text-slate-900">Marks Structure</td>
-                <td className="p-3.5 text-slate-700">600 Marks (2 Languages + 3 Core + 4th Optional)</td>
-                <td className="p-3.5 text-slate-700">600 Marks (6 Compulsory Papers × 100)</td>
+              <tr className="hover:bg-[#f7f7f7]">
+                <td className="p-3.5 font-semibold text-[#0a0b0d]">Marks Structure</td>
+                <td className="num-mono p-3.5 text-[#5b616e]">600 Marks (2 Languages + 3 Core + 4th Optional)</td>
+                <td className="num-mono p-3.5 text-[#5b616e]">600 Marks (6 Compulsory Papers × 100)</td>
               </tr>
-              <tr className="hover:bg-slate-50">
-                <td className="p-3.5 font-semibold text-slate-900">Passing &amp; Division Rules</td>
-                <td className="p-3.5 text-slate-700">33% aggregate + separate Theory/Practical pass; 4th Optional substitution</td>
-                <td className="p-3.5 text-slate-700">A1–F Grades; 1st (&gt;=360), 2nd (270–359), 3rd (198–269)</td>
+              <tr className="hover:bg-[#f7f7f7]">
+                <td className="p-3.5 font-semibold text-[#0a0b0d]">Passing &amp; Division Rules</td>
+                <td className="p-3.5 text-[#5b616e]">33% aggregate + separate Theory/Practical pass; 4th Optional substitution</td>
+                <td className="p-3.5 text-[#5b616e]">A1–F Grades; 1st (&gt;=360), 2nd (270–359), 3rd (198–269)</td>
               </tr>
-              <tr className="hover:bg-slate-50">
-                <td className="p-3.5 font-semibold text-slate-900">Recovery Exam</td>
-                <td className="p-3.5 text-slate-700">CHSE +2 Instant Exam (1 subject) / Supplementary</td>
-                <td className="p-3.5 text-slate-700">BSE Odisha HSC Supplementary Exam</td>
+              <tr className="hover:bg-[#f7f7f7]">
+                <td className="p-3.5 font-semibold text-[#0a0b0d]">Recovery Exam</td>
+                <td className="p-3.5 text-[#5b616e]">CHSE +2 Instant Exam (1 subject) / Supplementary</td>
+                <td className="p-3.5 text-[#5b616e]">BSE Odisha HSC Supplementary Exam</td>
               </tr>
-              <tr className="hover:bg-slate-50">
-                <td className="p-3.5 font-semibold text-slate-900">Next Admission Portal</td>
-                <td className="p-3.5 text-slate-700">SAMS +3 (degree.samsodisha.gov.in), OJEE, JEE Main, NEET, OUAT</td>
-                <td className="p-3.5 text-slate-700">SAMS +2 (samsodisha.gov.in) / Polytechnic Diploma</td>
+              <tr className="hover:bg-[#f7f7f7]">
+                <td className="p-3.5 font-semibold text-[#0a0b0d]">Next Admission Portal</td>
+                <td className="p-3.5 text-[#5b616e]">SAMS +3 (degree.samsodisha.gov.in), OJEE, JEE Main, NEET, OUAT</td>
+                <td className="p-3.5 text-[#5b616e]">SAMS +2 (samsodisha.gov.in) / Polytechnic Diploma</td>
               </tr>
             </tbody>
           </table>
         </div>
       </section>
 
-      <section id="odisha-board-guides" aria-label="CHSE +2 and BSE Odisha 10th Pillar Guides" className="space-y-3 scroll-mt-20">
-        <h2 className="text-xl font-bold text-slate-900">
-          All CHSE +2, BSE Odisha 10th, SAMS Admission &amp; Calculator Guides ({academicSession})
+      <section id="odisha-board-guides" aria-label="CHSE +2 and BSE Odisha 10th Pillar Guides" className="space-y-3 scroll-mt-24">
+        <h2 className="text-xl font-normal tracking-[-0.015em] text-[#0a0b0d]">
+          All CHSE +2, BSE Odisha 10th, SAMS Admission &amp; Calculator Guides (<span className="num-mono">{academicSession}</span>)
         </h2>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {odishaPillars.map((bp) => (
             <Link
               key={bp.slug}
               href={`/${bp.slug}/`}
-              className="flex flex-col justify-between rounded-xl border border-emerald-200 bg-white p-4 shadow-xs transition hover:border-emerald-400"
+              className="card-editorial-hover flex flex-col justify-between p-5"
             >
               <div>
-                <div className="text-xs font-semibold uppercase text-emerald-700">{bp.boardLevel}</div>
-                <div className="mt-1 text-sm font-bold text-slate-900">{bp.label}</div>
-                <p className="mt-1.5 text-xs text-slate-600 line-clamp-2">{bp.description}</p>
+                <div className="text-[11px] font-medium uppercase tracking-wide text-[#05b169]">{bp.boardLevel}</div>
+                <div className="mt-1.5 text-sm font-semibold text-[#0a0b0d]">{bp.label}</div>
+                <p className="mt-1.5 text-xs text-[#5b616e] line-clamp-2">{bp.description}</p>
               </div>
-              <div className="mt-3 text-xs font-semibold text-blue-700">Open CHSE Guide &rarr;</div>
+              <div className="mt-3 text-xs font-medium text-[#0052ff]">Open CHSE Guide &rarr;</div>
             </Link>
           ))}
         </div>
       </section>
 
-      <section id="sams-pathways" aria-label="Odisha SAMS, OJEE and OSSP Links" className="rounded-2xl border border-blue-200 bg-blue-50/40 p-5 shadow-xs scroll-mt-20">
-        <h2 className="text-lg font-bold text-slate-900">
-          Odisha College Admissions &amp; OSSP Scholarships After 10th / +2 ({currentYear})
+      <section id="sams-pathways" aria-label="Odisha SAMS, OJEE and OSSP Links" className="card-editorial scroll-mt-24 bg-[#f7f7f7] p-6">
+        <h2 className="text-lg font-medium tracking-[-0.01em] text-[#0a0b0d]">
+          Odisha College Admissions &amp; OSSP Scholarships After 10th / +2 (<span className="num-mono">{currentYear}</span>)
         </h2>
-        <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
-          <Link href="/sams-odisha-plus-2-admission/" className="rounded-xl border border-blue-200 bg-white p-3.5 text-sm font-semibold text-blue-700 hover:border-blue-400">
+        <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <Link href="/sams-odisha-plus-2-admission/" className="card-editorial-hover p-4 text-sm font-semibold text-[#0052ff]">
             SAMS +2 Admission &rarr;
           </Link>
-          <Link href="/sams-odisha-plus-3-admission/" className="rounded-xl border border-blue-200 bg-white p-3.5 text-sm font-semibold text-blue-700 hover:border-blue-400">
+          <Link href="/sams-odisha-plus-3-admission/" className="card-editorial-hover p-4 text-sm font-semibold text-[#0052ff]">
             SAMS +3 Degree Merit &rarr;
           </Link>
-          <Link href="/ojee-counselling-odisha/" className="rounded-xl border border-blue-200 bg-white p-3.5 text-sm font-semibold text-blue-700 hover:border-blue-400">
+          <Link href="/ojee-counselling-odisha/" className="card-editorial-hover p-4 text-sm font-semibold text-[#0052ff]">
             OJEE Counselling Guide &rarr;
           </Link>
-          <Link href="/ossp-odisha-scholarship-portal/" className="rounded-xl border border-emerald-300 bg-white p-3.5 text-sm font-semibold text-emerald-800 hover:border-emerald-500">
+          <Link href="/ossp-odisha-scholarship-portal/" className="card-editorial-hover p-4 text-sm font-semibold text-[#05b169]">
             OSSP Scholarships Portal &rarr;
           </Link>
         </div>
       </section>
 
       <section aria-label="Frequently Asked Questions" className="space-y-3">
-        <h2 className="text-xl font-bold text-slate-900">CHSE &amp; BSE Odisha Frequently Asked Questions ({currentYear})</h2>
+        <h2 className="text-xl font-normal tracking-[-0.015em] text-[#0a0b0d]">CHSE &amp; BSE Odisha Frequently Asked Questions (<span className="num-mono">{currentYear}</span>)</h2>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {faqs.map((faq) => (
-            <div key={faq.question} className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
-              <h3 className="text-sm font-bold text-slate-900">{faq.question}</h3>
-              <p className="mt-1.5 text-sm text-slate-600">{faq.answer}</p>
+            <div key={faq.question} className="card-editorial p-5">
+              <h3 className="text-sm font-semibold text-[#0a0b0d]">{faq.question}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-[#5b616e]">{faq.answer}</p>
             </div>
           ))}
         </div>
-        <div className="pt-2 text-xs text-slate-600">
+        <div className="pt-2 text-xs text-[#5b616e]">
           Comparing CHSE +2 &amp; BSE 10th with national board norms?{' '}
-          <Link href="/boards/" className="font-semibold text-blue-700 underline">
+          <Link href="/boards/" className="font-medium text-[#0052ff] hover:underline">
             View Side-by-Side Board Comparison Matrix &rarr;
           </Link>
         </div>

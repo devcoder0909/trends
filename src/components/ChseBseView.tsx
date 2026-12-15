@@ -145,23 +145,23 @@ export function ChseBseView({ page, allBoardPillars, unifiedDirectoryPages }: Ch
       <JsonLd schemas={schemas} />
       <Breadcrumbs items={breadcrumbs} />
 
-      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-        <div className="mb-3 flex flex-wrap gap-2 text-xs font-semibold">
-          <span className="rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-indigo-800">
+      <section className="card-editorial p-6 sm:p-8">
+        <div className="mb-3 flex flex-wrap gap-2 text-xs font-medium">
+          <span className="rounded-full bg-[#eef0f3] px-3 py-1 text-[#0052ff]">
             {page.badgeLabel}
           </span>
-          <span className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-emerald-800">
+          <span className="rounded-full bg-[#eef0f3] px-3 py-1 text-[#05b169]">
             {page.boardLevel}
           </span>
-          <span className="rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-blue-800">
+          <span className="num-mono rounded-full bg-[#eef0f3] px-3 py-1 text-[#5b616e]">
             Session {academicSession} · Updated {lastUpdatedDisplay}
           </span>
         </div>
 
-        <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+        <h1 className="text-2xl font-normal tracking-[-0.02em] text-[#0a0b0d] sm:text-3xl">
           {page.h1}
         </h1>
-        <p className="mt-2 max-w-3xl text-sm text-slate-600 sm:text-base">{page.description}</p>
+        <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-[#5b616e] sm:text-base">{page.description}</p>
       </section>
 
       <BoardSeoSections
@@ -171,47 +171,47 @@ export function ChseBseView({ page, allBoardPillars, unifiedDirectoryPages }: Ch
       />
 
       <section aria-label="Official portal and exam pattern notes" className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-          <h2 className="text-base font-bold text-slate-900">Official Board &amp; SAMS Portal</h2>
-          <p className="mt-1.5 text-xs text-slate-500">
+        <div className="card-editorial p-6">
+          <h2 className="text-base font-medium tracking-[-0.01em] text-[#0a0b0d]">Official Board &amp; SAMS Portal</h2>
+          <p className="mt-1.5 text-xs text-[#5b616e]">
             Always verify final exam schedules, syllabi, result links, and admission notices directly on official portals.
           </p>
-          <div className="mt-3 rounded-xl border border-blue-100 bg-blue-50/50 p-3.5">
-            <div className="text-xs font-semibold text-slate-600">Primary Official Portal</div>
+          <div className="mt-3 rounded-2xl border border-[#eef0f3] bg-[#f7f7f7] p-4">
+            <div className="text-[11px] font-medium uppercase tracking-wide text-[#5b616e]">Primary Official Portal</div>
             <a
               href={page.officialPortal}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-1 inline-block break-all text-sm font-bold text-blue-700 underline hover:text-blue-900"
+              className="mt-1 inline-block break-all text-sm font-semibold text-[#0052ff] hover:underline"
             >
               {page.officialPortal}
             </a>
           </div>
-          <ul className="mt-3 space-y-1.5 text-xs text-slate-600">
-            <li className="flex items-center justify-between gap-2 border-b border-slate-100 pb-1">
+          <ul className="mt-3 space-y-1.5 text-xs text-[#5b616e]">
+            <li className="flex items-center justify-between gap-2 border-b border-[#dee1e6] pb-1.5">
               <span>BSE Odisha (10th HSC)</span>
-              <a href="https://www.bseodisha.ac.in" target="_blank" rel="noopener noreferrer" className="font-medium text-blue-700 underline">
+              <a href="https://www.bseodisha.ac.in" target="_blank" rel="noopener noreferrer" className="font-medium text-[#0052ff] hover:underline">
                 www.bseodisha.ac.in
               </a>
             </li>
-            <li className="flex items-center justify-between gap-2 border-b border-slate-100 pb-1">
+            <li className="flex items-center justify-between gap-2 border-b border-[#dee1e6] pb-1.5">
               <span>CHSE Odisha (+2 Council)</span>
-              <a href="https://chseodisha.nic.in" target="_blank" rel="noopener noreferrer" className="font-medium text-blue-700 underline">
+              <a href="https://chseodisha.nic.in" target="_blank" rel="noopener noreferrer" className="font-medium text-[#0052ff] hover:underline">
                 chseodisha.nic.in
               </a>
             </li>
             <li className="flex items-center justify-between gap-2">
               <span>SAMS Odisha (+2 &amp; +3)</span>
-              <a href="https://samsodisha.gov.in" target="_blank" rel="noopener noreferrer" className="font-medium text-blue-700 underline">
+              <a href="https://samsodisha.gov.in" target="_blank" rel="noopener noreferrer" className="font-medium text-[#0052ff] hover:underline">
                 samsodisha.gov.in
               </a>
             </li>
           </ul>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-          <h2 className="text-base font-bold text-slate-900">CHSE / BSE Exam Pattern &amp; SAMS Linkage</h2>
-          <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-slate-700">
+        <div className="card-editorial p-6">
+          <h2 className="text-base font-medium tracking-[-0.01em] text-[#0a0b0d]">CHSE / BSE Exam Pattern &amp; SAMS Linkage</h2>
+          <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[#5b616e]">
             {patternNotes.map((note) => (
               <li key={note}>{note}</li>
             ))}
@@ -223,26 +223,26 @@ export function ChseBseView({ page, allBoardPillars, unifiedDirectoryPages }: Ch
         <section
           id="admission-pathways"
           aria-label="Next step Odisha admission funnels"
-          className="rounded-2xl border border-emerald-200 bg-emerald-50/40 p-5 shadow-xs scroll-mt-20"
+          className="card-editorial scroll-mt-24 bg-[#f7f7f7] p-6"
         >
-          <h2 className="mb-1 text-lg font-bold text-slate-900">
-            Next Step: Odisha Admission Funnels ({currentYear})
+          <h2 className="mb-1 text-lg font-medium tracking-[-0.01em] text-[#0a0b0d]">
+            Next Step: Odisha Admission Funnels (<span className="num-mono">{currentYear}</span>)
           </h2>
-          <p className="mb-4 text-sm text-slate-600">
+          <p className="mb-4 text-sm text-[#5b616e]">
             Continue from {page.label} to verified Odisha colleges, SAMS admission hubs, and entrance counselling guides.
           </p>
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {funnelCards.map((card) => (
               <Link
                 key={card.href}
                 href={card.href}
-                className="flex items-center justify-between rounded-xl border border-emerald-200 bg-white px-4 py-3 text-sm font-semibold text-slate-900 shadow-2xs hover:border-emerald-400 hover:text-blue-700"
+                className="card-editorial-hover flex items-center justify-between px-4 py-3.5 text-sm font-semibold text-[#0a0b0d] hover:text-[#0052ff]"
               >
                 <div>
                   <div>{card.title}</div>
-                  <div className="text-xs font-normal text-slate-500">{card.meta}</div>
+                  <div className="text-xs font-normal text-[#5b616e]">{card.meta}</div>
                 </div>
-                <span className="text-blue-700">&rarr;</span>
+                <span className="text-[#0052ff]">&rarr;</span>
               </Link>
             ))}
           </div>
@@ -251,19 +251,19 @@ export function ChseBseView({ page, allBoardPillars, unifiedDirectoryPages }: Ch
 
       {siblingPages.length > 0 && (
         <section aria-label="Sibling CHSE and BSE board guides">
-          <h2 className="mb-3 text-lg font-bold text-slate-900">
+          <h2 className="mb-3 text-lg font-medium tracking-[-0.01em] text-[#0a0b0d]">
             Related BSE &amp; CHSE Odisha Board Resources
           </h2>
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3">
             {siblingPages.map((sibling) => (
               <Link
                 key={sibling.slug}
                 href={`/${sibling.slug}/`}
-                className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-blue-700 shadow-2xs hover:border-blue-400"
+                className="card-editorial-hover flex items-center justify-between px-4 py-3.5 text-sm font-medium text-[#0052ff]"
               >
                 <div>
                   <div>{sibling.label}</div>
-                  <div className="text-xs font-normal text-slate-500">{sibling.boardLevel}</div>
+                  <div className="text-xs font-normal text-[#5b616e]">{sibling.boardLevel}</div>
                 </div>
                 <span>&rarr;</span>
               </Link>
@@ -272,13 +272,13 @@ export function ChseBseView({ page, allBoardPillars, unifiedDirectoryPages }: Ch
         </section>
       )}
 
-      <section id="faqs" aria-label="Frequently Asked Questions" className="space-y-3 scroll-mt-20">
-        <h2 className="text-xl font-bold text-slate-900">Frequently Asked Questions ({currentYear})</h2>
+      <section id="faqs" aria-label="Frequently Asked Questions" className="space-y-3 scroll-mt-24">
+        <h2 className="text-xl font-normal tracking-[-0.015em] text-[#0a0b0d]">Frequently Asked Questions (<span className="num-mono">{currentYear}</span>)</h2>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {faqs.map((faq) => (
-            <div key={faq.question} className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
-              <h3 className="text-sm font-bold text-slate-900">{faq.question}</h3>
-              <p className="mt-1.5 text-sm text-slate-600">{faq.answer}</p>
+            <div key={faq.question} className="card-editorial p-5">
+              <h3 className="text-sm font-semibold text-[#0a0b0d]">{faq.question}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-[#5b616e]">{faq.answer}</p>
             </div>
           ))}
         </div>

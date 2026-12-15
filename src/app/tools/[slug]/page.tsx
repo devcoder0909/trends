@@ -303,34 +303,34 @@ export default async function InteractiveToolPage({
       <JsonLd schemas={schemas} />
       <Breadcrumbs items={breadcrumbs} />
 
-      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-        <div className="mb-3 flex flex-wrap gap-2 text-xs font-semibold">
-          <span className="rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-indigo-800">
+      <section className="card-editorial p-6 sm:p-8">
+        <div className="mb-3 flex flex-wrap gap-2 text-xs font-medium">
+          <span className="rounded-full bg-[#eef0f3] px-3 py-1 text-[#0052ff]">
             {cfg.badge}
           </span>
-          <span className="rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-blue-800">
+          <span className="num-mono rounded-full bg-[#eef0f3] px-3 py-1 text-[#5b616e]">
             Session {academicSession} · Updated {lastUpdatedDisplay}
           </span>
           <a
             href={cfg.officialPortalUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-emerald-800 hover:bg-emerald-100"
+            className="rounded-full bg-[#eef0f3] px-3 py-1 text-[#05b169] transition hover:bg-[#dee1e6]"
           >
             Official: {cfg.officialPortalLabel} &rarr;
           </a>
         </div>
 
-        <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">{h1}</h1>
-        <p className="mt-2 max-w-3xl text-sm text-slate-600 sm:text-base">{description}</p>
+        <h1 className="text-2xl font-normal tracking-[-0.02em] text-[#0a0b0d] sm:text-3xl">{h1}</h1>
+        <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-[#5b616e] sm:text-base">{description}</p>
 
         {tool.toolInputs.length > 0 && (
           <div className="mt-4 flex flex-wrap items-center gap-1.5 text-xs">
-            <span className="font-semibold text-slate-700">Interactive Inputs:</span>
+            <span className="font-medium text-[#5b616e]">Interactive Inputs:</span>
             {tool.toolInputs.map((inputLabel) => (
               <span
                 key={inputLabel}
-                className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-medium text-slate-700"
+                className="rounded-full bg-[#eef0f3] px-3 py-1 font-medium text-[#0a0b0d]"
               >
                 {inputLabel}
               </span>
@@ -342,7 +342,7 @@ export default async function InteractiveToolPage({
       <OdishaToolsClient toolId={tool.id} colleges={compactColleges} />
 
       <section aria-label="Related Odisha Admission Pillars and Exam Hubs" className="space-y-3">
-        <h2 className="text-lg font-bold text-slate-900">
+        <h2 className="text-lg font-normal tracking-[-0.01em] text-[#0a0b0d]">
           Related Odisha Counselling Pillars &amp; Exam Hubs
         </h2>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -350,17 +350,17 @@ export default async function InteractiveToolPage({
             <Link
               key={item.href}
               href={item.href}
-              className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs transition hover:border-blue-300"
+              className="card-editorial-hover p-4"
             >
-              <p className="text-sm font-bold text-slate-900">{item.title}</p>
-              <p className="mt-1 text-xs text-slate-600">{item.subtitle}</p>
+              <p className="text-sm font-semibold text-[#0a0b0d]">{item.title}</p>
+              <p className="mt-1 text-xs text-[#5b616e]">{item.subtitle}</p>
             </Link>
           ))}
         </div>
       </section>
 
       <section aria-label="More Odisha Interactive Admission Tools" className="space-y-3">
-        <h2 className="text-lg font-bold text-slate-900">
+        <h2 className="text-lg font-normal tracking-[-0.01em] text-[#0a0b0d]">
           More Interactive Odisha Admission &amp; Fee Tools
         </h2>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -371,11 +371,11 @@ export default async function InteractiveToolPage({
               <Link
                 key={other.slug}
                 href={`/tools/${other.slug}/`}
-                className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs transition hover:border-indigo-300"
+                className="card-editorial-hover p-5"
               >
-                <p className="text-sm font-bold text-slate-900">{otherTitle}</p>
-                <p className="mt-1 line-clamp-2 text-xs text-slate-600">{otherDesc}</p>
-                <span className="mt-2 inline-block text-xs font-semibold text-blue-700">
+                <p className="text-sm font-semibold text-[#0a0b0d]">{otherTitle}</p>
+                <p className="mt-1.5 line-clamp-2 text-xs text-[#5b616e]">{otherDesc}</p>
+                <span className="mt-3 inline-block text-xs font-medium text-[#0052ff]">
                   Open Tool &rarr;
                 </span>
               </Link>
@@ -386,15 +386,15 @@ export default async function InteractiveToolPage({
 
       {faqs.length > 0 && (
         <section aria-label="Frequently Asked Questions" className="space-y-3">
-          <h2 className="text-lg font-bold text-slate-900">Frequently Asked Questions</h2>
+          <h2 className="text-lg font-normal tracking-[-0.01em] text-[#0a0b0d]">Frequently Asked Questions</h2>
           <div className="space-y-3">
             {faqs.map((faq) => (
               <div
                 key={faq.question}
-                className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs"
+                className="card-editorial p-5"
               >
-                <h3 className="text-sm font-bold text-slate-900">{faq.question}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{faq.answer}</p>
+                <h3 className="text-sm font-semibold text-[#0a0b0d]">{faq.question}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-[#5b616e]">{faq.answer}</p>
               </div>
             ))}
           </div>

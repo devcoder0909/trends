@@ -181,18 +181,18 @@ export default async function CollegeComparisonPage({
       <JsonLd schemas={schemas} />
       <Breadcrumbs items={breadcrumbs} />
 
-      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-        <div className="mb-3 flex flex-wrap gap-2 text-xs font-semibold">
-          <span className="rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-indigo-800">
+      <section className="card-editorial p-6 sm:p-8">
+        <div className="mb-3 flex flex-wrap gap-2 text-xs font-medium">
+          <span className="rounded-full bg-[#eef0f3] px-3 py-1 text-[#0052ff]">
             Side-by-Side Comparison
           </span>
-          <span className="rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-blue-800">
+          <span className="num-mono rounded-full bg-[#eef0f3] px-3 py-1 text-[#5b616e]">
             Session {academicSession} · Updated {lastUpdatedDisplay}
           </span>
         </div>
 
-        <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">{h1}</h1>
-        <p className="mt-2 max-w-3xl text-sm text-slate-600 sm:text-base">
+        <h1 className="text-2xl font-normal tracking-[-0.02em] text-[#0a0b0d] sm:text-3xl">{h1}</h1>
+        <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-[#5b616e] sm:text-base">
           {applySeoTokens(cmp.metaDescriptionTemplate)}
         </p>
       </section>
@@ -204,33 +204,33 @@ export default async function CollegeComparisonPage({
         ].map(({ col, stats }) => {
           const cardShort = col.shortName || col.name;
           return (
-            <div key={col.slug} className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+            <div key={col.slug} className="card-editorial flex flex-col justify-between p-6">
               <div>
-                <div className="mb-2 flex flex-wrap gap-1.5 text-xs font-semibold">
-                  <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-slate-700">
+                <div className="mb-2 flex flex-wrap gap-1.5 text-xs font-medium">
+                  <span className="rounded-full bg-[#eef0f3] px-2.5 py-0.5 text-[#0a0b0d]">
                     {col.ownership}
                   </span>
-                  <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-slate-700">
+                  <span className="rounded-full bg-[#eef0f3] px-2.5 py-0.5 text-[#5b616e]">
                     {col.cityName}
                   </span>
                   {stats.nirfSummary && (
-                    <span className="rounded-full bg-amber-50 px-2.5 py-0.5 text-amber-800">
+                    <span className="num-mono rounded-full bg-[#eef0f3] px-2.5 py-0.5 text-[#05b169]">
                       {stats.nirfSummary}
                     </span>
                   )}
                 </div>
-                <h2 className="text-lg font-bold text-slate-900">
-                  <Link href={`/colleges/${col.slug}/`} className="hover:text-blue-700 hover:underline">
+                <h2 className="text-lg font-medium tracking-[-0.01em] text-[#0a0b0d]">
+                  <Link href={`/colleges/${col.slug}/`} className="hover:text-[#0052ff] hover:underline">
                     {col.name}
                   </Link>
                 </h2>
-                <p className="mt-1.5 text-sm text-slate-600">{col.description}</p>
+                <p className="mt-1.5 text-sm leading-relaxed text-[#5b616e]">{col.description}</p>
               </div>
 
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#dee1e6] pt-3.5">
                 <Link
                   href={`/colleges/${col.slug}/`}
-                  className="text-sm font-semibold text-blue-700 hover:underline"
+                  className="text-sm font-medium text-[#0052ff] hover:underline"
                 >
                   Full {cardShort} Profile &rarr;
                 </Link>
@@ -241,46 +241,46 @@ export default async function CollegeComparisonPage({
         })}
       </section>
 
-      <section aria-label="Comparison matrix" className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-xs">
+      <section aria-label="Comparison matrix" className="card-editorial overflow-x-auto overflow-hidden">
         <table className="w-full border-collapse text-left text-sm">
-          <thead className="bg-slate-50 text-xs font-semibold uppercase text-slate-600">
-            <tr className="border-b border-slate-200">
+          <thead className="bg-[#f7f7f7] text-xs font-medium uppercase tracking-wide text-[#5b616e]">
+            <tr className="border-b border-[#dee1e6]">
               <th className="w-1/4 p-4">Comparison Parameter</th>
-              <th className="w-[37.5%] p-4 text-slate-900">{nameA}</th>
-              <th className="w-[37.5%] p-4 text-slate-900">{nameB}</th>
+              <th className="w-[37.5%] p-4 text-[#0a0b0d]">{nameA}</th>
+              <th className="w-[37.5%] p-4 text-[#0a0b0d]">{nameB}</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-200">
+          <tbody className="divide-y divide-[#dee1e6]">
             <tr>
-              <td className="p-4 font-semibold text-slate-800">Institution Type &amp; City</td>
-              <td className="p-4 text-slate-700">
+              <td className="p-4 font-semibold text-[#0a0b0d]">Institution Type &amp; City</td>
+              <td className="p-4 text-[#5b616e]">
                 {colA.institutionType} · {colA.cityName} {colA.establishedYear ? `(Est. ${colA.establishedYear})` : ''}
               </td>
-              <td className="p-4 text-slate-700">
+              <td className="p-4 text-[#5b616e]">
                 {colB.institutionType} · {colB.cityName} {colB.establishedYear ? `(Est. ${colB.establishedYear})` : ''}
               </td>
             </tr>
             <tr>
-              <td className="p-4 font-semibold text-slate-800">Courses Offered</td>
-              <td className="p-4 text-slate-700">{colA.courses.map((c) => c.degree).join(', ')}</td>
-              <td className="p-4 text-slate-700">{colB.courses.map((c) => c.degree).join(', ')}</td>
+              <td className="p-4 font-semibold text-[#0a0b0d]">Courses Offered</td>
+              <td className="p-4 text-[#5b616e]">{colA.courses.map((c) => c.degree).join(', ')}</td>
+              <td className="p-4 text-[#5b616e]">{colB.courses.map((c) => c.degree).join(', ')}</td>
             </tr>
             {cmp.comparisonAxes.map((axis) => (
               <tr key={axis}>
-                <td className="p-4 font-semibold text-slate-800">{axis}</td>
-                <td className="p-4 text-slate-700">{renderAxisValue(axis, colA, statsA)}</td>
-                <td className="p-4 text-slate-700">{renderAxisValue(axis, colB, statsB)}</td>
+                <td className="p-4 font-semibold text-[#0a0b0d]">{axis}</td>
+                <td className="p-4 text-[#5b616e]">{renderAxisValue(axis, colA, statsA)}</td>
+                <td className="p-4 text-[#5b616e]">{renderAxisValue(axis, colB, statsB)}</td>
               </tr>
             ))}
             <tr>
-              <td className="p-4 font-semibold text-slate-800">Official Website</td>
+              <td className="p-4 font-semibold text-[#0a0b0d]">Official Website</td>
               <td className="p-4">
                 {colA.officialWebsite ? (
                   <a
                     href={colA.officialWebsite}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-blue-700 hover:underline"
+                    className="text-[#0052ff] hover:underline"
                   >
                     {colA.officialWebsite}
                   </a>
@@ -294,7 +294,7 @@ export default async function CollegeComparisonPage({
                     href={colB.officialWebsite}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-blue-700 hover:underline"
+                    className="text-[#0052ff] hover:underline"
                   >
                     {colB.officialWebsite}
                   </a>
@@ -308,24 +308,24 @@ export default async function CollegeComparisonPage({
       </section>
 
       <section aria-label="Frequently Asked Questions" className="space-y-3">
-        <h2 className="text-xl font-bold text-slate-900">Frequently Asked Questions ({currentYear})</h2>
+        <h2 className="text-xl font-normal tracking-[-0.015em] text-[#0a0b0d]">Frequently Asked Questions (<span className="num-mono">{currentYear}</span>)</h2>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {faqs.map((faq) => (
-            <div key={faq.question} className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
-              <h3 className="text-sm font-bold text-slate-900">{faq.question}</h3>
-              <p className="mt-1.5 text-sm text-slate-600">{faq.answer}</p>
+            <div key={faq.question} className="card-editorial p-5">
+              <h3 className="text-sm font-semibold text-[#0a0b0d]">{faq.question}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-[#5b616e]">{faq.answer}</p>
             </div>
           ))}
         </div>
       </section>
 
       <section aria-label="More Odisha college comparisons" className="space-y-3">
-        <h2 className="text-lg font-bold text-slate-900">More Odisha College Comparisons</h2>
-        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 md:grid-cols-3">
+        <h2 className="text-lg font-normal tracking-[-0.01em] text-[#0a0b0d]">More Odisha College Comparisons</h2>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3">
           {parentPillarPage && (
             <Link
               href={`/${parentPillarPage.slug}/`}
-              className="flex items-center justify-between rounded-lg border border-blue-200 bg-blue-50 px-4 py-3 text-sm font-semibold text-blue-800 hover:border-blue-400"
+              className="card-editorial-hover flex items-center justify-between bg-[#f7f7f7] px-5 py-3.5 text-sm font-medium text-[#0052ff]"
             >
               <span>{parentPillarPage.label} Guide</span>
               <span>&rarr;</span>
@@ -335,7 +335,7 @@ export default async function CollegeComparisonPage({
             <Link
               key={item.slug}
               href={item.fullSlug}
-              className="flex items-center justify-between rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-blue-700 hover:border-blue-400"
+              className="card-editorial-hover flex items-center justify-between px-5 py-3.5 text-sm font-medium text-[#0052ff]"
             >
               <span>{item.primaryKeyword.replace(/\b\w/g, (ch) => ch.toUpperCase())}</span>
               <span>&rarr;</span>

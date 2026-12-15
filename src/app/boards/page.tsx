@@ -100,170 +100,170 @@ export default async function BoardsHubPage() {
       <JsonLd schemas={schemas} />
       <Breadcrumbs items={breadcrumbs} />
 
-      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-        <div className="mb-3 flex flex-wrap gap-2 text-xs font-semibold">
-          <span className="rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-indigo-800">
+      <section className="card-editorial p-6 sm:p-8">
+        <div className="mb-3 flex flex-wrap gap-2 text-xs font-medium">
+          <span className="rounded-full bg-[#eef0f3] px-3 py-1 text-[#0052ff]">
             Master Board Hub
           </span>
-          <span className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-emerald-800">
+          <span className="rounded-full bg-[#eef0f3] px-3 py-1 text-[#05b169]">
             CBSE · CHSE +2 · BSE 10th
           </span>
-          <span className="rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-blue-800">
+          <span className="num-mono rounded-full bg-[#eef0f3] px-3 py-1 text-[#5b616e]">
             Session {academicSession} · Updated {lastUpdatedDisplay}
           </span>
         </div>
 
-        <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">{h1}</h1>
-        <p className="mt-2 max-w-3xl text-sm text-slate-600 sm:text-base">{description}</p>
+        <h1 className="text-2xl font-normal tracking-[-0.02em] text-[#0a0b0d] sm:text-3xl">{h1}</h1>
+        <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-[#5b616e] sm:text-base">{description}</p>
 
         <div className="mt-4 flex flex-wrap gap-2">
-          <a href="#odisha-board" className="rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1.5 text-xs font-semibold text-emerald-800 hover:border-emerald-400">
+          <a href="#odisha-board" className="rounded-full bg-[#eef0f3] px-3.5 py-1.5 text-xs font-medium text-[#05b169] hover:bg-[#dee1e6]">
             BSE 10th &amp; CHSE +2
           </a>
-          <a href="#cbse-board" className="rounded-full border border-indigo-200 bg-indigo-50 px-3.5 py-1.5 text-xs font-semibold text-indigo-800 hover:border-indigo-400">
+          <a href="#cbse-board" className="rounded-full bg-[#eef0f3] px-3.5 py-1.5 text-xs font-medium text-[#0052ff] hover:bg-[#dee1e6]">
             CBSE Class 10 &amp; 12
           </a>
-          <a href="#cbse-subjects" className="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 hover:border-blue-400">
+          <a href="#cbse-subjects" className="rounded-full bg-[#eef0f3] px-3.5 py-1.5 text-xs font-medium text-[#0a0b0d] hover:bg-[#dee1e6]">
             CBSE Subject Guides
           </a>
-          <a href="#board-comparison" className="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 hover:border-blue-400">
+          <a href="#board-comparison" className="rounded-full bg-[#eef0f3] px-3.5 py-1.5 text-xs font-medium text-[#0a0b0d] hover:bg-[#dee1e6]">
             CBSE vs CHSE Comparison
           </a>
         </div>
       </section>
 
-      <section id="board-comparison" aria-label="CBSE vs CHSE Odisha vs BSE Odisha Comparison" className="space-y-3 scroll-mt-20">
+      <section id="board-comparison" aria-label="CBSE vs CHSE Odisha vs BSE Odisha Comparison" className="space-y-3 scroll-mt-24">
         <div>
-          <h2 className="text-xl font-bold text-slate-900">
-            CBSE vs CHSE Odisha (+2) vs BSE Odisha (10th HSC) Comparison ({currentYear})
+          <h2 className="text-xl font-normal tracking-[-0.015em] text-[#0a0b0d]">
+            CBSE vs CHSE Odisha (+2) vs BSE Odisha (10th HSC) Comparison (<span className="num-mono">{currentYear}</span>)
           </h2>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-[#5b616e]">
             Compare marks schemes, passing criteria, official portals, and Odisha college admission rules side-by-side.
           </p>
         </div>
 
-        <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-xs">
+        <div className="card-editorial overflow-x-auto overflow-hidden">
           <table className="w-full border-collapse text-left text-sm">
-            <thead className="bg-slate-50 text-xs font-semibold uppercase text-slate-600">
-              <tr className="border-b border-slate-200">
+            <thead className="bg-[#f7f7f7] text-xs font-medium uppercase tracking-wide text-[#5b616e]">
+              <tr className="border-b border-[#dee1e6]">
                 <th className="p-3.5">Parameter</th>
                 <th className="p-3.5">BSE Odisha 10th (HSC)</th>
                 <th className="p-3.5">CHSE Odisha +2 (12th)</th>
                 <th className="p-3.5">CBSE Class 10 &amp; 12</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-200">
-              <tr className="hover:bg-slate-50">
-                <td className="p-3.5 font-semibold text-slate-900">Official Portal</td>
-                <td className="p-3.5 text-slate-700">bseodisha.ac.in</td>
-                <td className="p-3.5 text-slate-700">chseodisha.nic.in</td>
-                <td className="p-3.5 text-slate-700">cbse.gov.in / cbseacademic.nic.in</td>
+            <tbody className="divide-y divide-[#dee1e6]">
+              <tr className="hover:bg-[#f7f7f7]">
+                <td className="p-3.5 font-semibold text-[#0a0b0d]">Official Portal</td>
+                <td className="p-3.5 text-[#5b616e]">bseodisha.ac.in</td>
+                <td className="p-3.5 text-[#5b616e]">chseodisha.nic.in</td>
+                <td className="p-3.5 text-[#5b616e]">cbse.gov.in / cbseacademic.nic.in</td>
               </tr>
-              <tr className="hover:bg-slate-50">
-                <td className="p-3.5 font-semibold text-slate-900">Total Marks</td>
-                <td className="p-3.5 text-slate-700">600 Marks (6 × 100)</td>
-                <td className="p-3.5 text-slate-700">600 Marks (incl. 4th Optional)</td>
-                <td className="p-3.5 text-slate-700">500 Main Marks (5 × 100 + optional)</td>
+              <tr className="hover:bg-[#f7f7f7]">
+                <td className="p-3.5 font-semibold text-[#0a0b0d]">Total Marks</td>
+                <td className="num-mono p-3.5 text-[#5b616e]">600 Marks (6 × 100)</td>
+                <td className="num-mono p-3.5 text-[#5b616e]">600 Marks (incl. 4th Optional)</td>
+                <td className="num-mono p-3.5 text-[#5b616e]">500 Main Marks (5 × 100 + optional)</td>
               </tr>
-              <tr className="hover:bg-slate-50">
-                <td className="p-3.5 font-semibold text-slate-900">Passing Rule</td>
-                <td className="p-3.5 text-slate-700">33% overall (198/600) + paper norms</td>
-                <td className="p-3.5 text-slate-700">33% + separate Theory/Practical; 4th Optional substitution</td>
-                <td className="p-3.5 text-slate-700">10th: 33% combined; 12th: 33% separate Theory &amp; Practical</td>
+              <tr className="hover:bg-[#f7f7f7]">
+                <td className="p-3.5 font-semibold text-[#0a0b0d]">Passing Rule</td>
+                <td className="p-3.5 text-[#5b616e]">33% overall (198/600) + paper norms</td>
+                <td className="p-3.5 text-[#5b616e]">33% + separate Theory/Practical; 4th Optional substitution</td>
+                <td className="p-3.5 text-[#5b616e]">10th: 33% combined; 12th: 33% separate Theory &amp; Practical</td>
               </tr>
-              <tr className="hover:bg-slate-50">
-                <td className="p-3.5 font-semibold text-slate-900">Grading / Division</td>
-                <td className="p-3.5 text-slate-700">A1–F Grades &amp; 1st/2nd/3rd Division</td>
-                <td className="p-3.5 text-slate-700">1st (&gt;=60%), 2nd (&gt;=45%), 3rd (&gt;=33%)</td>
-                <td className="p-3.5 text-slate-700">9-point positional grading (no official overall %)</td>
+              <tr className="hover:bg-[#f7f7f7]">
+                <td className="p-3.5 font-semibold text-[#0a0b0d]">Grading / Division</td>
+                <td className="p-3.5 text-[#5b616e]">A1–F Grades &amp; 1st/2nd/3rd Division</td>
+                <td className="p-3.5 text-[#5b616e]">1st (&gt;=60%), 2nd (&gt;=45%), 3rd (&gt;=33%)</td>
+                <td className="p-3.5 text-[#5b616e]">9-point positional grading (no official overall %)</td>
               </tr>
-              <tr className="hover:bg-slate-50">
-                <td className="p-3.5 font-semibold text-slate-900">Odisha Admission Route</td>
-                <td className="p-3.5 text-slate-700">SAMS Odisha +2 / Polytechnic Diploma</td>
-                <td className="p-3.5 text-slate-700">SAMS +3, OJEE, JEE Main, NEET, OUAT</td>
-                <td className="p-3.5 text-slate-700">SAMS +2/+3, JoSAA, OJEE, NEET, CLAT</td>
+              <tr className="hover:bg-[#f7f7f7]">
+                <td className="p-3.5 font-semibold text-[#0a0b0d]">Odisha Admission Route</td>
+                <td className="p-3.5 text-[#5b616e]">SAMS Odisha +2 / Polytechnic Diploma</td>
+                <td className="p-3.5 text-[#5b616e]">SAMS +3, OJEE, JEE Main, NEET, OUAT</td>
+                <td className="p-3.5 text-[#5b616e]">SAMS +2/+3, JoSAA, OJEE, NEET, CLAT</td>
               </tr>
             </tbody>
           </table>
         </div>
       </section>
 
-      <section id="odisha-board" aria-label="BSE Odisha 10th and CHSE +2 Pillars" className="space-y-3 scroll-mt-20">
-        <h2 className="text-xl font-bold text-slate-900">
-          Odisha State Board: BSE 10th (HSC), CHSE +2 &amp; SAMS Admission Guides ({academicSession})
+      <section id="odisha-board" aria-label="BSE Odisha 10th and CHSE +2 Pillars" className="space-y-3 scroll-mt-24">
+        <h2 className="text-xl font-normal tracking-[-0.015em] text-[#0a0b0d]">
+          Odisha State Board: BSE 10th (HSC), CHSE +2 &amp; SAMS Admission Guides (<span className="num-mono">{academicSession}</span>)
         </h2>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {odishaBoardPillars.map((bp) => (
             <Link
               key={bp.slug}
               href={`/${bp.slug}/`}
-              className="flex flex-col justify-between rounded-xl border border-emerald-200 bg-white p-4 shadow-xs transition hover:border-emerald-400"
+              className="card-editorial-hover flex flex-col justify-between p-5"
             >
               <div>
-                <div className="text-xs font-semibold uppercase text-emerald-700">{bp.boardLevel}</div>
-                <div className="mt-1 text-sm font-bold text-slate-900">{bp.label}</div>
-                <p className="mt-1.5 text-xs text-slate-600 line-clamp-2">{bp.description}</p>
+                <div className="text-[11px] font-medium uppercase tracking-wide text-[#05b169]">{bp.boardLevel}</div>
+                <div className="mt-1.5 text-sm font-semibold text-[#0a0b0d]">{bp.label}</div>
+                <p className="mt-1.5 text-xs text-[#5b616e] line-clamp-2">{bp.description}</p>
               </div>
-              <div className="mt-3 text-xs font-semibold text-blue-700">Open Guide &rarr;</div>
+              <div className="mt-3 text-xs font-medium text-[#0052ff]">Open Guide &rarr;</div>
             </Link>
           ))}
         </div>
       </section>
 
-      <section id="cbse-board" aria-label="CBSE Class 10 and Class 12 Pillars" className="space-y-3 scroll-mt-20">
-        <h2 className="text-xl font-bold text-slate-900">
-          CBSE Class 10 &amp; Class 12 Main Pillars, SQP, Date Sheet &amp; Career Funnels ({academicSession})
+      <section id="cbse-board" aria-label="CBSE Class 10 and Class 12 Pillars" className="space-y-3 scroll-mt-24">
+        <h2 className="text-xl font-normal tracking-[-0.015em] text-[#0a0b0d]">
+          CBSE Class 10 &amp; Class 12 Main Pillars, SQP, Date Sheet &amp; Career Funnels (<span className="num-mono">{academicSession}</span>)
         </h2>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {cbseMainAndFunnels.map((cp) => (
             <Link
               key={cp.slug}
               href={`/${cp.slug}/`}
-              className="flex flex-col justify-between rounded-xl border border-indigo-200 bg-white p-4 shadow-xs transition hover:border-indigo-400"
+              className="card-editorial-hover flex flex-col justify-between p-5"
             >
               <div>
-                <div className="text-xs font-semibold uppercase text-indigo-700">{cp.classLevel}</div>
-                <div className="mt-1 text-sm font-bold text-slate-900">{cp.label}</div>
-                <p className="mt-1.5 text-xs text-slate-600 line-clamp-2">{cp.description}</p>
+                <div className="text-[11px] font-medium uppercase tracking-wide text-[#0052ff]">{cp.classLevel}</div>
+                <div className="mt-1.5 text-sm font-semibold text-[#0a0b0d]">{cp.label}</div>
+                <p className="mt-1.5 text-xs text-[#5b616e] line-clamp-2">{cp.description}</p>
               </div>
-              <div className="mt-3 text-xs font-semibold text-blue-700">Open Guide &rarr;</div>
+              <div className="mt-3 text-xs font-medium text-[#0052ff]">Open Guide &rarr;</div>
             </Link>
           ))}
         </div>
       </section>
 
-      <section id="cbse-subjects" aria-label="CBSE Subject Syllabus and SQP Pages" className="space-y-4 scroll-mt-20">
-        <h2 className="text-xl font-bold text-slate-900">
+      <section id="cbse-subjects" aria-label="CBSE Subject Syllabus and SQP Pages" className="space-y-4 scroll-mt-24">
+        <h2 className="text-xl font-normal tracking-[-0.015em] text-[#0a0b0d]">
           CBSE Class 10 &amp; 12 Subject-Wise Syllabus &amp; Sample Paper Hubs
         </h2>
 
-        <div className="space-y-2">
-          <h3 className="text-sm font-bold uppercase tracking-wide text-slate-700">Class 10 Subjects</h3>
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="space-y-2.5">
+          <h3 className="text-xs font-semibold uppercase tracking-wide text-[#5b616e]">Class 10 Subjects</h3>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {cbseClass10Subjects.map((sub) => (
               <Link
                 key={sub.slug}
                 href={`/${sub.slug}/`}
-                className="rounded-xl border border-slate-200 bg-white p-3.5 text-sm font-semibold text-slate-900 shadow-2xs hover:border-blue-400 hover:text-blue-700"
+                className="card-editorial-hover p-4 text-sm font-semibold text-[#0a0b0d] hover:text-[#0052ff]"
               >
                 <div>{sub.label}</div>
-                <div className="mt-1 text-xs font-normal text-slate-500">Code: {sub.subjectCodes.join(', ')}</div>
+                <div className="num-mono mt-1 text-xs font-normal text-[#5b616e]">Code: {sub.subjectCodes.join(', ')}</div>
               </Link>
             ))}
           </div>
         </div>
 
-        <div className="space-y-2">
-          <h3 className="text-sm font-bold uppercase tracking-wide text-slate-700">Class 12 Subjects</h3>
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="space-y-2.5">
+          <h3 className="text-xs font-semibold uppercase tracking-wide text-[#5b616e]">Class 12 Subjects</h3>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {cbseClass12Subjects.map((sub) => (
               <Link
                 key={sub.slug}
                 href={`/${sub.slug}/`}
-                className="rounded-xl border border-slate-200 bg-white p-3.5 text-sm font-semibold text-slate-900 shadow-2xs hover:border-blue-400 hover:text-blue-700"
+                className="card-editorial-hover p-4 text-sm font-semibold text-[#0a0b0d] hover:text-[#0052ff]"
               >
                 <div>{sub.label}</div>
-                <div className="mt-1 text-xs font-normal text-slate-500">Code: {sub.subjectCodes.join(', ')}</div>
+                <div className="num-mono mt-1 text-xs font-normal text-[#5b616e]">Code: {sub.subjectCodes.join(', ')}</div>
               </Link>
             ))}
           </div>
@@ -271,12 +271,12 @@ export default async function BoardsHubPage() {
       </section>
 
       <section aria-label="Frequently Asked Questions" className="space-y-3">
-        <h2 className="text-xl font-bold text-slate-900">Frequently Asked Questions ({currentYear})</h2>
+        <h2 className="text-xl font-normal tracking-[-0.015em] text-[#0a0b0d]">Frequently Asked Questions (<span className="num-mono">{currentYear}</span>)</h2>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {faqs.map((faq) => (
-            <div key={faq.question} className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
-              <h3 className="text-sm font-bold text-slate-900">{faq.question}</h3>
-              <p className="mt-1.5 text-sm text-slate-600">{faq.answer}</p>
+            <div key={faq.question} className="card-editorial p-5">
+              <h3 className="text-sm font-semibold text-[#0a0b0d]">{faq.question}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-[#5b616e]">{faq.answer}</p>
             </div>
           ))}
         </div>

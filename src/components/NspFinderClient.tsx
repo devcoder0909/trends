@@ -53,32 +53,32 @@ export function NspFinderClient({ schemes }: NspFinderClientProps) {
     <section
       id="nsp-finder"
       aria-label="Interactive National Scholarship Portal Eligibility Finder"
-      className="rounded-2xl border border-blue-200 bg-blue-50/40 p-5 shadow-xs scroll-mt-20"
+      className="card-editorial scroll-mt-24 bg-[#f7f7f7] p-6"
     >
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <div>
-          <h2 className="text-lg font-bold text-slate-900 sm:text-xl">
+          <h2 className="text-lg font-normal tracking-[-0.01em] text-[#0a0b0d] sm:text-xl">
             Interactive NSP Scheme Matcher (scholarships.gov.in)
           </h2>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-[#5b616e]">
             Select your study level, eligibility profile, and family income to shortlist matching Central, AICTE, UGC &amp; Ministry schemes on NSP.
           </p>
         </div>
         <Link
           href="/ossp-odisha-scholarship-portal/"
-          className="rounded-lg border border-emerald-300 bg-white px-3.5 py-2 text-xs font-semibold text-emerald-800 hover:bg-emerald-50"
+          className="rounded-full bg-[#eef0f3] px-4 py-2 text-xs font-medium text-[#05b169] transition hover:bg-[#dee1e6]"
         >
           Compare with OSSP Odisha Schemes &rarr;
         </Link>
       </div>
 
       <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <label className="flex flex-col gap-1 text-xs font-semibold text-slate-700">
+        <label className="flex flex-col gap-1.5 text-xs font-medium text-[#5b616e]">
           Academic / Course Level
           <select
             value={selectedLevel}
             onChange={(e) => setSelectedLevel(e.target.value)}
-            className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-normal text-slate-900"
+            className="rounded-full border border-[#dee1e6] bg-white px-3.5 py-2 text-sm font-normal text-[#0a0b0d] focus:border-[#0052ff] focus:outline-none"
           >
             {LEVELS.map((lvl) => (
               <option key={lvl} value={lvl}>
@@ -88,12 +88,12 @@ export function NspFinderClient({ schemes }: NspFinderClientProps) {
           </select>
         </label>
 
-        <label className="flex flex-col gap-1 text-xs font-semibold text-slate-700">
+        <label className="flex flex-col gap-1.5 text-xs font-medium text-[#5b616e]">
           Student Eligibility Profile
           <select
             value={selectedProfile}
             onChange={(e) => setSelectedProfile(e.target.value)}
-            className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-normal text-slate-900"
+            className="rounded-full border border-[#dee1e6] bg-white px-3.5 py-2 text-sm font-normal text-[#0a0b0d] focus:border-[#0052ff] focus:outline-none"
           >
             {PROFILES.map((prof) => (
               <option key={prof} value={prof}>
@@ -103,12 +103,12 @@ export function NspFinderClient({ schemes }: NspFinderClientProps) {
           </select>
         </label>
 
-        <label className="flex flex-col gap-1 text-xs font-semibold text-slate-700">
+        <label className="flex flex-col gap-1.5 text-xs font-medium text-[#5b616e]">
           Annual Family Income
           <select
             value={incomeBandRupees}
             onChange={(e) => setIncomeBandRupees(Number(e.target.value))}
-            className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-normal text-slate-900"
+            className="rounded-full border border-[#dee1e6] bg-white px-3.5 py-2 text-sm font-normal text-[#0a0b0d] focus:border-[#0052ff] focus:outline-none"
           >
             {INCOME_BANDS.map((b) => (
               <option key={b.label} value={b.maxRupees}>
@@ -119,15 +119,15 @@ export function NspFinderClient({ schemes }: NspFinderClientProps) {
         </label>
       </div>
 
-      <div className="mt-4 space-y-2.5">
-        <div className="text-xs font-semibold uppercase tracking-wide text-slate-600">
+      <div className="mt-5 space-y-3">
+        <div className="num-mono text-xs font-medium uppercase tracking-wide text-[#5b616e]">
           Matching Central / NSP Schemes ({matching.length} found)
         </div>
 
         {matching.length === 0 ? (
-          <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+          <div className="card-editorial p-4 text-sm text-[#5b616e]">
             No central NSP scheme matched this exact combination. Remember: students domiciled in Odisha can also check{' '}
-            <Link href="/ossp-odisha-scholarship-portal/" className="font-semibold underline">
+            <Link href="/ossp-odisha-scholarship-portal/" className="font-medium text-[#0052ff] hover:underline">
               OSSP Odisha State Scholarships (e-Medhabruti up to Rs 8L / Nirman Shramik / Krishi Vidya Nidhi)
             </Link>{' '}
             or check institution-specific schemes on{' '}
@@ -135,7 +135,7 @@ export function NspFinderClient({ schemes }: NspFinderClientProps) {
               href="https://scholarships.gov.in"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold underline"
+              className="font-medium text-[#0052ff] hover:underline"
             >
               scholarships.gov.in
             </a>
@@ -144,16 +144,16 @@ export function NspFinderClient({ schemes }: NspFinderClientProps) {
         ) : (
           <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
             {matching.map((s) => (
-              <div key={s.id} className="rounded-xl border border-blue-200 bg-white p-4 shadow-2xs">
+              <div key={s.id} className="card-editorial p-5">
                 <div className="flex flex-wrap items-start justify-between gap-2">
-                  <div className="text-sm font-bold text-slate-900">{s.name}</div>
-                  <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-emerald-800">
+                  <div className="text-sm font-semibold text-[#0a0b0d]">{s.name}</div>
+                  <span className="num-mono rounded-full bg-[#eef0f3] px-3 py-0.5 text-xs font-medium text-[#05b169]">
                     {s.amount}
                   </span>
                 </div>
-                <div className="mt-1 text-xs font-medium text-blue-700">{s.agency}</div>
-                <p className="mt-2 text-xs text-slate-600">{s.eligibility}</p>
-                <div className="mt-1.5 text-xs font-medium text-slate-700">Income Limit: {s.incomeLimitLabel}</div>
+                <div className="mt-1 text-xs font-medium text-[#0052ff]">{s.agency}</div>
+                <p className="mt-2 text-xs leading-relaxed text-[#5b616e]">{s.eligibility}</p>
+                <div className="num-mono mt-1.5 text-xs font-medium text-[#0a0b0d]">Income Limit: {s.incomeLimitLabel}</div>
               </div>
             ))}
           </div>

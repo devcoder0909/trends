@@ -143,11 +143,11 @@ export default async function CollegeCutoffPage({
         </section>
       )}
 
-      <div className="flex flex-wrap gap-3 text-sm font-semibold">
-        <Link href={`/colleges/${college.slug}/courses/`} className="text-blue-700 hover:underline">
+      <div className="flex flex-wrap gap-3 text-sm font-medium">
+        <Link href={`/colleges/${college.slug}/courses/`} className="rounded-full bg-[#eef0f3] px-4 py-2 text-[#0052ff] hover:bg-[#dee1e6]">
           View {focusName} Courses &amp; Intake &rarr;
         </Link>
-        <Link href={`/colleges/${college.slug}/fees/`} className="text-blue-700 hover:underline">
+        <Link href={`/colleges/${college.slug}/fees/`} className="rounded-full bg-[#eef0f3] px-4 py-2 text-[#0052ff] hover:bg-[#dee1e6]">
           View {focusName} Fees &rarr;
         </Link>
       </div>

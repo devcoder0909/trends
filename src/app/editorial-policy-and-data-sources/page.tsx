@@ -98,24 +98,24 @@ export default async function EditorialPolicyPage() {
       <JsonLd schemas={[buildBreadcrumbSchema(breadcrumbs)]} />
       <Breadcrumbs items={breadcrumbs} />
 
-      <article className="space-y-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
-        <header className="space-y-2 border-b border-slate-100 pb-5">
-          <div className="inline-flex rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">
+      <article className="card-editorial space-y-6 p-6 sm:p-8">
+        <header className="space-y-2 border-b border-[#dee1e6] pb-5">
+          <div className="num-mono inline-flex rounded-full bg-[#eef0f3] px-3 py-1 text-xs font-medium text-[#05b169]">
             Zero-Fabrication Standard · Session {academicSession} · Updated {lastUpdatedDisplay}
           </div>
-          <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+          <h1 className="text-2xl font-normal tracking-[-0.02em] text-[#0a0b0d] sm:text-3xl">
             Editorial Policy &amp; Verified Official Data Sources
           </h1>
-          <p className="max-w-3xl text-sm text-slate-600 sm:text-base">
+          <p className="max-w-3xl text-sm leading-relaxed text-[#5b616e] sm:text-base">
             Odisha College Directory publishes institution, board, scholarship, and counselling information sourced
             exclusively from public statutory bodies, government admission portals, and official university domains.
           </p>
         </header>
 
         <section className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
-            <h2 className="text-base font-bold text-slate-900">1. Zero-Fabrication &amp; Primary Source Rule</h2>
-            <p className="mt-1.5 text-sm text-slate-600">
+          <div className="rounded-2xl border border-[#eef0f3] bg-[#f7f7f7] p-5">
+            <h2 className="text-base font-semibold text-[#0a0b0d]">1. Zero-Fabrication &amp; Primary Source Rule</h2>
+            <p className="mt-1.5 text-sm leading-relaxed text-[#5b616e]">
               We never invent cutoff ranks, placement packages, student reviews, or star ratings. When an annual fee
               notice or round cutoff has not been confirmed from an official <code>.gov.in</code>, <code>.nic.in</code>,{' '}
               <code>.ac.in</code>, or <code>.edu.in</code> publication, it is left blank or marked unverified rather than
@@ -123,13 +123,13 @@ export default async function EditorialPolicyPage() {
             </p>
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
-            <h2 className="text-base font-bold text-slate-900">2. Verification &amp; Correction Workflow</h2>
-            <p className="mt-1.5 text-sm text-slate-600">
+          <div className="rounded-2xl border border-[#eef0f3] bg-[#f7f7f7] p-5">
+            <h2 className="text-base font-semibold text-[#0a0b0d]">2. Verification &amp; Correction Workflow</h2>
+            <p className="mt-1.5 text-sm leading-relaxed text-[#5b616e]">
               Institution records cross-check NIRF rankings, NAAC accreditation grades, AISHE identifiers, UGC/AICTE/NMC
               approvals, and state counselling participation before publication. Corrections backed by official circulars
               can be submitted via our{' '}
-              <Link href="/contact/" className="font-semibold text-blue-700 hover:underline">
+              <Link href="/contact/" className="font-medium text-[#0052ff] hover:underline">
                 Contact page
               </Link>
               .
@@ -138,10 +138,10 @@ export default async function EditorialPolicyPage() {
         </section>
 
         <section aria-label="Verified official government and board portals" className="space-y-3">
-          <h2 className="text-lg font-bold text-slate-900">
-            10 Verified Official Government, Counselling &amp; Board Portals
+          <h2 className="text-lg font-normal tracking-[-0.015em] text-[#0a0b0d]">
+            <span className="num-mono">10</span> Verified Official Government, Counselling &amp; Board Portals
           </h2>
-          <p className="text-sm text-slate-600">
+          <p className="text-sm text-[#5b616e]">
             Candidates should always confirm final admission schedules, seat allotments, scholarship eligibility, and
             board exam notices directly on these official portals:
           </p>
@@ -152,19 +152,19 @@ export default async function EditorialPolicyPage() {
               return (
                 <div
                   key={url}
-                  className="flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-50/60 p-4"
+                  className="flex flex-col justify-between rounded-2xl border border-[#dee1e6] bg-[#f7f7f7] p-4"
                 >
                   <div>
-                    <div className="text-xs font-semibold text-slate-500">Official Source #{idx + 1}</div>
-                    <h3 className="mt-0.5 text-sm font-bold text-slate-900">{info?.label ?? url}</h3>
-                    {info?.scope && <p className="mt-1 text-xs text-slate-600">{info.scope}</p>}
+                    <div className="num-mono text-xs font-medium text-[#5b616e]">Official Source #{idx + 1}</div>
+                    <h3 className="mt-1 text-sm font-semibold text-[#0a0b0d]">{info?.label ?? url}</h3>
+                    {info?.scope && <p className="mt-1 text-xs leading-relaxed text-[#5b616e]">{info.scope}</p>}
                   </div>
-                  <div className="mt-2.5">
+                  <div className="mt-3">
                     <a
                       href={url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="break-all text-xs font-semibold text-blue-700 underline hover:text-blue-900"
+                      className="break-all text-xs font-medium text-[#0052ff] hover:underline"
                     >
                       {url} &rarr;
                     </a>
@@ -175,17 +175,17 @@ export default async function EditorialPolicyPage() {
           </div>
         </section>
 
-        <footer className="flex flex-wrap gap-4 border-t border-slate-100 pt-4 text-xs font-semibold">
-          <Link href="/disclaimer/" className="text-blue-700 hover:underline">
+        <footer className="flex flex-wrap gap-4 border-t border-[#dee1e6] pt-4 text-xs font-medium">
+          <Link href="/disclaimer/" className="text-[#0052ff] hover:underline">
             Admission &amp; Cutoff Disclaimer &rarr;
           </Link>
-          <Link href="/privacy-policy/" className="text-blue-700 hover:underline">
+          <Link href="/privacy-policy/" className="text-[#0052ff] hover:underline">
             Privacy Policy &rarr;
           </Link>
-          <Link href="/about/" className="text-blue-700 hover:underline">
+          <Link href="/about/" className="text-[#0052ff] hover:underline">
             About Us &rarr;
           </Link>
-          <Link href="/colleges-odisha/" className="text-blue-700 hover:underline">
+          <Link href="/colleges-odisha/" className="text-[#0052ff] hover:underline">
             Browse Verified Odisha Colleges &rarr;
           </Link>
         </footer>

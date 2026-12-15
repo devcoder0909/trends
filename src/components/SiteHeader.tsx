@@ -688,24 +688,24 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
 
       {/* Mobile Menu Drawer */}
       {mobileMenuOpen && (
-        <div className="border-t border-teal-800 bg-white px-4 py-3 text-slate-900 md:hidden">
+        <div className="border-t border-[#dee1e6] bg-white px-4 py-4 text-[#0a0b0d] md:hidden">
           <div className="space-y-3">
             {MEGA_MENU.map((cat) => (
-              <div key={cat.id} className="border-b border-slate-100 pb-2 last:border-0">
+              <div key={cat.id} className="border-b border-[#dee1e6] pb-3 last:border-0">
                 <Link
                   href={cat.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="block text-sm font-bold text-teal-800"
+                  className="block text-sm font-semibold text-[#0052ff]"
                 >
                   {cat.label}
                 </Link>
-                <div className="mt-1 flex flex-wrap gap-2">
+                <div className="mt-2 flex flex-wrap gap-2">
                   {cat.sections.flatMap((s) => s.links).slice(0, 4).map((lnk) => (
                     <Link
                       key={lnk.href}
                       href={lnk.href}
                       onClick={() => setMobileMenuOpen(false)}
-                      className="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs text-slate-700"
+                      className="rounded-full bg-[#eef0f3] px-3 py-1 text-xs font-medium text-[#0a0b0d] hover:bg-[#dee1e6]"
                     >
                       {lnk.label}
                     </Link>

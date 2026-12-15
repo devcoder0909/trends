@@ -4,19 +4,19 @@ import type { BreadcrumbItem } from '@/lib/schema/jsonld';
 export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
   return (
     <nav aria-label="Breadcrumb" className="mb-4">
-      <ol className="flex flex-wrap items-center gap-1.5 text-sm text-slate-500">
+      <ol className="flex flex-wrap items-center gap-1.5 text-sm text-[#5b616e]">
         {items.map((item, idx) => {
           const isLast = idx === items.length - 1;
           const hrefPath = new URL(item.url).pathname;
           return (
             <li key={item.url} className="inline-flex items-center gap-1.5">
-              {idx > 0 && <span aria-hidden="true" className="text-slate-300">/</span>}
+              {idx > 0 && <span aria-hidden="true" className="text-[#dee1e6]">/</span>}
               {isLast ? (
-                <span aria-current="page" className="font-medium text-slate-800">
+                <span aria-current="page" className="font-medium text-[#0a0b0d]">
                   {item.name}
                 </span>
               ) : (
-                <Link href={hrefPath} className="hover:text-blue-700 hover:underline">
+                <Link href={hrefPath} className="hover:text-[#0052ff] hover:underline">
                   {item.name}
                 </Link>
               )}
