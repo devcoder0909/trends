@@ -58,6 +58,9 @@
   }
   .table-shell {
     @apply overflow-x-auto rounded-xl border border-[#e2e8f0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.03)];
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    touch-action: pan-x pan-y;
   }
   .data-table {
     @apply w-full border-collapse text-left text-xs sm:text-[13px];
@@ -81,9 +84,32 @@
     @apply flex flex-nowrap items-center gap-1.5 overflow-x-auto whitespace-nowrap;
     -ms-overflow-style: none;
     scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    touch-action: pan-x pan-y;
   }
-  .chip-scroll::-webkit-scrollbar {
+  .chip-scroll::-webkit-scrollbar,
+  [data-hscroll="true"]::-webkit-scrollbar {
     display: none;
+  }
+  [data-hscroll="true"] {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    touch-action: pan-x pan-y;
+  }
+  .chip-scroll[data-hscroll-overflow="true"],
+  [data-hscroll="true"][data-hscroll-overflow="true"] {
+    cursor: grab;
+  }
+  [data-dragging="true"] {
+    cursor: grabbing !important;
+    user-select: none !important;
+  }
+  [data-dragging="true"] * {
+    user-select: none !important;
+    cursor: grabbing !important;
   }
   .num-mono {
     font-family: inherit;

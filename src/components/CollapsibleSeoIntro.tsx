@@ -6,18 +6,29 @@ import { ChevronDownIcon } from './Icons';
 interface CollapsibleSeoIntroProps {
   leadText: string;
   extendedText?: string | null;
+  children?: React.ReactNode;
 }
 
-export function CollapsibleSeoIntro({ leadText, extendedText }: CollapsibleSeoIntroProps) {
+export function CollapsibleSeoIntro({ leadText, extendedText, children }: CollapsibleSeoIntroProps) {
   const [expanded, setExpanded] = useState(false);
-  const extra = extendedText && extendedText.trim() !== leadText.trim() ? extendedText.trim() : null;
+  const extra =
+    !children && extendedText && extendedText.trim() !== leadText.trim()
+      ? extendedText.trim()
+      : null;
 
   return (
     <div className="mt-2">
-      <div className={expanded ? 'space-y-2' : 'relative max-h-[4.35rem] overflow-hidden space-y-2'}>
+      <div
+        className={
+          expanded
+            ? 'space-y-2 transition-all duration-200'
+            : 'relative max-h-[4.65rem] space-y-2 overflow-hidden transition-all duration-200'
+        }
+      >
         <p className="max-w-4xl text-xs leading-relaxed text-[#475569] sm:text-sm">
           {leadText}
         </p>
+        {children}
         {extra && (
           <p className="max-w-4xl text-xs leading-relaxed text-[#475569] sm:text-sm">
             {extra}
@@ -26,12 +37,12 @@ export function CollapsibleSeoIntro({ leadText, extendedText }: CollapsibleSeoIn
         {!expanded && (
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-white via-white/90 to-transparent"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-9 bg-gradient-to-t from-white via-white/95 to-transparent"
           />
         )}
       </div>
 
-      <div className="mt-2 flex justify-center">
+      <div className="mt-2.5 flex justify-center">
         <button
           type="button"
           onClick={() => setExpanded((v) => !v)}

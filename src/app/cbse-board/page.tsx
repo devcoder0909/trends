@@ -138,7 +138,7 @@ export default async function CbseBoardHubPage() {
         <h2 className="text-xl font-semibold tracking-[-0.4px] text-[#0f172a]">
           CBSE Class 10 vs CBSE Class 12 Exam Pattern, Passing Marks &amp; Cutoff Rules (<span className="num-mono">{currentYear}</span>)
         </h2>
-        <div className="card-editorial overflow-x-auto overflow-hidden">
+        <div data-hscroll="true" className="card-editorial overflow-x-auto overflow-hidden">
           <table className="w-full border-collapse text-left text-sm">
             <thead className="bg-[#f8fafc] text-xs font-medium uppercase tracking-wide text-[#475569]">
               <tr className="border-b border-[#e2e8f0]">

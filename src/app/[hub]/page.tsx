@@ -26,10 +26,14 @@ import {
   buildFaqSchema,
 } from '@/lib/schema/jsonld';
 import { buildHubSiloProfile } from '@/lib/seo/silos';
+import { resolveCategorySeoArticle } from '@/lib/seo/category-articles';
+import { buildCategoryQuickFactsRows } from '@/lib/data/quick-facts';
 import { smartTitle } from '@/lib/seo/seo-core';
 import { JsonLd } from '@/components/JsonLd';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
+import { CategorySeoArticle } from '@/components/CategorySeoArticle';
 import { CollegeDirectory } from '@/components/CollegeDirectory';
+import { QuickFactsTable } from '@/components/QuickFactsTable';
 import { CollapsibleSeoIntro } from '@/components/CollapsibleSeoIntro';
 import { CbsePageView } from '@/components/CbsePageView';
 import { ChseBseView } from '@/components/ChseBseView';
@@ -339,6 +343,12 @@ export default async function HubDirectoryPage({
       })
     : [];
 
+  const quickFactColleges = orderedCompact.length > 0 ? orderedCompact : rankingPayload.colleges;
+  const categoryQuickFacts = buildCategoryQuickFactsRows(quickFactColleges, courseRankingsMap, {
+    slugOrKey: page.slug,
+    defaultExams: page.defaultExams,
+  });
+
   return (
     <div className="space-y-6">
       <JsonLd schemas={schemas} />
@@ -352,6 +362,12 @@ export default async function HubDirectoryPage({
             initialH1={page.h1}
             initialSubtitle={page.description}
             initialExtendedSeoText={silo.overviewSummary}
+            articleSlot={
+              <CategorySeoArticle
+                article={resolveCategorySeoArticle(page.slug, rankingConfig.lockCity)}
+              />
+            }
+            quickFactsSlot={<QuickFactsTable sessionLabel={academicSession} rows={categoryQuickFacts} />}
             breadcrumbs={breadcrumbs.map((b) => ({ name: b.name, href: new URL(b.url).pathname }))}
             lockCity={rankingConfig.lockCity}
             currentYear={currentYear}
@@ -430,7 +446,11 @@ export default async function HubDirectoryPage({
             <h1 className="text-xl font-semibold tracking-[-0.4px] text-[#0f172a] sm:text-[28px] sm:leading-[1.2]">
               {page.h1}
             </h1>
-            <CollapsibleSeoIntro leadText={page.description} extendedText={silo.overviewSummary} />
+            <CollapsibleSeoIntro leadText={page.description} extendedText={silo.overviewSummary}>
+              <CategorySeoArticle
+                article={resolveCategorySeoArticle(page.slug, page.lockedCity)}
+              />
+            </CollapsibleSeoIntro>
 
             {page.defaultExams.length > 0 && (
               <div className="mt-4 flex flex-wrap items-center gap-1.5 text-xs">
@@ -446,6 +466,8 @@ export default async function HubDirectoryPage({
               </div>
             )}
           </section>
+
+          <QuickFactsTable sessionLabel={academicSession} rows={categoryQuickFacts} />
 
           {factEntries.length > 0 && (
             <section

@@ -5,6 +5,8 @@ import type { CourseTabDefinition, EnrichedRankingCollege } from '@/lib/data/cou
 import type { ProgrammaticCourseRouteData } from '@/lib/seo/programmatic-taxonomy';
 import { getPresetForSlug } from '@/lib/data/stream-taxonomy';
 import { buildCanonical, SITE_NAME } from '@/lib/seo/meta';
+import { resolveCategorySeoArticle } from '@/lib/seo/category-articles';
+import { buildCategoryQuickFactsRows } from '@/lib/data/quick-facts';
 import { getSeoYear } from '@/lib/seo/year';
 import {
   buildBreadcrumbSchema,
@@ -13,7 +15,9 @@ import {
   buildSimpleItemListSchema,
   type FaqItem,
 } from '@/lib/schema/jsonld';
+import { CategorySeoArticle } from './CategorySeoArticle';
 import { CollegeDirectory } from './CollegeDirectory';
+import { QuickFactsTable } from './QuickFactsTable';
 import { JsonLd } from './JsonLd';
 import { ArrowRightIcon, BookOpenIcon, GraduationCapIcon, MapPinIcon } from './Icons';
 
@@ -112,6 +116,10 @@ export function ProgrammaticCourseView({
   ];
 
   const preset = getPresetForSlug(data.def.key, data.cityName ?? undefined);
+  const quickFactRows = buildCategoryQuickFactsRows(data.matchingColleges, courseRankings, {
+    slugOrKey: data.def.key,
+    defaultExams: data.courseMeta?.commonEntranceExams ?? observedExams,
+  });
 
   return (
     <div className="space-y-5">
@@ -124,6 +132,12 @@ export function ProgrammaticCourseView({
         initialH1={data.h1}
         initialSubtitle={data.introParagraph}
         initialExtendedSeoText={data.courseMeta?.overview}
+        articleSlot={
+          <CategorySeoArticle
+            article={resolveCategorySeoArticle(data.def.key, data.cityName)}
+          />
+        }
+        quickFactsSlot={<QuickFactsTable sessionLabel={academicSession} rows={quickFactRows} />}
         breadcrumbs={breadcrumbs.map((b) => ({ name: b.name, href: new URL(b.url).pathname }))}
         lockCity={data.cityName ?? undefined}
         currentYear={currentYear}

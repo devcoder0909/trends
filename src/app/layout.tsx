@@ -3,6 +3,7 @@ import Link from 'next/link';
 import './globals.css';
 import { DirectoryProvider } from '@/components/DirectoryProvider';
 import { CompareBar } from '@/components/CompareBar';
+import { GlobalHorizontalScroll } from '@/components/GlobalHorizontalScroll';
 import { SiteHeader } from '@/components/SiteHeader';
 import { getCompactColleges } from '@/lib/data/colleges';
 import { getSeoYear } from '@/lib/seo/year';
@@ -36,6 +37,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         </a>
 
         <DirectoryProvider colleges={compactColleges}>
+          <GlobalHorizontalScroll />
           <SiteHeader colleges={compactColleges} siteName={SITE_NAME} />
           <main id="main-content" className="mx-auto w-full max-w-7xl flex-1 px-4 py-5 pb-12 sm:px-6 lg:px-8">
             {children}

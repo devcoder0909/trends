@@ -1,0 +1,58 @@
+import React from 'react';
+import Link from 'next/link';
+import type { CategorySeoArticle as CategorySeoArticleType, InlineSegment } from '@/lib/seo/category-articles';
+
+function renderSegments(segments: InlineSegment[]) {
+  return segments.map((seg, idx) =>
+    typeof seg === 'string' ? (
+      <React.Fragment key={idx}>{seg}</React.Fragment>
+    ) : seg.href ? (
+      <Link
+        key={`${seg.href}-${idx}`}
+        href={seg.href}
+        className="font-semibold text-[#ff5522] hover:underline"
+      >
+        {seg.text}
+      </Link>
+    ) : (
+      <React.Fragment key={idx}>{seg.text}</React.Fragment>
+    ),
+  );
+}
+
+interface CategorySeoArticleProps {
+  article: CategorySeoArticleType;
+}
+
+export function CategorySeoArticle({ article }: CategorySeoArticleProps) {
+  return (
+    <article
+      aria-label={article.title}
+      className="mt-3 space-y-3 border-t border-slate-100 pt-3 text-xs leading-relaxed text-[#475569] sm:text-sm"
+    >
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+        {article.sections.map((section) => (
+          <section key={section.heading} className="space-y-2">
+            <h3 className="text-sm font-semibold tracking-tight text-[#0f172a] sm:text-[15px]">
+              {section.heading}
+            </h3>
+            {section.paragraphs.map((para, pIdx) => (
+              <p key={pIdx} className="leading-relaxed text-[#475569]">
+                {renderSegments(para)}
+              </p>
+            ))}
+            {section.bullets && section.bullets.length > 0 && (
+              <ul className="list-disc space-y-1.5 pl-4 text-[#475569]">
+                {section.bullets.map((bullet, bIdx) => (
+                  <li key={bIdx} className="leading-relaxed">
+                    {renderSegments(bullet)}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        ))}
+      </div>
+    </article>
+  );
+}

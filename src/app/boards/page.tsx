@@ -142,7 +142,7 @@ export default async function BoardsHubPage() {
           </p>
         </div>
 
-        <div className="card-editorial overflow-x-auto overflow-hidden">
+        <div data-hscroll="true" className="card-editorial overflow-x-auto overflow-hidden">
           <table className="w-full border-collapse text-left text-sm">
             <thead className="bg-[#f8fafc] text-xs font-medium uppercase tracking-wide text-[#475569]">
               <tr className="border-b border-[#e2e8f0]">

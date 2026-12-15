@@ -201,6 +201,8 @@ test('Shiksha/Collegedunia style header nav exposes CBSE & CHSE without Govt Col
   assert.equal(html.includes('h-11 w-11'), true, 'Mobile header controls must meet 44x44px touch targets');
   assert.equal(html.includes('aria-label="Search colleges, courses and exams"'), true);
   assert.equal(navMatch.includes('hidden lg:block'), true, 'Tablet viewports must collapse overflow nav tabs into MORE');
+  assert.equal(html.includes('sticky top-0 z-40'), true, 'Sticky header must sit at z-40 above z-30 scrim');
+  assert.equal(html.includes('relative z-50 max-w-xl flex-1'), true, 'Desktop search overlay container must sit at z-50 above z-40 mega-menu');
 });
 
 test('BTech & MBA ranking pages render hybrid Card/Table view toggles, facet counts, and flagship deep links', async () => {
@@ -269,6 +271,7 @@ test('programmatic course, stream, and location routes exist with clean SaaS car
   assert.equal(sjmcHtml.includes('Puri (Puri)'), false, 'SJMC Puri H1 must not repeat (Puri)');
   assert.equal(sjmcHtml.includes('Puri, Puri'), false, 'SJMC Puri location must not repeat Puri, Puri');
   assert.equal(sjmcHtml.includes('College page section jump navigation'), true, 'Detail page must render sticky jump nav');
+  assert.equal(sjmcHtml.includes('data-hscroll="true"'), true, 'Sticky jump nav must enable horizontal cursor/touch scrolling');
   assert.equal(sjmcHtml.includes('href="#courses-fees"'), true);
   assert.equal(sjmcHtml.includes('href="https://sjmch.odisha.gov.in"'), true);
 
@@ -281,7 +284,16 @@ test('programmatic course, stream, and location routes exist with clean SaaS car
   const homeHtml = await fs.readFile(path.resolve('out/index.html'), 'utf8');
   assert.equal(homeHtml.includes('Top Ba Colleges'), false, 'Homepage must capitalize Top BA Colleges correctly');
   assert.equal(homeHtml.includes('Top BA Colleges in Odisha'), true);
+  assert.equal(homeHtml.includes('Top Colleges in Odisha'), true, 'Homepage H1 must target Top Colleges in Odisha');
+  assert.equal(homeHtml.includes('Explore All 79 Odisha Colleges'), true, 'Homepage primary CTA must highlight all 79 verified colleges');
+  assert.equal(/<time[^>]+dateTime="\d{4}-\d{2}-\d{2}"/i.test(homeHtml), true, 'Homepage updated badge must use semantic <time> element');
+  assert.equal(homeHtml.includes('Bhubaneswar Course Feeds'), false, 'Live Verified Index must not keep legacy Bhubaneswar Course Feeds label');
+  assert.equal(homeHtml.includes('OUTR 215%+ ROI'), false, 'Live Verified Index must replace OUTR 215%+ ROI with verified portal links');
+  assert.equal(homeHtml.includes('Counselling Portals'), true);
+  assert.equal(homeHtml.includes('NIRF 2025 Ranked Colleges'), true);
+  assert.equal(homeHtml.includes('Board Hubs'), true);
   assert.equal(homeHtml.includes('snap-x snap-mandatory'), true, 'Homepage must use compact horizontal scroll tracks');
+  assert.equal(homeHtml.includes('data-hscroll="true"'), true, 'Homepage must enable uniform horizontal cursor/touch scrolling');
   assert.equal(homeHtml.includes('Scroll Featured verified Odisha colleges right'), true, 'Homepage must render horizontal carousel scroll controls');
   assert.equal(homeHtml.includes('Site ↗'), false, 'Homepage must not render Site ↗');
   assert.equal(homeHtml.includes('Site &nearr;'), false, 'Homepage must not render Site &nearr;');
@@ -316,4 +328,79 @@ test('Card fee and placement formatting stays concise on Homepage and Medical di
   assert.equal(homeVisible.includes('₹5,856 (MBBS Total)'), true);
   assert.equal(homeVisible.includes('₹26,300/mo Stipend'), true);
   assert.equal(homeVisible.includes('₹21.13 Lakh (MBA)'), true);
+});
+
+test('Category and course pages render unique 300+ word SSR editorial guides with headings and links', async () => {
+  const routesToCheck = [
+    '/medical-colleges-odisha/',
+    '/engineering/',
+    '/btech/',
+    '/mtech/',
+    '/polytechnic/',
+    '/mba/',
+    '/bba/',
+    '/mca/',
+    '/bca/',
+    '/bsc/',
+    '/autonomous-colleges-odisha/',
+    '/universities-odisha/',
+  ];
+  const seenArticles = new Set();
+  for (const route of routesToCheck) {
+    const html = await fs.readFile(path.join('out', route.slice(1), 'index.html'), 'utf8');
+    assert.equal(html.includes('Quick Facts at a Glance'), true, `${route}: must render SSR Quick Facts table`);
+    assert.equal(html.includes('NIRF 2025 Rank'), true, `${route}: Quick Facts table must include NIRF 2025 Rank row`);
+    assert.equal(html.includes('Median Package'), true, `${route}: Quick Facts table must include Median Package row`);
+    const articleHtml = html.match(/<article[^>]*>([\s\S]*?)<\/article>/i)?.[1] || '';
+    assert.ok(articleHtml.length > 500, `${route}: expected SSR <article> inside CollapsibleSeoIntro`);
+    assert.equal(articleHtml.includes('<h3'), true, `${route}: editorial article must render <h3> headings`);
+    const h3Headings = Array.from(articleHtml.matchAll(/<h3[^>]*>([\s\S]*?)<\/h3>/gi)).map((m) =>
+      m[1].replace(/<[^>]+>/g, '').trim(),
+    );
+    assert.ok(
+      h3Headings.length >= 4 && h3Headings.every((h) => h.includes('?')),
+      `${route}: guide <h3> subheadings must be formatted as natural student questions`,
+    );
+    assert.equal(articleHtml.includes('<a '), true, `${route}: editorial article must contain contextual internal links`);
+    const plainText = articleHtml.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    const wordCount = plainText.split(' ').length;
+    assert.ok(wordCount >= 280, `${route}: expected >= 280 words in editorial guide, got ${wordCount}`);
+    assert.equal(seenArticles.has(plainText), false, `${route}: editorial guide must be unique per category/course`);
+    seenArticles.add(plainText);
+  }
+});
+
+test('AEO/GEO Quick Facts tables, comparison verdict summaries, llms.txt, and AI crawler robots rules are live', async () => {
+  const outrHtml = await fs.readFile(path.resolve('out/colleges/outr-bhubaneswar/index.html'), 'utf8');
+  assert.equal(outrHtml.includes('Quick Facts at a Glance'), true, 'College detail page must render Quick Facts table');
+  assert.equal(outrHtml.includes('Total Fees'), true);
+  assert.equal(outrHtml.includes('Seat Intake'), true);
+  assert.equal(outrHtml.includes('NIRF 2025 Rank'), true);
+  assert.equal(outrHtml.includes('Median Package'), true);
+
+  for (const cmpSlug of [
+    'kiit-vs-soa-university',
+    'outr-vs-vssut',
+    'nit-rourkela-vs-iit-bhubaneswar',
+  ]) {
+    const cmpHtml = await fs.readFile(path.resolve('out/compare', cmpSlug, 'index.html'), 'utf8');
+    assert.equal(cmpHtml.includes('Verdict Summary:'), true, `${cmpSlug} must include Verdict Summary`);
+    assert.equal(cmpHtml.includes('Total Fees'), true);
+    assert.equal(cmpHtml.includes('NIRF 2025 Rank'), true);
+    assert.equal(cmpHtml.includes('Placements &amp; Median / Avg Package'), true);
+    assert.equal(cmpHtml.includes('Campus, Location &amp; Facilities'), true);
+  }
+
+  const llmsTxt = await fs.readFile(path.resolve('out/llms.txt'), 'utf8');
+  assert.equal(llmsTxt.includes('https://trendingrightnow.online/'), true);
+  assert.equal(llmsTxt.includes('/ojee-counselling-odisha/'), true);
+  assert.equal(llmsTxt.includes('/cbse-board/'), true);
+  assert.equal(llmsTxt.includes('/chse-board/'), true);
+
+  const robotsTxt = await fs.readFile(path.resolve('out/robots.txt'), 'utf8');
+  assert.equal(robotsTxt.includes('User-agent: Googlebot'), true);
+  assert.equal(robotsTxt.includes('User-agent: Bingbot'), true);
+  assert.equal(robotsTxt.includes('User-agent: OAI-SearchBot'), true);
+  assert.equal(robotsTxt.includes('User-agent: PerplexityBot'), true);
+  assert.equal(robotsTxt.includes('Disallow: /api/'), true);
 });

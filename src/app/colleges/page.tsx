@@ -3,9 +3,13 @@ import type { Metadata } from 'next';
 import { getRankingDirectoryPayload } from '@/lib/data/course-rankings';
 import { getPresetForSlug, STREAM_LIST } from '@/lib/data/stream-taxonomy';
 import { buildCanonical, buildNextMetadata } from '@/lib/seo/meta';
+import { resolveCategorySeoArticle } from '@/lib/seo/category-articles';
+import { buildCategoryQuickFactsRows } from '@/lib/data/quick-facts';
 import { getSeoYear } from '@/lib/seo/year';
 import { buildBreadcrumbSchema, buildFaqSchema, buildSimpleItemListSchema, type FaqItem } from '@/lib/schema/jsonld';
+import { CategorySeoArticle } from '@/components/CategorySeoArticle';
 import { CollegeDirectory } from '@/components/CollegeDirectory';
+import { QuickFactsTable } from '@/components/QuickFactsTable';
 import { JsonLd } from '@/components/JsonLd';
 import { ArrowRightIcon, MapPinIcon } from '@/components/Icons';
 
@@ -74,6 +78,13 @@ export default async function CollegesIndexPage() {
         initialFilters={getPresetForSlug('colleges')}
         initialH1={`Top Colleges in India (${academicSession}) - Starting with Odisha`}
         initialSubtitle={`Filter ${colleges.length} verified government and private colleges by Stream, Degree, Specialization, State, City, and Entrance Exam.`}
+        articleSlot={<CategorySeoArticle article={resolveCategorySeoArticle('all')} />}
+        quickFactsSlot={
+          <QuickFactsTable
+            sessionLabel={academicSession}
+            rows={buildCategoryQuickFactsRows(colleges, courseRankingsMap, { slugOrKey: 'all' })}
+          />
+        }
         breadcrumbs={[
           { name: 'Home', href: '/' },
           { name: 'Colleges', href: '/colleges/' },

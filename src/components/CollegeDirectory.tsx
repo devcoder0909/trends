@@ -51,6 +51,8 @@ export interface CollegeDirectoryProps {
   initialH1?: string;
   initialSubtitle?: string;
   initialExtendedSeoText?: string;
+  articleSlot?: React.ReactNode;
+  quickFactsSlot?: React.ReactNode;
   breadcrumbs?: Array<{ name: string; href: string }>;
   lockCity?: string;
   currentYear: number;
@@ -121,6 +123,8 @@ export function CollegeDirectory({
   initialH1,
   initialSubtitle,
   initialExtendedSeoText,
+  articleSlot,
+  quickFactsSlot,
   breadcrumbs,
   lockCity,
   currentYear,
@@ -151,12 +155,10 @@ export function CollegeDirectory({
   const [modalCollege, setModalCollege] = useState<EnrichedRankingCollege | null>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
-  const [isDraggingChips, setIsDraggingChips] = useState(false);
 
   const popoverWrapperRef = useRef<HTMLDivElement>(null);
   const triggerScrollRef = useRef<HTMLDivElement>(null);
   const userToggledViewRef = useRef(false);
-  const dragStateRef = useRef({ active: false, startX: 0, scrollLeft: 0, moved: false });
 
   // Default to Table View on desktop (>= 768px) and Card View on mobile
   useEffect(() => {
@@ -178,40 +180,6 @@ export function CollegeDirectory({
     window.addEventListener('resize', updateScrollArrows);
     return () => window.removeEventListener('resize', updateScrollArrows);
   }, [filters]);
-
-  // Desktop mouse drag-to-swipe for filter trigger bar (6px threshold preserves click)
-  useEffect(() => {
-    const handlePointerMove = (e: PointerEvent) => {
-      const ds = dragStateRef.current;
-      const el = triggerScrollRef.current;
-      if (!ds.active || !el) return;
-      const dx = e.clientX - ds.startX;
-      if (Math.abs(dx) > 6) {
-        ds.moved = true;
-        setIsDraggingChips(true);
-      }
-      if (ds.moved) {
-        el.scrollLeft = ds.scrollLeft - dx;
-      }
-    };
-    const handlePointerUp = () => {
-      if (dragStateRef.current.active) {
-        dragStateRef.current.active = false;
-        setIsDraggingChips(false);
-        setTimeout(() => {
-          dragStateRef.current.moved = false;
-        }, 0);
-      }
-    };
-    window.addEventListener('pointermove', handlePointerMove);
-    window.addEventListener('pointerup', handlePointerUp);
-    window.addEventListener('pointercancel', handlePointerUp);
-    return () => {
-      window.removeEventListener('pointermove', handlePointerMove);
-      window.removeEventListener('pointerup', handlePointerUp);
-      window.removeEventListener('pointercancel', handlePointerUp);
-    };
-  }, []);
 
   // Hydrate URL query parameters on mount so shared URLs open in the exact state
   useEffect(() => {
@@ -784,10 +752,14 @@ export function CollegeDirectory({
           </h1>
           <CollapsibleSeoIntro
             leadText={shownSubtitle}
-            extendedText={!hasInteracted ? initialExtendedSeoText : null}
-          />
+            extendedText={!hasInteracted && !articleSlot ? initialExtendedSeoText : null}
+          >
+            {!hasInteracted ? articleSlot : null}
+          </CollapsibleSeoIntro>
         </section>
       )}
+
+      {!hasInteracted && quickFactsSlot}
 
       {/* Responsive 2-Row Cascading Filter Bar with Drag/Swipe + Mobile Bottom Sheet */}
       <section aria-label="College Filters" ref={popoverWrapperRef} className="card-editorial relative p-3 sm:p-4">
@@ -814,24 +786,9 @@ export function CollegeDirectory({
 
             <div
               ref={triggerScrollRef}
+              data-hscroll="true"
               onScroll={updateScrollArrows}
-              onPointerDown={(e) => {
-                if (e.pointerType !== 'mouse' || !triggerScrollRef.current) return;
-                dragStateRef.current = {
-                  active: true,
-                  startX: e.clientX,
-                  scrollLeft: triggerScrollRef.current.scrollLeft,
-                  moved: false,
-                };
-              }}
-              onClickCapture={(e) => {
-                if (dragStateRef.current.moved) {
-                  e.preventDefault();
-                  e.stopPropagation();
-                  dragStateRef.current.moved = false;
-                }
-              }}
-              className={`chip-scroll py-0.5 select-none ${isDraggingChips ? 'cursor-grabbing' : 'cursor-grab'}`}
+              className="chip-scroll py-0.5 select-none"
             >
               <button
                 type="button"

@@ -552,9 +552,17 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
 
   const headerRef = useRef<HTMLElement>(null);
   const navMegaRef = useRef<HTMLDivElement>(null);
+  const desktopSearchWrapperRef = useRef<HTMLDivElement>(null);
+  const desktopSearchInputRef = useRef<HTMLInputElement>(null);
   const mobileSearchInputRef = useRef<HTMLInputElement>(null);
   const openTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const searchBlurTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const searchOpenRef = useRef(false);
+
+  useEffect(() => {
+    searchOpenRef.current = searchOpen;
+  }, [searchOpen]);
 
   const activeCategory = useMemo(
     () => MEGA_MENU.find((m) => m.id === activeMenuId) || null,
@@ -594,11 +602,53 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
     return { hubs: matchingHubs, colleges: matchingColleges };
   }, [searchQuery, colleges]);
 
+  const clearHoverTimers = () => {
+    if (openTimerRef.current) {
+      clearTimeout(openTimerRef.current);
+      openTimerRef.current = null;
+    }
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+  };
+
+  const clearSearchBlurTimer = () => {
+    if (searchBlurTimerRef.current) {
+      clearTimeout(searchBlurTimerRef.current);
+      searchBlurTimerRef.current = null;
+    }
+  };
+
+  const isSearchFocused = () =>
+    typeof document !== 'undefined' &&
+    Boolean(desktopSearchInputRef.current) &&
+    document.activeElement === desktopSearchInputRef.current;
+
+  const isSearchPriorityActive = () => searchOpenRef.current || isSearchFocused();
+
+  const openDesktopSearch = () => {
+    clearHoverTimers();
+    clearSearchBlurTimer();
+    searchOpenRef.current = true;
+    setActiveMenuId(null);
+    setSearchOpen(true);
+  };
+
+  const closeDesktopSearch = (shouldBlur = false) => {
+    clearSearchBlurTimer();
+    searchOpenRef.current = false;
+    setSearchOpen(false);
+    if (shouldBlur) {
+      desktopSearchInputRef.current?.blur();
+    }
+  };
+
   // Auto-close open menus and search overlays on route navigation
   useEffect(() => {
     clearHoverTimers();
+    closeDesktopSearch(true);
     setActiveMenuId(null);
-    setSearchOpen(false);
     setMobileSearchOpen(false);
     setMobileMenuOpen(false);
   }, [pathname]);
@@ -607,8 +657,8 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
   useEffect(() => {
     const closeAllMenus = () => {
       clearHoverTimers();
+      closeDesktopSearch(true);
       setActiveMenuId(null);
-      setSearchOpen(false);
     };
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -618,12 +668,18 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
       }
     };
     const onPointerDown = (e: MouseEvent) => {
-      if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
-        closeAllMenus();
+      const target = e.target as Node;
+      if (desktopSearchWrapperRef.current && !desktopSearchWrapperRef.current.contains(target)) {
+        closeDesktopSearch(true);
+      }
+      if (headerRef.current && !headerRef.current.contains(target)) {
+        clearHoverTimers();
+        setActiveMenuId(null);
       }
     };
     const onDocumentMouseLeave = () => {
-      closeAllMenus();
+      clearHoverTimers();
+      setActiveMenuId(null);
     };
     const onWindowBlur = () => {
       closeAllMenus();
@@ -638,6 +694,7 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
       window.removeEventListener('blur', onWindowBlur);
       document.removeEventListener('mouseleave', onDocumentMouseLeave);
       clearHoverTimers();
+      clearSearchBlurTimer();
     };
   }, []);
 
@@ -660,19 +717,13 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
     }
   }, [mobileMenuOpen, mobileSearchOpen]);
 
-  const clearHoverTimers = () => {
-    if (openTimerRef.current) {
-      clearTimeout(openTimerRef.current);
-      openTimerRef.current = null;
-    }
-    if (closeTimerRef.current) {
-      clearTimeout(closeTimerRef.current);
-      closeTimerRef.current = null;
-    }
-  };
-
-  // 100ms hover-intent delay prevents diagonal cursor path from prematurely switching tabs
+  // 100ms hover-intent delay prevents diagonal cursor path from prematurely switching tabs.
+  // Ignored completely while search input is focused or search dropdown is open.
   const handleHoverOpenCategory = (catId: string) => {
+    if (isSearchPriorityActive()) {
+      return;
+    }
+    closeDesktopSearch(true);
     if (closeTimerRef.current) {
       clearTimeout(closeTimerRef.current);
       closeTimerRef.current = null;
@@ -683,6 +734,8 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
     }
     if (activeMenuId === catId) return;
     openTimerRef.current = setTimeout(() => {
+      if (isSearchPriorityActive()) return;
+      closeDesktopSearch(true);
       setActiveMenuId(catId);
       setActiveSectionIdx(0);
     }, 100);
@@ -712,7 +765,7 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
     const firstHref =
       searchResults.hubs[0]?.href ||
       (searchResults.colleges[0] ? `/colleges/${searchResults.colleges[0].slug}/` : '/colleges-odisha/');
-    setSearchOpen(false);
+    closeDesktopSearch(true);
     setMobileSearchOpen(false);
     router.push(firstHref);
   };
@@ -724,20 +777,20 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
   return (
     <>
       {/* Subtle Page Backdrop Scrim when Desktop Mega-Menu is Open */}
-      {activeCategory && (
+      {activeCategory && !searchOpen && (
         <div
           aria-hidden="true"
           onClick={() => {
             clearHoverTimers();
             setActiveMenuId(null);
           }}
-          className="fixed inset-0 z-40 hidden bg-slate-900/25 backdrop-blur-[1px] md:block"
+          className="fixed inset-0 z-30 hidden bg-slate-900/25 backdrop-blur-[1px] md:block"
         />
       )}
 
       <header
         ref={headerRef}
-        className="sticky top-0 z-50 border-b border-[#e2e8f0] bg-white text-[#0f172a]"
+        className="sticky top-0 z-40 border-b border-[#e2e8f0] bg-white text-[#0f172a]"
       >
         {/* Mobile Sticky 56px Bar (< 768px) */}
         <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-2 px-2.5 md:hidden">
@@ -789,7 +842,7 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
         </div>
 
         {/* Desktop & Tablet Top Bar (>= 768px) */}
-        <div className="mx-auto hidden max-w-7xl items-center justify-between gap-4 px-4 py-2.5 sm:px-6 md:flex lg:px-8">
+        <div className="relative z-50 mx-auto hidden max-w-7xl items-center justify-between gap-4 px-4 py-2.5 sm:px-6 md:flex lg:px-8">
           <Link href="/" className="inline-flex shrink-0 items-center gap-2.5 font-semibold text-[#0f172a]">
             <span className="inline-grid h-9 w-9 place-items-center rounded-lg bg-[#ff5522] text-xs font-semibold text-white">
               OC
@@ -798,20 +851,32 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
           </Link>
 
           {/* Desktop Global Search Bar */}
-          <div className="relative max-w-xl flex-1">
+          <div ref={desktopSearchWrapperRef} className="relative z-50 max-w-xl flex-1">
             <form
               onSubmit={handleSearchSubmit}
               className="flex h-10 items-center overflow-hidden rounded-lg border border-[#e2e8f0] bg-white p-1 focus-within:border-[#ff5522]"
             >
               <SearchIcon className="ml-2 h-4 w-4 shrink-0 text-[#94a3b8]" />
               <input
+                ref={desktopSearchInputRef}
                 type="search"
                 value={searchQuery}
-                onFocus={() => setSearchOpen(true)}
-                onBlur={() => setTimeout(() => setSearchOpen(false), 180)}
+                onFocus={openDesktopSearch}
+                onBlur={(e) => {
+                  const nextTarget = e.relatedTarget as Node | null;
+                  if (nextTarget && desktopSearchWrapperRef.current?.contains(nextTarget)) {
+                    return;
+                  }
+                  clearSearchBlurTimer();
+                  searchBlurTimerRef.current = setTimeout(() => {
+                    if (!isSearchFocused()) {
+                      closeDesktopSearch(false);
+                    }
+                  }, 150);
+                }}
                 onChange={(e) => {
                   setSearchQuery(e.target.value);
-                  setSearchOpen(true);
+                  openDesktopSearch();
                 }}
                 aria-label="Search Colleges, Courses, Exams, CBSE, CHSE and Scholarships"
                 placeholder="Search Colleges, Courses, Exams, CBSE, CHSE & Scholarships"
@@ -837,7 +902,7 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
                         key={hub.href}
                         href={hub.href}
                         onMouseDown={(e) => e.preventDefault()}
-                        onClick={() => setSearchOpen(false)}
+                        onClick={() => closeDesktopSearch(true)}
                         className="block rounded-lg px-3 py-2 hover:bg-[#fff3ee]"
                       >
                         <div className="text-xs font-semibold text-[#ff5522]">{hub.title}</div>
@@ -857,7 +922,7 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
                         key={col.slug}
                         href={`/colleges/${col.slug}/`}
                         onMouseDown={(e) => e.preventDefault()}
-                        onClick={() => setSearchOpen(false)}
+                        onClick={() => closeDesktopSearch(true)}
                         className="flex items-center justify-between rounded-lg px-3 py-2 hover:bg-[#f8fafc]"
                       >
                         <div>
@@ -898,12 +963,12 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
           ref={navMegaRef}
           onMouseEnter={handleCancelClose}
           onMouseLeave={handleScheduleClose}
-          className="relative hidden border-t border-[#f1f5f9] bg-slate-50 md:block"
+          className="relative z-40 hidden border-t border-[#f1f5f9] bg-slate-50 md:block"
         >
           <nav aria-label="Primary navigation">
             <div className="mx-auto flex max-w-7xl flex-nowrap items-center justify-between gap-0.5 px-4 sm:px-6 lg:justify-start lg:gap-1 lg:px-8">
               {MEGA_MENU.map((cat) => {
-                const isActive = activeMenuId === cat.id;
+                const isActive = !searchOpen && activeMenuId === cat.id;
                 return (
                   <div
                     key={cat.id}
@@ -914,6 +979,7 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
                       href={cat.href}
                       onClick={() => {
                         clearHoverTimers();
+                        closeDesktopSearch(true);
                         setActiveMenuId(null);
                       }}
                       className={`inline-flex items-center gap-1 whitespace-nowrap border-b-2 px-2.5 py-2.5 text-xs font-medium tracking-wide transition lg:px-3 ${
@@ -932,8 +998,8 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
           </nav>
 
           {/* Desktop & Tablet Mega-Menu Panel (flush top-full inside same container) */}
-          {activeCategory && activeSection && (
-            <div className="absolute left-0 right-0 top-full z-50 border-t border-[#e2e8f0] border-b border-[#e2e8f0] bg-white text-slate-900 shadow-[0_16px_32px_rgba(15,23,42,0.12)]">
+          {!searchOpen && activeCategory && activeSection && (
+            <div className="absolute left-0 right-0 top-full z-40 border-t border-[#e2e8f0] border-b border-[#e2e8f0] bg-white text-slate-900 shadow-[0_16px_32px_rgba(15,23,42,0.12)]">
               <div className="mx-auto grid max-w-7xl grid-cols-12 px-4 sm:px-6 lg:px-8">
                 {/* Left Section Rail — auto-hidden cleanly when category has only 1 section */}
                 {showLeftRail && (

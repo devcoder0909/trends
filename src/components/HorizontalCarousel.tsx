@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useRef } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRightIcon, ChevronLeftIcon, ChevronRightIcon } from './Icons';
 
@@ -39,6 +39,31 @@ export function HorizontalCarousel({
   children,
 }: HorizontalCarouselProps) {
   const trackRef = useRef<HTMLDivElement>(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(true);
+  const [hasOverflow, setHasOverflow] = useState(true);
+
+  const updateScrollState = useCallback(() => {
+    const el = trackRef.current;
+    if (!el) return;
+    const overflows = el.scrollWidth > el.clientWidth + 4;
+    setHasOverflow(overflows);
+    setCanScrollLeft(el.scrollLeft > 4);
+    setCanScrollRight(overflows && el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+  }, []);
+
+  useEffect(() => {
+    const el = trackRef.current;
+    if (!el) return;
+    updateScrollState();
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(updateScrollState) : null;
+    ro?.observe(el);
+    window.addEventListener('resize', updateScrollState);
+    return () => {
+      ro?.disconnect();
+      window.removeEventListener('resize', updateScrollState);
+    };
+  }, [updateScrollState, children]);
 
   const scrollByAmount = (delta: number) => {
     trackRef.current?.scrollBy({ left: delta, behavior: 'smooth' });
@@ -84,32 +109,52 @@ export function HorizontalCarousel({
               <ArrowRightIcon className="h-3.5 w-3.5" />
             </Link>
           )}
-          <div className="hidden items-center gap-1 sm:flex">
-            <button
-              type="button"
-              onClick={() => scrollByAmount(-scrollStep)}
-              aria-label={`Scroll ${ariaLabel} left`}
-              className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-[#e2e8f0] bg-white text-[#475569] transition hover:border-[#ffcab8] hover:text-[#ff5522]"
-            >
-              <ChevronLeftIcon className="h-3.5 w-3.5" />
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollByAmount(scrollStep)}
-              aria-label={`Scroll ${ariaLabel} right`}
-              className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-[#e2e8f0] bg-white text-[#475569] transition hover:border-[#ffcab8] hover:text-[#ff5522]"
-            >
-              <ChevronRightIcon className="h-3.5 w-3.5" />
-            </button>
-          </div>
+          {hasOverflow && (
+            <div className="flex items-center gap-1">
+              <button
+                type="button"
+                onClick={() => scrollByAmount(-scrollStep)}
+                disabled={!canScrollLeft}
+                aria-label={`Scroll ${ariaLabel} left`}
+                className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-[#e2e8f0] bg-white text-[#475569] transition hover:border-[#ffcab8] hover:text-[#ff5522] disabled:cursor-not-allowed disabled:opacity-35"
+              >
+                <ChevronLeftIcon className="h-3.5 w-3.5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollByAmount(scrollStep)}
+                disabled={!canScrollRight}
+                aria-label={`Scroll ${ariaLabel} right`}
+                className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-[#e2e8f0] bg-white text-[#475569] transition hover:border-[#ffcab8] hover:text-[#ff5522] disabled:cursor-not-allowed disabled:opacity-35"
+              >
+                <ChevronRightIcon className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          )}
         </div>
       </div>
 
-      <div
-        ref={trackRef}
-        className="flex flex-nowrap items-stretch gap-3 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-      >
-        {children}
+      <div className="relative">
+        {canScrollLeft && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 left-0 z-10 w-5 bg-gradient-to-r from-[#f8fafc]/90 to-transparent"
+          />
+        )}
+        {canScrollRight && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 right-0 z-10 w-6 bg-gradient-to-l from-[#f8fafc]/90 to-transparent"
+          />
+        )}
+        <div
+          ref={trackRef}
+          data-hscroll="true"
+          onScroll={updateScrollState}
+          className="flex flex-nowrap items-stretch gap-3 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          {children}
+        </div>
       </div>
     </section>
   );

@@ -21,6 +21,7 @@ import { buildBreadcrumbSchema, buildCollegeSchema, buildFaqSchema, type FaqItem
 import { JsonLd } from '@/components/JsonLd';
 import { CollegeShell } from '@/components/CollegeShell';
 import { CollegeCard } from '@/components/CollegeCard';
+import { QuickFactsTable, type QuickFactRow } from '@/components/QuickFactsTable';
 import {
   ArrowRightIcon,
   AwardIcon,
@@ -204,43 +205,104 @@ export default async function CollegeProfilePage({
     : null;
   const portalHint = college.officialWebsite || (officialDomain ? `https://${officialDomain}` : null);
 
+  const nirf2025List = college.rankings
+    .filter((r) => r.framework === 'NIRF' && r.year === 2025)
+    .map((r) => `${r.category} ${r.rank ? `#${r.rank}` : `(${r.rankBand})`}`);
+  const nirfSummaryForTable =
+    nirf2025List.length > 0
+      ? nirf2025List.join(', ')
+      : stats.nirfSummary || (stats.naacGrade ? `Unranked in NIRF 2025 (NAAC ${stats.naacGrade})` : 'Not listed in NIRF 2025');
+
+  const verifiedCourseIntakeList = courseRows
+    .filter((r) => r.intake !== '—')
+    .slice(0, 2)
+    .map((r) => `${r.title}: ${r.intake}`);
+  const quickFactIntake =
+    master?.seatIntakeSnapshot ||
+    stats.seatSummary ||
+    (verifiedCourseIntakeList.length > 0 ? verifiedCourseIntakeList.join('; ') : null) ||
+    'Sanctioned as per statutory AICTE / NMC / SAMS norms';
+
+  const quickFactFees =
+    feeFaqs.slice(0, 2).join('; ') ||
+    stats.feeSummary ||
+    college.fees.feeNotes ||
+    'Published per course on official portal';
+
+  const quickFactMedianPkg =
+    [
+      ps?.median_package_lpa ? `Median ${ps.median_package_lpa}` : null,
+      ps?.average_package_lpa ? `Avg ${ps.average_package_lpa}` : null,
+      ps?.highest_package_lpa ? `Highest ${ps.highest_package_lpa}` : null,
+      ps?.internship_stipend ? `Stipend ${ps.internship_stipend}` : null,
+    ]
+      .filter(Boolean)
+      .join(' · ') ||
+    stats.placementSummary ||
+    'Disclosed per annual institutional placement report';
+
+  const quickFactRows: QuickFactRow[] = [
+    { label: 'Total Fees', value: quickFactFees },
+    { label: 'Seat Intake', value: quickFactIntake },
+    {
+      label: 'Entrance Exams',
+      value: master?.admissionChannel ? `${exams} (${master.admissionChannel})` : exams,
+    },
+    { label: 'NIRF 2025 Rank', value: nirfSummaryForTable },
+    { label: 'Median Package', value: quickFactMedianPkg },
+    {
+      label: 'Official Website',
+      value: officialDomain || 'Institutional Portal Unavailable',
+      href: college.officialWebsite || null,
+      isExternal: Boolean(college.officialWebsite),
+    },
+  ];
+
   const faqs: FaqItem[] = [
     ...(feeFaqs.length > 0
       ? [
           {
-            question: `What is the total fee at ${focusName} for ${academicSession}?`,
-            answer: `${feeFaqs.join('; ')}. Confirm semester charges and hostel fees via ${portalHint ?? 'the official institutional portal'}.`,
+            question: `What is the total course fee at ${focusName} (${academicSession})?`,
+            answer: `${focusName} total program fees include ${feeFaqs.join('; ')}. Candidates should verify hostel charges, OJEE TFW tuition waivers, and semester schedules directly on ${portalHint ?? 'the official institutional portal'}.`,
           },
         ]
       : []),
-    ...(ps?.average_package_lpa || ps?.median_package_lpa
+    ...(ps?.average_package_lpa || ps?.median_package_lpa || ps?.internship_stipend
       ? [
           {
-            question: `What are the average and highest placement packages at ${focusName}?`,
-            answer: `${[ps.average_package_lpa ? `Average: ${ps.average_package_lpa}` : null, ps.median_package_lpa ? `Median: ${ps.median_package_lpa}` : null, ps.highest_package_lpa ? `Highest: ${ps.highest_package_lpa}` : null].filter(Boolean).join('; ')}.`,
+            question: `What is the median and highest placement package at ${focusName}?`,
+            answer: `According to verified placement disclosures, ${focusName} reports ${[
+              ps?.median_package_lpa ? `Median ${ps.median_package_lpa}` : null,
+              ps?.average_package_lpa ? `Average ${ps.average_package_lpa}` : null,
+              ps?.highest_package_lpa ? `Highest ${ps.highest_package_lpa}` : null,
+              ps?.internship_stipend ? `Internship Stipend ${ps.internship_stipend}` : null,
+            ]
+              .filter(Boolean)
+              .join(', ')}.${topRecruiters.length > 0 ? ` Major recruiters include ${topRecruiters.slice(0, 4).join(', ')}.` : ''}`,
           },
         ]
       : []),
     {
-      question: `Which entrance exams does ${focusName} accept for ${academicSession}?`,
+      question: `Which entrance exams and counselling portals are used for ${focusName} admission?`,
       answer: (() => {
         const channel = master?.admissionChannel ?? college.admission.admissionAuthority.value;
         const cleanChannel = channel ? channel.replace(/\s*\([^)]*\)/g, '').trim() : '';
+        const intakeSuffix = master?.seatIntakeSnapshot ? ` Sanctioned intake benchmark: ${master.seatIntakeSnapshot}.` : '';
         if (
           !cleanChannel ||
           exams.toLowerCase().includes(cleanChannel.toLowerCase()) ||
           cleanChannel.toLowerCase() === exams.toLowerCase()
         ) {
-          return `${college.name} admits students via ${exams}.`;
+          return `${college.name} admits students through ${exams}.${intakeSuffix} Official notices are published at ${portalHint ?? 'the institutional portal'}.`;
         }
-        return `${college.name} admits students via ${exams} — counselling via ${cleanChannel}.`;
+        return `${college.name} admits students via ${exams} with seat allotment managed through ${cleanChannel}.${intakeSuffix} Verify cutoffs and dates on ${portalHint ?? 'the official portal'}.`;
       })(),
     },
-    ...(feeFaqs.length === 0 || (!ps?.average_package_lpa && !ps?.median_package_lpa)
+    ...(feeFaqs.length === 0 || (!ps?.average_package_lpa && !ps?.median_package_lpa && !ps?.internship_stipend)
       ? [
           {
-            question: `Where do students apply for ${focusName} courses in Odisha?`,
-            answer: `Verify applications and official admission notices for ${courseRows.slice(0, 4).map((c) => c.title).join(', ')} through ${portalHint ?? 'the official institutional portal'} and Odisha counseling authorities (OJEE / JoSAA / SAMS Odisha).`,
+            question: `Which courses and official portals apply to ${focusName} in Odisha?`,
+            answer: `${focusName} offers ${courseRows.slice(0, 4).map((c) => c.title).join(', ')} in ${college.cityName}, Odisha (${college.ownership}). Verify official seat matrices and fee notifications on ${portalHint ?? 'the institutional website'} alongside Odisha counselling portals (OJEE / JoSAA / SAMS Odisha).`,
           },
         ]
       : []),
@@ -391,7 +453,8 @@ export default async function CollegeProfilePage({
 
       <nav
         aria-label="College page section jump navigation"
-        className="card-editorial sticky top-2 z-20 flex flex-nowrap items-center gap-1.5 overflow-x-auto bg-white/95 px-3 py-2 shadow-xs backdrop-blur-xs"
+        data-hscroll="true"
+        className="chip-scroll card-editorial sticky top-2 z-20 bg-white/95 px-3 py-2 shadow-xs backdrop-blur-xs"
       >
         {jumpSections.map((sec) => (
           <a
@@ -426,6 +489,8 @@ export default async function CollegeProfilePage({
           </div>
         )}
       </section>
+
+      <QuickFactsTable sessionLabel={academicSession} rows={quickFactRows} />
 
       {dedupedHighlights.length > 0 && (
         <section className="card-editorial p-5 sm:p-6">

@@ -238,18 +238,24 @@ export function buildHubSiloProfile(
     page.editorialNote ||
     `${page.label} covers ${stats.collegeCount} verified Odisha institutions (${stats.govtCount} Government/Public and ${stats.pvtCount} Private/Deemed), including ${topNamesPreview}. Review ${stats.academicSession} course fees, ${page.defaultExams.join(', ')} admission channels, NAAC and NIRF status, and official portals below.`;
 
+  const portalDomain = /medical|mbbs|neet|nursing/i.test(page.slug)
+    ? 'mcc.nic.in (15% AIQ) and ojee.nic.in / dmetodisha.in (85% State Quota)'
+    : /sams|\+3|ba-|bcom|bsc|degree|autonomous/i.test(page.slug)
+      ? 'samsodisha.gov.in (SAMS +3 / CPET) and scholarship.odisha.gov.in'
+      : 'ojee.nic.in, josaa.nic.in, and samsodisha.gov.in';
+
   const faqs: FaqItem[] = [
     {
-      question: `Which top institutions lead ${page.label} in ${stats.currentYear}?`,
-      answer: `${topNamesPreview} are among the key verified institutions listed in ${page.label}. Filter below by Government vs Private ownership, city, and entrance exam.`,
+      question: `Which top colleges lead ${page.label} in Odisha (${stats.currentYear})?`,
+      answer: `${topNamesPreview} lead the ${stats.collegeCount} verified institutions listed under ${page.label} (${stats.govtCount} Government/Public and ${stats.pvtCount} Private/Deemed). Compare official NIRF 2025 ranks, NAAC grades, and branch-wise tuition fees across these campuses in the comparison table above.`,
     },
     {
-      question: `Which entrance exams or merit portals apply to ${page.label} in ${stats.currentYear}?`,
-      answer: `Admissions typically accept ${page.defaultExams.join(', ')}. Candidates should confirm round-wise seat matrices, cutoffs, and registration deadlines on official exam portals.`,
+      question: `How are seats allotted for ${page.label} in Odisha (${stats.academicSession})?`,
+      answer: `Admissions across ${page.label} run through ${page.defaultExams.join(', ')} merit lists and centralized counselling on ${portalDomain}. Candidates must track official round-wise seat allotment and document verification notices before locking choices.`,
     },
     {
-      question: `How can Odisha students reduce fees in ${page.label}?`,
-      answer: `Compare verified Government vs Private tuition structures on each college profile, check 5% supernumerary OJEE TFW waivers, and review state/central grants on the OSSP and NSP scholarship portals.`,
+      question: `What tuition fee waivers and scholarships apply to ${page.label}?`,
+      answer: `Government seats keep total fees sharply lower than private deemed institutions, and eligible Odisha students can claim Tuition Fee Waiver (TFW) seats under OJEE alongside e-Medhabruti, Post-Matric, and Central Sector grants on scholarship.odisha.gov.in (OSSP) and scholarships.gov.in (NSP).`,
     },
   ];
 

@@ -4,9 +4,13 @@ import { getRankingDirectoryPayload } from '@/lib/data/course-rankings';
 import { slugifyCityName } from '@/lib/data/course-nav';
 import { getPresetForSlug } from '@/lib/data/stream-taxonomy';
 import { buildCanonical, buildNextMetadata } from '@/lib/seo/meta';
+import { resolveCategorySeoArticle } from '@/lib/seo/category-articles';
+import { buildCategoryQuickFactsRows } from '@/lib/data/quick-facts';
 import { getSeoYear } from '@/lib/seo/year';
 import { buildBreadcrumbSchema, buildFaqSchema, buildSimpleItemListSchema, type FaqItem } from '@/lib/schema/jsonld';
+import { CategorySeoArticle } from '@/components/CategorySeoArticle';
 import { CollegeDirectory } from '@/components/CollegeDirectory';
+import { QuickFactsTable } from '@/components/QuickFactsTable';
 import { JsonLd } from '@/components/JsonLd';
 import { MapPinIcon } from '@/components/Icons';
 
@@ -90,6 +94,13 @@ export default async function OdishaCollegesStateHubPage() {
         initialFilters={getPresetForSlug('colleges-odisha')}
         initialH1={`Top Colleges in Odisha (${academicSession}): Fees, Courses & Admissions`}
         initialSubtitle={`Compare all ${colleges.length} verified colleges across Odisha using cascading Stream, Degree, Branch, City, Ownership, and Exam filters.`}
+        articleSlot={<CategorySeoArticle article={resolveCategorySeoArticle('colleges-odisha')} />}
+        quickFactsSlot={
+          <QuickFactsTable
+            sessionLabel={academicSession}
+            rows={buildCategoryQuickFactsRows(colleges, courseRankingsMap, { slugOrKey: 'colleges-odisha' })}
+          />
+        }
         breadcrumbs={[
           { name: 'Home', href: '/' },
           { name: 'Colleges', href: '/colleges/' },

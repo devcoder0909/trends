@@ -41,7 +41,6 @@ import {
   ScaleIcon,
   ShieldCheckIcon,
   StethoscopeIcon,
-  TrendingUpIcon,
   TrophyIcon,
 } from '@/components/Icons';
 
@@ -100,7 +99,7 @@ export default async function HomePage() {
     rankedSlugsByCourse: rankedSlugsMap,
   });
 
-  const { currentYear, academicSession, lastUpdatedDisplay } = getSeoYear();
+  const { currentYear, academicSession, lastUpdatedDisplay, lastUpdatedIso } = getSeoYear();
   const featuredColleges = colleges.filter((c) => c.isFlagship).slice(0, 12);
   const streamHubs = HUB_DEFINITIONS.filter((h) => h.kind === 'stream' || h.kind === 'institution' || h.kind === 'ownership');
   const cityHubs = unifiedPages.filter((p) => p.kind === 'city-hub' || p.hubDefinition?.kind === 'city');
@@ -136,8 +135,8 @@ export default async function HomePage() {
       <JsonLd schemas={[buildWebsiteSchema(SITE_URL, SITE_NAME)]} />
 
       {/* Hero Section */}
-      <section className="card-editorial p-4 text-[#0f172a] sm:p-6">
-        <div className="grid grid-cols-1 items-center gap-5 lg:grid-cols-12">
+      <section className="rounded-2xl border border-slate-200/80 bg-gradient-to-br from-white via-orange-50/40 to-slate-50 p-4 text-[#0f172a] shadow-[0_2px_10px_rgba(15,23,42,0.04)] sm:p-6">
+        <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-8">
             <div className="chip-scroll mb-3 text-xs font-semibold">
               <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#f0fdf4] px-2.5 py-0.5 text-[#15803d]">
@@ -152,109 +151,141 @@ export default async function HomePage() {
                   Session <span className="num-mono">{academicSession}</span>
                 </span>
               </span>
-              <span className="inline-flex shrink-0 items-center rounded-full bg-[#f1f5f9] px-2.5 py-0.5 text-[#475569]">
-                Updated <span className="num-mono ml-1">{lastUpdatedDisplay}</span>
+              <span className="inline-flex shrink-0 items-center rounded-full border border-slate-200/80 bg-white/80 px-2.5 py-0.5 text-[#475569]">
+                Updated{' '}
+                <time dateTime={lastUpdatedIso} className="num-mono ml-1 text-[#0f172a]">
+                  {lastUpdatedDisplay}
+                </time>
               </span>
             </div>
 
             <h1 className="text-2xl font-semibold tracking-[-0.6px] text-[#0f172a] sm:text-[32px] sm:leading-[1.15]">
-              Odisha College Directory: Compare Fees, Cutoffs &amp; Exams (<span className="num-mono">{academicSession}</span>)
+              Top Colleges in Odisha <span className="num-mono">{academicSession}</span>: Fees, Cutoffs, Admissions &amp; Rankings
             </h1>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#475569]">
               Compare Odisha&apos;s verified engineering, medical, diploma, law, pharmacy, MBA, MCA, BCA, and autonomous colleges across
               JoSAA, OJEE, NEET-UG, CLAT, and SAMS Odisha portals.
             </p>
 
-            <div className="mt-4 flex flex-wrap items-center gap-2">
-              <Link
-                href="/colleges-bhubaneswar/"
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#ff5522] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#e04416]"
-              >
-                <AwardIcon className="h-3.5 w-3.5" />
-                <span>Bhubaneswar Rankings (12 Courses)</span>
-              </Link>
-              {' '}
+            <div className="mt-4 flex flex-col gap-2.5 md:flex-row md:flex-wrap md:items-center md:gap-2">
               <Link
                 href="/colleges-odisha/"
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:text-[#ff5522]"
+                className="inline-flex w-full shrink-0 items-center justify-center gap-1.5 rounded-lg bg-[#ff5522] px-4 py-2.5 text-xs font-semibold text-white shadow-xs transition hover:bg-[#e04416] md:w-auto md:py-2"
               >
-                <BuildingIcon className="h-3.5 w-3.5 text-[#64748b]" />
-                <span>Browse All {colleges.length} Odisha Colleges</span>
+                <span>{`Explore All ${colleges.length} Odisha Colleges →`}</span>
               </Link>
-              {' '}
-              <Link
-                href="/top-10-colleges-in-odisha/"
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:text-[#ff5522]"
-              >
-                <TrophyIcon className="h-3.5 w-3.5 text-[#ff5522]" />
-                <span>Top 10 Colleges {currentYear}</span>
-              </Link>
-              {' '}
-              <Link
-                href="/top-diploma-colleges-in-odisha/"
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:text-[#ff5522]"
-              >
-                <CpuIcon className="h-3.5 w-3.5 text-[#64748b]" />
-                <span>Diploma &amp; Polytechnic</span>
-              </Link>
-              {' '}
-              <Link
-                href="/compare/"
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:text-[#ff5522]"
-              >
-                <ScaleIcon className="h-3.5 w-3.5 text-[#64748b]" />
-                <span>Compare Colleges</span>
-              </Link>
-              {' '}
-              <Link
-                href="/boards/"
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:text-[#ff5522]"
-              >
-                <BookOpenIcon className="h-3.5 w-3.5 text-[#64748b]" />
-                <span>CBSE &amp; CHSE Boards</span>
-              </Link>
+
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:contents">
+                <Link
+                  href="/colleges-bhubaneswar/"
+                  className="inline-flex min-h-[38px] shrink-0 items-center justify-center gap-1.5 rounded-lg border border-slate-200/80 bg-white/90 px-3 py-1.5 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-orange-50/50 hover:text-orange-600 md:min-h-0"
+                >
+                  <AwardIcon className="h-3.5 w-3.5 shrink-0 text-[#ff5522]" />
+                  <span className="truncate">Bhubaneswar Rankings</span>
+                </Link>
+                <Link
+                  href="/top-10-colleges-in-odisha/"
+                  className="inline-flex min-h-[38px] shrink-0 items-center justify-center gap-1.5 rounded-lg border border-slate-200/80 bg-white/90 px-3 py-1.5 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-orange-50/50 hover:text-orange-600 md:min-h-0"
+                >
+                  <TrophyIcon className="h-3.5 w-3.5 shrink-0 text-[#ff5522]" />
+                  <span className="truncate">{`Top 10 Colleges ${currentYear}`}</span>
+                </Link>
+                <Link
+                  href="/top-diploma-colleges-in-odisha/"
+                  className="inline-flex min-h-[38px] shrink-0 items-center justify-center gap-1.5 rounded-lg border border-slate-200/80 bg-white/90 px-3 py-1.5 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-orange-50/50 hover:text-orange-600 md:min-h-0"
+                >
+                  <CpuIcon className="h-3.5 w-3.5 shrink-0 text-[#64748b]" />
+                  <span className="truncate">Diploma &amp; Polytechnic</span>
+                </Link>
+                <Link
+                  href="/compare/"
+                  className="inline-flex min-h-[38px] shrink-0 items-center justify-center gap-1.5 rounded-lg border border-slate-200/80 bg-white/90 px-3 py-1.5 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-orange-50/50 hover:text-orange-600 md:min-h-0"
+                >
+                  <ScaleIcon className="h-3.5 w-3.5 shrink-0 text-[#64748b]" />
+                  <span className="truncate">Compare Colleges</span>
+                </Link>
+                <Link
+                  href="/boards/"
+                  className="col-span-2 inline-flex min-h-[38px] shrink-0 items-center justify-center gap-1.5 rounded-lg border border-slate-200/80 bg-white/90 px-3 py-1.5 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-orange-50/50 hover:text-orange-600 sm:col-span-1 md:min-h-0"
+                >
+                  <BookOpenIcon className="h-3.5 w-3.5 shrink-0 text-[#64748b]" />
+                  <span className="truncate">CBSE &amp; CHSE Boards</span>
+                </Link>
+              </div>
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#e2e8f0] bg-[#f8fafc] p-4 sm:p-5 lg:col-span-4">
-            <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.3px] text-[#64748b]">
+          <div className="rounded-xl border border-slate-200/80 bg-white/90 p-4 shadow-[0_1px_4px_rgba(15,23,42,0.03)] sm:p-5 lg:col-span-4">
+            <div className="flex items-center justify-between border-b border-slate-100 pb-2.5 text-[11px] font-semibold uppercase tracking-[0.3px] text-[#64748b]">
               <span>Live Verified Index</span>
-              <span className="num-mono text-[#0f172a]">{academicSession}</span>
+              <span className="num-mono rounded-full bg-orange-50 px-2 py-0.5 text-[#ff5522]">{academicSession}</span>
             </div>
-            <div className="mt-3 space-y-2.5 divide-y divide-[#e2e8f0]">
-              <div className="flex items-center justify-between pb-2.5">
-                <span className="inline-flex items-center gap-2 text-xs font-medium text-[#475569]">
-                  <LandmarkIcon className="h-3.5 w-3.5 text-[#15803d]" />
-                  <span>Govt &amp; State Leaders</span>
+
+            <div className="mt-2 grid grid-cols-1 gap-1 sm:grid-cols-2 lg:grid-cols-1">
+              <div className="group flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 transition hover:bg-orange-50/60 hover:text-orange-600">
+                <span className="inline-flex min-w-0 items-center gap-2 text-xs font-medium text-[#475569] group-hover:text-orange-600">
+                  <CompassIcon className="h-3.5 w-3.5 shrink-0 text-[#ff5522]" />
+                  <span className="truncate">Counselling Portals</span>
                 </span>
-                <span className="num-mono text-xs font-semibold text-[#15803d] sm:text-sm">NIRF &amp; Govt Ranked</span>
+                <span className="flex shrink-0 items-center gap-1 text-xs font-semibold text-[#0f172a]">
+                  <Link href="/ojee-counselling-odisha/" className="text-[#ff5522] hover:text-orange-600 hover:underline">
+                    OJEE
+                  </Link>
+                  <span className="text-slate-300">·</span>
+                  <Link href="/sams-odisha-plus-3-admission/" className="text-[#ff5522] hover:text-orange-600 hover:underline">
+                    SAMS +3
+                  </Link>
+                  <span className="text-slate-300">·</span>
+                  <Link href="/odisha-btech-cutoff-jee-main/" className="text-[#ff5522] hover:text-orange-600 hover:underline">
+                    JoSAA
+                  </Link>
+                </span>
               </div>
-              <div className="flex items-center justify-between pb-2.5">
-                <span className="inline-flex items-center gap-2 text-xs font-medium text-[#475569]">
-                  <TrendingUpIcon className="h-3.5 w-3.5 text-[#ff5522]" />
-                  <span>Highest ROI Benchmarked</span>
+
+              <Link
+                href="/top-10-colleges-in-odisha/"
+                className="group flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 transition hover:bg-orange-50/60 hover:text-orange-600"
+              >
+                <span className="inline-flex min-w-0 items-center gap-2 text-xs font-medium text-[#475569] group-hover:text-orange-600">
+                  <LandmarkIcon className="h-3.5 w-3.5 shrink-0 text-[#15803d]" />
+                  <span className="truncate">NIRF 2025 Ranked Colleges</span>
                 </span>
-                <span className="num-mono text-xs font-semibold text-[#0f172a] sm:text-sm">OUTR 215%+ ROI</span>
-              </div>
-              <div className="flex items-center justify-between pb-2.5">
-                <span className="inline-flex items-center gap-2 text-xs font-medium text-[#475569]">
-                  <LayersIcon className="h-3.5 w-3.5 text-[#0369a1]" />
-                  <span>Bhubaneswar Course Feeds</span>
-                </span>
-                <span className="num-mono text-xs font-semibold text-[#0f172a] sm:text-sm">12 Streams</span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-2 text-xs font-medium text-[#475569]">
-                  <AwardIcon className="h-3.5 w-3.5 text-[#ff5522]" />
-                  <span>Scholarships &amp; Waivers</span>
-                </span>
-                <Link
-                  href="/ossp-odisha-scholarship-portal/"
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#ff5522] hover:underline"
-                >
-                  <span>OSSP + NSP</span>
+                <span className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-[#15803d] group-hover:text-orange-600">
+                  <span>Top List</span>
                   <ArrowRightIcon className="h-3 w-3" />
-                </Link>
+                </span>
+              </Link>
+
+              <div className="group flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 transition hover:bg-orange-50/60 hover:text-orange-600">
+                <span className="inline-flex min-w-0 items-center gap-2 text-xs font-medium text-[#475569] group-hover:text-orange-600">
+                  <BookOpenIcon className="h-3.5 w-3.5 shrink-0 text-[#0369a1]" />
+                  <span className="truncate">Board Hubs</span>
+                </span>
+                <span className="flex shrink-0 items-center gap-1 text-xs font-semibold">
+                  <Link href="/cbse-board/" className="text-[#ff5522] hover:text-orange-600 hover:underline">
+                    CBSE
+                  </Link>
+                  <span className="text-slate-300">&amp;</span>
+                  <Link href="/chse-board/" className="text-[#ff5522] hover:text-orange-600 hover:underline">
+                    CHSE
+                  </Link>
+                </span>
+              </div>
+
+              <div className="group flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 transition hover:bg-orange-50/60 hover:text-orange-600">
+                <span className="inline-flex min-w-0 items-center gap-2 text-xs font-medium text-[#475569] group-hover:text-orange-600">
+                  <AwardIcon className="h-3.5 w-3.5 shrink-0 text-[#ff5522]" />
+                  <span className="truncate">Scholarships</span>
+                </span>
+                <span className="flex shrink-0 items-center gap-1 text-xs font-semibold">
+                  <Link href="/ossp-odisha-scholarship-portal/" className="text-[#ff5522] hover:text-orange-600 hover:underline">
+                    OSSP
+                  </Link>
+                  <span className="text-slate-300">+</span>
+                  <Link href="/national-scholarship-portal/" className="text-[#ff5522] hover:text-orange-600 hover:underline">
+                    NSP
+                  </Link>
+                </span>
               </div>
             </div>
           </div>
@@ -359,7 +390,10 @@ export default async function HomePage() {
             <h2 className="text-sm font-semibold text-[#0f172a] sm:text-base">Major Education Hubs in Odisha</h2>
           </div>
 
-          <div className="flex flex-nowrap gap-2.5 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:grid lg:grid-cols-7 lg:overflow-visible">
+          <div
+            data-hscroll="true"
+            className="flex flex-nowrap gap-2.5 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:grid lg:grid-cols-7 lg:overflow-visible"
+          >
             {cityHubs.map((hub) => (
               <div key={hub.slug} className="flex min-w-[125px] shrink-0 lg:min-w-0">
                 <Link

@@ -1,0 +1,42 @@
+# Odisha College Directory (https://trendingrightnow.online)
+
+> Verified, source-attributed directory of 79 published government, autonomous, national-importance, deemed, and private colleges in Odisha (2026-27 academic session), built directly from AISHE, UGC, NIRF 2025, AICTE, NMC, OJEE, SAMS Odisha, and official institutional portals. Zero fabricated placement or fee numbers.
+
+## Core Odisha College & Stream Hubs
+- [All Colleges in Odisha](https://trendingrightnow.online/colleges-odisha/): Filter all 79 verified Government and Private/Deemed institutions across Odisha.
+- [Colleges in Bhubaneswar](https://trendingrightnow.online/colleges-bhubaneswar/): Course-wise ranking directory for Bhubaneswar (B.Tech, M.Tech, Polytechnic, BCA, MCA, MBA, BBA, MHA, B.Sc, M.Sc).
+- [Engineering Colleges in Odisha](https://trendingrightnow.online/engineering-colleges-odisha/): 37 engineering institutions including NIT Rourkela (#13 NIRF Engg), IIT Bhubaneswar (#39), SOA ITER (#22), KIIT (#36), IIIT Bhubaneswar, OUTR, and VSSUT.
+- [B.Tech Colleges in Odisha](https://trendingrightnow.online/btech-colleges-odisha/): Fee structure, JoSAA/OJEE cutoffs, and placement ROI benchmarks.
+- [Medical & MBBS Colleges in Odisha](https://trendingrightnow.online/medical-colleges-odisha/): AIIMS Bhubaneswar (#14 NIRF Medical), SCB Cuttack, MKCG Berhampur, VIMSAR Burla, IMS & SUM (#15), and KIMS (#24).
+- [MBA & Management Colleges in Odisha](https://trendingrightnow.online/mba-colleges-odisha/): IIM Sambalpur (#34 NIRF Mgmt), XIM University (#45), IMI Bhubaneswar, KIIT, SOA, and Utkal University.
+- [MCA Colleges in Odisha](https://trendingrightnow.online/mca-colleges-odisha/): NIT Rourkela, OUTR Bhubaneswar (OJEE MCA Cutoff #1), Utkal University, KIIT, and Silicon University.
+- [BCA Colleges in Odisha](https://trendingrightnow.online/bca-colleges-odisha/): Rajdhani College, Utkal University, KIIT, SOA, Silicon University, and C.V. Raman Global.
+- [Diploma & Polytechnic Colleges in Odisha](https://trendingrightnow.online/top-diploma-colleges-in-odisha/): Government Polytechnic Bhubaneswar (₹17.70K total fee) and private SCTE&VT campuses.
+- [B.Sc (+3 Science) Colleges in Odisha](https://trendingrightnow.online/bsc-colleges-odisha/): NISER, IISER Berhampur, Ravenshaw, BJB Autonomous, RDWU, and OUAT.
+- [Autonomous Colleges in Odisha](https://trendingrightnow.online/autonomous-colleges-odisha/): Govt & technical autonomous institutions across Odisha.
+- [Universities in Odisha](https://trendingrightnow.online/universities-odisha/): State public, central, deemed, and private universities.
+
+## Official Counselling & Exam Guides (2026-27)
+- [OJEE Counselling Odisha](https://trendingrightnow.online/ojee-counselling-odisha/): Reservation rules, OJEE seat allotment, and participating B.Tech/MBA/MCA/B.Pharm institutions.
+- [SAMS Odisha +3 Admission](https://trendingrightnow.online/sams-odisha-plus-3-admission/): BA, B.Sc, B.Com, BBA, BCA, and CPET PG admissions via samsodisha.gov.in.
+- [Odisha NEET-UG Counselling](https://trendingrightnow.online/odisha-neet-ug-counselling/): 85% State Quota DMET/OJEE MBBS rules and 15% MCC AIQ split.
+- [Odisha B.Tech Cutoff (JEE Main)](https://trendingrightnow.online/odisha-btech-cutoff-jee-main/): JoSAA and OJEE opening/closing rank trends.
+- [OSSP Odisha Scholarship Portal](https://trendingrightnow.online/ossp-odisha-scholarship-portal/): e-Medhabruti, Post-Matric, Nirman Shramik Kalyan Yojana, Krishi Vidya Nidhi, Green Passage & NPCI DBT guide.
+- [National Scholarship Portal (NSP)](https://trendingrightnow.online/national-scholarship-portal/): 14-digit OTR, FaceAuth KYC, PFMS status, Central Sector Scheme, and AICTE Pragati/Saksham.
+
+## School Board Hubs
+- [School Boards Hub](https://trendingrightnow.online/boards/): Consolidated CBSE, CHSE +2, and BSE HSC Odisha board guides and percentage calculators.
+- [CBSE Board Hub](https://trendingrightnow.online/cbse-board/): Class 10 & 12 syllabus, Sample Question Papers (SQP), date sheets, and Best-of-5 calculator.
+- [CHSE Odisha Board Hub](https://trendingrightnow.online/chse-board/): CHSE +2 Science/Commerce/Arts syllabus, question papers, and 600-mark calculator.
+
+## Head-to-Head College Comparisons
+- [Compare Odisha Colleges Hub](https://trendingrightnow.online/compare/)
+- [KIIT vs SOA University](https://trendingrightnow.online/compare/kiit-vs-soa-university/)
+- [NIT Rourkela vs IIT Bhubaneswar](https://trendingrightnow.online/compare/nit-rourkela-vs-iit-bhubaneswar/)
+- [OUTR Bhubaneswar vs VSSUT Burla](https://trendingrightnow.online/compare/outr-vs-vssut/)
+- [XIMB vs IIM Sambalpur](https://trendingrightnow.online/compare/ximb-vs-iim-sambalpur/)
+- [KIMS vs IMS & SUM Hospital](https://trendingrightnow.online/compare/kims-vs-ims-sum-hospital/)
+
+## Verification Policy & Discovery
+- [Editorial Policy & Data Sources](https://trendingrightnow.online/editorial-policy-and-data-sources/)
+- [XML Sitemap Index](https://trendingrightnow.online/sitemap.xml)

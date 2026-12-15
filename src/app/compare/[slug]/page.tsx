@@ -155,14 +155,61 @@ export default async function CollegeComparisonPage({
 
   const faqs: FaqItem[] = [
     {
-      question: `How do ${nameA} and ${nameB} differ in ownership and rankings in ${currentYear}?`,
-      answer: `${nameA} is a ${colA.ownership} ${colA.institutionType} in ${colA.cityName}${statsA.nirfSummary ? ` (${statsA.nirfSummary})` : ''}, whereas ${nameB} is a ${colB.ownership} ${colB.institutionType} in ${colB.cityName}${statsB.nirfSummary ? ` (${statsB.nirfSummary})` : ''}.`,
+      question: `Which college has lower total fees and better ROI: ${nameA} or ${nameB}?`,
+      answer: `${nameA} (${colA.ownership}) lists fees of ${statsA.feeSummary || colA.fees.feeNotes || 'disclosed per course schedule'}${statsA.placementSummary ? ` with ${statsA.placementSummary}` : ''}, compared to ${nameB} (${colB.ownership}) at ${statsB.feeSummary || colB.fees.feeNotes || 'disclosed per course schedule'}${statsB.placementSummary ? ` and ${statsB.placementSummary}` : ''}. Verify official fee breakdowns on ${colA.officialWebsite || 'official portals'}.`,
+    },
+    {
+      question: `How do ${nameA} and ${nameB} compare on NIRF 2025 rank and NAAC accreditation?`,
+      answer: `${nameA} holds ${[statsA.nirfSummary, statsA.naacGrade ? `NAAC ${statsA.naacGrade}` : null].filter(Boolean).join(', ') || `${colA.institutionType} recognition`} in ${colA.cityName}, whereas ${nameB} holds ${[statsB.nirfSummary, statsB.naacGrade ? `NAAC ${statsB.naacGrade}` : null].filter(Boolean).join(', ') || `${colB.institutionType} recognition`} in ${colB.cityName}.`,
     },
     {
       question: `Which entrance exams are accepted by ${nameA} and ${nameB} for ${academicSession}?`,
-      answer: `${nameA} considers ${(colA.admission.acceptedExams.value || []).join(', ') || 'official entrance norms'}, while ${nameB} considers ${(colB.admission.acceptedExams.value || []).join(', ') || 'official entrance norms'}.`,
+      answer: `${nameA} admits students via ${(colA.admission.acceptedExams.value || []).join(', ') || 'official entrance norms'}, while ${nameB} accepts ${(colB.admission.acceptedExams.value || []).join(', ') || 'official entrance norms'}. Confirm round-wise counselling cutoffs on ${colA.admission.admissionAuthority.value || 'official state/central portals'}.`,
     },
   ];
+
+  const coreRows: Array<{ label: string; a: string; b: string }> = [
+    {
+      label: 'Total Fees',
+      a: statsA.feeSummary || colA.fees.feeNotes || 'Refer to official fee schedule',
+      b: statsB.feeSummary || colB.fees.feeNotes || 'Refer to official fee schedule',
+    },
+    {
+      label: 'NIRF 2025 Rank & NAAC',
+      a: [statsA.nirfSummary, statsA.naacGrade ? `NAAC ${statsA.naacGrade}` : null, colA.ownership].filter(Boolean).join(' · ') || colA.ownership,
+      b: [statsB.nirfSummary, statsB.naacGrade ? `NAAC ${statsB.naacGrade}` : null, colB.ownership].filter(Boolean).join(' · ') || colB.ownership,
+    },
+    {
+      label: 'Placements & Median / Avg Package',
+      a: statsA.placementSummary || colA.placements.reportingNote || 'Published per placement cycle',
+      b: statsB.placementSummary || colB.placements.reportingNote || 'Published per placement cycle',
+    },
+    {
+      label: 'Entrance Exam & Admission Authority',
+      a: renderAxisValue('entrance exam', colA, statsA),
+      b: renderAxisValue('entrance exam', colB, statsB),
+    },
+    {
+      label: 'Campus, Location & Facilities',
+      a: `${colA.cityName}, Odisha${colA.establishedYear ? ` (Est. ${colA.establishedYear})` : ''}${colA.facilities.value?.length ? ` · ${colA.facilities.value.slice(0, 4).join(', ')}` : ''}`,
+      b: `${colB.cityName}, Odisha${colB.establishedYear ? ` (Est. ${colB.establishedYear})` : ''}${colB.facilities.value?.length ? ` · ${colB.facilities.value.slice(0, 4).join(', ')}` : ''}`,
+    },
+  ];
+
+  const extraAxes = cmp.comparisonAxes.filter((axis) => {
+    const lower = axis.toLowerCase();
+    return (
+      !lower.includes('verdict') &&
+      !lower.includes('fee') &&
+      !lower.includes('nirf') &&
+      !lower.includes('placement') &&
+      !lower.includes('entrance') &&
+      !lower.includes('exam') &&
+      !lower.includes('campus')
+    );
+  });
+
+  const verdictSummary = `Choose ${nameA} (${colA.ownership}, ${colA.cityName}) if you prioritise ${[statsA.nirfSummary, statsA.naacGrade ? `NAAC ${statsA.naacGrade}` : null, colA.highlights[0]].filter(Boolean).slice(0, 2).join(' and ')} via ${(colA.admission.acceptedExams.value || []).slice(0, 2).join('/') || 'merit counselling'}${statsA.feeSummary ? ` (${statsA.feeSummary})` : ''}. Prefer ${nameB} (${colB.ownership}, ${colB.cityName}) if you seek ${[statsB.nirfSummary, statsB.naacGrade ? `NAAC ${statsB.naacGrade}` : null, colB.highlights[0]].filter(Boolean).slice(0, 2).join(' and ')} via ${(colB.admission.acceptedExams.value || []).slice(0, 2).join('/') || 'merit counselling'}${statsB.feeSummary ? ` (${statsB.feeSummary})` : ''}.`;
 
   const schemas = [
     buildBreadcrumbSchema(breadcrumbs),
@@ -250,6 +297,13 @@ export default async function CollegeComparisonPage({
         })}
       </section>
 
+      <section aria-label="Comparison verdict summary" className="card-editorial border-[#ffcab8] bg-[#fff9f7] p-5 sm:p-6">
+        <h2 className="text-base font-semibold tracking-[-0.1px] text-[#0f172a] sm:text-lg">
+          Verdict Summary: {nameA} vs {nameB} ({academicSession})
+        </h2>
+        <p className="mt-2 text-sm leading-relaxed text-[#475569]">{verdictSummary}</p>
+      </section>
+
       <section aria-label="Comparison matrix" className="table-shell">
         <table className="data-table">
           <thead>
@@ -260,23 +314,21 @@ export default async function CollegeComparisonPage({
             </tr>
           </thead>
           <tbody>
+            {coreRows.map((row) => (
+              <tr key={row.label}>
+                <th scope="row" className="p-4 text-left font-semibold text-[#0f172a]">{row.label}</th>
+                <td className="p-4 text-[#475569]">{row.a}</td>
+                <td className="p-4 text-[#475569]">{row.b}</td>
+              </tr>
+            ))}
             <tr>
-              <td className="p-4 font-semibold text-[#0f172a]">Institution Type &amp; City</td>
-              <td className="p-4 text-[#475569]">
-                {colA.institutionType} · {colA.cityName} {colA.establishedYear ? `(Est. ${colA.establishedYear})` : ''}
-              </td>
-              <td className="p-4 text-[#475569]">
-                {colB.institutionType} · {colB.cityName} {colB.establishedYear ? `(Est. ${colB.establishedYear})` : ''}
-              </td>
-            </tr>
-            <tr>
-              <td className="p-4 font-semibold text-[#0f172a]">Courses Offered</td>
+              <th scope="row" className="p-4 text-left font-semibold text-[#0f172a]">Courses Offered</th>
               <td className="p-4 text-[#475569]">{colA.courses.map((c) => c.degree).join(', ')}</td>
               <td className="p-4 text-[#475569]">{colB.courses.map((c) => c.degree).join(', ')}</td>
             </tr>
-            {cmp.comparisonAxes.map((axis) => (
+            {extraAxes.map((axis) => (
               <tr key={axis}>
-                <td className="p-4 font-semibold text-[#0f172a]">{axis}</td>
+                <th scope="row" className="p-4 text-left font-semibold text-[#0f172a]">{axis}</th>
                 <td className="p-4 text-[#475569]">{renderAxisValue(axis, colA, statsA)}</td>
                 <td className="p-4 text-[#475569]">{renderAxisValue(axis, colB, statsB)}</td>
               </tr>

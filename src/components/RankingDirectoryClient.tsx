@@ -586,7 +586,7 @@ export function RankingDirectoryClient({
           </div>
         </div>
 
-        <div className="overflow-x-auto">
+        <div data-hscroll="true" className="overflow-x-auto">
           <table className="data-table">
             <thead>
               <tr>
