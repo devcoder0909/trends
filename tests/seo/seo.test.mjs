@@ -143,4 +143,39 @@ test('sitemap.xml excludes draft/404 pages and covers all 68 researched keyword 
   for (const tr of expansion.trustPages) {
     assert.ok(locs.has(tr.fullSlug), `Trust URL "${tr.fullSlug}" missing from sitemap.xml`);
   }
+
+  // Zero-orphan check: every non-root URL in sitemap.xml must have >= 1 <main> inlink across out/
+  const inLinks = new Map(Array.from(locs).map((u) => [u, 0]));
+  for (const u of locs) {
+    const filePath = u === '/' ? path.join(outDir, 'index.html') : path.join(outDir, u.slice(1), 'index.html');
+    const html = await fs.readFile(filePath, 'utf8');
+    const mainHtml = html.match(/<main[^>]*>([\s\S]*?)<\/main>/i)?.[1] || '';
+    const bodyLinks = new Set(Array.from(mainHtml.matchAll(/href="(\/[^"#?]*)/g)).map((m) => m[1]));
+    for (const link of bodyLinks) {
+      if (inLinks.has(link) && link !== u) {
+        inLinks.set(link, inLinks.get(link) + 1);
+      }
+    }
+  }
+  for (const [u, count] of inLinks) {
+    if (u === '/') continue;
+    assert.ok(count >= 1, `Orphan page detected (0 <main> inlinks): ${u}`);
+  }
+
+  // Hierarchical silo breadcrumbs (>=3 levels) + Article keywords check on spoke hubs
+  for (const spokePath of [
+    '/btech-colleges-bhubaneswar/',
+    '/mba-colleges-bhubaneswar/',
+    '/dental-colleges-in-odisha/',
+    '/top-10-engineering-colleges-in-odisha/',
+  ]) {
+    const html = await fs.readFile(path.join(outDir, spokePath.slice(1), 'index.html'), 'utf8');
+    const ldBlocks = Array.from(html.matchAll(/<script\s+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)).map((m) =>
+      JSON.parse(m[1]),
+    );
+    const breadcrumb = ldBlocks.find((b) => b['@type'] === 'BreadcrumbList');
+    const article = ldBlocks.find((b) => b['@type'] === 'Article');
+    assert.ok(breadcrumb && breadcrumb.itemListElement.length >= 3, `${spokePath}: expected >=3 silo breadcrumb items`);
+    assert.ok(article && typeof article.keywords === 'string' && article.keywords.length > 10, `${spokePath}: expected Article keywords`);
+  }
 });

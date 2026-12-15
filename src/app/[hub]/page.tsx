@@ -17,8 +17,8 @@ import {
   buildBreadcrumbSchema,
   buildDirectoryItemListSchema,
   buildFaqSchema,
-  type FaqItem,
 } from '@/lib/schema/jsonld';
+import { buildHubSiloProfile } from '@/lib/seo/silos';
 import { JsonLd } from '@/components/JsonLd';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { DirectoryClient } from '@/components/DirectoryClient';
@@ -186,50 +186,42 @@ export default async function HubDirectoryPage({
   const { currentYear, academicSession, lastUpdatedDisplay, lastUpdatedIso } = getSeoYear();
   const canonical = buildCanonical(`/${page.slug}/`);
 
-  const breadcrumbs = [
-    { name: 'Home', url: buildCanonical('/') },
-    { name: page.label, url: canonical },
-  ];
+  const silo = buildHubSiloProfile(page, {
+    collegeCount: orderedCompact.length,
+    govtCount,
+    pvtCount,
+    topCollegeNames: orderedCompact.slice(0, 5).map((c) => c.shortName),
+    currentYear,
+    academicSession,
+  });
 
+  const breadcrumbs = silo.breadcrumbs;
   const hasRankedOrder = page.rankedRefs.length > 0;
-
-  const faqs: FaqItem[] = [
-    {
-      question: `How many verified institutions are covered on this ${page.label} page (${academicSession})?`,
-      answer: `This ${page.label} directory lists ${orderedCompact.length} verified institutions in Odisha (${govtCount} Government/Public and ${pvtCount} Private/Deemed), ordered by curated relevance and official credentials.`,
-    },
-    {
-      question: `Which entrance exams or counseling portals apply to ${page.label} in ${currentYear}?`,
-      answer: `Admissions across these institutions commonly involve ${page.defaultExams.join(', ')}. Candidates should confirm live round dates and seat matrices on official exam and counseling portals.`,
-    },
-  ];
+  const faqs = silo.faqs;
 
   const schemas: Record<string, unknown>[] = [
     buildBreadcrumbSchema(breadcrumbs),
     buildDirectoryItemListSchema(page.h1, canonical, orderedRecords, SITE_URL),
     buildFaqSchema(faqs),
+    buildArticleSchema({
+      headline: page.h1,
+      description: page.description,
+      canonicalUrl: canonical,
+      dateModified: lastUpdatedIso,
+      publisherName: SITE_NAME,
+      siteUrl: SITE_URL,
+      keywords: silo.topicKeywords,
+      aboutName: page.label,
+    }),
   ];
-
-  if (page.includeArticleSchema) {
-    schemas.push(
-      buildArticleSchema({
-        headline: page.h1,
-        description: page.description,
-        canonicalUrl: canonical,
-        dateModified: lastUpdatedIso,
-        publisherName: SITE_NAME,
-        siteUrl: SITE_URL,
-      }),
-    );
-  }
 
   const pageCollegeSlugs = new Set(orderedCompact.map((c) => c.slug));
   const relatedComparisons = allComparisons
     .filter((cmp) => cmp.parentPillar === `/${page.slug}/` || cmp.collegeSlugs.some((s) => pageCollegeSlugs.has(s)))
     .slice(0, 4);
 
-  const relatedPages = page.spokeLinks
-    .map((spokePath) => unifiedByPath.get(spokePath))
+  const relatedPages = silo.siloSpokeSlugs
+    .map((s) => unifiedByPath.get(`/${s}/`))
     .filter((p): p is NonNullable<typeof p> => Boolean(p))
     .filter((p) => p.slug !== page.slug);
 
@@ -410,6 +402,25 @@ export default async function HubDirectoryPage({
         </>
       )}
 
+      <section aria-label="Silo overview and covered search topics" className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+        <h2 className="text-lg font-bold text-slate-900">
+          {silo.siloName} Overview &amp; Key Search Topics ({academicSession})
+        </h2>
+        <p className="mt-2 text-sm leading-relaxed text-slate-700">{silo.overviewSummary}</p>
+        {silo.topicKeywords.length > 0 && (
+          <div className="mt-3 flex flex-wrap gap-1.5">
+            {silo.topicKeywords.map((kw) => (
+              <span
+                key={kw}
+                className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-xs font-medium text-slate-700"
+              >
+                {kw}
+              </span>
+            ))}
+          </div>
+        )}
+      </section>
+
       {relatedComparisons.length > 0 && (
         <section aria-label="Head-to-head college comparisons">
           <h2 className="mb-3 text-lg font-bold text-slate-900">
@@ -443,8 +454,10 @@ export default async function HubDirectoryPage({
       </section>
 
       {relatedPages.length > 0 && (
-        <section aria-label="Related Odisha directories">
-          <h2 className="mb-3 text-lg font-bold text-slate-900">Explore Related Odisha Directories &amp; Guides</h2>
+        <section aria-label="Related silo directories">
+          <h2 className="mb-3 text-lg font-bold text-slate-900">
+            Explore Within {silo.siloName} &amp; Related Guides
+          </h2>
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 md:grid-cols-3">
             {relatedPages.map((rp) => (
               <Link

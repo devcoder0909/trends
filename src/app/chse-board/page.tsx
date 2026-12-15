@@ -220,6 +220,12 @@ export default async function ChseBoardHubPage() {
             </div>
           ))}
         </div>
+        <div className="pt-2 text-xs text-slate-600">
+          Comparing CHSE +2 &amp; BSE 10th with national board norms?{' '}
+          <Link href="/boards/" className="font-semibold text-blue-700 underline">
+            View Side-by-Side Board Comparison Matrix &rarr;
+          </Link>
+        </div>
       </section>
     </div>
   );

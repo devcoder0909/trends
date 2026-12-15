@@ -263,6 +263,12 @@ export default async function CbseBoardHubPage() {
             </div>
           ))}
         </div>
+        <div className="pt-2 text-xs text-slate-600">
+          Comparing CBSE against Odisha State Board norms?{' '}
+          <Link href="/boards/" className="font-semibold text-blue-700 underline">
+            View Side-by-Side Board Comparison Matrix &rarr;
+          </Link>
+        </div>
       </section>
     </div>
   );
