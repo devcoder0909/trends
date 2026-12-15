@@ -141,51 +141,55 @@ export default async function HomePage() {
       </section>
 
       <section aria-label="Counselling and scholarship pillar guides">
-        <h2 className="mb-4 text-2xl font-semibold tracking-[-0.4px] text-[#0f172a]">
+        <h2 className="mb-3 text-lg font-semibold tracking-[-0.2px] text-[#0f172a] sm:text-xl">
           Counselling, Cutoff &amp; Scholarship Pillar Guides (<span className="num-mono">{currentYear}</span>)
         </h2>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {pillarGuides.map((guide) => (
             <Link
               key={guide.slug}
               href={`/${guide.slug}/`}
-              className="card-editorial-hover p-5"
+              className="card-editorial-hover flex h-full flex-col justify-between p-4"
             >
-              <div className="text-[11px] font-semibold uppercase tracking-[0.3px] text-[#ff5522]">{guide.badgeLabel}</div>
-              <div className="mt-1.5 text-base font-semibold text-[#0f172a]">{guide.h1}</div>
-              <div className="mt-1.5 text-xs text-[#475569]">Keyword: {guide.primaryKeyword}</div>
+              <div>
+                <div className="text-[11px] font-semibold uppercase tracking-[0.3px] text-[#ff5522]">{guide.badgeLabel}</div>
+                <div className="mt-1 text-sm font-semibold leading-snug text-[#0f172a] sm:text-[15px]">{guide.h1}</div>
+              </div>
+              <div className="mt-2.5 border-t border-dashed border-[#f1f5f9] pt-2 text-xs text-[#64748b]">
+                {guide.primaryKeyword}
+              </div>
             </Link>
           ))}
         </div>
       </section>
 
       <section aria-label="Browse by stream and institution category">
-        <h2 className="mb-4 text-2xl font-semibold tracking-[-0.4px] text-[#0f172a]">Browse Odisha Colleges by Stream &amp; Category</h2>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <h2 className="mb-3 text-lg font-semibold tracking-[-0.2px] text-[#0f172a] sm:text-xl">Browse Odisha Colleges by Stream &amp; Category</h2>
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           {streamHubs.map((hub) => (
             <Link
               key={hub.slug}
               href={`/${hub.slug}/`}
-              className="card-editorial-hover p-5"
+              className="card-editorial-hover flex h-full flex-col justify-between p-3.5 sm:p-4"
             >
-              <div className="text-base font-semibold text-[#0f172a]">{hub.label}</div>
-              <div className="mt-1.5 text-xs text-[#475569]">Exams: {hub.defaultExams.slice(0, 3).join(', ')}</div>
+              <div className="text-sm font-semibold text-[#0f172a] sm:text-[15px]">{hub.label}</div>
+              <div className="mt-1.5 truncate text-xs text-[#64748b]">Exams: {hub.defaultExams.slice(0, 3).join(', ')}</div>
             </Link>
           ))}
         </div>
       </section>
 
       <section aria-label="Course-wise directories">
-        <h2 className="mb-4 text-2xl font-semibold tracking-[-0.4px] text-[#0f172a]">Course-Wise Odisha Directories</h2>
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+        <h2 className="mb-3 text-lg font-semibold tracking-[-0.2px] text-[#0f172a] sm:text-xl">Course-Wise Odisha Directories</h2>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
           {courseWisePages.map((cw) => (
             <Link
               key={cw.slug}
               href={`/${cw.slug}/`}
-              className="card-editorial-hover p-4"
+              className="card-editorial-hover flex h-full flex-col justify-between p-3.5"
             >
-              <div className="font-semibold text-[#0f172a]">{cw.label.replace(' Colleges in Odisha', '')}</div>
-              <div className="num-mono mt-1.5 text-xs font-medium text-[#ff5522]">
+              <div className="text-sm font-semibold text-[#0f172a]">{cw.label.replace(' Colleges in Odisha', '')}</div>
+              <div className="num-mono mt-1.5 text-xs font-semibold text-[#ff5522]">
                 Explore {cw.rankedRefs.length} colleges &rarr;
               </div>
             </Link>
@@ -194,34 +198,34 @@ export default async function HomePage() {
       </section>
 
       <section aria-label="Top college pillar rankings">
-        <h2 className="mb-4 text-2xl font-semibold tracking-[-0.4px] text-[#0f172a]">Top College Lists &amp; Specialized Rankings</h2>
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <h2 className="mb-3 text-lg font-semibold tracking-[-0.2px] text-[#0f172a] sm:text-xl">Top College Lists &amp; Specialized Rankings</h2>
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
           {topLists.map((list) => (
             <Link
               key={list.slug}
               href={`/${list.slug}/`}
-              className="card-editorial-hover flex items-center justify-between px-5 py-3.5 text-sm font-semibold text-[#0f172a] hover:text-[#ff5522]"
+              className="card-editorial-hover flex items-center justify-between gap-2 px-4 py-3 text-xs font-semibold text-[#0f172a] hover:text-[#ff5522] sm:text-sm"
             >
-              <span>{list.label}</span>
-              <span className="text-[#ff5522]">&rarr;</span>
+              <span className="truncate">{list.label}</span>
+              <span className="shrink-0 text-[#ff5522]">&rarr;</span>
             </Link>
           ))}
         </div>
       </section>
 
       <section aria-label="Head-to-head college comparisons">
-        <h2 className="mb-4 text-2xl font-semibold tracking-[-0.4px] text-[#0f172a]">Head-to-Head College Comparisons</h2>
+        <h2 className="mb-3 text-lg font-semibold tracking-[-0.2px] text-[#0f172a] sm:text-xl">Head-to-Head College Comparisons</h2>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {comparisonPages.map((cmp) => (
             <Link
               key={cmp.slug}
               href={cmp.fullSlug}
-              className="card-editorial-hover p-4"
+              className="card-editorial-hover flex h-full flex-col justify-between p-3.5"
             >
               <div className="text-sm font-semibold text-[#ff5522]">
                 {cmp.primaryKeyword.replace(/\b\w/g, (ch) => ch.toUpperCase())}
               </div>
-              <div className="mt-1.5 text-xs text-[#475569]">
+              <div className="mt-1.5 truncate text-xs text-[#64748b]">
                 {cmp.comparisonAxes.slice(0, 2).join(' · ')}
               </div>
             </Link>
@@ -230,16 +234,16 @@ export default async function HomePage() {
       </section>
 
       <section aria-label="Browse by Odisha city">
-        <h2 className="mb-4 text-2xl font-semibold tracking-[-0.4px] text-[#0f172a]">Major Education Hubs in Odisha</h2>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
+        <h2 className="mb-3 text-lg font-semibold tracking-[-0.2px] text-[#0f172a] sm:text-xl">Major Education Hubs in Odisha</h2>
+        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-7">
           {cityHubs.map((hub) => (
             <Link
               key={hub.slug}
               href={`/${hub.slug}/`}
-              className="card-editorial-hover p-4 text-center"
+              className="card-editorial-hover flex flex-col items-center justify-center p-3 text-center"
             >
-              <div className="font-semibold text-[#0f172a]">{hub.label.replace('Colleges in ', '')}</div>
-              <div className="mt-1 text-xs font-semibold text-[#ff5522]">Explore &rarr;</div>
+              <div className="text-sm font-semibold text-[#0f172a]">{hub.label.replace('Colleges in ', '')}</div>
+              <div className="mt-0.5 text-[11px] font-semibold text-[#ff5522]">Explore &rarr;</div>
             </Link>
           ))}
         </div>
@@ -263,11 +267,11 @@ export default async function HomePage() {
       </section>
 
       <section aria-label="CBSE Board Class 10 and Class 12 Courses">
-        <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="text-2xl font-semibold tracking-[-0.4px] text-[#0f172a]">
+        <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="text-lg font-semibold tracking-[-0.2px] text-[#0f172a] sm:text-xl">
             CBSE Class 10 &amp; 12 Board Guides, Subjects &amp; Career Pathways (<span className="num-mono">{academicSession}</span>)
           </h2>
-          <Link href="/cbse-board/" className="text-sm font-semibold text-[#ff5522] hover:underline">
+          <Link href="/cbse-board/" className="text-xs font-semibold text-[#ff5522] hover:underline sm:text-sm">
             Explore Full CBSE Board Hub &rarr;
           </Link>
         </div>
@@ -276,19 +280,19 @@ export default async function HomePage() {
             <Link
               key={item.slug}
               href={`/${item.slug}/`}
-              className="card-editorial-hover p-4"
+              className="card-editorial-hover flex h-full flex-col justify-between p-3.5"
             >
               <div className="text-[11px] font-semibold uppercase tracking-[0.3px] text-[#ff5522]">{item.classLevel}</div>
               <div className="mt-1 text-sm font-semibold text-[#0f172a]">{item.label}</div>
             </Link>
           ))}
         </div>
-        <div className="mt-3 flex flex-wrap gap-2">
+        <div className="chip-scroll mt-2.5 pb-1">
           {cbseSubjects.map((sub) => (
             <Link
               key={sub.slug}
               href={`/${sub.slug}/`}
-              className="rounded-full bg-[#f1f5f9] px-3.5 py-1.5 text-xs font-semibold text-[#1e293b] transition hover:bg-[#fff3ee] hover:text-[#ff5522]"
+              className="shrink-0 rounded-full border border-[#e2e8f0] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#1e293b] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#ff5522]"
             >
               {sub.label}
             </Link>
@@ -297,11 +301,11 @@ export default async function HomePage() {
       </section>
 
       <section aria-label="BSE and CHSE Odisha Board Guides">
-        <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="text-2xl font-semibold tracking-[-0.4px] text-[#0f172a]">
+        <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="text-lg font-semibold tracking-[-0.2px] text-[#0f172a] sm:text-xl">
             BSE Odisha 10th, CHSE +2 &amp; SAMS Admission Guides (<span className="num-mono">{academicSession}</span>)
           </h2>
-          <Link href="/chse-board/" className="text-sm font-semibold text-[#ff5522] hover:underline">
+          <Link href="/chse-board/" className="text-xs font-semibold text-[#ff5522] hover:underline sm:text-sm">
             Explore Full CHSE &amp; BSE Odisha Hub &rarr;
           </Link>
         </div>
@@ -310,7 +314,7 @@ export default async function HomePage() {
             <Link
               key={bp.slug}
               href={`/${bp.slug}/`}
-              className="card-editorial-hover p-4"
+              className="card-editorial-hover flex h-full flex-col justify-between p-3.5"
             >
               <div className="text-[11px] font-semibold uppercase tracking-[0.3px] text-[#15803d]">{bp.boardLevel}</div>
               <div className="mt-1 text-sm font-semibold text-[#0f172a]">{bp.label}</div>
@@ -320,7 +324,7 @@ export default async function HomePage() {
       </section>
 
       <section aria-label="Odisha Entrance Exam Hubs and Interactive Tools">
-        <h2 className="mb-4 text-2xl font-semibold tracking-[-0.4px] text-[#0f172a]">
+        <h2 className="mb-3 text-lg font-semibold tracking-[-0.2px] text-[#0f172a] sm:text-xl">
           Entrance Exam Hubs &amp; Interactive Rank / Cutoff Tools (<span className="num-mono">{currentYear}</span>)
         </h2>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -328,19 +332,19 @@ export default async function HomePage() {
             <Link
               key={exam.slug}
               href={exam.fullSlug}
-              className="card-editorial-hover p-4"
+              className="card-editorial-hover flex h-full flex-col justify-between p-3.5"
             >
               <div className="text-[11px] font-semibold uppercase tracking-[0.3px] text-[#ff5522]">Entrance Exam Hub</div>
               <div className="mt-1 text-sm font-semibold text-[#0f172a]">{exam.primaryKeyword.toUpperCase()}</div>
             </Link>
           ))}
         </div>
-        <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-2.5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {interactiveTools.map((tool) => (
             <Link
               key={tool.slug}
               href={tool.fullSlug}
-              className="card-editorial-hover bg-[#f8fafc] p-4"
+              className="card-editorial-hover flex h-full flex-col justify-between bg-[#f8fafc] p-3.5"
             >
               <div className="text-[11px] font-semibold uppercase tracking-[0.3px] text-[#64748b]">Interactive Calculator / Checker</div>
               <div className="mt-1 text-sm font-semibold text-[#0f172a]">
@@ -352,40 +356,44 @@ export default async function HomePage() {
       </section>
 
       <section aria-label="National and State Scholarship Portals">
-        <h2 className="mb-4 text-2xl font-semibold tracking-[-0.4px] text-[#0f172a]">
+        <h2 className="mb-3 text-lg font-semibold tracking-[-0.2px] text-[#0f172a] sm:text-xl">
           Scholarship Portals: OSSP Odisha &amp; National Scholarship Portal (<span className="num-mono">{currentYear}</span>)
         </h2>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Link
             href="/ossp-odisha-scholarship-portal/"
-            className="card-editorial-hover flex flex-col justify-between p-6"
+            className="card-editorial-hover flex h-full flex-col justify-between p-4 sm:p-5"
           >
             <div>
               <div className="text-[11px] font-semibold uppercase tracking-[0.3px] text-[#15803d]">Odisha State Portal (scholarship.odisha.gov.in)</div>
-              <div className="mt-1.5 text-base font-semibold text-[#0f172a]">
+              <div className="mt-1 text-base font-semibold text-[#0f172a]">
                 OSSP Odisha Scholarship Portal: e-Medhabruti, Post-Matric &amp; Status
               </div>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#475569]">
+              <p className="mt-1 text-xs leading-relaxed text-[#475569]">
                 Interactive eligibility finder for e-Medhabruti, Gopabandhu GSSY, Nirman Shramik, Green Passage &amp; Krishi Vidya Nidhi.
               </p>
             </div>
-            <div className="mt-3 text-xs font-semibold text-[#ff5522]">Open OSSP Portal Guide &rarr;</div>
+            <div className="mt-2.5 border-t border-dashed border-[#e2e8f0] pt-2 text-xs font-semibold text-[#ff5522]">
+              Open OSSP Portal Guide &rarr;
+            </div>
           </Link>
 
           <Link
             href="/national-scholarship-portal/"
-            className="card-editorial-hover flex flex-col justify-between p-6"
+            className="card-editorial-hover flex h-full flex-col justify-between p-4 sm:p-5"
           >
             <div>
               <div className="text-[11px] font-semibold uppercase tracking-[0.3px] text-[#0369a1]">Central Government Portal (scholarships.gov.in)</div>
-              <div className="mt-1.5 text-base font-semibold text-[#0f172a]">
+              <div className="mt-1 text-base font-semibold text-[#0f172a]">
                 National Scholarship Portal (NSP): 14-Digit OTR, Login &amp; PFMS Status
               </div>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#475569]">
+              <p className="mt-1 text-xs leading-relaxed text-[#475569]">
                 Complete guide for PM-USP CSSS, AICTE Pragati/Saksham/Swanath, NMMS, PM-YASASVI, UGC Ishan Uday &amp; FaceAuth.
               </p>
             </div>
-            <div className="mt-3 text-xs font-semibold text-[#ff5522]">Open NSP Portal Guide &rarr;</div>
+            <div className="mt-2.5 border-t border-dashed border-[#e2e8f0] pt-2 text-xs font-semibold text-[#ff5522]">
+              Open NSP Portal Guide &rarr;
+            </div>
           </Link>
         </div>
       </section>

@@ -209,35 +209,35 @@ export function ScholarshipPortalView({
           </p>
         </div>
 
-        <div className="mt-4 overflow-x-auto rounded-xl border border-[#e2e8f0]">
-          <table className="w-full border-collapse text-left text-xs sm:text-sm">
-            <thead className="bg-[#f8fafc] font-medium uppercase tracking-wide text-[#475569]">
-              <tr className="border-b border-[#e2e8f0]">
-                <th className="p-3.5">OSSP Portal Feature</th>
-                <th className="p-3.5">Purpose on scholarship.odisha.gov.in</th>
-                <th className="p-3.5">Required Input / Credential</th>
+        <div className="mt-4 table-shell">
+          <table className="data-table">
+            <thead>
+              <tr>
+                <th>OSSP Portal Feature</th>
+                <th>Purpose on scholarship.odisha.gov.in</th>
+                <th>Required Input / Credential</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#e2e8f0]">
-              <tr className="hover:bg-[#f8fafc]">
-                <td className="p-3.5 font-semibold text-[#0f172a]">OSSP New Registration</td>
-                <td className="p-3.5 text-[#475569]">One-time Aadhaar e-KYC onboarding for fresh OSSP applicants</td>
-                <td className="p-3.5 text-[#475569]">12-digit Aadhaar Number + Aadhaar-linked Mobile OTP</td>
+            <tbody>
+              <tr>
+                <td className="font-semibold text-[#0f172a]">OSSP New Registration</td>
+                <td className="text-[#475569]">One-time Aadhaar e-KYC onboarding for fresh OSSP applicants</td>
+                <td className="text-[#475569]">12-digit Aadhaar Number + Aadhaar-linked Mobile OTP</td>
               </tr>
-              <tr className="hover:bg-[#f8fafc]">
-                <td className="p-3.5 font-semibold text-[#0f172a]">OSSP Student Login</td>
-                <td className="p-3.5 text-[#475569]">Apply fresh / renew scheme, edit draft &amp; upload documents</td>
-                <td className="p-3.5 text-[#475569]">OSSP User ID / Aadhaar + Password</td>
+              <tr>
+                <td className="font-semibold text-[#0f172a]">OSSP Student Login</td>
+                <td className="text-[#475569]">Apply fresh / renew scheme, edit draft &amp; upload documents</td>
+                <td className="text-[#475569]">OSSP User ID / Aadhaar + Password</td>
               </tr>
-              <tr className="hover:bg-[#f8fafc]">
-                <td className="p-3.5 font-semibold text-[#0f172a]">OSSP Status Check (Track Application)</td>
-                <td className="p-3.5 text-[#475569]">Track Institute Verification, Dept Scrutiny &amp; DBT Sanction</td>
-                <td className="p-3.5 text-[#475569]">Application ID or Aadhaar Number + OTP</td>
+              <tr>
+                <td className="font-semibold text-[#0f172a]">OSSP Status Check (Track Application)</td>
+                <td className="text-[#475569]">Track Institute Verification, Dept Scrutiny &amp; DBT Sanction</td>
+                <td className="text-[#475569]">Application ID or Aadhaar Number + OTP</td>
               </tr>
-              <tr className="hover:bg-[#f8fafc]">
-                <td className="p-3.5 font-semibold text-[#0f172a]">OSSP Institute / Nodal Verification</td>
-                <td className="p-3.5 text-[#475569]">Mandatory college verification before district/state disbursement</td>
-                <td className="p-3.5 text-[#475569]">Verified Admission Roll / SAMS Barcode + Physical Check</td>
+              <tr>
+                <td className="font-semibold text-[#0f172a]">OSSP Institute / Nodal Verification</td>
+                <td className="text-[#475569]">Mandatory college verification before district/state disbursement</td>
+                <td className="text-[#475569]">Verified Admission Roll / SAMS Barcode + Physical Check</td>
               </tr>
             </tbody>
           </table>
@@ -256,29 +256,29 @@ export function ScholarshipPortalView({
           </p>
         </div>
 
-        <div className="card-editorial overflow-x-auto overflow-hidden">
-          <table className="w-full border-collapse text-left text-sm">
-            <thead className="bg-[#f8fafc] text-xs font-medium uppercase tracking-wide text-[#475569]">
-              <tr className="border-b border-[#e2e8f0]">
-                <th className="p-3.5">Scheme Name</th>
-                <th className="p-3.5">Department</th>
-                <th className="p-3.5">Minimum Marks / Criteria</th>
-                <th className="p-3.5">Income Limit</th>
-                <th className="p-3.5">Financial Benefit</th>
+        <div className="table-shell">
+          <table className="data-table">
+            <thead>
+              <tr>
+                <th>Scheme Name</th>
+                <th>Department</th>
+                <th>Minimum Marks / Criteria</th>
+                <th>Income Limit</th>
+                <th className="text-right">Financial Benefit</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#e2e8f0]">
+            <tbody>
               {dataset.schemes.map((s) => (
-                <tr key={s.id} className="hover:bg-[#f8fafc]">
-                  <td className="p-3.5 font-semibold text-[#ff5522]">
+                <tr key={s.id}>
+                  <td className="font-semibold text-[#ff5522]">
                     <a href={`#${s.id}`} className="hover:underline">
                       {s.name}
                     </a>
                   </td>
-                  <td className="p-3.5 text-[#475569]">{s.department}</td>
-                  <td className="num-mono p-3.5 text-[#475569]">{s.minMarksLabel}</td>
-                  <td className="num-mono p-3.5 text-[#475569]">{s.incomeLimitLabel}</td>
-                  <td className="num-mono p-3.5 font-medium text-[#15803d]">{s.benefitAmount}</td>
+                  <td className="text-[#475569]">{s.department}</td>
+                  <td className="num-mono text-[#475569]">{s.minMarksLabel}</td>
+                  <td className="num-mono text-[#475569]">{s.incomeLimitLabel}</td>
+                  <td className="num-mono whitespace-nowrap text-right font-semibold text-[#15803d]">{s.benefitAmount}</td>
                 </tr>
               ))}
             </tbody>

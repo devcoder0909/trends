@@ -14,24 +14,22 @@ function RichDataTable({ id, table }: { id: string; table: BoardRichTable }) {
         <h2 className="text-lg font-semibold tracking-[-0.4px] text-[#0f172a] sm:text-xl">{table.heading}</h2>
         <p className="mt-1 text-sm text-[#475569]">{table.intro}</p>
       </div>
-      <div className="card-editorial overflow-x-auto overflow-hidden">
-        <table className="w-full border-collapse text-left text-sm">
-          <thead className="bg-[#f8fafc] text-xs font-medium uppercase tracking-wide text-[#475569]">
-            <tr className="border-b border-[#e2e8f0]">
+      <div className="table-shell">
+        <table className="data-table">
+          <thead>
+            <tr>
               {table.columns.map((col) => (
-                <th key={col} className="p-3.5">
-                  {col}
-                </th>
+                <th key={col}>{col}</th>
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#e2e8f0]">
+          <tbody>
             {table.rows.map((row) => (
-              <tr key={row[0]} className="hover:bg-[#f8fafc]">
+              <tr key={row[0]}>
                 {row.map((cell, idx) => (
                   <td
                     key={`${row[0]}-${idx}`}
-                    className={idx === 0 ? 'p-3.5 font-semibold text-[#0f172a]' : 'p-3.5 text-[#475569]'}
+                    className={idx === 0 ? 'font-semibold text-[#0f172a]' : 'text-[#475569]'}
                   >
                     {cell}
                   </td>

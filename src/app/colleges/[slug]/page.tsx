@@ -296,9 +296,9 @@ export default async function CollegeProfilePage({
         </ul>
       </section>
 
-      <section className="card-editorial overflow-x-auto overflow-hidden">
-        <div className="border-b border-[#f1f5f9] px-6 py-4">
-          <h2 className="text-xl font-semibold tracking-[-0.2px] text-[#0f172a]">
+      <section className="table-shell">
+        <div className="border-b border-[#f1f5f9] px-5 py-3.5">
+          <h2 className="text-lg font-semibold tracking-[-0.2px] text-[#0f172a] sm:text-xl">
             {focusName} Offered Courses &amp; Total Fees ({academicSession})
           </h2>
           {master?.admissionChannel && (
@@ -307,29 +307,29 @@ export default async function CollegeProfilePage({
             </p>
           )}
         </div>
-        <table className="w-full border-collapse text-left text-sm">
-          <thead className="bg-[#f1f5f9] text-[11px] font-semibold uppercase tracking-[0.3px] text-[#1e293b]">
-            <tr className="border-b border-[#e2e8f0]">
-              <th className="p-3.5">Program</th>
-              <th className="p-3.5">Stream</th>
-              <th className="p-3.5">Duration</th>
-              <th className="p-3.5">Verified Intake</th>
-              <th className="p-3.5">Entrance Exams</th>
-              <th className="p-3.5">Verified Total Fees</th>
+        <table className="data-table">
+          <thead>
+            <tr>
+              <th>Program</th>
+              <th>Stream</th>
+              <th>Duration</th>
+              <th>Verified Intake</th>
+              <th>Entrance Exams</th>
+              <th className="text-right">Verified Total Fees</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#f1f5f9]">
+          <tbody>
             {courseRows.map((row) => (
-              <tr key={row.key} className="hover:bg-[#f8fafc]">
-                <td className="p-3.5 font-semibold text-[#0f172a]">
+              <tr key={row.key}>
+                <td className="font-semibold text-[#0f172a]">
                   <div>{row.title}</div>
                   {row.subtitle && <div className="text-xs font-normal text-[#64748b]">{row.subtitle}</div>}
                 </td>
-                <td className="p-3.5 text-[#475569]">{row.stream}</td>
-                <td className="num-mono p-3.5 text-xs text-[#475569]">{row.duration}</td>
-                <td className="num-mono p-3.5 text-xs text-[#475569]">{row.intake}</td>
-                <td className="p-3.5 text-[#475569]">{row.exams}</td>
-                <td className="num-mono p-3.5 font-medium text-[#0f172a]">{row.totalFee}</td>
+                <td className="text-[#475569]">{row.stream}</td>
+                <td className="num-mono whitespace-nowrap text-xs text-[#475569]">{row.duration}</td>
+                <td className="num-mono whitespace-nowrap text-xs text-[#475569]">{row.intake}</td>
+                <td className="text-[#475569]">{row.exams}</td>
+                <td className="num-mono whitespace-nowrap text-right font-semibold text-[#0f172a]">{row.totalFee}</td>
               </tr>
             ))}
           </tbody>

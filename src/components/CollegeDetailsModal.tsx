@@ -139,21 +139,21 @@ export function CollegeDetailsModal({
 
           <div>
             <h3 className="mb-2 text-[11px] font-semibold uppercase tracking-[0.3px] text-[#64748b]">Offered Courses &amp; Verified Total Fees</h3>
-            <div className="overflow-x-auto rounded-xl border border-[#e2e8f0]">
-              <table className="w-full border-collapse text-left text-xs">
-                <thead className="bg-[#f1f5f9] text-[#1e293b]">
-                  <tr className="border-b border-[#e2e8f0]">
-                    <th className="p-3 font-semibold">Course</th>
-                    <th className="p-3 font-semibold">Duration</th>
-                    <th className="p-3 font-semibold">Verified Total Fees</th>
+            <div className="table-shell">
+              <table className="data-table">
+                <thead>
+                  <tr>
+                    <th>Course</th>
+                    <th>Duration</th>
+                    <th className="text-right">Verified Total Fees</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#f1f5f9]">
+                <tbody>
                   {college.offeredCourses.map((oc) => (
                     <tr key={oc.course}>
-                      <td className="p-3 font-semibold text-[#0f172a]">{oc.course}</td>
-                      <td className="num-mono p-3 text-[#475569]">{oc.duration}</td>
-                      <td className="num-mono p-3 font-medium text-[#0f172a]">{oc.totalFeesInr || 'Verify on official portal'}</td>
+                      <td className="font-semibold text-[#0f172a]">{oc.course}</td>
+                      <td className="num-mono whitespace-nowrap text-[#475569]">{oc.duration}</td>
+                      <td className="num-mono whitespace-nowrap text-right font-semibold text-[#0f172a]">{oc.totalFeesInr || 'Verify on official portal'}</td>
                     </tr>
                   ))}
                 </tbody>

@@ -241,16 +241,16 @@ export default async function CollegeComparisonPage({
         })}
       </section>
 
-      <section aria-label="Comparison matrix" className="card-editorial overflow-x-auto overflow-hidden">
-        <table className="w-full border-collapse text-left text-sm">
-          <thead className="bg-[#f8fafc] text-xs font-medium uppercase tracking-wide text-[#475569]">
-            <tr className="border-b border-[#e2e8f0]">
-              <th className="w-1/4 p-4">Comparison Parameter</th>
-              <th className="w-[37.5%] p-4 text-[#0f172a]">{nameA}</th>
-              <th className="w-[37.5%] p-4 text-[#0f172a]">{nameB}</th>
+      <section aria-label="Comparison matrix" className="table-shell">
+        <table className="data-table">
+          <thead>
+            <tr>
+              <th className="w-1/4">Comparison Parameter</th>
+              <th className="w-[37.5%] text-[#0f172a]">{nameA}</th>
+              <th className="w-[37.5%] text-[#0f172a]">{nameB}</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#e2e8f0]">
+          <tbody>
             <tr>
               <td className="p-4 font-semibold text-[#0f172a]">Institution Type &amp; City</td>
               <td className="p-4 text-[#475569]">

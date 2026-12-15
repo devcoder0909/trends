@@ -151,17 +151,17 @@ export function CompareBar() {
               </button>
             </div>
 
-            <div className="overflow-x-auto rounded-xl border border-[#e2e8f0]">
-              <table className="w-full border-collapse text-left text-sm">
+            <div className="table-shell">
+              <table className="data-table">
                 <thead>
-                  <tr className="border-b border-[#e2e8f0] bg-[#f1f5f9]">
-                    <th className="p-3.5 text-xs font-semibold uppercase tracking-[0.3px] text-[#1e293b]">Attribute</th>
+                  <tr>
+                    <th className="w-44">Attribute</th>
                     {compareItems.map((c) => (
-                      <th key={c.slug} className="p-3.5 font-semibold text-[#0f172a]">
+                      <th key={c.slug} className="min-w-[180px] text-[#0f172a]">
                         <Link
                           href={`/colleges/${c.slug}/`}
                           onClick={() => setCompareDrawerOpen(false)}
-                          className="inline-flex items-center gap-2 text-[#ff5522] hover:underline"
+                          className="inline-flex items-center gap-2 font-semibold text-[#ff5522] hover:underline"
                         >
                           <CollegeLogo
                             name={c.name}
@@ -176,7 +176,7 @@ export function CompareBar() {
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#f1f5f9]">
+                <tbody>
                   <tr>
                     <td className="p-3.5 font-semibold text-[#475569]">City &amp; District</td>
                     {compareItems.map((c) => (
