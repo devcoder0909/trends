@@ -234,7 +234,7 @@ export default async function HubDirectoryPage({
     .filter((p) => p.slug !== page.slug);
 
   const factEntries = page.keyGroundedFacts ? Object.entries(page.keyGroundedFacts) : [];
-  if (page.slug === 'odisha-college-scholarships') {
+  if (page.slug === 'ossp-odisha-scholarship-portal') {
     const scholarshipDataset = await getOdishaScholarshipDataset();
     return (
       <ScholarshipPortalView

@@ -147,7 +147,7 @@ export default async function NationalScholarshipPortalPage() {
             Official NSP Portal: scholarships.gov.in &rarr;
           </a>
           <Link
-            href="/odisha-college-scholarships/"
+            href="/ossp-odisha-scholarship-portal/"
             className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-2 text-xs font-bold text-emerald-800 hover:border-emerald-500"
           >
             Odisha Students: Open OSSP State Portal Guide &rarr;
@@ -322,7 +322,7 @@ export default async function NationalScholarshipPortalPage() {
               </li>
               <li>
                 <strong>Use OSSP (scholarship.odisha.gov.in)</strong> for Odisha state schemes:{' '}
-                <Link href="/odisha-college-scholarships/" className="font-semibold text-blue-700 underline">
+                <Link href="/ossp-odisha-scholarship-portal/" className="font-semibold text-blue-700 underline">
                   e-Medhabruti, Post-Matric Odisha, Gopabandhu GSSY, Nirman Shramik &amp; Krishi Vidya Nidhi
                 </Link>
                 .

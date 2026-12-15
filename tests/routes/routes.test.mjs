@@ -28,7 +28,7 @@ const REQUIRED_ROUTES = [
   '/colleges-puri/',
   '/ojee-counselling-odisha/',
   '/sams-odisha-plus-3-admission/',
-  '/odisha-college-scholarships/',
+  '/ossp-odisha-scholarship-portal/',
   '/odisha-btech-cutoff-jee-main/',
   '/odisha-neet-ug-counselling/',
   '/top-10-colleges-in-odisha/',
@@ -70,6 +70,7 @@ test('all required hubs, pillars, comparisons, courses, college profiles, and fl
   assert.equal((await fs.stat(path.join(outDir, 'robots.txt'))).isFile(), true);
   assert.equal((await fs.stat(path.join(outDir, 'sitemap.xml'))).isFile(), true);
   assert.equal((await fs.stat(path.join(outDir, '_headers'))).isFile(), true);
+  assert.equal((await fs.stat(path.join(outDir, '_redirects'))).isFile(), true);
 
   // Verify every pillar, longtail, top list, course-wise, city hub, and comparison page in pillars.json
   const pillars = JSON.parse(await fs.readFile(path.resolve('data/seo/pillars.json'), 'utf8'));
@@ -158,7 +159,7 @@ test('Bhubaneswar ranking directory enforces city accuracy, Govt ownership, and 
 });
 
 test('Odisha State Scholarship Portal pillar covers OSSP schemes and NPCI DBT verification', async () => {
-  const html = await fs.readFile(path.resolve('out/odisha-college-scholarships/index.html'), 'utf8');
+  const html = await fs.readFile(path.resolve('out/ossp-odisha-scholarship-portal/index.html'), 'utf8');
   assert.equal(html.includes('OSSP'), true);
   assert.equal(html.includes('OSSP Student Login'), true);
   assert.equal(html.includes('scholarship.odisha.gov.in'), true);

@@ -853,7 +853,7 @@ function FeeScholarshipRoiTool({ colleges }: { colleges: CompactCollege[] }) {
           </div>
           <div className="flex flex-wrap gap-2 text-xs font-semibold">
             <Link
-              href="/odisha-college-scholarships/"
+              href="/ossp-odisha-scholarship-portal/"
               className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-1.5 text-amber-900 hover:bg-amber-100"
             >
               Odisha Scholarships Guide &rarr;

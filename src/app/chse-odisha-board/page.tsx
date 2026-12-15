@@ -203,7 +203,7 @@ export default async function ChseOdishaBoardHubPage() {
           <Link href="/ojee-counselling-odisha/" className="rounded-xl border border-blue-200 bg-white p-3.5 text-sm font-semibold text-blue-700 hover:border-blue-400">
             OJEE Counselling Guide &rarr;
           </Link>
-          <Link href="/odisha-college-scholarships/" className="rounded-xl border border-emerald-300 bg-white p-3.5 text-sm font-semibold text-emerald-800 hover:border-emerald-500">
+          <Link href="/ossp-odisha-scholarship-portal/" className="rounded-xl border border-emerald-300 bg-white p-3.5 text-sm font-semibold text-emerald-800 hover:border-emerald-500">
             OSSP Scholarships Portal &rarr;
           </Link>
         </div>

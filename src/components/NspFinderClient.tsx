@@ -65,7 +65,7 @@ export function NspFinderClient({ schemes }: NspFinderClientProps) {
           </p>
         </div>
         <Link
-          href="/odisha-college-scholarships/"
+          href="/ossp-odisha-scholarship-portal/"
           className="rounded-lg border border-emerald-300 bg-white px-3.5 py-2 text-xs font-semibold text-emerald-800 hover:bg-emerald-50"
         >
           Compare with OSSP Odisha Schemes &rarr;
@@ -127,7 +127,7 @@ export function NspFinderClient({ schemes }: NspFinderClientProps) {
         {matching.length === 0 ? (
           <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
             No central NSP scheme matched this exact combination. Remember: students domiciled in Odisha can also check{' '}
-            <Link href="/odisha-college-scholarships/" className="font-semibold underline">
+            <Link href="/ossp-odisha-scholarship-portal/" className="font-semibold underline">
               OSSP Odisha State Scholarships (e-Medhabruti up to Rs 8L / Nirman Shramik / Krishi Vidya Nidhi)
             </Link>{' '}
             or check institution-specific schemes on{' '}

@@ -323,7 +323,7 @@ export default async function HomePage() {
         </h2>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Link
-            href="/odisha-college-scholarships/"
+            href="/ossp-odisha-scholarship-portal/"
             className="flex flex-col justify-between rounded-xl border border-emerald-200 bg-emerald-50/40 p-4 shadow-xs transition hover:border-emerald-400"
           >
             <div>

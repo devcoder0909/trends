@@ -130,7 +130,7 @@ const TOOL_CONFIG: Record<string, ToolMetaConfig> = {
         subtitle: 'Verified Science degree colleges across Odisha',
       },
       {
-        href: '/odisha-college-scholarships/',
+        href: '/ossp-odisha-scholarship-portal/',
         title: 'Odisha College Scholarships',
         subtitle: 'e-Medhabruti UG (Rs 10,000/yr) & OSSP schemes',
       },
@@ -153,7 +153,7 @@ const TOOL_CONFIG: Record<string, ToolMetaConfig> = {
     officialPortalLabel: 'scholarship.odisha.gov.in (Odisha OSSP)',
     relatedLinks: [
       {
-        href: '/odisha-college-scholarships/',
+        href: '/ossp-odisha-scholarship-portal/',
         title: 'Odisha College Scholarships Hub',
         subtitle: 'e-Medhabruti, Gopabandhu Yojana & TFW eligibility',
       },
@@ -210,7 +210,7 @@ function getToolConfig(tool: InteractiveToolEntry): ToolMetaConfig {
           subtitle: 'Honours cutoffs & degree colleges',
         },
         {
-          href: '/odisha-college-scholarships/',
+          href: '/ossp-odisha-scholarship-portal/',
           title: 'Odisha College Scholarships',
           subtitle: 'e-Medhabruti & OSSP schemes',
         },

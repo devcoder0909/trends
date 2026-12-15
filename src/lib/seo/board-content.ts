@@ -545,7 +545,7 @@ export function getBoardPillarRichContent(
         crossBoardLinks: [
           { href: '/chse-odisha-board/', title: 'CHSE +2 & BSE 10th Hub', subtitle: 'Dedicated Odisha State Board portal' },
           { href: '/chse-odisha-plus-2-syllabus-question-papers/', title: 'CHSE +2 Syllabus & PYQs', subtitle: 'Science, Commerce & Arts unit guide' },
-          { href: '/odisha-college-scholarships/', title: 'OSSP Odisha Scholarships', subtitle: 'e-Medhabruti & Godabarisha Laptop DBT' },
+          { href: '/ossp-odisha-scholarship-portal/', title: 'OSSP Odisha Scholarships', subtitle: 'e-Medhabruti & Godabarisha Laptop DBT' },
         ],
         faqs: [
           {
@@ -858,12 +858,12 @@ function buildFallbackBoardContent(
       ? [
           { href: '/cbse-board/', title: 'CBSE Board Main Hub', subtitle: 'All CBSE Class 10 & 12 guides' },
           { href: '/cbse-10th-12th-percentage-calculator/', title: 'CBSE Percentage Calculator', subtitle: 'Best-of-5, JEE 75% & NEET 50%' },
-          { href: '/odisha-college-scholarships/', title: 'OSSP Scholarships Portal', subtitle: 'e-Medhabruti & state schemes' },
+          { href: '/ossp-odisha-scholarship-portal/', title: 'OSSP Scholarships Portal', subtitle: 'e-Medhabruti & state schemes' },
         ]
       : [
           { href: '/chse-odisha-board/', title: 'CHSE +2 & BSE 10th Hub', subtitle: 'Dedicated Odisha State Board portal' },
           { href: '/bse-chse-odisha-percentage-calculator/', title: 'Odisha 600-Mark % Calculator', subtitle: 'Check division & SAMS +2/+3 eligibility' },
-          { href: '/odisha-college-scholarships/', title: 'OSSP Scholarships Portal', subtitle: 'e-Medhabruti & Godabarisha Laptop DBT' },
+          { href: '/ossp-odisha-scholarship-portal/', title: 'OSSP Scholarships Portal', subtitle: 'e-Medhabruti & Godabarisha Laptop DBT' },
         ],
     faqs: [
       {
@@ -872,7 +872,7 @@ function buildFallbackBoardContent(
       },
       {
         question: 'Where can students check scholarship eligibility alongside college fees?',
-        answer: 'Visit our dedicated OSSP Odisha Scholarship Portal guide (/odisha-college-scholarships/) and interactive Fee & Scholarship ROI Calculator.',
+        answer: 'Visit our dedicated OSSP Odisha Scholarship Portal guide (/ossp-odisha-scholarship-portal/) and interactive Fee & Scholarship ROI Calculator.',
       },
     ],
   };
