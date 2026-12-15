@@ -193,3 +193,13 @@ test('Shiksha/Collegedunia style header nav exposes CBSE & CHSE without Govt Col
   assert.equal(navMatch.includes('10th'), false);
   assert.equal(navMatch.includes('12th'), false);
 });
+
+test('BTech & MBA ranking pages render hybrid Card/Table view toggles, facet counts, and flagship deep links', async () => {
+  for (const routePath of ['out/btech-colleges-odisha/index.html', 'out/mba-colleges-odisha/index.html']) {
+    const html = await fs.readFile(path.resolve(routePath), 'utf8');
+    assert.equal(html.includes('Card View'), true);
+    assert.equal(html.includes('Table View'), true);
+    assert.equal(html.includes('FILTERS ('), true);
+    assert.equal(html.includes('OSSP e-Medhabruti / TFW'), true);
+  }
+});

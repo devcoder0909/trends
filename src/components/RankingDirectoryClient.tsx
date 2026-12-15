@@ -14,16 +14,21 @@ interface RankingDirectoryClientProps {
   colleges: EnrichedRankingCollege[];
   courseTabs: CourseTabDefinition[];
   initialCourseKey?: string;
+  initialOwnership?: 'All' | 'Government' | 'Private';
+  initialSortBy?: 'merit' | 'lowest_fee' | 'highest_avg' | 'highest_pkg';
   lockCity?: string;
   geographyLabel: string;
   currentYear: number;
   academicSession: string;
   lastUpdatedDisplay: string;
   defaultHeader?: boolean;
+  pageH1?: string;
+  siloBreadcrumbs?: Array<{ name: string; href: string }>;
 }
 
 type SortKey = 'merit' | 'lowest_fee' | 'highest_avg' | 'highest_pkg';
 type SummaryTab = 'top_ranked' | 'highest_placement' | 'cheapest_fees';
+type ViewMode = 'cards' | 'table';
 type FeeBandKey = '' | 'under_50k' | '50k_2l' | '2l_5l' | '5l_10l' | '10l_plus';
 
 const FEE_BANDS: Array<{ key: FeeBandKey; label: string }> = [
@@ -109,22 +114,27 @@ export function RankingDirectoryClient({
   colleges,
   courseTabs,
   initialCourseKey = 'all',
+  initialOwnership = 'All',
+  initialSortBy = 'merit',
   lockCity,
   geographyLabel,
   currentYear,
   academicSession,
   lastUpdatedDisplay,
   defaultHeader = true,
+  pageH1,
+  siloBreadcrumbs,
 }: RankingDirectoryClientProps) {
   const { compareSlugs, shortlistedSlugs, toggleCompare, toggleShortlist } = useDirectory();
 
   const [activeCourseKey, setActiveCourseKey] = useState(
     courseTabs.some((t) => t.slugKey === initialCourseKey) ? initialCourseKey : 'all',
   );
-  const [sortBy, setSortBy] = useState<SortKey>('merit');
+  const [sortBy, setSortBy] = useState<SortKey>(initialSortBy);
   const [summaryTab, setSummaryTab] = useState<SummaryTab>('top_ranked');
+  const [viewMode, setViewMode] = useState<ViewMode>('cards');
   const [query, setQuery] = useState('');
-  const [ownership, setOwnership] = useState<'All' | 'Government' | 'Private'>('All');
+  const [ownership, setOwnership] = useState<'All' | 'Government' | 'Private'>(initialOwnership);
   const [city, setCity] = useState(lockCity || '');
   const [feeBand, setFeeBand] = useState<FeeBandKey>('');
   const [naacGrade, setNaacGrade] = useState('');
@@ -137,7 +147,7 @@ export function RankingDirectoryClient({
     [courseTabs, activeCourseKey],
   );
 
-  // Strict city scoping BEFORE computing course counts (guarantees Bhubaneswar excludes Bargarh etc.)
+  // Strict city scoping BEFORE computing course counts (guarantees city isolation)
   const cityScopedColleges = useMemo(() => {
     const activeCity = lockCity || city;
     if (!activeCity) return colleges;
@@ -178,8 +188,6 @@ export function RankingDirectoryClient({
           entry?.roiPercent ??
           (avgPkgInr && feeInr ? Number(((avgPkgInr / feeInr) * 100).toFixed(2)) : null);
 
-        // Merit score guarantees ranked entries appear first in rightful merit order,
-        // followed by NIRF/Govt institutes, never burying top Govt options.
         const meritOrder = entry
           ? entry.meritRank
           : (college.nirfRankNum ? 50 + college.nirfRankNum : isGovt ? 200 : 400);
@@ -202,6 +210,29 @@ export function RankingDirectoryClient({
         };
       });
   }, [cityScopedColleges, activeTab]);
+
+  // Live facet counts for Shiksha-beating sidebar transparency
+  const facetCounts = useMemo(() => {
+    const govt = courseBaseItems.filter(
+      (i) => i.college.ownership === 'Government' || i.college.ownership === 'Government-Aided',
+    ).length;
+    const pvt = courseBaseItems.filter((i) => i.college.ownership === 'Private').length;
+    const feeCounts: Record<FeeBandKey, number> = {
+      '': courseBaseItems.length,
+      under_50k: courseBaseItems.filter((i) => matchesFeeBand(i.feeInr, 'under_50k')).length,
+      '50k_2l': courseBaseItems.filter((i) => matchesFeeBand(i.feeInr, '50k_2l')).length,
+      '2l_5l': courseBaseItems.filter((i) => matchesFeeBand(i.feeInr, '2l_5l')).length,
+      '5l_10l': courseBaseItems.filter((i) => matchesFeeBand(i.feeInr, '5l_10l')).length,
+      '10l_plus': courseBaseItems.filter((i) => matchesFeeBand(i.feeInr, '10l_plus')).length,
+    };
+    const naacCounts: Record<string, number> = {};
+    for (const g of NAAC_OPTIONS) {
+      naacCounts[g] = courseBaseItems.filter(
+        (i) => i.college.naacGrade === `Grade ${g}` || i.college.naacGrade === g,
+      ).length;
+    }
+    return { total: courseBaseItems.length, govt, pvt, feeCounts, naacCounts };
+  }, [courseBaseItems]);
 
   // Apply left sidebar faceted filters + sorting
   const filteredAndSorted = useMemo(() => {
@@ -313,6 +344,21 @@ export function RankingDirectoryClient({
     return base.slice(0, 10);
   }, [filteredAndSorted, summaryTab]);
 
+  const activeFilters = useMemo(() => {
+    const chips: Array<{ key: string; label: string; clear: () => void }> = [];
+    if (ownership !== 'All') chips.push({ key: 'own', label: ownership, clear: () => setOwnership('All') });
+    if (!lockCity && city) chips.push({ key: 'city', label: city, clear: () => setCity('') });
+    if (feeBand) {
+      const fbLabel = FEE_BANDS.find((f) => f.key === feeBand)?.label || feeBand;
+      chips.push({ key: 'fee', label: fbLabel, clear: () => setFeeBand('') });
+    }
+    if (naacGrade) chips.push({ key: 'naac', label: `NAAC ${naacGrade}`, clear: () => setNaacGrade('') });
+    if (examFilter) chips.push({ key: 'exam', label: examFilter, clear: () => setExamFilter('') });
+    if (query.trim()) chips.push({ key: 'q', label: `"${query.trim()}"`, clear: () => setQuery('') });
+    if (savedOnly) chips.push({ key: 'saved', label: 'Saved Only', clear: () => setSavedOnly(false) });
+    return chips;
+  }, [ownership, lockCity, city, feeBand, naacGrade, examFilter, query, savedOnly]);
+
   const resetAll = () => {
     setQuery('');
     setOwnership('All');
@@ -330,18 +376,40 @@ export function RankingDirectoryClient({
       ? `Top Colleges in ${geographyLabel} ${currentYear}`
       : `Top ${activeTab.courseTitle} Colleges in ${geographyLabel} ${currentYear}`;
 
+  const effectiveH1 =
+    pageH1 && activeCourseKey === initialCourseKey
+      ? pageH1
+      : `${headlinePrefix}: Fees, Placements, Rankings & Cutoff`;
+
   return (
     <div className="space-y-6">
       {defaultHeader && (
         <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
           <nav aria-label="Dynamic Breadcrumb" className="mb-3 flex flex-wrap items-center gap-1.5 text-xs text-slate-500">
-            <Link href="/" className="font-medium text-blue-700 hover:underline">
-              Home
-            </Link>
-            <span>&rsaquo;</span>
-            <span>{geographyLabel}</span>
-            <span>&rsaquo;</span>
-            <span className="font-semibold text-slate-800">{courseDisplayLabel}</span>
+            {siloBreadcrumbs && siloBreadcrumbs.length >= 2 && activeCourseKey === initialCourseKey ? (
+              siloBreadcrumbs.map((crumb, idx) => (
+                <React.Fragment key={crumb.href}>
+                  {idx > 0 && <span>&rsaquo;</span>}
+                  {idx === siloBreadcrumbs.length - 1 ? (
+                    <span className="font-semibold text-slate-800">{crumb.name}</span>
+                  ) : (
+                    <Link href={crumb.href} className="font-medium text-blue-700 hover:underline">
+                      {crumb.name}
+                    </Link>
+                  )}
+                </React.Fragment>
+              ))
+            ) : (
+              <>
+                <Link href="/" className="font-medium text-blue-700 hover:underline">
+                  Home
+                </Link>
+                <span>&rsaquo;</span>
+                <span>{geographyLabel}</span>
+                <span>&rsaquo;</span>
+                <span className="font-semibold text-slate-800">{courseDisplayLabel}</span>
+              </>
+            )}
           </nav>
 
           <div className="mb-3 flex flex-wrap gap-2 text-xs font-semibold">
@@ -352,17 +420,17 @@ export function RankingDirectoryClient({
               Session {academicSession}
             </span>
             <span className="rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-indigo-800">
-              Govt Autonomy Verified · Zero City Mis-Tags
+              Zero Ads · Pure Merit &amp; ROI Ranked
             </span>
           </div>
 
           <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
-            {headlinePrefix}: Fees, Placements, Rankings &amp; Cutoff
+            {effectiveH1}
           </h1>
           <p className="mt-2 max-w-4xl text-sm text-slate-600">
-            Compare verified {activeTab.slugKey === 'all' ? 'colleges' : activeTab.courseTitle} in {geographyLabel} sorted fairly
-            by merit &amp; NIRF without burying Government or State Autonomous institutions. Switch courses below to inspect
-            course-specific fees, ROI %, cutoffs, and placement packages.
+            Compare verified {activeTab.slugKey === 'all' ? 'colleges' : activeTab.courseTitle} in {geographyLabel} ranked transparently
+            by NIRF, entrance cutoffs, and ROI without paid listing clutter burying Government or State Autonomous institutions.
+            Switch courses below or toggle between Card View and Comparison Table View.
           </p>
         </section>
       )}
@@ -549,13 +617,13 @@ export function RankingDirectoryClient({
         </div>
       </section>
 
-      {/* Main 2-Column Layout: Sticky Left Sidebar + Ranked College Cards */}
+      {/* Main 2-Column Layout: Sticky Left Sidebar + Ranked College Directory */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        {/* Left Sticky Faceted Sidebar */}
+        {/* Left Sticky Faceted Sidebar with Live Counts */}
         <aside aria-label="Faceted College Filters" className="lg:col-span-3">
-          <div className="sticky top-20 space-y-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
+          <div className="sticky top-24 space-y-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
             <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
-              <h2 className="text-sm font-bold text-slate-900">Filter Colleges</h2>
+              <h2 className="text-sm font-bold text-slate-900">FILTERS ({facetCounts.total})</h2>
               <button
                 type="button"
                 onClick={resetAll}
@@ -567,26 +635,26 @@ export function RankingDirectoryClient({
 
             <div>
               <label htmlFor="rank-search" className="mb-1 block text-xs font-semibold text-slate-600">
-                Search Name or Exam
+                Search within ranking
               </label>
               <input
                 id="rank-search"
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="e.g. OUTR, KIIT, BJB..."
+                placeholder="e.g. OUTR, KIIT, XIMB..."
                 className="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-xs text-slate-900 focus:border-blue-600 focus:outline-none"
               />
             </div>
 
             {lockCity ? (
               <div className="rounded-lg border border-emerald-200 bg-emerald-50/70 p-2.5 text-xs text-emerald-900">
-                <strong>City Verified:</strong> {lockCity} only (non-{lockCity} districts strictly excluded).
+                <strong>City Verified:</strong> {lockCity} only (other districts strictly excluded).
               </div>
             ) : (
               <div>
                 <label htmlFor="rank-city" className="mb-1 block text-xs font-semibold text-slate-600">
-                  City
+                  Location / City
                 </label>
                 <select
                   id="rank-city"
@@ -609,9 +677,9 @@ export function RankingDirectoryClient({
               <div className="space-y-1.5 text-xs">
                 {(
                   [
-                    ['All', 'All (Govt & Private)'],
-                    ['Government', 'Government / INI / Autonomous'],
-                    ['Private', 'Private / Deemed University'],
+                    ['All', `All (${facetCounts.total})`],
+                    ['Government', `Govt / INI / Auton. (${facetCounts.govt})`],
+                    ['Private', `Private / Deemed (${facetCounts.pvt})`],
                   ] as const
                 ).map(([val, label]) => (
                   <label key={val} className="flex cursor-pointer items-center gap-2 text-slate-700">
@@ -630,7 +698,7 @@ export function RankingDirectoryClient({
 
             <div>
               <label htmlFor="rank-feeband" className="mb-1 block text-xs font-semibold text-slate-600">
-                Total Fee Band
+                Total Fees
               </label>
               <select
                 id="rank-feeband"
@@ -640,7 +708,7 @@ export function RankingDirectoryClient({
               >
                 {FEE_BANDS.map((fb) => (
                   <option key={fb.key} value={fb.key}>
-                    {fb.label}
+                    {fb.label} ({facetCounts.feeCounts[fb.key] ?? 0})
                   </option>
                 ))}
               </select>
@@ -659,7 +727,7 @@ export function RankingDirectoryClient({
                 <option value="">All NAAC Grades</option>
                 {NAAC_OPTIONS.map((g) => (
                   <option key={g} value={g}>
-                    NAAC {g}
+                    NAAC {g} ({facetCounts.naacCounts[g] ?? 0})
                   </option>
                 ))}
               </select>
@@ -703,36 +771,182 @@ export function RankingDirectoryClient({
         </aside>
 
         {/* Main Ranked Feed */}
-        <div id="ranked-list" className="space-y-4 lg:col-span-9">
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-2xs">
-            <div className="text-sm font-semibold text-slate-800">
-              Showing <span className="text-blue-700">{filteredAndSorted.length}</span> verified{' '}
-              {activeTab.slugKey === 'all' ? '' : activeTab.tabLabel} colleges in {geographyLabel}
+        <div id="ranked-list" className="space-y-3.5 lg:col-span-9">
+          {/* Quick Pill Strip & Active Filter Chips (Collegedunia + Shiksha Hybrid Bar) */}
+          <div className="space-y-2.5 rounded-xl border border-slate-200 bg-white p-3.5 shadow-2xs">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="text-sm font-semibold text-slate-800">
+                Found <span className="text-blue-700">{filteredAndSorted.length}</span> verified{' '}
+                {activeTab.slugKey === 'all' ? '' : activeTab.tabLabel} colleges in {geographyLabel}
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <div className="inline-flex rounded-lg border border-slate-200 bg-slate-50 p-0.5 text-xs font-semibold">
+                  <button
+                    type="button"
+                    onClick={() => setViewMode('cards')}
+                    className={`rounded-md px-2.5 py-1 transition ${
+                      viewMode === 'cards' ? 'bg-white text-blue-700 shadow-2xs' : 'text-slate-600'
+                    }`}
+                  >
+                    Card View
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setViewMode('table')}
+                    className={`rounded-md px-2.5 py-1 transition ${
+                      viewMode === 'table' ? 'bg-white text-blue-700 shadow-2xs' : 'text-slate-600'
+                    }`}
+                  >
+                    Table View
+                  </button>
+                </div>
+
+                <label htmlFor="rank-sort" className="sr-only">
+                  Sort by
+                </label>
+                <select
+                  id="rank-sort"
+                  value={sortBy}
+                  onChange={(e) => setSortBy(e.target.value as SortKey)}
+                  className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-900 focus:border-blue-600 focus:outline-none"
+                >
+                  <option value="merit">Merit &amp; NIRF Rank (Recommended)</option>
+                  <option value="lowest_fee">Lowest Fees (High ROI)</option>
+                  <option value="highest_avg">Highest Average Package</option>
+                  <option value="highest_pkg">Highest Package</option>
+                </select>
+              </div>
             </div>
 
-            <div className="flex items-center gap-2">
-              <label htmlFor="rank-sort" className="text-xs font-semibold text-slate-600">
-                Sort by:
-              </label>
-              <select
-                id="rank-sort"
-                value={sortBy}
-                onChange={(e) => setSortBy(e.target.value as SortKey)}
-                className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-900 focus:border-blue-600 focus:outline-none"
-              >
-                <option value="merit">Merit &amp; NIRF Rank (Recommended)</option>
-                <option value="lowest_fee">Lowest Fees (High ROI)</option>
-                <option value="highest_avg">Highest Average Package</option>
-                <option value="highest_pkg">Highest Package</option>
-              </select>
-            </div>
+            {activeFilters.length > 0 && (
+              <div className="flex flex-wrap items-center gap-1.5 border-t border-slate-100 pt-2 text-xs">
+                <span className="text-slate-500">Active:</span>
+                {activeFilters.map((chip) => (
+                  <button
+                    key={chip.key}
+                    type="button"
+                    onClick={chip.clear}
+                    className="inline-flex items-center gap-1 rounded-full border border-orange-300 bg-orange-50 px-2.5 py-0.5 font-semibold text-orange-900 hover:bg-orange-100"
+                  >
+                    <span>{chip.label}</span>
+                    <span aria-hidden="true">&times;</span>
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  onClick={resetAll}
+                  className="ml-1 font-semibold text-blue-700 hover:underline"
+                >
+                  Clear All
+                </button>
+              </div>
+            )}
           </div>
 
           {filteredAndSorted.length === 0 ? (
             <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-600">
               No colleges match your selected filters for {activeTab.tabLabel}. Try resetting your filters.
             </div>
+          ) : viewMode === 'table' ? (
+            /* Collegedunia-Inspired Ad-Free 5-Column Vertical Comparison Table */
+            <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-xs">
+              <table className="w-full border-collapse text-left text-xs sm:text-sm">
+                <thead className="bg-[#0b4f56] text-xs font-bold uppercase text-white">
+                  <tr>
+                    <th className="p-3">Rank</th>
+                    <th className="p-3">Colleges &amp; Quick Links</th>
+                    <th className="p-3">Course Fees &amp; OSSP</th>
+                    <th className="p-3">Placements</th>
+                    <th className="p-3">NIRF / NAAC &amp; Actions</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-200">
+                  {filteredAndSorted.map((item, idx) => {
+                    const c = item.college;
+                    const isGovt = c.ownership === 'Government' || c.ownership === 'Government-Aided';
+                    const isCompared = compareSlugs.includes(c.slug);
+                    return (
+                      <tr key={c.slug} className="align-top hover:bg-slate-50">
+                        <td className="p-3 font-extrabold text-slate-800">#{idx + 1}</td>
+                        <td className="p-3">
+                          <Link href={`/colleges/${c.slug}/`} className="font-bold text-blue-700 hover:underline">
+                            {c.name}
+                          </Link>
+                          <div className="mt-0.5 text-xs text-slate-500">
+                            {c.cityName}, {c.district} ·{' '}
+                            <span className={isGovt ? 'font-semibold text-emerald-700' : 'text-slate-600'}>
+                              {c.ownershipDisplay}
+                            </span>
+                          </div>
+                          {c.isFlagship && (
+                            <div className="mt-1.5 flex flex-wrap gap-2 text-[11px] font-semibold text-blue-700">
+                              <Link href={`/colleges/${c.slug}/courses/`} className="hover:underline">Courses</Link>
+                              <span>·</span>
+                              <Link href={`/colleges/${c.slug}/fees/`} className="hover:underline">Fees</Link>
+                              <span>·</span>
+                              <Link href={`/colleges/${c.slug}/placements/`} className="hover:underline">Placements</Link>
+                              <span>·</span>
+                              <Link href={`/colleges/${c.slug}/cutoff/`} className="hover:underline">Cutoff</Link>
+                            </div>
+                          )}
+                        </td>
+                        <td className="p-3">
+                          <div className="font-extrabold text-emerald-800">{item.feeLabel}</div>
+                          <div className="text-[11px] text-slate-500">{item.courseLabel} Total Fee</div>
+                          {item.feeInr !== null && item.feeInr > 0 && (
+                            <Link
+                              href="/ossp-odisha-scholarship-portal/"
+                              className="mt-1 inline-block text-[11px] font-semibold text-indigo-700 hover:underline"
+                            >
+                              e-Medhabruti / TFW Net ROI &rarr;
+                            </Link>
+                          )}
+                        </td>
+                        <td className="p-3">
+                          <div className="font-bold text-slate-900">
+                            {item.avgPkgLabel !== 'Verify Report' ? `${item.avgPkgLabel} Avg` : 'Check Report'}
+                          </div>
+                          {item.highPkgLabel !== '—' && (
+                            <div className="text-xs font-semibold text-emerald-700">{item.highPkgLabel} Highest</div>
+                          )}
+                          {item.roiPercent !== null && item.roiPercent >= 70 && (
+                            <span className="mt-1 inline-block rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] font-bold text-emerald-800">
+                              {item.roiPercent}% ROI
+                            </span>
+                          )}
+                        </td>
+                        <td className="p-3">
+                          <div className="text-xs font-semibold text-slate-700">
+                            {[c.nirfSummary, c.naacGrade ? `NAAC ${c.naacGrade}` : null].filter(Boolean).join(' · ') || 'Official Verified'}
+                          </div>
+                          <div className="mt-2 flex flex-wrap gap-1.5">
+                            <button
+                              type="button"
+                              onClick={() => toggleCompare(c.slug)}
+                              className={`rounded border px-2 py-1 text-[11px] font-semibold ${
+                                isCompared ? 'border-blue-600 bg-blue-50 text-blue-800' : 'border-slate-300 bg-white text-slate-700'
+                              }`}
+                            >
+                              {isCompared ? 'Compared' : '+ Compare'}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setModalCollege(c)}
+                              className="rounded bg-slate-900 px-2 py-1 text-[11px] font-semibold text-white"
+                            >
+                              Details
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
           ) : (
+            /* Shiksha + Collegedunia Hybrid Ranked Card Feed */
             <div className="space-y-3.5">
               {filteredAndSorted.map((item, idx) => {
                 const c = item.college;
@@ -751,7 +965,7 @@ export function RankingDirectoryClient({
                           className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl text-sm font-extrabold ${
                             idx < 3
                               ? 'bg-indigo-700 text-white'
-                              : 'bg-slate-100 text-slate-800 border border-slate-200'
+                              : 'border border-slate-200 bg-slate-100 text-slate-800'
                           }`}
                         >
                           #{idx + 1}
@@ -804,6 +1018,14 @@ export function RankingDirectoryClient({
                         <div className="text-[11px] font-semibold uppercase text-slate-500">Course Fees</div>
                         <div className="mt-0.5 text-sm font-extrabold text-slate-900">{item.feeLabel}</div>
                         <div className="text-xs text-slate-600">{item.courseLabel} Total Fee</div>
+                        {item.feeInr !== null && item.feeInr > 0 && (
+                          <Link
+                            href="/ossp-odisha-scholarship-portal/"
+                            className="mt-1 inline-block text-[11px] font-semibold text-indigo-700 hover:underline"
+                          >
+                            OSSP e-Medhabruti / TFW &rarr;
+                          </Link>
+                        )}
                       </div>
 
                       <div>
@@ -828,8 +1050,23 @@ export function RankingDirectoryClient({
                       </div>
                     </div>
 
+                    {/* Direct Flagship Deep-Links (Shiksha pattern cleanly integrated) */}
+                    {c.isFlagship && (
+                      <div className="mt-3 flex flex-wrap items-center gap-2 border-b border-slate-100 pb-2.5 text-xs font-semibold text-blue-700">
+                        <Link href={`/colleges/${c.slug}/`} className="hover:underline">Admissions</Link>
+                        <span className="text-slate-300">&bull;</span>
+                        <Link href={`/colleges/${c.slug}/courses/`} className="hover:underline">Courses</Link>
+                        <span className="text-slate-300">&bull;</span>
+                        <Link href={`/colleges/${c.slug}/fees/`} className="hover:underline">Fees</Link>
+                        <span className="text-slate-300">&bull;</span>
+                        <Link href={`/colleges/${c.slug}/placements/`} className="hover:underline">Placements</Link>
+                        <span className="text-slate-300">&bull;</span>
+                        <Link href={`/colleges/${c.slug}/cutoff/`} className="hover:underline">Cutoff</Link>
+                      </div>
+                    )}
+
                     {/* Card Action Row */}
-                    <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 pt-1">
+                    <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
                       <div className="flex flex-wrap items-center gap-2">
                         <button
                           type="button"

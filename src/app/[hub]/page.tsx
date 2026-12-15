@@ -28,20 +28,47 @@ import { ChseBseView } from '@/components/ChseBseView';
 import { ScholarshipPortalView } from '@/components/ScholarshipPortalView';
 import { getOdishaScholarshipDataset } from '@/lib/seo/scholarships';
 
-const RANKING_HUB_CONFIG: Record<string, { initialCourseKey: string; lockCity?: string; geographyLabel: string }> = {
+interface RankingHubConfig {
+  initialCourseKey: string;
+  lockCity?: string;
+  geographyLabel: string;
+  initialOwnership?: 'All' | 'Government' | 'Private';
+  initialSortBy?: 'merit' | 'lowest_fee' | 'highest_avg' | 'highest_pkg';
+}
+
+const RANKING_HUB_CONFIG: Record<string, RankingHubConfig> = {
   'colleges-bhubaneswar': { initialCourseKey: 'all', lockCity: 'Bhubaneswar', geographyLabel: 'Bhubaneswar' },
   'btech-colleges-bhubaneswar': { initialCourseKey: 'btech', lockCity: 'Bhubaneswar', geographyLabel: 'Bhubaneswar' },
   'mba-colleges-bhubaneswar': { initialCourseKey: 'mba', lockCity: 'Bhubaneswar', geographyLabel: 'Bhubaneswar' },
   'mca-colleges-bhubaneswar': { initialCourseKey: 'mca', lockCity: 'Bhubaneswar', geographyLabel: 'Bhubaneswar' },
   'bca-colleges-bhubaneswar': { initialCourseKey: 'bca', lockCity: 'Bhubaneswar', geographyLabel: 'Bhubaneswar' },
+  'colleges-cuttack': { initialCourseKey: 'all', lockCity: 'Cuttack', geographyLabel: 'Cuttack' },
+  'colleges-rourkela': { initialCourseKey: 'all', lockCity: 'Rourkela', geographyLabel: 'Rourkela' },
+  'colleges-sambalpur': { initialCourseKey: 'all', lockCity: 'Sambalpur', geographyLabel: 'Sambalpur' },
+  'colleges-berhampur': { initialCourseKey: 'all', lockCity: 'Berhampur', geographyLabel: 'Berhampur' },
+  'colleges-balasore': { initialCourseKey: 'all', lockCity: 'Balasore', geographyLabel: 'Balasore' },
+  'colleges-puri': { initialCourseKey: 'all', lockCity: 'Puri', geographyLabel: 'Puri' },
+  'engineering-colleges-cuttack': { initialCourseKey: 'engineering', lockCity: 'Cuttack', geographyLabel: 'Cuttack' },
+  'engineering-colleges-rourkela': { initialCourseKey: 'engineering', lockCity: 'Rourkela', geographyLabel: 'Rourkela' },
+  'engineering-colleges-sambalpur': { initialCourseKey: 'engineering', lockCity: 'Sambalpur', geographyLabel: 'Sambalpur' },
+  'engineering-colleges-berhampur': { initialCourseKey: 'engineering', lockCity: 'Berhampur', geographyLabel: 'Berhampur' },
   'colleges-odisha': { initialCourseKey: 'all', geographyLabel: 'Odisha' },
+  'private-colleges-odisha': { initialCourseKey: 'all', geographyLabel: 'Odisha', initialOwnership: 'Private' },
+  'government-colleges-odisha': { initialCourseKey: 'all', geographyLabel: 'Odisha', initialOwnership: 'Government' },
   'engineering-colleges-odisha': { initialCourseKey: 'engineering', geographyLabel: 'Odisha' },
   'btech-colleges-odisha': { initialCourseKey: 'btech', geographyLabel: 'Odisha' },
+  'private-engineering-colleges-odisha': { initialCourseKey: 'engineering', geographyLabel: 'Odisha', initialOwnership: 'Private' },
+  'government-engineering-colleges-odisha': { initialCourseKey: 'engineering', geographyLabel: 'Odisha', initialOwnership: 'Government' },
+  'btech-colleges-odisha-low-fees': { initialCourseKey: 'btech', geographyLabel: 'Odisha', initialSortBy: 'lowest_fee' },
+  'ojee-engineering-colleges-odisha': { initialCourseKey: 'engineering', geographyLabel: 'Odisha' },
+  'top-10-engineering-colleges-in-odisha': { initialCourseKey: 'engineering', geographyLabel: 'Odisha' },
   'top-mtech-colleges-in-odisha': { initialCourseKey: 'mtech', geographyLabel: 'Odisha' },
   'polytechnic-colleges-in-odisha': { initialCourseKey: 'polytechnic', geographyLabel: 'Odisha' },
   'bca-colleges-odisha': { initialCourseKey: 'bca', geographyLabel: 'Odisha' },
   'mca-colleges-odisha': { initialCourseKey: 'mca', geographyLabel: 'Odisha' },
   'mba-colleges-odisha': { initialCourseKey: 'mba', geographyLabel: 'Odisha' },
+  'mba-colleges-odisha-low-fees': { initialCourseKey: 'mba', geographyLabel: 'Odisha', initialSortBy: 'lowest_fee' },
+  'ojee-mba-colleges-odisha': { initialCourseKey: 'mba', geographyLabel: 'Odisha' },
   'top-bba-colleges-in-odisha': { initialCourseKey: 'bba', geographyLabel: 'Odisha' },
   'bsc-colleges-odisha': { initialCourseKey: 'bsc', geographyLabel: 'Odisha' },
 };
@@ -250,12 +277,16 @@ export default async function HubDirectoryPage({
           colleges={rankingPayload.colleges}
           courseTabs={rankingPayload.courseTabs}
           initialCourseKey={rankingConfig.initialCourseKey}
+          initialOwnership={rankingConfig.initialOwnership}
+          initialSortBy={rankingConfig.initialSortBy}
           lockCity={rankingConfig.lockCity}
           geographyLabel={rankingConfig.geographyLabel}
           currentYear={currentYear}
           academicSession={academicSession}
           lastUpdatedDisplay={lastUpdatedDisplay}
           defaultHeader={true}
+          pageH1={page.h1}
+          siloBreadcrumbs={breadcrumbs.map((b) => ({ name: b.name, href: new URL(b.url).pathname }))}
         />
       ) : (
         <>
