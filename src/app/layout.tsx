@@ -65,16 +65,20 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             </div>
 
             <div className="grid grid-cols-2 gap-3 border-t border-[#e2e8f0] pt-5 text-xs text-[#475569] sm:grid-cols-3 md:grid-cols-6">
+              <Link href="/colleges/" className="hover:text-[#ff5522]">All Colleges</Link>
+              <Link href="/colleges/odisha/" className="hover:text-[#ff5522]">Odisha Colleges</Link>
+              <Link href="/engineering/" className="hover:text-[#ff5522]">Engineering</Link>
+              <Link href="/management/" className="hover:text-[#ff5522]">Management</Link>
+              <Link href="/science/" className="hover:text-[#ff5522]">Science</Link>
               <Link href="/colleges-bhubaneswar/" className="hover:text-[#ff5522]">Bhubaneswar Colleges</Link>
               <Link href="/colleges-cuttack/" className="hover:text-[#ff5522]">Cuttack Colleges</Link>
               <Link href="/colleges-rourkela/" className="hover:text-[#ff5522]">Rourkela Colleges</Link>
               <Link href="/colleges-sambalpur/" className="hover:text-[#ff5522]">Sambalpur Colleges</Link>
               <Link href="/colleges-berhampur/" className="hover:text-[#ff5522]">Berhampur Colleges</Link>
               <Link href="/autonomous-colleges-odisha/" className="hover:text-[#ff5522]">Autonomous Colleges</Link>
-              <Link href="/btech-colleges-odisha/" className="hover:text-[#ff5522]">BTech Colleges</Link>
-              <Link href="/bca-colleges-odisha/" className="hover:text-[#ff5522]">BCA Colleges</Link>
-              <Link href="/bsc-colleges-odisha/" className="hover:text-[#ff5522]">BSc Colleges</Link>
-              <Link href="/private-colleges-odisha/" className="hover:text-[#ff5522]">Private Colleges</Link>
+              <Link href="/btech/" className="hover:text-[#ff5522]">B.Tech Directory</Link>
+              <Link href="/bca/" className="hover:text-[#ff5522]">BCA Directory</Link>
+              <Link href="/mba/" className="hover:text-[#ff5522]">MBA Directory</Link>
               <Link href="/cbse-board/" className="hover:text-[#ff5522]">CBSE Board Hub</Link>
               <Link href="/chse-board/" className="hover:text-[#ff5522]">CHSE Board Hub</Link>
               <Link href="/boards/" className="hover:text-[#ff5522]">All Boards Hub</Link>

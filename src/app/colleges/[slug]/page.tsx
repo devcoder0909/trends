@@ -21,6 +21,15 @@ import { buildBreadcrumbSchema, buildCollegeSchema, buildFaqSchema, type FaqItem
 import { JsonLd } from '@/components/JsonLd';
 import { CollegeShell } from '@/components/CollegeShell';
 import { CollegeCard } from '@/components/CollegeCard';
+import {
+  ArrowRightIcon,
+  AwardIcon,
+  BriefcaseIcon,
+  BuildingIcon,
+  CheckCircleIcon,
+  GraduationCapIcon,
+  ShieldCheckIcon,
+} from '@/components/Icons';
 
 export const dynamicParams = false;
 
@@ -195,7 +204,7 @@ export default async function CollegeProfilePage({
       ? [
           {
             question: `What is the total fee at ${focusName} for ${academicSession}?`,
-            answer: `${feeFaqs.join('; ')}. Confirm semester charges and hostel fees on ${college.officialWebsite || 'the official website'}.`,
+            answer: `${feeFaqs.join('; ')}. Confirm semester charges and hostel fees on the official institutional portal.`,
           },
         ]
       : []),
@@ -215,9 +224,7 @@ export default async function CollegeProfilePage({
       ? [
           {
             question: `Where do students apply for ${focusName} courses in Odisha?`,
-            answer: college.officialWebsite
-              ? `Applications and official admission notices for ${courseRows.slice(0, 4).map((c) => c.title).join(', ')} are published at ${college.officialWebsite}.`
-              : `Verify admissions through official Odisha counseling portals (OJEE / JoSAA / SAMS Odisha).`,
+            answer: `Verify applications and official admission notices for ${courseRows.slice(0, 4).map((c) => c.title).join(', ')} through the official institutional portal and Odisha counseling authorities (OJEE / JoSAA / SAMS Odisha).`,
           },
         ]
       : []),
@@ -272,6 +279,13 @@ export default async function CollegeProfilePage({
     buildFaqSchema(faqs),
   ];
 
+  const hasVerifiedIntake = courseRows.some((r) => r.intake !== '—');
+  const hasPlacementSection =
+    placementMetrics.length > 0 || Boolean(stats.placementSummary) || Boolean(college.placements.reportingNote);
+  const rankingAccreditationText = [stats.nirfSummary, stats.naacGrade ? `NAAC ${stats.naacGrade}` : null]
+    .filter(Boolean)
+    .join(' · ');
+
   return (
     <CollegeShell
       college={college}
@@ -283,86 +297,135 @@ export default async function CollegeProfilePage({
       <JsonLd schemas={schemas} />
 
       <section aria-label="At a glance summary" className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="card-editorial p-5">
+        <div className="card-editorial p-4 sm:p-5">
           <div className="text-[11px] font-semibold uppercase tracking-[0.3px] text-[#64748b]">Location</div>
           <div className="mt-1.5 text-sm font-semibold text-[#0f172a]">
             {college.cityName}, {college.district ?? college.cityName}
           </div>
         </div>
-        <div className="card-editorial p-5">
-          <div className="text-[11px] font-semibold uppercase tracking-[0.3px] text-[#64748b]">Established</div>
-          <div className="num-mono mt-1.5 text-base font-medium text-[#0f172a]">
-            {college.establishedYear ?? 'Check official portal'}
+        {college.establishedYear && (
+          <div className="card-editorial p-4 sm:p-5">
+            <div className="text-[11px] font-semibold uppercase tracking-[0.3px] text-[#64748b]">Established</div>
+            <div className="num-mono mt-1.5 text-base font-medium text-[#0f172a]">{college.establishedYear}</div>
           </div>
-        </div>
-        <div className="card-editorial p-5">
+        )}
+        <div className="card-editorial p-4 sm:p-5">
           <div className="text-[11px] font-semibold uppercase tracking-[0.3px] text-[#64748b]">Entrance Exams</div>
           <div className="mt-1.5 text-sm font-semibold text-[#0f172a]">{exams}</div>
         </div>
-        <div className="card-editorial p-5">
-          <div className="text-[11px] font-semibold uppercase tracking-[0.3px] text-[#64748b]">NIRF / NAAC</div>
-          <div className="num-mono mt-1.5 text-sm font-medium text-[#ff5522]">
-            {[stats.nirfSummary, stats.naacGrade ? `NAAC ${stats.naacGrade}` : null].filter(Boolean).join(' · ') ||
-              'Not listed'}
+        {rankingAccreditationText && (
+          <div className="card-editorial p-4 sm:p-5">
+            <div className="text-[11px] font-semibold uppercase tracking-[0.3px] text-[#64748b]">Rankings &amp; NAAC</div>
+            <div className="num-mono mt-1.5 text-sm font-medium text-[#ff5522]">{rankingAccreditationText}</div>
           </div>
-        </div>
+        )}
       </section>
 
-      <section className="card-editorial p-6">
-        <h2 className="text-xl font-semibold tracking-[-0.2px] text-[#0f172a]">{focusName} Verified Highlights ({currentYear})</h2>
-        <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[#475569]">
-          {college.highlights.map((h) => (
-            <li key={h}>{h}</li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="table-shell">
-        <div className="border-b border-[#f1f5f9] px-5 py-3.5">
-          <h2 className="text-lg font-semibold tracking-[-0.2px] text-[#0f172a] sm:text-xl">
-            {focusName} Offered Courses &amp; Total Fees ({academicSession})
+      {college.highlights.length > 0 && (
+        <section className="card-editorial p-5 sm:p-6">
+          <h2 className="flex items-center gap-2 text-lg font-semibold tracking-[-0.2px] text-[#0f172a] sm:text-xl">
+            <AwardIcon className="h-5 w-5 text-[#ff5522]" />
+            <span>{focusName} Key Highlights ({currentYear})</span>
           </h2>
-          {master?.admissionChannel && (
-            <p className="mt-1 text-xs text-[#475569]">
-              <strong className="text-[#0f172a]">Admission Channel:</strong> {master.admissionChannel}
+          <ul className="mt-3 space-y-2 text-sm leading-relaxed text-[#475569]">
+            {college.highlights.map((h) => (
+              <li key={h} className="flex items-start gap-2">
+                <CheckCircleIcon className="mt-1 h-4 w-4 shrink-0 text-[#15803d]" />
+                <span>{h}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {courseRows.length > 0 && (
+        <section className="table-shell">
+          <div className="border-b border-[#f1f5f9] px-5 py-3.5">
+            <h2 className="flex items-center gap-2 text-lg font-semibold tracking-[-0.2px] text-[#0f172a] sm:text-xl">
+              <GraduationCapIcon className="h-5 w-5 text-[#ff5522]" />
+              <span>Courses &amp; Fee Structure ({academicSession})</span>
+            </h2>
+            {master?.admissionChannel && (
+              <p className="mt-1 text-xs text-[#475569]">
+                <strong className="text-[#0f172a]">Admission Channel:</strong> {master.admissionChannel}
+              </p>
+            )}
+          </div>
+          <table className="data-table">
+            <thead>
+              <tr>
+                <th>Program</th>
+                <th>Stream</th>
+                <th>Duration</th>
+                {hasVerifiedIntake && <th>Verified Intake</th>}
+                <th>Entrance Exams</th>
+                <th className="text-right">Total Fees</th>
+              </tr>
+            </thead>
+            <tbody>
+              {courseRows.map((row) => (
+                <tr key={row.key}>
+                  <td className="font-semibold text-[#0f172a]">
+                    <div>{row.title}</div>
+                    {row.subtitle && <div className="text-xs font-normal text-[#64748b]">{row.subtitle}</div>}
+                  </td>
+                  <td className="text-[#475569]">{row.stream}</td>
+                  <td className="num-mono whitespace-nowrap text-xs text-[#475569]">{row.duration}</td>
+                  {hasVerifiedIntake && <td className="num-mono whitespace-nowrap text-xs text-[#475569]">{row.intake}</td>}
+                  <td className="text-[#475569]">{row.exams}</td>
+                  <td className="num-mono whitespace-nowrap text-right font-semibold text-[#0f172a]">{row.totalFee}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      )}
+
+      {hasPlacementSection && (
+        <section aria-label="Placement Highlights" className="card-editorial space-y-4 p-5 sm:p-6">
+          <h2 className="flex items-center gap-2 text-lg font-semibold tracking-[-0.2px] text-[#0f172a] sm:text-xl">
+            <BriefcaseIcon className="h-5 w-5 text-[#ff5522]" />
+            <span>Placement Highlights ({currentYear})</span>
+          </h2>
+
+          {placementMetrics.length > 0 ? (
+            <div className="space-y-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {placementMetrics.map((metric) => (
+                  <div key={metric.label} className="rounded-lg border border-[#e2e8f0] bg-[#f8fafc] p-4">
+                    <div className="text-[11px] font-semibold uppercase tracking-[0.3px] text-[#64748b]">{metric.label}</div>
+                    <div className="num-mono mt-1 text-base font-medium text-[#15803d]">{metric.value}</div>
+                  </div>
+                ))}
+              </div>
+              {topRecruiters.length > 0 && (
+                <div>
+                  <div className="mb-2 text-[11px] font-semibold uppercase tracking-[0.3px] text-[#64748b]">Top Recruiters</div>
+                  <div className="flex flex-wrap gap-2">
+                    {topRecruiters.map((recruiter) => (
+                      <span
+                        key={recruiter}
+                        className="rounded-full bg-[#f1f5f9] px-3 py-1 text-xs font-semibold text-[#1e293b]"
+                      >
+                        {recruiter}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          ) : (
+            <p className="text-sm text-[#475569]">
+              {stats.placementSummary ?? college.placements.reportingNote}
             </p>
           )}
-        </div>
-        <table className="data-table">
-          <thead>
-            <tr>
-              <th>Program</th>
-              <th>Stream</th>
-              <th>Duration</th>
-              <th>Verified Intake</th>
-              <th>Entrance Exams</th>
-              <th className="text-right">Verified Total Fees</th>
-            </tr>
-          </thead>
-          <tbody>
-            {courseRows.map((row) => (
-              <tr key={row.key}>
-                <td className="font-semibold text-[#0f172a]">
-                  <div>{row.title}</div>
-                  {row.subtitle && <div className="text-xs font-normal text-[#64748b]">{row.subtitle}</div>}
-                </td>
-                <td className="text-[#475569]">{row.stream}</td>
-                <td className="num-mono whitespace-nowrap text-xs text-[#475569]">{row.duration}</td>
-                <td className="num-mono whitespace-nowrap text-xs text-[#475569]">{row.intake}</td>
-                <td className="text-[#475569]">{row.exams}</td>
-                <td className="num-mono whitespace-nowrap text-right font-semibold text-[#0f172a]">{row.totalFee}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </section>
+        </section>
+      )}
 
-      <section
-        aria-label="Cutoff, Seat Intake and Placement Highlights"
-        className="card-editorial space-y-4 p-6"
-      >
-        <h2 className="text-xl font-semibold tracking-[-0.2px] text-[#0f172a]">
-          Cutoff, Seat Intake &amp; Placement Highlights ({currentYear})
+      <section aria-label="Admissions and Entrance Details" className="card-editorial space-y-4 p-5 sm:p-6">
+        <h2 className="flex items-center gap-2 text-lg font-semibold tracking-[-0.2px] text-[#0f172a] sm:text-xl">
+          <BuildingIcon className="h-5 w-5 text-[#ff5522]" />
+          <span>Admission &amp; Entrance Process ({academicSession})</span>
         </h2>
 
         <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
@@ -375,7 +438,7 @@ export default async function CollegeProfilePage({
             </div>
           </div>
           <div className="rounded-lg border border-[#f1f5f9] bg-[#f8fafc] p-4">
-            <div className="text-[11px] font-semibold uppercase tracking-[0.3px] text-[#64748b]">Cutoff Snapshot</div>
+            <div className="text-[11px] font-semibold uppercase tracking-[0.3px] text-[#64748b]">Cutoff &amp; Merit Basis</div>
             <div className="mt-1 text-sm font-semibold text-[#0f172a]">
               {master?.cutoffSnapshot ??
                 (college.admission.acceptedExams.value?.length
@@ -383,85 +446,52 @@ export default async function CollegeProfilePage({
                   : 'Merit and institutional counselling.')}
             </div>
           </div>
-          <div className="rounded-lg border border-[#f1f5f9] bg-[#f8fafc] p-4">
-            <div className="text-[11px] font-semibold uppercase tracking-[0.3px] text-[#64748b]">Seat Intake Snapshot</div>
-            <div className="num-mono mt-1 text-sm font-medium text-[#0f172a]">
-              {master?.seatIntakeSnapshot ?? stats.seatSummary ?? 'Verify seat matrix on official portal'}
-            </div>
-          </div>
-        </div>
-
-        {placementMetrics.length > 0 ? (
-          <div className="space-y-3">
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {placementMetrics.map((metric) => (
-                <div key={metric.label} className="rounded-lg border border-[#e2e8f0] bg-[#f8fafc] p-4">
-                  <div className="text-[11px] font-semibold uppercase tracking-[0.3px] text-[#64748b]">{metric.label}</div>
-                  <div className="num-mono mt-1 text-base font-medium text-[#15803d]">{metric.value}</div>
-                </div>
-              ))}
-            </div>
-            {topRecruiters.length > 0 && (
-              <div>
-                <div className="mb-2 text-[11px] font-semibold uppercase tracking-[0.3px] text-[#64748b]">Top Recruiters</div>
-                <div className="flex flex-wrap gap-2">
-                  {topRecruiters.map((recruiter) => (
-                    <span
-                      key={recruiter}
-                      className="rounded-full bg-[#f1f5f9] px-3 py-1 text-xs font-semibold text-[#1e293b]"
-                    >
-                      {recruiter}
-                    </span>
-                  ))}
-                </div>
+          {(master?.seatIntakeSnapshot || stats.seatSummary) && (
+            <div className="rounded-lg border border-[#f1f5f9] bg-[#f8fafc] p-4">
+              <div className="text-[11px] font-semibold uppercase tracking-[0.3px] text-[#64748b]">Seat Intake Snapshot</div>
+              <div className="num-mono mt-1 text-sm font-medium text-[#0f172a]">
+                {master?.seatIntakeSnapshot ?? stats.seatSummary}
               </div>
-            )}
-          </div>
-        ) : (
-          <p className="text-sm text-[#475569]">
-            <strong className="text-[#0f172a]">Placement Overview:</strong>{' '}
-            {stats.placementSummary ?? college.placements.reportingNote ?? 'Pending verified NIRF placement disclosure'}
-          </p>
-        )}
+            </div>
+          )}
+        </div>
       </section>
 
-      <section className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <div className="card-editorial p-6">
-          <h2 className="text-lg font-semibold text-[#0f172a]">{focusName} Fees &amp; Placements ({currentYear})</h2>
-          <p className="mt-2 text-sm text-[#475569]">
-            <strong className="text-[#0f172a]">Fee Overview:</strong> {stats.feeSummary ?? college.fees.feeNotes ?? 'Verify on official website.'}
-          </p>
-          <p className="mt-2 text-sm text-[#475569]">
-            <strong className="text-[#0f172a]">Placement Overview:</strong>{' '}
-            {stats.placementSummary ?? college.placements.reportingNote ?? 'Pending verified NIRF placement disclosure.'}
-          </p>
-        </div>
-
-        <div className="card-editorial p-6">
-          <h2 className="text-lg font-semibold text-[#0f172a]">Source Attribution &amp; Trust Signals</h2>
-          <ul className="mt-2 space-y-2 text-xs text-[#475569]">
-            {college.sourceRecords.map((src) => (
-              <li key={src.sourceUrl}>
-                <strong className="text-[#0f172a]">{src.sourceName}</strong> ({src.verifiedAt}) —{' '}
-                <a
-                  href={src.sourceUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[#ff5522] hover:underline"
-                >
-                  {src.sourceUrl}
-                </a>
-              </li>
+      <section className="card-editorial p-5 sm:p-6">
+        <h2 className="flex items-center gap-2 text-lg font-semibold text-[#0f172a]">
+          <ShieldCheckIcon className="h-5 w-5 text-[#15803d]" />
+          <span>Rankings, Approvals &amp; Verification</span>
+        </h2>
+        {(college.approvals.length > 0 || college.accreditations.length > 0 || college.rankings.length > 0) && (
+          <div className="mt-3 flex flex-wrap gap-2 text-xs">
+            {college.approvals.map((ap) => (
+              <span key={ap.body} className="rounded-full bg-[#f0fdf4] px-3 py-1 font-medium text-[#15803d]">
+                Approved: {ap.body}
+              </span>
             ))}
-          </ul>
-          <p className="num-mono mt-3 text-xs text-[#64748b]">
-            Last Verified: {college.lastVerified} · Reviewed by{' '}
-            <strong className="text-[#0f172a]">{SITE_NAME} Editorial Desk</strong> (
-            <Link href="/editorial-policy-and-data-sources/" className="text-[#ff5522] hover:underline">
+            {college.accreditations.map((ac) => (
+              <span key={ac.body} className="rounded-full bg-[#f0fdf4] px-3 py-1 font-medium text-[#15803d]">
+                {ac.body}: {ac.gradeOrStatus}
+              </span>
+            ))}
+            {college.rankings.map((rk) => (
+              <span key={`${rk.framework}-${rk.category}`} className="num-mono rounded-full bg-[#fff3ee] px-3 py-1 font-medium text-[#ff5522]">
+                {rk.framework} {rk.year} {rk.category} {rk.rank ? `#${rk.rank}` : `(${rk.rankBand})`}
+              </span>
+            ))}
+          </div>
+        )}
+        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#64748b]">
+          <span>
+            Sources: {college.sourceRecords.map((s) => `${s.sourceName} (${s.verifiedAt})`).join(' · ')}
+          </span>
+          <span className="num-mono">
+            Last Verified: {college.lastVerified} · Reviewed by <strong className="text-[#0f172a]">{SITE_NAME} Editorial Desk</strong> (
+            <Link href="/editorial-policy-and-data-sources/" className="font-medium text-[#ff5522] hover:underline">
               Sources &amp; Policy
             </Link>
             )
-          </p>
+          </span>
         </div>
       </section>
 
@@ -475,9 +505,10 @@ export default async function CollegeProfilePage({
               <Link
                 key={cmp.slug}
                 href={cmp.fullSlug}
-                className="shrink-0 rounded-full border border-[#ffcab8] bg-[#fff3ee] px-3.5 py-1.5 text-xs font-semibold text-[#ff5522] transition hover:bg-[#ffe4d9]"
+                className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#ffcab8] bg-[#fff3ee] px-3.5 py-1.5 text-xs font-semibold text-[#ff5522] transition hover:bg-[#ffe4d9]"
               >
-                {smartTitle(cmp.primaryKeyword)} &rarr;
+                <span>{smartTitle(cmp.primaryKeyword)}</span>
+                <ArrowRightIcon className="h-3.5 w-3.5" />
               </Link>
             ))}
           </div>

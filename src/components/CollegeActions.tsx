@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { useDirectory } from './DirectoryProvider';
+import { BookmarkIcon, ScaleIcon } from './Icons';
 
 export function CollegeActions({ slug, name }: { slug: string; name: string }) {
   const { shortlistedSlugs, compareSlugs, toggleShortlist, toggleCompare, setCompareDrawerOpen } = useDirectory();
@@ -9,40 +10,42 @@ export function CollegeActions({ slug, name }: { slug: string; name: string }) {
   const isCompared = compareSlugs.includes(slug);
 
   return (
-    <div className="flex flex-wrap items-center gap-2.5">
+    <div className="flex flex-wrap items-center gap-2">
       <button
         type="button"
         onClick={() => toggleShortlist(slug)}
         aria-pressed={isSaved}
-        className={`rounded-lg px-4 py-2 text-xs font-semibold transition ${
+        className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition ${
           isSaved
             ? 'border border-[#ffcab8] bg-[#fff3ee] text-[#ff5522]'
-            : 'border border-[#e2e8f0] bg-white text-[#0f172a] hover:bg-[#f1f5f9]'
+            : 'border border-[#e2e8f0] bg-white text-[#0f172a] hover:bg-[#f8fafc]'
         }`}
       >
-        {isSaved ? `Saved ${name}` : `Save ${name}`}
+        <BookmarkIcon className="h-3.5 w-3.5" filled={isSaved} />
+        <span>{isSaved ? 'Saved' : 'Save'}</span>
       </button>
 
       <button
         type="button"
         onClick={() => toggleCompare(slug)}
         aria-pressed={isCompared}
-        className={`rounded-lg px-4 py-2 text-xs font-semibold transition ${
+        className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition ${
           isCompared
-            ? 'bg-[#ff5522] text-white'
-            : 'border border-[#e2e8f0] bg-white text-[#0f172a] hover:bg-[#f1f5f9]'
+            ? 'bg-[#0f172a] text-white'
+            : 'border border-[#e2e8f0] bg-white text-[#0f172a] hover:bg-[#f8fafc]'
         }`}
       >
-        {isCompared ? 'Added to Compare' : '+ Add to Compare'}
+        <ScaleIcon className="h-3.5 w-3.5" />
+        <span>{isCompared ? 'Added to Compare' : 'Compare'}</span>
       </button>
 
       {compareSlugs.length >= 2 && (
         <button
           type="button"
           onClick={() => setCompareDrawerOpen(true)}
-          className="rounded-lg bg-[#ff5522] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#e04416]"
+          className="inline-flex items-center gap-1.5 rounded-lg bg-[#0f172a] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#1e293b]"
         >
-          Open Compare ({compareSlugs.length})
+          <span>Compare ({compareSlugs.length})</span>
         </button>
       )}
     </div>

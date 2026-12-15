@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { getCompactColleges } from '@/lib/data/colleges';
+import { buildCourseNavItems } from '@/lib/data/course-nav';
+import { getRankedSlugsByCourseMap } from '@/lib/seo/programmatic-taxonomy';
 import { HUB_DEFINITIONS } from '@/lib/seo/hubs';
 import { getUnifiedCbsePages } from '@/lib/seo/cbse';
 import {
@@ -14,7 +16,9 @@ import { getSeoYear } from '@/lib/seo/year';
 import { smartTitle } from '@/lib/seo/seo-core';
 import { buildWebsiteSchema } from '@/lib/schema/jsonld';
 import { JsonLd } from '@/components/JsonLd';
+import { CourseNavChips } from '@/components/CourseNavChips';
 import { DirectoryClient } from '@/components/DirectoryClient';
+import { ArrowRightIcon } from '@/components/Icons';
 
 export function generateMetadata(): Metadata {
   const { academicSession } = getSeoYear();
@@ -29,7 +33,7 @@ export function generateMetadata(): Metadata {
 }
 
 export default async function HomePage() {
-  const [colleges, unifiedPages, cbsePages, boardPillars, examHubs, interactiveTools, comparisonPages] =
+  const [colleges, unifiedPages, cbsePages, boardPillars, examHubs, interactiveTools, comparisonPages, rankedSlugsMap] =
     await Promise.all([
       getCompactColleges(),
       getUnifiedFlatPages(),
@@ -38,7 +42,12 @@ export default async function HomePage() {
       getEntranceExamHubs(),
       getInteractiveTools(),
       getComparisonPages(),
+      getRankedSlugsByCourseMap(),
     ]);
+  const courseNavItems = buildCourseNavItems(colleges, {
+    activeKey: 'all',
+    rankedSlugsByCourse: rankedSlugsMap,
+  });
 
   const { currentYear, academicSession, lastUpdatedDisplay } = getSeoYear();
   const streamHubs = HUB_DEFINITIONS.filter((h) => h.kind === 'stream' || h.kind === 'institution' || h.kind === 'ownership');
@@ -146,6 +155,8 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
+      <CourseNavChips items={courseNavItems} ariaLabel="Browse Odisha colleges by stream or course" />
 
       <section aria-label="Counselling and scholarship pillar guides">
         <h2 className="mb-3 text-lg font-semibold tracking-[-0.2px] text-[#0f172a] sm:text-xl">
@@ -421,10 +432,11 @@ export default async function HomePage() {
 
       <div className="flex justify-center">
         <Link
-          href="/colleges-odisha/"
-          className="pill-cta-primary px-6 py-2.5 text-sm"
+          href="/colleges/odisha/"
+          className="pill-cta-primary inline-flex items-center gap-1.5 px-6 py-2.5 text-sm"
         >
-          Browse All {colleges.length} Odisha Colleges &rarr;
+          <span>Browse All {colleges.length} Odisha Colleges</span>
+          <ArrowRightIcon className="h-4 w-4" />
         </Link>
       </div>
     </div>

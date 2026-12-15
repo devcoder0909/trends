@@ -6,6 +6,7 @@ import { getSeoYear } from '@/lib/seo/year';
 import { Breadcrumbs } from './Breadcrumbs';
 import { CollegeActions } from './CollegeActions';
 import { CollegeLogo } from './CollegeLogo';
+import { AwardIcon, ExternalLinkIcon, MapPinIcon, ShieldCheckIcon } from './Icons';
 
 interface Props {
   college: CollegeRecord;
@@ -68,8 +69,9 @@ export async function CollegeShell({ college, activeTab, h1, subtitle, logoUrl, 
             {college.institutionType}
           </span>
           {naac && (
-            <span className="rounded bg-[#f0fdf4] px-2.5 py-1 text-[#15803d]">
-              NAAC {naac.gradeOrStatus}
+            <span className="inline-flex items-center gap-1 rounded bg-[#f0fdf4] px-2.5 py-1 text-[#15803d]">
+              <AwardIcon className="h-3.5 w-3.5" />
+              <span>NAAC {naac.gradeOrStatus}</span>
             </span>
           )}
           {nirf && (
@@ -77,8 +79,9 @@ export async function CollegeShell({ college, activeTab, h1, subtitle, logoUrl, 
               NIRF {nirf.year} {nirf.category} {nirf.rank ? `#${nirf.rank}` : `(${nirf.rankBand})`}
             </span>
           )}
-          <span className="num-mono rounded bg-[#f8fafc] px-2.5 py-1 text-[#64748b]">
-            Session {academicSession} · Updated {lastUpdatedDisplay}
+          <span className="num-mono inline-flex items-center gap-1 rounded bg-[#f8fafc] px-2.5 py-1 text-[#64748b]">
+            <ShieldCheckIcon className="h-3.5 w-3.5 text-[#15803d]" />
+            <span>Session {academicSession} · Updated {lastUpdatedDisplay}</span>
           </span>
         </div>
 
@@ -89,12 +92,17 @@ export async function CollegeShell({ college, activeTab, h1, subtitle, logoUrl, 
             logoUrl={resolvedLogoUrl}
             ownership={college.ownership}
             size="lg"
+            priority
           />
-          <div>
-            <h1 className="text-2xl font-semibold tracking-[-0.6px] text-[#0f172a] sm:text-[32px] sm:leading-[1.2]">
+          <div className="min-w-0 flex-1">
+            <h1 className="text-2xl font-semibold tracking-[-0.5px] text-[#0f172a] sm:text-[30px] sm:leading-[1.2]">
               {h1}
             </h1>
-            <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-[#475569] sm:text-[15px]">{subtitle}</p>
+            <p className="mt-1.5 inline-flex items-center gap-1.5 text-xs font-medium text-[#64748b]">
+              <MapPinIcon className="h-3.5 w-3.5 text-[#94a3b8]" />
+              <span>{college.cityName}, Odisha</span>
+            </p>
+            <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#475569] sm:text-[15px]">{subtitle}</p>
           </div>
         </div>
 
@@ -106,9 +114,11 @@ export async function CollegeShell({ college, activeTab, h1, subtitle, logoUrl, 
               href={college.officialWebsite}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-lg bg-[#ff5522] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#e04416]"
+              aria-label={`Visit official website of ${focusName}`}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#ff5522] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#e04416]"
             >
-              Visit Official Website ({new URL(college.officialWebsite).hostname}) &rarr;
+              <span>Visit</span>
+              <ExternalLinkIcon className="h-3.5 w-3.5" />
             </a>
           )}
         </div>

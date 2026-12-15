@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { useDirectory } from './DirectoryProvider';
 import { CollegeLogo } from './CollegeLogo';
+import { BookmarkIcon, ScaleIcon, XIcon } from './Icons';
 
 export function CompareBar() {
   const {
@@ -42,28 +43,30 @@ export function CompareBar() {
                 onClick={() => setShortlistOpen((v) => !v)}
                 className="inline-flex items-center gap-1.5 rounded-lg border border-[#e2e8f0] bg-[#f8fafc] px-3.5 py-1.5 text-xs font-semibold text-[#0f172a] transition hover:bg-[#f1f5f9]"
               >
+                <BookmarkIcon className="h-3.5 w-3.5 text-[#ff5522]" filled />
                 <span>Saved Shortlist (<span className="num-mono">{shortlistItems.length}</span>)</span>
               </button>
             )}
 
             {compareItems.length > 0 && (
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-xs font-semibold text-[#475569]">
-                  Compare (<span className="num-mono">{compareItems.length}/3</span>):
+                <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#475569]">
+                  <ScaleIcon className="h-3.5 w-3.5" />
+                  <span>Compare (<span className="num-mono">{compareItems.length}/3</span>):</span>
                 </span>
                 {compareItems.map((c) => (
                   <span
                     key={c.slug}
                     className="inline-flex items-center gap-1.5 rounded-full border border-[#ffcab8] bg-[#fff3ee] px-3 py-1 text-xs font-semibold text-[#ff5522]"
                   >
-                    {c.shortName}
+                    <span>{c.shortName}</span>
                     <button
                       type="button"
                       onClick={() => toggleCompare(c.slug)}
                       aria-label={`Remove ${c.shortName} from compare`}
                       className="text-[#ff5522] hover:text-[#0f172a]"
                     >
-                      &times;
+                      <XIcon className="h-3 w-3" />
                     </button>
                   </span>
                 ))}
@@ -122,7 +125,7 @@ export function CompareBar() {
                       aria-label={`Remove ${c.shortName} from saved shortlist`}
                       className="text-[#64748b] hover:text-[#0f172a]"
                     >
-                      &times;
+                      <XIcon className="h-3 w-3" />
                     </button>
                   </div>
                 ))}
@@ -145,9 +148,10 @@ export function CompareBar() {
               <button
                 type="button"
                 onClick={() => setCompareDrawerOpen(false)}
-                className="rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#0f172a] hover:bg-[#f1f5f9]"
+                className="inline-flex items-center gap-1 rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#0f172a] hover:bg-[#f1f5f9]"
               >
-                Close
+                <span>Close</span>
+                <XIcon className="h-3.5 w-3.5" />
               </button>
             </div>
 

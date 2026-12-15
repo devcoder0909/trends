@@ -4,6 +4,7 @@ import React, { useEffect } from 'react';
 import Link from 'next/link';
 import type { EnrichedRankingCollege } from '@/lib/data/course-rankings';
 import { CollegeLogo } from './CollegeLogo';
+import { ArrowRightIcon, ExternalLinkIcon, MapPinIcon, ScaleIcon, XIcon } from './Icons';
 
 interface CollegeDetailsModalProps {
   college: EnrichedRankingCollege | null;
@@ -78,8 +79,9 @@ export function CollegeDetailsModal({
               <h2 id="college-modal-title" className="text-xl font-semibold tracking-[-0.2px] text-[#0f172a]">
                 {college.name}
               </h2>
-              <p className="text-xs text-[#475569]">
-                {college.cityName}, {college.district} · Active Tab: {activeCourseTitle}
+              <p className="mt-0.5 flex items-center gap-1 text-xs text-[#64748b]">
+                <MapPinIcon className="h-3.5 w-3.5 text-[#94a3b8]" />
+                <span>{college.cityName}, Odisha · {activeCourseTitle}</span>
               </p>
             </div>
           </div>
@@ -88,9 +90,10 @@ export function CollegeDetailsModal({
             type="button"
             onClick={onClose}
             aria-label="Close quick details modal"
-            className="rounded-lg border border-[#e2e8f0] bg-white px-3 py-1.5 text-xs font-semibold text-[#0f172a] hover:bg-[#f1f5f9]"
+            className="inline-flex items-center gap-1 rounded-lg border border-[#e2e8f0] bg-white px-3 py-1.5 text-xs font-semibold text-[#0f172a] hover:bg-[#f1f5f9]"
           >
-            Close &times;
+            <span>Close</span>
+            <XIcon className="h-3.5 w-3.5" />
           </button>
         </div>
 
@@ -165,20 +168,22 @@ export function CollegeDetailsModal({
             <div className="flex flex-wrap gap-2">
               <Link
                 href={`/colleges/${college.slug}/`}
-                className="rounded-lg bg-[#ff5522] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#e04416]"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#ff5522] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#e04416]"
               >
-                Open Full College Profile &rarr;
+                <span>View College</span>
+                <ArrowRightIcon className="h-3.5 w-3.5" />
               </Link>
               <button
                 type="button"
                 onClick={() => onToggleCompare(college.slug)}
-                className={`rounded-lg px-4 py-2 text-xs font-semibold transition ${
+                className={`inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-semibold transition ${
                   isCompared
-                    ? 'bg-[#ff5522] text-white'
+                    ? 'bg-[#0f172a] text-white'
                     : 'border border-[#e2e8f0] bg-white text-[#0f172a] hover:bg-[#f1f5f9]'
                 }`}
               >
-                {isCompared ? 'Added to Compare' : '+ Compare'}
+                <ScaleIcon className="h-3.5 w-3.5" />
+                <span>{isCompared ? 'Added to Compare' : 'Compare'}</span>
               </button>
             </div>
 
@@ -187,9 +192,11 @@ export function CollegeDetailsModal({
                 href={college.officialWebsite}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-xs font-semibold text-[#ff5522] hover:underline"
+                aria-label={`Visit official website of ${college.shortName}`}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:text-[#ff5522]"
               >
-                Official Portal ({new URL(college.officialWebsite).hostname}) &nearr;
+                <span>Visit</span>
+                <ExternalLinkIcon className="h-3.5 w-3.5" />
               </a>
             )}
           </div>

@@ -2,7 +2,13 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getCompactColleges, getPublishedColleges } from '@/lib/data/colleges';
+import { buildCourseNavItems } from '@/lib/data/course-nav';
 import { getRankingDirectoryPayload } from '@/lib/data/course-rankings';
+import {
+  getAllProgrammaticCoursePages,
+  getProgrammaticCoursePage,
+  getRankedSlugsByCourseMap,
+} from '@/lib/seo/programmatic-taxonomy';
 import { getCbsePageBySlug, getUnifiedCbsePages } from '@/lib/seo/cbse';
 import { getBoardPillarBySlug, getUnifiedBoardPillars } from '@/lib/seo/expansion';
 import {
@@ -27,6 +33,8 @@ import { RankingDirectoryClient } from '@/components/RankingDirectoryClient';
 import { CbsePageView } from '@/components/CbsePageView';
 import { ChseBseView } from '@/components/ChseBseView';
 import { ScholarshipPortalView } from '@/components/ScholarshipPortalView';
+import { ProgrammaticCourseView } from '@/components/ProgrammaticCourseView';
+import { ArrowRightIcon } from '@/components/Icons';
 import { getOdishaScholarshipDataset } from '@/lib/seo/scholarships';
 
 interface RankingHubConfig {
@@ -78,16 +86,26 @@ const RANKING_HUB_CONFIG: Record<string, RankingHubConfig> = {
 export const dynamicParams = false;
 
 export async function generateStaticParams() {
-  const [pages, cbsePages, boardPages] = await Promise.all([
+  const [pages, cbsePages, boardPages, progPages] = await Promise.all([
     getUnifiedFlatPages(),
     getUnifiedCbsePages(),
     getUnifiedBoardPillars(),
+    getAllProgrammaticCoursePages(),
   ]);
-  return [
-    ...pages.map((page) => ({ hub: page.slug })),
-    ...cbsePages.map((cbse) => ({ hub: cbse.slug })),
-    ...boardPages.map((bp) => ({ hub: bp.slug })),
+  const seen = new Set<string>();
+  const all = [
+    ...pages.map((page) => page.slug),
+    ...cbsePages.map((cbse) => cbse.slug),
+    ...boardPages.map((bp) => bp.slug),
+    ...progPages.filter((p) => p.citySlug === null).map((p) => p.def.key),
   ];
+  return all
+    .filter((slug) => {
+      if (seen.has(slug)) return false;
+      seen.add(slug);
+      return true;
+    })
+    .map((hub) => ({ hub }));
 }
 
 export async function generateMetadata({
@@ -125,6 +143,16 @@ export async function generateMetadata({
       descriptionExtension: 'Official Odisha board routine, passing norms & SAMS portals.',
       pathname: `/${boardPage.slug}/`,
       type: 'article',
+    });
+  }
+
+  const progPage = await getProgrammaticCoursePage(slug, null);
+  if (progPage) {
+    return buildNextMetadata({
+      titleCandidates: progPage.titleCandidates,
+      description: progPage.description,
+      pathname: progPage.pathname,
+      type: 'website',
     });
   }
 
@@ -169,6 +197,18 @@ export default async function HubDirectoryPage({
           unifiedDirectoryPages={allUnified}
         />
       );
+    }
+    const progPage = await getProgrammaticCoursePage(slug, null);
+    if (progPage) {
+      const [compactColleges, rankedSlugsMap] = await Promise.all([
+        getCompactColleges(),
+        getRankedSlugsByCourseMap(),
+      ]);
+      const navItems = buildCourseNavItems(compactColleges, {
+        activeKey: progPage.def.key,
+        rankedSlugsByCourse: rankedSlugsMap,
+      });
+      return <ProgrammaticCourseView data={progPage} navItems={navItems} />;
     }
     notFound();
   }
@@ -276,7 +316,16 @@ export default async function HubDirectoryPage({
     page.slug === 'polytechnic-colleges-in-odisha';
 
   const rankingConfig = RANKING_HUB_CONFIG[page.slug];
-  const rankingPayload = rankingConfig ? await getRankingDirectoryPayload() : null;
+  const [rankingPayload, rankedSlugsMap] = rankingConfig
+    ? await Promise.all([getRankingDirectoryPayload(), getRankedSlugsByCourseMap()])
+    : [null, null];
+  const courseNavItems = rankingConfig && rankingPayload
+    ? buildCourseNavItems(allCompact, {
+        activeKey: rankingConfig.initialCourseKey,
+        lockCity: rankingConfig.lockCity,
+        rankedSlugsByCourse: rankedSlugsMap ?? undefined,
+      })
+    : [];
 
   return (
     <div className="space-y-6">
@@ -287,6 +336,7 @@ export default async function HubDirectoryPage({
           <RankingDirectoryClient
             colleges={rankingPayload.colleges}
             courseTabs={rankingPayload.courseTabs}
+            courseNavItems={courseNavItems}
             initialCourseKey={rankingConfig.initialCourseKey}
             initialOwnership={rankingConfig.initialOwnership}
             initialSortBy={rankingConfig.initialSortBy}
@@ -427,7 +477,7 @@ export default async function HubDirectoryPage({
                   <th>Ownership</th>
                   <th>NIRF / NAAC</th>
                   <th>Entrance Exams</th>
-                  <th>Official Domain</th>
+                  <th className="text-right">Action</th>
                 </tr>
               </thead>
               <tbody>
@@ -453,19 +503,14 @@ export default async function HubDirectoryPage({
                           .join(' · ') || '—'}
                       </td>
                       <td className="text-[#475569]">{c.exams.slice(0, 3).join(', ') || '—'}</td>
-                      <td>
-                        {c.officialWebsite ? (
-                          <a
-                            href={c.officialWebsite}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-[#ff5522] hover:underline"
-                          >
-                            {new URL(c.officialWebsite).hostname}
-                          </a>
-                        ) : (
-                          '—'
-                        )}
+                      <td className="text-right">
+                        <Link
+                          href={`/colleges/${c.slug}/`}
+                          className="inline-flex items-center gap-1 rounded-md bg-[#ff5522] px-2.5 py-1 text-xs font-semibold text-white transition hover:bg-[#e04416]"
+                        >
+                          <span>View College</span>
+                          <ArrowRightIcon className="h-3 w-3" />
+                        </Link>
                       </td>
                     </tr>
                   );
@@ -502,18 +547,19 @@ export default async function HubDirectoryPage({
           <h2 className="mb-3 text-lg font-medium tracking-[-0.01em] text-[#0f172a]">
             Head-to-Head College Comparisons (<span className="num-mono">{currentYear}</span>)
           </h2>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {relatedComparisons.map((cmp) => (
-              <Link
-                key={cmp.slug}
-                href={cmp.fullSlug}
-                className="card-editorial-hover flex items-center justify-between px-5 py-3.5 text-sm font-medium text-[#ff5522]"
-              >
-                <span>{smartTitle(cmp.primaryKeyword)}</span>
-                <span>&rarr;</span>
-              </Link>
+              <li key={cmp.slug}>
+                <Link
+                  href={cmp.fullSlug}
+                  className="card-editorial-hover flex items-center justify-between px-5 py-3.5 text-sm font-medium text-[#ff5522]"
+                >
+                  <span>{smartTitle(cmp.primaryKeyword)}</span>
+                  <ArrowRightIcon className="h-3.5 w-3.5" />
+                </Link>
+              </li>
             ))}
-          </div>
+          </ul>
         </section>
       )}
 
@@ -534,18 +580,19 @@ export default async function HubDirectoryPage({
           <h2 className="mb-3 text-lg font-medium tracking-[-0.01em] text-[#0f172a]">
             Explore Within {silo.siloName} &amp; Related Guides
           </h2>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3">
+          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3">
             {relatedPages.map((rp) => (
-              <Link
-                key={rp.slug}
-                href={`/${rp.slug}/`}
-                className="card-editorial-hover flex items-center justify-between px-4 py-3.5 text-sm font-medium text-[#ff5522]"
-              >
-                <span>{rp.label}</span>
-                <span>&rarr;</span>
-              </Link>
+              <li key={rp.slug}>
+                <Link
+                  href={`/${rp.slug}/`}
+                  className="card-editorial-hover flex items-center justify-between px-4 py-3.5 text-sm font-medium text-[#ff5522]"
+                >
+                  <span>{rp.label}</span>
+                  <ArrowRightIcon className="h-3.5 w-3.5" />
+                </Link>
+              </li>
             ))}
-          </div>
+          </ul>
         </section>
       )}
     </div>

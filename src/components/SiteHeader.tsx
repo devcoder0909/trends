@@ -4,6 +4,7 @@ import React, { useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import type { CompactCollegeInfo } from './DirectoryProvider';
+import { ArrowRightIcon, ChevronDownIcon, ChevronRightIcon } from './Icons';
 
 interface SiteHeaderProps {
   colleges: CompactCollegeInfo[];
@@ -555,7 +556,7 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
                           {col.cityName} · {col.ownership}
                         </div>
                       </div>
-                      <span className="text-[11px] font-semibold text-[#ff5522]">&rarr;</span>
+                      <ArrowRightIcon className="h-3.5 w-3.5 text-[#ff5522]" />
                     </Link>
                   ))}
                 </div>
@@ -604,9 +605,7 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
                   }`}
                 >
                   <span>{cat.label}</span>
-                  <span aria-hidden="true" className="text-[10px] opacity-75">
-                    &#9662;
-                  </span>
+                  <ChevronDownIcon className="h-3.5 w-3.5 opacity-75" />
                 </Link>
               </div>
             );
@@ -639,7 +638,7 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
                     }`}
                   >
                     <span>{sec.label}</span>
-                    <span className="text-xs text-[#64748b]">&rsaquo;</span>
+                    <ChevronRightIcon className="h-3.5 w-3.5 text-[#64748b]" />
                   </button>
                 );
               })}

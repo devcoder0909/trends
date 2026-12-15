@@ -8,6 +8,7 @@ interface CollegeLogoProps {
   logoUrl?: string | null;
   ownership?: string;
   size?: 'xs' | 'sm' | 'md' | 'lg';
+  priority?: boolean;
   className?: string;
 }
 
@@ -16,6 +17,13 @@ const SIZE_CLASSES: Record<NonNullable<CollegeLogoProps['size']>, string> = {
   sm: 'h-9 w-9 text-[11px]',
   md: 'h-12 w-12 text-xs',
   lg: 'h-14 w-14 sm:h-16 sm:w-16 text-sm',
+};
+
+const PIXEL_SIZES: Record<NonNullable<CollegeLogoProps['size']>, number> = {
+  xs: 28,
+  sm: 36,
+  md: 48,
+  lg: 64,
 };
 
 const STOP_WORDS = new Set(['of', 'and', 'for', 'the', 'in', 'at', 'to', 'deemed', 'be']);
@@ -40,25 +48,28 @@ export function CollegeLogo({
   logoUrl,
   ownership,
   size = 'md',
+  priority = false,
   className = '',
 }: CollegeLogoProps) {
   const displayName = shortName || name;
   const monogram = getCollegeMonogram(displayName);
   const isGovt = ownership === 'Government' || ownership === 'Government-Aided';
   const sizeClass = SIZE_CLASSES[size];
+  const px = PIXEL_SIZES[size];
 
   return (
     <span
-      className={`inline-flex shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#e2e8f0] bg-[#f8fafc] ${sizeClass} ${className}`}
+      className={`inline-flex shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#e2e8f0] bg-white ${sizeClass} ${className}`}
     >
       {logoUrl ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
           src={logoUrl}
-          alt={`${displayName} logo`}
-          width={64}
-          height={64}
-          loading="lazy"
+          alt={`${displayName} official logo`}
+          width={px}
+          height={px}
+          loading={priority ? 'eager' : 'lazy'}
+          fetchPriority={priority ? 'high' : undefined}
           decoding="async"
           className="h-full w-full object-contain p-1"
         />

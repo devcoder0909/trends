@@ -203,10 +203,44 @@ test('BTech & MBA ranking pages render hybrid Card/Table view toggles, facet cou
     assert.equal(html.includes('Card View'), true);
     assert.equal(html.includes('Table View'), true);
     assert.equal(html.includes('FILTERS ('), true);
-    assert.equal(html.includes('OSSP e-Medhabruti / TFW'), true);
+    assert.equal(html.includes('OSSP / TFW Net Fee'), true);
     assert.equal(html.includes('/images/colleges/'), true);
   }
 
   const iitHtml = await fs.readFile(path.resolve('out/colleges/iit-bhubaneswar/index.html'), 'utf8');
   assert.equal(iitHtml.includes('/images/colleges/iit-bhubaneswar.svg'), true);
+});
+
+test('programmatic course, stream, and location routes exist with clean SaaS cards and Visit CTA', async () => {
+  for (const route of [
+    '/colleges/',
+    '/colleges/odisha/',
+    '/engineering/',
+    '/management/',
+    '/science/',
+    '/btech/',
+    '/mtech/',
+    '/polytechnic/',
+    '/bca/',
+    '/mca/',
+    '/mba/',
+    '/bba/',
+    '/bsc/',
+    '/msc/',
+    '/btech/bhubaneswar/',
+    '/btech/cuttack/',
+    '/mba/bhubaneswar/',
+  ]) {
+    const file = path.join('out', route.slice(1), 'index.html');
+    assert.equal((await fs.stat(file)).isFile(), true, `Missing programmatic route: ${route}`);
+    const html = await fs.readFile(file, 'utf8');
+    assert.equal(html.includes('Site ↗'), false, `${route} must not contain Site ↗`);
+    assert.equal(html.includes('Site &nearr;'), false, `${route} must not contain Site ↗`);
+    assert.equal(html.includes('View College'), true, `${route} must use View College CTA`);
+    assert.equal(html.includes('href="/btech/') || html.includes('href="/btech/bhubaneswar/'), true, `${route} must render URL-based course chips`);
+  }
+
+  const cguHtml = await fs.readFile(path.resolve('out/colleges/cv-raman-global/index.html'), 'utf8');
+  assert.equal(cguHtml.includes('Visit Official Website'), false, 'Detail page must not show Visit Official Website text');
+  assert.equal(cguHtml.includes('<span>Visit</span>'), true, 'Detail page must show clean Visit CTA');
 });
