@@ -5,7 +5,7 @@
   "name": "Institute of Medical Sciences and SUM Hospital (Campus I & II)",
   "shortName": "IMS & SUM Hospital",
   "establishedYear": null,
-  "description": "Institute of Medical Sciences and SUM Hospital (Campus I & II) (IMS & SUM Hospital) is a private deemed university located in Bhubaneswar, Khordha district, Odisha. It offers MBBS, MD/MS, DM/MCh with admissions through NEET UG (MCC Deemed). NIRF Medical #21 (2024); 500 total MBBS seats (250 Campus I + 250 Campus II).",
+  "description": "Institute of Medical Sciences and SUM Hospital (Campus I & II) (IMS & SUM Hospital) is a private deemed university located in Bhubaneswar, Khordha district, Odisha. It offers MBBS, MD/MS, DM/MCh with admissions through NEET UG (MCC Deemed). NIRF Medical #15 (2025); 500 total MBBS seats (250 Campus I + 250 Campus II).",
   "highlights": [
     "Established 2007 (Campus I) & 2024 (Campus II, Phulnakhara); NIRF Medical #15 (2025); 500 total MBBS seats (250 Campus I + 250 Campus II).",
     "Key Programs: MBBS, MD/MS, DM/MCh",
@@ -308,9 +308,9 @@
     {
       "framework": "NIRF",
       "category": "Medical",
-      "rank": 21,
+      "rank": 15,
       "rankBand": null,
-      "year": 2024,
+      "year": 2025,
       "sourceUrl": "https://www.nirfindia.org",
       "sourceOrganization": "Ministry of Education, Government of India",
       "sourceType": "nirf",

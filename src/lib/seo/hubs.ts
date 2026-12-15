@@ -106,7 +106,10 @@ export const HUB_DEFINITIONS: HubDefinition[] = [
     kind: 'stream',
     descriptionTopic: 'MBBS and medical colleges in Odisha',
     h1Prefix: 'Top Medical (MBBS) Colleges in Odisha',
-    filterFn: (c) => c.categorySlugs.includes('medical'),
+    filterFn: (c) =>
+      c.courses.some((cr) => cr.courseSlug === 'mbbs') &&
+      c.slug !== 'kiit-bhubaneswar' &&
+      c.slug !== 'soa-university-bhubaneswar',
     defaultExams: ['NEET-UG', 'NEET-PG', 'INI-CET'],
     relatedHubSlugs: [
       'government-colleges-odisha',

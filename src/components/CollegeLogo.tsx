@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 
 interface CollegeLogoProps {
   name: string;
@@ -51,26 +51,34 @@ export function CollegeLogo({
   priority = false,
   className = '',
 }: CollegeLogoProps) {
+  const [imgError, setImgError] = useState(false);
+
+  useEffect(() => {
+    setImgError(false);
+  }, [logoUrl]);
+
   const displayName = shortName || name;
   const monogram = getCollegeMonogram(displayName);
   const isGovt = ownership === 'Government' || ownership === 'Government-Aided';
   const sizeClass = SIZE_CLASSES[size];
   const px = PIXEL_SIZES[size];
+  const showImage = Boolean(logoUrl) && !imgError;
 
   return (
     <span
       className={`inline-flex shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#e2e8f0] bg-white ${sizeClass} ${className}`}
     >
-      {logoUrl ? (
+      {showImage ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
-          src={logoUrl}
+          src={logoUrl as string}
           alt={`${displayName} official logo`}
           width={px}
           height={px}
           loading={priority ? 'eager' : 'lazy'}
           fetchPriority={priority ? 'high' : undefined}
           decoding="async"
+          onError={() => setImgError(true)}
           className="h-full w-full object-contain p-1"
         />
       ) : (

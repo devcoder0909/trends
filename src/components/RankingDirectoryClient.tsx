@@ -1032,7 +1032,7 @@ export function RankingDirectoryClient({
                         </div>
 
                         <div className="min-w-0">
-                          <div className="chip-scroll mb-1 text-[11px] font-semibold">
+                          <div className="mb-1 flex flex-wrap items-center gap-1.5 text-[11px] font-semibold">
                             <span
                               className={`shrink-0 rounded px-1.5 py-0.5 ${
                                 isGovt ? 'border border-[#bbf7d0] bg-[#f0fdf4] text-[#15803d]' : 'bg-[#f1f5f9] text-[#334155]'

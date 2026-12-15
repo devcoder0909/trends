@@ -54,7 +54,23 @@ export default async function HomePage() {
   const cityHubs = unifiedPages.filter((p) => p.kind === 'city-hub' || p.hubDefinition?.kind === 'city');
   const pillarGuides = unifiedPages.filter((p) => p.kind === 'pillar-guide');
   const topLists = unifiedPages.filter((p) => p.kind === 'top-list');
-  const courseWisePages = unifiedPages.filter((p) => p.kind === 'course-wise');
+  const courseWisePages = unifiedPages
+    .filter((p) => p.kind === 'course-wise' && p.slug !== 'top-diploma-colleges-in-odisha')
+    .slice(0, 10);
+  const pillarGuideCards = [
+    ...pillarGuides.map((g) => ({
+      slug: g.slug,
+      href: `/${g.slug}/`,
+      badgeLabel: g.badgeLabel,
+      h1: g.h1,
+    })),
+    {
+      slug: 'national-scholarship-portal',
+      href: '/national-scholarship-portal/',
+      badgeLabel: 'Central Scholarship Guide',
+      h1: `National Scholarship Portal (${currentYear}): 14-Digit OTR, CSSS & PFMS`,
+    },
+  ].slice(0, 6);
   const longtailAndFocused = unifiedPages.filter(
     (p) => p.kind === 'longtail-directory' || p.kind === 'keyword-directory',
   );
@@ -88,7 +104,7 @@ export default async function HomePage() {
               and autonomous degree colleges across JoSAA, OJEE, NEET-UG, CLAT, and SAMS Odisha portals.
             </p>
 
-            <div className="chip-scroll mt-4 pb-0.5">
+            <div className="mt-4 flex flex-wrap items-center gap-2 pb-0.5">
               <Link
                 href="/colleges-bhubaneswar/"
                 className="shrink-0 rounded-lg bg-[#ff5522] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#e04416]"
@@ -163,18 +179,19 @@ export default async function HomePage() {
           Counselling, Cutoff &amp; Scholarship Pillar Guides (<span className="num-mono">{currentYear}</span>)
         </h2>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {pillarGuides.map((guide) => (
+          {pillarGuideCards.map((guide) => (
             <Link
               key={guide.slug}
-              href={`/${guide.slug}/`}
+              href={guide.href}
               className="card-editorial-hover flex h-full flex-col justify-between p-4"
             >
               <div>
                 <div className="text-[11px] font-semibold uppercase tracking-[0.3px] text-[#ff5522]">{guide.badgeLabel}</div>
                 <div className="mt-1 text-sm font-semibold leading-snug text-[#0f172a] sm:text-[15px]">{guide.h1}</div>
               </div>
-              <div className="mt-2.5 border-t border-dashed border-[#f1f5f9] pt-2 text-xs font-semibold text-[#ff5522]">
-                Read Guide &rarr;
+              <div className="mt-2.5 inline-flex items-center gap-1 border-t border-dashed border-[#f1f5f9] pt-2 text-xs font-semibold text-[#ff5522]">
+                <span>Read Guide</span>
+                <ArrowRightIcon className="h-3.5 w-3.5" />
               </div>
             </Link>
           ))}
@@ -206,7 +223,11 @@ export default async function HomePage() {
               href={`/${cw.slug}/`}
               className="card-editorial-hover flex h-full flex-col justify-between p-3.5"
             >
-              <div className="text-sm font-semibold text-[#0f172a]">{cw.label.replace(' Colleges in Odisha', '')}</div>
+              <div className="text-sm font-semibold text-[#0f172a]">
+                {cw.slug === 'polytechnic-colleges-in-odisha'
+                  ? 'Polytechnic & Diploma'
+                  : cw.label.replace(' Colleges in Odisha', '')}
+              </div>
               <div className="num-mono mt-1.5 text-xs font-semibold text-[#ff5522]">
                 Explore {cw.rankedRefs.length} colleges &rarr;
               </div>

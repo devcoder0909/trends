@@ -67,8 +67,7 @@
     "engineering",
     "nursing",
     "btech",
-    "mca",
-    "medical"
+    "mca"
   ],
   "courses": [
     {
@@ -563,12 +562,12 @@
       ]
     },
     {
-      "courseSlug": "mbbs",
+      "courseSlug": "general-degree",
       "courseName": "BAMS",
       "degree": "BAMS",
       "stream": "Medical & Health Sciences",
       "categorySlugs": [
-        "medical"
+        "general-degree"
       ],
       "durationYears": 5.5,
       "mode": "Full-time",

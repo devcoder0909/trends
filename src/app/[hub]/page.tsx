@@ -464,6 +464,16 @@ export default async function HubDirectoryPage({
             </section>
           )}
 
+          {!isTopRankedList && (
+            <DirectoryClient
+              colleges={orderedCompact}
+              lockCity={page.lockedCity}
+              heading={`Filter ${page.label}`}
+              priorityCourses={page.slug.includes('medical') ? ['MBBS'] : undefined}
+              priorityExams={page.slug.includes('medical') ? ['NEET'] : undefined}
+            />
+          )}
+
           <section
             aria-label="Structured comparison table"
             className="table-shell"
@@ -518,14 +528,6 @@ export default async function HubDirectoryPage({
               </tbody>
             </table>
           </section>
-
-          {!isTopRankedList && (
-            <DirectoryClient
-              colleges={orderedCompact}
-              lockCity={page.lockedCity}
-              heading={`Filter ${page.label}`}
-            />
-          )}
         </>
       )}
 

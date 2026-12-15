@@ -3,14 +3,14 @@
     "id": "iit-bhubaneswar",
     "name": "Indian Institute of Technology (IIT) Bhubaneswar",
     "domain": "iitbbs.ac.in",
-    "filename": "iit-bhubaneswar.svg",
+    "filename": "iit-bhubaneswar.png",
     "source": "Wikimedia"
   },
   {
     "id": "nit-rourkela",
     "name": "National Institute of Technology (NIT) Rourkela",
     "domain": "nitrkl.ac.in",
-    "filename": "nit-rourkela.svg",
+    "filename": "nit-rourkela.png",
     "source": "Wikimedia"
   },
   {
@@ -24,28 +24,28 @@
     "id": "iim-sambalpur",
     "name": "Indian Institute of Management (IIM) Sambalpur",
     "domain": "iimsambalpur.ac.in",
-    "filename": "iim-sambalpur.svg",
+    "filename": "iim-sambalpur.png",
     "source": "Wikimedia"
   },
   {
     "id": "niser-bhubaneswar",
     "name": "National Institute of Science Education and Research (NISER)",
     "domain": "niser.ac.in",
-    "filename": "niser-bhubaneswar.svg",
+    "filename": "niser-bhubaneswar.png",
     "source": "Wikimedia"
   },
   {
     "id": "iiser-berhampur",
     "name": "Indian Institute of Science Education and Research (IISER) Berhampur",
     "domain": "iiserbpr.ac.in",
-    "filename": "iiser-berhampur.svg",
+    "filename": "iiser-berhampur.png",
     "source": "Wikimedia"
   },
   {
     "id": "kiit-bhubaneswar",
     "name": "Kalinga Institute of Industrial Technology (KIIT)",
     "domain": "kiit.ac.in",
-    "filename": "kiit-bhubaneswar.svg",
+    "filename": "kiit-bhubaneswar.png",
     "source": "Wikimedia"
   },
   {
@@ -80,7 +80,7 @@
     "id": "vssut-burla",
     "name": "Veer Surendra Sai University of Technology (VSSUT)",
     "domain": "vssut.ac.in",
-    "filename": "vssut-burla.svg",
+    "filename": "vssut-burla.png",
     "source": "Wikimedia"
   },
   {
@@ -150,7 +150,7 @@
     "id": "centurion-university",
     "name": "Centurion University of Technology & Management (CUTM)",
     "domain": "cutm.ac.in",
-    "filename": "centurion-university.svg",
+    "filename": "centurion-university.png",
     "source": "Wikimedia"
   },
   {
@@ -171,7 +171,7 @@
     "id": "nist-university",
     "name": "NIST University, Berhampur",
     "domain": "nist.edu",
-    "filename": "nist-university.svg",
+    "filename": "nist-university.png",
     "source": "Wikimedia"
   },
   {
@@ -206,21 +206,21 @@
     "id": "ce-bhubaneswar",
     "name": "College of Engineering Bhubaneswar (CEB / COEB)",
     "domain": "coeb.ac.in",
-    "filename": "ce-bhubaneswar.png",
+    "filename": "ce-bhubaneswar.gif",
     "source": "Wikimedia"
   },
   {
     "id": "scb-medical-cuttack",
     "name": "SCB Medical College and Hospital, Cuttack",
     "domain": "scbmch.in",
-    "filename": "scb-medical-cuttack.svg",
+    "filename": "scb-medical-cuttack.png",
     "source": "Wikimedia"
   },
   {
     "id": "mkcg-berhampur",
     "name": "MKCG Medical College and Hospital, Berhampur",
     "domain": "mkcgmch.org",
-    "filename": "mkcg-berhampur.svg",
+    "filename": "mkcg-berhampur.png",
     "source": "Wikimedia"
   },
   {
@@ -262,21 +262,21 @@
     "id": "sjmch-puri",
     "name": "Sri Jagannath Medical College and Hospital, Puri",
     "domain": "sjmchpuri.nic.in",
-    "filename": "sjmch-puri.svg",
+    "filename": "sjmch-puri.png",
     "source": "Wikimedia"
   },
   {
     "id": "kims-bhubaneswar",
     "name": "Kalinga Institute of Medical Sciences (KIMS)",
     "domain": "kims.kiit.ac.in",
-    "filename": "kims-bhubaneswar.svg",
+    "filename": "kims-bhubaneswar.png",
     "source": "Wikimedia"
   },
   {
     "id": "ims-sum-hospital",
     "name": "Institute of Medical Sciences and SUM Hospital (Campus I & II)",
     "domain": "soa.ac.in",
-    "filename": "ims-sum-hospital.svg",
+    "filename": "ims-sum-hospital.png",
     "source": "Wikimedia"
   },
   {

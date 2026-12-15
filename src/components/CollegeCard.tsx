@@ -13,11 +13,43 @@ import {
   ScaleIcon,
 } from './Icons';
 
-export function CollegeCard({ college }: { college: CompactCollegeInfo }) {
+export function CollegeCard({
+  college,
+  priorityCourses,
+  priorityExams,
+}: {
+  college: CompactCollegeInfo;
+  priorityCourses?: string[];
+  priorityExams?: string[];
+}) {
   const { shortlistedSlugs, compareSlugs, toggleShortlist, toggleCompare } = useDirectory();
   const isSaved = shortlistedSlugs.includes(college.slug);
   const isCompared = compareSlugs.includes(college.slug);
   const isGovt = college.ownership === 'Government' || college.ownership === 'Government-Aided';
+
+  const displayCourses = priorityCourses?.length
+    ? [
+        ...college.courses.filter((cr) =>
+          priorityCourses.some((p) => cr.toLowerCase().includes(p.toLowerCase())),
+        ),
+        ...college.courses.filter(
+          (cr) => !priorityCourses.some((p) => cr.toLowerCase().includes(p.toLowerCase())),
+        ),
+      ]
+    : college.courses;
+
+  const displayExams = priorityExams?.length
+    ? [
+        ...college.exams.filter((ex) =>
+          priorityExams.some((p) => ex.toLowerCase().includes(p.toLowerCase())),
+        ),
+        ...college.exams.filter(
+          (ex) => !priorityExams.some((p) => ex.toLowerCase().includes(p.toLowerCase())),
+        ),
+      ]
+    : college.exams;
+
+  const extraTag = priorityExams?.length && displayExams.length > 0 ? displayExams[0] : null;
 
   return (
     <article className="card-editorial-hover flex h-full flex-col justify-between p-4">
@@ -66,16 +98,23 @@ export function CollegeCard({ college }: { college: CompactCollegeInfo }) {
         </div>
 
         <div className="divide-y divide-[#f1f5f9] rounded-lg border border-[#f1f5f9] bg-[#f8fafc] text-xs">
-          {college.courses.length > 0 && (
+          {displayCourses.length > 0 && (
             <div className="flex items-center justify-between gap-2 px-3 py-2">
               <span className="inline-flex shrink-0 items-center gap-1.5 text-[11px] font-medium text-[#64748b]">
                 <GraduationCapIcon className="h-3.5 w-3.5 text-[#94a3b8]" />
                 <span>Courses</span>
               </span>
               <span className="truncate text-right font-medium text-[#0f172a]">
-                {college.courses.slice(0, 3).join(', ')}
-                {college.courses.length > 3 ? ` +${college.courses.length - 3}` : ''}
+                {displayCourses.slice(0, 3).join(', ')}
+                {displayCourses.length > 3 ? ` +${displayCourses.length - 3}` : ''}
               </span>
+            </div>
+          )}
+
+          {extraTag && (
+            <div className="flex items-center justify-between gap-2 px-3 py-2">
+              <span className="shrink-0 text-[11px] font-medium text-[#64748b]">Entrance</span>
+              <span className="truncate text-right font-medium text-[#0f172a]">{extraTag}</span>
             </div>
           )}
 

@@ -5,10 +5,9 @@
   "name": "Sri Jagannath Medical College and Hospital, Puri",
   "shortName": "SJMC Puri",
   "establishedYear": 2021,
-  "description": "Sri Jagannath Medical College and Hospital, Puri (SJMC Puri) is a government state government college located in Puri, Puri district, Odisha. It offers MBBS with admissions through NEET UG (OJEE / MCC). Established 2021; 100 MBBS seats.",
+  "description": "Sri Jagannath Medical College and Hospital, Puri (SJMC Puri) is a state government medical college located in Puri district, Odisha. It offers MBBS with admissions through NEET UG (OJEE / MCC). Established 2021; 100 MBBS seats.",
   "highlights": [
     "Established 2021; 100 MBBS seats; affiliated with Odisha University of Health Sciences (OUHS).",
-    "Established 2021; 100 MBBS seats.",
     "Key Programs: MBBS",
     "Accepted Entrance / Counseling: NEET UG (OJEE / MCC)"
   ],
@@ -17,7 +16,7 @@
   "city": "puri",
   "cityName": "Puri",
   "district": "Puri",
-  "address": "Puri, Puri, Odisha",
+  "address": "Puri, Odisha",
   "pincode": null,
   "institutionType": "State Government College",
   "ownership": "Government",
@@ -27,7 +26,7 @@
     {
       "universityName": "State Govt Medical College",
       "affiliationType": "State Government College",
-      "sourceUrl": "https://sjmchpuri.nic.in",
+      "sourceUrl": "https://sjmch.odisha.gov.in",
       "sourceOrganization": "SJMC Puri",
       "sourceType": "official_college",
       "verifiedAt": "2026-12-14",
@@ -38,7 +37,7 @@
     {
       "body": "National Medical Commission (NMC)",
       "status": "State Govt Medical College",
-      "sourceUrl": "https://sjmchpuri.nic.in",
+      "sourceUrl": "https://sjmch.odisha.gov.in",
       "sourceOrganization": "SJMC Puri",
       "sourceType": "official_college",
       "verifiedAt": "2026-12-14",
@@ -62,7 +61,7 @@
       "mode": "Full-time",
       "intake": {
         "value": 100,
-        "sourceUrl": "https://sjmchpuri.nic.in",
+        "sourceUrl": "https://sjmch.odisha.gov.in",
         "sourceOrganization": "SJMC Puri",
         "sourceType": "official_college",
         "verifiedAt": "2026-12-14",
@@ -71,7 +70,7 @@
       },
       "eligibility": {
         "value": "Admission as per SJMC Puri and statutory entrance guidelines (NEET UG (OJEE / MCC)).",
-        "sourceUrl": "https://sjmchpuri.nic.in",
+        "sourceUrl": "https://sjmch.odisha.gov.in",
         "sourceOrganization": "SJMC Puri",
         "sourceType": "official_college",
         "verifiedAt": "2026-12-14",
@@ -114,7 +113,7 @@
   "admission": {
     "admissionAuthority": {
       "value": "NEET UG (OJEE / MCC)",
-      "sourceUrl": "https://sjmchpuri.nic.in",
+      "sourceUrl": "https://sjmch.odisha.gov.in",
       "sourceOrganization": "SJMC Puri",
       "sourceType": "official_college",
       "verifiedAt": "2026-12-14",
@@ -143,14 +142,14 @@
     },
     "selectionProcess": {
       "value": "NEET UG (85% State Quota & 15% AIQ)",
-      "sourceUrl": "https://sjmchpuri.nic.in",
+      "sourceUrl": "https://sjmch.odisha.gov.in",
       "sourceOrganization": "SJMC Puri",
       "sourceType": "official_college",
       "verifiedAt": "2026-12-14",
       "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
-    "officialAdmissionUrl": "https://sjmchpuri.nic.in"
+    "officialAdmissionUrl": "https://sjmch.odisha.gov.in"
   },
   "fees": {
     "currency": "INR",
@@ -172,7 +171,7 @@
       "academicYear": null,
       "verificationStatus": "unverified"
     },
-    "feeNotes": "MBBS: INR 1.90 - 2.09 Lakh total. Confirm current session charges on sjmchpuri.nic.in."
+    "feeNotes": "MBBS: INR 1.90 - 2.09 Lakh total. Confirm current session charges on sjmch.odisha.gov.in."
   },
   "placements": {
     "medianSalaryInr": {
@@ -211,7 +210,7 @@
       "sourceName": "SJMC Puri Official Website",
       "sourceOrganization": "Sri Jagannath Medical College and Hospital, Puri",
       "sourceType": "official_college",
-      "sourceUrl": "https://sjmchpuri.nic.in",
+      "sourceUrl": "https://sjmch.odisha.gov.in",
       "verifiedAt": "2026-12-14",
       "academicYear": "2026-27",
       "fieldsCovered": [

@@ -208,7 +208,7 @@ test('BTech & MBA ranking pages render hybrid Card/Table view toggles, facet cou
   }
 
   const iitHtml = await fs.readFile(path.resolve('out/colleges/iit-bhubaneswar/index.html'), 'utf8');
-  assert.equal(iitHtml.includes('/images/colleges/iit-bhubaneswar.svg'), true);
+  assert.equal(iitHtml.includes('/images/colleges/iit-bhubaneswar.png'), true);
 });
 
 test('programmatic course, stream, and location routes exist with clean SaaS cards and Visit CTA', async () => {
@@ -243,4 +243,20 @@ test('programmatic course, stream, and location routes exist with clean SaaS car
   const cguHtml = await fs.readFile(path.resolve('out/colleges/cv-raman-global/index.html'), 'utf8');
   assert.equal(cguHtml.includes('Visit Official Website'), false, 'Detail page must not show Visit Official Website text');
   assert.equal(cguHtml.includes('<span>Visit</span>'), true, 'Detail page must show clean Visit CTA');
+
+  const medHtml = await fs.readFile(path.resolve('out/medical-colleges-odisha/index.html'), 'utf8');
+  const medMain = medHtml.match(/<main[^>]*>([\s\S]*?)<\/main>/i)?.[1] || '';
+  assert.equal(medMain.includes('Sri Sri University'), false, 'Sri Sri University (BAMS) must not appear on MBBS Medical page');
+  assert.equal(medMain.includes('/colleges/kiit-bhubaneswar/'), false, 'KIIT must not double-count alongside KIMS on MBBS page');
+  assert.equal(medMain.includes('/colleges/soa-university-bhubaneswar/'), false, 'SOA must not double-count alongside IMS & SUM on MBBS page');
+  assert.equal(medMain.includes('NIRF 2025 Medical #15'), true, 'IMS & SUM Hospital must display NIRF 2025 Medical #15');
+
+  const sjmcHtml = await fs.readFile(path.resolve('out/colleges/sjmch-puri/index.html'), 'utf8');
+  assert.equal(sjmcHtml.includes('sjmchpuri.nic.in'), false, 'Stale sjmchpuri.nic.in URL must not appear on SJMC Puri page');
+  assert.equal(sjmcHtml.includes('Puri (Puri)'), false, 'SJMC Puri H1 must not repeat (Puri)');
+  assert.equal(sjmcHtml.includes('Puri, Puri'), false, 'SJMC Puri location must not repeat Puri, Puri');
+
+  const homeHtml = await fs.readFile(path.resolve('out/index.html'), 'utf8');
+  assert.equal(homeHtml.includes('Top Ba Colleges'), false, 'Homepage must capitalize Top BA Colleges correctly');
+  assert.equal(homeHtml.includes('Top BA Colleges in Odisha'), true);
 });

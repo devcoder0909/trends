@@ -218,7 +218,13 @@ export default async function CollegeProfilePage({
       : []),
     {
       question: `Which entrance exams does ${focusName} accept for ${academicSession}?`,
-      answer: `${college.name} admits students via ${exams} (${master?.admissionChannel ?? college.admission.admissionAuthority.value ?? 'official counseling'}).`,
+      answer: (() => {
+        const channel = master?.admissionChannel ?? college.admission.admissionAuthority.value;
+        if (!channel || channel.toLowerCase() === exams.toLowerCase() || (exams.includes('(') && channel.includes('('))) {
+          return `${college.name} admits students via ${exams}.`;
+        }
+        return `${college.name} admits students via ${exams} (${channel}).`;
+      })(),
     },
     ...(feeFaqs.length === 0 || (!ps?.average_package_lpa && !ps?.median_package_lpa)
       ? [
@@ -280,18 +286,29 @@ export default async function CollegeProfilePage({
   ];
 
   const hasVerifiedIntake = courseRows.some((r) => r.intake !== '—');
+  const hasRealPlacementNote =
+    Boolean(college.placements.reportingNote) &&
+    !/will be updated directly from audited/i.test(college.placements.reportingNote || '');
   const hasPlacementSection =
-    placementMetrics.length > 0 || Boolean(stats.placementSummary) || Boolean(college.placements.reportingNote);
+    placementMetrics.length > 0 || Boolean(stats.placementSummary) || hasRealPlacementNote;
   const rankingAccreditationText = [stats.nirfSummary, stats.naacGrade ? `NAAC ${stats.naacGrade}` : null]
     .filter(Boolean)
     .join(' · ');
+
+  const h1Name = college.name.toLowerCase().includes(college.cityName.toLowerCase())
+    ? college.name
+    : `${college.name} (${college.cityName})`;
+  const locationLabel =
+    college.district && college.district.toLowerCase() !== college.cityName.toLowerCase()
+      ? `${college.cityName}, ${college.district}`
+      : `${college.cityName}, Odisha`;
 
   return (
     <CollegeShell
       college={college}
       activeTab="overview"
       logoUrl={logoUrl}
-      h1={`${college.name} (${college.cityName}) ${currentYear}: Courses, Fees & Admissions`}
+      h1={`${h1Name} ${currentYear}: Courses, Fees & Admissions`}
       subtitle={college.description}
     >
       <JsonLd schemas={schemas} />
@@ -299,9 +316,7 @@ export default async function CollegeProfilePage({
       <section aria-label="At a glance summary" className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <div className="card-editorial p-4 sm:p-5">
           <div className="text-[11px] font-semibold uppercase tracking-[0.3px] text-[#64748b]">Location</div>
-          <div className="mt-1.5 text-sm font-semibold text-[#0f172a]">
-            {college.cityName}, {college.district ?? college.cityName}
-          </div>
+          <div className="mt-1.5 text-sm font-semibold text-[#0f172a]">{locationLabel}</div>
         </div>
         {college.establishedYear && (
           <div className="card-editorial p-4 sm:p-5">

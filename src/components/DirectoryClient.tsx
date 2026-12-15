@@ -11,6 +11,8 @@ interface Props {
   heading?: string;
   lockCity?: string;
   pageSize?: number;
+  priorityCourses?: string[];
+  priorityExams?: string[];
 }
 
 export function DirectoryClient({
@@ -18,6 +20,8 @@ export function DirectoryClient({
   heading = 'Search & Filter Colleges',
   lockCity,
   pageSize = 18,
+  priorityCourses,
+  priorityExams,
 }: Props) {
   const { shortlistedSlugs } = useDirectory();
   const [query, setQuery] = useState('');
@@ -267,7 +271,12 @@ export function DirectoryClient({
         <>
           <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
             {visibleColleges.map((college) => (
-              <CollegeCard key={college.slug} college={college} />
+              <CollegeCard
+                key={college.slug}
+                college={college}
+                priorityCourses={priorityCourses}
+                priorityExams={priorityExams}
+              />
             ))}
           </div>
 
