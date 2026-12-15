@@ -51,6 +51,7 @@ export function ProgrammaticCourseView({
       : [{ name: `${cleanCourse} in Odisha`, url: canonical }]),
   ];
 
+  const observedExams = Array.from(new Set(data.matchingColleges.flatMap((c) => c.exams))).slice(0, 5);
   const faqs: FaqItem[] = [
     {
       question: `How many verified ${cleanCourse} colleges are in ${scopeLabel}?`,
@@ -63,15 +64,16 @@ export function ProgrammaticCourseView({
             answer: data.courseMeta.typicalEligibility,
           },
         ]
-      : []),
-    ...(data.courseMeta?.commonEntranceExams?.length
-      ? [
+      : [
           {
-            question: `Which entrance exams are accepted for ${cleanCourse} in ${scopeLabel}?`,
-            answer: `Accepted pathways include ${data.courseMeta.commonEntranceExams.join(', ')} depending on institutional category.`,
+            question: `What is the admission process for ${cleanCourse} in ${scopeLabel} (${academicSession})?`,
+            answer: `Admissions across ${scopeLabel} ${cleanCourse} colleges follow statutory entrance exams and centralized state/institutional merit counselling (${observedExams.join(', ') || 'OJEE / SAMS Odisha'}).`,
           },
-        ]
-      : []),
+        ]),
+    {
+      question: `Which entrance exams are accepted for ${cleanCourse} in ${scopeLabel}?`,
+      answer: `Accepted pathways include ${(data.courseMeta?.commonEntranceExams?.length ? data.courseMeta.commonEntranceExams : observedExams).join(', ') || 'institutional and state counselling'} depending on institutional category.`,
+    },
   ];
 
   const schemas: Array<Record<string, unknown>> = [

@@ -2,7 +2,7 @@
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { useDirectory, type CompactCollegeInfo } from './DirectoryProvider';
 import {
   ArrowRightIcon,
@@ -537,6 +537,7 @@ const QUICK_SEARCH_ROUTES: Array<{ title: string; subtitle: string; href: string
 
 export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
   const router = useRouter();
+  const pathname = usePathname();
   const { shortlistedSlugs } = useDirectory();
 
   const [searchQuery, setSearchQuery] = useState('');
@@ -550,6 +551,7 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
   });
 
   const headerRef = useRef<HTMLElement>(null);
+  const navMegaRef = useRef<HTMLDivElement>(null);
   const mobileSearchInputRef = useRef<HTMLInputElement>(null);
   const openTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -592,27 +594,50 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
     return { hubs: matchingHubs, colleges: matchingColleges };
   }, [searchQuery, colleges]);
 
-  // Escape & outside-click dismissal for mega-menu, search, and mobile drawer
+  // Auto-close open menus and search overlays on route navigation
   useEffect(() => {
+    clearHoverTimers();
+    setActiveMenuId(null);
+    setSearchOpen(false);
+    setMobileSearchOpen(false);
+    setMobileMenuOpen(false);
+  }, [pathname]);
+
+  // Escape, outside-click, viewport/document mouseleave, and window blur dismissal
+  useEffect(() => {
+    const closeAllMenus = () => {
+      clearHoverTimers();
+      setActiveMenuId(null);
+      setSearchOpen(false);
+    };
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        setActiveMenuId(null);
-        setSearchOpen(false);
+        closeAllMenus();
         setMobileSearchOpen(false);
         setMobileMenuOpen(false);
       }
     };
     const onPointerDown = (e: MouseEvent) => {
       if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
-        setActiveMenuId(null);
-        setSearchOpen(false);
+        closeAllMenus();
       }
+    };
+    const onDocumentMouseLeave = () => {
+      closeAllMenus();
+    };
+    const onWindowBlur = () => {
+      closeAllMenus();
     };
     window.addEventListener('keydown', onKeyDown);
     window.addEventListener('mousedown', onPointerDown);
+    window.addEventListener('blur', onWindowBlur);
+    document.addEventListener('mouseleave', onDocumentMouseLeave);
     return () => {
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('mousedown', onPointerDown);
+      window.removeEventListener('blur', onWindowBlur);
+      document.removeEventListener('mouseleave', onDocumentMouseLeave);
+      clearHoverTimers();
     };
   }, []);
 
@@ -636,29 +661,50 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
   }, [mobileMenuOpen, mobileSearchOpen]);
 
   const clearHoverTimers = () => {
-    if (openTimerRef.current) clearTimeout(openTimerRef.current);
-    if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+    if (openTimerRef.current) {
+      clearTimeout(openTimerRef.current);
+      openTimerRef.current = null;
+    }
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
   };
 
-  // 150ms hover-intent delay prevents accidental flashes on diagonal cursor moves
+  // 100ms hover-intent delay prevents diagonal cursor path from prematurely switching tabs
   const handleHoverOpenCategory = (catId: string) => {
-    clearHoverTimers();
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+    if (openTimerRef.current) {
+      clearTimeout(openTimerRef.current);
+      openTimerRef.current = null;
+    }
     if (activeMenuId === catId) return;
     openTimerRef.current = setTimeout(() => {
       setActiveMenuId(catId);
       setActiveSectionIdx(0);
-    }, 150);
+    }, 100);
   };
 
+  // 150ms close debounce cleared cleanly on re-enter
   const handleScheduleClose = () => {
-    clearHoverTimers();
+    if (openTimerRef.current) {
+      clearTimeout(openTimerRef.current);
+      openTimerRef.current = null;
+    }
+    if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
     closeTimerRef.current = setTimeout(() => {
       setActiveMenuId(null);
     }, 150);
   };
 
   const handleCancelClose = () => {
-    if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
   };
 
   const handleSearchSubmit = (e: React.FormEvent) => {
@@ -677,10 +723,21 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
 
   return (
     <>
+      {/* Subtle Page Backdrop Scrim when Desktop Mega-Menu is Open */}
+      {activeCategory && (
+        <div
+          aria-hidden="true"
+          onClick={() => {
+            clearHoverTimers();
+            setActiveMenuId(null);
+          }}
+          className="fixed inset-0 z-40 hidden bg-slate-900/25 backdrop-blur-[1px] md:block"
+        />
+      )}
+
       <header
         ref={headerRef}
-        className="sticky top-0 z-40 border-b border-[#e2e8f0] bg-white text-[#0f172a]"
-        onMouseLeave={handleScheduleClose}
+        className="sticky top-0 z-50 border-b border-[#e2e8f0] bg-white text-[#0f172a]"
       >
         {/* Mobile Sticky 56px Bar (< 768px) */}
         <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-2 px-2.5 md:hidden">
@@ -836,125 +893,127 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
           </Link>
         </div>
 
-        {/* Desktop & Tablet Primary Category Strip (>= 768px; collapses overflow items into MORE on 768–1024px) */}
-        <nav
-          aria-label="Primary navigation"
-          className="hidden border-t border-[#f1f5f9] bg-[#f8fafc] md:block"
+        {/* Unified Desktop & Tablet Nav Bar + Flush Mega-Menu Container (zero hover gap) */}
+        <div
+          ref={navMegaRef}
+          onMouseEnter={handleCancelClose}
+          onMouseLeave={handleScheduleClose}
+          className="relative hidden border-t border-[#f1f5f9] bg-slate-50 md:block"
         >
-          <div className="mx-auto flex max-w-7xl flex-nowrap items-center justify-between gap-0.5 px-4 sm:px-6 lg:justify-start lg:gap-1 lg:px-8">
-            {MEGA_MENU.map((cat) => {
-              const isActive = activeMenuId === cat.id;
-              return (
-                <div
-                  key={cat.id}
-                  onMouseEnter={() => handleHoverOpenCategory(cat.id)}
-                  className={`shrink-0 ${cat.hideOnTablet ? 'hidden lg:block' : ''}`}
-                >
-                  <Link
-                    href={cat.href}
-                    onClick={() => setActiveMenuId(null)}
-                    className={`inline-flex items-center gap-1 whitespace-nowrap border-b-2 px-2.5 py-2.5 text-xs font-medium tracking-wide transition lg:px-3 ${
-                      isActive
-                        ? 'border-[#ff5522] text-[#ff5522]'
-                        : 'border-transparent text-[#1e293b] hover:border-[#ff5522] hover:text-[#ff5522]'
-                    }`}
+          <nav aria-label="Primary navigation">
+            <div className="mx-auto flex max-w-7xl flex-nowrap items-center justify-between gap-0.5 px-4 sm:px-6 lg:justify-start lg:gap-1 lg:px-8">
+              {MEGA_MENU.map((cat) => {
+                const isActive = activeMenuId === cat.id;
+                return (
+                  <div
+                    key={cat.id}
+                    onMouseEnter={() => handleHoverOpenCategory(cat.id)}
+                    className={`shrink-0 ${cat.hideOnTablet ? 'hidden lg:block' : ''}`}
                   >
-                    <span>{cat.label}</span>
-                    <ChevronDownIcon className={`h-3.5 w-3.5 opacity-75 transition-transform ${isActive ? 'rotate-180' : ''}`} />
-                  </Link>
-                </div>
-              );
-            })}
-          </div>
-        </nav>
+                    <Link
+                      href={cat.href}
+                      onClick={() => {
+                        clearHoverTimers();
+                        setActiveMenuId(null);
+                      }}
+                      className={`inline-flex items-center gap-1 whitespace-nowrap border-b-2 px-2.5 py-2.5 text-xs font-medium tracking-wide transition lg:px-3 ${
+                        isActive
+                          ? 'border-orange-600 text-orange-600'
+                          : 'border-transparent text-slate-800 hover:border-orange-600 hover:text-orange-600'
+                      }`}
+                    >
+                      <span>{cat.label}</span>
+                      <ChevronDownIcon className={`h-3.5 w-3.5 opacity-75 transition-transform ${isActive ? 'rotate-180' : ''}`} />
+                    </Link>
+                  </div>
+                );
+              })}
+            </div>
+          </nav>
 
-        {/* Desktop & Tablet Mega-Menu Panel */}
-        {activeCategory && activeSection && (
-          <div
-            onMouseEnter={handleCancelClose}
-            onMouseLeave={handleScheduleClose}
-            className="absolute left-0 right-0 z-50 hidden border-b border-[#e2e8f0] bg-white text-[#0f172a] shadow-[0_12px_28px_rgba(15,23,42,0.12)] md:block"
-          >
-            <div className="mx-auto grid max-w-7xl grid-cols-12 px-4 sm:px-6 lg:px-8">
-              {/* Left Section Rail — hidden cleanly when category has only 1 section */}
-              {showLeftRail && (
-                <div className="col-span-3 border-r border-[#f1f5f9] bg-[#f8fafc] py-3">
-                  {activeCategory.sections.map((sec, idx) => {
-                    const selected = idx === activeSectionIdx;
-                    return (
-                      <button
-                        key={sec.id}
-                        type="button"
-                        onMouseEnter={() => setActiveSectionIdx(idx)}
-                        onClick={() => setActiveSectionIdx(idx)}
-                        className={`flex w-full items-center justify-between px-4 py-2.5 text-left text-xs font-semibold transition ${
-                          selected
-                            ? 'border-l-4 border-[#ff5522] bg-white text-[#ff5522]'
-                            : 'text-[#1e293b] hover:bg-white hover:text-[#ff5522]'
-                        }`}
-                      >
-                        <span>{sec.label}</span>
-                        <ChevronRightIcon className="h-3.5 w-3.5 text-[#64748b]" />
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
+          {/* Desktop & Tablet Mega-Menu Panel (flush top-full inside same container) */}
+          {activeCategory && activeSection && (
+            <div className="absolute left-0 right-0 top-full z-50 border-t border-[#e2e8f0] border-b border-[#e2e8f0] bg-white text-slate-900 shadow-[0_16px_32px_rgba(15,23,42,0.12)]">
+              <div className="mx-auto grid max-w-7xl grid-cols-12 px-4 sm:px-6 lg:px-8">
+                {/* Left Section Rail — auto-hidden cleanly when category has only 1 section */}
+                {showLeftRail && (
+                  <div className="col-span-3 border-r border-slate-100 bg-slate-50 py-3">
+                    {activeCategory.sections.map((sec, idx) => {
+                      const selected = idx === activeSectionIdx;
+                      return (
+                        <button
+                          key={sec.id}
+                          type="button"
+                          onMouseEnter={() => setActiveSectionIdx(idx)}
+                          onClick={() => setActiveSectionIdx(idx)}
+                          className={`flex w-full items-center justify-between px-4 py-2.5 text-left text-xs font-semibold transition ${
+                            selected
+                              ? 'border-l-4 border-orange-600 bg-white text-orange-600'
+                              : 'text-slate-700 hover:bg-white hover:text-orange-600'
+                          }`}
+                        >
+                          <span>{sec.label}</span>
+                          <ChevronRightIcon className="h-3.5 w-3.5 text-slate-400" />
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
 
-              {/* Middle Directory Links */}
-              <div className={`${showLeftRail ? 'col-span-5' : 'col-span-7'} border-r border-[#f1f5f9] p-5`}>
-                <div className="mb-2.5 text-[11px] font-semibold uppercase tracking-[0.3px] text-[#64748b]">
-                  {activeSection.label}
+                {/* Middle Directory Links (pure bg-white + hover:bg-orange-50 hover:text-orange-600) */}
+                <div className={`${showLeftRail ? 'col-span-5' : 'col-span-7'} bg-white p-5`}>
+                  <div className="mb-2.5 text-[11px] font-semibold uppercase tracking-[0.3px] text-slate-500">
+                    {activeSection.label}
+                  </div>
+                  <ul className={showLeftRail ? 'space-y-1' : 'grid grid-cols-2 gap-1.5'}>
+                    {activeSection.links.map((item) => (
+                      <li key={item.href}>
+                        <Link
+                          href={item.href}
+                          onClick={() => {
+                            clearHoverTimers();
+                            setActiveMenuId(null);
+                          }}
+                          className="flex items-center justify-between rounded-lg px-3 py-1.5 text-sm font-medium text-slate-800 transition hover:bg-orange-50 hover:text-orange-600"
+                        >
+                          <span>{item.label}</span>
+                          <ChevronRightIcon className="h-3.5 w-3.5 shrink-0 opacity-45" />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <ul className={showLeftRail ? 'space-y-1.5' : 'grid grid-cols-2 gap-1.5'}>
-                  {activeSection.links.map((item) => (
-                    <li key={item.href}>
-                      <Link
-                        href={item.href}
-                        onClick={() => setActiveMenuId(null)}
-                        className="flex items-center justify-between rounded-lg px-3 py-1.5 text-sm font-medium text-[#1e293b] transition hover:bg-[#fff3ee] hover:text-orange-600"
-                      >
-                        <span>{item.label}</span>
-                        <ChevronRightIcon className="h-3.5 w-3.5 shrink-0 opacity-40" />
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
 
-              {/* Right Featured Panel */}
-              <div className={`${showLeftRail ? 'col-span-4' : 'col-span-5'} bg-[#f8fafc] p-5`}>
-                <div className="mb-2.5 text-[11px] font-semibold uppercase tracking-[0.3px] text-[#0f172a]">
-                  {activeSection.featuredTitle}
+                {/* Right Column (subtle bg-slate-50/80 rounded-xl panel with crisp contrast) */}
+                <div className={`${showLeftRail ? 'col-span-4' : 'col-span-5'} py-4 pl-2 pr-0`}>
+                  <div className="h-full rounded-xl border border-slate-100 bg-slate-50/80 p-4">
+                    <div className="mb-2.5 text-[11px] font-semibold uppercase tracking-[0.3px] text-slate-900">
+                      {activeSection.featuredTitle}
+                    </div>
+                    <ul className="space-y-1">
+                      {activeSection.featuredLinks.map((feat) => (
+                        <li key={feat.href}>
+                          <Link
+                            href={feat.href}
+                            onClick={() => {
+                              clearHoverTimers();
+                              setActiveMenuId(null);
+                            }}
+                            className="flex items-center justify-between rounded-lg px-3 py-1.5 text-sm font-medium text-slate-800 transition hover:bg-white hover:text-orange-600"
+                          >
+                            <span>{feat.label}</span>
+                            <ArrowRightIcon className="h-3.5 w-3.5 shrink-0 text-orange-600 opacity-75" />
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
-                <ul className="space-y-1.5">
-                  {activeSection.featuredLinks.map((feat) => (
-                    <li key={feat.href}>
-                      <Link
-                        href={feat.href}
-                        onClick={() => setActiveMenuId(null)}
-                        className="flex items-center justify-between rounded-lg px-3 py-1.5 text-sm font-medium text-[#1e293b] transition hover:bg-white hover:text-orange-600"
-                      >
-                        <span>{feat.label}</span>
-                        <ArrowRightIcon className="h-3.5 w-3.5 shrink-0 text-[#ff5522] opacity-70" />
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
               </div>
             </div>
-          </div>
-        )}
+          )}
+        </div>
       </header>
-
-      {/* Subtle Backdrop Overlay when Desktop Mega-Menu is Open */}
-      {activeCategory && (
-        <div
-          aria-hidden="true"
-          onClick={() => setActiveMenuId(null)}
-          className="fixed inset-0 top-[96px] z-30 hidden bg-slate-900/20 backdrop-blur-[1px] md:block"
-        />
-      )}
 
       {/* Full-Screen Mobile Search Overlay (< 768px) */}
       {mobileSearchOpen && (

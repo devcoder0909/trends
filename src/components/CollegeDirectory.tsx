@@ -240,22 +240,42 @@ export function CollegeDirectory({
     setHasInteracted(true);
   }, [syncUrl, lockCity]);
 
-  // Bidirectional URL sync whenever user changes filters
+  // Bidirectional URL sync + query-parameter noindex/canonical guardrail
   useEffect(() => {
-    if (!syncUrl || !hasInteracted || typeof window === 'undefined') return;
-    const sp = new URLSearchParams();
-    if (filters.state) sp.set('state', filters.state);
-    if (filters.stream) sp.set('stream', filters.stream);
-    if (filters.degree) sp.set('degree', filters.degree);
-    if (filters.specialization) sp.set('spec', filters.specialization);
-    if (!lockCity && filters.city) sp.set('city', filters.city);
-    if (filters.ownership) sp.set('type', filters.ownership);
-    if (filters.exam) sp.set('exam', filters.exam);
-    if (filters.search.trim()) sp.set('q', filters.search.trim());
-    if (filters.sortBy !== 'merit') sp.set('sort', filters.sortBy);
-    const qs = sp.toString();
-    const targetUrl = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
-    window.history.replaceState(null, '', targetUrl);
+    if (!syncUrl || typeof window === 'undefined') return;
+    if (hasInteracted) {
+      const sp = new URLSearchParams();
+      if (filters.state) sp.set('state', filters.state);
+      if (filters.stream) sp.set('stream', filters.stream);
+      if (filters.degree) sp.set('degree', filters.degree);
+      if (filters.specialization) sp.set('spec', filters.specialization);
+      if (!lockCity && filters.city) sp.set('city', filters.city);
+      if (filters.ownership) sp.set('type', filters.ownership);
+      if (filters.exam) sp.set('exam', filters.exam);
+      if (filters.search.trim()) sp.set('q', filters.search.trim());
+      if (filters.sortBy !== 'merit') sp.set('sort', filters.sortBy);
+      const qs = sp.toString();
+      const targetUrl = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
+      window.history.replaceState(null, '', targetUrl);
+    }
+
+    const activeSearch = new URLSearchParams(window.location.search);
+    const hasFilterQuery = ['stream', 'degree', 'spec', 'state', 'city', 'type', 'exam', 'sort', 'q'].some((k) =>
+      activeSearch.has(k),
+    );
+    let robotsMeta = document.querySelector<HTMLMetaElement>('meta[name="robots"]');
+    if (!robotsMeta) {
+      robotsMeta = document.createElement('meta');
+      robotsMeta.name = 'robots';
+      document.head.appendChild(robotsMeta);
+    }
+    robotsMeta.content = hasFilterQuery ? 'noindex, follow' : 'index, follow';
+
+    const cleanCanonicalHref = `${window.location.origin}${window.location.pathname}`;
+    const canonicalEl = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (canonicalEl) {
+      canonicalEl.href = cleanCanonicalHref;
+    }
   }, [filters, hasInteracted, syncUrl, lockCity]);
 
   // Close popovers on outside click or Escape

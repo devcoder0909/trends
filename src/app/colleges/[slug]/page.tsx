@@ -246,14 +246,27 @@ export default async function CollegeProfilePage({
       : []),
   ];
 
-  const relatedCompact = relatedColleges(college, allCompact, 4);
+  const relatedCompact = relatedColleges(college, allCompact, 3);
   const directComparisons = compareLinksFor(college.slug, allComparisons);
+
+  const examTextJoined = (college.admission.acceptedExams.value ?? []).join(' ').toUpperCase();
+  const examHubLinks = [
+    ...(examTextJoined.includes('OJEE') ? [{ label: 'OJEE Participating Colleges', href: '/exams/ojee/' }] : []),
+    ...(examTextJoined.includes('JEE') ? [{ label: 'JEE Main Odisha Colleges', href: '/exams/jee-main-odisha/' }] : []),
+    ...(examTextJoined.includes('NEET') ? [{ label: 'NEET UG Odisha Seat Matrix', href: '/exams/neet-ug-odisha/' }] : []),
+    ...(examTextJoined.includes('KIITEE') ? [{ label: 'KIITEE Exam Hub', href: '/exams/kiitee/' }] : []),
+    ...(examTextJoined.includes('SAAT') ? [{ label: 'SAAT (SOA) Exam Hub', href: '/exams/saat/' }] : []),
+    ...(/CAT|XAT|XGMT/i.test(examTextJoined) ? [{ label: 'XGMT / CAT / XAT MBA Hub', href: '/exams/xgmt-cat-xat-odisha/' }] : []),
+    ...(examTextJoined.includes('CLAT') ? [{ label: 'CLAT Odisha Law Hub', href: '/exams/clat-odisha/' }] : []),
+    ...(examTextJoined.includes('OUAT') ? [{ label: 'OUAT Entrance Hub', href: '/exams/ouat-entrance/' }] : []),
+  ];
 
   const hubLinks = [
     { label: 'All Colleges in Odisha', href: '/colleges-odisha/' },
     ...(college.ownership === 'Government'
       ? [{ label: 'Government Colleges in Odisha', href: '/government-colleges-odisha/' }]
       : [{ label: 'Private Colleges in Odisha', href: '/private-colleges-odisha/' }]),
+    ...examHubLinks,
     ...(college.categorySlugs.includes('engineering')
       ? [{ label: 'Engineering Colleges in Odisha', href: '/engineering-colleges-odisha/' }]
       : []),
@@ -658,7 +671,7 @@ export default async function CollegeProfilePage({
 
       {relatedCompact.length > 0 && (
         <section aria-label="Similar colleges">
-          <h2 className="mb-3 text-lg font-semibold text-[#0f172a]">Compare Similar Odisha Colleges</h2>
+          <h2 className="mb-3 text-lg font-semibold text-[#0f172a]">Similar Colleges in Odisha</h2>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {relatedCompact.map((rc) => (
               <CollegeCard key={rc.slug} college={rc} />

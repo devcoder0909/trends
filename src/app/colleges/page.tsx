@@ -4,7 +4,7 @@ import { getRankingDirectoryPayload } from '@/lib/data/course-rankings';
 import { getPresetForSlug, STREAM_LIST } from '@/lib/data/stream-taxonomy';
 import { buildCanonical, buildNextMetadata } from '@/lib/seo/meta';
 import { getSeoYear } from '@/lib/seo/year';
-import { buildBreadcrumbSchema, buildSimpleItemListSchema } from '@/lib/schema/jsonld';
+import { buildBreadcrumbSchema, buildFaqSchema, buildSimpleItemListSchema, type FaqItem } from '@/lib/schema/jsonld';
 import { CollegeDirectory } from '@/components/CollegeDirectory';
 import { JsonLd } from '@/components/JsonLd';
 import { ArrowRightIcon, MapPinIcon } from '@/components/Icons';
@@ -35,6 +35,22 @@ export default async function CollegesIndexPage() {
     { name: 'Colleges', url: canonical },
   ];
 
+  const govtCount = colleges.filter((c) => c.ownership === 'Government' || c.ownership === 'Government-Aided').length;
+  const faqs: FaqItem[] = [
+    {
+      question: `How many verified colleges are listed for ${academicSession}?`,
+      answer: `This directory currently lists ${colleges.length} verified institutions across India (starting with Odisha: ${govtCount} Government/Public and ${colleges.length - govtCount} Private/Deemed campuses).`,
+    },
+    {
+      question: 'Which filters are available in the unified college directory?',
+      answer: 'Filter colleges by Stream (Engineering, Management, Medical, Computer Applications, Science, Law, Pharmacy), Degree, Specialization, State, City, Ownership, and Entrance Exam, or switch between Table and Card views.',
+    },
+    {
+      question: 'How is tuition, cutoff, and placement data verified?',
+      answer: 'Every institution page cites NIRF, AISHE, UGC, AICTE, NMC, or official college portals directly without fabricated estimates.',
+    },
+  ];
+
   const schemas = [
     buildBreadcrumbSchema(breadcrumbs),
     buildSimpleItemListSchema(
@@ -45,6 +61,7 @@ export default async function CollegesIndexPage() {
         url: buildCanonical(`/colleges/${c.slug}/`),
       })),
     ),
+    buildFaqSchema(faqs),
   ];
 
   return (
@@ -93,6 +110,18 @@ export default async function CollegesIndexPage() {
               </Link>
             );
           })}
+        </div>
+      </section>
+
+      <section aria-label="Directory FAQs" className="space-y-3">
+        <h2 className="text-lg font-semibold text-[#0f172a] sm:text-xl">Directory FAQs ({currentYear})</h2>
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+          {faqs.map((faq) => (
+            <div key={faq.question} className="card-editorial p-4 sm:p-5">
+              <h3 className="text-sm font-semibold text-[#0f172a]">{faq.question}</h3>
+              <p className="mt-1.5 text-xs leading-relaxed text-[#475569]">{faq.answer}</p>
+            </div>
+          ))}
         </div>
       </section>
     </div>

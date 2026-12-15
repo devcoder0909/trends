@@ -5,7 +5,7 @@ import { slugifyCityName } from '@/lib/data/course-nav';
 import { getPresetForSlug } from '@/lib/data/stream-taxonomy';
 import { buildCanonical, buildNextMetadata } from '@/lib/seo/meta';
 import { getSeoYear } from '@/lib/seo/year';
-import { buildBreadcrumbSchema, buildSimpleItemListSchema } from '@/lib/schema/jsonld';
+import { buildBreadcrumbSchema, buildFaqSchema, buildSimpleItemListSchema, type FaqItem } from '@/lib/schema/jsonld';
 import { CollegeDirectory } from '@/components/CollegeDirectory';
 import { JsonLd } from '@/components/JsonLd';
 import { MapPinIcon } from '@/components/Icons';
@@ -51,6 +51,22 @@ export default async function OdishaCollegesStateHubPage() {
     { name: 'Odisha', url: canonical },
   ];
 
+  const govtCount = colleges.filter((c) => c.ownership === 'Government' || c.ownership === 'Government-Aided').length;
+  const faqs: FaqItem[] = [
+    {
+      question: `How many verified Odisha colleges are covered for ${academicSession}?`,
+      answer: `The Odisha state directory covers ${colleges.length} verified institutions (${govtCount} Government/Govt-Aided and ${colleges.length - govtCount} Private/Deemed) across Bhubaneswar, Cuttack, Rourkela, Sambalpur, Berhampur, Balasore, and Puri.`,
+    },
+    {
+      question: 'Which entrance exams are accepted by Odisha colleges?',
+      answer: 'Admissions run through JEE Main, JEE Advanced (JoSAA), OJEE, NEET-UG, CAT, XAT, XGMT, CLAT, GATE, CPET, and SAMS Odisha (+3) merit portals.',
+    },
+    {
+      question: 'Are Odisha scholarship waivers applicable to these colleges?',
+      answer: 'Yes. Eligible Odisha students can avail OSSP e-Medhabruti, Post-Matric, OJEE TFW tuition waivers, and National Scholarship Portal (NSP) schemes.',
+    },
+  ];
+
   const schemas = [
     buildBreadcrumbSchema(breadcrumbs),
     buildSimpleItemListSchema(
@@ -61,6 +77,7 @@ export default async function OdishaCollegesStateHubPage() {
         url: buildCanonical(`/colleges/${c.slug}/`),
       })),
     ),
+    buildFaqSchema(faqs),
   ];
 
   return (
@@ -98,6 +115,18 @@ export default async function OdishaCollegesStateHubPage() {
               <span>{city.name}</span>
               <span className="num-mono text-[10px] text-[#64748b]">{city.count}</span>
             </Link>
+          ))}
+        </div>
+      </section>
+
+      <section aria-label="Odisha Directory FAQs" className="space-y-3">
+        <h2 className="text-lg font-semibold text-[#0f172a] sm:text-xl">Odisha Directory FAQs ({currentYear})</h2>
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+          {faqs.map((faq) => (
+            <div key={faq.question} className="card-editorial p-4 sm:p-5">
+              <h3 className="text-sm font-semibold text-[#0f172a]">{faq.question}</h3>
+              <p className="mt-1.5 text-xs leading-relaxed text-[#475569]">{faq.answer}</p>
+            </div>
           ))}
         </div>
       </section>

@@ -208,7 +208,44 @@ test('sitemap.xml excludes draft/404 pages and covers all 68 researched keyword 
     const article = ldBlocks.find((b) => b['@type'] === 'Article');
     assert.ok(breadcrumb && breadcrumb.itemListElement.length >= 3, `${spokePath}: expected >=3 silo breadcrumb items`);
     assert.ok(article && typeof article.keywords === 'string' && article.keywords.length > 10, `${spokePath}: expected Article keywords`);
+    assert.ok(article.datePublished && article.dateModified, `${spokePath}: expected Article datePublished & dateModified`);
   }
+
+  const robotsContent = await fs.readFile(path.join(outDir, 'robots.txt'), 'utf8');
+  for (const rule of ['/*?stream=*', '/*?city=*', '/*?type=*', '/*?exam=*', '/*?sort=*', '/*?q=*']) {
+    assert.ok(robotsContent.includes(rule), `robots.txt missing crawl-trap disallow: ${rule}`);
+  }
+
+  for (const dirPath of ['/colleges/', '/colleges/odisha/', '/btech/', '/btech/bhubaneswar/', '/mba-colleges-odisha/']) {
+    const html = await fs.readFile(path.join(outDir, dirPath.slice(1), 'index.html'), 'utf8');
+    const types = Array.from(html.matchAll(/<script\s+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)).map(
+      (m) => JSON.parse(m[1])['@type'],
+    );
+    assert.ok(types.includes('ItemList'), `${dirPath}: missing ItemList JSON-LD`);
+    assert.ok(types.includes('BreadcrumbList'), `${dirPath}: missing BreadcrumbList JSON-LD`);
+    assert.ok(types.includes('FAQPage'), `${dirPath}: missing FAQPage JSON-LD`);
+  }
+
+  for (const guidePath of ['/exams/ojee/', '/cbse-board/', '/chse-board/', '/ossp-odisha-scholarship-portal/', '/national-scholarship-portal/']) {
+    const html = await fs.readFile(path.join(outDir, guidePath.slice(1), 'index.html'), 'utf8');
+    const ldBlocks = Array.from(html.matchAll(/<script\s+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)).map((m) =>
+      JSON.parse(m[1]),
+    );
+    const article = ldBlocks.find((b) => b['@type'] === 'Article');
+    const faq = ldBlocks.find((b) => b['@type'] === 'FAQPage');
+    assert.ok(article && article.datePublished && article.dateModified, `${guidePath}: missing Article dates`);
+    assert.ok(faq, `${guidePath}: missing FAQPage JSON-LD`);
+  }
+
+  const colHtml = await fs.readFile(path.join(outDir, 'colleges/iit-bhubaneswar/index.html'), 'utf8');
+  const colTypes = Array.from(colHtml.matchAll(/<script\s+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)).map(
+    (m) => JSON.parse(m[1])['@type'],
+  );
+  assert.ok(colTypes.includes('CollegeOrUniversity'));
+  assert.ok(colTypes.includes('BreadcrumbList'));
+  assert.ok(colTypes.includes('FAQPage'));
+  assert.equal(colHtml.includes('Similar Colleges in Odisha'), true);
+  assert.equal(colHtml.includes('/exams/jee-main-odisha/'), true);
 });
 
 test('built HTML passes pre-deploy SEO audit with zero critical or high issues', async () => {

@@ -146,6 +146,7 @@ export function buildArticleSchema(input: {
   headline: string;
   description: string;
   canonicalUrl: string;
+  datePublished?: string;
   dateModified: string;
   publisherName: string;
   siteUrl: string;
@@ -158,6 +159,7 @@ export function buildArticleSchema(input: {
     headline: input.headline,
     description: input.description,
     url: input.canonicalUrl,
+    datePublished: input.datePublished ?? '2026-12-14',
     dateModified: input.dateModified,
     ...(input.keywords && input.keywords.length > 0 ? { keywords: input.keywords.join(', ') } : {}),
     ...(input.aboutName ? { about: { '@type': 'Thing', name: input.aboutName } } : {}),

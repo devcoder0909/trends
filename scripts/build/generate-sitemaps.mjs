@@ -89,12 +89,26 @@ export async function generateSectionSitemaps(outDir, htmlFiles, today = new Dat
   await fs.writeFile(path.join(outDir, 'sitemap.xml'), indexXml, 'utf8');
   await fs.writeFile(MANIFEST_PATH, JSON.stringify(nextManifest, null, 2) + '\n', 'utf8');
 
-  // Keep robots.txt aligned cleanly
+  // Keep robots.txt aligned with src/app/robots.ts (prevent multi-filter query param crawl bloat)
   const robotsTxt = [
+    'User-agent: Googlebot',
+    'User-agent: Bingbot',
+    'User-agent: OAI-SearchBot',
+    'User-agent: PerplexityBot',
+    'User-agent: Claude-SearchBot',
     'User-agent: *',
     'Allow: /',
-    'Disallow: /*?sort=',
-    'Disallow: /*?filter=',
+    'Disallow: /api/',
+    'Disallow: /*?stream=*',
+    'Disallow: /*?degree=*',
+    'Disallow: /*?spec=*',
+    'Disallow: /*?state=*',
+    'Disallow: /*?city=*',
+    'Disallow: /*?type=*',
+    'Disallow: /*?exam=*',
+    'Disallow: /*?sort=*',
+    'Disallow: /*?q=*',
+    'Disallow: /*?filter=*',
     '',
     `Sitemap: ${SITE}/sitemap.xml`,
     '',

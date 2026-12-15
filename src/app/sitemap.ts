@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { getPublishedColleges, isFlagshipCollege } from '@/lib/data/colleges';
+import { getAllProgrammaticCoursePages } from '@/lib/seo/programmatic-taxonomy';
 import { getUnifiedCbsePages } from '@/lib/seo/cbse';
 import {
   getEntranceExamHubs,
@@ -12,10 +13,11 @@ import { buildCanonical } from '@/lib/seo/meta';
 export const dynamic = 'force-static';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [colleges, unifiedPages, cbsePages, boardPillars, examHubs, interactiveTools, comparisonPages] =
+  const [colleges, unifiedPages, programmaticCourses, cbsePages, boardPillars, examHubs, interactiveTools, comparisonPages] =
     await Promise.all([
       getPublishedColleges(),
       getUnifiedFlatPages(),
+      getAllProgrammaticCoursePages(),
       getUnifiedCbsePages(),
       getUnifiedBoardPillars(),
       getEntranceExamHubs(),
@@ -35,6 +37,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: latestCollegeDate,
       changeFrequency: 'weekly',
       priority: 1.0,
+    },
+    {
+      url: buildCanonical('/colleges/'),
+      lastModified: latestCollegeDate,
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    },
+    {
+      url: buildCanonical('/colleges/odisha/'),
+      lastModified: latestCollegeDate,
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    },
+    {
+      url: buildCanonical('/compare/'),
+      lastModified: latestCollegeDate,
+      changeFrequency: 'weekly',
+      priority: 0.85,
     },
     {
       url: buildCanonical('/boards/'),
@@ -149,6 +169,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     });
   }
 
+  for (const page of programmaticCourses) {
+    entries.push({
+      url: buildCanonical(page.pathname),
+      lastModified: latestCollegeDate,
+      changeFrequency: 'weekly',
+      priority: page.citySlug ? 0.8 : 0.85,
+    });
+  }
+
   for (const col of colleges) {
     entries.push({
       url: buildCanonical(`/colleges/${col.slug}/`),
@@ -169,5 +198,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   }
 
-  return entries;
+  const seenUrls = new Set<string>();
+  return entries.filter((entry) => {
+    if (seenUrls.has(entry.url)) return false;
+    seenUrls.add(entry.url);
+    return true;
+  });
 }

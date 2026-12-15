@@ -364,6 +364,7 @@ export function getPresetForSlug(slug: string, lockCity?: string): Partial<Filte
       stream: 'Engineering',
       degree: 'B.Tech',
       ...(s.includes('low-fees') ? { sortBy: 'lowest_fee' } : {}),
+      ...(s.startsWith('ojee-') ? { exam: 'OJEE' } : {}),
     };
   }
   if (s === 'private-engineering-colleges-odisha') {
@@ -390,6 +391,7 @@ export function getPresetForSlug(slug: string, lockCity?: string): Partial<Filte
       stream: 'Management',
       degree: 'MBA',
       ...(s.includes('low-fees') ? { sortBy: 'lowest_fee' } : {}),
+      ...(s.startsWith('ojee-') ? { exam: 'OJEE' } : {}),
     };
   }
   if (s === 'bba' || s === 'top-bba-colleges-in-odisha') {
@@ -398,8 +400,13 @@ export function getPresetForSlug(slug: string, lockCity?: string): Partial<Filte
   if (s === 'mha') {
     return { ...base, stream: 'Management', degree: 'MHA' };
   }
-  if (s === 'medical' || s === 'medical-colleges-odisha') {
-    return { ...base, stream: 'Medical', degree: 'MBBS' };
+  if (s === 'medical' || s === 'medical-colleges-odisha' || s === 'odisha-mbbs-seat-matrix') {
+    return {
+      ...base,
+      stream: 'Medical',
+      degree: 'MBBS',
+      ...(s === 'odisha-mbbs-seat-matrix' ? { exam: 'NEET UG' } : {}),
+    };
   }
   if (s === 'government-medical-colleges-odisha') {
     return { ...base, stream: 'Medical', degree: 'MBBS', ownership: 'Government' };
