@@ -135,8 +135,8 @@
       "slug": "btech-colleges-odisha",
       "priority": 2,
       "primaryKeyword": "top btech colleges in odisha",
-      "titleTemplate": "Top BTech Colleges in Odisha {YEAR} - Fees & Cutoffs",
-      "metaTemplate": "Explore the best BTech colleges in Odisha for {SESSION}. Compare tuition fees, seat intake, JEE Main/OJEE cutoffs, and median placements.",
+      "titleTemplate": "BTech Colleges in Odisha {SESSION}: Fees & Placements",
+      "metaTemplate": "Compare BTech colleges in Odisha for {SESSION} across JEE Main, OJEE, KIITEE and SAAT admission routes with verified tuition fees and NIRF ranks.",
       "rankedColleges": [
         {
           "rank": 1,
@@ -1286,7 +1286,7 @@
       "searchIntent": "Informational",
       "titleTemplate": "OJEE Engineering Colleges in Odisha {YEAR} - Cutoffs & Seats",
       "metaTemplate": "Complete list of OJEE participating govt & private engineering colleges in Odisha for {SESSION}. Check BTech seat intake, fees, and closing ranks.",
-      "editorialNote": "Official OJEE portal relies on static PDFs; a filterable web table wins organic clicks.",
+      "editorialNote": null,
       "rankedColleges": [
         {
           "rank": 1,
@@ -1367,7 +1367,7 @@
       "searchIntent": "Commercial Investigation",
       "titleTemplate": "Low Fee BTech Colleges in Odisha {YEAR} - Govt & Private",
       "metaTemplate": "Find the most affordable BTech colleges in Odisha for {SESSION} with fees under INR 3.5 Lakhs. Compare VSSUT, OUTR, GCE Keonjhar, IGIT & Trident.",
-      "editorialNote": "High ROI search intent poorly served by generic national aggregators.",
+      "editorialNote": null,
       "rankedColleges": [
         {
           "rank": 1,
@@ -1434,7 +1434,7 @@
       "searchIntent": "Commercial Investigation",
       "titleTemplate": "Best BTech Colleges in Bhubaneswar {YEAR} - Fees & Cutoffs",
       "metaTemplate": "Compare top govt & private BTech colleges in Bhubaneswar for {SESSION}: IIT, IIIT, OUTR, SOA ITER, KIIT, Silicon, CV Raman & GIFT.",
-      "editorialNote": "City-level engineering intent with strong local lead/click volume.",
+      "editorialNote": null,
       "rankedColleges": [
         {
           "rank": 1,
@@ -1515,7 +1515,7 @@
       "searchIntent": "Commercial Investigation",
       "titleTemplate": "Low Fee MBA Colleges in Odisha {YEAR} - Govt & Private ROI",
       "metaTemplate": "Best affordable MBA colleges in Odisha for {SESSION}: Sambalpur University, Berhampur University, Ravenshaw, Utkal, NIT Rourkela & SOA.",
-      "editorialNote": "Price-sensitive regional MBA searches have low competition from paid B-school ads.",
+      "editorialNote": null,
       "rankedColleges": [
         {
           "rank": 1,
@@ -1575,7 +1575,7 @@
       "searchIntent": "Transactional / Admission",
       "titleTemplate": "MBA Colleges in Odisha Accepting OJEE {YEAR} - List & Fees",
       "metaTemplate": "List of MBA & PGDM colleges in Odisha accepting OJEE scores for {SESSION}. Compare govt universities and private B-schools.",
-      "editorialNote": "Official OJEE MBA page is an unformatted HTML list; a clean directory outranks it.",
+      "editorialNote": null,
       "rankedColleges": [
         {
           "rank": 1,
@@ -1642,7 +1642,7 @@
       "searchIntent": "Informational",
       "titleTemplate": "Odisha MBBS Seat Matrix {YEAR} - Govt & Private Quota",
       "metaTemplate": "Check total MBBS seats in Odisha for {SESSION} NEET UG counselling: 1,925+ Govt seats (AIIMS, SCB, MKCG, VIMSAR) & 1,100 Private/Deemed seats.",
-      "editorialNote": "High seasonal NEET counselling clicks; structured HTML tables win featured snippets.",
+      "editorialNote": null,
       "rankedColleges": [
         {
           "rank": 1,
@@ -1723,7 +1723,7 @@
       "searchIntent": "Commercial Investigation",
       "titleTemplate": "Government Medical Colleges in Odisha {YEAR} - Cutoffs",
       "metaTemplate": "List of all 14+ state govt medical colleges & AIIMS Bhubaneswar in Odisha for {SESSION} with MBBS seats, fees, and NEET UG cutoffs.",
-      "editorialNote": "Focused govt-only MBBS intent converts high NEET UG traffic.",
+      "editorialNote": null,
       "rankedColleges": [
         {
           "rank": 1,
@@ -1797,7 +1797,7 @@
       "searchIntent": "Commercial Investigation",
       "titleTemplate": "Private Medical Colleges in Odisha {YEAR} - MBBS Fees",
       "metaTemplate": "Compare private & deemed MBBS colleges in Odisha for {SESSION}: KIMS, IMS & SUM Hospital, Hi-Tech Bhubaneswar/Rourkela, and DRIEMS.",
-      "editorialNote": "High commercial intent for private/deemed MBBS tuition & MCC/OJEE counselling.",
+      "editorialNote": null,
       "rankedColleges": [
         {
           "rank": 1,
@@ -1843,7 +1843,7 @@
       "searchIntent": "Commercial Investigation",
       "titleTemplate": "Best MCA Colleges in Bhubaneswar {YEAR} - Fees & OJEE",
       "metaTemplate": "Compare top MCA colleges in Bhubaneswar for {SESSION}: OUTR, Utkal University, KIIT, SOA, Silicon University, GIFT & GITA.",
-      "editorialNote": "City-specific MCA intent has low competition from major national portals.",
+      "editorialNote": null,
       "rankedColleges": [
         {
           "rank": 1,
@@ -1910,7 +1910,7 @@
       "searchIntent": "Commercial Investigation",
       "titleTemplate": "Best BCA Colleges in Bhubaneswar {YEAR} - Fees & Scope",
       "metaTemplate": "Compare top govt & private BCA colleges in Bhubaneswar for {SESSION}: KIIT, Rajdhani College, Silicon, CV Raman, RCM, Centurion & SOA.",
-      "editorialNote": "Very strong UG tech demand with thin dedicated Bhubaneswar BCA pages.",
+      "editorialNote": null,
       "rankedColleges": [
         {
           "rank": 1,
@@ -1977,7 +1977,7 @@
       "searchIntent": "Commercial Investigation",
       "titleTemplate": "Government Degree Colleges in Odisha {YEAR} - SAMS +3",
       "metaTemplate": "Top govt +3 degree colleges in Odisha for {SESSION} SAMS admission: BJB Autonomous, Ravenshaw, Bhadrak Autonomous, MPC Baripada & Rajdhani.",
-      "editorialNote": "Captures +3 BA/BSc/BCom SAMS admission traffic ignored by engineering portals.",
+      "editorialNote": null,
       "rankedColleges": [
         {
           "rank": 1,
@@ -2037,7 +2037,7 @@
       "searchIntent": "Commercial Investigation",
       "titleTemplate": "Engineering Colleges in Cuttack {YEAR} - Fees & Cutoffs",
       "metaTemplate": "List of engineering and tech institutes in Cuttack for {SESSION} including DRIEMS University and BPUT-affiliated colleges.",
-      "editorialNote": "Low-competition regional city hub.",
+      "editorialNote": null,
       "rankedColleges": [
         {
           "rank": 1,
@@ -2055,7 +2055,7 @@
       "searchIntent": "Commercial Investigation",
       "titleTemplate": "Engineering Colleges in Rourkela {YEAR} - NIT & BPUT",
       "metaTemplate": "Compare top engineering colleges in Rourkela for {SESSION} led by NIT Rourkela and BPUT Rourkela.",
-      "editorialNote": "Low-competition regional city hub anchored by NIT Rourkela.",
+      "editorialNote": null,
       "rankedColleges": [
         {
           "rank": 1,
@@ -2080,7 +2080,7 @@
       "searchIntent": "Commercial Investigation",
       "titleTemplate": "Engineering Colleges in Sambalpur {YEAR} - VSSUT & SUIIT",
       "metaTemplate": "Top engineering colleges in Sambalpur and Burla for {SESSION}: VSSUT Burla and Sambalpur University (SUIIT).",
-      "editorialNote": "Western Odisha regional hub with minimal aggregator depth.",
+      "editorialNote": null,
       "rankedColleges": [
         {
           "rank": 1,
@@ -2105,7 +2105,7 @@
       "searchIntent": "Commercial Investigation",
       "titleTemplate": "Engineering Colleges in Berhampur {YEAR} - PMEC & NIST",
       "metaTemplate": "Compare top govt & private engineering colleges in Berhampur for {SESSION}: PMEC Berhampur and NIST University.",
-      "editorialNote": "Southern Odisha regional hub with strong local search demand.",
+      "editorialNote": null,
       "rankedColleges": [
         {
           "rank": 1,
@@ -2130,7 +2130,7 @@
       "searchIntent": "Commercial Investigation",
       "titleTemplate": "Best MBA Colleges in Bhubaneswar {YEAR} - Fees & CTC",
       "metaTemplate": "Compare top MBA & PGDM colleges in Bhubaneswar for {SESSION}: XIMB, IMI Bhubaneswar, KIIT KSOM, SOA, Birla Global, ASBM & Utkal.",
-      "editorialNote": "High-CPC city MBA query with strong local B-school density.",
+      "editorialNote": null,
       "rankedColleges": [
         {
           "rank": 1,
@@ -2189,6 +2189,67 @@
           "ownership": "Private"
         }
       ]
+    },
+    {
+      "slug": "top-diploma-colleges-in-bhubaneswar",
+      "priority": 12,
+      "primaryKeyword": "top diploma colleges in bhubaneswar",
+      "searchIntent": "Commercial / City Diploma Discovery",
+      "titleTemplate": "Top Diploma Colleges in Bhubaneswar {SESSION}: Govt & Fees",
+      "metaTemplate": "Compare top govt and private diploma colleges in Bhubaneswar for {SESSION}: Govt Polytechnic (₹17.7K), EAST, GITAM, Trident, GIET & CV Raman.",
+      "editorialNote": null,
+      "rankedColleges": [
+        {
+          "rank": 1,
+          "slug": "government-polytechnic-bhubaneswar",
+          "ownership": "Government"
+        },
+        {
+          "rank": 2,
+          "slug": "trident-academy",
+          "ownership": "Private"
+        },
+        {
+          "rank": 3,
+          "slug": "east-bhubaneswar",
+          "ownership": "Private"
+        },
+        {
+          "rank": 4,
+          "slug": "gitam-bhubaneswar",
+          "ownership": "Private"
+        },
+        {
+          "rank": 5,
+          "slug": "giet-bhubaneswar",
+          "ownership": "Private"
+        },
+        {
+          "rank": 6,
+          "slug": "gift-autonomous",
+          "ownership": "Private"
+        },
+        {
+          "rank": 7,
+          "slug": "gec-autonomous",
+          "ownership": "Private"
+        },
+        {
+          "rank": 8,
+          "slug": "cv-raman-global",
+          "ownership": "Private"
+        },
+        {
+          "rank": 9,
+          "slug": "ce-bhubaneswar",
+          "ownership": "Private"
+        },
+        {
+          "rank": 10,
+          "slug": "bhubaneswar-polytechnic",
+          "ownership": "Private"
+        }
+      ]
     }
   ],
   "pillarPages": [
@@ -2204,10 +2265,10 @@
         "ojee reservation odisha"
       ],
       "searchIntent": "Transactional / Navigational (Counselling & Seat Matrix)",
-      "titleTemplate": "OJEE Counselling {YEAR}: Seat Matrix, Cutoff & Colleges",
-      "metaDescriptionTemplate": "Complete OJEE {YEAR} counselling guide for Odisha: BTech LE (89 colleges), MBA (86), MCA (44), reservation rules, TFW seats & choice-filling order.",
-      "h1Template": "OJEE Counselling {YEAR}: Seat Matrix, Participating Colleges & Choice Filling",
-      "editorialNote": "Collegedunia/Shiksha split OJEE seat matrix, reservation %, and college priority lists into thin news articles; this single evergreen hub unifies all of them with interactive choice-filling order.",
+      "titleTemplate": "OJEE Counselling Odisha {YEAR}: Colleges & Reservation Rules",
+      "metaDescriptionTemplate": "OJEE Odisha {YEAR} counselling guide covering participating colleges, reservation percentages, and 5% TFW rules at ojee.nic.in.",
+      "h1Template": "OJEE Counselling Odisha {YEAR}: Colleges & Reservation Rules",
+      "editorialNote": "Statewide OJEE counselling guide covering 90+ participating colleges, SC/ST/SEBC/EWS reservation rules, and 5% supernumerary TFW tuition waivers.",
       "keyGroundedFacts": {
         "official_portal": "https://ojee.nic.in",
         "total_participating_colleges": "90+ institutions (~55,000+ total seats across programmes)",
@@ -2258,7 +2319,7 @@
       "titleTemplate": "SAMS Odisha +3 Admission {YEAR}: Cutoff, Merit List & Colleges",
       "metaDescriptionTemplate": "Check SAMS Odisha +3 degree admission {YEAR} dates, Slide/Freeze/Float rules, NEP minor subjects & top autonomous/govt college cutoffs at degree.samsodisha.gov.in.",
       "h1Template": "SAMS Odisha +3 Degree Admission {YEAR}: Cutoffs, Colleges & Allotment Guide",
-      "editorialNote": "National aggregators mostly publish ephemeral live-blog updates for SAMS; a permanent SAMS +3 hub with autonomous college cutoff tables captures year-round +2 passout traffic.",
+      "editorialNote": "Guide to SAMS Odisha +3 degree admissions at degree.samsodisha.gov.in, covering Slide/Freeze/Float allotment and NEP major/minor choices.",
       "keyGroundedFacts": {
         "official_portal": "https://degree.samsodisha.gov.in",
         "allotment_options": "Slide, Freeze, Float during Round 1/2/Spot reporting",
@@ -2314,7 +2375,7 @@
       "titleTemplate": "OSSP Odisha Scholarship Portal {YEAR}: e-Medhabruti Guide",
       "metaDescriptionTemplate": "Official OSSP Odisha Scholarship Portal {YEAR} guide (scholarship.odisha.gov.in): OSSP login, status check, e-Medhabruti, Post-Matric, Nirman Shramik & Krishi Vidya.",
       "h1Template": "OSSP Odisha Scholarship Portal {YEAR} (scholarship.odisha.gov.in): OSSP Login, Status & Schemes",
-      "editorialNote": "Consolidates all 9 scholarship.odisha.gov.in schemes, NPCI DBT seeding steps, status tracking, and OJEE TFW net-cost college linkages onto one canonical pillar.",
+      "editorialNote": "Comprehensive OSSP Odisha portal guide covering e-Medhabruti, Post-Matric, Nirman Shramik, Green Passage, and NPCI Aadhaar DBT checks.",
       "keyGroundedFacts": {
         "official_portal": "https://scholarship.odisha.gov.in",
         "e_medhabruti_ug": "Rs 10,000/year (>=60% in +2; family income <= Rs 8 lakh/yr)",
@@ -2361,7 +2422,7 @@
       "titleTemplate": "Odisha BTech Cutoff {YEAR}: JEE Main Home State & OJEE Ranks",
       "metaDescriptionTemplate": "Compare JEE Main {YEAR} Home State cutoffs for NIT Rourkela, IIIT Bhubaneswar, OUTR, VSSUT, IGIT & PMEC plus KIITEE/SAAT private university admission.",
       "h1Template": "Odisha BTech Cutoff {YEAR}: JEE Main Home State Ranks & College Predictor Guide",
-      "editorialNote": "Aggregators bury Odisha Home State (HS) ranks inside giant all-India tables. Isolating Odisha HS vs OS ranks for NIT Rourkela + OJEE state govt colleges directly answers student queries.",
+      "editorialNote": "JEE Main Odisha Home State quota ranks for NIT Rourkela, IIIT Bhubaneswar, and ICT-IOC alongside OJEE admission routes for state engineering colleges.",
       "keyGroundedFacts": {
         "nit_rourkela_cse_closing_sample": "Round 5 JEE Main closing rank ~9,635 (AI ~11,446, ECE ~12,295, Mechanical ~24,497)",
         "admission_channels": "JoSAA/CSAB (IIT BBSR, NIT RKL, IIIT BBSR, ICT-IOC) vs OJEE (OUTR, VSSUT, IGIT, PMEC, GCEs) vs University Exams (KIITEE, SAAT)"
@@ -2408,7 +2469,7 @@
       "titleTemplate": "Odisha NEET UG Counselling {YEAR}: 85% State Quota & Seats",
       "metaDescriptionTemplate": "Complete Odisha NEET UG {YEAR} MBBS guide: 1,925 Govt seats (incl. AIIMS BBSR), 1,100 Private/Deemed seats, state quota rules, bond & fee structure.",
       "h1Template": "Odisha NEET UG {YEAR} Counselling: MBBS Seat Matrix, State Quota & Cutoffs",
-      "editorialNote": "Clearly separates 100% AIQ (AIIMS Bhubaneswar), 85% State Quota (SCB, MKCG, VIMSAR & state GMCs), and Deemed/Private (KIMS, IMS & SUM I & II, Hi-Tech, DRIEMS) in one structured table.",
+      "editorialNote": "Structured Odisha NEET-UG MBBS guide separating 100% AIQ (AIIMS Bhubaneswar), 85% State Quota government colleges, and private/deemed seats.",
       "keyGroundedFacts": {
         "govt_mbbs_seats": "1,925 total (1,800 state govt seats + 125 AIIMS Bhubaneswar)",
         "private_deemed_mbbs_seats": "1,100 total (IMS & SUM 250+250, KIMS 250, Hi-Tech BBSR 150, Hi-Tech RKL 100, DRIEMS 100)",
@@ -2455,19 +2516,18 @@
         "kiit vs iter bhubaneswar",
         "kiit or soa which is better for btech"
       ],
-      "titleTemplate": "KIIT vs SOA (ITER) {YEAR}: Fees, Placements & Cutoff Compared",
-      "metaDescriptionTemplate": "KIIT vs SOA University (ITER) Bhubaneswar {YEAR} comparison: BTech fees, KIITEE vs SAAT admission, placement packages, hostels & verdict.",
+      "titleTemplate": "KIIT vs SOA: BTech Fees, Placements & Entrance Exams",
+      "metaDescriptionTemplate": "KIIT and SOA University (ITER) side by side for {SESSION}: BTech fees, average package, NIRF 2025 ranks, and KIITEE vs SAAT admission.",
       "collegeSlugs": [
         "kiit-bhubaneswar",
         "soa-university-bhubaneswar"
       ],
       "comparisonAxes": [
-        "Ownership & NIRF Tier",
+        "Ownership & NIRF 2025 Rank",
         "Entrance Exam (KIITEE vs SAAT)",
         "Total BTech Fee",
-        "Placement Ecosystem",
-        "Campus & Hostel",
-        "Who Should Choose Which"
+        "Placement Packages",
+        "Key Courses Offered"
       ],
       "parentPillar": "/odisha-btech-cutoff-jee-main/"
     },
@@ -2754,19 +2814,19 @@
         "famous colleges in odisha"
       ],
       "searchIntent": "Informational / High-Volume Listicle",
-      "titleTemplate": "Top 10 Colleges in Odisha {YEAR} - Govt & Private Ranking",
-      "metaDescriptionTemplate": "Discover the top 10 colleges in Odisha for {SESSION}: IIT Bhubaneswar, NIT Rourkela, AIIMS, IIM Sambalpur, NISER, KIIT, SOA & Ravenshaw with fees and exams.",
-      "h1Template": "Top 10 Colleges in Odisha ({YEAR}): Overall Govt & Private List",
+      "titleTemplate": "Top 10 Colleges in Odisha ({YEAR}): Ranked by NIRF & Fees",
+      "metaDescriptionTemplate": "The 10 leading Odisha colleges for {YEAR}, ordered by NIRF 2025 category rank and tier: NIT Rourkela, AIIMS, SOA, KIIT, IIT Bhubaneswar & IIM Sambalpur.",
+      "h1Template": "Top 10 Colleges in Odisha ({YEAR}): NIRF 2025 & Tier Ranking",
       "rankedCollegeSlugs": [
-        "iit-bhubaneswar",
         "nit-rourkela",
         "aiims-bhubaneswar",
+        "soa-university-bhubaneswar",
+        "kiit-bhubaneswar",
+        "iit-bhubaneswar",
         "iim-sambalpur",
+        "xim-university-bhubaneswar",
         "niser-bhubaneswar",
         "iiser-berhampur",
-        "kiit-bhubaneswar",
-        "soa-university-bhubaneswar",
-        "xim-university-bhubaneswar",
         "ravenshaw-university-cuttack"
       ]
     },
@@ -2783,16 +2843,16 @@
       "metaDescriptionTemplate": "Check the top 10 engineering colleges in Odisha {YEAR}: IIT BBSR, NIT Rourkela, IIIT, OUTR, VSSUT, KIIT, SOA, Silicon & CV Raman with cutoff & placements.",
       "h1Template": "Top 10 Engineering Colleges in Odisha ({YEAR}): Govt & Private",
       "rankedCollegeSlugs": [
-        "iit-bhubaneswar",
         "nit-rourkela",
-        "iiit-bhubaneswar",
-        "ict-bhubaneswar",
-        "outr-bhubaneswar",
-        "vssut-burla-sambalpur",
-        "kiit-bhubaneswar",
         "soa-university-bhubaneswar",
-        "silicon-university-bhubaneswar",
-        "cv-raman-global"
+        "kiit-bhubaneswar",
+        "iit-bhubaneswar",
+        "cv-raman-global",
+        "vssut-burla-sambalpur",
+        "iiit-bhubaneswar",
+        "outr-bhubaneswar",
+        "ict-bhubaneswar",
+        "silicon-university-bhubaneswar"
       ]
     },
     {
@@ -3328,6 +3388,39 @@
         "centurion-university",
         "driems-university-cuttack",
         "hitech-medical-bbsr"
+      ]
+    },
+    {
+      "id": "course-top-diploma-odisha",
+      "course": "Diploma Engineering",
+      "slug": "top-diploma-colleges-in-odisha",
+      "primaryKeyword": "top diploma colleges in odisha",
+      "secondaryKeywords": [
+        "top diploma college in odisha",
+        "diploma colleges in odisha",
+        "sams odisha diploma engineering colleges"
+      ],
+      "titleTemplate": "Top Diploma Colleges in Odisha {SESSION}: Fees & SAMS",
+      "metaDescriptionTemplate": "Explore top govt and private diploma engineering colleges in Odisha for {SESSION}: Govt Polytechnic Bhubaneswar (₹17.7K), IGIT Sarang, Trident & EAST.",
+      "h1Template": "Top Diploma Colleges in Odisha ({SESSION}): Govt & Private Fees",
+      "entranceExams": [
+        "SAMS Odisha Diploma (10th Merit)"
+      ],
+      "rankedCollegeSlugs": [
+        "government-polytechnic-bhubaneswar",
+        "igit-sarang",
+        "trident-academy",
+        "east-bhubaneswar",
+        "gitam-bhubaneswar",
+        "giet-bhubaneswar",
+        "gift-autonomous",
+        "gec-autonomous",
+        "cv-raman-global",
+        "centurion-university",
+        "driems-university-cuttack",
+        "ce-bhubaneswar",
+        "kiit-bhubaneswar",
+        "bhubaneswar-polytechnic"
       ]
     }
   ],

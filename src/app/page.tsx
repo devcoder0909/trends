@@ -11,18 +11,19 @@ import {
 import { getComparisonPages, getUnifiedFlatPages } from '@/lib/seo/pillars';
 import { buildNextMetadata, SITE_NAME, SITE_URL } from '@/lib/seo/meta';
 import { getSeoYear } from '@/lib/seo/year';
+import { smartTitle } from '@/lib/seo/seo-core';
 import { buildWebsiteSchema } from '@/lib/schema/jsonld';
 import { JsonLd } from '@/components/JsonLd';
 import { DirectoryClient } from '@/components/DirectoryClient';
 
 export function generateMetadata(): Metadata {
-  const { currentYear, academicSession } = getSeoYear();
+  const { academicSession } = getSeoYear();
   return buildNextMetadata({
     titleCandidates: [
-      `Odisha College Directory ${currentYear} - Top Colleges & Fees`,
-      `Top Colleges in Odisha ${currentYear} - Fees & Cutoffs`,
+      `Odisha College Directory: Fees, Cutoffs & NIRF (${academicSession})`,
+      `Odisha College Directory (${academicSession}) - Fees & NIRF`,
     ],
-    description: `Explore verified government and private colleges in Odisha for ${academicSession}. Compare NIRF rankings, total fees, placements, and entrance exams.`,
+    description: `Compare 79 Odisha colleges for ${academicSession} by verified fees, NIRF ranks, entrance exams, and official portals across OJEE, JEE Main, NEET-UG, and SAMS +3.`,
     pathname: '/',
   });
 }
@@ -71,10 +72,10 @@ export default async function HomePage() {
             </div>
 
             <h1 className="text-2xl font-semibold tracking-[-0.6px] text-[#0f172a] sm:text-[34px] sm:leading-[1.15]">
-              Top Colleges in Odisha <span className="num-mono">{currentYear}</span> - Govt, Private &amp; INI Directory
+              Odisha College Directory: Compare Fees, Cutoffs &amp; Exams (<span className="num-mono">{academicSession}</span>)
             </h1>
             <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-[#475569]">
-              Discover, filter, and compare Odisha&apos;s verified engineering, medical, law, pharmacy, nursing, MBA, MCA, BCA,
+              Discover, filter, and compare Odisha&apos;s verified engineering, medical, diploma, law, pharmacy, nursing, MBA, MCA, BCA,
               and autonomous degree colleges across JoSAA, OJEE, NEET-UG, CLAT, and SAMS Odisha portals.
             </p>
 
@@ -98,16 +99,22 @@ export default async function HomePage() {
                 Top 10 Colleges {currentYear}
               </Link>
               <Link
-                href="/government-colleges-odisha/"
+                href="/top-diploma-colleges-in-odisha/"
                 className="shrink-0 rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-xs font-semibold text-[#0f172a] transition hover:bg-[#f1f5f9]"
               >
-                Government Colleges
+                Diploma &amp; Polytechnic
               </Link>
               <Link
-                href="/private-colleges-odisha/"
+                href="/compare/"
                 className="shrink-0 rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-xs font-semibold text-[#0f172a] transition hover:bg-[#f1f5f9]"
               >
-                Private &amp; Deemed
+                Compare Colleges
+              </Link>
+              <Link
+                href="/boards/"
+                className="shrink-0 rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-xs font-semibold text-[#0f172a] transition hover:bg-[#f1f5f9]"
+              >
+                CBSE &amp; CHSE Boards
               </Link>
             </div>
           </div>
@@ -118,7 +125,7 @@ export default async function HomePage() {
             </div>
             <div className="mt-4 space-y-3 divide-y divide-[#e2e8f0]">
               <div className="flex items-baseline justify-between pb-3">
-                <span className="text-xs font-medium text-[#475569]">Government &amp; INI Leaders</span>
+                <span className="text-xs font-medium text-[#475569]">Government &amp; State Leaders</span>
                 <span className="num-mono text-sm font-medium text-[#15803d]">NIRF &amp; Govt Ranked</span>
               </div>
               <div className="flex items-baseline justify-between pb-3">
@@ -155,8 +162,8 @@ export default async function HomePage() {
                 <div className="text-[11px] font-semibold uppercase tracking-[0.3px] text-[#ff5522]">{guide.badgeLabel}</div>
                 <div className="mt-1 text-sm font-semibold leading-snug text-[#0f172a] sm:text-[15px]">{guide.h1}</div>
               </div>
-              <div className="mt-2.5 border-t border-dashed border-[#f1f5f9] pt-2 text-xs text-[#64748b]">
-                {guide.primaryKeyword}
+              <div className="mt-2.5 border-t border-dashed border-[#f1f5f9] pt-2 text-xs font-semibold text-[#ff5522]">
+                Read Guide &rarr;
               </div>
             </Link>
           ))}
@@ -214,7 +221,12 @@ export default async function HomePage() {
       </section>
 
       <section aria-label="Head-to-head college comparisons">
-        <h2 className="mb-3 text-lg font-semibold tracking-[-0.2px] text-[#0f172a] sm:text-xl">Head-to-Head College Comparisons</h2>
+        <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="text-lg font-semibold tracking-[-0.2px] text-[#0f172a] sm:text-xl">Head-to-Head College Comparisons</h2>
+          <Link href="/compare/" className="text-xs font-semibold text-[#ff5522] hover:underline sm:text-sm">
+            View All Comparisons &rarr;
+          </Link>
+        </div>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {comparisonPages.map((cmp) => (
             <Link
@@ -223,7 +235,7 @@ export default async function HomePage() {
               className="card-editorial-hover flex h-full flex-col justify-between p-3.5"
             >
               <div className="text-sm font-semibold text-[#ff5522]">
-                {cmp.primaryKeyword.replace(/\b\w/g, (ch) => ch.toUpperCase())}
+                {smartTitle(cmp.primaryKeyword)}
               </div>
               <div className="mt-1.5 truncate text-xs text-[#64748b]">
                 {cmp.comparisonAxes.slice(0, 2).join(' · ')}
@@ -255,13 +267,15 @@ export default async function HomePage() {
         </h2>
         <div className="chip-scroll pb-1">
           {longtailAndFocused.map((item) => (
-            <Link
-              key={item.slug}
-              href={`/${item.slug}/`}
-              className="shrink-0 rounded-full border border-[#e2e8f0] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#1e293b] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#ff5522]"
-            >
-              {item.label}
-            </Link>
+            <span key={item.slug} className="inline-flex shrink-0">
+              <Link
+                href={`/${item.slug}/`}
+                className="shrink-0 rounded-full border border-[#e2e8f0] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#1e293b] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#ff5522]"
+              >
+                {item.label}
+              </Link>
+              {' '}
+            </span>
           ))}
         </div>
       </section>
@@ -289,13 +303,15 @@ export default async function HomePage() {
         </div>
         <div className="chip-scroll mt-2.5 pb-1">
           {cbseSubjects.map((sub) => (
-            <Link
-              key={sub.slug}
-              href={`/${sub.slug}/`}
-              className="shrink-0 rounded-full border border-[#e2e8f0] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#1e293b] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#ff5522]"
-            >
-              {sub.label}
-            </Link>
+            <span key={sub.slug} className="inline-flex shrink-0">
+              <Link
+                href={`/${sub.slug}/`}
+                className="shrink-0 rounded-full border border-[#e2e8f0] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#1e293b] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#ff5522]"
+              >
+                {sub.label}
+              </Link>
+              {' '}
+            </span>
           ))}
         </div>
       </section>
@@ -335,7 +351,7 @@ export default async function HomePage() {
               className="card-editorial-hover flex h-full flex-col justify-between p-3.5"
             >
               <div className="text-[11px] font-semibold uppercase tracking-[0.3px] text-[#ff5522]">Entrance Exam Hub</div>
-              <div className="mt-1 text-sm font-semibold text-[#0f172a]">{exam.primaryKeyword.toUpperCase()}</div>
+              <div className="mt-1 text-sm font-semibold text-[#0f172a]">{smartTitle(exam.primaryKeyword)}</div>
             </Link>
           ))}
         </div>
@@ -348,7 +364,7 @@ export default async function HomePage() {
             >
               <div className="text-[11px] font-semibold uppercase tracking-[0.3px] text-[#64748b]">Interactive Calculator / Checker</div>
               <div className="mt-1 text-sm font-semibold text-[#0f172a]">
-                {tool.primaryKeyword.replace(/\b\w/g, (c) => c.toUpperCase())}
+                {smartTitle(tool.primaryKeyword)}
               </div>
             </Link>
           ))}
@@ -399,9 +415,18 @@ export default async function HomePage() {
       </section>
 
       <DirectoryClient
-        colleges={colleges}
-        heading={`Search, Filter & Compare Odisha Colleges (${academicSession})`}
+        colleges={colleges.filter((c) => c.isFlagship).slice(0, 12)}
+        heading={`Featured Verified Odisha Colleges (${academicSession})`}
       />
+
+      <div className="flex justify-center">
+        <Link
+          href="/colleges-odisha/"
+          className="pill-cta-primary px-6 py-2.5 text-sm"
+        >
+          Browse All {colleges.length} Odisha Colleges &rarr;
+        </Link>
+      </div>
     </div>
   );
 }

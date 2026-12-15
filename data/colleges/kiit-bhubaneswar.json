@@ -72,7 +72,8 @@
     "law",
     "pharmacy",
     "mha",
-    "nursing"
+    "nursing",
+    "diploma"
   ],
   "courses": [
     {
@@ -403,8 +404,7 @@
         "sourceType": null,
         "verifiedAt": null,
         "academicYear": null,
-        "verificationStatus": "unverified",
-        "notes": "1,800 BTech Lateral Entry seats reported under OJEE ref"
+        "verificationStatus": "unverified"
       },
       "eligibility": {
         "value": "B.A./B.B.A./B.Sc LL.B (Hons.) admission via KIITEE (University Entrance), CLAT, CAT/MAT/CMAT; check detailed qualifying criteria on official portal.",
@@ -458,8 +458,7 @@
         "sourceType": null,
         "verifiedAt": null,
         "academicYear": null,
-        "verificationStatus": "unverified",
-        "notes": "1,800 BTech Lateral Entry seats reported under OJEE ref"
+        "verificationStatus": "unverified"
       },
       "eligibility": {
         "value": "B.Pharm admission via KIITEE (University Entrance), CLAT, CAT/MAT/CMAT; check detailed qualifying criteria on official portal.",
@@ -821,6 +820,57 @@
         "XAT",
         "CLAT",
         "GATE"
+      ]
+    },
+    {
+      "courseSlug": "diploma",
+      "courseName": "Diploma in Engineering (Polytechnic)",
+      "degree": "Diploma",
+      "stream": "Engineering & Polytechnic",
+      "categorySlugs": [
+        "diploma"
+      ],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "10th pass (HSC) with Mathematics & Science; admission through SAMS Odisha Diploma (DET) or institutional counselling.",
+        "sourceUrl": "https://kiit.ac.in",
+        "sourceOrganization": "KIIT Bhubaneswar",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": "https://kiit.ac.in",
+        "sourceOrganization": "KIIT Bhubaneswar",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "unverified",
+        "notes": "KIIT Polytechnic Diploma; verify tuition on kiit.ac.in"
+      },
+      "admissionExams": [
+        "SAMS Odisha Diploma"
       ]
     }
   ],

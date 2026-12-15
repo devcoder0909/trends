@@ -12,8 +12,10 @@ import {
   type MasterOfferedCourse,
 } from '@/lib/data/colleges';
 import type { CollegeCourseOffering } from '@/lib/data/types';
+import { getComparisonPages } from '@/lib/seo/pillars';
 import { getCollegeMainMetadata } from '@/lib/seo/college-meta';
-import { buildCanonical } from '@/lib/seo/meta';
+import { compareLinksFor, relatedColleges, smartTitle } from '@/lib/seo/seo-core';
+import { buildCanonical, SITE_NAME } from '@/lib/seo/meta';
 import { getSeoYear } from '@/lib/seo/year';
 import { buildBreadcrumbSchema, buildCollegeSchema, buildFaqSchema, type FaqItem } from '@/lib/schema/jsonld';
 import { JsonLd } from '@/components/JsonLd';
@@ -87,14 +89,14 @@ function buildUnifiedCourseRows(
         ? mc.duration
         : cr.durationYears
           ? `${cr.durationYears} yrs`
-          : 'Verify on official portal';
+          : '—';
     const totalFee = mc
-      ? mc.totalFeesInr ?? 'Verify on official portal'
+      ? mc.totalFeesInr ?? '—'
       : cr.totalFeeInr.value && cr.totalFeeInr.value > 0
         ? `₹${cr.totalFeeInr.value.toLocaleString('en-IN')}`
         : cr.annualFeeInr.value && cr.annualFeeInr.value > 0
           ? `₹${cr.annualFeeInr.value.toLocaleString('en-IN')}/yr`
-          : 'Verify on official portal';
+          : '—';
 
     return {
       key: `${cr.courseSlug}-${ci}`,
@@ -102,7 +104,7 @@ function buildUnifiedCourseRows(
       subtitle,
       stream: cr.stream,
       duration,
-      intake: cr.intake.value !== null ? `${cr.intake.value} seats` : 'Not yet verified',
+      intake: cr.intake.value !== null ? `${cr.intake.value} seats` : '—',
       exams: cr.admissionExams.join(', ') || fallbackExams.join(', ') || 'Merit',
       totalFee,
     };
@@ -115,10 +117,10 @@ function buildUnifiedCourseRows(
       title: mc.course,
       subtitle: null,
       stream: 'Verified Offering',
-      duration: mc.duration || 'Verify on official portal',
-      intake: 'Verify on official portal',
+      duration: mc.duration || '—',
+      intake: '—',
       exams: fallbackExams.join(', ') || 'Official counseling',
-      totalFee: mc.totalFeesInr ?? 'Verify on official portal',
+      totalFee: mc.totalFeesInr ?? '—',
     });
   });
 
@@ -136,9 +138,9 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const college = await getCollegeBySlug(slug);
+  const [college, master] = await Promise.all([getCollegeBySlug(slug), getMasterCollegeBySlug(slug)]);
   if (!college) return {};
-  return getCollegeMainMetadata(college);
+  return getCollegeMainMetadata(college, master);
 }
 
 export default async function CollegeProfilePage({
@@ -147,13 +149,13 @@ export default async function CollegeProfilePage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const [college, allColleges, allCompact, seedMap, master, logoUrl] = await Promise.all([
+  const [college, allCompact, seedMap, master, logoUrl, allComparisons] = await Promise.all([
     getCollegeBySlug(slug),
-    getPublishedColleges(),
     getCompactColleges(),
     getSeedHighlightsMap(),
     getMasterCollegeBySlug(slug),
     getCollegeLogoUrl(slug),
+    getComparisonPages(),
   ]);
   if (!college) notFound();
 
@@ -183,27 +185,46 @@ export default async function CollegeProfilePage({
     { name: focusName, url: canonical },
   ];
 
+  const feeFaqs = (master?.offeredCourses || [])
+    .filter((mc) => mc.totalFeesInr)
+    .slice(0, 3)
+    .map((mc) => `${mc.course}: ${mc.totalFeesInr}`);
+
   const faqs: FaqItem[] = [
+    ...(feeFaqs.length > 0
+      ? [
+          {
+            question: `What is the total fee at ${focusName} for ${academicSession}?`,
+            answer: `${feeFaqs.join('; ')}. Confirm semester charges and hostel fees on ${college.officialWebsite || 'the official website'}.`,
+          },
+        ]
+      : []),
+    ...(ps?.average_package_lpa || ps?.median_package_lpa
+      ? [
+          {
+            question: `What are the average and highest placement packages at ${focusName}?`,
+            answer: `${[ps.average_package_lpa ? `Average: ${ps.average_package_lpa}` : null, ps.median_package_lpa ? `Median: ${ps.median_package_lpa}` : null, ps.highest_package_lpa ? `Highest: ${ps.highest_package_lpa}` : null].filter(Boolean).join('; ')}.`,
+          },
+        ]
+      : []),
     {
-      question: `What courses are offered at ${focusName} for ${academicSession}?`,
-      answer: `${college.name} offers ${courseRows.map((c) => c.title).join(', ')} in ${college.cityName}, Odisha.`,
+      question: `Which entrance exams does ${focusName} accept for ${academicSession}?`,
+      answer: `${college.name} admits students via ${exams} (${master?.admissionChannel ?? college.admission.admissionAuthority.value ?? 'official counseling'}).`,
     },
-    {
-      question: `Which entrance exams are accepted by ${focusName} in ${currentYear}?`,
-      answer: `Admissions are conducted through ${master?.admissionChannel ?? college.admission.admissionAuthority.value ?? 'official counseling'} via ${exams}.`,
-    },
-    {
-      question: `What is the official website of ${focusName}?`,
-      answer: college.officialWebsite
-        ? `Verify official notices, fee structures, and cutoffs directly at ${college.officialWebsite}.`
-        : `Official portal status: ${college.officialWebsiteUnavailableReason ?? 'Pending verification'}.`,
-    },
+    ...(feeFaqs.length === 0 || (!ps?.average_package_lpa && !ps?.median_package_lpa)
+      ? [
+          {
+            question: `Where do students apply for ${focusName} courses in Odisha?`,
+            answer: college.officialWebsite
+              ? `Applications and official admission notices for ${courseRows.slice(0, 4).map((c) => c.title).join(', ')} are published at ${college.officialWebsite}.`
+              : `Verify admissions through official Odisha counseling portals (OJEE / JoSAA / SAMS Odisha).`,
+          },
+        ]
+      : []),
   ];
 
-  const relatedCompact = allCompact
-    .filter((c) => c.slug !== college.slug)
-    .filter((c) => c.cityName === college.cityName || c.streams.some((s) => college.categorySlugs.includes(s)))
-    .slice(0, 4);
+  const relatedCompact = relatedColleges(college, allCompact, 4);
+  const directComparisons = compareLinksFor(college.slug, allComparisons);
 
   const hubLinks = [
     { label: 'All Colleges in Odisha', href: '/colleges-odisha/' },
@@ -356,7 +377,10 @@ export default async function CollegeProfilePage({
           <div className="rounded-lg border border-[#f1f5f9] bg-[#f8fafc] p-4">
             <div className="text-[11px] font-semibold uppercase tracking-[0.3px] text-[#64748b]">Cutoff Snapshot</div>
             <div className="mt-1 text-sm font-semibold text-[#0f172a]">
-              {master?.cutoffSnapshot ?? 'Refer to official counseling releases'}
+              {master?.cutoffSnapshot ??
+                (college.admission.acceptedExams.value?.length
+                  ? `Admissions via ${college.admission.acceptedExams.value.join(', ')} counselling and merit.`
+                  : 'Merit and institutional counselling.')}
             </div>
           </div>
           <div className="rounded-lg border border-[#f1f5f9] bg-[#f8fafc] p-4">
@@ -431,10 +455,34 @@ export default async function CollegeProfilePage({
             ))}
           </ul>
           <p className="num-mono mt-3 text-xs text-[#64748b]">
-            Last Verified: {college.lastVerified} · Record count in directory: {allColleges.length}
+            Last Verified: {college.lastVerified} · Reviewed by{' '}
+            <strong className="text-[#0f172a]">{SITE_NAME} Editorial Desk</strong> (
+            <Link href="/editorial-policy-and-data-sources/" className="text-[#ff5522] hover:underline">
+              Sources &amp; Policy
+            </Link>
+            )
           </p>
         </div>
       </section>
+
+      {directComparisons.length > 0 && (
+        <section aria-label="Head-to-head comparisons" className="card-editorial p-5">
+          <h2 className="mb-2.5 text-base font-semibold text-[#0f172a]">
+            Head-to-Head Comparisons Featuring {focusName}
+          </h2>
+          <div className="chip-scroll">
+            {directComparisons.map((cmp) => (
+              <Link
+                key={cmp.slug}
+                href={cmp.fullSlug}
+                className="shrink-0 rounded-full border border-[#ffcab8] bg-[#fff3ee] px-3.5 py-1.5 text-xs font-semibold text-[#ff5522] transition hover:bg-[#ffe4d9]"
+              >
+                {smartTitle(cmp.primaryKeyword)} &rarr;
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section aria-label="Frequently Asked Questions" className="space-y-3">
         <h2 className="text-xl font-semibold tracking-[-0.2px] text-[#0f172a]">{focusName} FAQs ({currentYear})</h2>
@@ -452,13 +500,15 @@ export default async function CollegeProfilePage({
         <h2 className="mb-3 text-lg font-semibold text-[#0f172a]">Browse Related Odisha Hubs</h2>
         <div className="flex flex-wrap gap-2">
           {hubLinks.map((hl) => (
-            <Link
-              key={hl.href}
-              href={hl.href}
-              className="rounded-full bg-[#f1f5f9] px-3.5 py-1.5 text-xs font-semibold text-[#1e293b] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#ff5522]"
-            >
-              {hl.label}
-            </Link>
+            <span key={hl.href} className="inline-flex">
+              <Link
+                href={hl.href}
+                className="rounded-full bg-[#f1f5f9] px-3.5 py-1.5 text-xs font-semibold text-[#1e293b] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#ff5522]"
+              >
+                {hl.label}
+              </Link>
+              {' '}
+            </span>
           ))}
         </div>
       </section>

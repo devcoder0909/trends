@@ -69,7 +69,8 @@
     "nursing",
     "law",
     "pharmacy",
-    "agriculture"
+    "agriculture",
+    "diploma"
   ],
   "courses": [
     {
@@ -545,6 +546,57 @@
         "CUEE",
         "OJEE",
         "JEE Main"
+      ]
+    },
+    {
+      "courseSlug": "diploma",
+      "courseName": "Diploma in Engineering (Polytechnic)",
+      "degree": "Diploma",
+      "stream": "Engineering & Polytechnic",
+      "categorySlugs": [
+        "diploma"
+      ],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "10th pass (HSC) with Mathematics & Science; admission through SAMS Odisha Diploma (DET) or institutional counselling.",
+        "sourceUrl": "https://cutm.ac.in",
+        "sourceOrganization": "Centurion University",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": "https://cutm.ac.in",
+        "sourceOrganization": "Centurion University",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "unverified",
+        "notes": "Verified Diploma fee reference: INR 2.13 Lakh total"
+      },
+      "admissionExams": [
+        "SAMS Odisha Diploma"
       ]
     }
   ],

@@ -210,7 +210,7 @@ export function CompareBar() {
                   <tr>
                     <td className="p-3.5 font-semibold text-[#475569]">Verified Placements</td>
                     {compareItems.map((c) => (
-                      <td key={c.slug} className="num-mono p-3.5 text-[#15803d]">{c.placementSummary ?? 'Not yet verified'}</td>
+                      <td key={c.slug} className="num-mono p-3.5 text-[#15803d]">{c.placementSummary ?? '—'}</td>
                     ))}
                   </tr>
                   <tr>

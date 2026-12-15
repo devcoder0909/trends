@@ -75,31 +75,13 @@ export function BoardSeoSections({ rich, topicKeywords, childrenAfterOverview }:
         ))}
       </section>
 
-      <section id="overview" aria-label={rich.overviewHeading} className="card-editorial scroll-mt-24 p-6">
+      <section id="overview" aria-label={rich.overviewHeading} className="card-editorial scroll-mt-24 p-5 sm:p-6">
         <h2 className="text-lg font-semibold tracking-[-0.4px] text-[#0f172a] sm:text-xl">{rich.overviewHeading}</h2>
         <div className="mt-2.5 space-y-2.5 text-sm leading-relaxed text-[#475569]">
           {rich.overviewParagraphs.map((para) => (
             <p key={para}>{para}</p>
           ))}
         </div>
-
-        {topicKeywords.length > 0 && (
-          <div className="mt-4 border-t border-[#e2e8f0] pt-3.5">
-            <div className="mb-2 text-[11px] font-medium uppercase tracking-wide text-[#475569]">
-              Key Search Topics Covered on This Page
-            </div>
-            <div className="flex flex-wrap gap-1.5">
-              {topicKeywords.map((kw) => (
-                <span
-                  key={kw}
-                  className="rounded-full bg-[#f1f5f9] px-3 py-1 text-xs font-medium text-[#0f172a]"
-                >
-                  {kw}
-                </span>
-              ))}
-            </div>
-          </div>
-        )}
       </section>
 
       {childrenAfterOverview}

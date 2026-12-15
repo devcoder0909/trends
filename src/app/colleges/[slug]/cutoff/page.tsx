@@ -21,9 +21,9 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const college = await getCollegeBySlug(slug);
+  const [college, master] = await Promise.all([getCollegeBySlug(slug), getMasterCollegeBySlug(slug)]);
   if (!college) return {};
-  return getCollegeSubPageMetadata(college, 'cutoff');
+  return getCollegeSubPageMetadata(college, 'cutoff', master);
 }
 
 export default async function CollegeCutoffPage({
@@ -89,19 +89,19 @@ export default async function CollegeCutoffPage({
         <div className="card-editorial p-5">
           <div className="text-[11px] font-medium uppercase tracking-wide text-[#475569]">Cutoff Snapshot</div>
           <div className="num-mono mt-2 text-sm font-medium text-[#0f172a]">
-            {master?.cutoffSnapshot ?? 'Refer to official counseling releases'}
+            {master?.cutoffSnapshot ?? 'No published branch-wise closing ranks verified here'}
           </div>
         </div>
         <div className="card-editorial p-5">
           <div className="text-[11px] font-medium uppercase tracking-wide text-[#475569]">Seat Intake Snapshot</div>
           <div className="num-mono mt-2 text-sm font-medium text-[#0f172a]">
-            {master?.seatIntakeSnapshot ?? 'Refer to official counseling releases'}
+            {master?.seatIntakeSnapshot ?? '—'}
           </div>
         </div>
         <div className="card-editorial p-5">
           <div className="text-[11px] font-medium uppercase tracking-wide text-[#475569]">Admission Channel</div>
           <div className="mt-2 text-sm font-semibold text-[#0f172a]">
-            {master?.admissionChannel ?? 'Refer to official counseling releases'}
+            {master?.admissionChannel ?? 'Institutional / state counselling'}
           </div>
         </div>
       </section>

@@ -99,7 +99,7 @@ export function CollegeDetailsModal({
             <div className="rounded-xl border border-[#e2e8f0] bg-[#f8fafc] p-4">
               <div className="text-[11px] font-semibold uppercase tracking-[0.3px] text-[#64748b]">Admission Channel &amp; Exams</div>
               <div className="mt-1 font-medium text-[#0f172a]">
-                {college.admissionChannel || college.exams.join(', ') || 'Verify on official portal'}
+                {college.admissionChannel || college.exams.join(', ') || 'Official institutional portal'}
               </div>
               {college.cutoffSnapshot && (
                 <div className="mt-1.5 text-xs text-[#ff5522]">
@@ -152,8 +152,8 @@ export function CollegeDetailsModal({
                   {college.offeredCourses.map((oc) => (
                     <tr key={oc.course}>
                       <td className="font-semibold text-[#0f172a]">{oc.course}</td>
-                      <td className="num-mono whitespace-nowrap text-[#475569]">{oc.duration}</td>
-                      <td className="num-mono whitespace-nowrap text-right font-semibold text-[#0f172a]">{oc.totalFeesInr || 'Verify on official portal'}</td>
+                      <td className="num-mono whitespace-nowrap text-[#475569]">{oc.duration === 'Verify on official portal' ? '—' : oc.duration}</td>
+                      <td className="num-mono whitespace-nowrap text-right font-semibold text-[#0f172a]">{oc.totalFeesInr || '—'}</td>
                     </tr>
                   ))}
                 </tbody>

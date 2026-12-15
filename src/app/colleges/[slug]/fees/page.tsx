@@ -27,9 +27,9 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const college = await getCollegeBySlug(slug);
+  const [college, master] = await Promise.all([getCollegeBySlug(slug), getMasterCollegeBySlug(slug)]);
   if (!college) return {};
-  return getCollegeSubPageMetadata(college, 'fees');
+  return getCollegeSubPageMetadata(college, 'fees', master);
 }
 
 export default async function CollegeFeesPage({
@@ -98,7 +98,7 @@ export default async function CollegeFeesPage({
             <div className="rounded-xl border border-[#f1f5f9] bg-[#f8fafc] p-4">
               <div className="text-[11px] font-medium uppercase tracking-wide text-[#475569]">Annual Hostel Fee (Audited)</div>
               <div className="num-mono mt-1.5 text-sm font-medium text-[#0f172a]">
-                {hostelRangeLabel ?? 'Check official portal'}
+                {hostelRangeLabel ?? '—'}
               </div>
             </div>
           </div>
@@ -128,8 +128,8 @@ export default async function CollegeFeesPage({
               {offeredCourses.map((oc) => (
                 <tr key={oc.course} className="hover:bg-[#f8fafc]">
                   <td className="p-3.5 font-medium text-[#0f172a]">{oc.course}</td>
-                  <td className="num-mono p-3.5 text-[#475569]">{oc.duration || 'Check official portal'}</td>
-                  <td className="num-mono p-3.5 font-medium text-[#0f172a]">{oc.totalFeesInr || 'Check official portal'}</td>
+                  <td className="num-mono p-3.5 text-[#475569]">{oc.duration && oc.duration !== 'Verify on official portal' ? oc.duration : '—'}</td>
+                  <td className="num-mono p-3.5 font-medium text-[#0f172a]">{oc.totalFeesInr || '—'}</td>
                 </tr>
               ))}
             </tbody>
@@ -158,12 +158,12 @@ export default async function CollegeFeesPage({
                 <td className="num-mono p-3.5 text-[#0f172a]">
                   {cr.annualFeeInr.value && cr.annualFeeInr.value > 0
                     ? `₹${cr.annualFeeInr.value.toLocaleString('en-IN')}`
-                    : 'Check official notice'}
+                    : '—'}
                 </td>
                 <td className="num-mono p-3.5 font-medium text-[#0f172a]">
                   {cr.totalFeeInr.value && cr.totalFeeInr.value > 0
                     ? `₹${cr.totalFeeInr.value.toLocaleString('en-IN')}`
-                    : 'Check official notice'}
+                    : '—'}
                 </td>
               </tr>
             ))}

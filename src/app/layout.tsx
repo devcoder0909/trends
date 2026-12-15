@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: `${SITE_NAME} - Verified Colleges in Odisha`,
   description:
-    'Discover verified government and private colleges in Odisha. Compare NIRF rankings, entrance exams, approved courses, and official institution websites.',
+    'Discover verified government and private colleges in Odisha with NIRF rankings, tuition fees, entrance exams, and official portals.',
   verification: {
     google: process.env.NEXT_PUBLIC_GSC_VERIFICATION || undefined,
     other: process.env.NEXT_PUBLIC_BING_VERIFICATION
@@ -77,6 +77,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               <Link href="/private-colleges-odisha/" className="hover:text-[#ff5522]">Private Colleges</Link>
               <Link href="/cbse-board/" className="hover:text-[#ff5522]">CBSE Board Hub</Link>
               <Link href="/chse-board/" className="hover:text-[#ff5522]">CHSE Board Hub</Link>
+              <Link href="/boards/" className="hover:text-[#ff5522]">All Boards Hub</Link>
+              <Link href="/compare/" className="hover:text-[#ff5522]">Compare Colleges</Link>
+              <Link href="/top-diploma-colleges-in-odisha/" className="hover:text-[#ff5522]">Diploma Colleges</Link>
               <Link href="/ossp-odisha-scholarship-portal/" className="hover:text-[#ff5522]">OSSP Scholarship Portal</Link>
               <Link href="/national-scholarship-portal/" className="hover:text-[#ff5522]">National Scholarship Portal (NSP)</Link>
               <Link href="/chse-odisha-plus-2/" className="hover:text-[#ff5522]">CHSE Odisha +2</Link>

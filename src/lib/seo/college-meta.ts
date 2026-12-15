@@ -1,6 +1,8 @@
 import type { CollegeRecord } from '../data/types';
+import type { MasterCollegeRecord } from '../data/colleges';
 import { getSeoYear } from './year';
 import { buildNextMetadata } from './meta';
+import { collegeSubPageHasData } from './seo-core';
 
 export function formatShortNameWithCity(college: CollegeRecord): string {
   const short = (college.shortName || college.name).trim();
@@ -11,57 +13,82 @@ export function formatShortNameWithCity(college: CollegeRecord): string {
   return `${short} ${city}`;
 }
 
-export function getCollegeMainMetadata(college: CollegeRecord) {
+export function getCollegeMainMetadata(college: CollegeRecord, master?: MasterCollegeRecord) {
   const { currentYear, academicSession } = getSeoYear();
   const nameWithCity = formatShortNameWithCity(college);
   const short = (college.shortName || college.name).trim();
+  const hasPlacement = collegeSubPageHasData(college, master, 'placements');
+  const hasFees = collegeSubPageHasData(college, master, 'fees');
+
+  const titleCandidates = hasPlacement
+    ? [
+        `${nameWithCity} ${academicSession}: Courses, Fees & Placements`,
+        `${short} ${academicSession}: Courses, Fees & Placements`,
+        `${short} ${currentYear}: Fees & Placements`,
+        `${short} ${currentYear} Details & Fees`,
+      ]
+    : hasFees
+      ? [
+          `${nameWithCity} ${academicSession}: Courses, Fees & Admission`,
+          `${short} ${academicSession}: Courses & Fees`,
+          `${short} ${currentYear} - Fees & Courses`,
+          `${short} Odisha ${currentYear} Details`,
+        ]
+      : [
+          `${nameWithCity} ${academicSession}: Courses & Admissions`,
+          `${short} ${academicSession}: Courses & Exams`,
+          `${short} ${currentYear} - Admission Guide`,
+          `${short} Odisha ${currentYear} Details`,
+        ];
+
+  const fullDisplay = college.name.toLowerCase().includes(college.cityName.toLowerCase())
+    ? college.name
+    : `${college.name} (${college.cityName})`;
 
   return buildNextMetadata({
-    titleCandidates: [
-      `${nameWithCity} ${currentYear}: Fees, Cutoff & Placements`,
-      `${short} ${currentYear}: Fees, Cutoff & Placements`,
-      `${short} ${currentYear}: Courses, Fees & Cutoffs`,
-      `${short} ${currentYear} - Fees & Admission`,
-      `${short} Odisha ${currentYear} Details`,
-    ],
-    description: `Check ${college.name} (${currentYear}) courses, fee structure, ${academicSession} admission process, cutoff ranks, and placement packages.`,
+    titleCandidates,
+    description: `Explore ${fullDisplay} courses, accepted exams, and ${academicSession} admission details. Verified NIRF and NAAC status linked to official portals.`,
     pathname: `/colleges/${college.slug}/`,
-    type: 'article',
+    type: 'website',
   });
 }
 
 export function getCollegeSubPageMetadata(
   college: CollegeRecord,
   tab: 'fees' | 'cutoff' | 'placements' | 'courses',
+  master?: MasterCollegeRecord,
 ) {
   const { currentYear, academicSession, admissionYear } = getSeoYear();
   const short = (college.shortName || college.name).trim();
   const degrees = college.courses.map((c) => c.degree).slice(0, 2).join(', ') || 'Courses';
   const exams = college.admission.acceptedExams.value?.slice(0, 2).join(' & ') || 'Entrance';
+  const hasData = collegeSubPageHasData(college, master, tab);
 
   if (tab === 'fees') {
     return buildNextMetadata({
       titleCandidates: [
-        `${short} Fees ${academicSession} - ${degrees} & Hostel`,
-        `${short} Fees ${academicSession} - Tuition & Hostel`,
+        `${short} Fees ${academicSession} - ${degrees} Tuition`,
         `${short} Fee Structure ${academicSession}`,
+        `${short} Odisha Fees ${currentYear}`,
       ],
-      description: `Review ${college.name} fee structure for ${academicSession} across ${degrees}, hostel charges, scholarships, and official fee links.`,
+      description: `Review ${college.name} total course fees for ${academicSession} across ${degrees}. Official scholarship and fee circular references are linked on this page.`,
       pathname: `/colleges/${college.slug}/fees/`,
-      type: 'article',
+      noindex: !hasData,
+      type: 'website',
     });
   }
 
   if (tab === 'cutoff') {
     return buildNextMetadata({
       titleCandidates: [
-        `${short} Cutoff ${admissionYear} - ${exams} Ranks`,
-        `${short} Cutoff ${admissionYear} - Counseling Ranks`,
-        `${short} Cutoff & Admission ${admissionYear}`,
+        `${short} Counseling & Cutoff Guide ${admissionYear}`,
+        `${short} ${exams} Admission Guide ${admissionYear}`,
+        `${short} Counseling Ranks ${admissionYear}`,
       ],
-      description: `Check ${college.name} cutoff ${admissionYear} trends, ${exams} counseling process, category rank rules, and official admission links.`,
+      description: `View ${college.name} admission routes via ${exams} for ${admissionYear}. Official state and central counseling authorities publish final closing ranks.`,
       pathname: `/colleges/${college.slug}/cutoff/`,
-      type: 'article',
+      noindex: !hasData,
+      type: 'website',
     });
   }
 
@@ -70,22 +97,24 @@ export function getCollegeSubPageMetadata(
       titleCandidates: [
         `${short} Placements ${currentYear} - Avg & Highest CTC`,
         `${short} Placements ${currentYear} - Packages & ROI`,
-        `${short} Placements Report ${currentYear}`,
+        `${short} Placement Report ${currentYear}`,
       ],
-      description: `Explore ${college.name} placements ${currentYear}, verified median and highest salary disclosures, NIRF outcome status, and career pathways.`,
+      description: `Explore ${college.name} ${currentYear} placement figures, verified median and highest salary disclosures, and career outcome records in Odisha.`,
       pathname: `/colleges/${college.slug}/placements/`,
-      type: 'article',
+      noindex: !hasData,
+      type: 'website',
     });
   }
 
   return buildNextMetadata({
     titleCandidates: [
-      `${short} Courses ${academicSession} - Eligibility & Seats`,
-      `${short} Courses & Intake ${academicSession}`,
-      `${short} Courses & Eligibility ${currentYear}`,
+      `${short} Courses ${academicSession} - Degrees & Eligibility`,
+      `${short} Courses & Eligibility ${academicSession}`,
+      `${short} Offered Courses ${currentYear}`,
     ],
-    description: `Browse ${college.name} courses for ${academicSession} including ${degrees}, duration, entrance exams, verified seat intake, and eligibility.`,
+    description: `Browse verified programs offered at ${college.name} for ${academicSession} across ${degrees}. Includes duration, entrance exams, and eligibility norms.`,
     pathname: `/colleges/${college.slug}/courses/`,
-    type: 'article',
+    noindex: !hasData,
+    type: 'website',
   });
 }

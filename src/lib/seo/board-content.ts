@@ -205,7 +205,7 @@ export function getBoardPillarRichContent(
       ],
       overviewHeading: `CBSE ${sub.classLevel} ${sub.name}: Unit Weightage, Passing Marks & SQP Blueprint (${academicSession})`,
       overviewParagraphs: [
-        `This CBSE ${sub.classLevel} ${sub.name} (Code ${sub.code}) guide consolidates the official NCERT unit-wise marks distribution, Sample Question Paper (SQP) competency structure, and passing criteria for ${academicSession}.`,
+        `The CBSE ${sub.classLevel} ${sub.name} (Code ${sub.code}) guide covers the official NCERT unit-wise marks distribution, Sample Question Paper (SQP) competency structure, and passing criteria for ${academicSession}.`,
         `${sub.prepNote} Always cross-check the active session Sample Question Paper and Marking Scheme PDFs published on cbseacademic.nic.in.`,
       ],
       patternTable: {
@@ -268,7 +268,7 @@ export function getBoardPillarRichContent(
         ],
         overviewHeading: `CBSE Class 10 Result, Passing Marks, Grading & Best-of-5 Guide (${academicSession})`,
         overviewParagraphs: [
-          `This CBSE Class 10 pillar consolidates everything students search across cbse.gov.in and cbseacademic.nic.in: NCERT subject codes, 80+20 assessment pattern, Mathematics Standard (041) vs Basic (241), 9-point relative grading (A1–E), compartment/improvement exam rules, DigiLocker digital marksheets, and Class 11 stream selection.`,
+          `This CBSE Class 10 guide covers official cbse.gov.in and cbseacademic.nic.in norms: NCERT subject codes, 80+20 assessment pattern, Mathematics Standard (041) vs Basic (241), 9-point relative grading (A1–E), compartment/improvement exam rules, DigiLocker digital marksheets, and Class 11 stream selection.`,
           `Under CBSE Class 10 bye-laws, candidates need a minimum of 33% combined marks (Theory + Internal Assessment out of 100) per subject. If a candidate fails 1 main elective among Mathematics, Science, or Social Science, a passed 6th skill subject (such as Computer Applications 165 or AI 417) can substitute under CBSE skill-subject rules.`,
         ],
         patternTable: {
@@ -336,7 +336,7 @@ export function getBoardPillarRichContent(
         overviewHeading: `CBSE Class 12 Passing Marks, Stream Cutoffs, Practicals & Result Guide (${academicSession})`,
         overviewParagraphs: [
           `CBSE Class 12 strictly mandates passing Theory AND Practical/Internal Assessment separately with at least 33% in each component (23/70 in Theory + 10/30 in Practical for Physics, Chemistry, Biology, CS/IP; 27/80 in Theory + 7/20 in Internal/Project for Maths, Accountancy, BST, Economics, English).`,
-          `This canonical hub unifies CBSE Class 12 syllabus, 75% JoSAA/NIT/IIT aggregate rule, 50% NEET-UG PCB requirement, Compartment (1 subject) / Improvement exam guidelines, DigiLocker marksheet/migration rules, and UG admission funnels.`,
+          `This CBSE Class 12 reference covers syllabus structure, the 75% JoSAA/NIT/IIT aggregate rule, 50% NEET-UG PCB requirement, Compartment (1 subject) and Improvement exam guidelines, DigiLocker marksheet/migration rules, and UG admission pathways.`,
         ],
         patternTable: {
           heading: `CBSE Class 12 Stream Evaluation Split & Passing Thresholds (${currentYear})`,

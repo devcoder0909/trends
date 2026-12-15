@@ -4,6 +4,8 @@ import { notFound } from 'next/navigation';
 import {
   extractCollegeDisplayStats,
   getCollegeBySlug,
+  getCollegeLogoUrl,
+  getMasterCollegeBySlug,
   getSeedHighlightsMap,
 } from '@/lib/data/colleges';
 import type { CollegeRecord } from '@/lib/data/types';
@@ -12,8 +14,8 @@ import {
   buildTitleCandidates,
   getComparisonBySlug,
   getComparisonPages,
-  getFlatPageBySlug,
 } from '@/lib/seo/pillars';
+import { smartTitle } from '@/lib/seo/seo-core';
 import { buildCanonical, buildNextMetadata, SITE_NAME, SITE_URL } from '@/lib/seo/meta';
 import { getSeoYear } from '@/lib/seo/year';
 import {
@@ -26,6 +28,7 @@ import {
 import { JsonLd } from '@/components/JsonLd';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { CollegeActions } from '@/components/CollegeActions';
+import { CollegeLogo } from '@/components/CollegeLogo';
 
 export const dynamicParams = false;
 
@@ -67,7 +70,7 @@ export async function generateMetadata({
     ),
     description: applySeoTokens(cmp.metaDescriptionTemplate),
     pathname: cmp.fullSlug,
-    type: 'article',
+    type: 'website',
   });
 }
 
@@ -90,21 +93,21 @@ function renderAxisValue(
   if (lower.includes('exam') || lower.includes('entrance') || lower.includes('admission') || lower.includes('counsel')) {
     const exams = college.admission.acceptedExams.value?.join(', ');
     const auth = college.admission.admissionAuthority.value;
-    return [exams ? `Exams: ${exams}` : null, auth ? `Authority: ${auth}` : null].filter(Boolean).join(' · ') || 'Not yet verified';
+    return [exams ? `Exams: ${exams}` : null, auth ? `Authority: ${auth}` : null].filter(Boolean).join(' · ') || '—';
   }
   if (lower.includes('fee')) {
-    return stats.feeSummary || college.fees.feeNotes || 'Not yet verified (check official website)';
+    return stats.feeSummary || college.fees.feeNotes || '—';
   }
   if (lower.includes('placement') || lower.includes('roi') || lower.includes('package')) {
     return (
       stats.placementSummary ||
       college.placements.reportingNote ||
-      'Not yet verified (refer to official NIRF / placement report)'
+      '—'
     );
   }
   if (lower.includes('hostel') || lower.includes('campus') || lower.includes('hospital') || lower.includes('clinical') || lower.includes('seat')) {
     const fac = college.facilities.value?.slice(0, 4).join(', ');
-    return [stats.seatSummary, fac ? `Facilities: ${fac}` : null].filter(Boolean).join(' · ') || 'Not yet verified';
+    return [stats.seatSummary, fac ? `Facilities: ${fac}` : null].filter(Boolean).join(' · ') || '—';
   }
   if (lower.includes('choose') || lower.includes('verdict')) {
     return `${college.shortName || college.name} (${college.ownership}, ${college.cityName}) — ${college.highlights[0] || college.institutionType}`;
@@ -121,18 +124,21 @@ export default async function CollegeComparisonPage({
   const cmp = await getComparisonBySlug(slug);
   if (!cmp) notFound();
 
-  const [colA, colB, seedMap, allComparisons, parentPillarPage] = await Promise.all([
+  const [colA, colB, seedMap, masterA, masterB, logoA, logoB, allComparisons] = await Promise.all([
     getCollegeBySlug(cmp.collegeSlugs[0]),
     getCollegeBySlug(cmp.collegeSlugs[1]),
     getSeedHighlightsMap(),
+    getMasterCollegeBySlug(cmp.collegeSlugs[0]),
+    getMasterCollegeBySlug(cmp.collegeSlugs[1]),
+    getCollegeLogoUrl(cmp.collegeSlugs[0]),
+    getCollegeLogoUrl(cmp.collegeSlugs[1]),
     getComparisonPages(),
-    cmp.parentPillar ? getFlatPageBySlug(cmp.parentPillar.replace(/^\/+|\/+$/g, '')) : Promise.resolve(undefined),
   ]);
 
   if (!colA || !colB) notFound();
 
-  const statsA = extractCollegeDisplayStats(colA, seedMap.get(colA.slug));
-  const statsB = extractCollegeDisplayStats(colB, seedMap.get(colB.slug));
+  const statsA = extractCollegeDisplayStats(colA, seedMap.get(colA.slug), masterA);
+  const statsB = extractCollegeDisplayStats(colB, seedMap.get(colB.slug), masterB);
 
   const nameA = colA.shortName || colA.name;
   const nameB = colB.shortName || colB.name;
@@ -143,9 +149,7 @@ export default async function CollegeComparisonPage({
 
   const breadcrumbs = [
     { name: 'Home', url: buildCanonical('/') },
-    ...(parentPillarPage
-      ? [{ name: parentPillarPage.label, url: buildCanonical(`/${parentPillarPage.slug}/`) }]
-      : [{ name: 'Colleges in Odisha', url: buildCanonical('/colleges-odisha/') }]),
+    { name: 'Compare Colleges', url: buildCanonical('/compare/') },
     { name: `${nameA} vs ${nameB}`, url: canonical },
   ];
 
@@ -199,32 +203,37 @@ export default async function CollegeComparisonPage({
 
       <section aria-label="Compared institution overview cards" className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {[
-          { col: colA, stats: statsA },
-          { col: colB, stats: statsB },
-        ].map(({ col, stats }) => {
+          { col: colA, stats: statsA, logo: logoA },
+          { col: colB, stats: statsB, logo: logoB },
+        ].map(({ col, stats, logo }) => {
           const cardShort = col.shortName || col.name;
           return (
-            <div key={col.slug} className="card-editorial flex flex-col justify-between p-6">
+            <div key={col.slug} className="card-editorial flex flex-col justify-between p-5">
               <div>
-                <div className="mb-2 flex flex-wrap gap-1.5 text-xs font-medium">
-                  <span className="rounded-full bg-[#f1f5f9] px-2.5 py-0.5 text-[#0f172a]">
-                    {col.ownership}
-                  </span>
-                  <span className="rounded-full bg-[#f1f5f9] px-2.5 py-0.5 text-[#475569]">
-                    {col.cityName}
-                  </span>
-                  {stats.nirfSummary && (
-                    <span className="num-mono rounded-full bg-[#f1f5f9] px-2.5 py-0.5 text-[#15803d]">
-                      {stats.nirfSummary}
-                    </span>
-                  )}
+                <div className="mb-3 flex items-start gap-3">
+                  <CollegeLogo name={col.name} shortName={cardShort} logoUrl={logo} ownership={col.ownership} size="md" />
+                  <div className="min-w-0">
+                    <div className="chip-scroll mb-1 text-xs font-medium">
+                      <span className="shrink-0 rounded-full bg-[#f1f5f9] px-2.5 py-0.5 text-[#0f172a]">
+                        {col.ownership}
+                      </span>
+                      <span className="shrink-0 rounded-full bg-[#f1f5f9] px-2.5 py-0.5 text-[#475569]">
+                        {col.cityName}
+                      </span>
+                      {stats.nirfSummary && (
+                        <span className="num-mono shrink-0 rounded-full bg-[#f0fdf4] px-2.5 py-0.5 font-semibold text-[#15803d]">
+                          {stats.nirfSummary}
+                        </span>
+                      )}
+                    </div>
+                    <h2 className="text-base font-semibold tracking-[-0.01em] text-[#0f172a] sm:text-lg">
+                      <Link href={`/colleges/${col.slug}/`} className="hover:text-[#ff5522] hover:underline">
+                        {col.name}
+                      </Link>
+                    </h2>
+                  </div>
                 </div>
-                <h2 className="text-lg font-medium tracking-[-0.01em] text-[#0f172a]">
-                  <Link href={`/colleges/${col.slug}/`} className="hover:text-[#ff5522] hover:underline">
-                    {col.name}
-                  </Link>
-                </h2>
-                <p className="mt-1.5 text-sm leading-relaxed text-[#475569]">{col.description}</p>
+                <p className="text-sm leading-relaxed text-[#475569]">{col.description}</p>
               </div>
 
               <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#e2e8f0] pt-3.5">
@@ -322,22 +331,20 @@ export default async function CollegeComparisonPage({
       <section aria-label="More Odisha college comparisons" className="space-y-3">
         <h2 className="text-lg font-semibold tracking-[-0.2px] text-[#0f172a]">More Odisha College Comparisons</h2>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3">
-          {parentPillarPage && (
-            <Link
-              href={`/${parentPillarPage.slug}/`}
-              className="card-editorial-hover flex items-center justify-between bg-[#f8fafc] px-5 py-3.5 text-sm font-medium text-[#ff5522]"
-            >
-              <span>{parentPillarPage.label} Guide</span>
-              <span>&rarr;</span>
-            </Link>
-          )}
+          <Link
+            href="/compare/"
+            className="card-editorial-hover flex items-center justify-between bg-[#f8fafc] px-5 py-3.5 text-sm font-medium text-[#ff5522]"
+          >
+            <span>All Odisha College Comparisons</span>
+            <span>&rarr;</span>
+          </Link>
           {otherComparisons.map((item) => (
             <Link
               key={item.slug}
               href={item.fullSlug}
               className="card-editorial-hover flex items-center justify-between px-5 py-3.5 text-sm font-medium text-[#ff5522]"
             >
-              <span>{item.primaryKeyword.replace(/\b\w/g, (ch) => ch.toUpperCase())}</span>
+              <span>{smartTitle(item.primaryKeyword)}</span>
               <span>&rarr;</span>
             </Link>
           ))}

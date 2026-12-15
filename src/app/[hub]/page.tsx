@@ -19,6 +19,7 @@ import {
   buildFaqSchema,
 } from '@/lib/schema/jsonld';
 import { buildHubSiloProfile } from '@/lib/seo/silos';
+import { smartTitle } from '@/lib/seo/seo-core';
 import { JsonLd } from '@/components/JsonLd';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { DirectoryClient } from '@/components/DirectoryClient';
@@ -61,9 +62,10 @@ const RANKING_HUB_CONFIG: Record<string, RankingHubConfig> = {
   'government-engineering-colleges-odisha': { initialCourseKey: 'engineering', geographyLabel: 'Odisha', initialOwnership: 'Government' },
   'btech-colleges-odisha-low-fees': { initialCourseKey: 'btech', geographyLabel: 'Odisha', initialSortBy: 'lowest_fee' },
   'ojee-engineering-colleges-odisha': { initialCourseKey: 'engineering', geographyLabel: 'Odisha' },
-  'top-10-engineering-colleges-in-odisha': { initialCourseKey: 'engineering', geographyLabel: 'Odisha' },
   'top-mtech-colleges-in-odisha': { initialCourseKey: 'mtech', geographyLabel: 'Odisha' },
   'polytechnic-colleges-in-odisha': { initialCourseKey: 'polytechnic', geographyLabel: 'Odisha' },
+  'top-diploma-colleges-in-odisha': { initialCourseKey: 'polytechnic', geographyLabel: 'Odisha' },
+  'top-diploma-colleges-in-bhubaneswar': { initialCourseKey: 'polytechnic', lockCity: 'Bhubaneswar', geographyLabel: 'Bhubaneswar' },
   'bca-colleges-odisha': { initialCourseKey: 'bca', geographyLabel: 'Odisha' },
   'mca-colleges-odisha': { initialCourseKey: 'mca', geographyLabel: 'Odisha' },
   'mba-colleges-odisha': { initialCourseKey: 'mba', geographyLabel: 'Odisha' },
@@ -265,29 +267,67 @@ export default async function HubDirectoryPage({
     );
   }
 
+  const isTopRankedList =
+    page.kind === 'top-list' &&
+    ['top-10-colleges-in-odisha', 'top-10-engineering-colleges-in-odisha', 'top-10-private-colleges-in-odisha', 'nirf-ranked-colleges-in-odisha'].includes(page.slug);
+  const isDiplomaPage =
+    page.slug === 'top-diploma-colleges-in-odisha' ||
+    page.slug === 'top-diploma-colleges-in-bhubaneswar' ||
+    page.slug === 'polytechnic-colleges-in-odisha';
+
   const rankingConfig = RANKING_HUB_CONFIG[page.slug];
   const rankingPayload = rankingConfig ? await getRankingDirectoryPayload() : null;
 
   return (
-    <div className="space-y-7">
+    <div className="space-y-6">
       <JsonLd schemas={schemas} />
 
       {rankingConfig && rankingPayload ? (
-        <RankingDirectoryClient
-          colleges={rankingPayload.colleges}
-          courseTabs={rankingPayload.courseTabs}
-          initialCourseKey={rankingConfig.initialCourseKey}
-          initialOwnership={rankingConfig.initialOwnership}
-          initialSortBy={rankingConfig.initialSortBy}
-          lockCity={rankingConfig.lockCity}
-          geographyLabel={rankingConfig.geographyLabel}
-          currentYear={currentYear}
-          academicSession={academicSession}
-          lastUpdatedDisplay={lastUpdatedDisplay}
-          defaultHeader={true}
-          pageH1={page.h1}
-          siloBreadcrumbs={breadcrumbs.map((b) => ({ name: b.name, href: new URL(b.url).pathname }))}
-        />
+        <>
+          <RankingDirectoryClient
+            colleges={rankingPayload.colleges}
+            courseTabs={rankingPayload.courseTabs}
+            initialCourseKey={rankingConfig.initialCourseKey}
+            initialOwnership={rankingConfig.initialOwnership}
+            initialSortBy={rankingConfig.initialSortBy}
+            lockCity={rankingConfig.lockCity}
+            geographyLabel={rankingConfig.geographyLabel}
+            currentYear={currentYear}
+            academicSession={academicSession}
+            lastUpdatedDisplay={lastUpdatedDisplay}
+            defaultHeader={true}
+            pageH1={page.h1}
+            siloBreadcrumbs={breadcrumbs.map((b) => ({ name: b.name, href: new URL(b.url).pathname }))}
+          />
+          {isDiplomaPage && (
+            <section aria-label="SAMS Odisha Diploma Admission and Branches Guide" className="card-editorial bg-[#f8fafc] p-5 sm:p-6">
+              <h2 className="text-base font-semibold tracking-[-0.2px] text-[#0f172a] sm:text-lg">
+                Odisha Diploma &amp; Polytechnic Admissions ({academicSession}) - SCTE&amp;VT &amp; SAMS Rules
+              </h2>
+              <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3 text-xs text-[#475569]">
+                <div className="rounded-lg border border-[#e2e8f0] bg-white p-3.5">
+                  <div className="font-semibold text-[#0f172a]">Eligibility &amp; Merit Channel</div>
+                  <p className="mt-1 leading-relaxed">
+                    Class 10 (HSC) pass with 35% aggregate for 3-year 1st-year Diploma via centralized{' '}
+                    <strong className="text-[#0f172a]">skill.samsodisha.gov.in</strong>; +2 Science / ITI candidates enter 2nd-year Lateral Entry.
+                  </p>
+                </div>
+                <div className="rounded-lg border border-[#e2e8f0] bg-white p-3.5">
+                  <div className="font-semibold text-[#0f172a]">Popular Engineering Branches</div>
+                  <p className="mt-1 leading-relaxed">
+                    Civil, Mechanical, Electrical, Electronics &amp; Telecomm., Computer Science &amp; Engineering, Mining, and Metallurgy under SCTE&amp;VT Odisha.
+                  </p>
+                </div>
+                <div className="rounded-lg border border-[#e2e8f0] bg-white p-3.5">
+                  <div className="font-semibold text-[#0f172a]">Govt vs Private Fee Benchmark</div>
+                  <p className="mt-1 leading-relaxed">
+                    Government Polytechnic Bhubaneswar total fee is <strong className="text-[#15803d]">₹17.70K</strong>, compared to ₹79.5K–₹2.13L at private polytechnic colleges.
+                  </p>
+                </div>
+              </div>
+            </section>
+          )}
+        </>
       ) : (
         <>
           <Breadcrumbs items={breadcrumbs} />
@@ -365,46 +405,55 @@ export default async function HubDirectoryPage({
             </section>
           )}
 
+          {isTopRankedList && (
+            <section aria-label="Ranking methodology" className="card-editorial border-[#ffcab8] bg-[#fff9f7] p-4 sm:p-5">
+              <h2 className="text-sm font-semibold text-[#0f172a]">Ranking Methodology ({currentYear})</h2>
+              <p className="mt-1 text-xs leading-relaxed text-[#475569]">
+                Institutions are ordered strictly by published NIRF 2025 category rank (Engineering #13 before #39, Medical #14, University #15 before #17, Management #34/#45), statutory National Importance / DAE status, and verified NAAC grades—never by paid placement sponsorship.
+              </p>
+            </section>
+          )}
+
           <section
             aria-label="Structured comparison table"
-            className="card-editorial overflow-x-auto overflow-hidden"
+            className="table-shell"
           >
-            <table className="w-full border-collapse text-left text-sm">
-              <thead className="bg-[#f8fafc] text-xs font-medium uppercase tracking-wide text-[#475569]">
-                <tr className="border-b border-[#e2e8f0]">
-                  {hasRankedOrder && <th className="p-3.5">Rank</th>}
-                  <th className="p-3.5">College</th>
-                  <th className="p-3.5">City</th>
-                  <th className="p-3.5">Ownership</th>
-                  <th className="p-3.5">NIRF / NAAC</th>
-                  <th className="p-3.5">Entrance Exams</th>
-                  <th className="p-3.5">Official Domain</th>
+            <table className="data-table">
+              <thead>
+                <tr>
+                  {hasRankedOrder && <th className="w-14 text-center">Rank</th>}
+                  <th>College</th>
+                  <th>City</th>
+                  <th>Ownership</th>
+                  <th>NIRF / NAAC</th>
+                  <th>Entrance Exams</th>
+                  <th>Official Domain</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#e2e8f0]">
+              <tbody>
                 {orderedCompact.map((c) => {
                   const rank = rankBySlug.get(c.slug);
                   return (
-                    <tr key={c.slug} className="hover:bg-[#f8fafc]">
+                    <tr key={c.slug}>
                       {hasRankedOrder && (
-                        <td className="num-mono p-3.5 font-medium text-[#0f172a]">
+                        <td className="num-mono text-center font-semibold text-[#ff5522]">
                           {rank ? `#${rank}` : '—'}
                         </td>
                       )}
-                      <td className="p-3.5 font-semibold text-[#0f172a]">
+                      <td className="font-semibold text-[#0f172a]">
                         <Link href={`/colleges/${c.slug}/`} className="text-[#ff5522] hover:underline">
                           {c.shortName}
                         </Link>
                       </td>
-                      <td className="p-3.5 text-[#475569]">{c.cityName}</td>
-                      <td className="p-3.5 text-[#475569]">{c.ownership}</td>
-                      <td className="num-mono p-3.5 text-[#475569]">
+                      <td className="text-[#475569]">{c.cityName}</td>
+                      <td className="text-[#475569]">{c.ownership}</td>
+                      <td className="num-mono text-[#475569]">
                         {[c.nirfSummary, c.naacGrade ? `NAAC ${c.naacGrade}` : null]
                           .filter(Boolean)
                           .join(' · ') || '—'}
                       </td>
-                      <td className="p-3.5 text-[#475569]">{c.exams.slice(0, 3).join(', ') || '—'}</td>
-                      <td className="p-3.5">
+                      <td className="text-[#475569]">{c.exams.slice(0, 3).join(', ') || '—'}</td>
+                      <td>
                         {c.officialWebsite ? (
                           <a
                             href={c.officialWebsite}
@@ -425,31 +474,27 @@ export default async function HubDirectoryPage({
             </table>
           </section>
 
-          <DirectoryClient
-            colleges={orderedCompact}
-            lockCity={page.lockedCity}
-            heading={`Filter ${page.label}`}
-          />
+          {!isTopRankedList && (
+            <DirectoryClient
+              colleges={orderedCompact}
+              lockCity={page.lockedCity}
+              heading={`Filter ${page.label}`}
+            />
+          )}
         </>
       )}
 
-      <section aria-label="Silo overview and covered search topics" className="card-editorial p-6">
+      <section aria-label="Silo overview" className="card-editorial p-5 sm:p-6">
         <h2 className="text-lg font-medium tracking-[-0.01em] text-[#0f172a]">
-          {silo.siloName} Overview &amp; Key Search Topics (<span className="num-mono">{academicSession}</span>)
+          {silo.siloName} Overview (<span className="num-mono">{academicSession}</span>)
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-[#475569]">{silo.overviewSummary}</p>
-        {silo.topicKeywords.length > 0 && (
-          <div className="mt-3.5 flex flex-wrap gap-1.5">
-            {silo.topicKeywords.map((kw) => (
-              <span
-                key={kw}
-                className="rounded-full bg-[#f1f5f9] px-3 py-1 text-xs font-medium text-[#0f172a]"
-              >
-                {kw}
-              </span>
-            ))}
-          </div>
-        )}
+        <p className="mt-2.5 text-xs text-[#64748b]">
+          Reviewed by <strong className="text-[#0f172a]">{SITE_NAME} Editorial Desk</strong> ·{' '}
+          <Link href="/editorial-policy-and-data-sources/" className="font-semibold text-[#ff5522] hover:underline">
+            Verification &amp; Official Sources
+          </Link>
+        </p>
       </section>
 
       {relatedComparisons.length > 0 && (
@@ -464,7 +509,7 @@ export default async function HubDirectoryPage({
                 href={cmp.fullSlug}
                 className="card-editorial-hover flex items-center justify-between px-5 py-3.5 text-sm font-medium text-[#ff5522]"
               >
-                <span>{cmp.primaryKeyword.replace(/\b\w/g, (ch) => ch.toUpperCase())}</span>
+                <span>{smartTitle(cmp.primaryKeyword)}</span>
                 <span>&rarr;</span>
               </Link>
             ))}

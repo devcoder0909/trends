@@ -15,22 +15,8 @@
       ],
       "cutoffSummary": "B.Tech via JEE Main / OJEE / KIITEE; MBBS via NEET-UG (100% AIQ AIIMS / 85% State); MBA via CAT / XAT / XGMT / OJEE; UG/PG via SAMS & CPET.",
       "entries": {
-        "iit-bhubaneswar": {
-          "meritRank": 1,
-          "courseLabel": "B.Tech CSE",
-          "feeInr": 1130000,
-          "feeLabel": "₹11.30L",
-          "avgPkgInr": 1915000,
-          "avgPkgLabel": "₹18.9L–19.4L",
-          "highPkgInr": 7430000,
-          "highPkgLabel": "₹74.30L",
-          "placementPct": null,
-          "roiPercent": 169.47,
-          "exams": null,
-          "cutoffNote": "JEE Adv CSE–Civil ~4,899–16,868"
-        },
         "nit-rourkela": {
-          "meritRank": 2,
+          "meritRank": 1,
           "courseLabel": "B.Tech",
           "feeInr": 500000,
           "feeLabel": "₹5.00L (Tuition)",
@@ -42,6 +28,20 @@
           "roiPercent": 306.6,
           "exams": null,
           "cutoffNote": "JEE Main R5 CSE ~9,635"
+        },
+        "iit-bhubaneswar": {
+          "meritRank": 2,
+          "courseLabel": "B.Tech CSE",
+          "feeInr": 1130000,
+          "feeLabel": "₹11.30L",
+          "avgPkgInr": 1915000,
+          "avgPkgLabel": "₹18.9L–19.4L",
+          "highPkgInr": 7430000,
+          "highPkgLabel": "₹74.30L",
+          "placementPct": null,
+          "roiPercent": 169.47,
+          "exams": null,
+          "cutoffNote": "JEE Adv CSE–Civil ~4,899–16,868"
         },
         "aiims-bhubaneswar": {
           "meritRank": 3,
@@ -311,22 +311,8 @@
       ],
       "cutoffSummary": "IIT Bhubaneswar via JEE Advanced; NIT Rourkela, IIIT, OUTR & State Govt colleges via JEE Main (Odisha Home State quota) / OJEE.",
       "entries": {
-        "iit-bhubaneswar": {
-          "meritRank": 1,
-          "courseLabel": "B.Tech",
-          "feeInr": 1130000,
-          "feeLabel": "₹9.07L–₹11.30L",
-          "avgPkgInr": 1915000,
-          "avgPkgLabel": "₹18.9L–19.4L",
-          "highPkgInr": 7430000,
-          "highPkgLabel": "₹74.30L",
-          "placementPct": null,
-          "roiPercent": 169.47,
-          "exams": null,
-          "cutoffNote": null
-        },
         "nit-rourkela": {
-          "meritRank": 2,
+          "meritRank": 1,
           "courseLabel": "B.Tech",
           "feeInr": 500000,
           "feeLabel": "₹5.00L (Tuition)",
@@ -336,6 +322,20 @@
           "highPkgLabel": "₹131.0L",
           "placementPct": null,
           "roiPercent": 306.6,
+          "exams": null,
+          "cutoffNote": null
+        },
+        "iit-bhubaneswar": {
+          "meritRank": 2,
+          "courseLabel": "B.Tech",
+          "feeInr": 1130000,
+          "feeLabel": "₹9.07L–₹11.30L",
+          "avgPkgInr": 1915000,
+          "avgPkgLabel": "₹18.9L–19.4L",
+          "highPkgInr": 7430000,
+          "highPkgLabel": "₹74.30L",
+          "placementPct": null,
+          "roiPercent": 169.47,
           "exams": null,
           "cutoffNote": null
         },
@@ -550,22 +550,8 @@
       ],
       "cutoffSummary": "JoSAA/CSAB for IIT Bhubaneswar, NIT Rourkela & IIIT; OJEE State Counseling for OUTR, VSSUT, ICT-IOC, Silicon, CV Raman & BPUT colleges.",
       "entries": {
-        "iit-bhubaneswar": {
-          "meritRank": 1,
-          "courseLabel": "B.Tech",
-          "feeInr": 1130000,
-          "feeLabel": "₹11.30L",
-          "avgPkgInr": 1915000,
-          "avgPkgLabel": "₹18.9L–19.4L",
-          "highPkgInr": 7430000,
-          "highPkgLabel": "₹74.30L",
-          "placementPct": null,
-          "roiPercent": 169.47,
-          "exams": null,
-          "cutoffNote": null
-        },
         "nit-rourkela": {
-          "meritRank": 2,
+          "meritRank": 1,
           "courseLabel": "B.Tech",
           "feeInr": 500000,
           "feeLabel": "₹5.00L",
@@ -576,7 +562,21 @@
           "placementPct": null,
           "roiPercent": 306.6,
           "exams": null,
-          "cutoffNote": null
+          "cutoffNote": "JEE Main R5 CSE ~9,635"
+        },
+        "iit-bhubaneswar": {
+          "meritRank": 2,
+          "courseLabel": "B.Tech",
+          "feeInr": 1130000,
+          "feeLabel": "₹11.30L",
+          "avgPkgInr": 1915000,
+          "avgPkgLabel": "₹18.9L–19.4L",
+          "highPkgInr": 7430000,
+          "highPkgLabel": "₹74.30L",
+          "placementPct": null,
+          "roiPercent": 169.47,
+          "exams": null,
+          "cutoffNote": "JEE Adv ~4,899–16,868"
         },
         "iiit-bhubaneswar": {
           "meritRank": 3,
@@ -590,7 +590,7 @@
           "placementPct": 89,
           "roiPercent": 65.18,
           "exams": null,
-          "cutoffNote": null
+          "cutoffNote": "JoSAA & Odisha State"
         },
         "outr-bhubaneswar": {
           "meritRank": 4,
@@ -604,7 +604,7 @@
           "placementPct": null,
           "roiPercent": 218.07,
           "exams": null,
-          "cutoffNote": null
+          "cutoffNote": "JEE Main / OJEE BTech"
         },
         "ict-bhubaneswar": {
           "meritRank": 5,
@@ -632,7 +632,7 @@
           "placementPct": null,
           "roiPercent": 33.33,
           "exams": null,
-          "cutoffNote": null
+          "cutoffNote": "SAAT / JEE Main"
         },
         "kiit-bhubaneswar": {
           "meritRank": 7,
@@ -646,7 +646,7 @@
           "placementPct": null,
           "roiPercent": 45.92,
           "exams": null,
-          "cutoffNote": null
+          "cutoffNote": "KIITEE / JEE Main"
         },
         "ouat-bhubaneswar": {
           "meritRank": 8,
@@ -660,7 +660,7 @@
           "placementPct": null,
           "roiPercent": null,
           "exams": null,
-          "cutoffNote": null
+          "cutoffNote": "OUAT Entrance / ICAR"
         },
         "silicon-university-bhubaneswar": {
           "meritRank": 9,
@@ -674,7 +674,7 @@
           "placementPct": null,
           "roiPercent": 50.97,
           "exams": null,
-          "cutoffNote": null
+          "cutoffNote": "JEE Main / OJEE"
         },
         "cv-raman-global": {
           "meritRank": 10,
@@ -688,7 +688,7 @@
           "placementPct": null,
           "roiPercent": 52.89,
           "exams": null,
-          "cutoffNote": null
+          "cutoffNote": "CGET / JEE Main / OJEE"
         },
         "xim-university-bhubaneswar": {
           "meritRank": 11,
@@ -702,7 +702,7 @@
           "placementPct": null,
           "roiPercent": null,
           "exams": null,
-          "cutoffNote": null
+          "cutoffNote": "XEEE / JEE Main"
         },
         "trident-academy": {
           "meritRank": 12,
@@ -716,7 +716,7 @@
           "placementPct": null,
           "roiPercent": 128.75,
           "exams": null,
-          "cutoffNote": null
+          "cutoffNote": "JEE Main / OJEE BTech"
         },
         "giet-bhubaneswar": {
           "meritRank": 13,
@@ -730,7 +730,7 @@
           "placementPct": null,
           "roiPercent": null,
           "exams": null,
-          "cutoffNote": null
+          "cutoffNote": "OJEE / JEE Main BTech"
         },
         "east-bhubaneswar": {
           "meritRank": 14,
@@ -744,7 +744,7 @@
           "placementPct": null,
           "roiPercent": null,
           "exams": null,
-          "cutoffNote": null
+          "cutoffNote": "OJEE / JEE Main BTech"
         },
         "gitam-bhubaneswar": {
           "meritRank": 15,
@@ -758,7 +758,7 @@
           "placementPct": null,
           "roiPercent": null,
           "exams": null,
-          "cutoffNote": null
+          "cutoffNote": "OJEE / JEE Main BTech"
         },
         "gift-autonomous": {
           "meritRank": 16,
@@ -772,7 +772,7 @@
           "placementPct": null,
           "roiPercent": null,
           "exams": null,
-          "cutoffNote": null
+          "cutoffNote": "OJEE / JEE Main BTech"
         },
         "gita-autonomous": {
           "meritRank": 17,
@@ -786,7 +786,7 @@
           "placementPct": null,
           "roiPercent": 91.61,
           "exams": null,
-          "cutoffNote": null
+          "cutoffNote": "OJEE / JEE Main BTech"
         },
         "centurion-university": {
           "meritRank": 18,
@@ -800,7 +800,7 @@
           "placementPct": 90,
           "roiPercent": 59.16,
           "exams": null,
-          "cutoffNote": null
+          "cutoffNote": "CUEE / JEE Main / OJEE"
         }
       }
     },
@@ -1030,10 +1030,10 @@
     },
     "polytechnic": {
       "slugKey": "polytechnic",
-      "tabLabel": "Polytechnic",
-      "courseTitle": "Polytechnic & Diploma",
+      "tabLabel": "Diploma / Polytechnic",
+      "courseTitle": "Diploma & Polytechnic",
       "topExams": [
-        "SAMS Odisha Diploma"
+        "SAMS Odisha Diploma (10th Merit)"
       ],
       "cutoffSummary": "Centralized 10th-merit allotment through skill.samsodisha.gov.in. Government Polytechnic Bhubaneswar offers ₹17.70K total fees.",
       "entries": {
@@ -1063,7 +1063,7 @@
           "placementPct": null,
           "roiPercent": null,
           "exams": null,
-          "cutoffNote": null
+          "cutoffNote": "SAMS Diploma 10th Merit"
         },
         "trident-academy": {
           "meritRank": 3,
@@ -1077,7 +1077,7 @@
           "placementPct": null,
           "roiPercent": null,
           "exams": null,
-          "cutoffNote": null
+          "cutoffNote": "SAMS Odisha Diploma"
         },
         "east-bhubaneswar": {
           "meritRank": 4,
@@ -1091,7 +1091,7 @@
           "placementPct": null,
           "roiPercent": null,
           "exams": null,
-          "cutoffNote": null
+          "cutoffNote": "SAMS Odisha Diploma"
         },
         "gitam-bhubaneswar": {
           "meritRank": 5,
@@ -1105,7 +1105,7 @@
           "placementPct": null,
           "roiPercent": null,
           "exams": null,
-          "cutoffNote": null
+          "cutoffNote": "SAMS Odisha Diploma"
         },
         "giet-bhubaneswar": {
           "meritRank": 6,
@@ -1119,7 +1119,7 @@
           "placementPct": null,
           "roiPercent": null,
           "exams": null,
-          "cutoffNote": null
+          "cutoffNote": "SAMS Odisha Diploma"
         },
         "gift-autonomous": {
           "meritRank": 7,
@@ -1133,7 +1133,7 @@
           "placementPct": null,
           "roiPercent": null,
           "exams": null,
-          "cutoffNote": null
+          "cutoffNote": "SAMS Odisha Diploma"
         },
         "gec-autonomous": {
           "meritRank": 8,
@@ -1147,7 +1147,7 @@
           "placementPct": null,
           "roiPercent": null,
           "exams": null,
-          "cutoffNote": null
+          "cutoffNote": "SAMS Odisha Diploma"
         },
         "cv-raman-global": {
           "meritRank": 9,
@@ -1161,7 +1161,7 @@
           "placementPct": null,
           "roiPercent": null,
           "exams": null,
-          "cutoffNote": null
+          "cutoffNote": "SAMS / Institutional Merit"
         },
         "centurion-university": {
           "meritRank": 10,
@@ -1175,10 +1175,52 @@
           "placementPct": null,
           "roiPercent": null,
           "exams": null,
-          "cutoffNote": null
+          "cutoffNote": "CUEE / SAMS Diploma"
+        },
+        "driems-university-cuttack": {
+          "meritRank": 11,
+          "courseLabel": "Diploma Engg.",
+          "feeInr": null,
+          "feeLabel": "SCTE&VT Norms",
+          "avgPkgInr": null,
+          "avgPkgLabel": null,
+          "highPkgInr": null,
+          "highPkgLabel": null,
+          "placementPct": null,
+          "roiPercent": null,
+          "exams": null,
+          "cutoffNote": "SAMS Odisha Diploma"
+        },
+        "ce-bhubaneswar": {
+          "meritRank": 12,
+          "courseLabel": "Diploma Engg.",
+          "feeInr": null,
+          "feeLabel": "SCTE&VT Norms",
+          "avgPkgInr": null,
+          "avgPkgLabel": null,
+          "highPkgInr": null,
+          "highPkgLabel": null,
+          "placementPct": null,
+          "roiPercent": null,
+          "exams": null,
+          "cutoffNote": "SAMS Odisha Diploma"
+        },
+        "kiit-bhubaneswar": {
+          "meritRank": 13,
+          "courseLabel": "Diploma Engg. (KIIT Poly)",
+          "feeInr": null,
+          "feeLabel": "Check KIIT Polytechnic",
+          "avgPkgInr": null,
+          "avgPkgLabel": null,
+          "highPkgInr": null,
+          "highPkgLabel": null,
+          "placementPct": null,
+          "roiPercent": null,
+          "exams": null,
+          "cutoffNote": "KIITEE / SAMS Diploma"
         },
         "bhubaneswar-polytechnic": {
-          "meritRank": 11,
+          "meritRank": 14,
           "courseLabel": "Diploma Engg.",
           "feeInr": null,
           "feeLabel": "FSC Private Norms",
@@ -1189,7 +1231,7 @@
           "placementPct": null,
           "roiPercent": null,
           "exams": null,
-          "cutoffNote": null
+          "cutoffNote": "SAMS Odisha Diploma"
         }
       }
     },

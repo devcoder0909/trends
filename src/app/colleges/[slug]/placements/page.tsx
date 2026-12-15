@@ -27,9 +27,9 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const college = await getCollegeBySlug(slug);
+  const [college, master] = await Promise.all([getCollegeBySlug(slug), getMasterCollegeBySlug(slug)]);
   if (!college) return {};
-  return getCollegeSubPageMetadata(college, 'placements');
+  return getCollegeSubPageMetadata(college, 'placements', master);
 }
 
 export default async function CollegePlacementsPage({
@@ -53,17 +53,17 @@ export default async function CollegePlacementsPage({
   const isMedical =
     college.categorySlugs.includes('medical') || Boolean(ps?.internship_stipend || ps?.service_bond);
 
-  const averagePackage = ps?.average_package_lpa || 'Not yet verified';
+  const averagePackage = ps?.average_package_lpa || '—';
   const medianPackage =
     ps?.median_package_lpa ||
     (college.placements.medianSalaryInr.value
       ? `₹${college.placements.medianSalaryInr.value.toLocaleString('en-IN')}`
-      : 'Not yet verified');
+      : '—');
   const highestPackage =
     ps?.highest_package_lpa ||
     (college.placements.highestSalaryInr.value
       ? `₹${college.placements.highestSalaryInr.value.toLocaleString('en-IN')}`
-      : 'Not yet verified');
+      : '—');
   const topRecruiters = ps?.top_recruiters ?? [];
 
   const faqs = [
@@ -107,7 +107,7 @@ export default async function CollegePlacementsPage({
         </div>
         <div className="card-editorial p-5">
           <div className="text-[11px] font-medium uppercase tracking-wide text-[#475569]">NIRF Standing</div>
-          <div className="num-mono mt-2 text-sm font-medium text-[#0f172a]">{stats.nirfSummary ?? 'Not yet verified'}</div>
+          <div className="num-mono mt-2 text-sm font-medium text-[#0f172a]">{stats.nirfSummary ?? '—'}</div>
         </div>
       </section>
 
@@ -116,13 +116,13 @@ export default async function CollegePlacementsPage({
           <div className="card-editorial bg-[#f8fafc] p-5">
             <div className="text-[11px] font-medium uppercase tracking-wide text-[#15803d]">Internship Stipend</div>
             <div className="num-mono mt-2 text-base font-medium text-[#0f172a]">
-              {ps?.internship_stipend || 'Not yet verified'}
+              {ps?.internship_stipend || '—'}
             </div>
           </div>
           <div className="card-editorial bg-[#f8fafc] p-5">
             <div className="text-[11px] font-medium uppercase tracking-wide text-[#475569]">Service Bond</div>
             <div className="num-mono mt-2 text-base font-medium text-[#0f172a]">
-              {ps?.service_bond || 'Not yet verified'}
+              {ps?.service_bond || '—'}
             </div>
           </div>
         </section>
@@ -142,7 +142,7 @@ export default async function CollegePlacementsPage({
             ))}
           </div>
         ) : (
-          <p className="text-sm text-[#475569]">Not yet verified</p>
+          <p className="text-sm text-[#475569]">Recruiter list pending direct institutional disclosure.</p>
         )}
       </section>
 
@@ -159,7 +159,7 @@ export default async function CollegePlacementsPage({
           <span className="num-mono text-[#0f172a]">
             {college.placements.medianSalaryInr.value
               ? `₹${college.placements.medianSalaryInr.value.toLocaleString('en-IN')}`
-              : 'Not yet verified'}
+              : '—'}
           </span>
         </p>
         {college.placements.reportingNote && (

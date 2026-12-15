@@ -236,24 +236,20 @@ export function buildHubSiloProfile(
 
   const overviewSummary =
     page.editorialNote ||
-    `This ${group.parent.name} pillar consolidates ${stats.collegeCount} verified institutions (${stats.govtCount} Government/Public and ${stats.pvtCount} Private/Deemed) including ${topNamesPreview}. Compare ${stats.academicSession} course fees, ${page.defaultExams.join(', ')} cutoffs, NAAC/NIRF credentials, placement packages, and official admission portals on one canonical page.`;
+    `${page.label} covers ${stats.collegeCount} verified Odisha institutions (${stats.govtCount} Government/Public and ${stats.pvtCount} Private/Deemed), including ${topNamesPreview}. Review ${stats.academicSession} course fees, ${page.defaultExams.join(', ')} admission channels, NAAC and NIRF status, and official portals below.`;
 
   const faqs: FaqItem[] = [
     {
-      question: `How many verified colleges are listed under ${page.label} (${stats.academicSession})?`,
-      answer: `This ${page.label} hub covers ${stats.collegeCount} verified Odisha institutions (${stats.govtCount} Government/Public and ${stats.pvtCount} Private/Deemed), including ${topNamesPreview}.`,
+      question: `Which top institutions lead ${page.label} in ${stats.currentYear}?`,
+      answer: `${topNamesPreview} are among the key verified institutions listed in ${page.label}. Filter below by Government vs Private ownership, city, and entrance exam.`,
     },
     {
       question: `Which entrance exams or merit portals apply to ${page.label} in ${stats.currentYear}?`,
       answer: `Admissions typically accept ${page.defaultExams.join(', ')}. Candidates should confirm round-wise seat matrices, cutoffs, and registration deadlines on official exam portals.`,
     },
     {
-      question: `How do students compare fees, ROI, and scholarships for ${page.label}?`,
-      answer: `Compare verified Government vs Private tuition structures on each college profile, check 5% supernumerary OJEE TFW waivers, and review state/central grants via OSSP (/ossp-odisha-scholarship-portal/) and NSP (/national-scholarship-portal/).`,
-    },
-    {
-      question: `Are institution details on ${page.label} verified from official sources?`,
-      answer: `Yes. College approvals, NAAC/NIRF status, courses, and official domains are sourced directly from AISHE, UGC, AICTE, NIRF, SAMS Odisha, OJEE, and official institution portals—unknown fields are never fabricated.`,
+      question: `How can Odisha students reduce fees in ${page.label}?`,
+      answer: `Compare verified Government vs Private tuition structures on each college profile, check 5% supernumerary OJEE TFW waivers, and review state/central grants on the OSSP and NSP scholarship portals.`,
     },
   ];
 

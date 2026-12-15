@@ -19,6 +19,7 @@ export type SourceType =
 
 export type InstitutionType =
   | 'Central Institute (INI)'
+  | 'Central Autonomous Institute'
   | 'Central University'
   | 'State Public University'
   | 'State Government College'

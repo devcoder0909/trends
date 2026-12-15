@@ -291,3 +291,5 @@ export async function getCompactColleges() {
     };
   });
 }
+
+export type CompactCollegeInfo = Awaited<ReturnType<typeof getCompactColleges>>[number];

@@ -3,6 +3,7 @@ import path from 'node:path';
 import type { CollegeRecord } from '../data/types';
 import { getHubBySlug, HUB_DEFINITIONS, type HubDefinition } from './hubs';
 import { getSeoYear } from './year';
+import { slugToTitle } from './seo-core';
 
 const PILLARS_PATH = path.resolve(process.cwd(), 'data/seo/pillars.json');
 
@@ -182,10 +183,7 @@ export async function getPillarsDataset(): Promise<PillarsDataset> {
 }
 
 function toTitleLabel(slug: string): string {
-  return slug
-    .split('-')
-    .map((w) => (['odisha', 'btech', 'mba', 'mca', 'bca', 'bsc', 'bba', 'bcom', 'ba', 'mtech', 'ojee', 'sams', 'jee', 'neet', 'nirf', 'mbbs', 'bds', 'bed', 'barch', 'bpharm', 'bpt'].includes(w) ? w.toUpperCase() : w.charAt(0).toUpperCase() + w.slice(1)))
-    .join(' ');
+  return slugToTitle(slug);
 }
 
 export async function getUnifiedFlatPages(): Promise<UnifiedFlatPage[]> {
@@ -202,10 +200,16 @@ export async function getUnifiedFlatPages(): Promise<UnifiedFlatPage[]> {
     const kw = kwMap.get(hub.slug);
     const city = cityHubMap.get(hub.slug);
 
+    const baseShort = hub.shortLabel.replace(/\s+in\s+Odisha$/i, '').trim();
+    const isOwnershipHub =
+      hub.slug === 'private-colleges-odisha' || hub.slug === 'government-colleges-odisha';
+
     const h1 =
       hub.kind === 'city'
         ? `${hub.h1Prefix} ${currentYear} - Top Institutes & Courses`
-        : `${hub.h1Prefix} ${currentYear} - Govt & Private`;
+        : isOwnershipHub
+          ? `${hub.h1Prefix} ${currentYear} - Fees, NIRF & Courses`
+          : `${hub.h1Prefix} ${currentYear} - Govt & Private`;
 
     const titleCandidates =
       hub.kind === 'city'
@@ -214,12 +218,18 @@ export async function getUnifiedFlatPages(): Promise<UnifiedFlatPage[]> {
             `Best ${hub.shortLabel} ${currentYear} - Fees & Cutoffs`,
             ...(city ? buildTitleCandidates(city.titleTemplate) : []),
           ]
-        : [
-            `${hub.h1Prefix} ${currentYear} - Govt & Private`,
-            `Top ${hub.shortLabel} Odisha ${currentYear} - Govt & Private`,
-            `Top ${hub.shortLabel} Odisha ${currentYear}`,
-            ...(kw ? buildTitleCandidates(kw.titleTemplate) : []),
-          ];
+        : isOwnershipHub
+          ? [
+              `Top ${baseShort} in Odisha ${currentYear}: Fees & NIRF`,
+              `${hub.h1Prefix} ${currentYear} - Courses & Exams`,
+              ...(kw ? buildTitleCandidates(kw.titleTemplate) : []),
+            ]
+          : [
+              `${hub.h1Prefix} ${currentYear} - Govt & Private`,
+              `Top ${baseShort} in Odisha ${currentYear} - Govt & Private`,
+              `Top ${baseShort} in Odisha ${currentYear}`,
+              ...(kw ? buildTitleCandidates(kw.titleTemplate) : []),
+            ];
 
     const description = kw
       ? applySeoTokens(kw.metaTemplate)

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { auditDir } from '../../scripts/report/seo-audit.mjs';
 
 async function walkHtml(dir) {
   const entries = await fs.readdir(dir, { withFileTypes: true });
@@ -61,7 +62,12 @@ test('built Next.js HTML pages satisfy 30-60 title, 140-155 desc, canonical, H1,
       `${rel}: valid canonical URL for trendingrightnow.online required (got "${canonical}")`,
     );
     assert.equal(html.includes('odisha.collegesdirectory.in'), false, `${rel}: stale domain leaked into HTML`);
-    assert.match(robots || '', /index,\s*follow/i, `${rel} must be indexable`);
+    const isCollegeSubPage = /^\/colleges\/[^/]+\/(fees|cutoff|placements|courses)\/$/.test(rel);
+    if (isCollegeSubPage) {
+      assert.match(robots || '', /^(index|noindex),\s*follow/i, `${rel}: invalid robots directive`);
+    } else {
+      assert.match(robots || '', /index,\s*follow/i, `${rel} must be indexable`);
+    }
 
     const mainText = html.match(/<main[^>]*>([\s\S]*?)<\/main>/i)?.[1]?.replace(/<[^>]+>/g, ' ').trim();
     assert.ok(mainText && mainText.length > 100, `${rel}: <main> must contain crawlable HTML content`);
@@ -85,9 +91,30 @@ test('sitemap.xml excludes draft/404 pages and covers all 68 researched keyword 
     'robots.txt must reference https://trendingrightnow.online/sitemap.xml',
   );
   const sitemapXml = await fs.readFile(path.join(outDir, 'sitemap.xml'), 'utf8');
-  const rawLocs = Array.from(sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)).map((m) => m[1]);
+  assert.ok(sitemapXml.includes('<sitemapindex'), 'sitemap.xml must be a sitemapindex');
+  const sectionSitemaps = Array.from(sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)).map((m) => m[1]);
+  assert.ok(sectionSitemaps.length >= 4, `Expected >= 4 section sitemaps, got ${sectionSitemaps.length}`);
+
+  const rawLocs = [];
+  for (const smUrl of sectionSitemaps) {
+    assert.ok(smUrl.startsWith('https://trendingrightnow.online/sitemap-'), `Unexpected section sitemap: ${smUrl}`);
+    const file = new URL(smUrl).pathname.slice(1);
+    const xml = await fs.readFile(path.join(outDir, file), 'utf8');
+    assert.equal(/<changefreq>|<priority>/i.test(xml), false, `${file}: must omit changefreq and priority`);
+    rawLocs.push(...Array.from(xml.matchAll(/<loc>([^<]+)<\/loc>/g)).map((m) => m[1]));
+  }
   assert.ok(rawLocs.every((u) => u.startsWith('https://trendingrightnow.online/')), 'All sitemap URLs must use https://trendingrightnow.online/');
   const locs = new Set(rawLocs.map((u) => new URL(u).pathname));
+
+  for (const htmlFile of await walkHtml(outDir)) {
+    const rel = '/' + path.relative(outDir, htmlFile).replace(/\\/g, '/').replace(/index\.html$/, '');
+    if (rel === '/_not-found.html' || rel === '/404.html' || rel === '/404/' || rel === '/_not-found/') continue;
+    const html = await fs.readFile(htmlFile, 'utf8');
+    const robots = html.match(/<meta\s+name="robots"\s+content="([^"]*)"/i)?.[1] || '';
+    if (/noindex/i.test(robots)) {
+      assert.equal(locs.has(rel), false, `Noindex page ${rel} must not appear in section sitemaps`);
+    }
+  }
 
   assert.ok(locs.size >= 150, `Expected >= 150 sitemap URLs, got ${locs.size}`);
   assert.equal(locs.has('/colleges/christ-college-cuttack/'), false, 'Draft/needs_review college must not be in sitemap');
@@ -95,10 +122,14 @@ test('sitemap.xml excludes draft/404 pages and covers all 68 researched keyword 
 
   const keywordData = JSON.parse(await fs.readFile(path.resolve('data/seo/keywords.json'), 'utf8'));
   for (const kw of keywordData.keywords) {
-    assert.ok(locs.has(kw.mappedUrl), `Keyword "${kw.keyword}" mappedUrl "${kw.mappedUrl}" missing from sitemap.xml`);
     const filePath = path.join(outDir, kw.mappedUrl.slice(1), 'index.html');
     const stat = await fs.stat(filePath);
     assert.equal(stat.isFile(), true, `Missing built HTML for keyword "${kw.keyword}" -> ${kw.mappedUrl}`);
+    const html = await fs.readFile(filePath, 'utf8');
+    const robots = html.match(/<meta\s+name="robots"\s+content="([^"]*)"/i)?.[1] || '';
+    if (!/noindex/i.test(robots)) {
+      assert.ok(locs.has(kw.mappedUrl), `Keyword "${kw.keyword}" mappedUrl "${kw.mappedUrl}" missing from sitemap.xml`);
+    }
   }
 
   const pillars = JSON.parse(await fs.readFile(path.resolve('data/seo/pillars.json'), 'utf8'));
@@ -178,4 +209,17 @@ test('sitemap.xml excludes draft/404 pages and covers all 68 researched keyword 
     assert.ok(breadcrumb && breadcrumb.itemListElement.length >= 3, `${spokePath}: expected >=3 silo breadcrumb items`);
     assert.ok(article && typeof article.keywords === 'string' && article.keywords.length > 10, `${spokePath}: expected Article keywords`);
   }
+});
+
+test('built HTML passes pre-deploy SEO audit with zero critical or high issues', async () => {
+  const { bad } = auditDir(path.resolve('out'));
+  const severe = bad.filter((r) => r.issues.some((i) => i.sev === 'critical' || i.sev === 'high'));
+  assert.equal(
+    severe.length,
+    0,
+    `Severe SEO issues found:\n${severe
+      .slice(0, 10)
+      .map((r) => `${r.file}: ${r.issues.map((i) => `[${i.sev}] ${i.msg}`).join('; ')}`)
+      .join('\n')}`,
+  );
 });

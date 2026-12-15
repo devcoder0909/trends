@@ -179,9 +179,9 @@ export function RankingDirectoryClient({
         const feeLabel =
           entry?.feeLabel ||
           (activeTab.slugKey === 'all' ? college.feeSummary : null) ||
-          'Check Official Portal';
+          '—';
         const avgPkgInr = entry?.avgPkgInr ?? college.primaryAvgInr;
-        const avgPkgLabel = entry?.avgPkgLabel || 'Verify Report';
+        const avgPkgLabel = entry?.avgPkgLabel || '—';
         const highPkgInr = entry?.highPkgInr ?? college.primaryHighInr;
         const highPkgLabel = entry?.highPkgLabel || '—';
         const exams = entry?.exams || college.exams;
@@ -315,7 +315,7 @@ export function RankingDirectoryClient({
       total: base.length,
       govtCount,
       pvtCount,
-      feeRange: minFee !== null && maxFee !== null ? `${formatInrShort(minFee)} – ${formatInrShort(maxFee)}` : 'Check Official Portals',
+      feeRange: minFee !== null && maxFee !== null ? `${formatInrShort(minFee)} – ${formatInrShort(maxFee)}` : 'Institutional portals',
       pkgRange:
         minAvg !== null && maxAvg !== null
           ? `${formatInrShort(minAvg)}–${formatInrShort(maxAvg)} avg${maxHigh ? ` · Up to ${formatInrShort(maxHigh)}` : ''}`
@@ -1076,7 +1076,7 @@ export function RankingDirectoryClient({
                           {item.exams.slice(0, 2).join(', ') || 'Merit'}
                         </div>
                         <div className="truncate text-[11px] text-[#64748b]">
-                          {item.cutoffNote || c.seatSummary || 'State / Central'}
+                          {item.cutoffNote || (activeTab.slugKey === 'all' ? c.seatSummary : null) || 'Counseling / Merit'}
                         </div>
                       </div>
                     </div>

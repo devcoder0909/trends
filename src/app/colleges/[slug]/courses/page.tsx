@@ -82,14 +82,14 @@ function buildMatchedCourseRows(
         ? mc.duration
         : cr.durationYears
           ? `${cr.durationYears} yrs`
-          : 'Verify on official portal';
+          : '—';
     const totalFee = mc
-      ? mc.totalFeesInr ?? 'Verify on official portal'
+      ? mc.totalFeesInr ?? '—'
       : cr.totalFeeInr.value && cr.totalFeeInr.value > 0
         ? `₹${cr.totalFeeInr.value.toLocaleString('en-IN')}`
         : cr.annualFeeInr.value && cr.annualFeeInr.value > 0
           ? `₹${cr.annualFeeInr.value.toLocaleString('en-IN')}/yr`
-          : 'Verify on official portal';
+          : '—';
 
     return {
       key: `${cr.courseSlug}-${ci}`,
@@ -97,7 +97,7 @@ function buildMatchedCourseRows(
       subtitle,
       stream: cr.stream,
       duration,
-      intake: cr.intake.value !== null ? `${cr.intake.value} seats` : 'Not yet verified',
+      intake: cr.intake.value !== null ? `${cr.intake.value} seats` : '—',
       totalFee,
       exams: cr.admissionExams.join(', ') || fallbackExams.join(', ') || 'Merit',
       eligibility: cr.eligibility.value ?? 'Verify on official website',
@@ -111,9 +111,9 @@ function buildMatchedCourseRows(
       title: mc.course,
       subtitle: null,
       stream: 'Verified Offering',
-      duration: mc.duration || 'Verify on official portal',
-      intake: 'Verify on official portal',
-      totalFee: mc.totalFeesInr ?? 'Verify on official portal',
+      duration: mc.duration && mc.duration !== 'Verify on official portal' ? mc.duration : '—',
+      intake: '—',
+      totalFee: mc.totalFeesInr ?? '—',
       exams: fallbackExams.join(', ') || 'Official counseling',
       eligibility: admissionChannel
         ? `Admission via ${admissionChannel}; confirm qualifying criteria on official portal.`
@@ -134,9 +134,9 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const college = await getCollegeBySlug(slug);
+  const [college, master] = await Promise.all([getCollegeBySlug(slug), getMasterCollegeBySlug(slug)]);
   if (!college) return {};
-  return getCollegeSubPageMetadata(college, 'courses');
+  return getCollegeSubPageMetadata(college, 'courses', master);
 }
 
 export default async function CollegeCoursesPage({

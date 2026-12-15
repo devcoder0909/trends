@@ -98,6 +98,8 @@ const MEGA_MENU: MegaMenuCategory[] = [
           { label: 'Top B.Tech Colleges in Odisha', href: '/btech-colleges-odisha/' },
           { label: 'Top B.Tech Colleges in Bhubaneswar', href: '/btech-colleges-bhubaneswar/' },
           { label: 'Top M.Tech Colleges in Odisha', href: '/top-mtech-colleges-in-odisha/' },
+          { label: 'Top Diploma Colleges in Odisha', href: '/top-diploma-colleges-in-odisha/' },
+          { label: 'Top Diploma Colleges in Bhubaneswar', href: '/top-diploma-colleges-in-bhubaneswar/' },
           { label: 'Polytechnic Colleges in Odisha', href: '/polytechnic-colleges-in-odisha/' },
           { label: 'Low-Fee B.Tech Colleges in Odisha', href: '/btech-colleges-odisha-low-fees/' },
         ],

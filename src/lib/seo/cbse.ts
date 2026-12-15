@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { applySeoTokens, buildTitleCandidates } from './pillars';
+import { smartTitle } from './seo-core';
 import { getSeoYear } from './year';
 
 const CBSE_DATA_PATH = path.resolve(process.cwd(), 'data/seo/cbse.json');
@@ -103,7 +104,8 @@ function makeSubjectShortTitle(s: CbseSubjectPage, session: string): string[] {
 
 function makeSubjectDescription(s: CbseSubjectPage, session: string): string {
   const codes = s.subjectCodes.join(', ');
-  return `CBSE ${s.classLevel} ${s.primaryKeyword.replace(/^cbse class (10|12)\s*/i, '').toUpperCase()} (${session}) official syllabus, subject code ${codes}, marking scheme, sample paper PDFs & preparation guide.`;
+  const subjectName = smartTitle(s.primaryKeyword.replace(/^cbse class (10|12)\s*/i, ''));
+  return `CBSE ${s.classLevel} ${subjectName} (${session}) official syllabus, subject code ${codes}, marking scheme, sample paper PDFs & preparation guide.`;
 }
 
 function toHumanLabel(slug: string): string {

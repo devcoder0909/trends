@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { generateSectionSitemaps } from './generate-sitemaps.mjs';
 
 async function walkHtml(dir) {
   const entries = await fs.readdir(dir, { withFileTypes: true });
@@ -112,8 +113,7 @@ async function main() {
     }
   }
 
-  const sitemapXml = await fs.readFile(path.join(outDir, 'sitemap.xml'), 'utf8');
-  const sitemapLocs = Array.from(sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)).map((m) => m[1]);
+  const { totalUrls, sections } = await generateSectionSitemaps(outDir, htmlFiles);
 
   const robotsTxt = await fs.readFile(path.join(outDir, 'robots.txt'), 'utf8');
   if (!robotsTxt.includes('Sitemap:')) {
@@ -129,7 +129,8 @@ async function main() {
         checkedAt: new Date().toISOString(),
         htmlPageCount: htmlFiles.length,
         indexableHtmlCount: indexableRoutes.length,
-        sitemapUrlCount: sitemapLocs.length,
+        sitemapUrlCount: totalUrls,
+        sitemapSections: sections,
         errors,
         warnings,
       },
@@ -140,7 +141,7 @@ async function main() {
   );
 
   console.log(
-    `Post-build check (Next.js out/): ${htmlFiles.length} HTML files (${indexableRoutes.length} indexable), ${sitemapLocs.length} sitemap URLs.`,
+    `Post-build check (Next.js out/): ${htmlFiles.length} HTML files (${indexableRoutes.length} indexable), ${totalUrls} sitemap URLs across ${Object.keys(sections).length} section sitemaps.`,
   );
   if (warnings.length > 0) {
     console.warn(`Post-build warnings (${warnings.length}):`);

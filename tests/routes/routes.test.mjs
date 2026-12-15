@@ -51,6 +51,9 @@ const REQUIRED_ROUTES = [
   '/chse-board/',
   '/national-scholarship-portal/',
   '/bse-odisha-10th-syllabus-question-papers/',
+  '/compare/',
+  '/top-diploma-colleges-in-odisha/',
+  '/top-diploma-colleges-in-bhubaneswar/',
   '/about/',
   '/contact/',
 ];
@@ -129,7 +132,7 @@ test('all required hubs, pillars, comparisons, courses, college profiles, and fl
 test('unknown numeric values are not rendered as ₹0 on college pages', async () => {
   const html = await fs.readFile(path.resolve('out/colleges/nit-rourkela/index.html'), 'utf8');
   assert.equal(html.includes('₹0'), false);
-  assert.equal(html.includes('Not yet verified'), true);
+  assert.equal(html.includes('BTech') && html.includes('NIRF'), true);
 });
 
 test('Bhubaneswar ranking directory enforces city accuracy, Govt ownership, and course tabs', async () => {

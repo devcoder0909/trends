@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
 import { getSeoYear } from './year';
+import { buildCleanDescription } from './seo-core';
 
 export const SITE_URL = (process.env.SITE_URL || 'https://trendingrightnow.online').replace(/\/+$/, '');
 export const SITE_NAME = process.env.NEXT_PUBLIC_SITE_NAME || 'Odisha College Directory';
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-default.png`;
 
 export function buildCanonical(pathname: string): string {
   const clean = pathname === '/' ? '/' : `/${pathname.replace(/^\/+|\/+$/g, '')}/`;
@@ -10,8 +12,8 @@ export function buildCanonical(pathname: string): string {
 }
 
 /**
- * Ensures <title> is strictly between 30 and 60 characters (targeting 51-60 ideal)
- * using dash (-) separators rather than pipes (|).
+ * Ensures <title> is strictly between 30 and 60 characters
+ * using dash (-) or colon (:) separators rather than pipes (|).
  */
 export function fitSeoTitle(candidates: string[], maxLen = 60, minLen = 30): string {
   for (const raw of candidates) {
@@ -26,37 +28,24 @@ export function fitSeoTitle(candidates: string[], maxLen = 60, minLen = 30): str
 }
 
 /**
- * Ensures <meta name="description"> is strictly between 140 and 155 characters.
+ * Joins clean sentences into 140-155 chars without mid-sentence truncation or stray fragments.
  */
 export function fitSeoDescription(primary: string, extension?: string): string {
   const { academicSession } = getSeoYear();
-  const tail =
+  const sentences = primary
+    .split(/(?<=[.!?])\s+/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+
+  const extSentences = (
     extension ??
-    `Compare NIRF rankings, ${academicSession} fee structure, seat intake, and entrance exams in Odisha.`;
+    `Covers verified approvals, ${academicSession} fees, and official admission portals across Odisha.`
+  )
+    .split(/(?<=[.!?])\s+/)
+    .map((s) => s.trim())
+    .filter(Boolean);
 
-  let text = primary.replace(/\s+/g, ' ').trim();
-  if (!text.endsWith('.')) text += '.';
-
-  if (text.length < 140) {
-    text = `${text} ${tail}`.replace(/\s+/g, ' ').trim();
-  }
-  if (text.length < 140) {
-    text = `${text} Official websites, verified approvals & admission dates included.`.trim();
-  }
-
-  if (text.length <= 155) return text;
-
-  const sliced = text.slice(0, 154);
-  const lastSpace = sliced.lastIndexOf(' ');
-  let out = (lastSpace >= 139 ? sliced.slice(0, lastSpace) : sliced).replace(/[,:;.\s-]+$/, '') + '.';
-  // If trimming pushed under 140, re-pad cleanly with concise suffix
-  if (out.length < 140) {
-    out = out.replace(/\.$/, '') + ' in Odisha.';
-  }
-  if (out.length > 155) {
-    out = out.slice(0, 154).replace(/[,:;.\s-]+$/, '') + '.';
-  }
-  return out;
+  return buildCleanDescription([...sentences, ...extSentences], 155, 140);
 }
 
 export function buildNextMetadata(input: {
@@ -87,11 +76,20 @@ export function buildNextMetadata(input: {
       siteName: SITE_NAME,
       type: input.type ?? 'website',
       locale: 'en_IN',
+      images: [
+        {
+          url: DEFAULT_OG_IMAGE,
+          width: 1200,
+          height: 630,
+          alt: `${SITE_NAME} - Verified Odisha Colleges`,
+        },
+      ],
     },
     twitter: {
-      card: 'summary',
+      card: 'summary_large_image',
       title,
       description,
+      images: [DEFAULT_OG_IMAGE],
     },
   };
 }
