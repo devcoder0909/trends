@@ -4,7 +4,7 @@
  * anti-bot/CAPTCHA respect, and strict source attribution.
  */
 
-const USER_AGENT = 'IndiaCollegeDirectoryBot/1.0 (+https://odisha.collegesdirectory.in; research-verification)';
+const USER_AGENT = 'IndiaCollegeDirectoryBot/1.0 (+https://trendingrightnow.online; research-verification)';
 
 const hostLastRequest = new Map();
 const robotsCache = new Map();

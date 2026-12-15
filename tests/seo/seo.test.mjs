@@ -56,7 +56,11 @@ test('built Next.js HTML pages satisfy 30-60 title, 140-155 desc, canonical, H1,
     descriptions.add(desc);
 
     assert.equal(h1Count, 1, `${rel}: expected exactly 1 <h1>`);
-    assert.ok(canonical && canonical.startsWith('https://'), `${rel}: valid canonical URL required`);
+    assert.ok(
+      canonical && canonical.startsWith('https://trendingrightnow.online/'),
+      `${rel}: valid canonical URL for trendingrightnow.online required (got "${canonical}")`,
+    );
+    assert.equal(html.includes('odisha.collegesdirectory.in'), false, `${rel}: stale domain leaked into HTML`);
     assert.match(robots || '', /index,\s*follow/i, `${rel} must be indexable`);
 
     const mainText = html.match(/<main[^>]*>([\s\S]*?)<\/main>/i)?.[1]?.replace(/<[^>]+>/g, ' ').trim();
@@ -75,8 +79,15 @@ test('built Next.js HTML pages satisfy 30-60 title, 140-155 desc, canonical, H1,
 
 test('sitemap.xml excludes draft/404 pages and covers all 68 researched keyword URLs', async () => {
   const outDir = path.resolve('out');
+  const robotsTxt = await fs.readFile(path.join(outDir, 'robots.txt'), 'utf8');
+  assert.ok(
+    robotsTxt.includes('Sitemap: https://trendingrightnow.online/sitemap.xml'),
+    'robots.txt must reference https://trendingrightnow.online/sitemap.xml',
+  );
   const sitemapXml = await fs.readFile(path.join(outDir, 'sitemap.xml'), 'utf8');
-  const locs = new Set(Array.from(sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)).map((m) => new URL(m[1]).pathname));
+  const rawLocs = Array.from(sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)).map((m) => m[1]);
+  assert.ok(rawLocs.every((u) => u.startsWith('https://trendingrightnow.online/')), 'All sitemap URLs must use https://trendingrightnow.online/');
+  const locs = new Set(rawLocs.map((u) => new URL(u).pathname));
 
   assert.ok(locs.size >= 150, `Expected >= 150 sitemap URLs, got ${locs.size}`);
   assert.equal(locs.has('/colleges/christ-college-cuttack/'), false, 'Draft/needs_review college must not be in sitemap');

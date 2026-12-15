@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { getSeoYear } from './year';
 
-export const SITE_URL = (process.env.SITE_URL || 'https://odisha.collegesdirectory.in').replace(/\/+$/, '');
+export const SITE_URL = (process.env.SITE_URL || 'https://trendingrightnow.online').replace(/\/+$/, '');
 export const SITE_NAME = process.env.NEXT_PUBLIC_SITE_NAME || 'Odisha College Directory';
 
 export function buildCanonical(pathname: string): string {
