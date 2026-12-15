@@ -38,6 +38,11 @@
 - [XIMB vs IIM Sambalpur](https://trendingrightnow.online/compare/ximb-vs-iim-sambalpur/)
 - [KIMS vs IMS & SUM Hospital](https://trendingrightnow.online/compare/kims-vs-ims-sum-hospital/)
 
+## Interactive Predictors & Global Calculators
+- [JEE Main Marks vs Percentile & Rank Predictor](https://trendingrightnow.online/tools/jee-main-marks-vs-percentile-rank-predictor/): Convert JEE Main marks (0–300) into NTA percentile, CRL rank band, and NIT/IIIT eligibility.
+- [NEET-UG Score vs Rank & College Predictor](https://trendingrightnow.online/tools/neet-ug-score-vs-rank-college-predictor/): Estimate NEET-UG AIR from marks out of 720 for 15% AIQ, AIIMS, and 85% State Quota MBBS.
+- [CGPA to Percentage, US 4.0 GPA & German Grade Converter](https://trendingrightnow.online/tools/cgpa-to-percentage-gpa-converter/): Convert 10-point CGPA across CBSE, BPUT/AICTE, US 4.0 GPA, and German Bavarian scales.
+
 ## Verification Policy & Discovery
 - [Editorial Policy & Data Sources](https://trendingrightnow.online/editorial-policy-and-data-sources/)
 - [XML Sitemap Index](https://trendingrightnow.online/sitemap.xml)

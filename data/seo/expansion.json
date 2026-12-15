@@ -375,6 +375,42 @@
         "TFW Eligibility",
         "e-Medhabruti / OSSP Category"
       ]
+    },
+    {
+      "id": "tool-jee-marks-percentile",
+      "slug": "jee-main-marks-vs-percentile-rank-predictor",
+      "fullSlug": "/tools/jee-main-marks-vs-percentile-rank-predictor/",
+      "primaryKeyword": "jee main marks vs percentile",
+      "titleTemplate": "JEE Main Marks vs Percentile & Rank Predictor {YEAR}",
+      "metaDescriptionTemplate": "Convert expected JEE Main marks out of 300 into NTA percentile, AIR rank band, and NIT, IIIT & state govt engineering eligibility for {YEAR}.",
+      "toolInputs": [
+        "Expected JEE Main Marks (0–300)",
+        "Reservation Category (GEN / EWS / OBC-NCL / SC / ST)"
+      ]
+    },
+    {
+      "id": "tool-neet-score-rank",
+      "slug": "neet-ug-score-vs-rank-college-predictor",
+      "fullSlug": "/tools/neet-ug-score-vs-rank-college-predictor/",
+      "primaryKeyword": "neet score vs rank",
+      "titleTemplate": "NEET UG Score vs Rank & College Predictor {YEAR}",
+      "metaDescriptionTemplate": "Estimate your NEET-UG All India Rank (AIR) from marks out of 720 and check AIIMS, 15% AIQ, and 85% State Quota MBBS seat outlook for {YEAR}.",
+      "toolInputs": [
+        "NEET-UG Score (0–720)",
+        "Counselling Quota (85% State / 15% AIQ)"
+      ]
+    },
+    {
+      "id": "tool-cgpa-gpa-converter",
+      "slug": "cgpa-to-percentage-gpa-converter",
+      "fullSlug": "/tools/cgpa-to-percentage-gpa-converter/",
+      "primaryKeyword": "cgpa to percentage calculator",
+      "titleTemplate": "CGPA to Percentage, US 4.0 GPA & German Grade Converter",
+      "metaDescriptionTemplate": "Convert 10-point CGPA to percentage (CBSE, BPUT/AICTE, VTU), US 4.0 GPA, and German Bavarian grade instantly for Indian and global applications.",
+      "toolInputs": [
+        "10-Point CGPA",
+        "University / Board Formula"
+      ]
     }
   ],
   "trustPages": [

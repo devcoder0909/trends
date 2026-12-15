@@ -19,6 +19,7 @@ import {
 import { JsonLd } from '@/components/JsonLd';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { OdishaToolsClient } from '@/components/OdishaToolsClient';
+import { NationalToolsClient } from '@/components/NationalToolsClient';
 
 export const dynamicParams = false;
 
@@ -32,6 +33,120 @@ interface ToolMetaConfig {
 }
 
 const TOOL_CONFIG: Record<string, ToolMetaConfig> = {
+  'tool-jee-marks-percentile': {
+    shortLabel: 'JEE Main Marks vs Percentile Predictor',
+    badge: 'National JEE Main Tool',
+    officialPortalUrl: 'https://jeemain.nta.nic.in',
+    officialPortalLabel: 'jeemain.nta.nic.in (NTA JEE Main)',
+    relatedLinks: [
+      {
+        href: '/exams/jee-main-odisha/',
+        title: 'JEE Main Odisha Exam Hub',
+        subtitle: 'NIT Rourkela, IIIT, OUTR & VSSUT cutoffs',
+      },
+      {
+        href: '/odisha-btech-cutoff-jee-main/',
+        title: 'BTech JEE Main Cutoffs',
+        subtitle: 'Round-wise JoSAA & OJEE rank trends',
+      },
+      {
+        href: '/tools/ojee-rank-college-predictor/',
+        title: 'OJEE Rank & College Predictor',
+        subtitle: 'Shortlist Odisha BTech & MCA colleges',
+      },
+      {
+        href: '/btech-colleges-odisha/',
+        title: 'Top B.Tech Colleges in Odisha',
+        subtitle: 'Compare NIRF ranks, fees & ROI',
+      },
+    ],
+    faqs: (year) => [
+      {
+        question: `How accurate is a JEE Main ${year} marks vs percentile predictor?`,
+        answer: `Marks vs percentile varies slightly per shift difficulty under NTA normalization. This tool uses historical NTA JEE Main normalization bands across ~14 lakh candidates to estimate your expected percentile and CRL rank range.`,
+      },
+      {
+        question: `What JEE Main percentile is safe for NITs and state engineering colleges in ${year}?`,
+        answer: `97+ percentile typically opens strong NIT Home State and IIIT branches, while 88–95 percentile covers state government engineering colleges (OUTR, VSSUT, IGIT) and GFTIs via JoSAA, CSAB, and OJEE counselling.`,
+      },
+    ],
+  },
+  'tool-neet-score-rank': {
+    shortLabel: 'NEET-UG Score vs Rank Predictor',
+    badge: 'National NEET-UG Tool',
+    officialPortalUrl: 'https://neet.nta.nic.in',
+    officialPortalLabel: 'neet.nta.nic.in (NTA NEET-UG)',
+    relatedLinks: [
+      {
+        href: '/odisha-mbbs-seat-matrix/',
+        title: 'Odisha MBBS Seat Matrix',
+        subtitle: 'AIIMS, Govt GMCs & Deemed MBBS seats',
+      },
+      {
+        href: '/odisha-neet-ug-counselling/',
+        title: 'NEET-UG Counselling Guide',
+        subtitle: 'MCC 15% AIQ & 85% State Quota rules',
+      },
+      {
+        href: '/medical-colleges-odisha/',
+        title: 'Medical Colleges Directory',
+        subtitle: 'AIIMS, SCB, MKCG, IMS & SUM, KIMS',
+      },
+      {
+        href: '/tools/odisha-neet-85-quota-cutoff-checker/',
+        title: 'NEET 85% Quota Checker',
+        subtitle: 'Check category-wise state MBBS cutoffs',
+      },
+    ],
+    faqs: (year) => [
+      {
+        question: `How is NEET-UG ${year} All India Rank (AIR) calculated from marks out of 720?`,
+        answer: `NTA ranks all qualifying candidates based on raw score out of 720 (+4 for correct, -1 for incorrect), applying Biology, Chemistry, Physics, and accuracy tie-breakers. Use this predictor to estimate your AIR band before MCC and state counselling.`,
+      },
+      {
+        question: `What score is generally needed for Government MBBS seats in ${year}?`,
+        answer: `15% All India Quota (MCC) and AIIMS campuses generally require top AIRs (640–685+ depending on paper difficulty), while 85% State Quota cutoffs vary by state domicile and reservation category.`,
+      },
+    ],
+  },
+  'tool-cgpa-gpa-converter': {
+    shortLabel: 'CGPA to Percentage & GPA Converter',
+    badge: 'India & Global Converter',
+    officialPortalUrl: 'https://www.ugc.gov.in',
+    officialPortalLabel: 'ugc.gov.in (UGC Grading Norms)',
+    relatedLinks: [
+      {
+        href: '/boards/',
+        title: 'CBSE & CHSE Board Hub',
+        subtitle: 'Class 10 & 12 calculators and SQPs',
+      },
+      {
+        href: '/cbse-board/',
+        title: 'CBSE Board Hub',
+        subtitle: 'Best-of-5 calculator & sample papers',
+      },
+      {
+        href: '/btech-colleges-odisha/',
+        title: 'B.Tech Colleges Directory',
+        subtitle: 'BPUT & autonomous university programs',
+      },
+      {
+        href: '/mba-colleges-odisha/',
+        title: 'MBA & PGDM Colleges',
+        subtitle: 'Compare CAT, XAT & placement packages',
+      },
+    ],
+    faqs: () => [
+      {
+        question: 'How do CBSE and BPUT/AICTE convert 10-point CGPA to percentage?',
+        answer: 'CBSE uses CGPA × 9.5, whereas BPUT and many AICTE-affiliated universities apply (CGPA − 0.5) × 10. Always check your university transcript back-side conversion rule before submitting job or PG applications.',
+      },
+      {
+        question: 'How is Indian 10-point CGPA converted to German grades and US 4.0 GPA?',
+        answer: 'German universities commonly apply the Modified Bavarian Formula: 1 + 3 × ((Max − Score) / (Max − MinPass)) on a 1.0 (best) to 5.0 scale, while US admissions evaluate percentage/CGPA on a 4.0 scale or via WES.',
+      },
+    ],
+  },
   'tool-ojee-predictor': {
     shortLabel: 'OJEE Rank & College Predictor',
     badge: 'OJEE / JEE Main Tool',
@@ -339,7 +454,11 @@ export default async function InteractiveToolPage({
         )}
       </section>
 
-      <OdishaToolsClient toolId={tool.id} colleges={compactColleges} />
+      {['tool-jee-marks-percentile', 'tool-neet-score-rank', 'tool-cgpa-gpa-converter'].includes(tool.id) ? (
+        <NationalToolsClient toolId={tool.id} />
+      ) : (
+        <OdishaToolsClient toolId={tool.id} colleges={compactColleges} />
+      )}
 
       <section aria-label="Related Odisha Admission Pillars and Exam Hubs" className="space-y-3">
         <h2 className="text-lg font-semibold tracking-[-0.2px] text-[#0f172a]">

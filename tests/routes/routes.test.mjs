@@ -413,4 +413,13 @@ test('AEO/GEO Quick Facts tables, comparison verdict summaries, llms.txt, and AI
   assert.equal(diplomaBbsr.includes('Quick Facts at a Glance'), true);
   const redirects = await fs.readFile(path.resolve('out/_redirects'), 'utf8');
   assert.equal(redirects.includes('/best-diploma-colleges-in-bhubaneswar /top-diploma-colleges-in-bhubaneswar/ 301'), true);
+
+  for (const toolRoute of [
+    '/tools/jee-main-marks-vs-percentile-rank-predictor/',
+    '/tools/neet-ug-score-vs-rank-college-predictor/',
+    '/tools/cgpa-to-percentage-gpa-converter/',
+  ]) {
+    const toolHtml = await fs.readFile(path.join('out', toolRoute.slice(1), 'index.html'), 'utf8');
+    assert.equal(toolHtml.includes('<h1'), true, `Missing H1 on ${toolRoute}`);
+  }
 });

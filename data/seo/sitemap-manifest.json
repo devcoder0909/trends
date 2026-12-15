@@ -808,35 +808,35 @@
     "lastmod": "2026-12-15"
   },
   "/exams/clat-odisha/": {
-    "hash": "3e61d30faff30d75c0adfab538340aaffa5f2ff0",
+    "hash": "af7b6760217953a0b0c8c176e9085591bea9ae0f",
     "lastmod": "2026-12-15"
   },
   "/exams/jee-main-odisha/": {
-    "hash": "d8924e8f520e16ca8cb1b1e9179869b10062af55",
+    "hash": "75c6d436593d104789c56a0652b2a8d6828d26e7",
     "lastmod": "2026-12-15"
   },
   "/exams/kiitee/": {
-    "hash": "340d2e6297593c84f51fc157c762df1b14405b7c",
+    "hash": "0ee922ca36c6fce93cd39a071539369f8d8bd61a",
     "lastmod": "2026-12-15"
   },
   "/exams/neet-ug-odisha/": {
-    "hash": "983bbf46bcb55c91bd07394946b49642a7f6643c",
+    "hash": "093b0f7bd4f47d4ac5daf5f287c3cc2e674c0ead",
     "lastmod": "2026-12-15"
   },
   "/exams/ojee/": {
-    "hash": "4e5fbfb952b749f10549447491b226a862cd5a1c",
+    "hash": "31ba408b13b425088a5fdee9f968808c58b68330",
     "lastmod": "2026-12-15"
   },
   "/exams/ouat-entrance/": {
-    "hash": "8a6217d0f086ecf437700552b5f0944bb9db6921",
+    "hash": "7c0225cd186b76430b21f3d20948cb9f056b6687",
     "lastmod": "2026-12-15"
   },
   "/exams/saat/": {
-    "hash": "e536b4882b66d73ea104d6c43e12458234cb6e6f",
+    "hash": "58897eb0212de8b98d8e56f96bc25d05dc210858",
     "lastmod": "2026-12-15"
   },
   "/exams/xgmt-cat-xat-odisha/": {
-    "hash": "d9cd22b788102d273e782b6bebd886c4fa200057",
+    "hash": "8f023b7301b2e5961a67fa38f62dba082b8acf71",
     "lastmod": "2026-12-15"
   },
   "/government-colleges-odisha/": {
@@ -860,7 +860,7 @@
     "lastmod": "2026-12-15"
   },
   "/": {
-    "hash": "67c98a73d4191b2de9acbd59ff28f6b1e9b1954f",
+    "hash": "8ec38b7b5081643060f383e26eb7b870522064a5",
     "lastmod": "2026-12-15"
   },
   "/law-colleges-in-odisha/": {
@@ -1099,20 +1099,32 @@
     "hash": "53929467fcc91c5df39d00e518c0c367af646364",
     "lastmod": "2026-12-15"
   },
+  "/tools/cgpa-to-percentage-gpa-converter/": {
+    "hash": "3b79ff40357420a515d21d2dd6c78951d748cb0f",
+    "lastmod": "2026-12-15"
+  },
+  "/tools/jee-main-marks-vs-percentile-rank-predictor/": {
+    "hash": "5896548c1a9be01aaa0b887dd2e0602dd8a55bf1",
+    "lastmod": "2026-12-15"
+  },
+  "/tools/neet-ug-score-vs-rank-college-predictor/": {
+    "hash": "6c9383195d3b87502bb050e9f05021fc69e7139b",
+    "lastmod": "2026-12-15"
+  },
   "/tools/odisha-college-fee-scholarship-roi-calculator/": {
-    "hash": "d4a4cb3eaeac545e089c0b7410d6e2369bfb8f5c",
+    "hash": "2ed0893c102e60507ffc3ee3efb95c7fa0c71a91",
     "lastmod": "2026-12-15"
   },
   "/tools/odisha-neet-85-quota-cutoff-checker/": {
-    "hash": "339a89e5a64f620b5c3255ef6a875deec779d75b",
+    "hash": "4532838ddb662334e43f9997cf1d164dcbe0fc80",
     "lastmod": "2026-12-15"
   },
   "/tools/ojee-rank-college-predictor/": {
-    "hash": "fc831f19a958f56cb7d7f6ce800a4d145545a318",
+    "hash": "54d8ded8028d1ce273d9a82a65576e3d375210a3",
     "lastmod": "2026-12-15"
   },
   "/tools/sams-odisha-plus-3-cutoff-checker/": {
-    "hash": "3f347a5fe15361d2924c7f277e254b1577dcd6dc",
+    "hash": "3acb8bbec0d41d33b48c1f3ebc9e3a0142269a5b",
     "lastmod": "2026-12-15"
   },
   "/top-10-colleges-in-odisha/": {
