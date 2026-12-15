@@ -74,6 +74,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               <Link href="/odisha-college-scholarships/" className="font-semibold text-emerald-700 hover:text-emerald-900">
                 OSSP Scholarships
               </Link>
+              <Link href="/national-scholarship-portal/" className="font-semibold text-blue-700 hover:text-blue-900">
+                NSP Portal
+              </Link>
             </nav>
           </div>
         </header>
@@ -119,6 +122,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               <Link href="/cbse-board/" className="hover:text-blue-700">CBSE 10th &amp; 12th Hub</Link>
               <Link href="/chse-odisha-board/" className="hover:text-blue-700">CHSE +2 &amp; BSE 10th</Link>
               <Link href="/odisha-college-scholarships/" className="hover:text-blue-700">OSSP Scholarship Portal</Link>
+              <Link href="/national-scholarship-portal/" className="hover:text-blue-700">National Scholarship Portal (NSP)</Link>
               <Link href="/chse-odisha-plus-2/" className="hover:text-blue-700">CHSE Odisha +2</Link>
               <Link href="/bse-odisha-10th/" className="hover:text-blue-700">BSE Odisha 10th</Link>
               <Link href="/cbse-class-10/" className="hover:text-blue-700">CBSE Class 10</Link>

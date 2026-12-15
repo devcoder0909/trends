@@ -317,6 +317,45 @@ export default async function HomePage() {
         </div>
       </section>
 
+      <section aria-label="National and State Scholarship Portals">
+        <h2 className="mb-3 text-xl font-bold text-slate-900">
+          Scholarship Portals: OSSP Odisha &amp; National Scholarship Portal ({currentYear})
+        </h2>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <Link
+            href="/odisha-college-scholarships/"
+            className="flex flex-col justify-between rounded-xl border border-emerald-200 bg-emerald-50/40 p-4 shadow-xs transition hover:border-emerald-400"
+          >
+            <div>
+              <div className="text-xs font-semibold uppercase text-emerald-800">Odisha State Portal (scholarship.odisha.gov.in)</div>
+              <div className="mt-1 text-base font-bold text-slate-900">
+                OSSP Odisha Scholarship Portal: e-Medhabruti, Post-Matric &amp; Status
+              </div>
+              <p className="mt-1 text-xs text-slate-600">
+                Interactive eligibility finder for e-Medhabruti, Gopabandhu GSSY, Nirman Shramik, Green Passage &amp; Krishi Vidya Nidhi.
+              </p>
+            </div>
+            <div className="mt-2.5 text-xs font-semibold text-emerald-800">Open OSSP Portal Guide &rarr;</div>
+          </Link>
+
+          <Link
+            href="/national-scholarship-portal/"
+            className="flex flex-col justify-between rounded-xl border border-blue-200 bg-blue-50/40 p-4 shadow-xs transition hover:border-blue-400"
+          >
+            <div>
+              <div className="text-xs font-semibold uppercase text-blue-800">Central Government Portal (scholarships.gov.in)</div>
+              <div className="mt-1 text-base font-bold text-slate-900">
+                National Scholarship Portal (NSP): 14-Digit OTR, Login &amp; PFMS Status
+              </div>
+              <p className="mt-1 text-xs text-slate-600">
+                Complete guide for PM-USP CSSS, AICTE Pragati/Saksham/Swanath, NMMS, PM-YASASVI, UGC Ishan Uday &amp; FaceAuth.
+              </p>
+            </div>
+            <div className="mt-2.5 text-xs font-semibold text-blue-800">Open NSP Portal Guide &rarr;</div>
+          </Link>
+        </div>
+      </section>
+
       <DirectoryClient
         colleges={colleges}
         heading={`Search, Filter & Compare Odisha Colleges (${academicSession})`}

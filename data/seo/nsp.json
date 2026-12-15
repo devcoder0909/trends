@@ -1,0 +1,170 @@
+{
+  "generatedAt": "2026-12-15",
+  "officialPortalUrl": "https://scholarships.gov.in",
+  "portalName": "National Scholarship Portal (NSP)",
+  "ministries": [
+    "Department of Higher Education (Ministry of Education)",
+    "Department of School Education & Literacy",
+    "All India Council for Technical Education (AICTE)",
+    "University Grants Commission (UGC)",
+    "Ministry of Social Justice & Empowerment",
+    "Ministry of Tribal Affairs",
+    "Ministry of Minority Affairs"
+  ],
+  "schemes": [
+    {
+      "id": "pm-usp-csss",
+      "name": "PM-USP Central Sector Scheme (CSSS)",
+      "agency": "Dept. of Higher Education, Ministry of Education",
+      "levels": ["General UG (+3)", "Technical Degree / Diploma (AICTE)", "PG / Integrated"],
+      "profiles": ["General Merit (>=80th %ile)", "SC / ST", "OBC / EBC / DNT", "Minority"],
+      "incomeLimitRupees": 450000,
+      "incomeLimitLabel": "Up to Rs 4,50,000 / year",
+      "amount": "Rs 12,000/yr (UG first 3 yrs) · Rs 20,000/yr (PG & 4th/5th yr Prof.)",
+      "eligibility": "Above 80th percentile in Class 12 board exam; enrolled in regular full-time degree (distance & diploma excluded).",
+      "documents": ["14-Digit NSP OTR", "Class 12 Marksheet", "Income Certificate (<= Rs 4.5L)", "College Bonafide & Fee Receipt", "Aadhaar-seeded Bank Passbook"]
+    },
+    {
+      "id": "aicte-pragati",
+      "name": "AICTE Pragati Scholarship for Girl Students",
+      "agency": "AICTE (Ministry of Education)",
+      "levels": ["Technical Degree / Diploma (AICTE)"],
+      "profiles": ["Girl Student (Technical)"],
+      "incomeLimitRupees": 800000,
+      "incomeLimitLabel": "Up to Rs 8,00,000 / year",
+      "amount": "Rs 50,000 / year (lump sum for tuition, computer, books & equipment)",
+      "eligibility": "Up to 2 girl students per family admitted to 1st year (or 2nd yr Lateral Entry) of AICTE-approved Technical Degree or Diploma.",
+      "documents": ["NSP OTR", "10th / 12th / ITI Marksheet", "Income Certificate (<= Rs 8L)", "AICTE Admission Letter / Fee Receipt", "Parent Self-Declaration (max 2 girls)"]
+    },
+    {
+      "id": "aicte-saksham",
+      "name": "AICTE Saksham Scholarship (Differently-Abled)",
+      "agency": "AICTE (Ministry of Education)",
+      "levels": ["Technical Degree / Diploma (AICTE)"],
+      "profiles": ["PwD (>=40% Disability)"],
+      "incomeLimitRupees": 800000,
+      "incomeLimitLabel": "Up to Rs 8,00,000 / year",
+      "amount": "Rs 50,000 / year (academic lump sum support)",
+      "eligibility": "Specially-abled students (>=40% certified disability / UDID) in 1st year or Lateral Entry 2nd year of AICTE Technical Degree/Diploma.",
+      "documents": ["NSP OTR", "UDID / Disability Certificate (>=40%)", "Income Certificate (<= Rs 8L)", "Admission & Fee Proof", "Qualifying Marksheet"]
+    },
+    {
+      "id": "aicte-swanath",
+      "name": "AICTE Swanath Scholarship Scheme",
+      "agency": "AICTE (Ministry of Education)",
+      "levels": ["Technical Degree / Diploma (AICTE)"],
+      "profiles": ["Orphan / Martyr Armed Forces / COVID Ward"],
+      "incomeLimitRupees": 800000,
+      "incomeLimitLabel": "Up to Rs 8,00,000 / year",
+      "amount": "Rs 50,000 / year",
+      "eligibility": "Orphans, wards of parents lost to COVID-19, or wards of Armed Forces / CAPF martyrs pursuing AICTE Technical Degree or Diploma.",
+      "documents": ["NSP OTR", "Death Certificate / Shaheed / Orphan Proof", "Income Certificate (<= Rs 8L)", "Institute Bonafide Certificate", "Previous Marksheet"]
+    },
+    {
+      "id": "ugc-ishan-uday",
+      "name": "UGC Ishan Uday Special Scholarship (NER)",
+      "agency": "University Grants Commission (UGC)",
+      "levels": ["General UG (+3)", "Technical Degree / Diploma (AICTE)"],
+      "profiles": ["NER State Domicile (North East)", "General Merit (>=80th %ile)", "SC / ST", "OBC / EBC / DNT"],
+      "incomeLimitRupees": 450000,
+      "incomeLimitLabel": "Up to Rs 4,50,000 / year",
+      "amount": "Rs 5,400/mo General UG (~Rs 54K/yr) · Rs 7,800/mo Tech/Med/Prof (~Rs 78K/yr)",
+      "eligibility": "Domicile of North Eastern states (Assam, Arunachal, Manipur, Meghalaya, Mizoram, Nagaland, Tripura, Sikkim) who passed Class 12 from NER board & joined 1st yr regular UG.",
+      "documents": ["NSP OTR", "NER Domicile Certificate", "Class 12 Marksheet from NER", "Income Certificate (<= Rs 4.5L)", "UG 1st Yr Admission Receipt"]
+    },
+    {
+      "id": "nmms-school",
+      "name": "National Means-cum-Merit Scholarship (NMMS)",
+      "agency": "Dept. of School Education & Literacy",
+      "levels": ["Class 9–10", "Class 11–12 (+2)"],
+      "profiles": ["General Merit (>=80th %ile)", "SC / ST", "OBC / EBC / DNT", "Minority"],
+      "incomeLimitRupees": 350000,
+      "incomeLimitLabel": "Up to Rs 3,50,000 / year",
+      "amount": "Rs 12,000 / year (Rs 1,000 / month from Class 9 to Class 12)",
+      "eligibility": "Students studying in Govt / Govt-aided / local-body schools (excl. KV, JNV, private) who cleared the Class 8 State NMMS exam (>=55% in Class 7).",
+      "documents": ["NSP OTR", "NMMS Selection Merit Certificate", "Class 7/8/9/10 Promotion Marksheet", "Income Certificate (<= Rs 3.5L)", "Govt School Bonafide"]
+    },
+    {
+      "id": "pm-yasasvi-obc",
+      "name": "PM-YASASVI Scheme (OBC / EBC / DNT)",
+      "agency": "Ministry of Social Justice & Empowerment",
+      "levels": ["Class 9–10", "Class 11–12 (+2)", "General UG (+3)", "Technical Degree / Diploma (AICTE)"],
+      "profiles": ["OBC / EBC / DNT"],
+      "incomeLimitRupees": 250000,
+      "incomeLimitLabel": "Up to Rs 2,50,000 / year",
+      "amount": "Rs 4K (Pre-Matric) · Up to Rs 75K–Rs 1.25L (Top Class School) · Full Tuition + Living Allowance (Top Class College)",
+      "eligibility": "OBC, EBC, and DNT students in notified Top Class Schools (Class 9–12) or premier Top Class Colleges (IITs/IIMs/NITs etc.).",
+      "documents": ["NSP OTR", "OBC / EBC / DNT Certificate", "Income Certificate (<= Rs 2.5L)", "Top Class Institution Fee Structure", "Marksheet"]
+    },
+    {
+      "id": "top-class-sc-st",
+      "name": "Top Class Education for SC & ST Students",
+      "agency": "Ministry of Social Justice / Ministry of Tribal Affairs",
+      "levels": ["General UG (+3)", "Technical Degree / Diploma (AICTE)", "PG / Integrated"],
+      "profiles": ["SC / ST"],
+      "incomeLimitRupees": 800000,
+      "incomeLimitLabel": "Up to Rs 8,00,000 / year (verify exact SC vs ST notified ceiling on NSP)",
+      "amount": "Full Tuition Fee + Living Allowance + Books & Computer/Laptop Grant",
+      "eligibility": "Meritorious SC/ST students admitted to notified premier institutions (IITs, NITs, IIITs, AIIMS, NLUs, IIMs, medical & central universities).",
+      "documents": ["NSP OTR", "SC / ST Caste Certificate", "Parental Income Certificate", "Premier Institute Admission & Fee Receipt", "Bank Account seeded with Aadhaar"]
+    },
+    {
+      "id": "minority-pre-post-mcm",
+      "name": "Minority Pre-Matric, Post-Matric & Merit-cum-Means (MCM)",
+      "agency": "Ministry of Minority Affairs",
+      "levels": ["Class 9–10", "Class 11–12 (+2)", "General UG (+3)", "Technical Degree / Diploma (AICTE)", "PG / Integrated"],
+      "profiles": ["Minority"],
+      "incomeLimitRupees": 250000,
+      "incomeLimitLabel": "Up to Rs 1L (Pre-Matric) · Rs 2L (Post-Matric) · Rs 2.5L (MCM Tech/Prof.)",
+      "amount": "Admission/Course Fee (up to Rs 20,000/yr in MCM) + Maintenance Allowance",
+      "eligibility": "Students from 6 notified minority communities (Muslim, Christian, Sikh, Buddhist, Jain, Parsi) verifying current NSP scheme window.",
+      "documents": ["NSP OTR", "Minority Community Self-Declaration / Certificate", "Income Certificate", "Previous Exam Marksheet (>=50%)", "Institute Verification Form"]
+    }
+  ],
+  "otrSteps": [
+    {
+      "step": 1,
+      "title": "Apply for 14-Digit One Time Registration (OTR)",
+      "detail": "Visit scholarships.gov.in -> click 'Apply for One Time Registration (OTR)' -> verify mobile number via OTP and enter Aadhaar / EID demographic details."
+    },
+    {
+      "step": 2,
+      "title": "Complete Aadhaar FaceAuth on Android",
+      "detail": "Install the official NSP OTR App + UIDAI AadhaarFaceRD app from Google Play Store, log in with your OTR Reference Number, and scan your face via camera to activate your permanent 14-digit OTR ID."
+    },
+    {
+      "step": 3,
+      "title": "NSP Student Login & Scheme Selection (Fresh vs Renewal)",
+      "detail": "Log in with your 14-digit OTR ID + Password on scholarships.gov.in. Returning scholars MUST choose Renewal—submitting a duplicate Fresh form leads to instant rejection."
+    },
+    {
+      "step": 4,
+      "title": "Fill Academic Details & Upload Scanned Proofs",
+      "detail": "Select domicile state, institute AISHE code, course year, previous exam marks, and upload Income, Caste/UDID, Bonafide & Fee Receipts before final submission."
+    },
+    {
+      "step": 5,
+      "title": "Institute & District / State Nodal Verification",
+      "detail": "Ensure your School/College Nodal Officer completes biometric/FaceAuth verification on NSP before closing deadlines, followed by District/State Nodal scrutiny."
+    },
+    {
+      "step": 6,
+      "title": "Track Application & PFMS DBT Payment Status",
+      "detail": "Check verification stages in your NSP dashboard or click 'Track Your Payment' on scholarships.gov.in -> enter NSP Application ID or Aadhaar-seeded Bank Account on PFMS."
+    }
+  ],
+  "competitorGaps": [
+    {
+      "competitor": "Buddy4Study / Aggregator Directories",
+      "gap": "Cluttered with private promotional banners, login walls, and mixes private corporate grants without clear NSP 14-digit OTR + FaceAuth instructions."
+    },
+    {
+      "competitor": "Official NSP Portal (scholarships.gov.in)",
+      "gap": "Operational portal does not provide a side-by-side multi-ministry eligibility matcher or net-tuition comparison against state schemes like OSSP."
+    },
+    {
+      "competitor": "Scholarlify / Blog Lists",
+      "gap": "Often repeats generic bullet points or fragments OTR, Login, Renewal, CSSS, Pragati, and PFMS tracking across separate thin posts."
+    }
+  ]
+}

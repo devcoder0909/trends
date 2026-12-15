@@ -49,6 +49,7 @@ const REQUIRED_ROUTES = [
   '/boards/',
   '/cbse-board/',
   '/chse-odisha-board/',
+  '/national-scholarship-portal/',
   '/bse-odisha-10th-syllabus-question-papers/',
   '/about/',
   '/contact/',
@@ -166,4 +167,14 @@ test('Odisha State Scholarship Portal pillar covers OSSP schemes and NPCI DBT ve
   assert.equal(html.includes('Krishi Vidya Nidhi Yojana'), true);
   assert.equal(html.includes('Green Passage Scheme'), true);
   assert.equal(html.includes('NPCI'), true);
+});
+
+test('National Scholarship Portal (NSP) pillar covers OTR, FaceAuth, PFMS, CSSS and AICTE Pragati', async () => {
+  const html = await fs.readFile(path.resolve('out/national-scholarship-portal/index.html'), 'utf8');
+  assert.equal(html.includes('scholarships.gov.in'), true);
+  assert.equal(html.includes('14-Digit'), true);
+  assert.equal(html.includes('FaceAuth'), true);
+  assert.equal(html.includes('PM-USP Central Sector Scheme'), true);
+  assert.equal(html.includes('AICTE Pragati'), true);
+  assert.equal(html.includes('PFMS'), true);
 });

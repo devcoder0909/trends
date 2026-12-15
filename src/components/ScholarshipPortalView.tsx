@@ -154,6 +154,12 @@ export function ScholarshipPortalView({
           >
             Calculate Net College Fee &amp; TFW ROI &rarr;
           </Link>
+          <Link
+            href="/national-scholarship-portal/"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-2 text-xs font-bold text-indigo-800 hover:border-indigo-400"
+          >
+            Central Schemes: National Scholarship Portal (NSP) &rarr;
+          </Link>
         </div>
 
         <nav aria-label="Scholarship page sections" className="mt-4 flex flex-wrap gap-2">
