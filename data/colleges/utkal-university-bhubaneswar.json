@@ -7,6 +7,7 @@
   "establishedYear": 1943,
   "description": "Utkal University, founded in 1943 and headquartered at Vani Vihar, Bhubaneswar, is the oldest public university in Odisha. Accredited with NAAC A+, it serves as both a postgraduate teaching university offering MBA, MCA, MA, MSc, MCom, and Law programs and an affiliating university for colleges across coastal and central Odisha.",
   "highlights": [
+    "Oldest university in Odisha (est. 1943); NIRF 2025 University 101-150 & State Public University #48; NAAC A+ (CGPA 3.26); 399.9-acre campus.",
     "Oldest university in Odisha (est. 1943); NIRF University 101-150 (2024); 399.9-acre campus.",
     "Oldest university in Odisha (established November 27, 1943)",
     "Accredited with NAAC A+ Grade",
@@ -65,7 +66,8 @@
     "bca",
     "bsc",
     "pharmacy",
-    "law"
+    "law",
+    "engineering"
   ],
   "courses": [
     {
@@ -378,6 +380,319 @@
         "OJEE",
         "SAMS"
       ]
+    },
+    {
+      "courseSlug": "msc",
+      "courseName": "M.Sc",
+      "degree": "M.Sc",
+      "stream": "Postgraduate Studies",
+      "categorySlugs": [
+        "general-degree"
+      ],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "M.Sc admission via CPET Odisha / OJEE / SAMS; confirm eligibility on utkaluniversity.ac.in.",
+        "sourceUrl": "https://utkaluniversity.ac.in",
+        "sourceOrganization": "Utkal University",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "CPET Odisha",
+        "OJEE",
+        "SAMS"
+      ]
+    },
+    {
+      "courseSlug": "msc",
+      "courseName": "MA",
+      "degree": "MA",
+      "stream": "Postgraduate Studies",
+      "categorySlugs": [
+        "general-degree"
+      ],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "MA admission via CPET Odisha / OJEE / SAMS; confirm eligibility on utkaluniversity.ac.in.",
+        "sourceUrl": "https://utkaluniversity.ac.in",
+        "sourceOrganization": "Utkal University",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "CPET Odisha",
+        "OJEE",
+        "SAMS"
+      ]
+    },
+    {
+      "courseSlug": "msc",
+      "courseName": "M.Com",
+      "degree": "M.Com",
+      "stream": "Postgraduate Studies",
+      "categorySlugs": [
+        "general-degree"
+      ],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "M.Com admission via CPET Odisha / OJEE / SAMS; confirm eligibility on utkaluniversity.ac.in.",
+        "sourceUrl": "https://utkaluniversity.ac.in",
+        "sourceOrganization": "Utkal University",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "CPET Odisha",
+        "OJEE",
+        "SAMS"
+      ]
+    },
+    {
+      "courseSlug": "mtech",
+      "courseName": "M.Tech (IT)",
+      "degree": "M.Tech (IT)",
+      "stream": "Engineering & Technology",
+      "categorySlugs": [
+        "engineering"
+      ],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "M.Tech (IT) admission via CPET Odisha / OJEE / SAMS; confirm eligibility on utkaluniversity.ac.in.",
+        "sourceUrl": "https://utkaluniversity.ac.in",
+        "sourceOrganization": "Utkal University",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "CPET Odisha",
+        "OJEE",
+        "SAMS"
+      ]
+    },
+    {
+      "courseSlug": "bca",
+      "courseName": "Integrated BCA+MCA",
+      "degree": "Integrated BCA+MCA",
+      "stream": "Computer Applications",
+      "categorySlugs": [
+        "bca",
+        "mca"
+      ],
+      "durationYears": 5,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "Integrated BCA+MCA admission via CPET Odisha / OJEE / SAMS; confirm eligibility on utkaluniversity.ac.in.",
+        "sourceUrl": "https://utkaluniversity.ac.in",
+        "sourceOrganization": "Utkal University",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "CPET Odisha",
+        "OJEE",
+        "SAMS"
+      ]
+    },
+    {
+      "courseSlug": "general-degree",
+      "courseName": "CDOE (formerly DDCE) Distance",
+      "degree": "CDOE (formerly DDCE) Distance",
+      "stream": "General Degree",
+      "categorySlugs": [
+        "general-degree"
+      ],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "CDOE (formerly DDCE) Distance admission via CPET Odisha / OJEE / SAMS; confirm eligibility on utkaluniversity.ac.in.",
+        "sourceUrl": "https://utkaluniversity.ac.in",
+        "sourceOrganization": "Utkal University",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "CPET Odisha",
+        "OJEE",
+        "SAMS"
+      ]
     }
   ],
   "facilities": {
@@ -406,13 +721,14 @@
     "acceptedExams": {
       "value": [
         "CPET Odisha",
-        "OJEE"
+        "OJEE",
+        "SAMS"
       ],
       "sourceUrl": "https://utkaluniversity.ac.in",
       "sourceOrganization": "Utkal University",
       "sourceType": "official_college",
-      "verifiedAt": "2026-12-14",
-      "academicYear": "2025-26",
+      "verifiedAt": "2026-12-15",
+      "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
     "applicationWindow": {
@@ -518,7 +834,7 @@
     }
   ],
   "dataStatus": "published",
-  "lastVerified": "2026-12-14",
+  "lastVerified": "2026-12-15",
   "lastSubstantiveUpdate": "2026-12-14",
   "published": true,
   "indexable": true

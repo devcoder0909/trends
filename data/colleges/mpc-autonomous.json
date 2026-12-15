@@ -7,6 +7,7 @@
   "establishedYear": null,
   "description": "Maharaja Purna Chandra (MPC) Autonomous College, Baripada (MPC Autonomous College) is a government autonomous government college located in Baripada, Mayurbhanj district, Odisha. It offers B.Sc, BA, B.Com, BCA, MBA, M.Sc with admissions through SAMS Odisha (+3), OJEE. Premier government autonomous college in Mayurbhanj; BCA fees ~INR 55.9K.",
   "highlights": [
+    "Premier government autonomous college in Mayurbhanj; official BCA course fee INR 15K/year (~INR 45K-51K total).",
     "Premier government autonomous college in Mayurbhanj; BCA fees ~INR 55.9K.",
     "Key Programs: B.Sc, BA, B.Com, BCA, MBA, M.Sc",
     "Accepted Entrance / Counseling: SAMS Odisha (+3), OJEE"
@@ -62,7 +63,8 @@
     "general-degree",
     "bca",
     "mba",
-    "autonomous"
+    "autonomous",
+    "mca"
   ],
   "courses": [
     {
@@ -321,6 +323,110 @@
         "SAMS Odisha (+3)",
         "OJEE"
       ]
+    },
+    {
+      "courseSlug": "bcom",
+      "courseName": "B.Com",
+      "degree": "B.Com",
+      "stream": "Commerce & Finance",
+      "categorySlugs": [
+        "general-degree"
+      ],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "B.Com admission via SAMS Odisha (+3) / CPET Odisha / OJEE; confirm eligibility on mpcautocollege.org.in.",
+        "sourceUrl": "https://mpcautocollege.org.in",
+        "sourceOrganization": "MPC Autonomous College",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "SAMS Odisha (+3)",
+        "CPET Odisha",
+        "OJEE"
+      ]
+    },
+    {
+      "courseSlug": "mca",
+      "courseName": "MCA",
+      "degree": "MCA",
+      "stream": "Computer Applications",
+      "categorySlugs": [
+        "mca"
+      ],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "MCA admission via SAMS Odisha (+3) / CPET Odisha / OJEE; confirm eligibility on mpcautocollege.org.in.",
+        "sourceUrl": "https://mpcautocollege.org.in",
+        "sourceOrganization": "MPC Autonomous College",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "SAMS Odisha (+3)",
+        "CPET Odisha",
+        "OJEE"
+      ]
     }
   ],
   "facilities": {
@@ -345,12 +451,13 @@
     "acceptedExams": {
       "value": [
         "SAMS Odisha (+3)",
+        "CPET Odisha",
         "OJEE"
       ],
       "sourceUrl": "https://mpcautocollege.org.in",
       "sourceOrganization": "MPC Autonomous College",
       "sourceType": "official_college",
-      "verifiedAt": "2026-12-14",
+      "verifiedAt": "2026-12-15",
       "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
@@ -445,7 +552,7 @@
     }
   ],
   "dataStatus": "published",
-  "lastVerified": "2026-12-14",
+  "lastVerified": "2026-12-15",
   "lastSubstantiveUpdate": "2026-12-14",
   "published": true,
   "indexable": true

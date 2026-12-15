@@ -3,6 +3,7 @@
 import React, { useEffect } from 'react';
 import Link from 'next/link';
 import type { EnrichedRankingCollege } from '@/lib/data/course-rankings';
+import { CollegeLogo } from './CollegeLogo';
 
 interface CollegeDetailsModalProps {
   college: EnrichedRankingCollege | null;
@@ -45,32 +46,42 @@ export function CollegeDetailsModal({
         onClick={(e) => e.stopPropagation()}
       >
         <div className="sticky top-0 z-10 flex items-start justify-between gap-3 border-b border-[#e2e8f0] bg-white px-6 py-4">
-          <div>
-            <div className="mb-1.5 flex flex-wrap gap-1.5 text-xs font-semibold">
-              <span
-                className={`rounded px-2 py-0.5 ${
-                  isGovt ? 'bg-[#f0fdf4] text-[#15803d]' : 'bg-[#f1f5f9] text-[#1e293b]'
-                }`}
-              >
-                {college.ownershipDisplay}
-              </span>
-              {college.naacGrade && (
-                <span className="num-mono rounded bg-[#f0fdf4] px-2 py-0.5 text-[#15803d]">
-                  NAAC {college.naacGrade}
+          <div className="flex items-start gap-3">
+            <CollegeLogo
+              name={college.name}
+              shortName={college.shortName}
+              logoUrl={college.logoUrl}
+              ownership={college.ownership}
+              size="md"
+              className="mt-0.5"
+            />
+            <div>
+              <div className="mb-1.5 flex flex-wrap gap-1.5 text-xs font-semibold">
+                <span
+                  className={`rounded px-2 py-0.5 ${
+                    isGovt ? 'bg-[#f0fdf4] text-[#15803d]' : 'bg-[#f1f5f9] text-[#1e293b]'
+                  }`}
+                >
+                  {college.ownershipDisplay}
                 </span>
-              )}
-              {college.nirfSummary && (
-                <span className="num-mono rounded bg-[#f0fdfa] px-2 py-0.5 text-[#0f766e]">
-                  {college.nirfSummary}
-                </span>
-              )}
+                {college.naacGrade && (
+                  <span className="num-mono rounded bg-[#f0fdf4] px-2 py-0.5 text-[#15803d]">
+                    NAAC {college.naacGrade}
+                  </span>
+                )}
+                {college.nirfSummary && (
+                  <span className="num-mono rounded bg-[#f0fdfa] px-2 py-0.5 text-[#0f766e]">
+                    {college.nirfSummary}
+                  </span>
+                )}
+              </div>
+              <h2 id="college-modal-title" className="text-xl font-semibold tracking-[-0.2px] text-[#0f172a]">
+                {college.name}
+              </h2>
+              <p className="text-xs text-[#475569]">
+                {college.cityName}, {college.district} · Active Tab: {activeCourseTitle}
+              </p>
             </div>
-            <h2 id="college-modal-title" className="text-xl font-semibold tracking-[-0.2px] text-[#0f172a]">
-              {college.name}
-            </h2>
-            <p className="text-xs text-[#475569]">
-              {college.cityName}, {college.district} · Active Tab: {activeCourseTitle}
-            </p>
           </div>
 
           <button

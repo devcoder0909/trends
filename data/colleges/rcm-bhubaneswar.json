@@ -7,6 +7,7 @@
   "establishedYear": null,
   "description": "Regional College of Management (RCM), Bhubaneswar (RCM Bhubaneswar) is a private private unaided college located in Bhubaneswar, Khordha district, Odisha. It offers MBA, PGDM, MCA, BCA, BBA with admissions through OJEE, MAT, CAT. Long-standing private MBA/MCA/BCA institute in Chandrasekharpur, Bhubaneswar.",
   "highlights": [
+    "Long-standing private MBA/MCA/BCA institute in Chandrasekharpur, Bhubaneswar (est. 1982; NAAC & AICTE approved).",
     "Long-standing private MBA/MCA/BCA institute in Chandrasekharpur, Bhubaneswar.",
     "Key Programs: MBA, PGDM, MCA, BCA, BBA",
     "Accepted Entrance / Counseling: OJEE, MAT, CAT"
@@ -260,6 +261,61 @@
         "MAT",
         "CAT"
       ]
+    },
+    {
+      "courseSlug": "mba",
+      "courseName": "PGDM",
+      "degree": "PGDM",
+      "stream": "Management",
+      "categorySlugs": [
+        "mba"
+      ],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "PGDM admission via OJEE / CAT / XAT; confirm eligibility on rcm.ac.in.",
+        "sourceUrl": "https://rcm.ac.in",
+        "sourceOrganization": "RCM Bhubaneswar",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "OJEE",
+        "CAT",
+        "XAT",
+        "MAT",
+        "CMAT",
+        "ATMA"
+      ]
     }
   ],
   "facilities": {
@@ -284,13 +340,16 @@
     "acceptedExams": {
       "value": [
         "OJEE",
+        "CAT",
+        "XAT",
         "MAT",
-        "CAT"
+        "CMAT",
+        "ATMA"
       ],
       "sourceUrl": "https://rcm.ac.in",
       "sourceOrganization": "RCM Bhubaneswar",
       "sourceType": "official_college",
-      "verifiedAt": "2026-12-14",
+      "verifiedAt": "2026-12-15",
       "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
@@ -385,7 +444,7 @@
     }
   ],
   "dataStatus": "published",
-  "lastVerified": "2026-12-14",
+  "lastVerified": "2026-12-15",
   "lastSubstantiveUpdate": "2026-12-14",
   "published": true,
   "indexable": true

@@ -7,6 +7,7 @@
   "establishedYear": null,
   "description": "Biju Patnaik University of Technology (BPUT) (BPUT Rourkela) is a government state public university located in Rourkela, Sundargarh district, Odisha. It offers B.Tech, M.Tech, MBA, MCA, B.Pharm with admissions through OJEE, JEE Main. State technical university overseeing 100+ affiliated engineering, MBA, and MCA colleges.",
   "highlights": [
+    "State technical university overseeing 137+ constituent and affiliated engineering, management, architecture, and pharmacy colleges.",
     "State technical university overseeing 100+ affiliated engineering, MBA, and MCA colleges.",
     "Key Programs: B.Tech, M.Tech, MBA, MCA, B.Pharm",
     "Accepted Entrance / Counseling: OJEE, JEE Main"
@@ -364,6 +365,108 @@
         "OJEE",
         "JEE Main"
       ]
+    },
+    {
+      "courseSlug": "barch",
+      "courseName": "B.Arch",
+      "degree": "B.Arch",
+      "stream": "Architecture & Planning",
+      "categorySlugs": [
+        "engineering"
+      ],
+      "durationYears": 5,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "B.Arch admission via OJEE / JEE Main; confirm eligibility on bput.ac.in.",
+        "sourceUrl": "https://bput.ac.in",
+        "sourceOrganization": "BPUT",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "OJEE",
+        "JEE Main"
+      ]
+    },
+    {
+      "courseSlug": "phd",
+      "courseName": "Ph.D",
+      "degree": "Ph.D",
+      "stream": "Research & Doctoral Studies",
+      "categorySlugs": [
+        "general-degree"
+      ],
+      "durationYears": 5,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "Ph.D admission via OJEE / JEE Main; confirm eligibility on bput.ac.in.",
+        "sourceUrl": "https://bput.ac.in",
+        "sourceOrganization": "BPUT",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "OJEE",
+        "JEE Main"
+      ]
     }
   ],
   "facilities": {
@@ -393,7 +496,7 @@
       "sourceUrl": "https://bput.ac.in",
       "sourceOrganization": "BPUT Rourkela",
       "sourceType": "official_college",
-      "verifiedAt": "2026-12-14",
+      "verifiedAt": "2026-12-15",
       "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
@@ -488,7 +591,7 @@
     }
   ],
   "dataStatus": "published",
-  "lastVerified": "2026-12-14",
+  "lastVerified": "2026-12-15",
   "lastSubstantiveUpdate": "2026-12-14",
   "published": true,
   "indexable": true

@@ -7,6 +7,7 @@
   "establishedYear": 1868,
   "description": "Ravenshaw University in Cuttack, Odisha was originally founded as Ravenshaw College in 1868 and upgraded to a state public unitary university in 2006. Accredited with NAAC Grade 'A', it offers undergraduate and postgraduate programs across Arts, Science, Commerce, BBA, BCA, MBA, and MCA.",
   "highlights": [
+    "NIRF State Public University 51-100 (2025); NAAC A++ (CGPA 3.58); NIRF 2026 UG 3-yr median INR 6.89 LPA & PG 2-yr median INR 4.56 LPA.",
     "NIRF State Public University 51-100 (2025); historic premier institution in Odisha.",
     "Historic institution founded in 1868; State Public University since November 2006",
     "Accredited with NAAC Grade 'A'",
@@ -564,15 +565,17 @@
     },
     "acceptedExams": {
       "value": [
+        "SAMS Odisha",
+        "CPET",
+        "OJEE",
         "SAMS Odisha Merit",
-        "CPET Odisha",
-        "OJEE"
+        "CPET Odisha"
       ],
       "sourceUrl": "https://www.ravenshawuniversity.ac.in",
       "sourceOrganization": "Ravenshaw University",
       "sourceType": "official_college",
-      "verifiedAt": "2026-12-14",
-      "academicYear": "2025-26",
+      "verifiedAt": "2026-12-15",
+      "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
     "applicationWindow": {
@@ -667,7 +670,7 @@
     }
   ],
   "dataStatus": "published",
-  "lastVerified": "2026-12-14",
+  "lastVerified": "2026-12-15",
   "lastSubstantiveUpdate": "2026-12-14",
   "published": true,
   "indexable": true

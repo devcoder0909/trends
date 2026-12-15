@@ -7,7 +7,7 @@
   "establishedYear": 1999,
   "description": "DRIEMS University, established originally as Dhaneswar Rath Institute of Engineering and Management Studies in 1999 at Tangi, Kairapari in Cuttack district, Odisha, offers engineering (BTech, MTech), management (MBA), and computer applications (MCA) programs.",
   "highlights": [
-    "Houses DRIEMS Institute of Health Sciences (100 MBBS seats) & engineering schools.",
+    "Houses DRIEMS Institute of Health Sciences & Hospital (150 MBBS seats + PG medical seats) & 650-bed Padmini Care NABH hospital alongside engineering schools.",
     "Established in 1999 at Tangi, Cuttack",
     "Offers BTech, MTech, MBA, and MCA programs",
     "State Private University serving Cuttack technical education corridor"
@@ -53,7 +53,10 @@
     "mca",
     "medical",
     "bca",
-    "paramedical"
+    "paramedical",
+    "diploma",
+    "nursing",
+    "pharmacy"
   ],
   "courses": [
     {
@@ -369,6 +372,218 @@
         "JEE Main",
         "NEET UG"
       ]
+    },
+    {
+      "courseSlug": "bca",
+      "courseName": "BCA",
+      "degree": "BCA",
+      "stream": "Computer Applications",
+      "categorySlugs": [
+        "bca"
+      ],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "BCA admission via DRUET / OJEE / JEE Main; confirm eligibility on driems.ac.in.",
+        "sourceUrl": "https://www.driems.ac.in",
+        "sourceOrganization": "DRIEMS University",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "DRUET",
+        "OJEE",
+        "JEE Main",
+        "NEET UG"
+      ]
+    },
+    {
+      "courseSlug": "diploma",
+      "courseName": "Diploma",
+      "degree": "Diploma",
+      "stream": "Engineering & Polytechnic",
+      "categorySlugs": [
+        "diploma"
+      ],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "Diploma admission via DRUET / OJEE / JEE Main; confirm eligibility on driems.ac.in.",
+        "sourceUrl": "https://www.driems.ac.in",
+        "sourceOrganization": "DRIEMS University",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "DRUET",
+        "OJEE",
+        "JEE Main",
+        "NEET UG"
+      ]
+    },
+    {
+      "courseSlug": "nursing",
+      "courseName": "B.Sc Nursing",
+      "degree": "B.Sc Nursing",
+      "stream": "Medical & Allied Health Sciences",
+      "categorySlugs": [
+        "nursing"
+      ],
+      "durationYears": 4,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "B.Sc Nursing admission via DRUET / OJEE / JEE Main; confirm eligibility on driems.ac.in.",
+        "sourceUrl": "https://www.driems.ac.in",
+        "sourceOrganization": "DRIEMS University",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "DRUET",
+        "OJEE",
+        "JEE Main",
+        "NEET UG"
+      ]
+    },
+    {
+      "courseSlug": "bpharm",
+      "courseName": "B.Pharm",
+      "degree": "B.Pharm",
+      "stream": "Pharmacy & Pharmaceutical Sciences",
+      "categorySlugs": [
+        "pharmacy"
+      ],
+      "durationYears": 4,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "B.Pharm admission via DRUET / OJEE / JEE Main; confirm eligibility on driems.ac.in.",
+        "sourceUrl": "https://www.driems.ac.in",
+        "sourceOrganization": "DRIEMS University",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "DRUET",
+        "OJEE",
+        "JEE Main",
+        "NEET UG"
+      ]
     }
   ],
   "facilities": {
@@ -396,14 +611,16 @@
     },
     "acceptedExams": {
       "value": [
+        "DRUET",
+        "OJEE",
         "JEE Main",
-        "OJEE"
+        "NEET UG"
       ],
       "sourceUrl": "https://www.driems.ac.in",
       "sourceOrganization": "DRIEMS University",
       "sourceType": "official_college",
-      "verifiedAt": "2026-12-14",
-      "academicYear": "2025-26",
+      "verifiedAt": "2026-12-15",
+      "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
     "applicationWindow": {
@@ -496,7 +713,7 @@
     }
   ],
   "dataStatus": "published",
-  "lastVerified": "2026-12-14",
+  "lastVerified": "2026-12-15",
   "lastSubstantiveUpdate": "2026-12-14",
   "published": true,
   "indexable": true

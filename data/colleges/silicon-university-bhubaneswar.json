@@ -7,6 +7,7 @@
   "establishedYear": 2001,
   "description": "Silicon University, located at Silicon Hills in Patia, Bhubaneswar, originated as Silicon Institute of Technology in 2001 and transitioned into a State Private University in 2024. It offers BTech, MTech, MCA, and doctoral programs in engineering and computing.",
   "highlights": [
+    "720 regular BTech seats (+72 lateral entry); NIRF Engineering 201-300 (2024 & 2025); strong CSE/IT coding culture in Patia, Bhubaneswar; NIRF 2026 UG median INR 4.50 LPA (2025 avg INR 5.0 LPA).",
     "786 BTech seats; strong CSE/IT coding culture in Patia, Bhubaneswar; median ~INR 7.2 LPA.",
     "Established in 2001 as Silicon Institute of Technology; transitioned to State Private University in 2024",
     "Listed in NIRF Engineering 201-300 rank band",
@@ -50,7 +51,9 @@
     "engineering",
     "btech",
     "mca",
-    "bca"
+    "bca",
+    "bsc",
+    "general-degree"
   ],
   "courses": [
     {
@@ -206,6 +209,160 @@
       "admissionExams": [
         "OJEE"
       ]
+    },
+    {
+      "courseSlug": "bca",
+      "courseName": "BCA+MCA",
+      "degree": "BCA+MCA",
+      "stream": "Computer Applications",
+      "categorySlugs": [
+        "bca",
+        "mca"
+      ],
+      "durationYears": 5,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "BCA+MCA admission via OJEE / JEE Main; confirm eligibility on silicon.ac.in.",
+        "sourceUrl": "https://silicon.ac.in",
+        "sourceOrganization": "Silicon University",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "OJEE",
+        "JEE Main"
+      ]
+    },
+    {
+      "courseSlug": "msc",
+      "courseName": "M.Sc",
+      "degree": "M.Sc",
+      "stream": "Postgraduate Studies",
+      "categorySlugs": [
+        "general-degree"
+      ],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "M.Sc admission via OJEE / JEE Main; confirm eligibility on silicon.ac.in.",
+        "sourceUrl": "https://silicon.ac.in",
+        "sourceOrganization": "Silicon University",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "OJEE",
+        "JEE Main"
+      ]
+    },
+    {
+      "courseSlug": "phd",
+      "courseName": "Ph.D",
+      "degree": "Ph.D",
+      "stream": "Research & Doctoral Studies",
+      "categorySlugs": [
+        "general-degree"
+      ],
+      "durationYears": 5,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "Ph.D admission via OJEE / JEE Main; confirm eligibility on silicon.ac.in.",
+        "sourceUrl": "https://silicon.ac.in",
+        "sourceOrganization": "Silicon University",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "OJEE",
+        "JEE Main"
+      ]
     }
   ],
   "facilities": {
@@ -233,15 +390,15 @@
     },
     "acceptedExams": {
       "value": [
-        "JEE Main",
         "OJEE",
+        "JEE Main",
         "GATE"
       ],
       "sourceUrl": "https://silicon.ac.in",
       "sourceOrganization": "Silicon University",
       "sourceType": "official_college",
-      "verifiedAt": "2026-12-14",
-      "academicYear": "2025-26",
+      "verifiedAt": "2026-12-15",
+      "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
     "applicationWindow": {
@@ -359,7 +516,7 @@
     }
   ],
   "dataStatus": "published",
-  "lastVerified": "2026-12-14",
+  "lastVerified": "2026-12-15",
   "lastSubstantiveUpdate": "2026-12-14",
   "published": true,
   "indexable": true

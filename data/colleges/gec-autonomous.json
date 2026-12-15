@@ -7,6 +7,7 @@
   "establishedYear": null,
   "description": "Gandhi Engineering College (GEC Autonomous) (GEC Autonomous) is a private private unaided college located in Bhubaneswar, Khordha district, Odisha. It offers B.Tech, MBA, MCA, BCA with admissions through OJEE, JEE Main. 1,170 BTech seats; private autonomous institution near Janla, Bhubaneswar.",
   "highlights": [
+    "1,170 BTech seats; NIRF Engineering 201-300 (2024 & 2025); private autonomous institution near Janla, Bhubaneswar.",
     "1,170 BTech seats; private autonomous institution near Janla, Bhubaneswar.",
     "Key Programs: B.Tech, MBA, MCA, BCA",
     "Accepted Entrance / Counseling: OJEE, JEE Main"
@@ -270,6 +271,57 @@
         "OJEE",
         "JEE Main"
       ]
+    },
+    {
+      "courseSlug": "mtech",
+      "courseName": "M.Tech",
+      "degree": "M.Tech",
+      "stream": "Engineering & Technology",
+      "categorySlugs": [
+        "engineering"
+      ],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "M.Tech admission via OJEE / JEE Main; confirm eligibility on gec.edu.in.",
+        "sourceUrl": "https://gec.edu.in",
+        "sourceOrganization": "GEC Autonomous",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "OJEE",
+        "JEE Main"
+      ]
     }
   ],
   "facilities": {
@@ -299,7 +351,7 @@
       "sourceUrl": "https://gec.edu.in",
       "sourceOrganization": "GEC Autonomous",
       "sourceType": "official_college",
-      "verifiedAt": "2026-12-14",
+      "verifiedAt": "2026-12-15",
       "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
@@ -394,7 +446,7 @@
     }
   ],
   "dataStatus": "published",
-  "lastVerified": "2026-12-14",
+  "lastVerified": "2026-12-15",
   "lastSubstantiveUpdate": "2026-12-14",
   "published": true,
   "indexable": true

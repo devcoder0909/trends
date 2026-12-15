@@ -7,6 +7,7 @@
   "establishedYear": 1996,
   "description": "Siksha 'O' Anusandhan (SOA University), located at Khandagiri in Bhubaneswar, Odisha (originating with ITER in 1996 and conferred Deemed-to-be University status in 2007), is a NAAC A++ accredited multidisciplinary university. In NIRF 2025, it ranked #15 among Universities, #25 Overall, #22 in Engineering, #15 in Medical, and #66 in Management.",
   "highlights": [
+    "NIRF 2025: University #15 (#14 in 2024), Overall #25, Engineering #22, Management #66, Medical #15, Dental #9, Law #10; 3,240 BTech seats.",
     "NIRF University #14 (2024), Engineering #22 (2025), Management #66; 3,240 BTech seats.",
     "Deemed-to-be University (2007) accredited with NAAC Grade A++",
     "NIRF 2025 Ranks: #15 University, #25 Overall, #22 Engineering (ITER), #15 Medical (IMS & SUM), #66 Management",
@@ -531,16 +532,19 @@
     "acceptedExams": {
       "value": [
         "SAAT",
+        "OJEE",
         "JEE Main",
+        "CUET",
         "CAT",
+        "NEET UG",
         "XAT",
         "NEET-UG"
       ],
       "sourceUrl": "https://www.soa.ac.in",
       "sourceOrganization": "Siksha 'O' Anusandhan",
       "sourceType": "official_college",
-      "verifiedAt": "2026-12-14",
-      "academicYear": "2025-26",
+      "verifiedAt": "2026-12-15",
+      "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
     "applicationWindow": {
@@ -707,7 +711,7 @@
     }
   ],
   "dataStatus": "published",
-  "lastVerified": "2026-12-14",
+  "lastVerified": "2026-12-15",
   "lastSubstantiveUpdate": "2026-12-14",
   "published": true,
   "indexable": true

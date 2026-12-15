@@ -7,6 +7,7 @@
   "establishedYear": 1962,
   "description": "Odisha University of Agriculture and Technology (OUAT) (OUAT Bhubaneswar) is a government state public university located in Bhubaneswar, Khordha district, Odisha. It offers B.Sc Agriculture, B.V.Sc & AH, B.Tech Agricultural Engg, B.Sc Forestry with admissions through OUAT Entrance Exam, ICAR AIEEA. Established 1962; second-oldest agricultural university in India.",
   "highlights": [
+    "Established 1962; NAAC A+ & NIRF #19 (Agriculture 2025); second-oldest agricultural university in India.",
     "Established 1962; second-oldest agricultural university in India.",
     "Key Programs: B.Sc Agriculture, B.V.Sc & AH, B.Tech Agricultural Engg, B.Sc Forestry",
     "Accepted Entrance / Counseling: OUAT Entrance Exam, ICAR AIEEA"
@@ -285,12 +286,13 @@
     "acceptedExams": {
       "value": [
         "OUAT Entrance Exam",
+        "CUET (ICAR-UG)",
         "ICAR AIEEA"
       ],
       "sourceUrl": "https://ouat.ac.in",
       "sourceOrganization": "OUAT Bhubaneswar",
       "sourceType": "official_college",
-      "verifiedAt": "2026-12-14",
+      "verifiedAt": "2026-12-15",
       "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
@@ -385,7 +387,7 @@
     }
   ],
   "dataStatus": "published",
-  "lastVerified": "2026-12-14",
+  "lastVerified": "2026-12-15",
   "lastSubstantiveUpdate": "2026-12-14",
   "published": true,
   "indexable": true

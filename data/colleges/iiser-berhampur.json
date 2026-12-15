@@ -7,6 +7,7 @@
   "establishedYear": null,
   "description": "Indian Institute of Science Education and Research (IISER) Berhampur (IISER Berhampur) is a government central institute (ini) located in Berhampur, Ganjam district, Odisha. It offers BS-MS Dual Degree, Ph.D with admissions through IISER Aptitude Test (IAT). Premier central science education and research institute established in 2016.",
   "highlights": [
+    "Premier central science education and research institute established in 2016; permanent campus at Laudigam, Berhampur.",
     "Premier central science education and research institute established in 2016.",
     "Key Programs: BS-MS Dual Degree, Ph.D",
     "Accepted Entrance / Counseling: IISER Aptitude Test (IAT)"
@@ -150,6 +151,62 @@
       "admissionExams": [
         "IISER Aptitude Test (IAT)"
       ]
+    },
+    {
+      "courseSlug": "bsc",
+      "courseName": "Integrated Ph.D (iPhD)",
+      "degree": "Integrated Ph.D (iPhD)",
+      "stream": "Science",
+      "categorySlugs": [
+        "bsc",
+        "general-degree"
+      ],
+      "durationYears": 5,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "Integrated Ph.D (iPhD) admission via IISER Aptitude Test (IAT) / IIT JAM / JEST; confirm eligibility on iiserbpr.ac.in.",
+        "sourceUrl": "https://iiserbpr.ac.in",
+        "sourceOrganization": "IISER Berhampur",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "IISER Aptitude Test (IAT)",
+        "IIT JAM",
+        "JEST",
+        "GATE",
+        "CSIR-UGC NET",
+        "JGEEBILS"
+      ]
     }
   ],
   "facilities": {
@@ -173,12 +230,17 @@
     },
     "acceptedExams": {
       "value": [
-        "IISER Aptitude Test (IAT)"
+        "IISER Aptitude Test (IAT)",
+        "IIT JAM",
+        "JEST",
+        "GATE",
+        "CSIR-UGC NET",
+        "JGEEBILS"
       ],
       "sourceUrl": "https://iiserbpr.ac.in",
       "sourceOrganization": "IISER Berhampur",
       "sourceType": "official_college",
-      "verifiedAt": "2026-12-14",
+      "verifiedAt": "2026-12-15",
       "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
@@ -273,7 +335,7 @@
     }
   ],
   "dataStatus": "published",
-  "lastVerified": "2026-12-14",
+  "lastVerified": "2026-12-15",
   "lastSubstantiveUpdate": "2026-12-14",
   "published": true,
   "indexable": true

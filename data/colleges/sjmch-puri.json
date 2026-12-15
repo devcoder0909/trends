@@ -7,6 +7,7 @@
   "establishedYear": 2021,
   "description": "Sri Jagannath Medical College and Hospital, Puri (SJMC Puri) is a government state government college located in Puri, Puri district, Odisha. It offers MBBS with admissions through NEET UG (OJEE / MCC). Established 2021; 100 MBBS seats.",
   "highlights": [
+    "Established 2021; 100 MBBS seats; affiliated with Odisha University of Health Sciences (OUHS).",
     "Established 2021; 100 MBBS seats.",
     "Key Programs: MBBS",
     "Accepted Entrance / Counseling: NEET UG (OJEE / MCC)"
@@ -20,7 +21,7 @@
   "pincode": null,
   "institutionType": "State Government College",
   "ownership": "Government",
-  "officialWebsite": "https://sjmchpuri.nic.in",
+  "officialWebsite": "https://sjmch.odisha.gov.in",
   "officialWebsiteUnavailableReason": null,
   "affiliation": [
     {
@@ -124,10 +125,10 @@
       "value": [
         "NEET UG (OJEE / MCC)"
       ],
-      "sourceUrl": "https://sjmchpuri.nic.in",
+      "sourceUrl": "https://sjmch.odisha.gov.in",
       "sourceOrganization": "SJMC Puri",
       "sourceType": "official_college",
-      "verifiedAt": "2026-12-14",
+      "verifiedAt": "2026-12-15",
       "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
@@ -222,7 +223,7 @@
     }
   ],
   "dataStatus": "published",
-  "lastVerified": "2026-12-14",
+  "lastVerified": "2026-12-15",
   "lastSubstantiveUpdate": "2026-12-14",
   "published": true,
   "indexable": true

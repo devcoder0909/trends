@@ -7,7 +7,7 @@
   "establishedYear": null,
   "description": "Institute of Medical Sciences and SUM Hospital (Campus I & II) (IMS & SUM Hospital) is a private deemed university located in Bhubaneswar, Khordha district, Odisha. It offers MBBS, MD/MS, DM/MCh with admissions through NEET UG (MCC Deemed). NIRF Medical #21 (2024); 500 total MBBS seats (250 Campus I + 250 Campus II).",
   "highlights": [
-    "NIRF Medical #21 (2024); 500 total MBBS seats (250 Campus I + 250 Campus II).",
+    "Established 2007 (Campus I) & 2024 (Campus II, Phulnakhara); NIRF Medical #15 (2025); 500 total MBBS seats (250 Campus I + 250 Campus II).",
     "Key Programs: MBBS, MD/MS, DM/MCh",
     "Accepted Entrance / Counseling: NEET UG (MCC Deemed)"
   ],
@@ -20,7 +20,7 @@
   "pincode": null,
   "institutionType": "Deemed University",
   "ownership": "Private",
-  "officialWebsite": "https://soa.ac.in",
+  "officialWebsite": "https://ims.ac.in",
   "officialWebsiteUnavailableReason": null,
   "affiliation": [
     {
@@ -150,6 +150,56 @@
       "admissionExams": [
         "NEET UG (MCC Deemed)"
       ]
+    },
+    {
+      "courseSlug": "md-ms",
+      "courseName": "DM/MCh",
+      "degree": "DM/MCh",
+      "stream": "Medical & Health Sciences",
+      "categorySlugs": [
+        "medical"
+      ],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "DM/MCh admission via NEET UG (MCC Deemed); confirm eligibility on ims.ac.in.",
+        "sourceUrl": "https://ims.ac.in",
+        "sourceOrganization": "IMS & SUM Hospital",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "NEET UG (MCC Deemed)"
+      ]
     }
   ],
   "facilities": {
@@ -175,10 +225,10 @@
       "value": [
         "NEET UG (MCC Deemed)"
       ],
-      "sourceUrl": "https://soa.ac.in",
+      "sourceUrl": "https://ims.ac.in",
       "sourceOrganization": "IMS & SUM Hospital",
       "sourceType": "official_college",
-      "verifiedAt": "2026-12-14",
+      "verifiedAt": "2026-12-15",
       "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
@@ -286,7 +336,7 @@
     }
   ],
   "dataStatus": "published",
-  "lastVerified": "2026-12-14",
+  "lastVerified": "2026-12-15",
   "lastSubstantiveUpdate": "2026-12-14",
   "published": true,
   "indexable": true

@@ -7,6 +7,7 @@
   "establishedYear": null,
   "description": "GITA Autonomous College, Bhubaneswar (GITA Autonomous) is a private private unaided college located in Bhubaneswar, Khordha district, Odisha. It offers B.Tech, M.Tech, MBA, MCA with admissions through OJEE, JEE Main. Well-known private autonomous engineering college in Janla, Bhubaneswar.",
   "highlights": [
+    "NIRF Engineering 201-300 (2024 & 2025); NBA-accredited UG programs; well-known BPUT-affiliated autonomous engineering college near Janla, Bhubaneswar.",
     "Well-known private autonomous engineering college in Janla, Bhubaneswar.",
     "Key Programs: B.Tech, M.Tech, MBA, MCA",
     "Accepted Entrance / Counseling: OJEE, JEE Main"
@@ -286,7 +287,7 @@
       "sourceUrl": "https://gita.edu.in",
       "sourceOrganization": "GITA Autonomous",
       "sourceType": "official_college",
-      "verifiedAt": "2026-12-14",
+      "verifiedAt": "2026-12-15",
       "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
@@ -381,7 +382,7 @@
     }
   ],
   "dataStatus": "published",
-  "lastVerified": "2026-12-14",
+  "lastVerified": "2026-12-15",
   "lastSubstantiveUpdate": "2026-12-14",
   "published": true,
   "indexable": true

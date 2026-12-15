@@ -7,6 +7,7 @@
   "establishedYear": null,
   "description": "International Management Institute (IMI) Bhubaneswar (IMI Bhubaneswar) is a private private unaided college located in Bhubaneswar, Khordha district, Odisha. It offers PGDM, Executive PGDM with admissions through CAT, XAT, CMAT. NIRF Management #61 (2024) / #94; median package INR 12.48 LPA.",
   "highlights": [
+    "NIRF Management #94 (2025) / #61 (2024); PGDM 2024-26 median CTC INR 12.51 LPA (2025 median INR 12.48 LPA).",
     "NIRF Management #61 (2024) / #94; median package INR 12.48 LPA.",
     "Key Programs: PGDM, Executive PGDM",
     "Accepted Entrance / Counseling: CAT, XAT, CMAT"
@@ -46,7 +47,8 @@
   ],
   "accreditations": [],
   "categorySlugs": [
-    "mba"
+    "mba",
+    "general-degree"
   ],
   "courses": [
     {
@@ -101,6 +103,59 @@
         "XAT",
         "CMAT"
       ]
+    },
+    {
+      "courseSlug": "phd",
+      "courseName": "FPM",
+      "degree": "FPM",
+      "stream": "Research & Doctoral Studies",
+      "categorySlugs": [
+        "general-degree"
+      ],
+      "durationYears": 5,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "FPM admission via CAT / XAT / CMAT; confirm eligibility on imibh.edu.in.",
+        "sourceUrl": "https://imibh.edu.in",
+        "sourceOrganization": "IMI Bhubaneswar",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "CAT",
+        "XAT",
+        "CMAT",
+        "GMAT"
+      ]
     }
   ],
   "facilities": {
@@ -126,12 +181,13 @@
       "value": [
         "CAT",
         "XAT",
-        "CMAT"
+        "CMAT",
+        "GMAT"
       ],
       "sourceUrl": "https://imibh.edu.in",
       "sourceOrganization": "IMI Bhubaneswar",
       "sourceType": "official_college",
-      "verifiedAt": "2026-12-14",
+      "verifiedAt": "2026-12-15",
       "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
@@ -239,7 +295,7 @@
     }
   ],
   "dataStatus": "published",
-  "lastVerified": "2026-12-14",
+  "lastVerified": "2026-12-15",
   "lastSubstantiveUpdate": "2026-12-14",
   "published": true,
   "indexable": true

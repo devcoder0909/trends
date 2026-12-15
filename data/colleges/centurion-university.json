@@ -7,6 +7,7 @@
   "establishedYear": null,
   "description": "Centurion University of Technology & Management (CUTM) (Centurion University) is a private private university located in Paralakhemundi / Bhubaneswar, Gajapati / Khordha district, Odisha. It offers B.Tech, MBA, MCA, BCA, B.Sc Agriculture, B.Pharm with admissions through CUEE, OJEE, JEE Main. Multi-sector private university focused on skill-integrated and vocational higher education.",
   "highlights": [
+    "NAAC A+ (CGPA 3.37); NIRF 2025 University 151-200 & Engineering 201-300; multi-sector skill-integrated private university with 6 campuses in Odisha.",
     "Multi-sector private university focused on skill-integrated and vocational higher education.",
     "Key Programs: B.Tech, MBA, MCA, BCA, B.Sc Agriculture, B.Pharm",
     "Accepted Entrance / Counseling: CUEE, OJEE, JEE Main"
@@ -66,7 +67,9 @@
     "bsc",
     "general-degree",
     "nursing",
-    "law"
+    "law",
+    "pharmacy",
+    "agriculture"
   ],
   "courses": [
     {
@@ -573,7 +576,7 @@
       "sourceUrl": "https://cutm.ac.in",
       "sourceOrganization": "Centurion University",
       "sourceType": "official_college",
-      "verifiedAt": "2026-12-14",
+      "verifiedAt": "2026-12-15",
       "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
@@ -668,7 +671,7 @@
     }
   ],
   "dataStatus": "published",
-  "lastVerified": "2026-12-14",
+  "lastVerified": "2026-12-15",
   "lastSubstantiveUpdate": "2026-12-14",
   "published": true,
   "indexable": true

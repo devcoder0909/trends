@@ -7,6 +7,7 @@
   "establishedYear": null,
   "description": "NIST University, Berhampur (NIST University) is a private private university located in Berhampur, Ganjam district, Odisha. It offers B.Tech, M.Tech, MBA, MCA, BCA, B.Sc with admissions through OJEE, JEE Main. 1,410 BTech seats; leading private engineering & tech university in southern Odisha.",
   "highlights": [
+    "NAAC A accredited (NBA-accredited ECE & MCA); leading private engineering & technology university in southern Odisha.",
     "1,410 BTech seats; leading private engineering & tech university in southern Odisha.",
     "Key Programs: B.Tech, M.Tech, MBA, MCA, BCA, B.Sc",
     "Accepted Entrance / Counseling: OJEE, JEE Main"
@@ -52,7 +53,9 @@
     "mca",
     "bca",
     "bsc",
-    "general-degree"
+    "general-degree",
+    "bba",
+    "pharmacy"
   ],
   "courses": [
     {
@@ -362,6 +365,162 @@
         "OJEE",
         "JEE Main"
       ]
+    },
+    {
+      "courseSlug": "bba",
+      "courseName": "BBA",
+      "degree": "BBA",
+      "stream": "Management",
+      "categorySlugs": [
+        "bba"
+      ],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "BBA admission via NISTEE / OJEE / JEE Main; confirm eligibility on nist.edu.",
+        "sourceUrl": "https://nist.edu",
+        "sourceOrganization": "NIST University",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "NISTEE",
+        "OJEE",
+        "JEE Main"
+      ]
+    },
+    {
+      "courseSlug": "msc",
+      "courseName": "M.Sc",
+      "degree": "M.Sc",
+      "stream": "Postgraduate Studies",
+      "categorySlugs": [
+        "general-degree"
+      ],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "M.Sc admission via NISTEE / OJEE / JEE Main; confirm eligibility on nist.edu.",
+        "sourceUrl": "https://nist.edu",
+        "sourceOrganization": "NIST University",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "NISTEE",
+        "OJEE",
+        "JEE Main"
+      ]
+    },
+    {
+      "courseSlug": "bpharm",
+      "courseName": "B.Pharm",
+      "degree": "B.Pharm",
+      "stream": "Pharmacy & Pharmaceutical Sciences",
+      "categorySlugs": [
+        "pharmacy"
+      ],
+      "durationYears": 4,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "B.Pharm admission via NISTEE / OJEE / JEE Main; confirm eligibility on nist.edu.",
+        "sourceUrl": "https://nist.edu",
+        "sourceOrganization": "NIST University",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "NISTEE",
+        "OJEE",
+        "JEE Main"
+      ]
     }
   ],
   "facilities": {
@@ -385,13 +544,14 @@
     },
     "acceptedExams": {
       "value": [
+        "NISTEE",
         "OJEE",
         "JEE Main"
       ],
       "sourceUrl": "https://nist.edu",
       "sourceOrganization": "NIST University",
       "sourceType": "official_college",
-      "verifiedAt": "2026-12-14",
+      "verifiedAt": "2026-12-15",
       "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
@@ -486,7 +646,7 @@
     }
   ],
   "dataStatus": "published",
-  "lastVerified": "2026-12-14",
+  "lastVerified": "2026-12-15",
   "lastSubstantiveUpdate": "2026-12-14",
   "published": true,
   "indexable": true

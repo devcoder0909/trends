@@ -7,6 +7,7 @@
   "establishedYear": 1956,
   "description": "Veer Surendra Sai University of Technology (VSSUT), located at Burla in Sambalpur district, Odisha, was originally founded in 1956 as University College of Engineering, Burla and upgraded to a unitary state technical university in 2009. Accredited with NAAC B++, it offers BTech, MTech, MCA, BArch, MSc, and PhD programs.",
   "highlights": [
+    "Formerly UCE Burla; NIRF 151-200 (2025 Engineering & University) and 51-100 (State Public Univ.); 900 sanctioned UG 4-yr seats; BTech fees ~INR 1.80L-3.10L.",
     "Formerly UCE Burla; NIRF 151-200 (2024); 900-960 BTech seats; high ROI (INR 1.32L-1.83L fees).",
     "Odisha's oldest engineering institution (established 1956; State University since 2009)",
     "Accredited with NAAC B++ (CGPA 2.69)",
@@ -219,6 +220,211 @@
       "admissionExams": [
         "OJEE"
       ]
+    },
+    {
+      "courseSlug": "barch",
+      "courseName": "B.Arch",
+      "degree": "B.Arch",
+      "stream": "Architecture & Planning",
+      "categorySlugs": [
+        "engineering"
+      ],
+      "durationYears": 5,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "B.Arch admission via OJEE / JEE Main; confirm eligibility on vssut.ac.in.",
+        "sourceUrl": "https://www.vssut.ac.in",
+        "sourceOrganization": "VSSUT",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "OJEE",
+        "JEE Main"
+      ]
+    },
+    {
+      "courseSlug": "bsc",
+      "courseName": "Integrated M.Sc",
+      "degree": "Integrated M.Sc",
+      "stream": "Science",
+      "categorySlugs": [
+        "bsc",
+        "general-degree"
+      ],
+      "durationYears": 5,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "Integrated M.Sc admission via OJEE / JEE Main; confirm eligibility on vssut.ac.in.",
+        "sourceUrl": "https://www.vssut.ac.in",
+        "sourceOrganization": "VSSUT",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "OJEE",
+        "JEE Main"
+      ]
+    },
+    {
+      "courseSlug": "msc",
+      "courseName": "M.Sc",
+      "degree": "M.Sc",
+      "stream": "Postgraduate Studies",
+      "categorySlugs": [
+        "general-degree"
+      ],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "M.Sc admission via OJEE / JEE Main; confirm eligibility on vssut.ac.in.",
+        "sourceUrl": "https://www.vssut.ac.in",
+        "sourceOrganization": "VSSUT",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "OJEE",
+        "JEE Main"
+      ]
+    },
+    {
+      "courseSlug": "phd",
+      "courseName": "Ph.D",
+      "degree": "Ph.D",
+      "stream": "Research & Doctoral Studies",
+      "categorySlugs": [
+        "general-degree"
+      ],
+      "durationYears": 5,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "Ph.D admission via OJEE / JEE Main; confirm eligibility on vssut.ac.in.",
+        "sourceUrl": "https://www.vssut.ac.in",
+        "sourceOrganization": "VSSUT",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "OJEE",
+        "JEE Main"
+      ]
     }
   ],
   "facilities": {
@@ -246,15 +452,15 @@
     },
     "acceptedExams": {
       "value": [
+        "OJEE",
         "JEE Main",
-        "GATE",
-        "OJEE"
+        "GATE"
       ],
       "sourceUrl": "https://www.vssut.ac.in",
       "sourceOrganization": "VSSUT Burla",
       "sourceType": "official_college",
-      "verifiedAt": "2026-12-14",
-      "academicYear": "2025-26",
+      "verifiedAt": "2026-12-15",
+      "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
     "applicationWindow": {
@@ -360,7 +566,7 @@
     }
   ],
   "dataStatus": "published",
-  "lastVerified": "2026-12-14",
+  "lastVerified": "2026-12-15",
   "lastSubstantiveUpdate": "2026-12-14",
   "published": true,
   "indexable": true

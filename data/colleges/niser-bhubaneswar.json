@@ -7,6 +7,7 @@
   "establishedYear": null,
   "description": "National Institute of Science Education and Research (NISER) (NISER Bhubaneswar) is a government autonomous government college located in Jatani (Bhubaneswar), Khordha district, Odisha. It offers Integrated 5-Year M.Sc (B.Sc + M.Sc), Ph.D with admissions through NEST. Premier pure sciences research institute established in 2007.",
   "highlights": [
+    "Premier pure sciences research institute established in 2007 under the Department of Atomic Energy.",
     "Premier pure sciences research institute established in 2007.",
     "Key Programs: Integrated 5-Year M.Sc (B.Sc + M.Sc), Ph.D",
     "Accepted Entrance / Counseling: NEST"
@@ -151,6 +152,62 @@
       "admissionExams": [
         "NEST"
       ]
+    },
+    {
+      "courseSlug": "bsc",
+      "courseName": "Integrated M.Sc-Ph.D",
+      "degree": "Integrated M.Sc-Ph.D",
+      "stream": "Science",
+      "categorySlugs": [
+        "bsc",
+        "general-degree"
+      ],
+      "durationYears": 5,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "Integrated M.Sc-Ph.D admission via NEST / IIT JAM / JEST; confirm eligibility on niser.ac.in.",
+        "sourceUrl": "https://niser.ac.in",
+        "sourceOrganization": "NISER Bhubaneswar",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "NEST",
+        "IIT JAM",
+        "JEST",
+        "GATE",
+        "CSIR-UGC NET",
+        "JGEEBILS"
+      ]
     }
   ],
   "facilities": {
@@ -174,12 +231,17 @@
     },
     "acceptedExams": {
       "value": [
-        "NEST"
+        "NEST",
+        "IIT JAM",
+        "JEST",
+        "GATE",
+        "CSIR-UGC NET",
+        "JGEEBILS"
       ],
       "sourceUrl": "https://niser.ac.in",
       "sourceOrganization": "NISER Bhubaneswar",
       "sourceType": "official_college",
-      "verifiedAt": "2026-12-14",
+      "verifiedAt": "2026-12-15",
       "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
@@ -274,7 +336,7 @@
     }
   ],
   "dataStatus": "published",
-  "lastVerified": "2026-12-14",
+  "lastVerified": "2026-12-15",
   "lastSubstantiveUpdate": "2026-12-14",
   "published": true,
   "indexable": true

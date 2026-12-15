@@ -7,6 +7,7 @@
   "establishedYear": 2009,
   "description": "Parala Maharaja Engineering College (PMEC), established in 2009 at Sitalapalli in Berhampur, Ganjam district, is a government engineering college in southern Odisha. Accredited with NAAC Grade B+ alongside NBA-accredited programs, it offers BTech, MTech, and PhD programs.",
   "highlights": [
+    "Autonomous government engineering college in southern Odisha affiliated to BPUT; NAAC B+; BTech fees ~INR 1.19L-1.22L.",
     "Premier government engineering college in southern Odisha; BTech fees ~INR 1.19L.",
     "State Government Engineering College established in 2009 in Berhampur",
     "Accredited with NAAC Grade B+ and NBA program accreditations",
@@ -60,7 +61,9 @@
   ],
   "categorySlugs": [
     "engineering",
-    "btech"
+    "btech",
+    "autonomous",
+    "general-degree"
   ],
   "courses": [
     {
@@ -167,6 +170,57 @@
         "OJEE",
         "JEE Main"
       ]
+    },
+    {
+      "courseSlug": "phd",
+      "courseName": "Ph.D",
+      "degree": "Ph.D",
+      "stream": "Research & Doctoral Studies",
+      "categorySlugs": [
+        "general-degree"
+      ],
+      "durationYears": 5,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "Ph.D admission via OJEE / JEE Main; confirm eligibility on pmec.ac.in.",
+        "sourceUrl": "https://pmec.ac.in",
+        "sourceOrganization": "PMEC",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "OJEE",
+        "JEE Main"
+      ]
     }
   ],
   "facilities": {
@@ -194,15 +248,15 @@
     },
     "acceptedExams": {
       "value": [
-        "JEE Main",
         "OJEE",
+        "JEE Main",
         "GATE"
       ],
       "sourceUrl": "https://pmec.ac.in",
       "sourceOrganization": "Parala Maharaja Engineering College",
       "sourceType": "official_college",
-      "verifiedAt": "2026-12-14",
-      "academicYear": "2025-26",
+      "verifiedAt": "2026-12-15",
+      "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
     "applicationWindow": {
@@ -296,7 +350,7 @@
     }
   ],
   "dataStatus": "published",
-  "lastVerified": "2026-12-14",
+  "lastVerified": "2026-12-15",
   "lastSubstantiveUpdate": "2026-12-14",
   "published": true,
   "indexable": true

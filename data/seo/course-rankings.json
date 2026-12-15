@@ -1233,22 +1233,8 @@
           "exams": null,
           "cutoffNote": null
         },
-        "bjb-autonomous-college-bhubaneswar": {
-          "meritRank": 3,
-          "courseLabel": "BCA (Self-Fin.)",
-          "feeInr": null,
-          "feeLabel": "Check bjbcollege.in",
-          "avgPkgInr": null,
-          "avgPkgLabel": null,
-          "highPkgInr": null,
-          "highPkgLabel": null,
-          "placementPct": null,
-          "roiPercent": null,
-          "exams": null,
-          "cutoffNote": null
-        },
         "kiit-bhubaneswar": {
-          "meritRank": 4,
+          "meritRank": 3,
           "courseLabel": "BCA",
           "feeInr": 807000,
           "feeLabel": "₹8.07L",
@@ -1262,7 +1248,7 @@
           "cutoffNote": null
         },
         "silicon-university-bhubaneswar": {
-          "meritRank": 5,
+          "meritRank": 4,
           "courseLabel": "BCA + MCA",
           "feeInr": 721000,
           "feeLabel": "₹7.21L (Int.)",
@@ -1276,7 +1262,7 @@
           "cutoffNote": null
         },
         "gec-autonomous": {
-          "meritRank": 6,
+          "meritRank": 5,
           "courseLabel": "BCA",
           "feeInr": 231000,
           "feeLabel": "₹2.31L",
@@ -1290,7 +1276,7 @@
           "cutoffNote": null
         },
         "centurion-university": {
-          "meritRank": 7,
+          "meritRank": 6,
           "courseLabel": "BCA",
           "feeInr": 386000,
           "feeLabel": "₹3.86L",
@@ -1304,7 +1290,7 @@
           "cutoffNote": null
         },
         "giet-bhubaneswar": {
-          "meritRank": 8,
+          "meritRank": 7,
           "courseLabel": "BCA",
           "feeInr": 205000,
           "feeLabel": "₹2.05L",
@@ -1318,7 +1304,7 @@
           "cutoffNote": null
         },
         "cv-raman-global": {
-          "meritRank": 9,
+          "meritRank": 8,
           "courseLabel": "BCA",
           "feeInr": 443000,
           "feeLabel": "₹4.43L",
@@ -1332,7 +1318,7 @@
           "cutoffNote": null
         },
         "rcm-bhubaneswar": {
-          "meritRank": 10,
+          "meritRank": 9,
           "courseLabel": "BCA",
           "feeInr": 470000,
           "feeLabel": "₹4.70L",
@@ -1346,7 +1332,7 @@
           "cutoffNote": null
         },
         "ce-bhubaneswar": {
-          "meritRank": 11,
+          "meritRank": 10,
           "courseLabel": "BCA",
           "feeInr": 156000,
           "feeLabel": "₹1.56L",
@@ -1360,7 +1346,7 @@
           "cutoffNote": null
         },
         "soa-university-bhubaneswar": {
-          "meritRank": 12,
+          "meritRank": 11,
           "courseLabel": "BCA",
           "feeInr": 975000,
           "feeLabel": "₹9.75L",
@@ -1374,7 +1360,7 @@
           "cutoffNote": null
         },
         "birla-global-university": {
-          "meritRank": 13,
+          "meritRank": 12,
           "courseLabel": "BCA",
           "feeInr": 562000,
           "feeLabel": "₹5.62L",
@@ -1388,7 +1374,7 @@
           "cutoffNote": null
         },
         "kiss-bhubaneswar": {
-          "meritRank": 14,
+          "meritRank": 13,
           "courseLabel": "BCA",
           "feeInr": 30000,
           "feeLabel": "₹30.00K (Ref.)",
@@ -1410,10 +1396,10 @@
       "topExams": [
         "OJEE",
         "CPET",
-        "NIMCET",
-        "KIITEE"
+        "KIITEE",
+        "SAAT"
       ],
-      "cutoffSummary": "OUTR Bhubaneswar holds the toughest OJEE MCA cutoff in Odisha (Rank 39–100); Utkal University admits via CPET/OJEE.",
+      "cutoffSummary": "OUTR Bhubaneswar holds the toughest OJEE MCA cutoff in Odisha (Rank 39–100); Utkal University admits via CPET/OJEE and BJB offers 5-Yr IMCA.",
       "entries": {
         "outr-bhubaneswar": {
           "meritRank": 1,
@@ -1443,11 +1429,11 @@
           "exams": null,
           "cutoffNote": "CPET / Utkal Entrance"
         },
-        "nit-rourkela": {
+        "bjb-autonomous-college-bhubaneswar": {
           "meritRank": 3,
-          "courseLabel": "MCA",
+          "courseLabel": "IMCA (5-Yr Int.)",
           "feeInr": null,
-          "feeLabel": "JoSAA/NIMCET",
+          "feeLabel": "Check bjbcollege.in",
           "avgPkgInr": null,
           "avgPkgLabel": null,
           "highPkgInr": null,
@@ -1455,7 +1441,7 @@
           "placementPct": null,
           "roiPercent": null,
           "exams": null,
-          "cutoffNote": "NIMCET"
+          "cutoffNote": "BJB SF Entrance"
         },
         "kiit-bhubaneswar": {
           "meritRank": 4,
@@ -1625,7 +1611,7 @@
         "OJEE",
         "KIITEE"
       ],
-      "cutoffSummary": "XIMB & IIM Sambalpur accept CAT/XAT (~90–93%ile); IMI (~80 CAT); Govt options at Utkal, OUTR, RDWU & IITTM via OJEE/CPET.",
+      "cutoffSummary": "XIMB & IIM Sambalpur accept CAT/XAT (~90–93%ile); IMI (~80 CAT); Govt options at Utkal, OUTR, BJB, Rajdhani, RDWU & IITTM via OJEE/CPET.",
       "entries": {
         "xim-university-bhubaneswar": {
           "meritRank": 1,
@@ -1699,7 +1685,7 @@
         },
         "bjb-autonomous-college-bhubaneswar": {
           "meritRank": 6,
-          "courseLabel": "MBA (Govt Auton.)",
+          "courseLabel": "MBA (ABM / Govt)",
           "feeInr": 100000,
           "feeLabel": "₹1.00L",
           "avgPkgInr": null,
@@ -1711,8 +1697,22 @@
           "exams": null,
           "cutoffNote": null
         },
-        "rama-devi-university": {
+        "rajdhani-college": {
           "meritRank": 7,
+          "courseLabel": "MBA (ABM / Govt)",
+          "feeInr": null,
+          "feeLabel": "Govt University Norms",
+          "avgPkgInr": null,
+          "avgPkgLabel": null,
+          "highPkgInr": null,
+          "highPkgLabel": null,
+          "placementPct": null,
+          "roiPercent": null,
+          "exams": null,
+          "cutoffNote": null
+        },
+        "rama-devi-university": {
+          "meritRank": 8,
           "courseLabel": "MBA",
           "feeInr": 49420,
           "feeLabel": "₹49.42K",
@@ -1726,7 +1726,7 @@
           "cutoffNote": null
         },
         "iittm-bhubaneswar": {
-          "meritRank": 8,
+          "meritRank": 9,
           "courseLabel": "MBA Tourism",
           "feeInr": 446000,
           "feeLabel": "₹4.46L",
@@ -1740,7 +1740,7 @@
           "cutoffNote": null
         },
         "ihm-bhubaneswar": {
-          "meritRank": 9,
+          "meritRank": 10,
           "courseLabel": "PG Diploma",
           "feeInr": 27050,
           "feeLabel": "₹27.05K",
@@ -1754,7 +1754,7 @@
           "cutoffNote": null
         },
         "kiit-bhubaneswar": {
-          "meritRank": 10,
+          "meritRank": 11,
           "courseLabel": "MBA (KSOM)",
           "feeInr": 1390000,
           "feeLabel": "₹13.90L",
@@ -1768,7 +1768,7 @@
           "cutoffNote": "CMAT ~80 %ile / KIITEE"
         },
         "soa-university-bhubaneswar": {
-          "meritRank": 11,
+          "meritRank": 12,
           "courseLabel": "MBA (IBCS)",
           "feeInr": 1095000,
           "feeLabel": "₹10.95L",
@@ -1782,7 +1782,7 @@
           "cutoffNote": "SAAT / CAT ~25 %ile"
         },
         "imis-bhubaneswar": {
-          "meritRank": 12,
+          "meritRank": 13,
           "courseLabel": "PGDM",
           "feeInr": 554000,
           "feeLabel": "₹5.54L",
@@ -1796,7 +1796,7 @@
           "cutoffNote": null
         },
         "gift-autonomous": {
-          "meritRank": 13,
+          "meritRank": 14,
           "courseLabel": "MBA",
           "feeInr": 180000,
           "feeLabel": "₹1.80L",
@@ -1810,7 +1810,7 @@
           "cutoffNote": null
         },
         "gec-autonomous": {
-          "meritRank": 14,
+          "meritRank": 15,
           "courseLabel": "MBA",
           "feeInr": 156000,
           "feeLabel": "₹1.56L",
@@ -1824,7 +1824,7 @@
           "cutoffNote": null
         },
         "gitam-bhubaneswar": {
-          "meritRank": 15,
+          "meritRank": 16,
           "courseLabel": "MBA",
           "feeInr": 182000,
           "feeLabel": "₹1.82L",
@@ -1838,7 +1838,7 @@
           "cutoffNote": null
         },
         "giet-bhubaneswar": {
-          "meritRank": 16,
+          "meritRank": 17,
           "courseLabel": "MBA",
           "feeInr": 180000,
           "feeLabel": "₹1.80L",

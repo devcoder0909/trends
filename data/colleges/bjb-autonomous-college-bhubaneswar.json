@@ -5,12 +5,13 @@
   "name": "Buxi Jagabandhu Bidyadhar Autonomous College",
   "shortName": "BJB Autonomous College",
   "establishedYear": 1957,
-  "description": "Buxi Jagabandhu Bidyadhar (BJB) Autonomous College, established in 1957 in Bhubaneswar and granted autonomous status in 1999, is a leading NAAC 'A' grade government degree college affiliated to Utkal University. It offers BA, BSc, BCom, BBA, BCA, and postgraduate courses.",
+  "description": "Buxi Jagabandhu Bidyadhar (BJB) Autonomous College, established in 1957 in Bhubaneswar and granted autonomous status in 1999, is a leading NAAC 'A' grade government degree college affiliated to Utkal University. It offers BA, BSc, BCom, BBA, IMCA, MBA (ABM), and postgraduate courses.",
   "highlights": [
+    "Established 1957; NAAC A (2025) top-ranked government autonomous college in Bhubaneswar.",
     "Established 1957; top-ranked government autonomous degree college in Bhubaneswar.",
     "Established in 1957; Autonomous Government College since 1999",
     "Accredited with NAAC Grade 'A'",
-    "Offers regular +3 degree courses alongside self-financing BBA, BCA, and PG programs"
+    "Offers regular +3 degree courses alongside self-financing BBA, IMCA, MBA (ABM), and PG programs"
   ],
   "state": "odisha",
   "stateName": "Odisha",
@@ -63,7 +64,8 @@
     "bsc",
     "bba",
     "mba",
-    "autonomous"
+    "autonomous",
+    "mca"
   ],
   "courses": [
     {
@@ -416,6 +418,162 @@
       "admissionExams": [
         "SAMS Odisha (+3)"
       ]
+    },
+    {
+      "courseSlug": "msc",
+      "courseName": "M.Com",
+      "degree": "M.Com",
+      "stream": "Postgraduate Studies",
+      "categorySlugs": [
+        "general-degree"
+      ],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "M.Com admission via SAMS Odisha (+3) / CPET Odisha / BJB SF Entrance / OJEE; confirm eligibility on bjbcollege.in.",
+        "sourceUrl": "https://bjbcollege.in",
+        "sourceOrganization": "BJB Autonomous College",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "SAMS Odisha (+3)",
+        "CPET Odisha",
+        "BJB SF Entrance / OJEE"
+      ]
+    },
+    {
+      "courseSlug": "mca",
+      "courseName": "IMCA",
+      "degree": "IMCA",
+      "stream": "Computer Applications",
+      "categorySlugs": [
+        "mca"
+      ],
+      "durationYears": 5,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "IMCA admission via SAMS Odisha (+3) / CPET Odisha / BJB SF Entrance / OJEE; confirm eligibility on bjbcollege.in.",
+        "sourceUrl": "https://bjbcollege.in",
+        "sourceOrganization": "BJB Autonomous College",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "SAMS Odisha (+3)",
+        "CPET Odisha",
+        "BJB SF Entrance / OJEE"
+      ]
+    },
+    {
+      "courseSlug": "mba",
+      "courseName": "MBA (ABM)",
+      "degree": "MBA (ABM)",
+      "stream": "Management",
+      "categorySlugs": [
+        "mba"
+      ],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "MBA (ABM) admission via SAMS Odisha (+3) / CPET Odisha / BJB SF Entrance / OJEE; confirm eligibility on bjbcollege.in.",
+        "sourceUrl": "https://bjbcollege.in",
+        "sourceOrganization": "BJB Autonomous College",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "SAMS Odisha (+3)",
+        "CPET Odisha",
+        "BJB SF Entrance / OJEE"
+      ]
     }
   ],
   "facilities": {
@@ -443,14 +601,16 @@
     },
     "acceptedExams": {
       "value": [
-        "SAMS Odisha (+3) Merit",
-        "CPET Odisha"
+        "SAMS Odisha (+3)",
+        "CPET Odisha",
+        "BJB SF Entrance / OJEE",
+        "SAMS Odisha (+3) Merit"
       ],
-      "sourceUrl": "https://www.samsodisha.gov.in",
+      "sourceUrl": "https://bjbcollege.in",
       "sourceOrganization": "SAMS Odisha",
       "sourceType": "state_authority",
-      "verifiedAt": "2026-12-14",
-      "academicYear": "2025-26",
+      "verifiedAt": "2026-12-15",
+      "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
     "applicationWindow": {
@@ -556,7 +716,7 @@
     }
   ],
   "dataStatus": "published",
-  "lastVerified": "2026-12-14",
+  "lastVerified": "2026-12-15",
   "lastSubstantiveUpdate": "2026-12-14",
   "published": true,
   "indexable": true

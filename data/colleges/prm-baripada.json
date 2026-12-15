@@ -7,6 +7,7 @@
   "establishedYear": 2017,
   "description": "Pt. Raghunath Murmu Medical College and Hospital, Baripada (PRM Medical Baripada) is a government state government college located in Baripada, Mayurbhanj district, Odisha. It offers MBBS with admissions through NEET UG (OJEE / MCC). Established 2017; 125 MBBS seats.",
   "highlights": [
+    "Established 2017; 125 MBBS seats; affiliated with Odisha University of Health Sciences (OUHS); offers MD/MS postgraduate programmes.",
     "Established 2017; 125 MBBS seats.",
     "Key Programs: MBBS",
     "Accepted Entrance / Counseling: NEET UG (OJEE / MCC)"
@@ -20,7 +21,7 @@
   "pincode": null,
   "institutionType": "State Government College",
   "ownership": "Government",
-  "officialWebsite": "https://prmmch.nic.in",
+  "officialWebsite": "https://prmmch.odisha.gov.in",
   "officialWebsiteUnavailableReason": null,
   "affiliation": [
     {
@@ -99,6 +100,56 @@
       "admissionExams": [
         "NEET UG (OJEE / MCC)"
       ]
+    },
+    {
+      "courseSlug": "md-ms",
+      "courseName": "MD/MS",
+      "degree": "MD/MS",
+      "stream": "Medical & Health Sciences",
+      "categorySlugs": [
+        "medical"
+      ],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "MD/MS admission via NEET UG (OJEE / MCC); confirm eligibility on prmmch.odisha.gov.in.",
+        "sourceUrl": "https://prmmch.odisha.gov.in",
+        "sourceOrganization": "PRMMCH Baripada",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "NEET UG (OJEE / MCC)"
+      ]
     }
   ],
   "facilities": {
@@ -124,10 +175,10 @@
       "value": [
         "NEET UG (OJEE / MCC)"
       ],
-      "sourceUrl": "https://prmmch.nic.in",
+      "sourceUrl": "https://prmmch.odisha.gov.in",
       "sourceOrganization": "PRM Medical Baripada",
       "sourceType": "official_college",
-      "verifiedAt": "2026-12-14",
+      "verifiedAt": "2026-12-15",
       "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
@@ -222,7 +273,7 @@
     }
   ],
   "dataStatus": "published",
-  "lastVerified": "2026-12-14",
+  "lastVerified": "2026-12-15",
   "lastSubstantiveUpdate": "2026-12-14",
   "published": true,
   "indexable": true

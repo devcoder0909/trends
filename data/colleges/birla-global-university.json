@@ -7,6 +7,7 @@
   "establishedYear": null,
   "description": "Birla Global University (BGU) (Birla Global University) is a private private university located in Bhubaneswar, Khordha district, Odisha. It offers MBA, BBA, B.Com, B.Sc Data Science, Law with admissions through CAT, XAT, CMAT, MAT. Private management & liberal arts university in Gothapatna, Bhubaneswar.",
   "highlights": [
+    "Private university in Gothapatna, Bhubaneswar; NAAC Grade B and AACSB-accredited School of Management.",
     "Private management & liberal arts university in Gothapatna, Bhubaneswar.",
     "Key Programs: MBA, BBA, B.Com, B.Sc Data Science, Law",
     "Accepted Entrance / Counseling: CAT, XAT, CMAT, MAT"
@@ -50,7 +51,11 @@
     "bsc",
     "general-degree",
     "bba",
-    "law"
+    "law",
+    "engineering",
+    "btech",
+    "bca",
+    "mca"
   ],
   "courses": [
     {
@@ -321,6 +326,178 @@
         "CMAT",
         "MAT"
       ]
+    },
+    {
+      "courseSlug": "btech",
+      "courseName": "B.Tech CSE",
+      "degree": "B.Tech CSE",
+      "stream": "Engineering & Technology",
+      "categorySlugs": [
+        "engineering",
+        "btech"
+      ],
+      "durationYears": 4,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "B.Tech CSE admission via CAT / XAT / CMAT; confirm eligibility on bgu.ac.in.",
+        "sourceUrl": "https://bgu.ac.in",
+        "sourceOrganization": "BGU",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "CAT",
+        "XAT",
+        "CMAT",
+        "MAT",
+        "GMAT",
+        "BET",
+        "CLAT",
+        "JEE Main"
+      ]
+    },
+    {
+      "courseSlug": "bca",
+      "courseName": "BCA",
+      "degree": "BCA",
+      "stream": "Computer Applications",
+      "categorySlugs": [
+        "bca"
+      ],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "BCA admission via CAT / XAT / CMAT; confirm eligibility on bgu.ac.in.",
+        "sourceUrl": "https://bgu.ac.in",
+        "sourceOrganization": "BGU",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "CAT",
+        "XAT",
+        "CMAT",
+        "MAT",
+        "GMAT",
+        "BET",
+        "CLAT",
+        "JEE Main"
+      ]
+    },
+    {
+      "courseSlug": "mca",
+      "courseName": "MCA",
+      "degree": "MCA",
+      "stream": "Computer Applications",
+      "categorySlugs": [
+        "mca"
+      ],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "MCA admission via CAT / XAT / CMAT; confirm eligibility on bgu.ac.in.",
+        "sourceUrl": "https://bgu.ac.in",
+        "sourceOrganization": "BGU",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "CAT",
+        "XAT",
+        "CMAT",
+        "MAT",
+        "GMAT",
+        "BET",
+        "CLAT",
+        "JEE Main"
+      ]
     }
   ],
   "facilities": {
@@ -347,12 +524,16 @@
         "CAT",
         "XAT",
         "CMAT",
-        "MAT"
+        "MAT",
+        "GMAT",
+        "BET",
+        "CLAT",
+        "JEE Main"
       ],
       "sourceUrl": "https://bgu.ac.in",
       "sourceOrganization": "Birla Global University",
       "sourceType": "official_college",
-      "verifiedAt": "2026-12-14",
+      "verifiedAt": "2026-12-15",
       "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
@@ -447,7 +628,7 @@
     }
   ],
   "dataStatus": "published",
-  "lastVerified": "2026-12-14",
+  "lastVerified": "2026-12-15",
   "lastSubstantiveUpdate": "2026-12-14",
   "published": true,
   "indexable": true

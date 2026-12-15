@@ -7,6 +7,7 @@
   "establishedYear": null,
   "description": "Kalinga Institute of Medical Sciences (KIMS) (KIMS Bhubaneswar) is a private deemed university located in Bhubaneswar, Khordha district, Odisha. It offers MBBS, MD/MS, DM/MCh with admissions through NEET UG (MCC Deemed). NIRF Medical #24 (2025); 250 MBBS seats.",
   "highlights": [
+    "Established 2007; NIRF Medical #24 (2025); 250 MBBS seats, 221 MD/MS seats, and 42 DM/MCh seats; constituent of KIIT Deemed to be University.",
     "NIRF Medical #24 (2025); 250 MBBS seats.",
     "Key Programs: MBBS, MD/MS, DM/MCh",
     "Accepted Entrance / Counseling: NEET UG (MCC Deemed)"
@@ -202,6 +203,56 @@
       "admissionExams": [
         "NEET UG (MCC Deemed)"
       ]
+    },
+    {
+      "courseSlug": "md-ms",
+      "courseName": "DM/MCh",
+      "degree": "DM/MCh",
+      "stream": "Medical & Health Sciences",
+      "categorySlugs": [
+        "medical"
+      ],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "DM/MCh admission via NEET UG (MCC Deemed); confirm eligibility on kims.kiit.ac.in.",
+        "sourceUrl": "https://kims.kiit.ac.in",
+        "sourceOrganization": "KIMS Bhubaneswar",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "NEET UG (MCC Deemed)"
+      ]
     }
   ],
   "facilities": {
@@ -230,7 +281,7 @@
       "sourceUrl": "https://kims.kiit.ac.in",
       "sourceOrganization": "KIMS Bhubaneswar",
       "sourceType": "official_college",
-      "verifiedAt": "2026-12-14",
+      "verifiedAt": "2026-12-15",
       "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
@@ -338,7 +389,7 @@
     }
   ],
   "dataStatus": "published",
-  "lastVerified": "2026-12-14",
+  "lastVerified": "2026-12-15",
   "lastSubstantiveUpdate": "2026-12-14",
   "published": true,
   "indexable": true

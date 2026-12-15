@@ -7,6 +7,7 @@
   "establishedYear": 1944,
   "description": "Gangadhar Meher University (GM University) in Sambalpur, Odisha began as Sambalpur College in 1944 and became a unitary state university in 2015. Accredited with NAAC Grade 'A', it offers undergraduate, postgraduate, MBA, MCA, and doctoral programs across Arts, Science, and Commerce.",
   "highlights": [
+    "Premier NAAC A state university in western Odisha (formerly GM Autonomous College).",
     "Premier state university in western Odisha (formerly GM Autonomous College).",
     "Originally established in 1944; upgraded to Unitary State University in 2015",
     "Accredited with NAAC Grade 'A'",
@@ -510,15 +511,16 @@
     },
     "acceptedExams": {
       "value": [
-        "SAMS Odisha (+3) Merit",
+        "SAMS Odisha",
         "CPET Odisha",
-        "OJEE"
+        "OJEE",
+        "SAMS Odisha (+3) Merit"
       ],
       "sourceUrl": "https://www.gmuniversity.ac.in",
       "sourceOrganization": "Gangadhar Meher University",
       "sourceType": "official_college",
-      "verifiedAt": "2026-12-14",
-      "academicYear": "2025-26",
+      "verifiedAt": "2026-12-15",
+      "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
     "applicationWindow": {
@@ -612,7 +614,7 @@
     }
   ],
   "dataStatus": "published",
-  "lastVerified": "2026-12-14",
+  "lastVerified": "2026-12-15",
   "lastSubstantiveUpdate": "2026-12-14",
   "published": true,
   "indexable": true

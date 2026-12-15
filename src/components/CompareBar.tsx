@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { useDirectory } from './DirectoryProvider';
+import { CollegeLogo } from './CollegeLogo';
 
 export function CompareBar() {
   const {
@@ -160,9 +161,16 @@ export function CompareBar() {
                         <Link
                           href={`/colleges/${c.slug}/`}
                           onClick={() => setCompareDrawerOpen(false)}
-                          className="text-[#0f766e] hover:underline"
+                          className="inline-flex items-center gap-2 text-[#0f766e] hover:underline"
                         >
-                          {c.shortName}
+                          <CollegeLogo
+                            name={c.name}
+                            shortName={c.shortName}
+                            logoUrl={c.logoUrl}
+                            ownership={c.ownership}
+                            size="xs"
+                          />
+                          <span>{c.shortName}</span>
                         </Link>
                       </th>
                     ))}

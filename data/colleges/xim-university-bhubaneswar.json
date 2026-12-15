@@ -7,6 +7,7 @@
   "establishedYear": 2013,
   "description": "XIM University (formerly Xavier University, Bhubaneswar) is a state private university established in 2013 and located near Bhubaneswar in Odisha. Home to Xavier Institute of Management (XIMB), it offers MBA, BTech (CSE), BBA/BBM, MCA, MSc, and undergraduate arts and commerce degrees.",
   "highlights": [
+    "NIRF Management #45 (2025) / #43 (2024); XIMB 2026 average package INR 19.05 LPA (median INR 18.15 LPA); main campus at Harirajpur (Puri) & XIMB at Bhubaneswar.",
     "NIRF Management #45 (2025) / #43 (2024); XIMB average package INR 18.25 LPA.",
     "State Private University established under Odisha Act (2013)",
     "Ranked #45 in Management in NIRF India Rankings",
@@ -62,7 +63,6 @@
     "mba",
     "engineering",
     "btech",
-    "mca",
     "bba",
     "general-degree",
     "bsc",
@@ -178,56 +178,6 @@
       ]
     },
     {
-      "courseSlug": "mca",
-      "courseName": "Master of Computer Applications (MCA)",
-      "degree": "MCA",
-      "stream": "Computer Applications",
-      "categorySlugs": [
-        "mca"
-      ],
-      "durationYears": 2,
-      "mode": "Full-time",
-      "intake": {
-        "value": null,
-        "sourceUrl": null,
-        "sourceOrganization": null,
-        "sourceType": null,
-        "verifiedAt": null,
-        "academicYear": null,
-        "verificationStatus": "unverified"
-      },
-      "eligibility": {
-        "value": "Recognized Bachelor's degree in computing or mathematics per XIM University admission guidelines",
-        "sourceUrl": "https://www.xim.edu.in",
-        "sourceOrganization": "XIM University",
-        "sourceType": "official_college",
-        "verifiedAt": "2026-12-14",
-        "academicYear": "2025-26",
-        "verificationStatus": "verified"
-      },
-      "annualFeeInr": {
-        "value": null,
-        "sourceUrl": null,
-        "sourceOrganization": null,
-        "sourceType": null,
-        "verifiedAt": null,
-        "academicYear": null,
-        "verificationStatus": "unverified"
-      },
-      "totalFeeInr": {
-        "value": null,
-        "sourceUrl": null,
-        "sourceOrganization": null,
-        "sourceType": null,
-        "verifiedAt": null,
-        "academicYear": null,
-        "verificationStatus": "unverified"
-      },
-      "admissionExams": [
-        "University Entrance"
-      ]
-    },
-    {
       "courseSlug": "bba",
       "courseName": "Undergraduate Management (BBM / BCom Hons)",
       "degree": "BBA / BBM",
@@ -332,6 +282,123 @@
         "NMAT",
         "XGMT"
       ]
+    },
+    {
+      "courseSlug": "bsc",
+      "courseName": "B.Sc (Hons.)",
+      "degree": "B.Sc (Hons.)",
+      "stream": "Science",
+      "categorySlugs": [
+        "bsc",
+        "general-degree"
+      ],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "B.Sc (Hons.) admission via XAT / CAT / GMAT; confirm eligibility on xim.edu.in.",
+        "sourceUrl": "https://www.xim.edu.in",
+        "sourceOrganization": "XIM University",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "XAT",
+        "CAT",
+        "GMAT",
+        "NMAT",
+        "XGMT",
+        "JEE Main",
+        "XEST",
+        "XLET",
+        "XRAT"
+      ]
+    },
+    {
+      "courseSlug": "phd",
+      "courseName": "Ph.D",
+      "degree": "Ph.D",
+      "stream": "Research & Doctoral Studies",
+      "categorySlugs": [
+        "general-degree"
+      ],
+      "durationYears": 5,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "Ph.D admission via XAT / CAT / GMAT; confirm eligibility on xim.edu.in.",
+        "sourceUrl": "https://www.xim.edu.in",
+        "sourceOrganization": "XIM University",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "XAT",
+        "CAT",
+        "GMAT",
+        "NMAT",
+        "XGMT",
+        "JEE Main",
+        "XEST",
+        "XLET",
+        "XRAT"
+      ]
     }
   ],
   "facilities": {
@@ -361,14 +428,20 @@
       "value": [
         "XAT",
         "CAT",
-        "X-GMT",
-        "JEE Main"
+        "GMAT",
+        "NMAT",
+        "XGMT",
+        "JEE Main",
+        "XEST",
+        "XLET",
+        "XRAT",
+        "X-GMT"
       ],
       "sourceUrl": "https://www.xim.edu.in",
       "sourceOrganization": "XIM University",
       "sourceType": "official_college",
-      "verifiedAt": "2026-12-14",
-      "academicYear": "2025-26",
+      "verifiedAt": "2026-12-15",
+      "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
     "applicationWindow": {
@@ -487,7 +560,7 @@
     }
   ],
   "dataStatus": "published",
-  "lastVerified": "2026-12-14",
+  "lastVerified": "2026-12-15",
   "lastSubstantiveUpdate": "2026-12-14",
   "published": true,
   "indexable": true

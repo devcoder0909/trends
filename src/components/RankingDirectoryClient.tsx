@@ -4,6 +4,7 @@ import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useDirectory } from './DirectoryProvider';
 import { CollegeDetailsModal } from './CollegeDetailsModal';
+import { CollegeLogo } from './CollegeLogo';
 import type {
   CourseRankEntry,
   CourseTabDefinition,
@@ -871,26 +872,38 @@ export function RankingDirectoryClient({
                       <tr key={c.slug} className="align-top transition hover:bg-[#f8fafc]">
                         <td className="num-mono p-3.5 font-semibold text-[#0f766e]">#{idx + 1}</td>
                         <td className="p-3.5">
-                          <Link href={`/colleges/${c.slug}/`} className="font-semibold text-[#0f766e] hover:underline">
-                            {c.name}
-                          </Link>
-                          <div className="mt-0.5 text-xs text-[#475569]">
-                            {c.cityName}, {c.district} ·{' '}
-                            <span className={isGovt ? 'font-semibold text-[#15803d]' : 'text-[#475569]'}>
-                              {c.ownershipDisplay}
-                            </span>
-                          </div>
-                          {c.isFlagship && (
-                            <div className="mt-1.5 flex flex-wrap gap-2 text-[11px] font-semibold text-[#0f766e]">
-                              <Link href={`/colleges/${c.slug}/courses/`} className="hover:underline">Courses</Link>
-                              <span className="text-[#e2e8f0]">·</span>
-                              <Link href={`/colleges/${c.slug}/fees/`} className="hover:underline">Fees</Link>
-                              <span className="text-[#e2e8f0]">·</span>
-                              <Link href={`/colleges/${c.slug}/placements/`} className="hover:underline">Placements</Link>
-                              <span className="text-[#e2e8f0]">·</span>
-                              <Link href={`/colleges/${c.slug}/cutoff/`} className="hover:underline">Cutoff</Link>
+                          <div className="flex items-start gap-3">
+                            <CollegeLogo
+                              name={c.name}
+                              shortName={c.shortName}
+                              logoUrl={c.logoUrl}
+                              ownership={c.ownership}
+                              size="sm"
+                              className="mt-0.5"
+                            />
+                            <div>
+                              <Link href={`/colleges/${c.slug}/`} className="font-semibold text-[#0f766e] hover:underline">
+                                {c.name}
+                              </Link>
+                              <div className="mt-0.5 text-xs text-[#475569]">
+                                {c.cityName}, {c.district} ·{' '}
+                                <span className={isGovt ? 'font-semibold text-[#15803d]' : 'text-[#475569]'}>
+                                  {c.ownershipDisplay}
+                                </span>
+                              </div>
+                              {c.isFlagship && (
+                                <div className="mt-1.5 flex flex-wrap gap-2 text-[11px] font-semibold text-[#0f766e]">
+                                  <Link href={`/colleges/${c.slug}/courses/`} className="hover:underline">Courses</Link>
+                                  <span className="text-[#e2e8f0]">·</span>
+                                  <Link href={`/colleges/${c.slug}/fees/`} className="hover:underline">Fees</Link>
+                                  <span className="text-[#e2e8f0]">·</span>
+                                  <Link href={`/colleges/${c.slug}/placements/`} className="hover:underline">Placements</Link>
+                                  <span className="text-[#e2e8f0]">·</span>
+                                  <Link href={`/colleges/${c.slug}/cutoff/`} className="hover:underline">Cutoff</Link>
+                                </div>
+                              )}
                             </div>
-                          )}
+                          </div>
                         </td>
                         <td className="p-3.5">
                           <div className="num-mono font-semibold text-[#0f172a]">{item.feeLabel}</div>
@@ -960,9 +973,9 @@ export function RankingDirectoryClient({
                 return (
                   <article key={c.slug} className="card-editorial-hover p-5">
                     <div className="flex flex-wrap items-start justify-between gap-3">
-                      <div className="flex items-start gap-3.5">
+                      <div className="flex items-start gap-3">
                         <div
-                          className={`num-mono grid h-11 w-11 shrink-0 place-items-center rounded-lg border text-xs font-semibold ${
+                          className={`num-mono grid h-9 w-9 shrink-0 place-items-center rounded-lg border text-xs font-semibold sm:h-11 sm:w-11 ${
                             idx < 3
                               ? 'border-[#99f6e4] bg-[#f0fdfa] text-[#0f766e]'
                               : 'border-[#e2e8f0] bg-[#f8fafc] text-[#475569]'
@@ -970,6 +983,14 @@ export function RankingDirectoryClient({
                         >
                           #{idx + 1}
                         </div>
+
+                        <CollegeLogo
+                          name={c.name}
+                          shortName={c.shortName}
+                          logoUrl={c.logoUrl}
+                          ownership={c.ownership}
+                          size="md"
+                        />
 
                         <div>
                           <div className="mb-1.5 flex flex-wrap items-center gap-1.5 text-[11px] font-semibold">

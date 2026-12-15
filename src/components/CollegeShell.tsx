@@ -1,23 +1,26 @@
 import Link from 'next/link';
 import type { CollegeRecord } from '@/lib/data/types';
-import { isFlagshipCollege } from '@/lib/data/colleges';
+import { getCollegeLogoUrl, isFlagshipCollege } from '@/lib/data/colleges';
 import { buildCanonical } from '@/lib/seo/meta';
 import { getSeoYear } from '@/lib/seo/year';
 import { Breadcrumbs } from './Breadcrumbs';
 import { CollegeActions } from './CollegeActions';
+import { CollegeLogo } from './CollegeLogo';
 
 interface Props {
   college: CollegeRecord;
   activeTab: 'overview' | 'fees' | 'cutoff' | 'placements' | 'courses';
   h1: string;
   subtitle: string;
+  logoUrl?: string | null;
   children: React.ReactNode;
 }
 
-export function CollegeShell({ college, activeTab, h1, subtitle, children }: Props) {
+export async function CollegeShell({ college, activeTab, h1, subtitle, logoUrl, children }: Props) {
   const { academicSession, lastUpdatedDisplay } = getSeoYear();
   const focusName = college.shortName || college.name;
   const isFlagship = isFlagshipCollege(college.slug);
+  const resolvedLogoUrl = logoUrl !== undefined ? logoUrl : await getCollegeLogoUrl(college.slug);
   const naac = college.accreditations.find((a) => a.body === 'NAAC');
   const nirf = college.rankings.find((r) => r.framework === 'NIRF');
   const isGovt = college.ownership === 'Government' || college.ownership === 'Government-Aided';
@@ -47,14 +50,6 @@ export function CollegeShell({ college, activeTab, h1, subtitle, children }: Pro
         ]
       : []),
   ];
-
-  const monogram = focusName
-    .replace(/[^a-zA-Z0-9\s]/g, ' ')
-    .trim()
-    .split(/\s+/)
-    .slice(0, 3)
-    .map((w) => w[0]?.toUpperCase() || '')
-    .join('') || 'OC';
 
   return (
     <div className="space-y-6">
@@ -88,12 +83,13 @@ export function CollegeShell({ college, activeTab, h1, subtitle, children }: Pro
         </div>
 
         <div className="flex items-start gap-4">
-          <span
-            aria-hidden="true"
-            className="num-mono hidden h-12 w-12 shrink-0 place-items-center rounded-lg border border-[#e2e8f0] bg-[#f8fafc] text-xs font-semibold text-[#0f766e] sm:inline-grid"
-          >
-            {monogram}
-          </span>
+          <CollegeLogo
+            name={college.name}
+            shortName={focusName}
+            logoUrl={resolvedLogoUrl}
+            ownership={college.ownership}
+            size="lg"
+          />
           <div>
             <h1 className="text-2xl font-semibold tracking-[-0.6px] text-[#0f172a] sm:text-[32px] sm:leading-[1.2]">
               {h1}

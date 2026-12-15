@@ -20,7 +20,7 @@
   "pincode": null,
   "institutionType": "State Government College",
   "ownership": "Government",
-  "officialWebsite": "https://rajdhanicollege.org",
+  "officialWebsite": "https://rajdhanicollege.org.in",
   "officialWebsiteUnavailableReason": null,
   "affiliation": [
     {
@@ -60,7 +60,9 @@
   "categorySlugs": [
     "bsc",
     "general-degree",
-    "bca"
+    "bca",
+    "mba",
+    "bba"
   ],
   "courses": [
     {
@@ -213,6 +215,261 @@
       "admissionExams": [
         "SAMS Odisha (+3)"
       ]
+    },
+    {
+      "courseSlug": "bcom",
+      "courseName": "B.Com",
+      "degree": "B.Com",
+      "stream": "Commerce & Finance",
+      "categorySlugs": [
+        "general-degree"
+      ],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "B.Com admission via SAMS Odisha (+3) / CPET Odisha; confirm eligibility on rajdhanicollege.org.in.",
+        "sourceUrl": "https://rajdhanicollege.org.in",
+        "sourceOrganization": "Rajdhani College",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "SAMS Odisha (+3)",
+        "CPET Odisha"
+      ]
+    },
+    {
+      "courseSlug": "bba",
+      "courseName": "BBA",
+      "degree": "BBA",
+      "stream": "Management",
+      "categorySlugs": [
+        "bba"
+      ],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "BBA admission via SAMS Odisha (+3) / CPET Odisha; confirm eligibility on rajdhanicollege.org.in.",
+        "sourceUrl": "https://rajdhanicollege.org.in",
+        "sourceOrganization": "Rajdhani College",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "SAMS Odisha (+3)",
+        "CPET Odisha"
+      ]
+    },
+    {
+      "courseSlug": "mba",
+      "courseName": "MBA (ABM)",
+      "degree": "MBA (ABM)",
+      "stream": "Management",
+      "categorySlugs": [
+        "mba"
+      ],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "MBA (ABM) admission via SAMS Odisha (+3) / CPET Odisha; confirm eligibility on rajdhanicollege.org.in.",
+        "sourceUrl": "https://rajdhanicollege.org.in",
+        "sourceOrganization": "Rajdhani College",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "SAMS Odisha (+3)",
+        "CPET Odisha"
+      ]
+    },
+    {
+      "courseSlug": "general-degree",
+      "courseName": "B.Ed",
+      "degree": "B.Ed",
+      "stream": "General Degree",
+      "categorySlugs": [
+        "general-degree"
+      ],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "B.Ed admission via SAMS Odisha (+3) / CPET Odisha; confirm eligibility on rajdhanicollege.org.in.",
+        "sourceUrl": "https://rajdhanicollege.org.in",
+        "sourceOrganization": "Rajdhani College",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "SAMS Odisha (+3)",
+        "CPET Odisha"
+      ]
+    },
+    {
+      "courseSlug": "msc",
+      "courseName": "MA",
+      "degree": "MA",
+      "stream": "Postgraduate Studies",
+      "categorySlugs": [
+        "general-degree"
+      ],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "MA admission via SAMS Odisha (+3) / CPET Odisha; confirm eligibility on rajdhanicollege.org.in.",
+        "sourceUrl": "https://rajdhanicollege.org.in",
+        "sourceOrganization": "Rajdhani College",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "SAMS Odisha (+3)",
+        "CPET Odisha"
+      ]
     }
   ],
   "facilities": {
@@ -236,12 +493,13 @@
     },
     "acceptedExams": {
       "value": [
-        "SAMS Odisha (+3)"
+        "SAMS Odisha (+3)",
+        "CPET Odisha"
       ],
-      "sourceUrl": "https://rajdhanicollege.org",
+      "sourceUrl": "https://rajdhanicollege.org.in",
       "sourceOrganization": "Rajdhani College",
       "sourceType": "official_college",
-      "verifiedAt": "2026-12-14",
+      "verifiedAt": "2026-12-15",
       "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
@@ -336,7 +594,7 @@
     }
   ],
   "dataStatus": "published",
-  "lastVerified": "2026-12-14",
+  "lastVerified": "2026-12-15",
   "lastSubstantiveUpdate": "2026-12-14",
   "published": true,
   "indexable": true

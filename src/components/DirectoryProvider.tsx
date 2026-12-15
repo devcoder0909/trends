@@ -19,6 +19,7 @@ export interface CompactCollegeInfo {
   courses: string[];
   streams: string[];
   officialWebsite: string | null;
+  logoUrl: string | null;
   isFlagship: boolean;
 }
 

@@ -7,6 +7,7 @@
   "establishedYear": null,
   "description": "ASBM University (ASBM University) is a private private university located in Bhubaneswar, Khordha district, Odisha. It offers MBA, BBA, B.Com, BA, Law with admissions through CAT, XAT, MAT, CMAT. Management-focused private university in Chandaka, Bhubaneswar.",
   "highlights": [
+    "Management-focused private university in Chandaka, Bhubaneswar (ACBSP-accredited School of Business).",
     "Management-focused private university in Chandaka, Bhubaneswar.",
     "Key Programs: MBA, BBA, B.Com, BA, Law",
     "Accepted Entrance / Counseling: CAT, XAT, MAT, CMAT"
@@ -49,7 +50,12 @@
     "mba",
     "bba",
     "general-degree",
-    "law"
+    "law",
+    "engineering",
+    "btech",
+    "bca",
+    "mca",
+    "bsc"
   ],
   "courses": [
     {
@@ -317,6 +323,298 @@
         "MAT",
         "CMAT"
       ]
+    },
+    {
+      "courseSlug": "mba",
+      "courseName": "IPM",
+      "degree": "IPM",
+      "stream": "Management",
+      "categorySlugs": [
+        "mba"
+      ],
+      "durationYears": 5,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "IPM admission via CAT / XAT / MAT; confirm eligibility on asbm.ac.in.",
+        "sourceUrl": "https://asbm.ac.in",
+        "sourceOrganization": "ASBM",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "CAT",
+        "XAT",
+        "MAT",
+        "CMAT",
+        "ATMA",
+        "ASBMUEE",
+        "CLAT",
+        "JEE Main",
+        "CUET UG"
+      ]
+    },
+    {
+      "courseSlug": "btech",
+      "courseName": "B.Tech",
+      "degree": "B.Tech",
+      "stream": "Engineering & Technology",
+      "categorySlugs": [
+        "engineering",
+        "btech"
+      ],
+      "durationYears": 4,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "B.Tech admission via CAT / XAT / MAT; confirm eligibility on asbm.ac.in.",
+        "sourceUrl": "https://asbm.ac.in",
+        "sourceOrganization": "ASBM",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "CAT",
+        "XAT",
+        "MAT",
+        "CMAT",
+        "ATMA",
+        "ASBMUEE",
+        "CLAT",
+        "JEE Main",
+        "CUET UG"
+      ]
+    },
+    {
+      "courseSlug": "bca",
+      "courseName": "BCA",
+      "degree": "BCA",
+      "stream": "Computer Applications",
+      "categorySlugs": [
+        "bca"
+      ],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "BCA admission via CAT / XAT / MAT; confirm eligibility on asbm.ac.in.",
+        "sourceUrl": "https://asbm.ac.in",
+        "sourceOrganization": "ASBM",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "CAT",
+        "XAT",
+        "MAT",
+        "CMAT",
+        "ATMA",
+        "ASBMUEE",
+        "CLAT",
+        "JEE Main",
+        "CUET UG"
+      ]
+    },
+    {
+      "courseSlug": "mca",
+      "courseName": "MCA",
+      "degree": "MCA",
+      "stream": "Computer Applications",
+      "categorySlugs": [
+        "mca"
+      ],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "MCA admission via CAT / XAT / MAT; confirm eligibility on asbm.ac.in.",
+        "sourceUrl": "https://asbm.ac.in",
+        "sourceOrganization": "ASBM",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "CAT",
+        "XAT",
+        "MAT",
+        "CMAT",
+        "ATMA",
+        "ASBMUEE",
+        "CLAT",
+        "JEE Main",
+        "CUET UG"
+      ]
+    },
+    {
+      "courseSlug": "bsc",
+      "courseName": "B.Sc",
+      "degree": "B.Sc",
+      "stream": "Science",
+      "categorySlugs": [
+        "bsc",
+        "general-degree"
+      ],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "B.Sc admission via CAT / XAT / MAT; confirm eligibility on asbm.ac.in.",
+        "sourceUrl": "https://asbm.ac.in",
+        "sourceOrganization": "ASBM",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "CAT",
+        "XAT",
+        "MAT",
+        "CMAT",
+        "ATMA",
+        "ASBMUEE",
+        "CLAT",
+        "JEE Main",
+        "CUET UG"
+      ]
     }
   ],
   "facilities": {
@@ -343,12 +641,17 @@
         "CAT",
         "XAT",
         "MAT",
-        "CMAT"
+        "CMAT",
+        "ATMA",
+        "ASBMUEE",
+        "CLAT",
+        "JEE Main",
+        "CUET UG"
       ],
       "sourceUrl": "https://asbm.ac.in",
       "sourceOrganization": "ASBM University",
       "sourceType": "official_college",
-      "verifiedAt": "2026-12-14",
+      "verifiedAt": "2026-12-15",
       "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
@@ -443,7 +746,7 @@
     }
   ],
   "dataStatus": "published",
-  "lastVerified": "2026-12-14",
+  "lastVerified": "2026-12-15",
   "lastSubstantiveUpdate": "2026-12-14",
   "published": true,
   "indexable": true

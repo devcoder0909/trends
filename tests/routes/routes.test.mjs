@@ -201,5 +201,9 @@ test('BTech & MBA ranking pages render hybrid Card/Table view toggles, facet cou
     assert.equal(html.includes('Table View'), true);
     assert.equal(html.includes('FILTERS ('), true);
     assert.equal(html.includes('OSSP e-Medhabruti / TFW'), true);
+    assert.equal(html.includes('/images/colleges/'), true);
   }
+
+  const iitHtml = await fs.readFile(path.resolve('out/colleges/iit-bhubaneswar/index.html'), 'utf8');
+  assert.equal(iitHtml.includes('/images/colleges/iit-bhubaneswar.svg'), true);
 });

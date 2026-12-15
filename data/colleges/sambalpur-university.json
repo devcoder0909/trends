@@ -7,6 +7,7 @@
   "establishedYear": null,
   "description": "Sambalpur University (Jyoti Vihar) (Sambalpur University) is a government state public university located in Burla (Sambalpur), Sambalpur district, Odisha. It offers M.Sc, MA, MBA, MCA, B.Tech (SUIIT), Ph.D with admissions through CPET Odisha, OJEE. Major state university in western Odisha; includes SUIIT for technical programs.",
   "highlights": [
+    "NAAC A (3rd Cycle) state university in western Odisha; includes SUIIT for B.Tech, M.Tech & MCA.",
     "Major state university in western Odisha; includes SUIIT for technical programs.",
     "Key Programs: M.Sc, MA, MBA, MCA, B.Tech (SUIIT), Ph.D",
     "Accepted Entrance / Counseling: CPET Odisha, OJEE"
@@ -385,12 +386,13 @@
     "acceptedExams": {
       "value": [
         "CPET Odisha",
-        "OJEE"
+        "OJEE",
+        "SUET"
       ],
       "sourceUrl": "https://suniv.ac.in",
       "sourceOrganization": "Sambalpur University",
       "sourceType": "official_college",
-      "verifiedAt": "2026-12-14",
+      "verifiedAt": "2026-12-15",
       "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
@@ -485,7 +487,7 @@
     }
   ],
   "dataStatus": "published",
-  "lastVerified": "2026-12-14",
+  "lastVerified": "2026-12-15",
   "lastSubstantiveUpdate": "2026-12-14",
   "published": true,
   "indexable": true

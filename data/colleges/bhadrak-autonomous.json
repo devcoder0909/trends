@@ -20,7 +20,7 @@
   "pincode": null,
   "institutionType": "Autonomous Government College",
   "ownership": "Government",
-  "officialWebsite": "https://bhadrakcollege.nic.in",
+  "officialWebsite": "https://bhadrakcollege.ac.in",
   "officialWebsiteUnavailableReason": null,
   "affiliation": [
     {
@@ -62,7 +62,9 @@
     "general-degree",
     "bca",
     "mca",
-    "autonomous"
+    "autonomous",
+    "mba",
+    "bba"
   ],
   "courses": [
     {
@@ -321,6 +323,162 @@
         "SAMS Odisha (+3)",
         "OJEE (MCA)"
       ]
+    },
+    {
+      "courseSlug": "bcom",
+      "courseName": "B.Com",
+      "degree": "B.Com",
+      "stream": "Commerce & Finance",
+      "categorySlugs": [
+        "general-degree"
+      ],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "B.Com admission via SAMS Odisha (+3) / CPET Odisha / OJEE (MCA); confirm eligibility on bhadrakcollege.ac.in.",
+        "sourceUrl": "https://bhadrakcollege.ac.in",
+        "sourceOrganization": "Bhadrak Autonomous College",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "SAMS Odisha (+3)",
+        "CPET Odisha",
+        "OJEE (MCA)"
+      ]
+    },
+    {
+      "courseSlug": "bba",
+      "courseName": "BBA",
+      "degree": "BBA",
+      "stream": "Management",
+      "categorySlugs": [
+        "bba"
+      ],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "BBA admission via SAMS Odisha (+3) / CPET Odisha / OJEE (MCA); confirm eligibility on bhadrakcollege.ac.in.",
+        "sourceUrl": "https://bhadrakcollege.ac.in",
+        "sourceOrganization": "Bhadrak Autonomous College",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "SAMS Odisha (+3)",
+        "CPET Odisha",
+        "OJEE (MCA)"
+      ]
+    },
+    {
+      "courseSlug": "mba",
+      "courseName": "MBA",
+      "degree": "MBA",
+      "stream": "Management",
+      "categorySlugs": [
+        "mba"
+      ],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "MBA admission via SAMS Odisha (+3) / CPET Odisha / OJEE (MCA); confirm eligibility on bhadrakcollege.ac.in.",
+        "sourceUrl": "https://bhadrakcollege.ac.in",
+        "sourceOrganization": "Bhadrak Autonomous College",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "SAMS Odisha (+3)",
+        "CPET Odisha",
+        "OJEE (MCA)"
+      ]
     }
   ],
   "facilities": {
@@ -345,12 +503,13 @@
     "acceptedExams": {
       "value": [
         "SAMS Odisha (+3)",
+        "CPET Odisha",
         "OJEE (MCA)"
       ],
-      "sourceUrl": "https://bhadrakcollege.nic.in",
+      "sourceUrl": "https://bhadrakcollege.ac.in",
       "sourceOrganization": "Bhadrak Autonomous College",
       "sourceType": "official_college",
-      "verifiedAt": "2026-12-14",
+      "verifiedAt": "2026-12-15",
       "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
@@ -445,7 +604,7 @@
     }
   ],
   "dataStatus": "published",
-  "lastVerified": "2026-12-14",
+  "lastVerified": "2026-12-15",
   "lastSubstantiveUpdate": "2026-12-14",
   "published": true,
   "indexable": true

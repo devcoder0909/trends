@@ -7,6 +7,7 @@
   "establishedYear": null,
   "description": "GIET University, Gunupur (GIET University) is a private private university located in Gunupur, Rayagada district, Odisha. It offers B.Tech, M.Tech, MBA, MCA, BCA, B.Sc Agriculture with admissions through GIETEE, OJEE, JEE Main. 1,140 BTech seats; ranked #32/63 in India for BCA (2024); large residential campus.",
   "highlights": [
+    "1,140 BTech seats; NIRF Engineering 201-300 (2024 & 2025) & NIRF 2024 University 151-200; NAAC-accredited residential campus.",
     "1,140 BTech seats; ranked #32/63 in India for BCA (2024); large residential campus.",
     "Key Programs: B.Tech, M.Tech, MBA, MCA, BCA, B.Sc Agriculture",
     "Accepted Entrance / Counseling: GIETEE, OJEE, JEE Main"
@@ -454,7 +455,7 @@
       "sourceUrl": "https://giet.edu",
       "sourceOrganization": "GIET University",
       "sourceType": "official_college",
-      "verifiedAt": "2026-12-14",
+      "verifiedAt": "2026-12-15",
       "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
@@ -549,7 +550,7 @@
     }
   ],
   "dataStatus": "published",
-  "lastVerified": "2026-12-14",
+  "lastVerified": "2026-12-15",
   "lastSubstantiveUpdate": "2026-12-14",
   "published": true,
   "indexable": true

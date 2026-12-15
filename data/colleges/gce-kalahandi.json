@@ -7,6 +7,7 @@
   "establishedYear": null,
   "description": "Government College of Engineering (GCE), Kalahandi (GCE Kalahandi) is a government autonomous government college located in Bhawanipatna, Kalahandi district, Odisha. It offers B.Tech, M.Tech with admissions through OJEE, JEE Main. Autonomous state government engineering college serving western/southern Odisha.",
   "highlights": [
+    "Autonomous state government engineering college under BPUT serving western/southern Odisha; BTech fees ~INR 1.17L-1.63L.",
     "Autonomous state government engineering college serving western/southern Odisha.",
     "Key Programs: B.Tech, M.Tech",
     "Accepted Entrance / Counseling: OJEE, JEE Main"
@@ -182,7 +183,7 @@
       "sourceUrl": "https://gcekbpatna.ac.in",
       "sourceOrganization": "GCE Kalahandi",
       "sourceType": "official_college",
-      "verifiedAt": "2026-12-14",
+      "verifiedAt": "2026-12-15",
       "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
@@ -277,7 +278,7 @@
     }
   ],
   "dataStatus": "published",
-  "lastVerified": "2026-12-14",
+  "lastVerified": "2026-12-15",
   "lastSubstantiveUpdate": "2026-12-14",
   "published": true,
   "indexable": true

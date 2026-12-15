@@ -1,0 +1,408 @@
+[
+  {
+    "id": "iit-bhubaneswar",
+    "name": "Indian Institute of Technology (IIT) Bhubaneswar",
+    "domain": "iitbbs.ac.in",
+    "filename": "iit-bhubaneswar.svg",
+    "source": "Wikimedia"
+  },
+  {
+    "id": "nit-rourkela",
+    "name": "National Institute of Technology (NIT) Rourkela",
+    "domain": "nitrkl.ac.in",
+    "filename": "nit-rourkela.svg",
+    "source": "Wikimedia"
+  },
+  {
+    "id": "aiims-bhubaneswar",
+    "name": "All India Institute of Medical Sciences (AIIMS) Bhubaneswar",
+    "domain": "aiimsbhubaneswar.nic.in",
+    "filename": "aiims-bhubaneswar.png",
+    "source": "Wikimedia"
+  },
+  {
+    "id": "iim-sambalpur",
+    "name": "Indian Institute of Management (IIM) Sambalpur",
+    "domain": "iimsambalpur.ac.in",
+    "filename": "iim-sambalpur.svg",
+    "source": "Wikimedia"
+  },
+  {
+    "id": "niser-bhubaneswar",
+    "name": "National Institute of Science Education and Research (NISER)",
+    "domain": "niser.ac.in",
+    "filename": "niser-bhubaneswar.svg",
+    "source": "Wikimedia"
+  },
+  {
+    "id": "iiser-berhampur",
+    "name": "Indian Institute of Science Education and Research (IISER) Berhampur",
+    "domain": "iiserbpr.ac.in",
+    "filename": "iiser-berhampur.svg",
+    "source": "Wikimedia"
+  },
+  {
+    "id": "kiit-bhubaneswar",
+    "name": "Kalinga Institute of Industrial Technology (KIIT)",
+    "domain": "kiit.ac.in",
+    "filename": "kiit-bhubaneswar.svg",
+    "source": "Wikimedia"
+  },
+  {
+    "id": "soa-university",
+    "name": "Siksha 'O' Anusandhan (SOA) University",
+    "domain": "soa.ac.in",
+    "filename": "soa-university.png",
+    "source": "Domain Icon"
+  },
+  {
+    "id": "xim-university",
+    "name": "XIM University (incl. XIMB Bhubaneswar)",
+    "domain": "xim.edu.in",
+    "filename": "xim-university.png",
+    "source": "Wikimedia"
+  },
+  {
+    "id": "utkal-university",
+    "name": "Utkal University (Vani Vihar)",
+    "domain": "utkaluniversity.ac.in",
+    "filename": "utkal-university.png",
+    "source": "Wikimedia"
+  },
+  {
+    "id": "outr-bhubaneswar",
+    "name": "Odisha University of Technology and Research (OUTR)",
+    "domain": "outr.ac.in",
+    "filename": "outr-bhubaneswar.png",
+    "source": "Wikimedia"
+  },
+  {
+    "id": "vssut-burla",
+    "name": "Veer Surendra Sai University of Technology (VSSUT)",
+    "domain": "vssut.ac.in",
+    "filename": "vssut-burla.svg",
+    "source": "Wikimedia"
+  },
+  {
+    "id": "iiit-bhubaneswar",
+    "name": "International Institute of Information Technology (IIIT) Bhubaneswar",
+    "domain": "iiit-bh.ac.in",
+    "filename": "iiit-bhubaneswar.png",
+    "source": "Wikimedia"
+  },
+  {
+    "id": "igit-sarang",
+    "name": "Indira Gandhi Institute of Technology (IGIT), Sarang",
+    "domain": "igitsarang.ac.in",
+    "filename": "igit-sarang.png",
+    "source": "Wikimedia"
+  },
+  {
+    "id": "pmec-berhampur",
+    "name": "Parala Maharaja Engineering College (PMEC), Berhampur",
+    "domain": "pmec.ac.in",
+    "filename": "pmec-berhampur.jpg",
+    "source": "Wikimedia"
+  },
+  {
+    "id": "gce-keonjhar",
+    "name": "Government College of Engineering (GCE), Keonjhar",
+    "domain": "gcekjr.ac.in",
+    "filename": "gce-keonjhar.png",
+    "source": "Domain Icon"
+  },
+  {
+    "id": "gce-kalahandi",
+    "name": "Government College of Engineering (GCE), Kalahandi",
+    "domain": "gcekbpatna.ac.in",
+    "filename": "gce-kalahandi.png",
+    "source": "Domain Icon"
+  },
+  {
+    "id": "bput-rourkela",
+    "name": "Biju Patnaik University of Technology (BPUT)",
+    "domain": "bput.ac.in",
+    "filename": "bput-rourkela.png",
+    "source": "Wikimedia"
+  },
+  {
+    "id": "ict-bhubaneswar",
+    "name": "Institute of Chemical Technology (ICT-IOC), Bhubaneswar",
+    "domain": "iocb.ictmumbai.edu.in",
+    "filename": "ict-bhubaneswar.png",
+    "source": "Wikimedia"
+  },
+  {
+    "id": "cv-raman-global",
+    "name": "C.V. Raman Global University (CGU)",
+    "domain": "cgu-odisha.ac.in",
+    "filename": "cv-raman-global.png",
+    "source": "Wikimedia"
+  },
+  {
+    "id": "silicon-university",
+    "name": "Silicon University (Silicon Institute of Technology)",
+    "domain": "silicon.ac.in",
+    "filename": "silicon-university.png",
+    "source": "Domain Icon"
+  },
+  {
+    "id": "centurion-university",
+    "name": "Centurion University of Technology & Management (CUTM)",
+    "domain": "cutm.ac.in",
+    "filename": "centurion-university.svg",
+    "source": "Wikimedia"
+  },
+  {
+    "id": "giet-university",
+    "name": "GIET University, Gunupur",
+    "domain": "giet.edu",
+    "filename": "giet-university.jpg",
+    "source": "Domain Icon"
+  },
+  {
+    "id": "driems-university",
+    "name": "DRIEMS University, Cuttack",
+    "domain": "driems.ac.in",
+    "filename": "driems-university.jpg",
+    "source": "Domain Icon"
+  },
+  {
+    "id": "nist-university",
+    "name": "NIST University, Berhampur",
+    "domain": "nist.edu",
+    "filename": "nist-university.svg",
+    "source": "Wikimedia"
+  },
+  {
+    "id": "gift-autonomous",
+    "name": "Gandhi Institute For Technology (GIFT Autonomous)",
+    "domain": "gift.edu.in",
+    "filename": "gift-autonomous.png",
+    "source": "Wikimedia"
+  },
+  {
+    "id": "gita-autonomous",
+    "name": "GITA Autonomous College, Bhubaneswar",
+    "domain": "gita.edu.in",
+    "filename": "gita-autonomous.png",
+    "source": "Domain Icon"
+  },
+  {
+    "id": "gec-autonomous",
+    "name": "Gandhi Engineering College (GEC Autonomous)",
+    "domain": "gec.edu.in",
+    "filename": "gec-autonomous.png",
+    "source": "Domain Icon"
+  },
+  {
+    "id": "trident-academy",
+    "name": "Trident Academy of Technology (TAT)",
+    "domain": "tat.trident.ac.in",
+    "filename": "trident-academy.png",
+    "source": "Domain Icon"
+  },
+  {
+    "id": "ce-bhubaneswar",
+    "name": "College of Engineering Bhubaneswar (CEB / COEB)",
+    "domain": "coeb.ac.in",
+    "filename": "ce-bhubaneswar.png",
+    "source": "Wikimedia"
+  },
+  {
+    "id": "scb-medical-cuttack",
+    "name": "SCB Medical College and Hospital, Cuttack",
+    "domain": "scbmch.in",
+    "filename": "scb-medical-cuttack.svg",
+    "source": "Wikimedia"
+  },
+  {
+    "id": "mkcg-berhampur",
+    "name": "MKCG Medical College and Hospital, Berhampur",
+    "domain": "mkcgmch.org",
+    "filename": "mkcg-berhampur.svg",
+    "source": "Wikimedia"
+  },
+  {
+    "id": "vimsar-burla",
+    "name": "Veer Surendra Sai Institute of Medical Sciences and Research (VIMSAR)",
+    "domain": "vimsar.ac.in",
+    "filename": "vimsar-burla.png",
+    "source": "Wikimedia"
+  },
+  {
+    "id": "prm-baripada",
+    "name": "Pt. Raghunath Murmu Medical College and Hospital, Baripada",
+    "domain": "prmmch.nic.in",
+    "filename": "prm-baripada.svg",
+    "source": "Monogram"
+  },
+  {
+    "id": "sln-koraput",
+    "name": "Saheed Laxman Nayak Medical College and Hospital, Koraput",
+    "domain": "slnmch.nic.in",
+    "filename": "sln-koraput.svg",
+    "source": "Monogram"
+  },
+  {
+    "id": "fm-medical-balasore",
+    "name": "Fakir Mohan Medical College and Hospital, Balasore",
+    "domain": "fmmch.nic.in",
+    "filename": "fm-medical-balasore.svg",
+    "source": "Monogram"
+  },
+  {
+    "id": "bb-medical-balangir",
+    "name": "Bhima Bhoi Medical College and Hospital, Balangir",
+    "domain": "bbmch.nic.in",
+    "filename": "bb-medical-balangir.svg",
+    "source": "Monogram"
+  },
+  {
+    "id": "sjmch-puri",
+    "name": "Sri Jagannath Medical College and Hospital, Puri",
+    "domain": "sjmchpuri.nic.in",
+    "filename": "sjmch-puri.svg",
+    "source": "Wikimedia"
+  },
+  {
+    "id": "kims-bhubaneswar",
+    "name": "Kalinga Institute of Medical Sciences (KIMS)",
+    "domain": "kims.kiit.ac.in",
+    "filename": "kims-bhubaneswar.svg",
+    "source": "Wikimedia"
+  },
+  {
+    "id": "ims-sum-hospital",
+    "name": "Institute of Medical Sciences and SUM Hospital (Campus I & II)",
+    "domain": "soa.ac.in",
+    "filename": "ims-sum-hospital.svg",
+    "source": "Wikimedia"
+  },
+  {
+    "id": "hitech-medical-bbsr",
+    "name": "Hi-Tech Medical College and Hospital, Bhubaneswar",
+    "domain": "hi-techmedical.org",
+    "filename": "hitech-medical-bbsr.svg",
+    "source": "Monogram"
+  },
+  {
+    "id": "hitech-medical-rkl",
+    "name": "Hi-Tech Medical College and Hospital, Rourkela",
+    "domain": "hi-techmedicalrourkela.org",
+    "filename": "hitech-medical-rkl.svg",
+    "source": "Monogram"
+  },
+  {
+    "id": "imi-bhubaneswar",
+    "name": "International Management Institute (IMI) Bhubaneswar",
+    "domain": "imibh.edu.in",
+    "filename": "imi-bhubaneswar.png",
+    "source": "Wikimedia"
+  },
+  {
+    "id": "birla-global-university",
+    "name": "Birla Global University (BGU)",
+    "domain": "bgu.ac.in",
+    "filename": "birla-global-university.svg",
+    "source": "Monogram"
+  },
+  {
+    "id": "asbm-university",
+    "name": "ASBM University",
+    "domain": "asbm.ac.in",
+    "filename": "asbm-university.png",
+    "source": "Wikimedia"
+  },
+  {
+    "id": "sri-sri-university",
+    "name": "Sri Sri University",
+    "domain": "srisriuniversity.edu.in",
+    "filename": "sri-sri-university.png",
+    "source": "Wikimedia"
+  },
+  {
+    "id": "rcm-bhubaneswar",
+    "name": "Regional College of Management (RCM), Bhubaneswar",
+    "domain": "rcm.ac.in",
+    "filename": "rcm-bhubaneswar.svg",
+    "source": "Monogram"
+  },
+  {
+    "id": "ravenshaw-university",
+    "name": "Ravenshaw University, Cuttack",
+    "domain": "ravenshawuniversity.ac.in",
+    "filename": "ravenshaw-university.png",
+    "source": "Wikimedia"
+  },
+  {
+    "id": "rama-devi-university",
+    "name": "Rama Devi Women's University",
+    "domain": "rdwu.ac.in",
+    "filename": "rama-devi-university.png",
+    "source": "Wikimedia"
+  },
+  {
+    "id": "gangadhar-meher-university",
+    "name": "Gangadhar Meher (GM) University, Sambalpur",
+    "domain": "gmuniversity.ac.in",
+    "filename": "gangadhar-meher-university.png",
+    "source": "Wikimedia"
+  },
+  {
+    "id": "berhampur-university",
+    "name": "Berhampur University",
+    "domain": "buodisha.edu.in",
+    "filename": "berhampur-university.svg",
+    "source": "Monogram"
+  },
+  {
+    "id": "sambalpur-university",
+    "name": "Sambalpur University (Jyoti Vihar)",
+    "domain": "suniv.ac.in",
+    "filename": "sambalpur-university.png",
+    "source": "Wikimedia"
+  },
+  {
+    "id": "fakir-mohan-university",
+    "name": "Fakir Mohan University, Balasore",
+    "domain": "fmuniversity.nic.in",
+    "filename": "fakir-mohan-university.png",
+    "source": "Wikimedia"
+  },
+  {
+    "id": "ouat-bhubaneswar",
+    "name": "Odisha University of Agriculture and Technology (OUAT)",
+    "domain": "ouat.ac.in",
+    "filename": "ouat-bhubaneswar.png",
+    "source": "Wikimedia"
+  },
+  {
+    "id": "bjb-autonomous",
+    "name": "Buxi Jagabandhu Bidyadhar (BJB) Autonomous College",
+    "domain": "bjbcollege.in",
+    "filename": "bjb-autonomous.svg",
+    "source": "Monogram"
+  },
+  {
+    "id": "rajdhani-college",
+    "name": "Rajdhani College, Bhubaneswar",
+    "domain": "rajdhanicollege.org",
+    "filename": "rajdhani-college.svg",
+    "source": "Monogram"
+  },
+  {
+    "id": "bhadrak-autonomous",
+    "name": "Bhadrak Autonomous College",
+    "domain": "bhadrakcollege.nic.in",
+    "filename": "bhadrak-autonomous.svg",
+    "source": "Monogram"
+  },
+  {
+    "id": "mpc-autonomous",
+    "name": "Maharaja Purna Chandra (MPC) Autonomous College, Baripada",
+    "domain": "mpcautocollege.org.in",
+    "filename": "mpc-autonomous.svg",
+    "source": "Monogram"
+  }
+]

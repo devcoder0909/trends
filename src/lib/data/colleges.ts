@@ -52,6 +52,12 @@ export interface MasterCollegeRecord {
 let cachedColleges: CollegeRecord[] | null = null;
 let cachedSeedHighlights: Map<string, string> | null = null;
 let cachedMasterMap: Map<string, MasterCollegeRecord> | null = null;
+let cachedLogoMap: Map<string, string> | null = null;
+
+interface LogoManifestEntry {
+  id: string;
+  filename: string;
+}
 
 const ALIASES: Record<string, string> = {
   'soa-university': 'soa-university-bhubaneswar',
@@ -109,6 +115,30 @@ export async function getMasterCollegesMap(): Promise<Map<string, MasterCollegeR
 export async function getMasterCollegeBySlug(slug: string): Promise<MasterCollegeRecord | undefined> {
   const map = await getMasterCollegesMap();
   return map.get(resolveCollegeSlug(slug));
+}
+
+export async function getCollegeLogoMap(): Promise<Map<string, string>> {
+  if (cachedLogoMap) return cachedLogoMap;
+  const map = new Map<string, string>();
+  try {
+    const raw = await fs.readFile(path.join(DATA_ROOT, 'odisha_college_logos', 'manifest.json'), 'utf8');
+    const entries = JSON.parse(raw) as LogoManifestEntry[];
+    for (const entry of entries) {
+      if (!entry?.id || !entry?.filename) continue;
+      const url = `/images/colleges/${entry.filename}`;
+      map.set(entry.id, url);
+      map.set(resolveCollegeSlug(entry.id), url);
+    }
+  } catch {
+    // Logo manifest optional fallback
+  }
+  cachedLogoMap = map;
+  return map;
+}
+
+export async function getCollegeLogoUrl(slug: string): Promise<string | null> {
+  const map = await getCollegeLogoMap();
+  return map.get(slug) ?? map.get(resolveCollegeSlug(slug)) ?? null;
 }
 
 export async function getPublishedColleges(): Promise<CollegeRecord[]> {
@@ -231,10 +261,11 @@ export function extractCollegeDisplayStats(
 }
 
 export async function getCompactColleges() {
-  const [colleges, seedMap, masterMap] = await Promise.all([
+  const [colleges, seedMap, masterMap, logoMap] = await Promise.all([
     getPublishedColleges(),
     getSeedHighlightsMap(),
     getMasterCollegesMap(),
+    getCollegeLogoMap(),
   ]);
   return colleges.map((c) => {
     const stats = extractCollegeDisplayStats(c, seedMap.get(c.slug), masterMap.get(c.slug));
@@ -255,6 +286,7 @@ export async function getCompactColleges() {
       courses: c.courses.map((cr) => cr.degree),
       streams: c.categorySlugs,
       officialWebsite: c.officialWebsite,
+      logoUrl: logoMap.get(c.slug) ?? null,
       isFlagship: isFlagshipCollege(c.slug),
     };
   });

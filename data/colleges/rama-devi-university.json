@@ -7,6 +7,7 @@
   "establishedYear": null,
   "description": "Rama Devi Women's University (Rama Devi Women's Univ) is a government state public university located in Bhubaneswar, Khordha district, Odisha. It offers B.Sc, BA, B.Com, M.Sc, MA, MBA with admissions through SAMS Odisha, CPET. Premier state women's university in Bhoinagar, Bhubaneswar.",
   "highlights": [
+    "Premier state women's university in Bhoinagar, Bhubaneswar (upgraded to university in 2015; NIRF University 101-150 in 2025).",
     "Premier state women's university in Bhoinagar, Bhubaneswar.",
     "Key Programs: B.Sc, BA, B.Com, M.Sc, MA, MBA",
     "Accepted Entrance / Counseling: SAMS Odisha, CPET"
@@ -359,6 +360,112 @@
         "SAMS Odisha",
         "CPET"
       ]
+    },
+    {
+      "courseSlug": "general-degree",
+      "courseName": "B.Ed",
+      "degree": "B.Ed",
+      "stream": "General Degree",
+      "categorySlugs": [
+        "general-degree"
+      ],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "B.Ed admission via SAMS Odisha / CPET / OJEE; confirm eligibility on rdwu.ac.in.",
+        "sourceUrl": "https://rdwu.ac.in",
+        "sourceOrganization": "RDWU",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "SAMS Odisha",
+        "CPET",
+        "OJEE",
+        "GAT-B"
+      ]
+    },
+    {
+      "courseSlug": "msc",
+      "courseName": "M.Com",
+      "degree": "M.Com",
+      "stream": "Postgraduate Studies",
+      "categorySlugs": [
+        "general-degree"
+      ],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "M.Com admission via SAMS Odisha / CPET / OJEE; confirm eligibility on rdwu.ac.in.",
+        "sourceUrl": "https://rdwu.ac.in",
+        "sourceOrganization": "RDWU",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "SAMS Odisha",
+        "CPET",
+        "OJEE",
+        "GAT-B"
+      ]
     }
   ],
   "facilities": {
@@ -383,12 +490,14 @@
     "acceptedExams": {
       "value": [
         "SAMS Odisha",
-        "CPET"
+        "CPET",
+        "OJEE",
+        "GAT-B"
       ],
       "sourceUrl": "https://rdwu.ac.in",
       "sourceOrganization": "Rama Devi Women's Univ",
       "sourceType": "official_college",
-      "verifiedAt": "2026-12-14",
+      "verifiedAt": "2026-12-15",
       "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
@@ -483,7 +592,7 @@
     }
   ],
   "dataStatus": "published",
-  "lastVerified": "2026-12-14",
+  "lastVerified": "2026-12-15",
   "lastSubstantiveUpdate": "2026-12-14",
   "published": true,
   "indexable": true

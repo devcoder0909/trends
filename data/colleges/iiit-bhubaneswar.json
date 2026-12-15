@@ -7,6 +7,7 @@
   "establishedYear": 2006,
   "description": "International Institute of Information Technology Bhubaneswar (IIIT Bhubaneswar) is a unitary state technical university established by the Government of Odisha, originally founded in 2006 and granted university status in 2014. Located at Gothapatna, Bhubaneswar, it focuses on computer science, information technology, electronics, and electrical engineering.",
   "highlights": [
+    "State IT university in Gothapatna; 450 BTech seats (223 JoSAA + 227 Odisha State); NIRF 201-300 (2025); average package INR 8.50 LPA.",
     "State IT university in Gothapatna; 223-397 BTech seats; average package INR 7.50 LPA.",
     "Unitary State Technical University established by the Government of Odisha (2014)",
     "Focused BTech and MTech offerings in computing and electronics domains",
@@ -48,7 +49,8 @@
   "accreditations": [],
   "categorySlugs": [
     "engineering",
-    "btech"
+    "btech",
+    "general-degree"
   ],
   "courses": [
     {
@@ -153,6 +155,57 @@
       "admissionExams": [
         "GATE"
       ]
+    },
+    {
+      "courseSlug": "phd",
+      "courseName": "Ph.D",
+      "degree": "Ph.D",
+      "stream": "Research & Doctoral Studies",
+      "categorySlugs": [
+        "general-degree"
+      ],
+      "durationYears": 5,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "Ph.D admission via JEE Main (JoSAA) / JEE Main (Odisha State Category); confirm eligibility on iiit-bh.ac.in.",
+        "sourceUrl": "https://www.iiit-bh.ac.in",
+        "sourceOrganization": "IIIT Bhubaneswar",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "JEE Main (JoSAA)",
+        "JEE Main (Odisha State Category)"
+      ]
     }
   ],
   "facilities": {
@@ -180,14 +233,16 @@
     },
     "acceptedExams": {
       "value": [
+        "JEE Main (JoSAA)",
+        "JEE Main (Odisha State Category)",
         "JEE Main",
         "GATE"
       ],
       "sourceUrl": "https://www.iiit-bh.ac.in",
       "sourceOrganization": "IIIT Bhubaneswar",
       "sourceType": "official_college",
-      "verifiedAt": "2026-12-14",
-      "academicYear": "2025-26",
+      "verifiedAt": "2026-12-15",
+      "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
     "applicationWindow": {
@@ -281,7 +336,7 @@
     }
   ],
   "dataStatus": "published",
-  "lastVerified": "2026-12-14",
+  "lastVerified": "2026-12-15",
   "lastSubstantiveUpdate": "2026-12-14",
   "published": true,
   "indexable": true

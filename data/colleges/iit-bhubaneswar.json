@@ -7,7 +7,7 @@
   "establishedYear": 2008,
   "description": "Indian Institute of Technology Bhubaneswar (IIT Bhubaneswar) is a public technical Institute of National Importance established in 2008 and located at Argul, Jatni in Bhubaneswar, Odisha. It offers BTech, Dual Degree, MTech, MSc, and PhD programs across engineering and basic sciences.",
   "highlights": [
-    "NIRF Engineering #39 (2025) / #54 (2024); 654 BTech seats; Argul-Jatni campus.",
+    "NIRF Engineering #39 (2025) / #54 (2024), Overall #80 (2025); NAAC A+ (CGPA 3.33); 502 BTech seats (JoSAA 2026-27) + 50 ITEP seats; Argul-Jatni campus.",
     "Institute of National Importance under the Institutes of Technology Act",
     "Ranked #39 in Engineering and #80 Overall in NIRF 2025",
     "Permanent campus at Argul, Jatni, Khordha district (Bhubaneswar)"
@@ -160,6 +160,272 @@
         "JEE Advanced (JoSAA)",
         "JAM"
       ]
+    },
+    {
+      "courseSlug": "bsc",
+      "courseName": "B.Sc-B.Ed (ITEP)",
+      "degree": "B.Sc-B.Ed (ITEP)",
+      "stream": "Science",
+      "categorySlugs": [
+        "bsc",
+        "general-degree"
+      ],
+      "durationYears": 4,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "B.Sc-B.Ed (ITEP) admission via JEE Advanced (JoSAA) / NCET (ITEP) / GATE; confirm eligibility on iitbbs.ac.in.",
+        "sourceUrl": "https://www.iitbbs.ac.in",
+        "sourceOrganization": "IIT Bhubaneswar",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "JEE Advanced (JoSAA)",
+        "NCET (ITEP)",
+        "GATE",
+        "JAM"
+      ]
+    },
+    {
+      "courseSlug": "msc",
+      "courseName": "M.Sc",
+      "degree": "M.Sc",
+      "stream": "Postgraduate Studies",
+      "categorySlugs": [
+        "general-degree"
+      ],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "M.Sc admission via JEE Advanced (JoSAA) / NCET (ITEP) / GATE; confirm eligibility on iitbbs.ac.in.",
+        "sourceUrl": "https://www.iitbbs.ac.in",
+        "sourceOrganization": "IIT Bhubaneswar",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "JEE Advanced (JoSAA)",
+        "NCET (ITEP)",
+        "GATE",
+        "JAM"
+      ]
+    },
+    {
+      "courseSlug": "msc",
+      "courseName": "Joint M.Sc-Ph.D",
+      "degree": "Joint M.Sc-Ph.D",
+      "stream": "Postgraduate Studies",
+      "categorySlugs": [
+        "general-degree"
+      ],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "Joint M.Sc-Ph.D admission via JEE Advanced (JoSAA) / NCET (ITEP) / GATE; confirm eligibility on iitbbs.ac.in.",
+        "sourceUrl": "https://www.iitbbs.ac.in",
+        "sourceOrganization": "IIT Bhubaneswar",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "JEE Advanced (JoSAA)",
+        "NCET (ITEP)",
+        "GATE",
+        "JAM"
+      ]
+    },
+    {
+      "courseSlug": "mtech",
+      "courseName": "MS by Research",
+      "degree": "MS by Research",
+      "stream": "Engineering & Technology",
+      "categorySlugs": [
+        "engineering"
+      ],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "MS by Research admission via JEE Advanced (JoSAA) / NCET (ITEP) / GATE; confirm eligibility on iitbbs.ac.in.",
+        "sourceUrl": "https://www.iitbbs.ac.in",
+        "sourceOrganization": "IIT Bhubaneswar",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "JEE Advanced (JoSAA)",
+        "NCET (ITEP)",
+        "GATE",
+        "JAM"
+      ]
+    },
+    {
+      "courseSlug": "phd",
+      "courseName": "Ph.D",
+      "degree": "Ph.D",
+      "stream": "Research & Doctoral Studies",
+      "categorySlugs": [
+        "general-degree"
+      ],
+      "durationYears": 5,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "Ph.D admission via JEE Advanced (JoSAA) / NCET (ITEP) / GATE; confirm eligibility on iitbbs.ac.in.",
+        "sourceUrl": "https://www.iitbbs.ac.in",
+        "sourceOrganization": "IIT Bhubaneswar",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "JEE Advanced (JoSAA)",
+        "NCET (ITEP)",
+        "GATE",
+        "JAM"
+      ]
     }
   ],
   "facilities": {
@@ -187,15 +453,17 @@
     },
     "acceptedExams": {
       "value": [
-        "JEE Advanced",
+        "JEE Advanced (JoSAA)",
+        "NCET (ITEP)",
         "GATE",
-        "JAM"
+        "JAM",
+        "JEE Advanced"
       ],
       "sourceUrl": "https://www.iitbbs.ac.in",
       "sourceOrganization": "IIT Bhubaneswar",
       "sourceType": "official_college",
-      "verifiedAt": "2026-12-14",
-      "academicYear": "2025-26",
+      "verifiedAt": "2026-12-15",
+      "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
     "applicationWindow": {
@@ -326,7 +594,7 @@
     }
   ],
   "dataStatus": "published",
-  "lastVerified": "2026-12-14",
+  "lastVerified": "2026-12-15",
   "lastSubstantiveUpdate": "2026-12-14",
   "published": true,
   "indexable": true

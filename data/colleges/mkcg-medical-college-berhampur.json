@@ -7,6 +7,7 @@
   "establishedYear": 1962,
   "description": "Maharaja Krishna Chandra Gajapati (MKCG) Medical College and Hospital, established in 1962 in Berhampur, Ganjam district, is southern Odisha's primary government medical institution. Recognized by NMC and accredited with NAAC A+, it offers 250 annual MBBS seats.",
   "highlights": [
+    "Established 1962; 250 MBBS seats; affiliated with Odisha University of Health Sciences (OUHS); primary govt medical hub for southern Odisha offering MD/MS and DM/MCh.",
     "Established 1962; 250 MBBS seats; primary govt medical hub for southern Odisha.",
     "Established in 1962 serving southern Odisha from Berhampur",
     "Recognized by NMC with 250 annual MBBS seats",
@@ -113,6 +114,106 @@
         "NEET-UG",
         "NEET UG (OJEE / MCC)"
       ]
+    },
+    {
+      "courseSlug": "md-ms",
+      "courseName": "MD/MS",
+      "degree": "MD/MS",
+      "stream": "Medical & Health Sciences",
+      "categorySlugs": [
+        "medical"
+      ],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "MD/MS admission via NEET UG (OJEE / MCC); confirm eligibility on mkcgmch.org.",
+        "sourceUrl": "https://www.mkcgmch.org",
+        "sourceOrganization": "MKCG Medical College",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "NEET UG (OJEE / MCC)"
+      ]
+    },
+    {
+      "courseSlug": "md-ms",
+      "courseName": "DM/MCh",
+      "degree": "DM/MCh",
+      "stream": "Medical & Health Sciences",
+      "categorySlugs": [
+        "medical"
+      ],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "DM/MCh admission via NEET UG (OJEE / MCC); confirm eligibility on mkcgmch.org.",
+        "sourceUrl": "https://www.mkcgmch.org",
+        "sourceOrganization": "MKCG Medical College",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "NEET UG (OJEE / MCC)"
+      ]
     }
   ],
   "facilities": {
@@ -140,14 +241,15 @@
     },
     "acceptedExams": {
       "value": [
+        "NEET UG (OJEE / MCC)",
         "NEET-UG",
         "NEET-PG"
       ],
       "sourceUrl": "https://www.mkcgmch.org",
       "sourceOrganization": "MKCG Medical College, Berhampur",
       "sourceType": "official_college",
-      "verifiedAt": "2026-12-14",
-      "academicYear": "2025-26",
+      "verifiedAt": "2026-12-15",
+      "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
     "applicationWindow": {
@@ -241,7 +343,7 @@
     }
   ],
   "dataStatus": "published",
-  "lastVerified": "2026-12-14",
+  "lastVerified": "2026-12-15",
   "lastSubstantiveUpdate": "2026-12-14",
   "published": true,
   "indexable": true

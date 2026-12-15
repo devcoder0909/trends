@@ -7,6 +7,7 @@
   "establishedYear": 1967,
   "description": "Berhampur University, established on January 2, 1967 at Bhanja Bihar in Berhampur, Ganjam district, is a state public university serving southern Odisha. Accredited with NAAC Grade 'A', it offers postgraduate MA, MSc, MCom, MBA, MCA, LLB/LLM, and doctoral programs.",
   "highlights": [
+    "Established 1967; NAAC A accredited major affiliating & PG university in southern Odisha.",
     "Established 1967; major affiliating & PG university in southern Odisha.",
     "State Public University established in 1967 at Bhanja Bihar, Berhampur",
     "Accredited with NAAC Grade 'A'",
@@ -419,6 +420,57 @@
         "CPET Odisha",
         "OJEE"
       ]
+    },
+    {
+      "courseSlug": "msc",
+      "courseName": "M.Com",
+      "degree": "M.Com",
+      "stream": "Postgraduate Studies",
+      "categorySlugs": [
+        "general-degree"
+      ],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "M.Com admission via CPET Odisha / OJEE; confirm eligibility on buodisha.edu.in.",
+        "sourceUrl": "https://www.buodisha.edu.in",
+        "sourceOrganization": "Berhampur University",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "CPET Odisha",
+        "OJEE"
+      ]
     }
   ],
   "facilities": {
@@ -452,8 +504,8 @@
       "sourceUrl": "https://www.buodisha.edu.in",
       "sourceOrganization": "Berhampur University",
       "sourceType": "official_college",
-      "verifiedAt": "2026-12-14",
-      "academicYear": "2025-26",
+      "verifiedAt": "2026-12-15",
+      "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
     "applicationWindow": {
@@ -547,7 +599,7 @@
     }
   ],
   "dataStatus": "published",
-  "lastVerified": "2026-12-14",
+  "lastVerified": "2026-12-15",
   "lastSubstantiveUpdate": "2026-12-14",
   "published": true,
   "indexable": true

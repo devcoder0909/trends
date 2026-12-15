@@ -5,12 +5,12 @@
   "name": "National Institute of Technology Rourkela",
   "shortName": "NIT Rourkela",
   "establishedYear": 1961,
-  "description": "National Institute of Technology Rourkela (NIT Rourkela) is a centrally funded Institute of National Importance in Rourkela, Odisha, originally established in 1961 as Regional Engineering College Rourkela and converted to an NIT in 2002. It offers undergraduate, postgraduate, and doctoral programs across engineering, sciences, management, and computer applications.",
+  "description": "National Institute of Technology Rourkela (NIT Rourkela) is a centrally funded Institute of National Importance in Rourkela, Odisha, originally established in 1961 as Regional Engineering College Rourkela and converted to an NIT in 2002. It offers undergraduate, postgraduate, and doctoral programs across engineering, sciences, management.",
   "highlights": [
-    "NIRF Engineering #13 (2025) / #19 (2024); 1,001 BTech seats; 20 academic departments.",
+    "NIRF Engineering #13 (2025) / #19 (2024), Overall #34 (2025), Architecture #7 (2025), Research #30 (2025); 1,001 BTech/Dual-Degree seats (1,063 total JoSAA 2026-27); 20 academic departments.",
     "Institute of National Importance under the NIT Act, Ministry of Education, Government of India",
     "Ranked #13 in Engineering and #34 Overall in NIRF 2025",
-    "Offers BTech, MTech, MBA, MCA, Integrated MSc/BSc, BArch, and PhD programs"
+    "Offers BTech, MTech, MBA, Integrated MSc/BSc, BArch, and PhD programs"
   ],
   "state": "odisha",
   "stateName": "Odisha",
@@ -50,7 +50,6 @@
     "engineering",
     "btech",
     "mba",
-    "mca",
     "bsc",
     "general-degree"
   ],
@@ -216,56 +215,6 @@
       ]
     },
     {
-      "courseSlug": "mca",
-      "courseName": "Master of Computer Applications (MCA)",
-      "degree": "MCA",
-      "stream": "Computer Applications",
-      "categorySlugs": [
-        "mca"
-      ],
-      "durationYears": 2,
-      "mode": "Full-time",
-      "intake": {
-        "value": null,
-        "sourceUrl": null,
-        "sourceOrganization": null,
-        "sourceType": null,
-        "verifiedAt": null,
-        "academicYear": null,
-        "verificationStatus": "unverified"
-      },
-      "eligibility": {
-        "value": "Relevant Bachelor's degree with Mathematics; admission through NIMCET",
-        "sourceUrl": "https://www.nitrkl.ac.in",
-        "sourceOrganization": "NIT Rourkela",
-        "sourceType": "official_college",
-        "verifiedAt": "2026-12-14",
-        "academicYear": "2025-26",
-        "verificationStatus": "verified"
-      },
-      "annualFeeInr": {
-        "value": null,
-        "sourceUrl": null,
-        "sourceOrganization": null,
-        "sourceType": null,
-        "verifiedAt": null,
-        "academicYear": null,
-        "verificationStatus": "unverified"
-      },
-      "totalFeeInr": {
-        "value": null,
-        "sourceUrl": null,
-        "sourceOrganization": null,
-        "sourceType": null,
-        "verifiedAt": null,
-        "academicYear": null,
-        "verificationStatus": "unverified"
-      },
-      "admissionExams": [
-        "NIMCET"
-      ]
-    },
-    {
       "courseSlug": "bsc",
       "courseName": "Integrated MSc / BSc Science Programs",
       "degree": "BSc / Integrated MSc",
@@ -368,6 +317,118 @@
         "MAT",
         "GATE"
       ]
+    },
+    {
+      "courseSlug": "msc",
+      "courseName": "M.Sc",
+      "degree": "M.Sc",
+      "stream": "Postgraduate Studies",
+      "categorySlugs": [
+        "general-degree"
+      ],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "M.Sc admission via JEE Main (JoSAA/CSAB) / CAT / XAT; confirm eligibility on nitrkl.ac.in.",
+        "sourceUrl": "https://www.nitrkl.ac.in",
+        "sourceOrganization": "NIT Rourkela",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "JEE Main (JoSAA/CSAB)",
+        "CAT",
+        "XAT",
+        "MAT",
+        "CMAT",
+        "GATE",
+        "IIT JAM"
+      ]
+    },
+    {
+      "courseSlug": "phd",
+      "courseName": "Ph.D",
+      "degree": "Ph.D",
+      "stream": "Research & Doctoral Studies",
+      "categorySlugs": [
+        "general-degree"
+      ],
+      "durationYears": 5,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "Ph.D admission via JEE Main (JoSAA/CSAB) / CAT / XAT; confirm eligibility on nitrkl.ac.in.",
+        "sourceUrl": "https://www.nitrkl.ac.in",
+        "sourceOrganization": "NIT Rourkela",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "JEE Main (JoSAA/CSAB)",
+        "CAT",
+        "XAT",
+        "MAT",
+        "CMAT",
+        "GATE",
+        "IIT JAM"
+      ]
     }
   ],
   "facilities": {
@@ -395,16 +456,19 @@
     },
     "acceptedExams": {
       "value": [
-        "JEE Main",
-        "GATE",
+        "JEE Main (JoSAA/CSAB)",
         "CAT",
-        "NIMCET"
+        "XAT",
+        "MAT",
+        "CMAT",
+        "GATE",
+        "IIT JAM"
       ],
       "sourceUrl": "https://www.nitrkl.ac.in",
       "sourceOrganization": "NIT Rourkela",
       "sourceType": "official_college",
-      "verifiedAt": "2026-12-14",
-      "academicYear": "2025-26",
+      "verifiedAt": "2026-12-15",
+      "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
     "applicationWindow": {
@@ -535,7 +599,7 @@
     }
   ],
   "dataStatus": "published",
-  "lastVerified": "2026-12-14",
+  "lastVerified": "2026-12-15",
   "lastSubstantiveUpdate": "2026-12-14",
   "published": true,
   "indexable": true

@@ -7,6 +7,7 @@
   "establishedYear": null,
   "description": "Sri Sri University (Sri Sri University) is a private private university located in Cuttack, Cuttack district, Odisha. It offers MBA, BCA, BBA, B.Sc, B.Arch, Yoga with admissions through CAT, XAT, MAT, SUET. Median MBA package INR 6.45 LPA; BCA avg package INR 7.10 LPA.",
   "highlights": [
+    "NAAC A (CGPA 3.25); 2025 MBA median package INR 6.45 LPA and average INR 7.10 LPA (UG avg INR 4.3 LPA).",
     "Median MBA package INR 6.45 LPA; BCA avg package INR 7.10 LPA.",
     "Key Programs: MBA, BCA, BBA, B.Sc, B.Arch, Yoga",
     "Accepted Entrance / Counseling: CAT, XAT, MAT, SUET"
@@ -64,7 +65,10 @@
     "general-degree",
     "bba",
     "engineering",
-    "nursing"
+    "nursing",
+    "btech",
+    "mca",
+    "medical"
   ],
   "courses": [
     {
@@ -440,6 +444,181 @@
         "MAT",
         "SUET"
       ]
+    },
+    {
+      "courseSlug": "mca",
+      "courseName": "MCA",
+      "degree": "MCA",
+      "stream": "Computer Applications",
+      "categorySlugs": [
+        "mca"
+      ],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "MCA admission via CAT / XAT / MAT; confirm eligibility on srisriuniversity.edu.in.",
+        "sourceUrl": "https://srisriuniversity.edu.in",
+        "sourceOrganization": "SSU",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "CAT",
+        "XAT",
+        "MAT",
+        "CMAT",
+        "OJEE",
+        "SSU CET",
+        "CUET UG",
+        "NATA",
+        "NEET UG"
+      ]
+    },
+    {
+      "courseSlug": "btech",
+      "courseName": "B.Tech",
+      "degree": "B.Tech",
+      "stream": "Engineering & Technology",
+      "categorySlugs": [
+        "engineering",
+        "btech"
+      ],
+      "durationYears": 4,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "B.Tech admission via CAT / XAT / MAT; confirm eligibility on srisriuniversity.edu.in.",
+        "sourceUrl": "https://srisriuniversity.edu.in",
+        "sourceOrganization": "SSU",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "CAT",
+        "XAT",
+        "MAT",
+        "CMAT",
+        "OJEE",
+        "SSU CET",
+        "CUET UG",
+        "NATA",
+        "NEET UG"
+      ]
+    },
+    {
+      "courseSlug": "mbbs",
+      "courseName": "BAMS",
+      "degree": "BAMS",
+      "stream": "Medical & Health Sciences",
+      "categorySlugs": [
+        "medical"
+      ],
+      "durationYears": 5.5,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "BAMS admission via CAT / XAT / MAT; confirm eligibility on srisriuniversity.edu.in.",
+        "sourceUrl": "https://srisriuniversity.edu.in",
+        "sourceOrganization": "SSU",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "CAT",
+        "XAT",
+        "MAT",
+        "CMAT",
+        "OJEE",
+        "SSU CET",
+        "CUET UG",
+        "NATA",
+        "NEET UG"
+      ]
     }
   ],
   "facilities": {
@@ -466,12 +645,18 @@
         "CAT",
         "XAT",
         "MAT",
+        "CMAT",
+        "OJEE",
+        "SSU CET",
+        "CUET UG",
+        "NATA",
+        "NEET UG",
         "SUET"
       ],
       "sourceUrl": "https://srisriuniversity.edu.in",
       "sourceOrganization": "Sri Sri University",
       "sourceType": "official_college",
-      "verifiedAt": "2026-12-14",
+      "verifiedAt": "2026-12-15",
       "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
@@ -566,7 +751,7 @@
     }
   ],
   "dataStatus": "published",
-  "lastVerified": "2026-12-14",
+  "lastVerified": "2026-12-15",
   "lastSubstantiveUpdate": "2026-12-14",
   "published": true,
   "indexable": true

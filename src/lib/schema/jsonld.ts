@@ -32,12 +32,17 @@ export function buildWebsiteSchema(siteUrl: string, siteName: string): Record<st
  * Generates CollegeOrUniversity JSON-LD strictly from visible, verified fields.
  * Never fabricates aggregateRating or review entries.
  */
-export function buildCollegeSchema(college: CollegeRecord, canonicalUrl: string): Record<string, unknown> {
+export function buildCollegeSchema(
+  college: CollegeRecord,
+  canonicalUrl: string,
+  logoAbsoluteUrl?: string | null,
+): Record<string, unknown> {
   const schema: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': 'CollegeOrUniversity',
     name: college.name,
     url: canonicalUrl,
+    ...(logoAbsoluteUrl ? { logo: logoAbsoluteUrl } : {}),
     description: college.description,
     address: {
       '@type': 'PostalAddress',

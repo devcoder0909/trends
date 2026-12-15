@@ -7,6 +7,7 @@
   "establishedYear": null,
   "description": "C.V. Raman Global University (CGU) (C.V. Raman Global Univ) is a private private university located in Bhubaneswar, Khordha district, Odisha. It offers B.Tech, M.Tech, MBA, MCA, BCA, B.Sc with admissions through OJEE, JEE Main, CGET. NIRF Engineering #95 (2025) / #96 (2024); 1,260 BTech seats; Janla, Bhubaneswar.",
   "highlights": [
+    "NIRF Engineering #95 (2025) / #96 (2024) and Overall 151-200 (2025); 1,050 sanctioned UG 4-yr seats; Janla, Bhubaneswar.",
     "NIRF Engineering #95 (2025) / #96 (2024); 1,260 BTech seats; Janla, Bhubaneswar.",
     "Key Programs: B.Tech, M.Tech, MBA, MCA, BCA, B.Sc",
     "Accepted Entrance / Counseling: OJEE, JEE Main, CGET"
@@ -64,7 +65,8 @@
     "mca",
     "bca",
     "bsc",
-    "general-degree"
+    "general-degree",
+    "pharmacy"
   ],
   "courses": [
     {
@@ -381,6 +383,162 @@
         "JEE Main",
         "CGET"
       ]
+    },
+    {
+      "courseSlug": "msc",
+      "courseName": "M.Sc",
+      "degree": "M.Sc",
+      "stream": "Postgraduate Studies",
+      "categorySlugs": [
+        "general-degree"
+      ],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "M.Sc admission via OJEE / JEE Main / CGET; confirm eligibility on cgu-odisha.ac.in.",
+        "sourceUrl": "https://cgu-odisha.ac.in",
+        "sourceOrganization": "CGU",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "OJEE",
+        "JEE Main",
+        "CGET"
+      ]
+    },
+    {
+      "courseSlug": "bpharm",
+      "courseName": "B.Pharm",
+      "degree": "B.Pharm",
+      "stream": "Pharmacy & Pharmaceutical Sciences",
+      "categorySlugs": [
+        "pharmacy"
+      ],
+      "durationYears": 4,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "B.Pharm admission via OJEE / JEE Main / CGET; confirm eligibility on cgu-odisha.ac.in.",
+        "sourceUrl": "https://cgu-odisha.ac.in",
+        "sourceOrganization": "CGU",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "OJEE",
+        "JEE Main",
+        "CGET"
+      ]
+    },
+    {
+      "courseSlug": "phd",
+      "courseName": "Ph.D",
+      "degree": "Ph.D",
+      "stream": "Research & Doctoral Studies",
+      "categorySlugs": [
+        "general-degree"
+      ],
+      "durationYears": 5,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "Ph.D admission via OJEE / JEE Main / CGET; confirm eligibility on cgu-odisha.ac.in.",
+        "sourceUrl": "https://cgu-odisha.ac.in",
+        "sourceOrganization": "CGU",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "OJEE",
+        "JEE Main",
+        "CGET"
+      ]
     }
   ],
   "facilities": {
@@ -411,7 +569,7 @@
       "sourceUrl": "https://cgu-odisha.ac.in",
       "sourceOrganization": "C.V. Raman Global Univ",
       "sourceType": "official_college",
-      "verifiedAt": "2026-12-14",
+      "verifiedAt": "2026-12-15",
       "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
@@ -519,7 +677,7 @@
     }
   ],
   "dataStatus": "published",
-  "lastVerified": "2026-12-14",
+  "lastVerified": "2026-12-15",
   "lastSubstantiveUpdate": "2026-12-14",
   "published": true,
   "indexable": true

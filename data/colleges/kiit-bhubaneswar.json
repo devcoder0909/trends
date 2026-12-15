@@ -7,6 +7,7 @@
   "establishedYear": 1992,
   "description": "Kalinga Institute of Industrial Technology (KIIT), founded in 1992 in Patia, Bhubaneswar and conferred Deemed-to-be University status in 2004, is a multidisciplinary NAAC A++ accredited institution. Ranked #17 among Universities, #27 Overall, #36 in Engineering, #24 in Medical, and #68 in Management in NIRF 2025, it offers BTech, MTech, MBA, MCA, BCA, BBA, and MBBS programs.",
   "highlights": [
+    "NIRF 2025: University #17, Engineering #36, Management #68, Law #14, Medical #24, Dental #26, Research #43; NAAC A++; QS 5-Star rated.",
     "NIRF University #17 (2025), Engineering #36 (2025), Management #68; QS 5-Star rated.",
     "Deemed-to-be University (conferred 2004) accredited with NAAC A++ (CGPA 3.52)",
     "NIRF 2025 Ranks: #17 University, #27 Overall, #36 Engineering, #24 Medical, #68 Management",
@@ -70,7 +71,8 @@
     "general-degree",
     "law",
     "pharmacy",
-    "mha"
+    "mha",
+    "nursing"
   ],
   "courses": [
     {
@@ -544,6 +546,282 @@
       "admissionExams": [
         "KIITEE"
       ]
+    },
+    {
+      "courseSlug": "mtech",
+      "courseName": "M.Tech",
+      "degree": "M.Tech",
+      "stream": "Engineering & Technology",
+      "categorySlugs": [
+        "engineering"
+      ],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "M.Tech admission via KIITEE / NEET UG / CAT; confirm eligibility on kiit.ac.in.",
+        "sourceUrl": "https://kiit.ac.in",
+        "sourceOrganization": "KIIT Bhubaneswar",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "KIITEE",
+        "NEET UG",
+        "CAT",
+        "XAT",
+        "CLAT",
+        "GATE"
+      ]
+    },
+    {
+      "courseSlug": "bsc",
+      "courseName": "B.Sc",
+      "degree": "B.Sc",
+      "stream": "Science",
+      "categorySlugs": [
+        "bsc",
+        "general-degree"
+      ],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "B.Sc admission via KIITEE / NEET UG / CAT; confirm eligibility on kiit.ac.in.",
+        "sourceUrl": "https://kiit.ac.in",
+        "sourceOrganization": "KIIT Bhubaneswar",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "KIITEE",
+        "NEET UG",
+        "CAT",
+        "XAT",
+        "CLAT",
+        "GATE"
+      ]
+    },
+    {
+      "courseSlug": "nursing",
+      "courseName": "B.Sc Nursing",
+      "degree": "B.Sc Nursing",
+      "stream": "Medical & Allied Health Sciences",
+      "categorySlugs": [
+        "nursing"
+      ],
+      "durationYears": 4,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "B.Sc Nursing admission via KIITEE / NEET UG / CAT; confirm eligibility on kiit.ac.in.",
+        "sourceUrl": "https://kiit.ac.in",
+        "sourceOrganization": "KIIT Bhubaneswar",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "KIITEE",
+        "NEET UG",
+        "CAT",
+        "XAT",
+        "CLAT",
+        "GATE"
+      ]
+    },
+    {
+      "courseSlug": "barch",
+      "courseName": "B.Arch",
+      "degree": "B.Arch",
+      "stream": "Architecture & Planning",
+      "categorySlugs": [
+        "engineering"
+      ],
+      "durationYears": 5,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "B.Arch admission via KIITEE / NEET UG / CAT; confirm eligibility on kiit.ac.in.",
+        "sourceUrl": "https://kiit.ac.in",
+        "sourceOrganization": "KIIT Bhubaneswar",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "KIITEE",
+        "NEET UG",
+        "CAT",
+        "XAT",
+        "CLAT",
+        "GATE"
+      ]
+    },
+    {
+      "courseSlug": "mbbs",
+      "courseName": "BDS (via KIDS)",
+      "degree": "BDS (via KIDS)",
+      "stream": "Medical & Health Sciences",
+      "categorySlugs": [
+        "medical"
+      ],
+      "durationYears": 5.5,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "BDS (via KIDS) admission via KIITEE / NEET UG / CAT; confirm eligibility on kiit.ac.in.",
+        "sourceUrl": "https://kiit.ac.in",
+        "sourceOrganization": "KIIT Bhubaneswar",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "KIITEE",
+        "NEET UG",
+        "CAT",
+        "XAT",
+        "CLAT",
+        "GATE"
+      ]
     }
   ],
   "facilities": {
@@ -573,16 +851,19 @@
     "acceptedExams": {
       "value": [
         "KIITEE",
-        "JEE Main",
+        "NEET UG",
         "CAT",
         "XAT",
+        "CLAT",
+        "GATE",
+        "JEE Main",
         "NEET-UG"
       ],
       "sourceUrl": "https://kiit.ac.in",
       "sourceOrganization": "KIIT Bhubaneswar",
       "sourceType": "official_college",
-      "verifiedAt": "2026-12-14",
-      "academicYear": "2025-26",
+      "verifiedAt": "2026-12-15",
+      "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
     "applicationWindow": {
@@ -749,7 +1030,7 @@
     }
   ],
   "dataStatus": "published",
-  "lastVerified": "2026-12-14",
+  "lastVerified": "2026-12-15",
   "lastSubstantiveUpdate": "2026-12-14",
   "published": true,
   "indexable": true

@@ -173,12 +173,13 @@
     },
     "acceptedExams": {
       "value": [
-        "NEET UG (OJEE State)"
+        "NEET UG (OJEE State)",
+        "NEET PG (OJEE State)"
       ],
       "sourceUrl": "https://hi-techmedical.org",
       "sourceOrganization": "Hi-Tech Medical BBSR",
       "sourceType": "official_college",
-      "verifiedAt": "2026-12-14",
+      "verifiedAt": "2026-12-15",
       "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
@@ -273,7 +274,7 @@
     }
   ],
   "dataStatus": "published",
-  "lastVerified": "2026-12-14",
+  "lastVerified": "2026-12-15",
   "lastSubstantiveUpdate": "2026-12-14",
   "published": true,
   "indexable": true

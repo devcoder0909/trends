@@ -7,6 +7,7 @@
   "establishedYear": null,
   "description": "Trident Academy of Technology (TAT) (Trident Academy) is a private private unaided college located in Bhubaneswar, Khordha district, Odisha. It offers B.Tech, M.Tech, MCA with admissions through OJEE, JEE Main. BTech fees INR 3.4L-3.6L; median placement package ~INR 6.15L-6.20 LPA.",
   "highlights": [
+    "NAAC B+ & 6 NBA-accredited programs; BTech total fees ~INR 4.00L; NIRF 2025 UG median salary INR 4.50 LPA.",
     "BTech fees INR 3.4L-3.6L; median placement package ~INR 6.15L-6.20 LPA.",
     "Key Programs: B.Tech, M.Tech, MCA",
     "Accepted Entrance / Counseling: OJEE, JEE Main"
@@ -48,7 +49,8 @@
   "categorySlugs": [
     "engineering",
     "btech",
-    "mca"
+    "mca",
+    "mba"
   ],
   "courses": [
     {
@@ -204,6 +206,57 @@
         "OJEE",
         "JEE Main"
       ]
+    },
+    {
+      "courseSlug": "mba",
+      "courseName": "MBA",
+      "degree": "MBA",
+      "stream": "Management",
+      "categorySlugs": [
+        "mba"
+      ],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "MBA admission via OJEE / JEE Main; confirm eligibility on tat.trident.ac.in.",
+        "sourceUrl": "https://tat.trident.ac.in",
+        "sourceOrganization": "Trident Academy (TAT)",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "OJEE",
+        "JEE Main"
+      ]
     }
   ],
   "facilities": {
@@ -233,7 +286,7 @@
       "sourceUrl": "https://tat.trident.ac.in",
       "sourceOrganization": "Trident Academy",
       "sourceType": "official_college",
-      "verifiedAt": "2026-12-14",
+      "verifiedAt": "2026-12-15",
       "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
@@ -328,7 +381,7 @@
     }
   ],
   "dataStatus": "published",
-  "lastVerified": "2026-12-14",
+  "lastVerified": "2026-12-15",
   "lastSubstantiveUpdate": "2026-12-14",
   "published": true,
   "indexable": true

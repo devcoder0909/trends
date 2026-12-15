@@ -157,6 +157,62 @@
         "GMAT",
         "GRE"
       ]
+    },
+    {
+      "courseSlug": "bsc",
+      "courseName": "B.S. DSAI",
+      "degree": "B.S. DSAI",
+      "stream": "Science",
+      "categorySlugs": [
+        "bsc",
+        "general-degree"
+      ],
+      "durationYears": 4,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "B.S. DSAI admission via CAT / JEE Main / IPMAT; confirm eligibility on iimsambalpur.ac.in.",
+        "sourceUrl": "https://iimsambalpur.ac.in",
+        "sourceOrganization": "IIM Sambalpur",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "CAT",
+        "JEE Main",
+        "IPMAT",
+        "GMAT",
+        "GRE",
+        "GATE"
+      ]
     }
   ],
   "facilities": {
@@ -184,13 +240,18 @@
     },
     "acceptedExams": {
       "value": [
-        "CAT"
+        "CAT",
+        "JEE Main",
+        "IPMAT",
+        "GMAT",
+        "GRE",
+        "GATE"
       ],
       "sourceUrl": "https://iimsambalpur.ac.in",
       "sourceOrganization": "IIM Sambalpur",
       "sourceType": "official_college",
-      "verifiedAt": "2026-12-14",
-      "academicYear": "2025-26",
+      "verifiedAt": "2026-12-15",
+      "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
     "applicationWindow": {
@@ -309,7 +370,7 @@
     }
   ],
   "dataStatus": "published",
-  "lastVerified": "2026-12-14",
+  "lastVerified": "2026-12-15",
   "lastSubstantiveUpdate": "2026-12-14",
   "published": true,
   "indexable": true

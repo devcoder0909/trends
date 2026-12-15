@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import {
   extractCollegeDisplayStats,
   getCollegeBySlug,
+  getCollegeLogoUrl,
   getCompactColleges,
   getMasterCollegeBySlug,
   getPublishedColleges,
@@ -146,12 +147,13 @@ export default async function CollegeProfilePage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const [college, allColleges, allCompact, seedMap, master] = await Promise.all([
+  const [college, allColleges, allCompact, seedMap, master, logoUrl] = await Promise.all([
     getCollegeBySlug(slug),
     getPublishedColleges(),
     getCompactColleges(),
     getSeedHighlightsMap(),
     getMasterCollegeBySlug(slug),
+    getCollegeLogoUrl(slug),
   ]);
   if (!college) notFound();
 
@@ -245,7 +247,7 @@ export default async function CollegeProfilePage({
 
   const schemas = [
     buildBreadcrumbSchema(breadcrumbs),
-    buildCollegeSchema(college, canonical),
+    buildCollegeSchema(college, canonical, logoUrl ? buildCanonical(logoUrl) : null),
     buildFaqSchema(faqs),
   ];
 
@@ -253,6 +255,7 @@ export default async function CollegeProfilePage({
     <CollegeShell
       college={college}
       activeTab="overview"
+      logoUrl={logoUrl}
       h1={`${college.name} (${college.cityName}) ${currentYear}: Courses, Fees & Admissions`}
       subtitle={college.description}
     >

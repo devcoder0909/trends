@@ -7,6 +7,7 @@
   "establishedYear": null,
   "description": "College of Engineering Bhubaneswar (CEB / COEB) (COEB Bhubaneswar) is a private private unaided college located in Bhubaneswar, Khordha district, Odisha. It offers B.Tech, BCA, M.Tech, MBA with admissions through OJEE, JEE Main. 450 BTech seats; located in Patia, Bhubaneswar; BCA total fees ~INR 1.56L.",
   "highlights": [
+    "~360-420 BTech seats; located at Koustuv Technical Campus in Patia, Bhubaneswar; BCA total fees ~INR 1.37L-1.56L.",
     "450 BTech seats; located in Patia, Bhubaneswar; BCA total fees ~INR 1.56L.",
     "Key Programs: B.Tech, BCA, M.Tech, MBA",
     "Accepted Entrance / Counseling: OJEE, JEE Main"
@@ -49,7 +50,10 @@
     "engineering",
     "btech",
     "bca",
-    "mba"
+    "mba",
+    "mca",
+    "diploma",
+    "bba"
   ],
   "courses": [
     {
@@ -256,6 +260,159 @@
         "OJEE",
         "JEE Main"
       ]
+    },
+    {
+      "courseSlug": "bba",
+      "courseName": "BBA",
+      "degree": "BBA",
+      "stream": "Management",
+      "categorySlugs": [
+        "bba"
+      ],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "BBA admission via OJEE / JEE Main; confirm eligibility on coeb.ac.in.",
+        "sourceUrl": "https://coeb.ac.in",
+        "sourceOrganization": "COEB Bhubaneswar",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "OJEE",
+        "JEE Main"
+      ]
+    },
+    {
+      "courseSlug": "mca",
+      "courseName": "MCA",
+      "degree": "MCA",
+      "stream": "Computer Applications",
+      "categorySlugs": [
+        "mca"
+      ],
+      "durationYears": 2,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "MCA admission via OJEE / JEE Main; confirm eligibility on coeb.ac.in.",
+        "sourceUrl": "https://coeb.ac.in",
+        "sourceOrganization": "COEB Bhubaneswar",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "OJEE",
+        "JEE Main"
+      ]
+    },
+    {
+      "courseSlug": "diploma",
+      "courseName": "Diploma",
+      "degree": "Diploma",
+      "stream": "Engineering & Polytechnic",
+      "categorySlugs": [
+        "diploma"
+      ],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "Diploma admission via OJEE / JEE Main; confirm eligibility on coeb.ac.in.",
+        "sourceUrl": "https://coeb.ac.in",
+        "sourceOrganization": "COEB Bhubaneswar",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "OJEE",
+        "JEE Main"
+      ]
     }
   ],
   "facilities": {
@@ -285,7 +442,7 @@
       "sourceUrl": "https://coeb.ac.in",
       "sourceOrganization": "COEB Bhubaneswar",
       "sourceType": "official_college",
-      "verifiedAt": "2026-12-14",
+      "verifiedAt": "2026-12-15",
       "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
@@ -380,7 +537,7 @@
     }
   ],
   "dataStatus": "published",
-  "lastVerified": "2026-12-14",
+  "lastVerified": "2026-12-15",
   "lastSubstantiveUpdate": "2026-12-14",
   "published": true,
   "indexable": true

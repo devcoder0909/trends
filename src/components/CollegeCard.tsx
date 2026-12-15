@@ -3,27 +3,13 @@
 import React from 'react';
 import Link from 'next/link';
 import { useDirectory, type CompactCollegeInfo } from './DirectoryProvider';
-
-function getMonogram(shortName: string): string {
-  const words = shortName
-    .replace(/[^a-zA-Z0-9\s]/g, ' ')
-    .trim()
-    .split(/\s+/)
-    .filter(Boolean);
-  if (words.length === 0) return 'OC';
-  if (words[0].length <= 4 && words[0] === words[0].toUpperCase()) return words[0].slice(0, 4);
-  return words
-    .slice(0, 3)
-    .map((w) => w[0]?.toUpperCase() || '')
-    .join('');
-}
+import { CollegeLogo } from './CollegeLogo';
 
 export function CollegeCard({ college }: { college: CompactCollegeInfo }) {
   const { shortlistedSlugs, compareSlugs, toggleShortlist, toggleCompare } = useDirectory();
   const isSaved = shortlistedSlugs.includes(college.slug);
   const isCompared = compareSlugs.includes(college.slug);
   const isGovt = college.ownership === 'Government' || college.ownership === 'Government-Aided';
-  const monogram = getMonogram(college.shortName || college.name);
 
   return (
     <article className="card-editorial-hover flex flex-col justify-between p-5">
@@ -52,12 +38,13 @@ export function CollegeCard({ college }: { college: CompactCollegeInfo }) {
         </div>
 
         <div className="flex items-start gap-3">
-          <span
-            aria-hidden="true"
-            className="num-mono inline-grid h-12 w-12 shrink-0 place-items-center rounded-lg border border-[#e2e8f0] bg-[#f8fafc] text-xs font-semibold text-[#0f766e]"
-          >
-            {monogram}
-          </span>
+          <CollegeLogo
+            name={college.name}
+            shortName={college.shortName}
+            logoUrl={college.logoUrl}
+            ownership={college.ownership}
+            size="md"
+          />
           <div>
             <h3 className="text-base font-semibold leading-snug text-[#0f172a]">
               <Link href={`/colleges/${college.slug}/`} className="hover:text-[#0f766e] hover:underline">

@@ -7,6 +7,7 @@
   "establishedYear": 1944,
   "description": "Srirama Chandra Bhanja (SCB) Medical College and Hospital, established in 1944 at Mangalabag in Cuttack, is Odisha's oldest and largest government medical college. Recognized by the National Medical Commission (NMC) and accredited with NAAC A++, it has an approved annual intake of 250 MBBS seats.",
   "highlights": [
+    "Established 1944; flagship state government medical college with 250 MBBS seats; affiliated with Odisha University of Health Sciences (OUHS), Bhubaneswar.",
     "Established 1944; flagship state government medical college with 250 MBBS seats.",
     "Odisha's oldest government medical college (established 1944)",
     "Recognized by NMC with 250 annual MBBS seats",
@@ -165,6 +166,106 @@
       "admissionExams": [
         "NEET UG (OJEE / MCC)"
       ]
+    },
+    {
+      "courseSlug": "md-ms",
+      "courseName": "MD/MS",
+      "degree": "MD/MS",
+      "stream": "Medical & Health Sciences",
+      "categorySlugs": [
+        "medical"
+      ],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "MD/MS admission via NEET UG (OJEE / MCC); confirm eligibility on scbmch.in.",
+        "sourceUrl": "https://scbmch.in",
+        "sourceOrganization": "SCB Medical College",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "NEET UG (OJEE / MCC)"
+      ]
+    },
+    {
+      "courseSlug": "md-ms",
+      "courseName": "DM/MCh",
+      "degree": "DM/MCh",
+      "stream": "Medical & Health Sciences",
+      "categorySlugs": [
+        "medical"
+      ],
+      "durationYears": 3,
+      "mode": "Full-time",
+      "intake": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "eligibility": {
+        "value": "DM/MCh admission via NEET UG (OJEE / MCC); confirm eligibility on scbmch.in.",
+        "sourceUrl": "https://scbmch.in",
+        "sourceOrganization": "SCB Medical College",
+        "sourceType": "official_college",
+        "verifiedAt": "2026-12-15",
+        "academicYear": "2026-27",
+        "verificationStatus": "verified"
+      },
+      "annualFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "totalFeeInr": {
+        "value": null,
+        "sourceUrl": null,
+        "sourceOrganization": null,
+        "sourceType": null,
+        "verifiedAt": null,
+        "academicYear": null,
+        "verificationStatus": "unverified"
+      },
+      "admissionExams": [
+        "NEET UG (OJEE / MCC)"
+      ]
     }
   ],
   "facilities": {
@@ -192,14 +293,15 @@
     },
     "acceptedExams": {
       "value": [
+        "NEET UG (OJEE / MCC)",
         "NEET-UG",
         "NEET-PG"
       ],
       "sourceUrl": "https://scbmch.in",
       "sourceOrganization": "SCB Medical College, Cuttack",
       "sourceType": "official_college",
-      "verifiedAt": "2026-12-14",
-      "academicYear": "2025-26",
+      "verifiedAt": "2026-12-15",
+      "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
     "applicationWindow": {
@@ -293,7 +395,7 @@
     }
   ],
   "dataStatus": "published",
-  "lastVerified": "2026-12-14",
+  "lastVerified": "2026-12-15",
   "lastSubstantiveUpdate": "2026-12-14",
   "published": true,
   "indexable": true

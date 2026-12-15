@@ -1,19 +1,4 @@
 {
-  "metadata": {
-    "title": "Odisha Important & Most-Searched Colleges Directory",
-    "target_geography": "Odisha, India",
-    "scope": "Curated list of high-demand Government, INI, Autonomous, Deemed, and Private colleges across Engineering, Medical, MCA, BCA, BSc, MBA, and Universities",
-    "total_colleges": 58,
-    "categories_covered": [
-      "Engineering / BTech",
-      "Medical (MBBS)",
-      "MCA & BCA",
-      "BSc / +3 Degree",
-      "Autonomous Colleges",
-      "MBA / Management",
-      "Universities (INI, Central, State, Deemed, Private)"
-    ]
-  },
   "colleges": [
     {
       "id": "iit-bhubaneswar",
@@ -31,19 +16,21 @@
       ],
       "key_courses": [
         "B.Tech",
-        "Dual Degree",
         "B.Sc-B.Ed (ITEP)",
         "M.Tech",
         "M.Sc",
+        "Joint M.Sc-Ph.D",
+        "MS by Research",
         "Ph.D"
       ],
       "entrance_exams": [
         "JEE Advanced (JoSAA)",
+        "NCET (ITEP)",
         "GATE",
         "JAM"
       ],
       "official_domain": "iitbbs.ac.in",
-      "highlights": "NIRF Engineering #39 (2025) / #54 (2024); 654 BTech seats; Argul-Jatni campus."
+      "highlights": "NIRF Engineering #39 (2025) / #54 (2024), Overall #80 (2025); NAAC A+ (CGPA 3.33); 502 BTech seats (JoSAA 2026-27) + 50 ITEP seats; Argul-Jatni campus."
     },
     {
       "id": "nit-rourkela",
@@ -62,20 +49,25 @@
       ],
       "key_courses": [
         "B.Tech",
+        "B.Tech-M.Tech Dual Degree",
         "B.Arch",
         "Integrated M.Sc",
         "M.Tech",
+        "M.Sc",
         "MBA",
         "Ph.D"
       ],
       "entrance_exams": [
         "JEE Main (JoSAA/CSAB)",
         "CAT",
+        "XAT",
         "MAT",
-        "GATE"
+        "CMAT",
+        "GATE",
+        "IIT JAM"
       ],
       "official_domain": "nitrkl.ac.in",
-      "highlights": "NIRF Engineering #13 (2025) / #19 (2024); 1,001 BTech seats; 20 academic departments."
+      "highlights": "NIRF Engineering #13 (2025) / #19 (2024), Overall #34 (2025), Architecture #7 (2025), Research #30 (2025); 1,001 BTech/Dual-Degree seats (1,063 total JoSAA 2026-27); 20 academic departments."
     },
     {
       "id": "aiims-bhubaneswar",
@@ -93,13 +85,19 @@
         "MBBS",
         "MD/MS",
         "B.Sc Nursing",
-        "DM/MCh"
+        "B.Sc (Allied Health/Paramedical)",
+        "M.Sc",
+        "DM/MCh",
+        "Ph.D"
       ],
       "entrance_exams": [
-        "NEET UG (MCC)"
+        "NEET UG (MCC)",
+        "INI-CET",
+        "INI-SS",
+        "AIIMS B.Sc Nursing / Paramedical Entrance"
       ],
       "official_domain": "aiimsbhubaneswar.nic.in",
-      "highlights": "125 MBBS seats; INR 5,856/yr tuition; 0-year service bond; INR 26,300/month internship stipend."
+      "highlights": "NIRF Medical #14 (2025), Overall #100 (2025); 125 MBBS seats; INR 5,856 total MBBS academic fee; 0-year service bond; INR 26,300/month internship stipend."
     },
     {
       "id": "iim-sambalpur",
@@ -118,14 +116,19 @@
         "MBA",
         "MBA-BA (Delhi)",
         "Executive MBA",
+        "MBA for Working Professionals (Delhi)",
+        "Executive MBA in FinTech & AI",
         "B.S. DSAI",
         "B.S. MPP",
         "Ph.D"
       ],
       "entrance_exams": [
         "CAT",
+        "JEE Main",
+        "IPMAT",
         "GMAT",
-        "GRE"
+        "GRE",
+        "GATE"
       ],
       "official_domain": "iimsambalpur.ac.in",
       "highlights": "NIRF Management #34 (2025) / #50 (2024); 200+ acre permanent campus at Basantpur."
@@ -137,20 +140,27 @@
       "city": "Jatani (Bhubaneswar)",
       "district": "Khordha",
       "ownership": "Government",
-      "institution_type": "Autonomous Institute (Dept. of Atomic Energy)",
+      "institution_type": "Autonomous Institute (Dept. of Atomic Energy / HBNI Constituent)",
       "streams": [
         "BSc",
         "Autonomous"
       ],
       "key_courses": [
         "Integrated 5-Year M.Sc (B.Sc + M.Sc)",
+        "M.Sc (Medical & Radiological Physics)",
+        "Integrated M.Sc-Ph.D",
         "Ph.D"
       ],
       "entrance_exams": [
-        "NEST"
+        "NEST",
+        "IIT JAM",
+        "JEST",
+        "GATE",
+        "CSIR-UGC NET",
+        "JGEEBILS"
       ],
       "official_domain": "niser.ac.in",
-      "highlights": "Premier pure sciences research institute established in 2007."
+      "highlights": "Premier pure sciences research institute established in 2007 under the Department of Atomic Energy."
     },
     {
       "id": "iiser-berhampur",
@@ -166,13 +176,19 @@
       ],
       "key_courses": [
         "BS-MS Dual Degree",
+        "Integrated Ph.D (iPhD)",
         "Ph.D"
       ],
       "entrance_exams": [
-        "IISER Aptitude Test (IAT)"
+        "IISER Aptitude Test (IAT)",
+        "IIT JAM",
+        "JEST",
+        "GATE",
+        "CSIR-UGC NET",
+        "JGEEBILS"
       ],
       "official_domain": "iiserbpr.ac.in",
-      "highlights": "Premier central science education and research institute established in 2016."
+      "highlights": "Premier central science education and research institute established in 2016; permanent campus at Laudigam, Berhampur."
     },
     {
       "id": "kiit-bhubaneswar",
@@ -200,22 +216,28 @@
         "BCA",
         "BBA",
         "B.Sc",
+        "B.Sc Nursing",
+        "B.Arch",
+        "B.Pharm",
         "Law",
-        "MBBS (via KIMS)"
+        "MBBS (via KIMS)",
+        "BDS (via KIDS)"
       ],
       "entrance_exams": [
         "KIITEE",
+        "NEET UG",
         "CAT",
         "XAT",
-        "CLAT"
+        "CLAT",
+        "GATE"
       ],
       "official_domain": "kiit.ac.in",
-      "highlights": "NIRF University #17 (2025), Engineering #36 (2025), Management #68; QS 5-Star rated."
+      "highlights": "NIRF 2025: University #17, Engineering #36, Management #68, Law #14, Medical #24, Dental #26, Research #43; NAAC A++; QS 5-Star rated."
     },
     {
       "id": "soa-university",
       "name": "Siksha 'O' Anusandhan (SOA) University",
-      "short_name": "SOA University (ITER)",
+      "short_name": "SOA University",
       "city": "Bhubaneswar",
       "district": "Khordha",
       "ownership": "Deemed (Private)",
@@ -244,18 +266,19 @@
         "SAAT",
         "OJEE",
         "JEE Main",
+        "CUET",
         "CAT",
         "NEET UG"
       ],
       "official_domain": "soa.ac.in",
-      "highlights": "NIRF University #14 (2024), Engineering #22 (2025), Management #66; 3,240 BTech seats."
+      "highlights": "NIRF 2025: University #15 (#14 in 2024), Overall #25, Engineering #22, Management #66, Medical #15, Dental #9, Law #10; 3,240 BTech seats."
     },
     {
       "id": "xim-university",
       "name": "XIM University (incl. XIMB Bhubaneswar)",
-      "short_name": "XIM University / XIMB",
-      "city": "Bhubaneswar",
-      "district": "Khordha",
+      "short_name": "XIM University",
+      "city": "Bhubaneswar / Harirajpur",
+      "district": "Khordha / Puri",
       "ownership": "Private",
       "institution_type": "Private University (NAAC A)",
       "streams": [
@@ -269,19 +292,30 @@
         "MBA-BM (XIMB)",
         "MBA-HRM",
         "MBA-RM",
-        "B.Tech CSE",
-        "B.Sc",
-        "BA LLB"
+        "MBA-SM",
+        "MBA-UMG",
+        "MBA-PPM",
+        "MMS-BF",
+        "B.Tech CSE (Hons.)",
+        "B.Sc (Hons.)",
+        "B.Com/BBM (Hons.)",
+        "BA LLB (Hons.)",
+        "BBA LLB (Hons.)",
+        "Ph.D"
       ],
       "entrance_exams": [
         "XAT",
         "CAT",
         "GMAT",
         "NMAT",
-        "XGMT"
+        "XGMT",
+        "JEE Main",
+        "XEST",
+        "XLET",
+        "XRAT"
       ],
       "official_domain": "xim.edu.in",
-      "highlights": "NIRF Management #45 (2025) / #43 (2024); XIMB average package INR 18.25 LPA."
+      "highlights": "NIRF Management #45 (2025) / #43 (2024); XIMB 2026 average package INR 19.05 LPA (median INR 18.15 LPA); main campus at Harirajpur (Puri) & XIMB at Bhubaneswar."
     },
     {
       "id": "utkal-university",
@@ -304,8 +338,10 @@
         "M.Com",
         "MCA",
         "MBA",
+        "M.Tech (IT)",
         "Integrated BCA+MCA",
-        "DDCE Distance"
+        "Integrated MBA (IMBA)",
+        "CDOE (formerly DDCE) Distance"
       ],
       "entrance_exams": [
         "CPET Odisha",
@@ -313,12 +349,12 @@
         "SAMS"
       ],
       "official_domain": "utkaluniversity.ac.in",
-      "highlights": "Oldest university in Odisha (est. 1943); NIRF University 101-150 (2024); 399.9-acre campus."
+      "highlights": "Oldest university in Odisha (est. 1943); NIRF 2025 University 101-150 & State Public University #48; NAAC A+ (CGPA 3.26); 399.9-acre campus."
     },
     {
       "id": "outr-bhubaneswar",
-      "name": "Odisha University of Technology and Research (OUTR)",
-      "short_name": "OUTR (formerly CET Bhubaneswar)",
+      "name": "Odisha University of Technology and Research",
+      "short_name": "OUTR",
       "city": "Bhubaneswar",
       "district": "Khordha",
       "ownership": "Government",
@@ -326,31 +362,39 @@
       "streams": [
         "Engineering",
         "BTech",
+        "MBA",
         "MCA",
+        "BArch",
+        "MSc",
         "University"
       ],
       "key_courses": [
         "B.Tech",
-        "M.Tech",
-        "MCA",
         "B.Arch",
-        "M.Sc"
+        "B.Plan",
+        "M.Tech",
+        "M.Plan",
+        "MBA",
+        "MCA",
+        "Integrated M.Sc",
+        "M.Sc",
+        "Ph.D"
       ],
       "entrance_exams": [
         "OJEE",
         "JEE Main"
       ],
       "official_domain": "outr.ac.in",
-      "highlights": "NIRF Engineering 151-200 (2024); 1,050 BTech seats; BTech fees INR 1.42L-3.21L."
+      "highlights": "Formerly CET Bhubaneswar; NIRF 201-300 (2025 Engineering & Overall); 1,305 sanctioned UG 4-yr intake; BTech fees ~INR 2.05L-3.75L."
     },
     {
       "id": "vssut-burla",
-      "name": "Veer Surendra Sai University of Technology (VSSUT)",
-      "short_name": "VSSUT Burla",
+      "name": "Veer Surendra Sai University of Technology",
+      "short_name": "VSSUT",
       "city": "Burla (Sambalpur)",
       "district": "Sambalpur",
       "ownership": "Government",
-      "institution_type": "State Technical University",
+      "institution_type": "State Technical University (NAAC B)",
       "streams": [
         "Engineering",
         "BTech",
@@ -363,6 +407,7 @@
         "B.Arch",
         "M.Tech",
         "MCA",
+        "Integrated M.Sc",
         "M.Sc",
         "Ph.D"
       ],
@@ -371,35 +416,36 @@
         "JEE Main"
       ],
       "official_domain": "vssut.ac.in",
-      "highlights": "Formerly UCE Burla; NIRF 151-200 (2024); 900-960 BTech seats; high ROI (INR 1.32L-1.83L fees)."
+      "highlights": "Formerly UCE Burla; NIRF 151-200 (2025 Engineering & University) and 51-100 (State Public Univ.); 900 sanctioned UG 4-yr seats; BTech fees ~INR 1.80L-3.10L."
     },
     {
       "id": "iiit-bhubaneswar",
-      "name": "International Institute of Information Technology (IIIT) Bhubaneswar",
+      "name": "International Institute of Information Technology, Bhubaneswar",
       "short_name": "IIIT Bhubaneswar",
       "city": "Bhubaneswar",
       "district": "Khordha",
       "ownership": "Government",
-      "institution_type": "State University",
+      "institution_type": "State University (NAAC A)",
       "streams": [
         "Engineering",
         "BTech",
         "University"
       ],
       "key_courses": [
-        "B.Tech (CSE, IT, CE, ECE, EEE)",
+        "B.Tech (CSE, IT, ETC, EEE)",
         "M.Tech",
         "Ph.D"
       ],
       "entrance_exams": [
-        "JEE Main (JoSAA)"
+        "JEE Main (JoSAA)",
+        "JEE Main (Odisha State Category)"
       ],
       "official_domain": "iiit-bh.ac.in",
-      "highlights": "State IT university in Gothapatna; 223-397 BTech seats; average package INR 7.50 LPA."
+      "highlights": "State IT university in Gothapatna; 450 BTech seats (223 JoSAA + 227 Odisha State); NIRF 201-300 (2025); average package INR 8.50 LPA."
     },
     {
       "id": "igit-sarang",
-      "name": "Indira Gandhi Institute of Technology (IGIT), Sarang",
+      "name": "Indira Gandhi Institute of Technology, Sarang",
       "short_name": "IGIT Sarang",
       "city": "Sarang",
       "district": "Dhenkanal",
@@ -409,47 +455,54 @@
         "Engineering",
         "BTech",
         "MCA",
+        "BArch",
+        "MSc",
         "Autonomous"
       ],
       "key_courses": [
         "B.Tech",
+        "B.Arch",
         "M.Tech",
         "MCA",
-        "Diploma"
+        "M.Sc",
+        "Diploma",
+        "Ph.D"
       ],
       "entrance_exams": [
         "OJEE",
         "JEE Main"
       ],
       "official_domain": "igitsarang.ac.in",
-      "highlights": "Leading state government engineering college; BTech fees ~INR 2.37L-2.94L."
+      "highlights": "Established 1982; autonomous institute under BPUT with NBA-accredited UG programs; BTech fees ~INR 1.18L-2.94L."
     },
     {
       "id": "pmec-berhampur",
-      "name": "Parala Maharaja Engineering College (PMEC), Berhampur",
-      "short_name": "PMEC Berhampur",
+      "name": "Parala Maharaja Engineering College, Berhampur",
+      "short_name": "PMEC",
       "city": "Berhampur",
       "district": "Ganjam",
       "ownership": "Government",
-      "institution_type": "State Govt Engineering College",
+      "institution_type": "State Govt Autonomous Engineering College (NAAC B+)",
       "streams": [
         "Engineering",
-        "BTech"
+        "BTech",
+        "Autonomous"
       ],
       "key_courses": [
         "B.Tech",
-        "M.Tech"
+        "M.Tech",
+        "Ph.D"
       ],
       "entrance_exams": [
         "OJEE",
         "JEE Main"
       ],
       "official_domain": "pmec.ac.in",
-      "highlights": "Premier government engineering college in southern Odisha; BTech fees ~INR 1.19L."
+      "highlights": "Autonomous government engineering college in southern Odisha affiliated to BPUT; NAAC B+; BTech fees ~INR 1.19L-1.22L."
     },
     {
       "id": "gce-keonjhar",
-      "name": "Government College of Engineering (GCE), Keonjhar",
+      "name": "Government College of Engineering, Keonjhar",
       "short_name": "GCE Keonjhar",
       "city": "Keonjhar",
       "district": "Kendujhar",
@@ -460,18 +513,19 @@
         "BTech"
       ],
       "key_courses": [
-        "B.Tech (Mining, CSE, Civil, Mech, EE, Metallurgy)"
+        "B.Tech (Mining, CSE, Civil, Mech, EE, Metallurgy, Mineral)",
+        "Ph.D"
       ],
       "entrance_exams": [
         "OJEE",
         "JEE Main"
       ],
       "official_domain": "gcekjr.ac.in",
-      "highlights": "Formerly OSME Keonjhar; BTech fees ~INR 1.15L-1.17L; strong mining & steel recruiters."
+      "highlights": "Formerly OSME Keonjhar; constituent college of BPUT; BTech fees ~INR 1.15L-1.40L; strong mining & steel recruiters."
     },
     {
       "id": "gce-kalahandi",
-      "name": "Government College of Engineering (GCE), Kalahandi",
+      "name": "Government College of Engineering, Kalahandi",
       "short_name": "GCE Kalahandi",
       "city": "Bhawanipatna",
       "district": "Kalahandi",
@@ -491,12 +545,12 @@
         "JEE Main"
       ],
       "official_domain": "gcekbpatna.ac.in",
-      "highlights": "Autonomous state government engineering college serving western/southern Odisha."
+      "highlights": "Autonomous state government engineering college under BPUT serving western/southern Odisha; BTech fees ~INR 1.17L-1.63L."
     },
     {
       "id": "bput-rourkela",
-      "name": "Biju Patnaik University of Technology (BPUT)",
-      "short_name": "BPUT Rourkela",
+      "name": "Biju Patnaik University of Technology",
+      "short_name": "BPUT",
       "city": "Rourkela",
       "district": "Sundargarh",
       "ownership": "Government",
@@ -513,19 +567,22 @@
         "M.Tech",
         "MBA",
         "MCA",
-        "B.Pharm"
+        "B.Pharm",
+        "M.Pharm",
+        "B.Arch",
+        "Ph.D"
       ],
       "entrance_exams": [
         "OJEE",
         "JEE Main"
       ],
       "official_domain": "bput.ac.in",
-      "highlights": "State technical university overseeing 100+ affiliated engineering, MBA, and MCA colleges."
+      "highlights": "State technical university overseeing 137+ constituent and affiliated engineering, management, architecture, and pharmacy colleges."
     },
     {
       "id": "ict-bhubaneswar",
-      "name": "Institute of Chemical Technology (ICT-IOC), Bhubaneswar",
-      "short_name": "ICT Bhubaneswar",
+      "name": "Institute of Chemical Technology, Mumbai - IndianOil Odisha Campus, Bhubaneswar",
+      "short_name": "ICT-IOC Bhubaneswar",
       "city": "Bhubaneswar",
       "district": "Khordha",
       "ownership": "Government",
@@ -536,18 +593,24 @@
       ],
       "key_courses": [
         "5-Year Integrated M.Tech in Chemical Engineering",
+        "M.Tech",
+        "Executive M.Tech",
+        "M.Sc (Chemistry)",
         "Ph.D"
       ],
       "entrance_exams": [
-        "JEE Main (JoSAA)"
+        "JEE Main (JoSAA)",
+        "GATE",
+        "GPAT",
+        "OJEE"
       ],
       "official_domain": "iocb.ictmumbai.edu.in",
-      "highlights": "Ministry of Education backed chemical engineering & pharmaceutical sciences institute."
+      "highlights": "ICT Mumbai & IndianOil Corporation campus (Other GFTI in JoSAA); 60 Integrated M.Tech seats; strong chemical & pharma placements."
     },
     {
       "id": "cv-raman-global",
-      "name": "C.V. Raman Global University (CGU)",
-      "short_name": "C.V. Raman Global Univ",
+      "name": "C.V. Raman Global University",
+      "short_name": "CGU",
       "city": "Bhubaneswar",
       "district": "Khordha",
       "ownership": "Private",
@@ -566,7 +629,10 @@
         "MBA",
         "MCA",
         "BCA",
-        "B.Sc"
+        "B.Sc",
+        "M.Sc",
+        "B.Pharm",
+        "Ph.D"
       ],
       "entrance_exams": [
         "OJEE",
@@ -574,7 +640,7 @@
         "CGET"
       ],
       "official_domain": "cgu-odisha.ac.in",
-      "highlights": "NIRF Engineering #95 (2025) / #96 (2024); 1,260 BTech seats; Janla, Bhubaneswar."
+      "highlights": "NIRF Engineering #95 (2025) / #96 (2024) and Overall 151-200 (2025); 1,050 sanctioned UG 4-yr seats; Janla, Bhubaneswar."
     },
     {
       "id": "silicon-university",
@@ -583,12 +649,14 @@
       "city": "Bhubaneswar",
       "district": "Khordha",
       "ownership": "Private",
-      "institution_type": "Private University (NAAC A)",
+      "institution_type": "Private University",
       "streams": [
         "Engineering",
         "BTech",
+        "MTech",
         "MCA",
         "BCA",
+        "Science",
         "University"
       ],
       "key_courses": [
@@ -596,19 +664,20 @@
         "M.Tech",
         "MCA",
         "BCA+MCA",
-        "M.Sc"
+        "M.Sc",
+        "Ph.D"
       ],
       "entrance_exams": [
         "OJEE",
         "JEE Main"
       ],
       "official_domain": "silicon.ac.in",
-      "highlights": "786 BTech seats; strong CSE/IT coding culture in Patia, Bhubaneswar; median ~INR 7.2 LPA."
+      "highlights": "720 regular BTech seats (+72 lateral entry); NIRF Engineering 201-300 (2024 & 2025); strong CSE/IT coding culture in Patia, Bhubaneswar; NIRF 2026 UG median INR 4.50 LPA (2025 avg INR 5.0 LPA)."
     },
     {
       "id": "centurion-university",
       "name": "Centurion University of Technology & Management (CUTM)",
-      "short_name": "Centurion University",
+      "short_name": "CUTM",
       "city": "Paralakhemundi / Bhubaneswar",
       "district": "Gajapati / Khordha",
       "ownership": "Private",
@@ -620,6 +689,8 @@
         "MCA",
         "BCA",
         "BSc",
+        "Pharmacy",
+        "Agriculture",
         "University"
       ],
       "key_courses": [
@@ -636,7 +707,7 @@
         "JEE Main"
       ],
       "official_domain": "cutm.ac.in",
-      "highlights": "Multi-sector private university focused on skill-integrated and vocational higher education."
+      "highlights": "NAAC A+ (CGPA 3.37); NIRF 2025 University 151-200 & Engineering 201-300; multi-sector skill-integrated private university with 6 campuses in Odisha."
     },
     {
       "id": "giet-university",
@@ -669,7 +740,7 @@
         "JEE Main"
       ],
       "official_domain": "giet.edu",
-      "highlights": "1,140 BTech seats; ranked #32/63 in India for BCA (2024); large residential campus."
+      "highlights": "1,140 BTech seats; NIRF Engineering 201-300 (2024 & 2025) & NIRF 2024 University 151-200; NAAC-accredited residential campus."
     },
     {
       "id": "driems-university",
@@ -683,7 +754,9 @@
         "Engineering",
         "BTech",
         "Medical",
+        "Management",
         "BCA",
+        "Diploma",
         "University"
       ],
       "key_courses": [
@@ -691,15 +764,18 @@
         "MBBS",
         "BCA",
         "MBA",
-        "Diploma"
+        "Diploma",
+        "B.Sc Nursing",
+        "B.Pharm"
       ],
       "entrance_exams": [
+        "DRUET",
         "OJEE",
         "JEE Main",
         "NEET UG"
       ],
       "official_domain": "driems.ac.in",
-      "highlights": "Houses DRIEMS Institute of Health Sciences (100 MBBS seats) & engineering schools."
+      "highlights": "Houses DRIEMS Institute of Health Sciences & Hospital (150 MBBS seats + PG medical seats) & 650-bed Padmini Care NABH hospital alongside engineering schools."
     },
     {
       "id": "nist-university",
@@ -708,7 +784,7 @@
       "city": "Berhampur",
       "district": "Ganjam",
       "ownership": "Private",
-      "institution_type": "Private University",
+      "institution_type": "Private University (NAAC A)",
       "streams": [
         "Engineering",
         "BTech",
@@ -724,14 +800,18 @@
         "MBA",
         "MCA",
         "BCA",
-        "B.Sc"
+        "BBA",
+        "B.Sc",
+        "M.Sc",
+        "B.Pharm"
       ],
       "entrance_exams": [
+        "NISTEE",
         "OJEE",
         "JEE Main"
       ],
       "official_domain": "nist.edu",
-      "highlights": "1,410 BTech seats; leading private engineering & tech university in southern Odisha."
+      "highlights": "NAAC A accredited (NBA-accredited ECE & MCA); leading private engineering & technology university in southern Odisha."
     },
     {
       "id": "gift-autonomous",
@@ -740,26 +820,32 @@
       "city": "Bhubaneswar",
       "district": "Khordha",
       "ownership": "Private",
-      "institution_type": "Private Autonomous College",
+      "institution_type": "Private Autonomous College (NAAC A++)",
       "streams": [
         "Engineering",
         "BTech",
         "MBA",
         "MCA",
+        "BCA",
+        "Management",
+        "Diploma",
         "Autonomous"
       ],
       "key_courses": [
         "B.Tech",
         "M.Tech",
         "MBA",
-        "MCA"
+        "MCA",
+        "BCA",
+        "BBA",
+        "Diploma"
       ],
       "entrance_exams": [
         "OJEE",
         "JEE Main"
       ],
       "official_domain": "gift.edu.in",
-      "highlights": "NIRF Engineering 201-300 (2024); BPUT-affiliated autonomous college in Bhubaneswar."
+      "highlights": "NAAC A++ (CGPA 3.80) & NBA-accredited BTech branches; NIRF Engineering 201-300 (2024); BPUT-affiliated autonomous college in Bhubaneswar."
     },
     {
       "id": "gita-autonomous",
@@ -768,7 +854,7 @@
       "city": "Bhubaneswar",
       "district": "Khordha",
       "ownership": "Private",
-      "institution_type": "Private Autonomous College",
+      "institution_type": "Private Autonomous College (NAAC A+)",
       "streams": [
         "Engineering",
         "BTech",
@@ -787,7 +873,7 @@
         "JEE Main"
       ],
       "official_domain": "gita.edu.in",
-      "highlights": "Well-known private autonomous engineering college in Janla, Bhubaneswar."
+      "highlights": "NIRF Engineering 201-300 (2024 & 2025); NBA-accredited UG programs; well-known BPUT-affiliated autonomous engineering college near Janla, Bhubaneswar."
     },
     {
       "id": "gec-autonomous",
@@ -807,6 +893,7 @@
       ],
       "key_courses": [
         "B.Tech",
+        "M.Tech",
         "MBA",
         "MCA",
         "BCA"
@@ -816,24 +903,28 @@
         "JEE Main"
       ],
       "official_domain": "gec.edu.in",
-      "highlights": "1,170 BTech seats; private autonomous institution near Janla, Bhubaneswar."
+      "highlights": "1,170 BTech seats; NIRF Engineering 201-300 (2024 & 2025); private autonomous institution near Janla, Bhubaneswar."
     },
     {
       "id": "trident-academy",
       "name": "Trident Academy of Technology (TAT)",
-      "short_name": "Trident Academy",
+      "short_name": "Trident Academy (TAT)",
       "city": "Bhubaneswar",
       "district": "Khordha",
       "ownership": "Private",
-      "institution_type": "Private Engineering College",
+      "institution_type": "Private Engineering College (NAAC B+)",
       "streams": [
         "Engineering",
         "BTech",
+        "Management",
+        "MBA",
         "MCA"
       ],
       "key_courses": [
         "B.Tech",
         "M.Tech",
+        "Integrated M.Tech",
+        "MBA",
         "MCA"
       ],
       "entrance_exams": [
@@ -841,7 +932,7 @@
         "JEE Main"
       ],
       "official_domain": "tat.trident.ac.in",
-      "highlights": "BTech fees INR 3.4L-3.6L; median placement package ~INR 6.15L-6.20 LPA."
+      "highlights": "NAAC B+ & 6 NBA-accredited programs; BTech total fees ~INR 4.00L; NIRF 2025 UG median salary INR 4.50 LPA."
     },
     {
       "id": "ce-bhubaneswar",
@@ -854,25 +945,31 @@
       "streams": [
         "Engineering",
         "BTech",
-        "BCA"
+        "Management",
+        "BCA",
+        "MCA",
+        "Diploma"
       ],
       "key_courses": [
         "B.Tech",
         "BCA",
+        "BBA",
         "M.Tech",
-        "MBA"
+        "MBA",
+        "MCA",
+        "Diploma"
       ],
       "entrance_exams": [
         "OJEE",
         "JEE Main"
       ],
       "official_domain": "coeb.ac.in",
-      "highlights": "450 BTech seats; located in Patia, Bhubaneswar; BCA total fees ~INR 1.56L."
+      "highlights": "~360-420 BTech seats; located at Koustuv Technical Campus in Patia, Bhubaneswar; BCA total fees ~INR 1.37L-1.56L."
     },
     {
       "id": "scb-medical-cuttack",
       "name": "SCB Medical College and Hospital, Cuttack",
-      "short_name": "SCB Medical Cuttack",
+      "short_name": "SCB Medical College",
       "city": "Cuttack",
       "district": "Cuttack",
       "ownership": "Government",
@@ -889,12 +986,12 @@
         "NEET UG (OJEE / MCC)"
       ],
       "official_domain": "scbmch.in",
-      "highlights": "Established 1944; flagship state government medical college with 250 MBBS seats."
+      "highlights": "Established 1944; flagship state government medical college with 250 MBBS seats; affiliated with Odisha University of Health Sciences (OUHS), Bhubaneswar."
     },
     {
       "id": "mkcg-berhampur",
       "name": "MKCG Medical College and Hospital, Berhampur",
-      "short_name": "MKCG Berhampur",
+      "short_name": "MKCG Medical College",
       "city": "Berhampur",
       "district": "Ganjam",
       "ownership": "Government",
@@ -904,13 +1001,14 @@
       ],
       "key_courses": [
         "MBBS",
-        "MD/MS"
+        "MD/MS",
+        "DM/MCh"
       ],
       "entrance_exams": [
         "NEET UG (OJEE / MCC)"
       ],
       "official_domain": "mkcgmch.org",
-      "highlights": "Established 1962; 250 MBBS seats; primary govt medical hub for southern Odisha."
+      "highlights": "Established 1962; 250 MBBS seats; affiliated with Odisha University of Health Sciences (OUHS); primary govt medical hub for southern Odisha offering MD/MS and DM/MCh."
     },
     {
       "id": "vimsar-burla",
@@ -925,18 +1023,19 @@
       ],
       "key_courses": [
         "MBBS",
-        "MD/MS"
+        "MD/MS",
+        "DM/MCh"
       ],
       "entrance_exams": [
         "NEET UG (OJEE / MCC)"
       ],
       "official_domain": "vimsar.ac.in",
-      "highlights": "Established 1959; 200 MBBS seats; primary govt medical hub for western Odisha."
+      "highlights": "Established 1959; 250 MBBS seats; affiliated with Odisha University of Health Sciences (OUHS); primary govt medical hub for western Odisha."
     },
     {
       "id": "prm-baripada",
       "name": "Pt. Raghunath Murmu Medical College and Hospital, Baripada",
-      "short_name": "PRM Medical Baripada",
+      "short_name": "PRMMCH Baripada",
       "city": "Baripada",
       "district": "Mayurbhanj",
       "ownership": "Government",
@@ -945,18 +1044,19 @@
         "Medical"
       ],
       "key_courses": [
-        "MBBS"
+        "MBBS",
+        "MD/MS"
       ],
       "entrance_exams": [
         "NEET UG (OJEE / MCC)"
       ],
-      "official_domain": "prmmch.nic.in",
-      "highlights": "Established 2017; 125 MBBS seats."
+      "official_domain": "prmmch.odisha.gov.in",
+      "highlights": "Established 2017; 125 MBBS seats; affiliated with Odisha University of Health Sciences (OUHS); offers MD/MS postgraduate programmes."
     },
     {
       "id": "sln-koraput",
       "name": "Saheed Laxman Nayak Medical College and Hospital, Koraput",
-      "short_name": "SLN Medical Koraput",
+      "short_name": "SLNMCH Koraput",
       "city": "Koraput",
       "district": "Koraput",
       "ownership": "Government",
@@ -965,18 +1065,19 @@
         "Medical"
       ],
       "key_courses": [
-        "MBBS"
+        "MBBS",
+        "MD/MS"
       ],
       "entrance_exams": [
         "NEET UG (OJEE / MCC)"
       ],
-      "official_domain": "slnmch.nic.in",
-      "highlights": "Established 2017; 125 MBBS seats."
+      "official_domain": "slnmch.odisha.gov.in",
+      "highlights": "Established 2017; 125 MBBS seats; affiliated with Odisha University of Health Sciences (OUHS); offers MD/MS postgraduate programmes."
     },
     {
       "id": "fm-medical-balasore",
       "name": "Fakir Mohan Medical College and Hospital, Balasore",
-      "short_name": "FM Medical Balasore",
+      "short_name": "FMMCH Balasore",
       "city": "Balasore",
       "district": "Balasore",
       "ownership": "Government",
@@ -985,18 +1086,19 @@
         "Medical"
       ],
       "key_courses": [
-        "MBBS"
+        "MBBS",
+        "MD/MS"
       ],
       "entrance_exams": [
         "NEET UG (OJEE / MCC)"
       ],
-      "official_domain": "fmmch.nic.in",
-      "highlights": "Established 2018; 100 MBBS seats."
+      "official_domain": "fmmch.odisha.gov.in",
+      "highlights": "Established 2018; 100 MBBS seats; affiliated with Odisha University of Health Sciences (OUHS); offers MD/MS postgraduate programmes."
     },
     {
       "id": "bb-medical-balangir",
       "name": "Bhima Bhoi Medical College and Hospital, Balangir",
-      "short_name": "Bhima Bhoi Medical Balangir",
+      "short_name": "BBMCH Balangir",
       "city": "Balangir",
       "district": "Balangir",
       "ownership": "Government",
@@ -1005,18 +1107,19 @@
         "Medical"
       ],
       "key_courses": [
-        "MBBS"
+        "MBBS",
+        "MD/MS"
       ],
       "entrance_exams": [
         "NEET UG (OJEE / MCC)"
       ],
-      "official_domain": "bbmch.nic.in",
-      "highlights": "Established 2018; 100 MBBS seats."
+      "official_domain": "bbmchbalangir.odisha.gov.in",
+      "highlights": "Established 2018; 100 MBBS seats; affiliated with Odisha University of Health Sciences (OUHS); offers MD/MS postgraduate programmes."
     },
     {
       "id": "sjmch-puri",
       "name": "Sri Jagannath Medical College and Hospital, Puri",
-      "short_name": "SJMC Puri",
+      "short_name": "SJMCH Puri",
       "city": "Puri",
       "district": "Puri",
       "ownership": "Government",
@@ -1030,8 +1133,8 @@
       "entrance_exams": [
         "NEET UG (OJEE / MCC)"
       ],
-      "official_domain": "sjmchpuri.nic.in",
-      "highlights": "Established 2021; 100 MBBS seats."
+      "official_domain": "sjmch.odisha.gov.in",
+      "highlights": "Established 2021; 100 MBBS seats; affiliated with Odisha University of Health Sciences (OUHS)."
     },
     {
       "id": "kims-bhubaneswar",
@@ -1053,7 +1156,7 @@
         "NEET UG (MCC Deemed)"
       ],
       "official_domain": "kims.kiit.ac.in",
-      "highlights": "NIRF Medical #24 (2025); 250 MBBS seats."
+      "highlights": "Established 2007; NIRF Medical #24 (2025); 250 MBBS seats, 221 MD/MS seats, and 42 DM/MCh seats; constituent of KIIT Deemed to be University."
     },
     {
       "id": "ims-sum-hospital",
@@ -1074,13 +1177,13 @@
       "entrance_exams": [
         "NEET UG (MCC Deemed)"
       ],
-      "official_domain": "soa.ac.in",
-      "highlights": "NIRF Medical #21 (2024); 500 total MBBS seats (250 Campus I + 250 Campus II)."
+      "official_domain": "ims.ac.in",
+      "highlights": "Established 2007 (Campus I) & 2024 (Campus II, Phulnakhara); NIRF Medical #15 (2025); 500 total MBBS seats (250 Campus I + 250 Campus II)."
     },
     {
       "id": "hitech-medical-bbsr",
       "name": "Hi-Tech Medical College and Hospital, Bhubaneswar",
-      "short_name": "Hi-Tech Medical BBSR",
+      "short_name": "HMCH Bhubaneswar",
       "city": "Bhubaneswar",
       "district": "Khordha",
       "ownership": "Private",
@@ -1093,7 +1196,8 @@
         "MD/MS"
       ],
       "entrance_exams": [
-        "NEET UG (OJEE State)"
+        "NEET UG (OJEE State)",
+        "NEET PG (OJEE State)"
       ],
       "official_domain": "hi-techmedical.org",
       "highlights": "First private medical college in Odisha (est. 2005); 150 MBBS + 110 PG seats."
@@ -1101,7 +1205,7 @@
     {
       "id": "hitech-medical-rkl",
       "name": "Hi-Tech Medical College and Hospital, Rourkela",
-      "short_name": "Hi-Tech Medical Rourkela",
+      "short_name": "HMCH Rourkela",
       "city": "Rourkela",
       "district": "Sundargarh",
       "ownership": "Private",
@@ -1110,13 +1214,15 @@
         "Medical"
       ],
       "key_courses": [
-        "MBBS"
+        "MBBS",
+        "MD/MS"
       ],
       "entrance_exams": [
-        "NEET UG (OJEE State)"
+        "NEET UG (OJEE State)",
+        "NEET PG (OJEE State)"
       ],
-      "official_domain": "hi-techmedicalrourkela.org",
-      "highlights": "Established 2012; 100 MBBS seats."
+      "official_domain": "hi-techmedicalrkl.org",
+      "highlights": "Established 2012; 100 MBBS + 20 PG (MD/MS) seats."
     },
     {
       "id": "imi-bhubaneswar",
@@ -1131,103 +1237,141 @@
       ],
       "key_courses": [
         "PGDM",
-        "Executive PGDM"
-      ],
-      "entrance_exams": [
-        "CAT",
-        "XAT",
-        "CMAT"
-      ],
-      "official_domain": "imibh.edu.in",
-      "highlights": "NIRF Management #61 (2024) / #94; median package INR 12.48 LPA."
-    },
-    {
-      "id": "birla-global-university",
-      "name": "Birla Global University (BGU)",
-      "short_name": "Birla Global University",
-      "city": "Bhubaneswar",
-      "district": "Khordha",
-      "ownership": "Private",
-      "institution_type": "Private University",
-      "streams": [
-        "MBA",
-        "BSc",
-        "University"
-      ],
-      "key_courses": [
-        "MBA",
-        "BBA",
-        "B.Com",
-        "B.Sc Data Science",
-        "Law"
+        "PGDM (Online)",
+        "FPM"
       ],
       "entrance_exams": [
         "CAT",
         "XAT",
         "CMAT",
-        "MAT"
+        "GMAT"
       ],
-      "official_domain": "bgu.ac.in",
-      "highlights": "Private management & liberal arts university in Gothapatna, Bhubaneswar."
+      "official_domain": "imibh.edu.in",
+      "highlights": "NIRF Management #94 (2025) / #61 (2024); PGDM 2024-26 median CTC INR 12.51 LPA (2025 median INR 12.48 LPA)."
     },
     {
-      "id": "asbm-university",
-      "name": "ASBM University",
-      "short_name": "ASBM University",
+      "id": "birla-global-university",
+      "name": "Birla Global University (BGU)",
+      "short_name": "BGU",
       "city": "Bhubaneswar",
       "district": "Khordha",
       "ownership": "Private",
-      "institution_type": "Private University",
+      "institution_type": "Private University (NAAC B)",
       "streams": [
         "MBA",
+        "BTech",
+        "BCA",
+        "MCA",
+        "BSc",
+        "Law",
         "University"
       ],
       "key_courses": [
         "MBA",
         "BBA",
         "B.Com",
+        "B.Sc Economics",
+        "B.Tech CSE",
+        "BCA",
+        "MCA",
+        "BBA LL.B (Hons.)"
+      ],
+      "entrance_exams": [
+        "CAT",
+        "XAT",
+        "CMAT",
+        "MAT",
+        "GMAT",
+        "BET",
+        "CLAT",
+        "JEE Main"
+      ],
+      "official_domain": "bgu.ac.in",
+      "highlights": "Private university in Gothapatna, Bhubaneswar; NAAC Grade B and AACSB-accredited School of Management."
+    },
+    {
+      "id": "asbm-university",
+      "name": "ASBM University",
+      "short_name": "ASBM",
+      "city": "Bhubaneswar",
+      "district": "Khordha",
+      "ownership": "Private",
+      "institution_type": "Private University",
+      "streams": [
+        "MBA",
+        "BTech",
+        "BCA",
+        "MCA",
+        "BSc",
+        "Law",
+        "University"
+      ],
+      "key_courses": [
+        "MBA",
+        "IPM",
+        "BBA",
+        "B.Com",
+        "B.Tech",
+        "BCA",
+        "MCA",
         "BA",
-        "Law"
+        "B.Sc",
+        "BBA LL.B / BA LL.B"
       ],
       "entrance_exams": [
         "CAT",
         "XAT",
         "MAT",
-        "CMAT"
+        "CMAT",
+        "ATMA",
+        "ASBMUEE",
+        "CLAT",
+        "JEE Main",
+        "CUET UG"
       ],
       "official_domain": "asbm.ac.in",
-      "highlights": "Management-focused private university in Chandaka, Bhubaneswar."
+      "highlights": "Management-focused private university in Chandaka, Bhubaneswar (ACBSP-accredited School of Business)."
     },
     {
       "id": "sri-sri-university",
       "name": "Sri Sri University",
-      "short_name": "Sri Sri University",
+      "short_name": "SSU",
       "city": "Cuttack",
       "district": "Cuttack",
       "ownership": "Private",
       "institution_type": "Private University (NAAC A)",
       "streams": [
         "MBA",
+        "BTech",
         "BCA",
+        "MCA",
         "BSc",
         "University"
       ],
       "key_courses": [
         "MBA",
-        "BCA",
         "BBA",
+        "BCA",
+        "MCA",
+        "B.Tech",
         "B.Sc",
         "B.Arch",
+        "BAMS",
         "Yoga"
       ],
       "entrance_exams": [
         "CAT",
         "XAT",
         "MAT",
-        "SUET"
+        "CMAT",
+        "OJEE",
+        "SSU CET",
+        "CUET UG",
+        "NATA",
+        "NEET UG"
       ],
       "official_domain": "srisriuniversity.edu.in",
-      "highlights": "Median MBA package INR 6.45 LPA; BCA avg package INR 7.10 LPA."
+      "highlights": "NAAC A (CGPA 3.25); 2025 MBA median package INR 6.45 LPA and average INR 7.10 LPA (UG avg INR 4.3 LPA)."
     },
     {
       "id": "rcm-bhubaneswar",
@@ -1251,11 +1395,14 @@
       ],
       "entrance_exams": [
         "OJEE",
+        "CAT",
+        "XAT",
         "MAT",
-        "CAT"
+        "CMAT",
+        "ATMA"
       ],
       "official_domain": "rcm.ac.in",
-      "highlights": "Long-standing private MBA/MCA/BCA institute in Chandrasekharpur, Bhubaneswar."
+      "highlights": "Long-standing private MBA/MCA/BCA institute in Chandrasekharpur, Bhubaneswar (est. 1982; NAAC & AICTE approved)."
     },
     {
       "id": "ravenshaw-university",
@@ -1278,6 +1425,7 @@
         "M.Sc",
         "BA",
         "B.Com",
+        "BBA",
         "BCA",
         "MBA",
         "MCA"
@@ -1288,12 +1436,12 @@
         "OJEE"
       ],
       "official_domain": "ravenshawuniversity.ac.in",
-      "highlights": "NIRF State Public University 51-100 (2025); historic premier institution in Odisha."
+      "highlights": "NIRF State Public University 51-100 (2025); NAAC A++ (CGPA 3.58); NIRF 2026 UG 3-yr median INR 6.89 LPA & PG 2-yr median INR 4.56 LPA."
     },
     {
       "id": "rama-devi-university",
       "name": "Rama Devi Women's University",
-      "short_name": "Rama Devi Women's Univ",
+      "short_name": "RDWU",
       "city": "Bhubaneswar",
       "district": "Khordha",
       "ownership": "Government",
@@ -1308,16 +1456,20 @@
         "B.Sc",
         "BA",
         "B.Com",
+        "B.Ed",
         "M.Sc",
         "MA",
+        "M.Com",
         "MBA"
       ],
       "entrance_exams": [
         "SAMS Odisha",
-        "CPET"
+        "CPET",
+        "OJEE",
+        "GAT-B"
       ],
       "official_domain": "rdwu.ac.in",
-      "highlights": "Premier state women's university in Bhoinagar, Bhubaneswar."
+      "highlights": "Premier state women's university in Bhoinagar, Bhubaneswar (upgraded to university in 2015; NIRF University 101-150 in 2025)."
     },
     {
       "id": "gangadhar-meher-university",
@@ -1331,7 +1483,6 @@
         "BSc",
         "MBA",
         "MCA",
-        "Autonomous",
         "University"
       ],
       "key_courses": [
@@ -1345,11 +1496,11 @@
       ],
       "entrance_exams": [
         "SAMS Odisha",
-        "CPET",
+        "CPET Odisha",
         "OJEE"
       ],
       "official_domain": "gmuniversity.ac.in",
-      "highlights": "Premier state university in western Odisha (formerly GM Autonomous College)."
+      "highlights": "Premier NAAC A state university in western Odisha (formerly GM Autonomous College)."
     },
     {
       "id": "berhampur-university",
@@ -1360,8 +1511,8 @@
       "ownership": "Government",
       "institution_type": "State Public University",
       "streams": [
-        "BSc",
         "MBA",
+        "MCA",
         "University"
       ],
       "key_courses": [
@@ -1369,7 +1520,7 @@
         "MA",
         "M.Com",
         "MBA",
-        "PGDM",
+        "MCA",
         "Ph.D"
       ],
       "entrance_exams": [
@@ -1377,7 +1528,7 @@
         "OJEE"
       ],
       "official_domain": "buodisha.edu.in",
-      "highlights": "Established 1967; major affiliating & PG university in southern Odisha."
+      "highlights": "Established 1967; NAAC A accredited major affiliating & PG university in southern Odisha."
     },
     {
       "id": "sambalpur-university",
@@ -1389,6 +1540,7 @@
       "institution_type": "State Public University",
       "streams": [
         "BSc",
+        "Engineering",
         "MBA",
         "MCA",
         "University"
@@ -1403,15 +1555,16 @@
       ],
       "entrance_exams": [
         "CPET Odisha",
-        "OJEE"
+        "OJEE",
+        "SUET"
       ],
       "official_domain": "suniv.ac.in",
-      "highlights": "Major state university in western Odisha; includes SUIIT for technical programs."
+      "highlights": "NAAC A (3rd Cycle) state university in western Odisha; includes SUIIT for B.Tech, M.Tech & MCA."
     },
     {
       "id": "fakir-mohan-university",
       "name": "Fakir Mohan University, Balasore",
-      "short_name": "Fakir Mohan University",
+      "short_name": "FM University",
       "city": "Balasore",
       "district": "Balasore",
       "ownership": "Government",
@@ -1420,22 +1573,22 @@
         "BSc",
         "MBA",
         "MCA",
-        "BCA",
         "University"
       ],
       "key_courses": [
         "M.Sc",
         "MA",
+        "M.Com",
         "MBA",
         "MCA",
-        "BCA (DDCE)"
+        "Ph.D"
       ],
       "entrance_exams": [
         "CPET Odisha",
         "OJEE"
       ],
       "official_domain": "fmuniversity.nic.in",
-      "highlights": "Major state university serving northern Odisha (Balasore & Bhadrak)."
+      "highlights": "NAAC A accredited state university serving northern Odisha (Balasore & Bhadrak)."
     },
     {
       "id": "ouat-bhubaneswar",
@@ -1458,10 +1611,11 @@
       ],
       "entrance_exams": [
         "OUAT Entrance Exam",
+        "CUET (ICAR-UG)",
         "ICAR AIEEA"
       ],
       "official_domain": "ouat.ac.in",
-      "highlights": "Established 1962; second-oldest agricultural university in India."
+      "highlights": "Established 1962; NAAC A+ & NIRF #19 (Agriculture 2025); second-oldest agricultural university in India."
     },
     {
       "id": "bjb-autonomous",
@@ -1473,6 +1627,8 @@
       "institution_type": "Government Autonomous College",
       "streams": [
         "BSc",
+        "MBA",
+        "MCA",
         "Autonomous"
       ],
       "key_courses": [
@@ -1480,13 +1636,18 @@
         "BA (Hons)",
         "B.Com (Hons)",
         "M.Sc",
-        "MA"
+        "MA",
+        "M.Com",
+        "IMCA",
+        "MBA (ABM)"
       ],
       "entrance_exams": [
-        "SAMS Odisha (+3)"
+        "SAMS Odisha (+3)",
+        "CPET Odisha",
+        "BJB SF Entrance / OJEE"
       ],
       "official_domain": "bjbcollege.in",
-      "highlights": "Established 1957; top-ranked government autonomous degree college in Bhubaneswar."
+      "highlights": "Established 1957; NAAC A (2025) top-ranked government autonomous college in Bhubaneswar."
     },
     {
       "id": "rajdhani-college",
@@ -1498,18 +1659,24 @@
       "institution_type": "Government Degree College (NAAC A)",
       "streams": [
         "BSc",
-        "BCA"
+        "BCA",
+        "MBA"
       ],
       "key_courses": [
         "B.Sc",
         "BA",
         "B.Com",
-        "BCA"
+        "BCA",
+        "BBA",
+        "MBA (ABM)",
+        "B.Ed",
+        "MA"
       ],
       "entrance_exams": [
-        "SAMS Odisha (+3)"
+        "SAMS Odisha (+3)",
+        "CPET Odisha"
       ],
-      "official_domain": "rajdhanicollege.org",
+      "official_domain": "rajdhanicollege.org.in",
       "highlights": "Ranked #125/200 in India for BCA (2026); total BCA fees ~INR 90K."
     },
     {
@@ -1524,6 +1691,7 @@
         "BSc",
         "BCA",
         "MCA",
+        "MBA",
         "Autonomous"
       ],
       "key_courses": [
@@ -1531,14 +1699,17 @@
         "BA",
         "B.Com",
         "BCA",
+        "BBA",
         "MCA",
+        "MBA",
         "M.Sc"
       ],
       "entrance_exams": [
         "SAMS Odisha (+3)",
+        "CPET Odisha",
         "OJEE (MCA)"
       ],
-      "official_domain": "bhadrakcollege.nic.in",
+      "official_domain": "bhadrakcollege.ac.in",
       "highlights": "Ranked #91/200 in India for BCA (2026); highly affordable govt BCA (INR 39K) & MCA."
     },
     {
@@ -1548,11 +1719,12 @@
       "city": "Baripada",
       "district": "Mayurbhanj",
       "ownership": "Government",
-      "institution_type": "Government Autonomous College (NAAC B+)",
+      "institution_type": "Government Autonomous College (NAAC B++)",
       "streams": [
         "BSc",
         "BCA",
         "MBA",
+        "MCA",
         "Autonomous"
       ],
       "key_courses": [
@@ -1561,14 +1733,16 @@
         "B.Com",
         "BCA",
         "MBA",
+        "MCA",
         "M.Sc"
       ],
       "entrance_exams": [
         "SAMS Odisha (+3)",
+        "CPET Odisha",
         "OJEE"
       ],
       "official_domain": "mpcautocollege.org.in",
-      "highlights": "Premier government autonomous college in Mayurbhanj; BCA fees ~INR 55.9K."
+      "highlights": "Premier government autonomous college in Mayurbhanj; official BCA course fee INR 15K/year (~INR 45K-51K total)."
     }
   ]
 }
