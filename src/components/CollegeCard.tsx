@@ -4,89 +4,113 @@ import React from 'react';
 import Link from 'next/link';
 import { useDirectory, type CompactCollegeInfo } from './DirectoryProvider';
 
+function getMonogram(shortName: string): string {
+  const words = shortName
+    .replace(/[^a-zA-Z0-9\s]/g, ' ')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+  if (words.length === 0) return 'OC';
+  if (words[0].length <= 4 && words[0] === words[0].toUpperCase()) return words[0].slice(0, 4);
+  return words
+    .slice(0, 3)
+    .map((w) => w[0]?.toUpperCase() || '')
+    .join('');
+}
+
 export function CollegeCard({ college }: { college: CompactCollegeInfo }) {
   const { shortlistedSlugs, compareSlugs, toggleShortlist, toggleCompare } = useDirectory();
   const isSaved = shortlistedSlugs.includes(college.slug);
   const isCompared = compareSlugs.includes(college.slug);
+  const isGovt = college.ownership === 'Government' || college.ownership === 'Government-Aided';
+  const monogram = getMonogram(college.shortName || college.name);
 
   return (
-    <article className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 shadow-xs transition hover:border-blue-300">
+    <article className="card-editorial-hover flex flex-col justify-between p-6">
       <div>
-        <div className="mb-2.5 flex flex-wrap gap-1.5">
+        <div className="mb-3 flex flex-wrap items-center gap-1.5">
           <span
-            className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-              college.ownership === 'Government'
-                ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
-                : 'bg-blue-50 text-blue-800 border border-blue-200'
+            className={`rounded-full bg-[#eef0f3] px-3 py-1 text-xs font-semibold ${
+              isGovt ? 'text-[#05b169]' : 'text-[#0a0b0d]'
             }`}
           >
             {college.ownership}
           </span>
-          <span className="rounded-full border border-slate-200 bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700">
+          <span className="rounded-full bg-[#f7f7f7] px-3 py-1 text-xs font-medium text-[#5b616e]">
             {college.institutionType}
           </span>
           {college.naacGrade && (
-            <span className="rounded-full border border-green-200 bg-green-50 px-2.5 py-0.5 text-xs font-semibold text-green-800">
+            <span className="rounded-full bg-[#f7f7f7] px-3 py-1 text-xs font-semibold text-[#05b169]">
               NAAC {college.naacGrade}
             </span>
           )}
           {college.nirfSummary && (
-            <span className="rounded-full border border-indigo-200 bg-indigo-50 px-2.5 py-0.5 text-xs font-semibold text-indigo-800">
+            <span className="num-mono rounded-full bg-[#eef0f3] px-3 py-1 text-xs font-medium text-[#0052ff]">
               {college.nirfSummary}
             </span>
           )}
         </div>
 
-        <h3 className="text-base font-bold leading-snug text-slate-900">
-          <Link href={`/colleges/${college.slug}/`} className="hover:text-blue-700 hover:underline">
-            {college.name}
-          </Link>
-        </h3>
+        <div className="flex items-start gap-3">
+          <span
+            aria-hidden="true"
+            className="num-mono inline-grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#eef0f3] text-[11px] font-semibold text-[#0a0b0d]"
+          >
+            {monogram}
+          </span>
+          <div>
+            <h3 className="text-base font-semibold leading-snug text-[#0a0b0d]">
+              <Link href={`/colleges/${college.slug}/`} className="hover:text-[#0052ff] hover:underline">
+                {college.name}
+              </Link>
+            </h3>
+            <p className="mt-0.5 text-sm text-[#5b616e]">
+              {college.cityName}, {college.district} District, Odisha
+            </p>
+          </div>
+        </div>
 
-        <p className="mt-1 text-sm text-slate-600">
-          {college.cityName}, {college.district} District, Odisha
-        </p>
-
-        <p className="mt-2 text-xs text-slate-700">
-          <strong className="font-semibold text-slate-900">Courses:</strong> {college.courses.slice(0, 5).join(', ')}
-          {college.courses.length > 5 ? ` (+${college.courses.length - 5} more)` : ''}
-        </p>
-
-        <p className="mt-1 text-xs text-slate-600">
-          <strong className="font-semibold text-slate-800">Exams:</strong> {college.exams.join(', ') || 'Merit / Official Portal'}
-        </p>
+        <div className="mt-4 rounded-2xl bg-[#f7f7f7] p-3.5 text-xs text-[#5b616e]">
+          <p>
+            <strong className="font-semibold text-[#0a0b0d]">Courses:</strong> {college.courses.slice(0, 5).join(', ')}
+            {college.courses.length > 5 ? ` (+${college.courses.length - 5} more)` : ''}
+          </p>
+          <p className="mt-1">
+            <strong className="font-semibold text-[#0a0b0d]">Exams:</strong> {college.exams.join(', ') || 'Merit / Official Portal'}
+          </p>
+        </div>
 
         {college.isFlagship && (
-          <div className="mt-3 flex flex-wrap gap-2 text-xs font-medium">
-            <Link href={`/colleges/${college.slug}/fees/`} className="text-blue-700 hover:underline">
+          <div className="mt-3 flex flex-wrap items-center gap-2 text-xs font-semibold text-[#0052ff]">
+            <Link href={`/colleges/${college.slug}/courses/`} className="hover:underline">
+              Courses
+            </Link>
+            <span className="text-[#dee1e6]">&bull;</span>
+            <Link href={`/colleges/${college.slug}/fees/`} className="hover:underline">
               Fees
             </Link>
-            <span className="text-slate-300">·</span>
-            <Link href={`/colleges/${college.slug}/cutoff/`} className="text-blue-700 hover:underline">
-              Cutoff
-            </Link>
-            <span className="text-slate-300">·</span>
-            <Link href={`/colleges/${college.slug}/placements/`} className="text-blue-700 hover:underline">
+            <span className="text-[#dee1e6]">&bull;</span>
+            <Link href={`/colleges/${college.slug}/placements/`} className="hover:underline">
               Placements
             </Link>
-            <span className="text-slate-300">·</span>
-            <Link href={`/colleges/${college.slug}/courses/`} className="text-blue-700 hover:underline">
-              Courses
+            <span className="text-[#dee1e6]">&bull;</span>
+            <Link href={`/colleges/${college.slug}/cutoff/`} className="hover:underline">
+              Cutoff
             </Link>
           </div>
         )}
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-[#eef0f3] pt-3.5">
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={() => toggleShortlist(college.slug)}
             aria-pressed={isSaved}
-            className={`rounded-md border px-2.5 py-1 text-xs font-semibold transition ${
+            className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
               isSaved
-                ? 'border-amber-400 bg-amber-50 text-amber-900'
-                : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
+                ? 'bg-[#0a0b0d] text-white'
+                : 'bg-[#eef0f3] text-[#0a0b0d] hover:bg-[#dee1e6]'
             }`}
           >
             {isSaved ? 'Saved' : 'Save'}
@@ -95,10 +119,10 @@ export function CollegeCard({ college }: { college: CompactCollegeInfo }) {
             type="button"
             onClick={() => toggleCompare(college.slug)}
             aria-pressed={isCompared}
-            className={`rounded-md border px-2.5 py-1 text-xs font-semibold transition ${
+            className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
               isCompared
-                ? 'border-blue-600 bg-blue-50 text-blue-800'
-                : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
+                ? 'bg-[#0052ff] text-white'
+                : 'border border-[#dee1e6] bg-white text-[#0a0b0d] hover:bg-[#f7f7f7]'
             }`}
           >
             {isCompared ? 'Comparing' : '+ Compare'}
@@ -111,12 +135,15 @@ export function CollegeCard({ college }: { college: CompactCollegeInfo }) {
               href={college.officialWebsite}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-slate-600 hover:text-blue-700 hover:underline"
+              className="text-[#5b616e] hover:text-[#0052ff] hover:underline"
             >
               Official Site
             </a>
           )}
-          <Link href={`/colleges/${college.slug}/`} className="text-blue-700 hover:underline">
+          <Link
+            href={`/colleges/${college.slug}/`}
+            className="rounded-full bg-[#0052ff] px-3.5 py-1.5 text-white transition hover:bg-[#003ecc]"
+          >
             Details &rarr;
           </Link>
         </div>

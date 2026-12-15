@@ -81,54 +81,55 @@ export default async function CollegeFeesPage({
     >
       <JsonLd schemas={schemas} />
 
-      <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-xs space-y-3">
-        <h2 className="text-lg font-bold text-slate-900">Official Fee Summary ({academicSession})</h2>
-        <p className="text-sm text-slate-700">
-          <strong>Reported Fee Highlight:</strong> {stats.feeSummary ?? 'Not yet published in verified summary.'}
+      <section className="card-editorial space-y-4 p-6">
+        <h2 className="text-lg font-medium tracking-[-0.01em] text-[#0a0b0d]">Official Fee Summary (<span className="num-mono">{academicSession}</span>)</h2>
+        <p className="text-sm text-[#5b616e]">
+          <strong className="font-semibold text-[#0a0b0d]">Reported Fee Highlight:</strong>{' '}
+          <span className="num-mono text-[#0a0b0d]">{stats.feeSummary ?? 'Not yet published in verified summary.'}</span>
         </p>
         {(tuitionRangeLabel || hostelRangeLabel) && (
           <div className="grid grid-cols-1 gap-3 pt-1 sm:grid-cols-2">
-            <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
-              <div className="text-xs font-semibold uppercase text-slate-500">Annual Tuition (Audited)</div>
-              <div className="mt-1 text-sm font-bold text-slate-900">
+            <div className="rounded-2xl border border-[#eef0f3] bg-[#f7f7f7] p-4">
+              <div className="text-[11px] font-medium uppercase tracking-wide text-[#5b616e]">Annual Tuition (Audited)</div>
+              <div className="num-mono mt-1.5 text-sm font-medium text-[#0a0b0d]">
                 {tuitionRangeLabel ?? 'Check official portal'}
               </div>
             </div>
-            <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
-              <div className="text-xs font-semibold uppercase text-slate-500">Annual Hostel Fee (Audited)</div>
-              <div className="mt-1 text-sm font-bold text-slate-900">
+            <div className="rounded-2xl border border-[#eef0f3] bg-[#f7f7f7] p-4">
+              <div className="text-[11px] font-medium uppercase tracking-wide text-[#5b616e]">Annual Hostel Fee (Audited)</div>
+              <div className="num-mono mt-1.5 text-sm font-medium text-[#0a0b0d]">
                 {hostelRangeLabel ?? 'Check official portal'}
               </div>
             </div>
           </div>
         )}
-        {college.fees.feeNotes && <p className="text-sm text-slate-600">{college.fees.feeNotes}</p>}
+        {college.fees.feeNotes && <p className="text-sm text-[#5b616e]">{college.fees.feeNotes}</p>}
       </section>
 
       {offeredCourses.length > 0 && (
-        <section className="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-xs">
-          <div className="border-b border-slate-200 px-5 py-4">
-            <h2 className="text-lg font-bold text-slate-900">
-              Course-Wise Verified Total Fee Schedule ({academicSession})
+        <section className="card-editorial overflow-x-auto overflow-hidden">
+          <div className="border-b border-[#dee1e6] px-6 py-4">
+            <h2 className="text-lg font-medium tracking-[-0.01em] text-[#0a0b0d]">
+              Course-Wise Verified Total Fee Schedule (<span className="num-mono">{academicSession}</span>)
             </h2>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-[#5b616e]">
               Grounded in verified institutional schedules. Confirm semester breakups and hostel charges on the official portal.
             </p>
           </div>
           <table className="w-full border-collapse text-left text-sm">
-            <thead className="bg-slate-50 text-xs font-semibold uppercase text-slate-600">
-              <tr className="border-b border-slate-200">
-                <th className="p-3">Course</th>
-                <th className="p-3">Duration</th>
-                <th className="p-3">Verified Total Fee (INR)</th>
+            <thead className="bg-[#f7f7f7] text-xs font-medium uppercase tracking-wide text-[#5b616e]">
+              <tr className="border-b border-[#dee1e6]">
+                <th className="p-3.5">Course</th>
+                <th className="p-3.5">Duration</th>
+                <th className="p-3.5">Verified Total Fee (INR)</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-200">
+            <tbody className="divide-y divide-[#dee1e6]">
               {offeredCourses.map((oc) => (
-                <tr key={oc.course}>
-                  <td className="p-3 font-semibold text-slate-900">{oc.course}</td>
-                  <td className="p-3 text-slate-700">{oc.duration || 'Check official portal'}</td>
-                  <td className="p-3 font-medium text-slate-800">{oc.totalFeesInr || 'Check official portal'}</td>
+                <tr key={oc.course} className="hover:bg-[#f7f7f7]">
+                  <td className="p-3.5 font-medium text-[#0a0b0d]">{oc.course}</td>
+                  <td className="num-mono p-3.5 text-[#5b616e]">{oc.duration || 'Check official portal'}</td>
+                  <td className="num-mono p-3.5 font-medium text-[#0a0b0d]">{oc.totalFeesInr || 'Check official portal'}</td>
                 </tr>
               ))}
             </tbody>
@@ -136,30 +137,30 @@ export default async function CollegeFeesPage({
         </section>
       )}
 
-      <section className="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-xs">
-        <div className="border-b border-slate-200 px-5 py-4">
-          <h2 className="text-base font-bold text-slate-900">Audited Program Tuition Fields</h2>
+      <section className="card-editorial overflow-x-auto overflow-hidden">
+        <div className="border-b border-[#dee1e6] px-6 py-4">
+          <h2 className="text-base font-medium tracking-[-0.01em] text-[#0a0b0d]">Audited Program Tuition Fields</h2>
         </div>
         <table className="w-full border-collapse text-left text-sm">
-          <thead className="bg-slate-50 text-xs font-semibold uppercase text-slate-600">
-            <tr className="border-b border-slate-200">
-              <th className="p-3">Program</th>
-              <th className="p-3">Duration</th>
-              <th className="p-3">Annual Tuition (Verified)</th>
-              <th className="p-3">Total Tuition (Verified)</th>
+          <thead className="bg-[#f7f7f7] text-xs font-medium uppercase tracking-wide text-[#5b616e]">
+            <tr className="border-b border-[#dee1e6]">
+              <th className="p-3.5">Program</th>
+              <th className="p-3.5">Duration</th>
+              <th className="p-3.5">Annual Tuition (Verified)</th>
+              <th className="p-3.5">Total Tuition (Verified)</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-200">
+          <tbody className="divide-y divide-[#dee1e6]">
             {college.courses.map((cr) => (
-              <tr key={cr.courseSlug}>
-                <td className="p-3 font-semibold text-slate-900">{cr.courseName}</td>
-                <td className="p-3">{cr.durationYears ? `${cr.durationYears} yrs` : '—'}</td>
-                <td className="p-3">
+              <tr key={cr.courseSlug} className="hover:bg-[#f7f7f7]">
+                <td className="p-3.5 font-medium text-[#0a0b0d]">{cr.courseName}</td>
+                <td className="num-mono p-3.5 text-[#5b616e]">{cr.durationYears ? `${cr.durationYears} yrs` : '—'}</td>
+                <td className="num-mono p-3.5 text-[#0a0b0d]">
                   {cr.annualFeeInr.value && cr.annualFeeInr.value > 0
                     ? `₹${cr.annualFeeInr.value.toLocaleString('en-IN')}`
                     : 'Check official notice'}
                 </td>
-                <td className="p-3">
+                <td className="num-mono p-3.5 font-medium text-[#0a0b0d]">
                   {cr.totalFeeInr.value && cr.totalFeeInr.value > 0
                     ? `₹${cr.totalFeeInr.value.toLocaleString('en-IN')}`
                     : 'Check official notice'}
@@ -170,25 +171,25 @@ export default async function CollegeFeesPage({
         </table>
       </section>
 
-      <section className="rounded-xl border border-blue-200 bg-blue-50/70 p-5">
-        <h2 className="text-base font-bold text-slate-900">Estimate Net Fees After e-Medhabruti &amp; TFW Waivers</h2>
-        <p className="mt-1 text-sm text-slate-700">
+      <section className="card-editorial bg-[#f7f7f7] p-6">
+        <h2 className="text-base font-medium tracking-[-0.01em] text-[#0a0b0d]">Estimate Net Fees After e-Medhabruti &amp; TFW Waivers</h2>
+        <p className="mt-1.5 text-sm leading-relaxed text-[#5b616e]">
           Odisha domicile students may qualify for OSSP e-Medhabruti scholarships or 5% supernumerary OJEE Tuition Fee
           Waiver (TFW) seats depending on family income and category eligibility.
         </p>
         <Link
           href="/tools/odisha-college-fee-scholarship-roi-calculator/"
-          className="mt-3 inline-flex items-center rounded-lg bg-blue-700 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-800"
+          className="mt-4 inline-flex items-center rounded-full bg-[#0052ff] px-4 py-2 text-xs font-medium text-white transition hover:bg-[#003ecc]"
         >
           Open Odisha Fee, e-Medhabruti &amp; TFW ROI Calculator &rarr;
         </Link>
       </section>
 
-      <div className="flex flex-wrap gap-3 text-sm font-semibold">
-        <Link href={`/colleges/${college.slug}/cutoff/`} className="text-blue-700 hover:underline">
+      <div className="flex flex-wrap gap-3 text-sm font-medium">
+        <Link href={`/colleges/${college.slug}/cutoff/`} className="rounded-full bg-[#eef0f3] px-4 py-2 text-[#0052ff] hover:bg-[#dee1e6]">
           View {focusName} Cutoffs &rarr;
         </Link>
-        <Link href={`/colleges/${college.slug}/placements/`} className="text-blue-700 hover:underline">
+        <Link href={`/colleges/${college.slug}/placements/`} className="rounded-full bg-[#eef0f3] px-4 py-2 text-[#0052ff] hover:bg-[#dee1e6]">
           View {focusName} Placements &rarr;
         </Link>
       </div>

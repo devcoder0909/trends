@@ -86,55 +86,55 @@ export default async function CollegeCutoffPage({
       <JsonLd schemas={schemas} />
 
       <section aria-label="Cutoff and intake summary" className="grid grid-cols-1 gap-4 md:grid-cols-3">
-        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
-          <div className="text-xs font-semibold uppercase tracking-wide text-slate-500">Cutoff Snapshot</div>
-          <div className="mt-2 text-sm font-bold text-slate-900">
+        <div className="card-editorial p-5">
+          <div className="text-[11px] font-medium uppercase tracking-wide text-[#5b616e]">Cutoff Snapshot</div>
+          <div className="num-mono mt-2 text-sm font-medium text-[#0a0b0d]">
             {master?.cutoffSnapshot ?? 'Refer to official counseling releases'}
           </div>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
-          <div className="text-xs font-semibold uppercase tracking-wide text-slate-500">Seat Intake Snapshot</div>
-          <div className="mt-2 text-sm font-bold text-slate-900">
+        <div className="card-editorial p-5">
+          <div className="text-[11px] font-medium uppercase tracking-wide text-[#5b616e]">Seat Intake Snapshot</div>
+          <div className="num-mono mt-2 text-sm font-medium text-[#0a0b0d]">
             {master?.seatIntakeSnapshot ?? 'Refer to official counseling releases'}
           </div>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
-          <div className="text-xs font-semibold uppercase tracking-wide text-slate-500">Admission Channel</div>
-          <div className="mt-2 text-sm font-bold text-slate-900">
+        <div className="card-editorial p-5">
+          <div className="text-[11px] font-medium uppercase tracking-wide text-[#5b616e]">Admission Channel</div>
+          <div className="mt-2 text-sm font-semibold text-[#0a0b0d]">
             {master?.admissionChannel ?? 'Refer to official counseling releases'}
           </div>
         </div>
       </section>
 
-      <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-xs space-y-3">
-        <h2 className="text-lg font-bold text-slate-900">Admission &amp; Cutoff Pathways ({admissionYear})</h2>
-        <p className="text-sm text-slate-700">
-          <strong>Admission Authority:</strong> {college.admission.admissionAuthority.value ?? 'Official Institute Portal'}
+      <section className="card-editorial space-y-3 p-6">
+        <h2 className="text-lg font-medium tracking-[-0.01em] text-[#0a0b0d]">Admission &amp; Cutoff Pathways (<span className="num-mono">{admissionYear}</span>)</h2>
+        <p className="text-sm text-[#5b616e]">
+          <strong className="font-semibold text-[#0a0b0d]">Admission Authority:</strong> {college.admission.admissionAuthority.value ?? 'Official Institute Portal'}
         </p>
-        <p className="text-sm text-slate-700">
-          <strong>Accepted Entrance Exams:</strong> {exams.join(', ') || 'Merit-based'}
+        <p className="text-sm text-[#5b616e]">
+          <strong className="font-semibold text-[#0a0b0d]">Accepted Entrance Exams:</strong> {exams.join(', ') || 'Merit-based'}
         </p>
-        <p className="text-sm text-slate-600">
-          <strong>Selection Process:</strong> {college.admission.selectionProcess.value ?? 'Counseling round merit allocation.'}
+        <p className="text-sm text-[#5b616e]">
+          <strong className="font-semibold text-[#0a0b0d]">Selection Process:</strong> {college.admission.selectionProcess.value ?? 'Counseling round merit allocation.'}
         </p>
-        <p className="text-xs text-slate-500">
+        <p className="text-xs leading-relaxed text-[#7c828a]">
           Opening and closing ranks vary by category, domicile quota, and round. Consult official JoSAA, OJEE, MCC, or
           institutional counseling releases for exact {admissionYear} round-wise ranks.
         </p>
       </section>
 
       {toolLinks.length > 0 && (
-        <section className="rounded-xl border border-blue-200 bg-blue-50/70 p-5">
-          <h2 className="text-base font-bold text-slate-900">Check Counseling Eligibility &amp; Rank Tools</h2>
-          <p className="mt-1 text-sm text-slate-700">
+        <section className="card-editorial bg-[#f7f7f7] p-6">
+          <h2 className="text-base font-medium tracking-[-0.01em] text-[#0a0b0d]">Check Counseling Eligibility &amp; Rank Tools</h2>
+          <p className="mt-1.5 text-sm text-[#5b616e]">
             Explore quota-wise counseling trends and college predictors relevant to {focusName}.
           </p>
-          <div className="mt-3 flex flex-wrap gap-3">
+          <div className="mt-4 flex flex-wrap gap-2.5">
             {toolLinks.map((tool) => (
               <Link
                 key={tool.href}
                 href={tool.href}
-                className="inline-flex items-center rounded-lg bg-blue-700 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-800"
+                className="inline-flex items-center rounded-full bg-[#0052ff] px-4 py-2 text-xs font-medium text-white transition hover:bg-[#003ecc]"
               >
                 {tool.label} &rarr;
               </Link>

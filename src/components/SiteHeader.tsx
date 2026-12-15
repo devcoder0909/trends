@@ -473,21 +473,24 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
 
   return (
     <header
-      className="sticky top-0 z-40 bg-[#0b4f56] text-white shadow-md"
+      className="sticky top-0 z-40 border-b border-white/10 bg-[#0a0b0d] text-white"
       onMouseLeave={handleScheduleClose}
     >
-      {/* Top Bar: Brand + Global Search */}
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-2.5">
-        <Link href="/" className="inline-flex shrink-0 items-center gap-2 font-bold text-white">
-          <span className="inline-grid h-8 w-8 place-items-center rounded-lg bg-orange-500 text-xs font-extrabold text-white">
+      {/* Top Bar: Brand + Global Pill Search */}
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
+        <Link href="/" className="inline-flex shrink-0 items-center gap-2.5 font-semibold text-white">
+          <span className="inline-grid h-8 w-8 place-items-center rounded-full bg-[#0052ff] text-xs font-bold text-white">
             OC
           </span>
-          <span className="text-sm sm:text-base">{siteName}</span>
+          <span className="text-sm tracking-tight sm:text-base">{siteName}</span>
         </Link>
 
-        {/* Global Search Input */}
+        {/* Global Search Pill */}
         <div className="relative order-3 w-full md:order-2 md:max-w-xl md:flex-1">
-          <form onSubmit={handleSearchSubmit} className="flex overflow-hidden rounded-md bg-white shadow-xs">
+          <form
+            onSubmit={handleSearchSubmit}
+            className="flex items-center overflow-hidden rounded-full border border-white/15 bg-[#16181c] p-1 focus-within:border-[#0052ff]"
+          >
             <input
               type="search"
               value={searchQuery}
@@ -499,21 +502,21 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
               }}
               aria-label="Search Colleges, Courses, Exams, CBSE, CHSE and Scholarships"
               placeholder="Search Colleges, Courses, Exams, CBSE, CHSE & Scholarships"
-              className="w-full px-3.5 py-2 text-xs text-slate-900 placeholder:text-slate-500 focus:outline-none sm:text-sm"
+              className="w-full bg-transparent px-4 py-1.5 text-xs text-white placeholder:text-[#a8acb3] focus:outline-none sm:text-sm"
             />
             <button
               type="submit"
-              className="shrink-0 bg-orange-500 px-4 py-2 text-xs font-bold text-white transition hover:bg-orange-600 sm:text-sm"
+              className="shrink-0 rounded-full bg-[#0052ff] px-5 py-1.5 text-xs font-semibold text-white transition hover:bg-[#003ecc] sm:text-sm"
             >
               Search
             </button>
           </form>
 
           {searchOpen && (
-            <div className="absolute left-0 right-0 top-full z-50 mt-1 max-h-96 overflow-y-auto rounded-lg border border-slate-200 bg-white text-slate-900 shadow-xl">
+            <div className="absolute left-0 right-0 top-full z-50 mt-2 max-h-96 overflow-y-auto rounded-3xl border border-[#dee1e6] bg-white text-[#0a0b0d] shadow-[0_4px_12px_rgba(0,0,0,0.08)]">
               {searchResults.hubs.length > 0 && (
-                <div className="border-b border-slate-100 p-2">
-                  <div className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                <div className="border-b border-[#eef0f3] p-3">
+                  <div className="px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#7c828a]">
                     Popular Portals &amp; Guides
                   </div>
                   {searchResults.hubs.map((hub) => (
@@ -522,18 +525,18 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
                       href={hub.href}
                       onMouseDown={(e) => e.preventDefault()}
                       onClick={() => setSearchOpen(false)}
-                      className="block rounded-md px-2.5 py-1.5 hover:bg-teal-50"
+                      className="block rounded-xl px-3 py-2 hover:bg-[#f7f7f7]"
                     >
-                      <div className="text-xs font-bold text-teal-800">{hub.title}</div>
-                      <div className="text-[11px] text-slate-500">{hub.subtitle}</div>
+                      <div className="text-xs font-semibold text-[#0052ff]">{hub.title}</div>
+                      <div className="text-[11px] text-[#5b616e]">{hub.subtitle}</div>
                     </Link>
                   ))}
                 </div>
               )}
 
               {searchResults.colleges.length > 0 && (
-                <div className="p-2">
-                  <div className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                <div className="p-3">
+                  <div className="px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#7c828a]">
                     Verified Institutions
                   </div>
                   {searchResults.colleges.map((col) => (
@@ -542,22 +545,22 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
                       href={`/colleges/${col.slug}/`}
                       onMouseDown={(e) => e.preventDefault()}
                       onClick={() => setSearchOpen(false)}
-                      className="flex items-center justify-between rounded-md px-2.5 py-1.5 hover:bg-slate-50"
+                      className="flex items-center justify-between rounded-xl px-3 py-2 hover:bg-[#f7f7f7]"
                     >
                       <div>
-                        <div className="text-xs font-semibold text-slate-900">{col.name}</div>
-                        <div className="text-[11px] text-slate-500">
+                        <div className="text-xs font-semibold text-[#0a0b0d]">{col.name}</div>
+                        <div className="text-[11px] text-[#5b616e]">
                           {col.cityName} · {col.ownership}
                         </div>
                       </div>
-                      <span className="text-[11px] font-semibold text-teal-700">&rarr;</span>
+                      <span className="text-[11px] font-semibold text-[#0052ff]">&rarr;</span>
                     </Link>
                   ))}
                 </div>
               )}
 
               {searchResults.hubs.length === 0 && searchResults.colleges.length === 0 && (
-                <div className="p-4 text-xs text-slate-500">
+                <div className="p-4 text-xs text-[#5b616e]">
                   No direct matches found. Try searching for IIT, NIT, KIIT, CBSE, CHSE, OSSP, or NSP.
                 </div>
               )}
@@ -570,16 +573,16 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
           onClick={() => setMobileMenuOpen((prev) => !prev)}
           aria-expanded={mobileMenuOpen}
           aria-label="Toggle navigation menu"
-          className="order-2 rounded-md border border-teal-500/60 px-2.5 py-1.5 text-xs font-semibold text-white md:hidden"
+          className="order-2 rounded-full border border-white/25 px-3.5 py-1.5 text-xs font-semibold text-white md:hidden"
         >
           {mobileMenuOpen ? 'Close' : 'Menu'}
         </button>
       </div>
 
-      {/* Category Strip (Shiksha / Collegedunia style) */}
+      {/* Category Strip */}
       <nav
         aria-label="Primary navigation"
-        className="border-t border-teal-800/80 bg-[#083f45]"
+        className="border-t border-white/10 bg-[#16181c]"
       >
         <div className="mx-auto flex max-w-6xl items-center gap-1 overflow-x-auto px-4">
           {MEGA_MENU.map((cat) => {
@@ -592,14 +595,14 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
               >
                 <Link
                   href={cat.href}
-                  className={`inline-flex items-center gap-1 border-b-2 px-3 py-2.5 text-xs font-bold tracking-wide transition ${
+                  className={`inline-flex items-center gap-1 border-b-2 px-3 py-2.5 text-xs font-medium tracking-wide transition ${
                     isActive
-                      ? 'border-orange-400 text-orange-300'
-                      : 'border-transparent text-slate-100 hover:border-orange-400 hover:text-white'
+                      ? 'border-[#0052ff] text-white'
+                      : 'border-transparent text-[#a8acb3] hover:border-[#0052ff] hover:text-white'
                   }`}
                 >
                   <span>{cat.label}</span>
-                  <span aria-hidden="true" className="text-[10px] opacity-80">
+                  <span aria-hidden="true" className="text-[10px] opacity-75">
                     &#9662;
                   </span>
                 </Link>
@@ -614,11 +617,11 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
         <div
           onMouseEnter={handleCancelClose}
           onMouseLeave={handleScheduleClose}
-          className="absolute left-0 right-0 z-50 hidden border-b border-slate-200 bg-white text-slate-900 shadow-2xl md:block"
+          className="absolute left-0 right-0 z-50 hidden border-b border-[#dee1e6] bg-white text-[#0a0b0d] shadow-[0_4px_12px_rgba(0,0,0,0.06)] md:block"
         >
           <div className="mx-auto grid max-w-6xl grid-cols-12">
             {/* Left Section Rail */}
-            <div className="col-span-3 border-r border-slate-200 bg-slate-50 py-2">
+            <div className="col-span-3 border-r border-[#eef0f3] bg-[#f7f7f7] py-3">
               {activeCategory.sections.map((sec, idx) => {
                 const selected = idx === activeSectionIdx;
                 return (
@@ -629,20 +632,20 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
                     onClick={() => setActiveSectionIdx(idx)}
                     className={`flex w-full items-center justify-between px-4 py-2.5 text-left text-xs font-semibold transition ${
                       selected
-                        ? 'bg-white text-teal-800 border-l-4 border-teal-700'
-                        : 'text-slate-700 hover:bg-white/70'
+                        ? 'border-l-4 border-[#0052ff] bg-white text-[#0052ff]'
+                        : 'text-[#5b616e] hover:bg-white/70 hover:text-[#0a0b0d]'
                     }`}
                   >
                     <span>{sec.label}</span>
-                    <span className="text-xs text-slate-400">&rsaquo;</span>
+                    <span className="text-xs text-[#7c828a]">&rsaquo;</span>
                   </button>
                 );
               })}
             </div>
 
             {/* Middle Directory Links */}
-            <div className="col-span-5 border-r border-slate-100 p-4">
-              <div className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-500">
+            <div className="col-span-5 border-r border-[#eef0f3] p-5">
+              <div className="mb-2.5 text-[11px] font-semibold uppercase tracking-wider text-[#7c828a]">
                 {activeSection.label}
               </div>
               <ul className="space-y-1.5">
@@ -651,7 +654,7 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
                     <Link
                       href={item.href}
                       onClick={() => setActiveMenuId(null)}
-                      className="block rounded px-2 py-1 text-sm font-medium text-slate-700 hover:bg-teal-50 hover:text-teal-800"
+                      className="block rounded-xl px-3 py-1.5 text-sm font-medium text-[#0a0b0d] hover:bg-[#f7f7f7] hover:text-[#0052ff]"
                     >
                       {item.label}
                     </Link>
@@ -661,8 +664,8 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
             </div>
 
             {/* Right Featured Panel */}
-            <div className="col-span-4 bg-slate-50/50 p-4">
-              <div className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-900">
+            <div className="col-span-4 bg-[#f7f7f7]/60 p-5">
+              <div className="mb-2.5 text-[11px] font-semibold uppercase tracking-wider text-[#0a0b0d]">
                 {activeSection.featuredTitle}
               </div>
               <ul className="space-y-1.5">
@@ -671,7 +674,7 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
                     <Link
                       href={feat.href}
                       onClick={() => setActiveMenuId(null)}
-                      className="block rounded px-2 py-1 text-sm text-slate-700 hover:bg-white hover:text-teal-800"
+                      className="block rounded-xl px-3 py-1.5 text-sm text-[#5b616e] hover:bg-white hover:text-[#0052ff]"
                     >
                       {feat.label}
                     </Link>

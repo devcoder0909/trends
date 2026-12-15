@@ -14,10 +14,10 @@ export function CollegeActions({ slug, name }: { slug: string; name: string }) {
         type="button"
         onClick={() => toggleShortlist(slug)}
         aria-pressed={isSaved}
-        className={`rounded-lg border px-3.5 py-2 text-xs font-semibold transition ${
+        className={`rounded-full px-4 py-2 text-xs font-semibold transition ${
           isSaved
-            ? 'border-amber-400 bg-amber-50 text-amber-900'
-            : 'border-slate-300 bg-white text-slate-800 hover:bg-slate-50'
+            ? 'bg-[#0a0b0d] text-white'
+            : 'bg-[#eef0f3] text-[#0a0b0d] hover:bg-[#dee1e6]'
         }`}
       >
         {isSaved ? `Saved ${name}` : `Save ${name}`}
@@ -27,10 +27,10 @@ export function CollegeActions({ slug, name }: { slug: string; name: string }) {
         type="button"
         onClick={() => toggleCompare(slug)}
         aria-pressed={isCompared}
-        className={`rounded-lg border px-3.5 py-2 text-xs font-semibold transition ${
+        className={`rounded-full px-4 py-2 text-xs font-semibold transition ${
           isCompared
-            ? 'border-blue-600 bg-blue-50 text-blue-800'
-            : 'border-slate-300 bg-white text-slate-800 hover:bg-slate-50'
+            ? 'bg-[#0052ff] text-white'
+            : 'border border-[#dee1e6] bg-white text-[#0a0b0d] hover:bg-[#f7f7f7]'
         }`}
       >
         {isCompared ? 'Added to Compare' : '+ Add to Compare'}
@@ -40,7 +40,7 @@ export function CollegeActions({ slug, name }: { slug: string; name: string }) {
         <button
           type="button"
           onClick={() => setCompareDrawerOpen(true)}
-          className="rounded-lg bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-slate-800"
+          className="rounded-full bg-[#0052ff] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#003ecc]"
         >
           Open Compare ({compareSlugs.length})
         </button>

@@ -20,6 +20,7 @@ export function CollegeShell({ college, activeTab, h1, subtitle, children }: Pro
   const isFlagship = isFlagshipCollege(college.slug);
   const naac = college.accreditations.find((a) => a.body === 'NAAC');
   const nirf = college.rankings.find((r) => r.framework === 'NIRF');
+  const isGovt = college.ownership === 'Government' || college.ownership === 'Government-Aided';
 
   const breadcrumbs = [
     { name: 'Home', url: buildCanonical('/') },
@@ -47,43 +48,61 @@ export function CollegeShell({ college, activeTab, h1, subtitle, children }: Pro
       : []),
   ];
 
+  const monogram = focusName
+    .replace(/[^a-zA-Z0-9\s]/g, ' ')
+    .trim()
+    .split(/\s+/)
+    .slice(0, 3)
+    .map((w) => w[0]?.toUpperCase() || '')
+    .join('') || 'OC';
+
   return (
     <div className="space-y-6">
       <Breadcrumbs items={breadcrumbs} />
 
-      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-        <div className="mb-3 flex flex-wrap gap-2 text-xs font-semibold">
+      <section className="card-editorial p-6 sm:p-8">
+        <div className="mb-4 flex flex-wrap gap-2 text-xs font-semibold">
           <span
-            className={`rounded-full border px-2.5 py-0.5 ${
-              college.ownership === 'Government'
-                ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
-                : 'border-blue-200 bg-blue-50 text-blue-800'
+            className={`rounded-full bg-[#eef0f3] px-3 py-1 ${
+              isGovt ? 'text-[#05b169]' : 'text-[#0a0b0d]'
             }`}
           >
             {college.ownership}
           </span>
-          <span className="rounded-full border border-slate-200 bg-slate-100 px-2.5 py-0.5 text-slate-700">
+          <span className="rounded-full bg-[#f7f7f7] px-3 py-1 text-[#5b616e]">
             {college.institutionType}
           </span>
           {naac && (
-            <span className="rounded-full border border-green-200 bg-green-50 px-2.5 py-0.5 text-green-800">
+            <span className="rounded-full bg-[#f7f7f7] px-3 py-1 text-[#05b169]">
               NAAC {naac.gradeOrStatus}
             </span>
           )}
           {nirf && (
-            <span className="rounded-full border border-indigo-200 bg-indigo-50 px-2.5 py-0.5 text-indigo-800">
+            <span className="num-mono rounded-full bg-[#eef0f3] px-3 py-1 text-[#0052ff]">
               NIRF {nirf.year} {nirf.category} {nirf.rank ? `#${nirf.rank}` : `(${nirf.rankBand})`}
             </span>
           )}
-          <span className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-slate-600">
+          <span className="rounded-full bg-[#f7f7f7] px-3 py-1 text-[#7c828a]">
             Session {academicSession} · Updated {lastUpdatedDisplay}
           </span>
         </div>
 
-        <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">{h1}</h1>
-        <p className="mt-2 max-w-3xl text-sm text-slate-600 sm:text-base">{subtitle}</p>
+        <div className="flex items-start gap-4">
+          <span
+            aria-hidden="true"
+            className="num-mono hidden h-12 w-12 shrink-0 place-items-center rounded-full bg-[#0a0b0d] text-xs font-semibold text-white sm:inline-grid"
+          >
+            {monogram}
+          </span>
+          <div>
+            <h1 className="text-2xl font-normal tracking-[-0.02em] text-[#0a0b0d] sm:text-4xl">
+              {h1}
+            </h1>
+            <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-[#5b616e] sm:text-base">{subtitle}</p>
+          </div>
+        </div>
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
           <CollegeActions slug={college.slug} name={focusName} />
 
           {college.officialWebsite && (
@@ -91,7 +110,7 @@ export function CollegeShell({ college, activeTab, h1, subtitle, children }: Pro
               href={college.officialWebsite}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-lg bg-blue-700 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-800"
+              className="rounded-full bg-[#0052ff] px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-[#003ecc]"
             >
               Visit Official Website ({new URL(college.officialWebsite).hostname}) &rarr;
             </a>
@@ -99,15 +118,15 @@ export function CollegeShell({ college, activeTab, h1, subtitle, children }: Pro
         </div>
 
         {tabs.length > 1 && (
-          <nav aria-label="College sections" className="mt-5 flex flex-wrap gap-2 border-t border-slate-100 pt-4">
+          <nav aria-label="College sections" className="mt-6 flex flex-wrap gap-2 border-t border-[#eef0f3] pt-4">
             {tabs.map((t) => (
               <Link
                 key={t.key}
                 href={t.href}
-                className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition ${
+                className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${
                   activeTab === t.key
-                    ? 'bg-slate-900 text-white'
-                    : 'border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
+                    ? 'bg-[#0a0b0d] text-white'
+                    : 'bg-[#eef0f3] text-[#0a0b0d] hover:bg-[#dee1e6]'
                 }`}
               >
                 {t.label}

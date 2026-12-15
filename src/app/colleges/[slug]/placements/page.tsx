@@ -93,91 +93,96 @@ export default async function CollegePlacementsPage({
       <JsonLd schemas={schemas} />
 
       <section aria-label="Placement KPI summary" className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
-          <div className="text-xs font-semibold uppercase tracking-wide text-slate-500">Average Package</div>
-          <div className="mt-2 text-base font-bold text-slate-900">{averagePackage}</div>
+        <div className="card-editorial p-5">
+          <div className="text-[11px] font-medium uppercase tracking-wide text-[#5b616e]">Average Package</div>
+          <div className="num-mono mt-2 text-base font-medium text-[#05b169]">{averagePackage}</div>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
-          <div className="text-xs font-semibold uppercase tracking-wide text-slate-500">Median Package</div>
-          <div className="mt-2 text-base font-bold text-slate-900">{medianPackage}</div>
+        <div className="card-editorial p-5">
+          <div className="text-[11px] font-medium uppercase tracking-wide text-[#5b616e]">Median Package</div>
+          <div className="num-mono mt-2 text-base font-medium text-[#0a0b0d]">{medianPackage}</div>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
-          <div className="text-xs font-semibold uppercase tracking-wide text-slate-500">Highest Package</div>
-          <div className="mt-2 text-base font-bold text-slate-900">{highestPackage}</div>
+        <div className="card-editorial p-5">
+          <div className="text-[11px] font-medium uppercase tracking-wide text-[#5b616e]">Highest Package</div>
+          <div className="num-mono mt-2 text-base font-medium text-[#05b169]">{highestPackage}</div>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
-          <div className="text-xs font-semibold uppercase tracking-wide text-slate-500">NIRF Standing</div>
-          <div className="mt-2 text-sm font-bold text-slate-900">{stats.nirfSummary ?? 'Not yet verified'}</div>
+        <div className="card-editorial p-5">
+          <div className="text-[11px] font-medium uppercase tracking-wide text-[#5b616e]">NIRF Standing</div>
+          <div className="num-mono mt-2 text-sm font-medium text-[#0a0b0d]">{stats.nirfSummary ?? 'Not yet verified'}</div>
         </div>
       </section>
 
       {isMedical && (
         <section aria-label="Medical internship and bond details" className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div className="rounded-xl border border-emerald-200 bg-emerald-50/50 p-5 shadow-xs">
-            <div className="text-xs font-semibold uppercase tracking-wide text-emerald-800">Internship Stipend</div>
-            <div className="mt-2 text-base font-bold text-slate-900">
+          <div className="card-editorial bg-[#f7f7f7] p-5">
+            <div className="text-[11px] font-medium uppercase tracking-wide text-[#05b169]">Internship Stipend</div>
+            <div className="num-mono mt-2 text-base font-medium text-[#0a0b0d]">
               {ps?.internship_stipend || 'Not yet verified'}
             </div>
           </div>
-          <div className="rounded-xl border border-emerald-200 bg-emerald-50/50 p-5 shadow-xs">
-            <div className="text-xs font-semibold uppercase tracking-wide text-emerald-800">Service Bond</div>
-            <div className="mt-2 text-base font-bold text-slate-900">
+          <div className="card-editorial bg-[#f7f7f7] p-5">
+            <div className="text-[11px] font-medium uppercase tracking-wide text-[#5b616e]">Service Bond</div>
+            <div className="num-mono mt-2 text-base font-medium text-[#0a0b0d]">
               {ps?.service_bond || 'Not yet verified'}
             </div>
           </div>
         </section>
       )}
 
-      <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-xs space-y-3">
-        <h2 className="text-lg font-bold text-slate-900">Top Recruiters</h2>
+      <section className="card-editorial space-y-3 p-6">
+        <h2 className="text-lg font-medium tracking-[-0.01em] text-[#0a0b0d]">Top Recruiters</h2>
         {topRecruiters.length > 0 ? (
           <div className="flex flex-wrap gap-2">
             {topRecruiters.map((recruiter) => (
               <span
                 key={recruiter}
-                className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-semibold text-slate-800"
+                className="rounded-full bg-[#eef0f3] px-3.5 py-1 text-xs font-medium text-[#0a0b0d]"
               >
                 {recruiter}
               </span>
             ))}
           </div>
         ) : (
-          <p className="text-sm text-slate-600">Not yet verified</p>
+          <p className="text-sm text-[#5b616e]">Not yet verified</p>
         )}
       </section>
 
-      <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-xs space-y-3">
-        <h2 className="text-lg font-bold text-slate-900">Placement Disclosure ({currentYear})</h2>
-        <p className="text-sm text-slate-700">
-          <strong>Verified Package Highlight:</strong>{' '}
-          {stats.placementSummary ?? 'Awaiting direct NIRF / institutional placement report verification.'}
+      <section className="card-editorial space-y-3 p-6">
+        <h2 className="text-lg font-medium tracking-[-0.01em] text-[#0a0b0d]">Placement Disclosure (<span className="num-mono">{currentYear}</span>)</h2>
+        <p className="text-sm text-[#5b616e]">
+          <strong className="font-semibold text-[#0a0b0d]">Verified Package Highlight:</strong>{' '}
+          <span className="num-mono text-[#0a0b0d]">
+            {stats.placementSummary ?? 'Awaiting direct NIRF / institutional placement report verification.'}
+          </span>
         </p>
-        <p className="text-sm text-slate-700">
-          <strong>Median Salary (Audited Field):</strong>{' '}
-          {college.placements.medianSalaryInr.value
-            ? `₹${college.placements.medianSalaryInr.value.toLocaleString('en-IN')}`
-            : 'Not yet verified'}
+        <p className="text-sm text-[#5b616e]">
+          <strong className="font-semibold text-[#0a0b0d]">Median Salary (Audited Field):</strong>{' '}
+          <span className="num-mono text-[#0a0b0d]">
+            {college.placements.medianSalaryInr.value
+              ? `₹${college.placements.medianSalaryInr.value.toLocaleString('en-IN')}`
+              : 'Not yet verified'}
+          </span>
         </p>
         {college.placements.reportingNote && (
-          <p className="text-sm text-slate-600">{college.placements.reportingNote}</p>
+          <p className="text-sm text-[#5b616e]">{college.placements.reportingNote}</p>
         )}
         {stats.nirfSummary && (
-          <p className="text-sm text-slate-700">
-            <strong>NIRF Standing:</strong> {stats.nirfSummary}
+          <p className="text-sm text-[#5b616e]">
+            <strong className="font-semibold text-[#0a0b0d]">NIRF Standing:</strong>{' '}
+            <span className="num-mono">{stats.nirfSummary}</span>
           </p>
         )}
       </section>
 
-      <div className="flex flex-wrap gap-3 text-sm font-semibold">
-        <Link href={`/colleges/${college.slug}/fees/`} className="text-blue-700 hover:underline">
+      <div className="flex flex-wrap gap-3 text-sm font-medium">
+        <Link href={`/colleges/${college.slug}/fees/`} className="rounded-full bg-[#eef0f3] px-4 py-2 text-[#0052ff] hover:bg-[#dee1e6]">
           View {focusName} Fees &rarr;
         </Link>
-        <Link href={`/colleges/${college.slug}/cutoff/`} className="text-blue-700 hover:underline">
+        <Link href={`/colleges/${college.slug}/cutoff/`} className="rounded-full bg-[#eef0f3] px-4 py-2 text-[#0052ff] hover:bg-[#dee1e6]">
           View {focusName} Cutoffs &rarr;
         </Link>
         <Link
           href="/tools/odisha-college-fee-scholarship-roi-calculator/"
-          className="text-blue-700 hover:underline"
+          className="rounded-full bg-[#0052ff] px-4 py-2 text-white hover:bg-[#003ecc]"
         >
           Compare Fee vs ROI Calculator &rarr;
         </Link>

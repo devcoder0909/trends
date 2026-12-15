@@ -179,64 +179,64 @@ export default async function CollegeCoursesPage({
       {(master?.admissionChannel || master?.seatIntakeSnapshot) && (
         <section
           aria-label="Admission channel and seat intake summary"
-          className="grid grid-cols-1 gap-3 rounded-xl border border-blue-200 bg-blue-50/70 p-4 sm:grid-cols-2"
+          className="card-editorial grid grid-cols-1 gap-4 bg-[#f7f7f7] p-5 sm:grid-cols-2"
         >
           {master.admissionChannel && (
             <div>
-              <div className="text-xs font-semibold uppercase tracking-wide text-blue-800">
+              <div className="text-[11px] font-medium uppercase tracking-wide text-[#0052ff]">
                 Admission Channel
               </div>
-              <div className="mt-1 text-sm font-semibold text-slate-900">{master.admissionChannel}</div>
+              <div className="mt-1 text-sm font-semibold text-[#0a0b0d]">{master.admissionChannel}</div>
             </div>
           )}
           {master.seatIntakeSnapshot && (
             <div>
-              <div className="text-xs font-semibold uppercase tracking-wide text-blue-800">
+              <div className="text-[11px] font-medium uppercase tracking-wide text-[#5b616e]">
                 Seat Intake Snapshot
               </div>
-              <div className="mt-1 text-sm font-semibold text-slate-900">{master.seatIntakeSnapshot}</div>
+              <div className="num-mono mt-1 text-sm font-medium text-[#0a0b0d]">{master.seatIntakeSnapshot}</div>
             </div>
           )}
         </section>
       )}
 
-      <section className="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-xs">
+      <section className="card-editorial overflow-x-auto overflow-hidden">
         <table className="w-full border-collapse text-left text-sm">
-          <thead className="bg-slate-50 text-xs font-semibold uppercase text-slate-600">
-            <tr className="border-b border-slate-200">
-              <th className="p-3">Course Name</th>
-              <th className="p-3">Stream</th>
-              <th className="p-3">Duration</th>
-              <th className="p-3">Verified Intake</th>
-              <th className="p-3">Verified Total Fees</th>
-              <th className="p-3">Entrance Exams</th>
-              <th className="p-3">Eligibility</th>
+          <thead className="bg-[#f7f7f7] text-xs font-medium uppercase tracking-wide text-[#5b616e]">
+            <tr className="border-b border-[#dee1e6]">
+              <th className="p-3.5">Course Name</th>
+              <th className="p-3.5">Stream</th>
+              <th className="p-3.5">Duration</th>
+              <th className="p-3.5">Verified Intake</th>
+              <th className="p-3.5">Verified Total Fees</th>
+              <th className="p-3.5">Entrance Exams</th>
+              <th className="p-3.5">Eligibility</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-200">
+          <tbody className="divide-y divide-[#dee1e6]">
             {courseRows.map((row) => (
-              <tr key={row.key}>
-                <td className="p-3 font-semibold text-slate-900">
+              <tr key={row.key} className="hover:bg-[#f7f7f7]">
+                <td className="p-3.5 font-semibold text-[#0a0b0d]">
                   <div>{row.title}</div>
-                  {row.subtitle && <div className="text-xs font-normal text-slate-500">{row.subtitle}</div>}
+                  {row.subtitle && <div className="text-xs font-normal text-[#5b616e]">{row.subtitle}</div>}
                 </td>
-                <td className="p-3 text-slate-700">{row.stream}</td>
-                <td className="p-3 text-slate-700">{row.duration}</td>
-                <td className="p-3 text-slate-700">{row.intake}</td>
-                <td className="p-3 font-medium text-slate-900">{row.totalFee}</td>
-                <td className="p-3 text-slate-700">{row.exams}</td>
-                <td className="p-3 text-slate-600">{row.eligibility}</td>
+                <td className="p-3.5 text-[#5b616e]">{row.stream}</td>
+                <td className="num-mono p-3.5 text-[#5b616e]">{row.duration}</td>
+                <td className="num-mono p-3.5 text-[#5b616e]">{row.intake}</td>
+                <td className="num-mono p-3.5 font-medium text-[#0a0b0d]">{row.totalFee}</td>
+                <td className="p-3.5 text-[#5b616e]">{row.exams}</td>
+                <td className="p-3.5 text-[#5b616e]">{row.eligibility}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </section>
 
-      <div className="flex flex-wrap gap-3 text-sm font-semibold">
-        <Link href={`/colleges/${college.slug}/fees/`} className="text-blue-700 hover:underline">
+      <div className="flex flex-wrap gap-3 text-sm font-medium">
+        <Link href={`/colleges/${college.slug}/fees/`} className="rounded-full bg-[#eef0f3] px-4 py-2 text-[#0052ff] hover:bg-[#dee1e6]">
           View {focusName} Fees &rarr;
         </Link>
-        <Link href={`/colleges/${college.slug}/cutoff/`} className="text-blue-700 hover:underline">
+        <Link href={`/colleges/${college.slug}/cutoff/`} className="rounded-full bg-[#eef0f3] px-4 py-2 text-[#0052ff] hover:bg-[#dee1e6]">
           View {focusName} Cutoffs &rarr;
         </Link>
       </div>
