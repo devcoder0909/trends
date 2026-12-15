@@ -286,7 +286,7 @@ test('programmatic course, stream, and location routes exist with clean SaaS car
   assert.equal(homeHtml.includes('Top BA Colleges in Odisha'), true);
   assert.equal(homeHtml.includes('Top Colleges in Odisha'), true, 'Homepage H1 must target Top Colleges in Odisha');
   assert.equal(homeHtml.includes('Explore All 79 Odisha Colleges'), true, 'Homepage primary CTA must highlight all 79 verified colleges');
-  assert.equal(/<time[^>]+dateTime="\d{4}-\d{2}-\d{2}"/i.test(homeHtml), true, 'Homepage updated badge must use semantic <time> element');
+  assert.equal(homeHtml.includes('Updated <time'), false, 'Homepage hero must not render Updated date badge');
   assert.equal(homeHtml.includes('Bhubaneswar Course Feeds'), false, 'Live Verified Index must not keep legacy Bhubaneswar Course Feeds label');
   assert.equal(homeHtml.includes('OUTR 215%+ ROI'), false, 'Live Verified Index must replace OUTR 215%+ ROI with verified portal links');
   assert.equal(homeHtml.includes('Counselling Portals'), true);
@@ -403,4 +403,13 @@ test('AEO/GEO Quick Facts tables, comparison verdict summaries, llms.txt, and AI
   assert.equal(robotsTxt.includes('User-agent: OAI-SearchBot'), true);
   assert.equal(robotsTxt.includes('User-agent: PerplexityBot'), true);
   assert.equal(robotsTxt.includes('Disallow: /api/'), true);
+
+  const diplomaBbsr = await fs.readFile(path.resolve('out/top-diploma-colleges-in-bhubaneswar/index.html'), 'utf8');
+  assert.equal(diplomaBbsr.includes('Best &amp; Top Diploma Colleges in Bhubaneswar'), true);
+  assert.equal(diplomaBbsr.includes('top and best diploma colleges in Bhubaneswar'), true);
+  assert.equal(diplomaBbsr.includes('Government Polytechnic'), true);
+  assert.equal(diplomaBbsr.includes('SAMS Odisha Diploma'), true);
+  assert.equal(diplomaBbsr.includes('Quick Facts at a Glance'), true);
+  const redirects = await fs.readFile(path.resolve('out/_redirects'), 'utf8');
+  assert.equal(redirects.includes('/best-diploma-colleges-in-bhubaneswar /top-diploma-colleges-in-bhubaneswar/ 301'), true);
 });

@@ -2194,9 +2194,16 @@
       "slug": "top-diploma-colleges-in-bhubaneswar",
       "priority": 12,
       "primaryKeyword": "top diploma colleges in bhubaneswar",
+      "secondaryKeywords": [
+        "best diploma colleges in bhubaneswar",
+        "top diploma college in bhubaneswar",
+        "best polytechnic colleges in bhubaneswar",
+        "govt polytechnic bhubaneswar diploma"
+      ],
       "searchIntent": "Commercial / City Diploma Discovery",
-      "titleTemplate": "Top Diploma Colleges in Bhubaneswar {SESSION}: Govt & Fees",
-      "metaTemplate": "Compare top govt and private diploma colleges in Bhubaneswar for {SESSION}: Govt Polytechnic (₹17.7K), EAST, GITAM, Trident, GIET & CV Raman.",
+      "titleTemplate": "Best & Top Diploma Colleges in Bhubaneswar {SESSION}: Fees",
+      "h1Template": "Top & Best Diploma Colleges in Bhubaneswar {SESSION}: Govt, Private & Fees",
+      "metaTemplate": "Compare top and best diploma colleges in Bhubaneswar for {SESSION}: Govt Polytechnic (₹17.7K), Trident, EAST, GITAM, GIET & CV Raman. View SAMS cutoffs.",
       "editorialNote": null,
       "rankedColleges": [
         {

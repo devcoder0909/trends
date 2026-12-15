@@ -28,8 +28,10 @@ export interface LongtailDirectoryEntry {
   slug: string;
   priority: number;
   primaryKeyword: string;
+  secondaryKeywords?: string[];
   searchIntent: string | null;
   titleTemplate: string;
+  h1Template?: string | null;
   metaTemplate: string;
   editorialNote: string | null;
   rankedColleges: RankedCollegeRef[];
@@ -359,27 +361,32 @@ export async function getUnifiedFlatPages(): Promise<UnifiedFlatPage[]> {
   for (const lt of ds.longtailDirectoryPages) {
     if (pagesBySlug.has(lt.slug)) continue;
     const title = applySeoTokens(lt.titleTemplate);
+    const h1 = lt.h1Template ? applySeoTokens(lt.h1Template) : title;
     const label = toTitleLabel(lt.slug);
     const defaultExams = lt.slug.includes('mbbs') || lt.slug.includes('medical')
       ? ['NEET-UG', 'OJEE Medical Counseling']
-      : lt.slug.includes('mba')
-        ? ['CAT', 'XAT', 'CMAT', 'OJEE MBA']
-        : lt.slug.includes('mca')
-          ? ['OJEE MCA', 'NIMCET']
-          : lt.slug.includes('bca') || lt.slug.includes('degree')
-            ? ['SAMS Odisha', 'CPET', 'Institutional Entrance']
-            : ['JEE Main', 'OJEE', 'KIITEE', 'SAAT'];
+      : lt.slug.includes('diploma') || lt.slug.includes('polytechnic')
+        ? ['SAMS Odisha Diploma (10th Merit)', 'SCTE&VT Odisha', 'OJEE Lateral Entry']
+        : lt.slug.includes('mba')
+          ? ['CAT', 'XAT', 'CMAT', 'OJEE MBA']
+          : lt.slug.includes('mca')
+            ? ['OJEE MCA', 'NIMCET']
+            : lt.slug.includes('bca') || lt.slug.includes('degree')
+              ? ['SAMS Odisha', 'CPET', 'Institutional Entrance']
+              : ['JEE Main', 'OJEE', 'KIITEE', 'SAAT'];
+
+    const lockedCity = lt.slug.includes('bhubaneswar') ? 'Bhubaneswar' : undefined;
 
     pagesBySlug.set(lt.slug, {
       slug: lt.slug,
       kind: 'longtail-directory',
       label,
       badgeLabel: lt.searchIntent || 'Targeted Directory',
-      h1: title,
+      h1,
       titleCandidates: buildTitleCandidates(lt.titleTemplate),
       description: applySeoTokens(lt.metaTemplate),
       primaryKeyword: lt.primaryKeyword,
-      secondaryKeywords: [],
+      secondaryKeywords: lt.secondaryKeywords ?? [],
       editorialNote: lt.editorialNote,
       keyGroundedFacts: null,
       rankedRefs: lt.rankedColleges,
@@ -392,6 +399,7 @@ export async function getUnifiedFlatPages(): Promise<UnifiedFlatPage[]> {
         '/mba-colleges-odisha/',
       ],
       includeArticleSchema: false,
+      lockedCity,
     });
   }
 

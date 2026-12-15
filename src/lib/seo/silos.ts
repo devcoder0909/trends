@@ -40,6 +40,8 @@ const SILO_GROUPS: SiloGroupConfig[] = [
       'top-10-engineering-colleges-in-odisha',
       'top-mtech-colleges-in-odisha',
       'polytechnic-colleges-in-odisha',
+      'top-diploma-colleges-in-odisha',
+      'top-diploma-colleges-in-bhubaneswar',
       'barch-colleges-in-odisha',
       'engineering-colleges-cuttack',
       'engineering-colleges-rourkela',

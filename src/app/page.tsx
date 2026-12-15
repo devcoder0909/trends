@@ -99,7 +99,7 @@ export default async function HomePage() {
     rankedSlugsByCourse: rankedSlugsMap,
   });
 
-  const { currentYear, academicSession, lastUpdatedDisplay, lastUpdatedIso } = getSeoYear();
+  const { currentYear, academicSession } = getSeoYear();
   const featuredColleges = colleges.filter((c) => c.isFlagship).slice(0, 12);
   const streamHubs = HUB_DEFINITIONS.filter((h) => h.kind === 'stream' || h.kind === 'institution' || h.kind === 'ownership');
   const cityHubs = unifiedPages.filter((p) => p.kind === 'city-hub' || p.hubDefinition?.kind === 'city');
@@ -150,12 +150,6 @@ export default async function HomePage() {
                 <span>
                   Session <span className="num-mono">{academicSession}</span>
                 </span>
-              </span>
-              <span className="inline-flex shrink-0 items-center rounded-full border border-slate-200/80 bg-white/80 px-2.5 py-0.5 text-[#475569]">
-                Updated{' '}
-                <time dateTime={lastUpdatedIso} className="num-mono ml-1 text-[#0f172a]">
-                  {lastUpdatedDisplay}
-                </time>
               </span>
             </div>
 

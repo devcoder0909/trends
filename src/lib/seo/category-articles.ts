@@ -438,7 +438,9 @@ export const CATEGORY_SEO_ARTICLES: Record<string, CategorySeoArticle> = {
         heading: "Which polytechnic and diploma colleges in Odisha are best ranked?",
         paragraphs: [
           [
-            'Three-year Diploma in Engineering and Technology programmes under SCTE&VT (State Council for Technical Education and Vocational Training), Odisha prepare Class 10 and ITI/12th students for junior engineer roles and B.Tech Lateral Entry seats. State-run polytechnics lead demand due to rock-bottom fees and strong campus recruitment in manufacturing and infrastructure.',
+            'Three-year Diploma in Engineering and Technology programmes under SCTE&VT (State Council for Technical Education and Vocational Training), Odisha prepare Class 10 and ITI/12th students for junior engineer roles and B.Tech Lateral Entry seats. State-run polytechnics and ',
+            l('top & best diploma colleges in Bhubaneswar', '/top-diploma-colleges-in-bhubaneswar/'),
+            ' lead demand due to rock-bottom government fees and strong campus recruitment in manufacturing and infrastructure.',
           ],
         ],
         bullets: [
