@@ -295,6 +295,7 @@ test('programmatic course, stream, and location routes exist with clean SaaS car
   assert.equal(homeHtml.includes('snap-x snap-mandatory'), true, 'Homepage must use compact horizontal scroll tracks');
   assert.equal(homeHtml.includes('data-hscroll="true"'), true, 'Homepage must enable uniform horizontal cursor/touch scrolling');
   assert.equal(homeHtml.includes('Scroll Featured verified Odisha colleges right'), true, 'Homepage must render horizontal carousel scroll controls');
+  assert.equal(homeHtml.includes('aria-label="Mobile quick navigation"'), true, 'Mobile-first bottom app navigation dock must render');
   assert.equal(homeHtml.includes('Site ↗'), false, 'Homepage must not render Site ↗');
   assert.equal(homeHtml.includes('Site &nearr;'), false, 'Homepage must not render Site &nearr;');
 });

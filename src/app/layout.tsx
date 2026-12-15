@@ -4,6 +4,7 @@ import './globals.css';
 import { DirectoryProvider } from '@/components/DirectoryProvider';
 import { CompareBar } from '@/components/CompareBar';
 import { GlobalHorizontalScroll } from '@/components/GlobalHorizontalScroll';
+import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { SiteHeader } from '@/components/SiteHeader';
 import { getCompactColleges } from '@/lib/data/colleges';
 import { getSeoYear } from '@/lib/seo/year';
@@ -39,10 +40,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <DirectoryProvider colleges={compactColleges}>
           <GlobalHorizontalScroll />
           <SiteHeader colleges={compactColleges} siteName={SITE_NAME} />
-          <main id="main-content" className="mx-auto w-full max-w-7xl flex-1 px-4 py-5 pb-12 sm:px-6 lg:px-8">
+          <main id="main-content" className="mx-auto w-full max-w-7xl flex-1 px-3 py-4 pb-20 sm:px-6 sm:py-5 md:pb-12 lg:px-8">
             {children}
           </main>
           <CompareBar />
+          <MobileBottomNav />
         </DirectoryProvider>
 
         <footer className="border-t border-[#e2e8f0] bg-[#f8fafc] py-12 text-sm text-[#475569]">

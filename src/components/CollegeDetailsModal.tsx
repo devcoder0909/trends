@@ -39,14 +39,14 @@ export function CollegeDetailsModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="college-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/45 p-0 sm:items-center sm:p-4"
       onClick={onClose}
     >
       <div
-        className="max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#e2e8f0] bg-white shadow-[0_4px_12px_rgba(15,23,42,0.08)]"
+        className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-t-2xl border border-[#e2e8f0] bg-white pb-[env(safe-area-inset-bottom)] shadow-[0_4px_12px_rgba(15,23,42,0.08)] sm:max-h-[88vh] sm:rounded-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="sticky top-0 z-10 flex items-start justify-between gap-3 border-b border-[#e2e8f0] bg-white px-6 py-4">
+        <div className="sticky top-0 z-10 flex items-start justify-between gap-3 border-b border-[#e2e8f0] bg-white px-4 py-3.5 sm:px-6 sm:py-4">
           <div className="flex items-start gap-3">
             <CollegeLogo
               name={college.name}

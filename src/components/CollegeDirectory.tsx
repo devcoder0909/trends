@@ -623,7 +623,7 @@ export function CollegeDirectory({
         <div
           role="dialog"
           aria-label={`Filter by ${titles[openPopover]}`}
-          className="w-full max-h-[80vh] overflow-y-auto rounded-t-2xl border-t border-[#e2e8f0] bg-white p-4 shadow-[0_8px_24px_rgba(15,23,42,0.14)] sm:absolute sm:left-0 sm:top-full sm:mt-2 sm:max-h-none sm:max-w-md sm:rounded-xl sm:border"
+          className="w-full max-h-[80vh] overflow-y-auto rounded-t-2xl border-t border-[#e2e8f0] bg-white p-4 pb-[calc(1.25rem+env(safe-area-inset-bottom))] shadow-[0_8px_24px_rgba(15,23,42,0.14)] sm:absolute sm:left-0 sm:top-full sm:mt-2 sm:max-h-none sm:max-w-md sm:rounded-xl sm:border sm:p-4"
         >
           <div className="mb-2.5 flex items-center justify-between sm:hidden">
             <span className="text-xs font-semibold uppercase tracking-wide text-[#64748b]">
@@ -636,22 +636,22 @@ export function CollegeDirectory({
                 setPopoverSearch('');
               }}
               aria-label="Close filter sheet"
-              className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-[#e2e8f0] text-[#475569]"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#e2e8f0] text-[#475569]"
             >
-              <XIcon className="h-3.5 w-3.5" />
+              <XIcon className="h-4 w-4" />
             </button>
           </div>
 
           <div className="mb-3 flex items-center justify-between gap-2">
             <div className="relative flex-1">
-              <SearchIcon className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#94a3b8]" />
+              <SearchIcon className="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#94a3b8] sm:h-3.5 sm:w-3.5" />
               <input
                 type="search"
                 value={popoverSearch}
                 onChange={(e) => setPopoverSearch(e.target.value)}
                 placeholder={`FIND ${titles[openPopover].toUpperCase()}`}
                 autoFocus
-                className="h-9 w-full rounded-lg border border-[#e2e8f0] bg-[#f8fafc] pl-8 pr-3 text-xs font-medium text-[#0f172a] placeholder:text-[#94a3b8] focus:border-[#ff5522] focus:bg-white focus:outline-none"
+                className="h-11 w-full rounded-lg border border-[#e2e8f0] bg-[#f8fafc] pl-9 pr-3 text-base font-medium text-[#0f172a] placeholder:text-[#94a3b8] focus:border-[#ff5522] focus:bg-white focus:outline-none sm:h-9 sm:pl-8 sm:text-xs"
               />
             </div>
             {currentValue && (
@@ -797,7 +797,7 @@ export function CollegeDirectory({
                   setAllFiltersOpen((v) => !v);
                 }}
                 aria-expanded={allFiltersOpen}
-                className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border px-3 text-xs font-semibold transition ${
+                className={`inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-xs font-semibold transition sm:h-8 sm:px-3 ${
                   allFiltersOpen || activeChips.length > 0
                     ? 'border-[#ffcab8] bg-[#fff3ee] text-[#ff5522]'
                     : 'border-[#e2e8f0] bg-[#f8fafc] text-[#0f172a] hover:border-[#ffcab8]'
@@ -818,7 +818,7 @@ export function CollegeDirectory({
                       type="button"
                       onClick={() => togglePopover(pill.key)}
                       aria-expanded={isOpen}
-                      className={`inline-flex h-8 shrink-0 items-center gap-1 rounded-full border px-3 text-xs font-semibold transition ${
+                      className={`inline-flex h-10 shrink-0 items-center gap-1 rounded-full border px-3.5 text-xs font-semibold transition sm:h-8 sm:px-3 ${
                         isOpen || hasVal
                           ? 'border-[#ffcab8] bg-[#fff3ee] text-[#ff5522]'
                           : 'border-[#e2e8f0] bg-white text-[#1e293b] hover:border-[#ffcab8] hover:text-[#ff5522]'
@@ -833,7 +833,7 @@ export function CollegeDirectory({
               <button
                 type="button"
                 onClick={() => updateFilters((p) => ({ ...p, savedOnly: !p.savedOnly }))}
-                className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border px-3 text-xs font-semibold transition ${
+                className={`inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-xs font-semibold transition sm:h-8 sm:px-3 ${
                   filters.savedOnly
                     ? 'border-[#ffcab8] bg-[#fff3ee] text-[#ff5522]'
                     : 'border-[#e2e8f0] bg-white text-[#1e293b] hover:border-[#ffcab8]'
@@ -962,25 +962,25 @@ export function CollegeDirectory({
       </section>
 
       {/* Results Header Bar (Directly Above List) */}
-      <div className="card-editorial flex flex-wrap items-center justify-between gap-3 px-4 py-3">
-        <div className="flex flex-wrap items-center gap-3">
+      <div className="card-editorial flex flex-col gap-2.5 px-3.5 py-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-3 sm:px-4">
+        <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
           <div className="text-sm font-semibold text-[#0f172a]">
             Found <span className="num-mono text-[#ff5522]">{rankedAndSorted.length}</span> Colleges
           </div>
-          <div className="relative">
-            <SearchIcon className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#94a3b8]" />
+          <div className="relative w-full sm:w-64">
+            <SearchIcon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#94a3b8] sm:left-2.5 sm:h-3.5 sm:w-3.5" />
             <input
               type="search"
               value={filters.search}
               onChange={(e) => updateFilters((p) => ({ ...p, search: e.target.value }))}
               placeholder="Search name, city, exam..."
               aria-label="Search matching colleges"
-              className="h-8 w-52 rounded-lg border border-[#e2e8f0] bg-[#f8fafc] pl-8 pr-2.5 text-xs text-[#0f172a] placeholder:text-[#94a3b8] focus:border-[#ff5522] focus:bg-white focus:outline-none sm:w-64"
+              className="h-10 w-full rounded-lg border border-[#e2e8f0] bg-[#f8fafc] pl-9 pr-3 text-base text-[#0f172a] placeholder:text-[#94a3b8] focus:border-[#ff5522] focus:bg-white focus:outline-none sm:h-8 sm:pl-8 sm:pr-2.5 sm:text-xs"
             />
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-2 sm:justify-end">
           <div className="inline-flex rounded-lg border border-[#e2e8f0] bg-[#f8fafc] p-0.5 text-xs font-semibold">
             <button
               type="button"
@@ -988,7 +988,7 @@ export function CollegeDirectory({
                 userToggledViewRef.current = true;
                 setViewMode('table');
               }}
-              className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 transition ${
+              className={`inline-flex h-9 items-center gap-1 rounded-md px-2.5 transition sm:h-7 ${
                 viewMode === 'table' ? 'bg-white text-[#ff5522] shadow-[0_1px_2px_rgba(15,23,42,0.06)]' : 'text-[#475569] hover:text-[#0f172a]'
               }`}
             >
@@ -1001,7 +1001,7 @@ export function CollegeDirectory({
                 userToggledViewRef.current = true;
                 setViewMode('cards');
               }}
-              className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 transition ${
+              className={`inline-flex h-9 items-center gap-1 rounded-md px-2.5 transition sm:h-7 ${
                 viewMode === 'cards' ? 'bg-white text-[#ff5522] shadow-[0_1px_2px_rgba(15,23,42,0.06)]' : 'text-[#475569] hover:text-[#0f172a]'
               }`}
             >
@@ -1017,7 +1017,7 @@ export function CollegeDirectory({
             id="directory-sort"
             value={filters.sortBy}
             onChange={(e) => updateFilters((p) => ({ ...p, sortBy: e.target.value as DirectorySortKey }))}
-            className="h-8 rounded-lg border border-[#e2e8f0] bg-white px-3 text-xs font-semibold text-[#0f172a] focus:border-[#ff5522] focus:outline-none"
+            className="h-10 min-w-[150px] flex-1 rounded-lg border border-[#e2e8f0] bg-white px-3 text-xs font-semibold text-[#0f172a] focus:border-[#ff5522] focus:outline-none sm:h-8 sm:flex-initial"
           >
             <option value="merit">Popularity &amp; Merit Rank</option>
             <option value="nirf">NIRF Rank</option>
@@ -1049,7 +1049,8 @@ export function CollegeDirectory({
                 <th className="min-w-[240px]">College</th>
                 <th>Fees &amp; Courses</th>
                 <th>Placements &amp; ROI</th>
-                <th className="text-right">Rankings &amp; Actions</th>
+                <th>Ranking</th>
+                <th className="w-44 text-right">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -1057,20 +1058,35 @@ export function CollegeDirectory({
                 const c = item.college;
                 const isGovt = c.ownership === 'Government' || c.ownership === 'Government-Aided';
                 const isCompared = compareSlugs.includes(c.slug);
+                const isSaved = shortlistedSlugs.includes(c.slug);
+                const examChannel =
+                  item.prioritizedExams.slice(0, 2).join(' / ') ||
+                  c.admissionChannel ||
+                  'Merit / Counselling';
+                const nirfMatch = c.nirfSummary?.match(/^NIRF\s+(\d{4})\s+(.+?)\s+(#\d+|\([^)]+\))$/i);
+                const cleanNaac = c.naacGrade
+                  ? `NAAC Grade ${c.naacGrade.replace(/^Grade\s+/i, '')}`
+                  : null;
+
                 return (
                   <tr key={c.slug}>
-                    <td className="num-mono text-center font-semibold text-[#ff5522]">#{idx + 1}</td>
-                    <td>
-                      <div className="flex items-center gap-2.5">
+                    <td className="num-mono align-top py-5 text-center font-semibold text-[#ff5522]">
+                      #{idx + 1}
+                    </td>
+                    <td className="align-top py-5">
+                      <div className="flex items-start gap-3">
                         <CollegeLogo
                           name={c.name}
                           shortName={c.shortName}
                           logoUrl={c.logoUrl}
                           ownership={c.ownership}
-                          size="sm"
+                          size="table"
                         />
                         <div className="min-w-0">
-                          <Link href={`/colleges/${c.slug}/`} className="font-semibold text-[#0f172a] hover:text-[#ff5522] hover:underline">
+                          <Link
+                            href={`/colleges/${c.slug}/`}
+                            className="font-semibold leading-snug text-[#0f172a] hover:text-[#ff5522] hover:underline"
+                          >
                             {c.name}
                           </Link>
                           <div className="mt-0.5 text-xs text-[#64748b]">
@@ -1082,79 +1098,102 @@ export function CollegeDirectory({
                         </div>
                       </div>
                     </td>
-                    <td className="whitespace-nowrap">
+                    <td className="align-top py-5 whitespace-nowrap">
                       <div className="num-mono font-semibold text-[#0f172a]">{item.feeLabel}</div>
-                      <div className="text-[11px] text-[#64748b]">{item.courseLabel}</div>
+                      <div className="mt-0.5 text-xs text-slate-500">{examChannel}</div>
                       {item.feeInr !== null && item.feeInr > 0 && (
                         <Link
                           href="/ossp-odisha-scholarship-portal/"
-                          className="mt-0.5 inline-block text-[11px] font-semibold text-[#ff5522] hover:underline"
+                          className="mt-1 inline-block text-xs font-medium text-emerald-700 hover:underline"
                         >
                           OSSP / TFW Net Fee
                         </Link>
                       )}
                     </td>
-                    <td className="whitespace-nowrap">
+                    <td className="align-top py-5 whitespace-nowrap">
                       <div className="num-mono font-semibold text-[#0f172a]">
                         {item.avgPkgLabel !== '—' ? `${item.avgPkgLabel} Avg` : item.cardPlacement || '—'}
                       </div>
                       {item.highPkgLabel !== '—' && (
-                        <div className="num-mono text-xs font-semibold text-[#15803d]">{item.highPkgLabel} Highest</div>
+                        <div className="num-mono mt-0.5 text-xs font-semibold text-[#15803d]">
+                          {item.highPkgLabel} Highest
+                        </div>
                       )}
                       {item.roiPercent !== null && item.roiPercent >= 70 && (
-                        <span className="num-mono mt-0.5 inline-block rounded border border-[#bbf7d0] bg-[#f0fdf4] px-2 py-0.5 text-[10px] font-semibold text-[#15803d]">
+                        <span className="num-mono mt-1 inline-block rounded border border-[#bbf7d0] bg-[#f0fdf4] px-2 py-0.5 text-[10px] font-semibold text-[#15803d]">
                           {item.roiPercent}% ROI
                         </span>
                       )}
                     </td>
-                    <td className="text-right">
-                      <div className="num-mono text-xs font-medium text-[#475569]">
-                        {[c.nirfSummary, c.naacGrade ? `NAAC ${c.naacGrade}` : null].filter(Boolean).join(' · ') || '—'}
-                      </div>
-                      <div className="mt-1.5 inline-flex flex-wrap items-center justify-end gap-1.5">
-                        <button
-                          type="button"
-                          onClick={() => toggleShortlist(c.slug)}
-                          aria-pressed={shortlistedSlugs.includes(c.slug)}
-                          className={`inline-flex h-7 items-center gap-1 rounded-lg px-2 text-[11px] font-semibold transition ${
-                            shortlistedSlugs.includes(c.slug)
-                              ? 'border border-[#ffcab8] bg-[#fff3ee] text-[#ff5522]'
-                              : 'border border-[#e2e8f0] bg-white text-[#475569] hover:bg-[#f1f5f9]'
-                          }`}
-                        >
-                          <BookmarkIcon className="h-3 w-3" filled={shortlistedSlugs.includes(c.slug)} />
-                          <span>{shortlistedSlugs.includes(c.slug) ? 'Saved' : 'Save'}</span>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => toggleCompare(c.slug)}
-                          className={`inline-flex h-7 items-center gap-1 rounded-lg px-2 text-[11px] font-semibold transition ${
-                            isCompared
-                              ? 'bg-[#0f172a] text-white'
-                              : 'border border-[#e2e8f0] bg-white text-[#0f172a] hover:bg-[#f1f5f9]'
-                          }`}
-                        >
-                          <ScaleIcon className="h-3 w-3" />
-                          <span>{isCompared ? 'Added' : 'Compare'}</span>
-                        </button>
-                        {c.officialWebsite && (
-                          <a
-                            href={c.officialWebsite}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label={`Visit official website of ${c.shortName}`}
-                            className="inline-flex h-7 items-center rounded-lg border border-[#e2e8f0] bg-white px-2 text-[11px] font-semibold text-[#475569] transition hover:border-[#ffcab8] hover:text-[#ff5522]"
-                          >
-                            {'Site ↗'}
-                          </a>
-                        )}
+                    <td className="align-top py-5 text-left whitespace-nowrap">
+                      {nirfMatch ? (
+                        <div>
+                          <div className="num-mono text-xs font-semibold text-[#0f172a]">
+                            NIRF {nirfMatch[3]}
+                          </div>
+                          <div className="mt-0.5 text-[11px] text-slate-500">
+                            {nirfMatch[2]} {nirfMatch[1]}
+                          </div>
+                          {cleanNaac && (
+                            <div className="mt-0.5 text-[11px] text-slate-500">{cleanNaac}</div>
+                          )}
+                        </div>
+                      ) : c.nirfSummary ? (
+                        <div className="num-mono text-xs font-semibold text-[#0f172a]">{c.nirfSummary}</div>
+                      ) : cleanNaac ? (
+                        <div className="text-xs font-semibold text-[#0f172a]">{cleanNaac}</div>
+                      ) : (
+                        <span className="text-xs text-slate-400">—</span>
+                      )}
+                    </td>
+                    <td className="w-44 align-top py-5 text-right">
+                      <div className="ml-auto flex w-40 flex-col gap-2">
                         <Link
                           href={`/colleges/${c.slug}/`}
-                          className="inline-flex h-7 items-center gap-1 rounded-lg bg-[#ff5522] px-2.5 text-[11px] font-semibold text-white transition hover:bg-[#e04416]"
+                          className="inline-flex h-8 w-full items-center justify-center gap-1 rounded-lg bg-[#ff5522] px-3 text-xs font-semibold text-white transition hover:bg-[#e04416]"
                         >
                           <span>View College</span>
                           <ArrowRightIcon className="h-3 w-3" />
                         </Link>
+                        <div className="flex items-center justify-between gap-2 px-0.5 text-[11px] font-medium">
+                          <button
+                            type="button"
+                            onClick={() => toggleShortlist(c.slug)}
+                            aria-pressed={isSaved}
+                            className={`inline-flex items-center gap-1 transition ${
+                              isSaved
+                                ? 'font-semibold text-[#ff5522]'
+                                : 'text-slate-500 hover:text-[#0f172a]'
+                            }`}
+                          >
+                            <BookmarkIcon className="h-3 w-3" filled={isSaved} />
+                            <span>{isSaved ? 'Saved' : 'Save'}</span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => toggleCompare(c.slug)}
+                            aria-pressed={isCompared}
+                            className={`inline-flex items-center gap-1 transition ${
+                              isCompared
+                                ? 'font-semibold text-[#0f172a]'
+                                : 'text-slate-500 hover:text-[#0f172a]'
+                            }`}
+                          >
+                            <ScaleIcon className="h-3 w-3" />
+                            <span>{isCompared ? 'Added' : 'Compare'}</span>
+                          </button>
+                          {c.officialWebsite && (
+                            <a
+                              href={c.officialWebsite}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={`Visit official website of ${c.shortName}`}
+                              className="inline-flex items-center text-slate-500 transition hover:text-[#ff5522]"
+                            >
+                              {'Site ↗'}
+                            </a>
+                          )}
+                        </div>
                       </div>
                     </td>
                   </tr>

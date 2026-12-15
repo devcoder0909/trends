@@ -53,10 +53,10 @@ export async function CollegeShell({ college, activeTab, h1, subtitle, logoUrl, 
   ];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       <Breadcrumbs items={breadcrumbs} />
 
-      <section className="card-editorial p-6 sm:p-8">
+      <section className="card-editorial p-4 sm:p-6 lg:p-8">
         <div className="mb-4 flex flex-wrap gap-2 text-xs font-semibold">
           <span
             className={`rounded px-2.5 py-1 ${
@@ -106,7 +106,7 @@ export async function CollegeShell({ college, activeTab, h1, subtitle, logoUrl, 
           </div>
         </div>
 
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-2.5 sm:mt-6 sm:gap-3">
           <CollegeActions slug={college.slug} name={focusName} />
 
           {college.officialWebsite && (
@@ -115,7 +115,7 @@ export async function CollegeShell({ college, activeTab, h1, subtitle, logoUrl, 
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Visit official website of ${focusName}`}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#ff5522] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#e04416]"
+              className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg bg-[#ff5522] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#e04416] sm:min-h-0"
             >
               <span>Visit</span>
               <ExternalLinkIcon className="h-3.5 w-3.5" />
@@ -124,12 +124,12 @@ export async function CollegeShell({ college, activeTab, h1, subtitle, logoUrl, 
         </div>
 
         {tabs.length > 1 && (
-          <nav aria-label="College sections" className="mt-6 flex flex-wrap gap-2 border-t border-[#f1f5f9] pt-4">
+          <nav aria-label="College sections" data-hscroll="true" className="chip-scroll mt-5 border-t border-[#f1f5f9] pt-3.5 sm:mt-6 sm:flex-wrap sm:pt-4">
             {tabs.map((t) => (
               <Link
                 key={t.key}
                 href={t.href}
-                className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+                className={`shrink-0 rounded-full px-3.5 py-2 text-xs font-semibold transition sm:py-1.5 ${
                   activeTab === t.key
                     ? 'border border-[#ffcab8] bg-[#fff3ee] text-[#ff5522]'
                     : 'bg-[#f1f5f9] text-[#1e293b] hover:bg-[#e2e8f0]'

@@ -34,10 +34,17 @@ export function CompareBar() {
 
   return (
     <>
-      {/* Reserve bottom space safely above fixed tray when Compare / Saved bar is active */}
-      <div aria-hidden="true" className="h-28 sm:h-20" />
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#e2e8f0] bg-white pb-[env(safe-area-inset-bottom)] text-[#0f172a] shadow-[0_4px_12px_rgba(15,23,42,0.08)]">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+      {/* Desktop keeps optional shortlist drawer trigger; mobile yields cleanly to MobileBottomNav unless comparing */}
+      <div
+        aria-hidden="true"
+        className={compareItems.length > 0 ? 'h-24 sm:h-20' : 'hidden md:block md:h-20'}
+      />
+      <div
+        className={`fixed inset-x-0 bottom-0 z-40 border-t border-[#e2e8f0] bg-white pb-[env(safe-area-inset-bottom)] text-[#0f172a] shadow-[0_-4px_16px_rgba(15,23,42,0.08)] ${
+          compareItems.length === 0 ? 'hidden md:block' : ''
+        }`}
+      >
+        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-3 py-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-3 sm:px-6 sm:py-3 lg:px-8">
           <div className="flex flex-wrap items-center gap-3 text-sm">
             {shortlistItems.length > 0 && (
               <button
@@ -77,11 +84,11 @@ export function CompareBar() {
           </div>
 
           {compareItems.length > 0 && (
-            <div className="flex items-center gap-2">
+            <div className="flex w-full items-center gap-2 sm:w-auto">
               <button
                 type="button"
                 onClick={clearCompare}
-                className="rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#475569] transition hover:bg-[#f1f5f9] hover:text-[#0f172a]"
+                className="min-h-[40px] rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#475569] transition hover:bg-[#f1f5f9] hover:text-[#0f172a] sm:min-h-0"
               >
                 Clear
               </button>
@@ -89,16 +96,17 @@ export function CompareBar() {
                 type="button"
                 onClick={() => setCompareDrawerOpen(true)}
                 disabled={compareItems.length < 2}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#ff5522] px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-[#e04416] disabled:cursor-not-allowed disabled:bg-[#94a3b8]"
+                className="inline-flex min-h-[40px] flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#ff5522] px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-[#e04416] disabled:cursor-not-allowed disabled:bg-[#94a3b8] sm:min-h-0 sm:flex-initial"
               >
                 <span>{compareItems.length < 2 ? 'Select 1 more to compare' : 'Compare Now'}</span>
                 {compareItems.length >= 2 && <ArrowRightIcon className="h-3.5 w-3.5" />}
               </button>
               <Link
                 href="/compare/"
-                className="inline-flex items-center gap-1 rounded-lg border border-[#e2e8f0] bg-white px-3 py-1.5 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:text-[#ff5522]"
+                className="inline-flex min-h-[40px] items-center gap-1 rounded-lg border border-[#e2e8f0] bg-white px-3 py-1.5 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:text-[#ff5522] sm:min-h-0"
               >
-                <span>Compare Hub</span>
+                <span className="hidden sm:inline">Compare Hub</span>
+                <span className="sm:hidden">Hub</span>
                 <ArrowRightIcon className="h-3 w-3" />
               </Link>
             </div>

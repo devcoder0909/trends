@@ -1100,7 +1100,7 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search colleges, courses, exams, CBSE, OSSP..."
                 aria-label="Mobile directory search"
-                className="h-11 w-full rounded-lg border border-[#e2e8f0] bg-[#f8fafc] pl-9 pr-3 text-sm text-[#0f172a] placeholder:text-[#94a3b8] focus:border-[#ff5522] focus:bg-white focus:outline-none"
+                className="h-11 w-full rounded-lg border border-[#e2e8f0] bg-[#f8fafc] pl-9 pr-3 text-base text-[#0f172a] placeholder:text-[#94a3b8] focus:border-[#ff5522] focus:bg-white focus:outline-none"
               />
             </form>
             <button

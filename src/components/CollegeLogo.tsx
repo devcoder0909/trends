@@ -7,7 +7,7 @@ interface CollegeLogoProps {
   shortName?: string | null;
   logoUrl?: string | null;
   ownership?: string;
-  size?: 'xs' | 'sm' | 'md' | 'lg';
+  size?: 'xs' | 'sm' | 'table' | 'md' | 'lg';
   priority?: boolean;
   className?: string;
 }
@@ -15,6 +15,7 @@ interface CollegeLogoProps {
 const SIZE_CLASSES: Record<NonNullable<CollegeLogoProps['size']>, string> = {
   xs: 'h-7 w-7 text-[10px]',
   sm: 'h-9 w-9 text-[11px]',
+  table: 'h-11 w-11 text-xs',
   md: 'h-12 w-12 text-xs',
   lg: 'h-14 w-14 sm:h-16 sm:w-16 text-sm',
 };
@@ -22,6 +23,7 @@ const SIZE_CLASSES: Record<NonNullable<CollegeLogoProps['size']>, string> = {
 const PIXEL_SIZES: Record<NonNullable<CollegeLogoProps['size']>, number> = {
   xs: 28,
   sm: 36,
+  table: 44,
   md: 48,
   lg: 64,
 };
@@ -66,7 +68,7 @@ export function CollegeLogo({
 
   return (
     <span
-      className={`inline-flex shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#e2e8f0] bg-white ${sizeClass} ${className}`}
+      className={`inline-flex shrink-0 items-center justify-center overflow-hidden rounded-lg border border-slate-200 bg-white ${sizeClass} ${className}`}
     >
       {showImage ? (
         // eslint-disable-next-line @next/next/no-img-element

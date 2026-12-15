@@ -63,7 +63,7 @@ export function CollegeCard({
   const extraTag = priorityExams?.length && displayExams.length > 0 ? displayExams[0] : null;
 
   return (
-    <article className="card-editorial-hover flex h-full flex-col p-4">
+    <article className="card-editorial-hover flex h-full flex-col p-3.5 sm:p-4">
       <div className="space-y-3 pb-3.5">
         <div className="flex items-start gap-3">
           <CollegeLogo
@@ -110,37 +110,37 @@ export function CollegeCard({
 
         <div className="divide-y divide-[#f1f5f9] rounded-lg border border-[#f1f5f9] bg-[#f8fafc] text-xs">
           {coursesSummary && (
-            <div className="flex items-center justify-between gap-4 px-3 py-2">
+            <div className="flex items-center justify-between gap-2.5 px-3 py-2 sm:gap-4">
               <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-[11px] font-medium text-[#64748b]">
                 <GraduationCapIcon className="h-3.5 w-3.5 text-[#94a3b8]" />
                 <span>Courses</span>
               </span>
-              <span className="whitespace-nowrap truncate text-right font-medium text-[#0f172a]">
+              <span className="min-w-0 truncate text-right font-medium text-[#0f172a]">
                 {coursesSummary}
               </span>
             </div>
           )}
 
           {extraTag && (
-            <div className="flex items-center justify-between gap-4 px-3 py-2">
+            <div className="flex items-center justify-between gap-2.5 px-3 py-2 sm:gap-4">
               <span className="shrink-0 whitespace-nowrap text-[11px] font-medium text-[#64748b]">Entrance</span>
-              <span className="whitespace-nowrap truncate text-right font-medium text-[#0f172a]">{extraTag}</span>
+              <span className="min-w-0 truncate text-right font-medium text-[#0f172a]">{extraTag}</span>
             </div>
           )}
 
           {primaryFee && (
-            <div className="flex items-center justify-between gap-4 px-3 py-2">
+            <div className="flex items-center justify-between gap-2.5 px-3 py-2 sm:gap-4">
               <span className="shrink-0 whitespace-nowrap text-[11px] font-medium text-[#64748b]">Fees</span>
-              <span className="num-mono whitespace-nowrap text-right font-medium text-[#0f172a]">
+              <span className="num-mono min-w-0 truncate text-right font-medium text-[#0f172a]">
                 {primaryFee}
               </span>
             </div>
           )}
 
           {concisePlacement && (
-            <div className="flex items-center justify-between gap-4 px-3 py-2">
+            <div className="flex items-center justify-between gap-2.5 px-3 py-2 sm:gap-4">
               <span className="shrink-0 whitespace-nowrap text-[11px] font-medium text-[#64748b]">Placements</span>
-              <span className="num-mono whitespace-nowrap text-right font-medium text-[#15803d]">
+              <span className="num-mono min-w-0 truncate text-right font-medium text-[#15803d]">
                 {concisePlacement}
               </span>
             </div>
@@ -155,7 +155,7 @@ export function CollegeCard({
             onClick={() => toggleShortlist(college.slug)}
             aria-pressed={isSaved}
             aria-label={isSaved ? `Remove ${college.shortName} from shortlist` : `Save ${college.shortName}`}
-            className={`inline-flex h-8 items-center gap-1 rounded-lg px-2.5 text-xs font-medium transition ${
+            className={`inline-flex h-10 items-center gap-1 rounded-lg px-2.5 text-xs font-medium transition sm:h-8 ${
               isSaved
                 ? 'border border-[#ffcab8] bg-[#fff3ee] text-[#ff5522]'
                 : 'border border-[#e2e8f0] bg-white text-[#475569] hover:bg-[#f8fafc] hover:text-[#0f172a]'
@@ -170,7 +170,7 @@ export function CollegeCard({
             onClick={() => toggleCompare(college.slug)}
             aria-pressed={isCompared}
             aria-label={isCompared ? `Remove ${college.shortName} from compare` : `Compare ${college.shortName}`}
-            className={`inline-flex h-8 items-center gap-1 rounded-lg px-2.5 text-xs font-medium transition ${
+            className={`inline-flex h-10 items-center gap-1 rounded-lg px-2.5 text-xs font-medium transition sm:h-8 ${
               isCompared
                 ? 'bg-[#0f172a] text-white'
                 : 'border border-[#e2e8f0] bg-white text-[#475569] hover:bg-[#f8fafc] hover:text-[#0f172a]'
@@ -183,7 +183,7 @@ export function CollegeCard({
 
         <Link
           href={`/colleges/${college.slug}/`}
-          className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#ff5522] px-3.5 text-xs font-semibold text-white transition hover:bg-[#e04416]"
+          className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-[#ff5522] px-3.5 text-xs font-semibold text-white transition hover:bg-[#e04416] sm:h-8"
         >
           <span>View College</span>
           <ArrowRightIcon className="h-3.5 w-3.5" />
