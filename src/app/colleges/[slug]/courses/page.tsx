@@ -1,4 +1,4 @@
-import Link from 'next/link';
+﻿import Link from 'next/link';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import {
@@ -179,22 +179,22 @@ export default async function CollegeCoursesPage({
       {(master?.admissionChannel || master?.seatIntakeSnapshot) && (
         <section
           aria-label="Admission channel and seat intake summary"
-          className="card-editorial grid grid-cols-1 gap-4 bg-[#f7f7f7] p-5 sm:grid-cols-2"
+          className="card-editorial grid grid-cols-1 gap-4 bg-[#f8fafc] p-5 sm:grid-cols-2"
         >
           {master.admissionChannel && (
             <div>
-              <div className="text-[11px] font-medium uppercase tracking-wide text-[#0052ff]">
+              <div className="text-[11px] font-medium uppercase tracking-wide text-[#0f766e]">
                 Admission Channel
               </div>
-              <div className="mt-1 text-sm font-semibold text-[#0a0b0d]">{master.admissionChannel}</div>
+              <div className="mt-1 text-sm font-semibold text-[#0f172a]">{master.admissionChannel}</div>
             </div>
           )}
           {master.seatIntakeSnapshot && (
             <div>
-              <div className="text-[11px] font-medium uppercase tracking-wide text-[#5b616e]">
+              <div className="text-[11px] font-medium uppercase tracking-wide text-[#475569]">
                 Seat Intake Snapshot
               </div>
-              <div className="num-mono mt-1 text-sm font-medium text-[#0a0b0d]">{master.seatIntakeSnapshot}</div>
+              <div className="num-mono mt-1 text-sm font-medium text-[#0f172a]">{master.seatIntakeSnapshot}</div>
             </div>
           )}
         </section>
@@ -202,8 +202,8 @@ export default async function CollegeCoursesPage({
 
       <section className="card-editorial overflow-x-auto overflow-hidden">
         <table className="w-full border-collapse text-left text-sm">
-          <thead className="bg-[#f7f7f7] text-xs font-medium uppercase tracking-wide text-[#5b616e]">
-            <tr className="border-b border-[#dee1e6]">
+          <thead className="bg-[#f8fafc] text-xs font-medium uppercase tracking-wide text-[#475569]">
+            <tr className="border-b border-[#e2e8f0]">
               <th className="p-3.5">Course Name</th>
               <th className="p-3.5">Stream</th>
               <th className="p-3.5">Duration</th>
@@ -213,19 +213,19 @@ export default async function CollegeCoursesPage({
               <th className="p-3.5">Eligibility</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#dee1e6]">
+          <tbody className="divide-y divide-[#e2e8f0]">
             {courseRows.map((row) => (
-              <tr key={row.key} className="hover:bg-[#f7f7f7]">
-                <td className="p-3.5 font-semibold text-[#0a0b0d]">
+              <tr key={row.key} className="hover:bg-[#f8fafc]">
+                <td className="p-3.5 font-semibold text-[#0f172a]">
                   <div>{row.title}</div>
-                  {row.subtitle && <div className="text-xs font-normal text-[#5b616e]">{row.subtitle}</div>}
+                  {row.subtitle && <div className="text-xs font-normal text-[#475569]">{row.subtitle}</div>}
                 </td>
-                <td className="p-3.5 text-[#5b616e]">{row.stream}</td>
-                <td className="num-mono p-3.5 text-[#5b616e]">{row.duration}</td>
-                <td className="num-mono p-3.5 text-[#5b616e]">{row.intake}</td>
-                <td className="num-mono p-3.5 font-medium text-[#0a0b0d]">{row.totalFee}</td>
-                <td className="p-3.5 text-[#5b616e]">{row.exams}</td>
-                <td className="p-3.5 text-[#5b616e]">{row.eligibility}</td>
+                <td className="p-3.5 text-[#475569]">{row.stream}</td>
+                <td className="num-mono p-3.5 text-[#475569]">{row.duration}</td>
+                <td className="num-mono p-3.5 text-[#475569]">{row.intake}</td>
+                <td className="num-mono p-3.5 font-medium text-[#0f172a]">{row.totalFee}</td>
+                <td className="p-3.5 text-[#475569]">{row.exams}</td>
+                <td className="p-3.5 text-[#475569]">{row.eligibility}</td>
               </tr>
             ))}
           </tbody>
@@ -233,10 +233,10 @@ export default async function CollegeCoursesPage({
       </section>
 
       <div className="flex flex-wrap gap-3 text-sm font-medium">
-        <Link href={`/colleges/${college.slug}/fees/`} className="rounded-full bg-[#eef0f3] px-4 py-2 text-[#0052ff] hover:bg-[#dee1e6]">
+        <Link href={`/colleges/${college.slug}/fees/`} className="rounded-full bg-[#f1f5f9] px-4 py-2 text-[#0f766e] hover:bg-[#e2e8f0]">
           View {focusName} Fees &rarr;
         </Link>
-        <Link href={`/colleges/${college.slug}/cutoff/`} className="rounded-full bg-[#eef0f3] px-4 py-2 text-[#0052ff] hover:bg-[#dee1e6]">
+        <Link href={`/colleges/${college.slug}/cutoff/`} className="rounded-full bg-[#f1f5f9] px-4 py-2 text-[#0f766e] hover:bg-[#e2e8f0]">
           View {focusName} Cutoffs &rarr;
         </Link>
       </div>

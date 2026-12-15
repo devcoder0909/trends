@@ -260,24 +260,24 @@ export default async function CollegeProfilePage({
 
       <section aria-label="At a glance summary" className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <div className="card-editorial p-5">
-          <div className="text-[11px] font-semibold uppercase tracking-wider text-[#7c828a]">Location</div>
-          <div className="mt-1.5 text-sm font-semibold text-[#0a0b0d]">
+          <div className="text-[11px] font-semibold uppercase tracking-[0.3px] text-[#64748b]">Location</div>
+          <div className="mt-1.5 text-sm font-semibold text-[#0f172a]">
             {college.cityName}, {college.district ?? college.cityName}
           </div>
         </div>
         <div className="card-editorial p-5">
-          <div className="text-[11px] font-semibold uppercase tracking-wider text-[#7c828a]">Established</div>
-          <div className="num-mono mt-1.5 text-base font-medium text-[#0a0b0d]">
+          <div className="text-[11px] font-semibold uppercase tracking-[0.3px] text-[#64748b]">Established</div>
+          <div className="num-mono mt-1.5 text-base font-medium text-[#0f172a]">
             {college.establishedYear ?? 'Check official portal'}
           </div>
         </div>
         <div className="card-editorial p-5">
-          <div className="text-[11px] font-semibold uppercase tracking-wider text-[#7c828a]">Entrance Exams</div>
-          <div className="mt-1.5 text-sm font-semibold text-[#0a0b0d]">{exams}</div>
+          <div className="text-[11px] font-semibold uppercase tracking-[0.3px] text-[#64748b]">Entrance Exams</div>
+          <div className="mt-1.5 text-sm font-semibold text-[#0f172a]">{exams}</div>
         </div>
         <div className="card-editorial p-5">
-          <div className="text-[11px] font-semibold uppercase tracking-wider text-[#7c828a]">NIRF / NAAC</div>
-          <div className="num-mono mt-1.5 text-sm font-medium text-[#0052ff]">
+          <div className="text-[11px] font-semibold uppercase tracking-[0.3px] text-[#64748b]">NIRF / NAAC</div>
+          <div className="num-mono mt-1.5 text-sm font-medium text-[#0f766e]">
             {[stats.nirfSummary, stats.naacGrade ? `NAAC ${stats.naacGrade}` : null].filter(Boolean).join(' · ') ||
               'Not listed'}
           </div>
@@ -285,28 +285,28 @@ export default async function CollegeProfilePage({
       </section>
 
       <section className="card-editorial p-6">
-        <h2 className="text-xl font-normal tracking-[-0.01em] text-[#0a0b0d]">{focusName} Verified Highlights ({currentYear})</h2>
-        <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[#5b616e]">
+        <h2 className="text-xl font-semibold tracking-[-0.2px] text-[#0f172a]">{focusName} Verified Highlights ({currentYear})</h2>
+        <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[#475569]">
           {college.highlights.map((h) => (
             <li key={h}>{h}</li>
           ))}
         </ul>
       </section>
 
-      <section className="card-editorial overflow-x-auto">
-        <div className="border-b border-[#eef0f3] px-6 py-4">
-          <h2 className="text-xl font-normal tracking-[-0.01em] text-[#0a0b0d]">
+      <section className="card-editorial overflow-x-auto overflow-hidden">
+        <div className="border-b border-[#f1f5f9] px-6 py-4">
+          <h2 className="text-xl font-semibold tracking-[-0.2px] text-[#0f172a]">
             {focusName} Offered Courses &amp; Total Fees ({academicSession})
           </h2>
           {master?.admissionChannel && (
-            <p className="mt-1 text-xs text-[#5b616e]">
-              <strong className="text-[#0a0b0d]">Admission Channel:</strong> {master.admissionChannel}
+            <p className="mt-1 text-xs text-[#475569]">
+              <strong className="text-[#0f172a]">Admission Channel:</strong> {master.admissionChannel}
             </p>
           )}
         </div>
         <table className="w-full border-collapse text-left text-sm">
-          <thead className="bg-[#f7f7f7] text-[11px] font-semibold uppercase tracking-wider text-[#5b616e]">
-            <tr className="border-b border-[#dee1e6]">
+          <thead className="bg-[#f1f5f9] text-[11px] font-semibold uppercase tracking-[0.3px] text-[#1e293b]">
+            <tr className="border-b border-[#e2e8f0]">
               <th className="p-3.5">Program</th>
               <th className="p-3.5">Stream</th>
               <th className="p-3.5">Duration</th>
@@ -315,18 +315,18 @@ export default async function CollegeProfilePage({
               <th className="p-3.5">Verified Total Fees</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#eef0f3]">
+          <tbody className="divide-y divide-[#f1f5f9]">
             {courseRows.map((row) => (
-              <tr key={row.key} className="hover:bg-[#f7f7f7]">
-                <td className="p-3.5 font-semibold text-[#0a0b0d]">
+              <tr key={row.key} className="hover:bg-[#f8fafc]">
+                <td className="p-3.5 font-semibold text-[#0f172a]">
                   <div>{row.title}</div>
-                  {row.subtitle && <div className="text-xs font-normal text-[#7c828a]">{row.subtitle}</div>}
+                  {row.subtitle && <div className="text-xs font-normal text-[#64748b]">{row.subtitle}</div>}
                 </td>
-                <td className="p-3.5 text-[#5b616e]">{row.stream}</td>
-                <td className="num-mono p-3.5 text-xs text-[#5b616e]">{row.duration}</td>
-                <td className="num-mono p-3.5 text-xs text-[#5b616e]">{row.intake}</td>
-                <td className="p-3.5 text-[#5b616e]">{row.exams}</td>
-                <td className="num-mono p-3.5 font-medium text-[#0a0b0d]">{row.totalFee}</td>
+                <td className="p-3.5 text-[#475569]">{row.stream}</td>
+                <td className="num-mono p-3.5 text-xs text-[#475569]">{row.duration}</td>
+                <td className="num-mono p-3.5 text-xs text-[#475569]">{row.intake}</td>
+                <td className="p-3.5 text-[#475569]">{row.exams}</td>
+                <td className="num-mono p-3.5 font-medium text-[#0f172a]">{row.totalFee}</td>
               </tr>
             ))}
           </tbody>
@@ -337,28 +337,28 @@ export default async function CollegeProfilePage({
         aria-label="Cutoff, Seat Intake and Placement Highlights"
         className="card-editorial space-y-4 p-6"
       >
-        <h2 className="text-xl font-normal tracking-[-0.01em] text-[#0a0b0d]">
+        <h2 className="text-xl font-semibold tracking-[-0.2px] text-[#0f172a]">
           Cutoff, Seat Intake &amp; Placement Highlights ({currentYear})
         </h2>
 
         <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
-          <div className="rounded-2xl bg-[#f7f7f7] p-4">
-            <div className="text-[11px] font-semibold uppercase tracking-wider text-[#7c828a]">Admission Channel</div>
-            <div className="mt-1 text-sm font-semibold text-[#0a0b0d]">
+          <div className="rounded-lg border border-[#f1f5f9] bg-[#f8fafc] p-4">
+            <div className="text-[11px] font-semibold uppercase tracking-[0.3px] text-[#64748b]">Admission Channel</div>
+            <div className="mt-1 text-sm font-semibold text-[#0f172a]">
               {master?.admissionChannel ??
                 college.admission.admissionAuthority.value ??
                 'Official counseling / institutional admission'}
             </div>
           </div>
-          <div className="rounded-2xl bg-[#f7f7f7] p-4">
-            <div className="text-[11px] font-semibold uppercase tracking-wider text-[#7c828a]">Cutoff Snapshot</div>
-            <div className="mt-1 text-sm font-semibold text-[#0a0b0d]">
+          <div className="rounded-lg border border-[#f1f5f9] bg-[#f8fafc] p-4">
+            <div className="text-[11px] font-semibold uppercase tracking-[0.3px] text-[#64748b]">Cutoff Snapshot</div>
+            <div className="mt-1 text-sm font-semibold text-[#0f172a]">
               {master?.cutoffSnapshot ?? 'Refer to official counseling releases'}
             </div>
           </div>
-          <div className="rounded-2xl bg-[#f7f7f7] p-4">
-            <div className="text-[11px] font-semibold uppercase tracking-wider text-[#7c828a]">Seat Intake Snapshot</div>
-            <div className="num-mono mt-1 text-sm font-medium text-[#0a0b0d]">
+          <div className="rounded-lg border border-[#f1f5f9] bg-[#f8fafc] p-4">
+            <div className="text-[11px] font-semibold uppercase tracking-[0.3px] text-[#64748b]">Seat Intake Snapshot</div>
+            <div className="num-mono mt-1 text-sm font-medium text-[#0f172a]">
               {master?.seatIntakeSnapshot ?? stats.seatSummary ?? 'Verify seat matrix on official portal'}
             </div>
           </div>
@@ -368,20 +368,20 @@ export default async function CollegeProfilePage({
           <div className="space-y-3">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {placementMetrics.map((metric) => (
-                <div key={metric.label} className="rounded-2xl border border-[#dee1e6] bg-[#f7f7f7] p-4">
-                  <div className="text-[11px] font-semibold uppercase tracking-wider text-[#5b616e]">{metric.label}</div>
-                  <div className="num-mono mt-1 text-base font-medium text-[#05b169]">{metric.value}</div>
+                <div key={metric.label} className="rounded-lg border border-[#e2e8f0] bg-[#f8fafc] p-4">
+                  <div className="text-[11px] font-semibold uppercase tracking-[0.3px] text-[#64748b]">{metric.label}</div>
+                  <div className="num-mono mt-1 text-base font-medium text-[#15803d]">{metric.value}</div>
                 </div>
               ))}
             </div>
             {topRecruiters.length > 0 && (
               <div>
-                <div className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-[#7c828a]">Top Recruiters</div>
+                <div className="mb-2 text-[11px] font-semibold uppercase tracking-[0.3px] text-[#64748b]">Top Recruiters</div>
                 <div className="flex flex-wrap gap-2">
                   {topRecruiters.map((recruiter) => (
                     <span
                       key={recruiter}
-                      className="rounded-full bg-[#eef0f3] px-3.5 py-1 text-xs font-medium text-[#0a0b0d]"
+                      className="rounded-full bg-[#f1f5f9] px-3 py-1 text-xs font-semibold text-[#1e293b]"
                     >
                       {recruiter}
                     </span>
@@ -391,8 +391,8 @@ export default async function CollegeProfilePage({
             )}
           </div>
         ) : (
-          <p className="text-sm text-[#5b616e]">
-            <strong className="text-[#0a0b0d]">Placement Overview:</strong>{' '}
+          <p className="text-sm text-[#475569]">
+            <strong className="text-[#0f172a]">Placement Overview:</strong>{' '}
             {stats.placementSummary ?? college.placements.reportingNote ?? 'Pending verified NIRF placement disclosure'}
           </p>
         )}
@@ -400,59 +400,59 @@ export default async function CollegeProfilePage({
 
       <section className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <div className="card-editorial p-6">
-          <h2 className="text-lg font-semibold text-[#0a0b0d]">{focusName} Fees &amp; Placements ({currentYear})</h2>
-          <p className="mt-2 text-sm text-[#5b616e]">
-            <strong className="text-[#0a0b0d]">Fee Overview:</strong> {stats.feeSummary ?? college.fees.feeNotes ?? 'Verify on official website.'}
+          <h2 className="text-lg font-semibold text-[#0f172a]">{focusName} Fees &amp; Placements ({currentYear})</h2>
+          <p className="mt-2 text-sm text-[#475569]">
+            <strong className="text-[#0f172a]">Fee Overview:</strong> {stats.feeSummary ?? college.fees.feeNotes ?? 'Verify on official website.'}
           </p>
-          <p className="mt-2 text-sm text-[#5b616e]">
-            <strong className="text-[#0a0b0d]">Placement Overview:</strong>{' '}
+          <p className="mt-2 text-sm text-[#475569]">
+            <strong className="text-[#0f172a]">Placement Overview:</strong>{' '}
             {stats.placementSummary ?? college.placements.reportingNote ?? 'Pending verified NIRF placement disclosure.'}
           </p>
         </div>
 
         <div className="card-editorial p-6">
-          <h2 className="text-lg font-semibold text-[#0a0b0d]">Source Attribution &amp; Trust Signals</h2>
-          <ul className="mt-2 space-y-2 text-xs text-[#5b616e]">
+          <h2 className="text-lg font-semibold text-[#0f172a]">Source Attribution &amp; Trust Signals</h2>
+          <ul className="mt-2 space-y-2 text-xs text-[#475569]">
             {college.sourceRecords.map((src) => (
               <li key={src.sourceUrl}>
-                <strong className="text-[#0a0b0d]">{src.sourceName}</strong> ({src.verifiedAt}) —{' '}
+                <strong className="text-[#0f172a]">{src.sourceName}</strong> ({src.verifiedAt}) —{' '}
                 <a
                   href={src.sourceUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#0052ff] hover:underline"
+                  className="text-[#0f766e] hover:underline"
                 >
                   {src.sourceUrl}
                 </a>
               </li>
             ))}
           </ul>
-          <p className="mt-3 text-xs text-[#7c828a]">
+          <p className="num-mono mt-3 text-xs text-[#64748b]">
             Last Verified: {college.lastVerified} · Record count in directory: {allColleges.length}
           </p>
         </div>
       </section>
 
       <section aria-label="Frequently Asked Questions" className="space-y-3">
-        <h2 className="text-xl font-normal tracking-[-0.01em] text-[#0a0b0d]">{focusName} FAQs ({currentYear})</h2>
+        <h2 className="text-xl font-semibold tracking-[-0.2px] text-[#0f172a]">{focusName} FAQs ({currentYear})</h2>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           {faqs.map((faq) => (
             <div key={faq.question} className="card-editorial p-5">
-              <h3 className="text-sm font-semibold text-[#0a0b0d]">{faq.question}</h3>
-              <p className="mt-2 text-xs leading-relaxed text-[#5b616e]">{faq.answer}</p>
+              <h3 className="text-sm font-semibold text-[#0f172a]">{faq.question}</h3>
+              <p className="mt-2 text-xs leading-relaxed text-[#475569]">{faq.answer}</p>
             </div>
           ))}
         </div>
       </section>
 
       <section aria-label="Category directories">
-        <h2 className="mb-3 text-lg font-semibold text-[#0a0b0d]">Browse Related Odisha Hubs</h2>
+        <h2 className="mb-3 text-lg font-semibold text-[#0f172a]">Browse Related Odisha Hubs</h2>
         <div className="flex flex-wrap gap-2">
           {hubLinks.map((hl) => (
             <Link
               key={hl.href}
               href={hl.href}
-              className="rounded-full bg-[#eef0f3] px-4 py-2 text-xs font-semibold text-[#0a0b0d] transition hover:bg-[#0052ff] hover:text-white"
+              className="rounded-full bg-[#f1f5f9] px-3.5 py-1.5 text-xs font-semibold text-[#1e293b] transition hover:border-[#99f6e4] hover:bg-[#f0fdfa] hover:text-[#0f766e]"
             >
               {hl.label}
             </Link>
@@ -462,8 +462,8 @@ export default async function CollegeProfilePage({
 
       {relatedCompact.length > 0 && (
         <section aria-label="Similar colleges">
-          <h2 className="mb-3 text-lg font-medium tracking-[-0.01em] text-[#0a0b0d]">Compare Similar Odisha Colleges</h2>
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <h2 className="mb-3 text-lg font-semibold text-[#0f172a]">Compare Similar Odisha Colleges</h2>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {relatedCompact.map((rc) => (
               <CollegeCard key={rc.slug} college={rc} />
             ))}

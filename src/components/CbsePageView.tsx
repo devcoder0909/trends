@@ -1,4 +1,4 @@
-import Link from 'next/link';
+﻿import Link from 'next/link';
 import type { UnifiedCbsePage } from '@/lib/seo/cbse';
 import type { UnifiedFlatPage } from '@/lib/seo/pillars';
 import { buildCanonical, SITE_NAME, SITE_URL } from '@/lib/seo/meta';
@@ -107,29 +107,29 @@ export function CbsePageView({ page, allCbsePages, unifiedDirectoryPages }: Cbse
 
       <section className="card-editorial p-6 sm:p-8">
         <div className="mb-3 flex flex-wrap gap-2 text-xs font-medium">
-          <span className="rounded-full bg-[#eef0f3] px-3 py-1 text-[#0052ff]">
+          <span className="rounded-full border border-[#99f6e4] bg-[#f0fdfa] px-2.5 py-1 text-[#0f766e]">
             {page.badgeLabel}
           </span>
-          <span className="rounded-full bg-[#eef0f3] px-3 py-1 text-[#05b169]">
+          <span className="rounded-full bg-[#f0fdf4] px-2.5 py-1 text-[#15803d]">
             {page.classLevel}
           </span>
-          <span className="num-mono rounded-full bg-[#eef0f3] px-3 py-1 text-[#5b616e]">
+          <span className="num-mono rounded-full bg-[#f1f5f9] px-3 py-1 text-[#475569]">
             Session {academicSession} · Updated {lastUpdatedDisplay}
           </span>
         </div>
 
-        <h1 className="text-2xl font-normal tracking-[-0.02em] text-[#0a0b0d] sm:text-3xl">
+        <h1 className="text-2xl font-semibold tracking-[-0.6px] text-[#0f172a] sm:text-3xl">
           {page.h1}
         </h1>
-        <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-[#5b616e] sm:text-base">{page.description}</p>
+        <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-[#475569] sm:text-base">{page.description}</p>
 
         {page.subjectCodes.length > 0 && (
           <div className="mt-4 flex flex-wrap items-center gap-1.5 text-xs">
-            <span className="font-medium text-[#5b616e]">Official CBSE Subject Codes:</span>
+            <span className="font-medium text-[#475569]">Official CBSE Subject Codes:</span>
             {page.subjectCodes.map((code) => (
               <span
                 key={code}
-                className="num-mono rounded-full bg-[#eef0f3] px-3 py-1 font-medium text-[#0a0b0d]"
+                className="num-mono rounded-full bg-[#f1f5f9] px-3 py-1 font-medium text-[#0f172a]"
               >
                 Code {code}
               </span>
@@ -147,14 +147,14 @@ export function CbsePageView({ page, allCbsePages, unifiedDirectoryPages }: Cbse
 
             {(page.keySubjects.length > 0 || page.keyStreams.length > 0) && (
               <section aria-label="Core CBSE subjects and streams" className="card-editorial p-6">
-                <h2 className="mb-3 text-lg font-medium tracking-[-0.01em] text-[#0a0b0d]">
+                <h2 className="mb-3 text-lg font-medium tracking-[-0.01em] text-[#0f172a]">
                   {page.keySubjects.length > 0 ? 'Core CBSE Class 10 Subjects Covered' : 'CBSE Class 12 Academic Streams'}
                 </h2>
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
                   {[...page.keySubjects, ...page.keyStreams].map((item) => (
                     <div
                       key={item}
-                      className="rounded-2xl border border-[#eef0f3] bg-[#f7f7f7] px-4 py-3 text-sm font-medium text-[#0a0b0d]"
+                      className="rounded-xl border border-[#f1f5f9] bg-[#f8fafc] px-4 py-3 text-sm font-medium text-[#0f172a]"
                     >
                       {item}
                     </div>
@@ -168,32 +168,32 @@ export function CbsePageView({ page, allCbsePages, unifiedDirectoryPages }: Cbse
 
       <section aria-label="Official CBSE framework and sources" className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <div className="card-editorial p-6">
-          <h2 className="text-base font-medium tracking-[-0.01em] text-[#0a0b0d]">Official CBSE Academic &amp; Exam Portals</h2>
+          <h2 className="text-base font-medium tracking-[-0.01em] text-[#0f172a]">Official CBSE Academic &amp; Exam Portals</h2>
           <ul className="mt-3 space-y-2 text-sm">
             {page.officialSources.map((src) => (
-              <li key={src} className="flex items-center justify-between gap-2 border-b border-[#dee1e6] pb-2 last:border-0">
+              <li key={src} className="flex items-center justify-between gap-2 border-b border-[#e2e8f0] pb-2 last:border-0">
                 <a
                   href={src}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="break-all font-medium text-[#0052ff] hover:underline"
+                  className="break-all font-medium text-[#0f766e] hover:underline"
                 >
                   {src}
                 </a>
-                <span className="shrink-0 text-xs text-[#5b616e]">Official</span>
+                <span className="shrink-0 text-xs text-[#475569]">Official</span>
               </li>
             ))}
           </ul>
         </div>
 
         <div className="card-editorial p-6">
-          <h2 className="text-base font-medium tracking-[-0.01em] text-[#0a0b0d]">Assessment Pattern &amp; Passing Norms</h2>
-          <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-[#5b616e]">
+          <h2 className="text-base font-medium tracking-[-0.01em] text-[#0f172a]">Assessment Pattern &amp; Passing Norms</h2>
+          <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-[#475569]">
             {page.kind === 'cbse-subject' ? (
               <>
                 <li>
                   Standard Evaluation Split:{' '}
-                  <strong className="font-semibold text-[#0a0b0d]">{isSciencePractical ? '70 Marks Theory + 30 Marks Practical' : '80 Marks Theory + 20 Marks Internal Assessment'}</strong>.
+                  <strong className="font-semibold text-[#0f172a]">{isSciencePractical ? '70 Marks Theory + 30 Marks Practical' : '80 Marks Theory + 20 Marks Internal Assessment'}</strong>.
                 </li>
                 <li>Passing Criteria: 33% aggregate/subject minimum as per CBSE Board norms (Class 12 requires separate pass in Theory &amp; Practical).</li>
                 <li>Core Textbooks: Follow official NCERT textbooks alongside cbseacademic.nic.in Sample Question Papers (SQP).</li>
@@ -213,12 +213,12 @@ export function CbsePageView({ page, allCbsePages, unifiedDirectoryPages }: Cbse
         <section
           id="admission-pathways"
           aria-label="College admission and career pathways in Odisha"
-          className="card-editorial scroll-mt-24 bg-[#f7f7f7] p-6"
+          className="card-editorial scroll-mt-24 bg-[#f8fafc] p-6"
         >
-          <h2 className="mb-1 text-lg font-medium tracking-[-0.01em] text-[#0a0b0d]">
+          <h2 className="mb-1 text-lg font-medium tracking-[-0.01em] text-[#0f172a]">
             Next Step: Admissions &amp; Top Colleges in Odisha (<span className="num-mono">{currentYear}</span>)
           </h2>
-          <p className="mb-4 text-sm text-[#5b616e]">
+          <p className="mb-4 text-sm text-[#475569]">
             Explore verified degree directories, SAMS +3 cutoffs, and entrance exam hubs matched to {page.label}.
           </p>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -226,13 +226,13 @@ export function CbsePageView({ page, allCbsePages, unifiedDirectoryPages }: Cbse
               <Link
                 key={card.href}
                 href={card.href}
-                className="card-editorial-hover flex items-center justify-between px-4 py-3.5 text-sm font-semibold text-[#0a0b0d] hover:text-[#0052ff]"
+                className="card-editorial-hover flex items-center justify-between px-4 py-3.5 text-sm font-semibold text-[#0f172a] hover:text-[#0f766e]"
               >
                 <div>
                   <div>{card.title}</div>
-                  <div className="text-xs font-normal text-[#5b616e]">{card.meta}</div>
+                  <div className="text-xs font-normal text-[#475569]">{card.meta}</div>
                 </div>
-                <span className="text-[#0052ff]">&rarr;</span>
+                <span className="text-[#0f766e]">&rarr;</span>
               </Link>
             ))}
           </div>
@@ -241,13 +241,13 @@ export function CbsePageView({ page, allCbsePages, unifiedDirectoryPages }: Cbse
 
       {spokeCards.length > 0 && (
         <section aria-label="Related CBSE subject and preparation resources">
-          <h2 className="mb-3 text-lg font-medium tracking-[-0.01em] text-[#0a0b0d]">Related CBSE Guides &amp; Subject Pages</h2>
+          <h2 className="mb-3 text-lg font-medium tracking-[-0.01em] text-[#0f172a]">Related CBSE Guides &amp; Subject Pages</h2>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3">
             {spokeCards.map((sp) => (
               <Link
                 key={sp.slug}
                 href={`/${sp.slug}/`}
-                className="card-editorial-hover flex items-center justify-between px-4 py-3.5 text-sm font-medium text-[#0052ff]"
+                className="card-editorial-hover flex items-center justify-between px-4 py-3.5 text-sm font-medium text-[#0f766e]"
               >
                 <span>{sp.label}</span>
                 <span>&rarr;</span>
@@ -259,16 +259,16 @@ export function CbsePageView({ page, allCbsePages, unifiedDirectoryPages }: Cbse
 
       {(page.slug === 'cbse-class-10' || page.slug === 'cbse-class-10-syllabus') && (
         <section aria-label="Class 10 Subject Directories">
-          <h2 className="mb-3 text-lg font-medium tracking-[-0.01em] text-[#0a0b0d]">Class 10 Subject-Wise Syllabus &amp; SQP Pages</h2>
+          <h2 className="mb-3 text-lg font-medium tracking-[-0.01em] text-[#0f172a]">Class 10 Subject-Wise Syllabus &amp; SQP Pages</h2>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-4">
             {class10Subjects.map((sub) => (
               <Link
                 key={sub.slug}
                 href={`/${sub.slug}/`}
-                className="card-editorial-hover p-4 text-sm font-semibold text-[#0a0b0d] hover:text-[#0052ff]"
+                className="card-editorial-hover p-4 text-sm font-semibold text-[#0f172a] hover:text-[#0f766e]"
               >
                 <div>{sub.label}</div>
-                <div className="num-mono mt-1 text-xs font-normal text-[#5b616e]">Code: {sub.subjectCodes.join(', ')}</div>
+                <div className="num-mono mt-1 text-xs font-normal text-[#475569]">Code: {sub.subjectCodes.join(', ')}</div>
               </Link>
             ))}
           </div>
@@ -277,16 +277,16 @@ export function CbsePageView({ page, allCbsePages, unifiedDirectoryPages }: Cbse
 
       {(page.slug === 'cbse-class-12' || page.slug === 'cbse-class-12-syllabus') && (
         <section aria-label="Class 12 Subject Directories">
-          <h2 className="mb-3 text-lg font-medium tracking-[-0.01em] text-[#0a0b0d]">Class 12 Subject-Wise Syllabus &amp; SQP Pages</h2>
+          <h2 className="mb-3 text-lg font-medium tracking-[-0.01em] text-[#0f172a]">Class 12 Subject-Wise Syllabus &amp; SQP Pages</h2>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3">
             {class12Subjects.map((sub) => (
               <Link
                 key={sub.slug}
                 href={`/${sub.slug}/`}
-                className="card-editorial-hover p-4 text-sm font-semibold text-[#0a0b0d] hover:text-[#0052ff]"
+                className="card-editorial-hover p-4 text-sm font-semibold text-[#0f172a] hover:text-[#0f766e]"
               >
                 <div>{sub.label}</div>
-                <div className="num-mono mt-1 text-xs font-normal text-[#5b616e]">Code: {sub.subjectCodes.join(', ')}</div>
+                <div className="num-mono mt-1 text-xs font-normal text-[#475569]">Code: {sub.subjectCodes.join(', ')}</div>
               </Link>
             ))}
           </div>
@@ -294,12 +294,12 @@ export function CbsePageView({ page, allCbsePages, unifiedDirectoryPages }: Cbse
       )}
 
       <section id="faqs" aria-label="Frequently Asked Questions" className="space-y-3 scroll-mt-24">
-        <h2 className="text-xl font-normal tracking-[-0.015em] text-[#0a0b0d]">Frequently Asked Questions (<span className="num-mono">{currentYear}</span>)</h2>
+        <h2 className="text-xl font-semibold tracking-[-0.4px] text-[#0f172a]">Frequently Asked Questions (<span className="num-mono">{currentYear}</span>)</h2>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {faqs.map((faq) => (
             <div key={faq.question} className="card-editorial p-5">
-              <h3 className="text-sm font-semibold text-[#0a0b0d]">{faq.question}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-[#5b616e]">{faq.answer}</p>
+              <h3 className="text-sm font-semibold text-[#0f172a]">{faq.question}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-[#475569]">{faq.answer}</p>
             </div>
           ))}
         </div>

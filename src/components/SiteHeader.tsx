@@ -473,23 +473,23 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
 
   return (
     <header
-      className="sticky top-0 z-40 border-b border-white/10 bg-[#0a0b0d] text-white"
+      className="sticky top-0 z-40 border-b border-[#e2e8f0] bg-white text-[#0f172a]"
       onMouseLeave={handleScheduleClose}
     >
-      {/* Top Bar: Brand + Global Pill Search */}
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-        <Link href="/" className="inline-flex shrink-0 items-center gap-2.5 font-semibold text-white">
-          <span className="inline-grid h-8 w-8 place-items-center rounded-full bg-[#0052ff] text-xs font-bold text-white">
+      {/* Top Bar: Light SaaS Navigation + Search */}
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+        <Link href="/" className="inline-flex shrink-0 items-center gap-2.5 font-semibold text-[#0f172a]">
+          <span className="inline-grid h-9 w-9 place-items-center rounded-lg bg-[#0f766e] text-xs font-semibold text-white">
             OC
           </span>
           <span className="text-sm tracking-tight sm:text-base">{siteName}</span>
         </Link>
 
-        {/* Global Search Pill */}
+        {/* Global Search Bar */}
         <div className="relative order-3 w-full md:order-2 md:max-w-xl md:flex-1">
           <form
             onSubmit={handleSearchSubmit}
-            className="flex items-center overflow-hidden rounded-full border border-white/15 bg-[#16181c] p-1 focus-within:border-[#0052ff]"
+            className="flex h-10 items-center overflow-hidden rounded-lg border border-[#e2e8f0] bg-white p-1 focus-within:border-[#0f766e]"
           >
             <input
               type="search"
@@ -502,21 +502,21 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
               }}
               aria-label="Search Colleges, Courses, Exams, CBSE, CHSE and Scholarships"
               placeholder="Search Colleges, Courses, Exams, CBSE, CHSE & Scholarships"
-              className="w-full bg-transparent px-4 py-1.5 text-xs text-white placeholder:text-[#a8acb3] focus:outline-none sm:text-sm"
+              className="w-full bg-transparent px-3 py-1 text-xs text-[#0f172a] placeholder:text-[#94a3b8] focus:outline-none sm:text-sm"
             />
             <button
               type="submit"
-              className="shrink-0 rounded-full bg-[#0052ff] px-5 py-1.5 text-xs font-semibold text-white transition hover:bg-[#003ecc] sm:text-sm"
+              className="shrink-0 rounded-md bg-[#0f766e] px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-[#115e59] sm:text-sm"
             >
               Search
             </button>
           </form>
 
           {searchOpen && (
-            <div className="absolute left-0 right-0 top-full z-50 mt-2 max-h-96 overflow-y-auto rounded-3xl border border-[#dee1e6] bg-white text-[#0a0b0d] shadow-[0_4px_12px_rgba(0,0,0,0.08)]">
+            <div className="absolute left-0 right-0 top-full z-50 mt-2 max-h-96 overflow-y-auto rounded-xl border border-[#e2e8f0] bg-white text-[#0f172a] shadow-[0_4px_12px_rgba(15,23,42,0.08)]">
               {searchResults.hubs.length > 0 && (
-                <div className="border-b border-[#eef0f3] p-3">
-                  <div className="px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#7c828a]">
+                <div className="border-b border-[#f1f5f9] p-3">
+                  <div className="px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.3px] text-[#64748b]">
                     Popular Portals &amp; Guides
                   </div>
                   {searchResults.hubs.map((hub) => (
@@ -525,10 +525,10 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
                       href={hub.href}
                       onMouseDown={(e) => e.preventDefault()}
                       onClick={() => setSearchOpen(false)}
-                      className="block rounded-xl px-3 py-2 hover:bg-[#f7f7f7]"
+                      className="block rounded-lg px-3 py-2 hover:bg-[#f0fdfa]"
                     >
-                      <div className="text-xs font-semibold text-[#0052ff]">{hub.title}</div>
-                      <div className="text-[11px] text-[#5b616e]">{hub.subtitle}</div>
+                      <div className="text-xs font-semibold text-[#0f766e]">{hub.title}</div>
+                      <div className="text-[11px] text-[#475569]">{hub.subtitle}</div>
                     </Link>
                   ))}
                 </div>
@@ -536,7 +536,7 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
 
               {searchResults.colleges.length > 0 && (
                 <div className="p-3">
-                  <div className="px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#7c828a]">
+                  <div className="px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.3px] text-[#64748b]">
                     Verified Institutions
                   </div>
                   {searchResults.colleges.map((col) => (
@@ -545,22 +545,22 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
                       href={`/colleges/${col.slug}/`}
                       onMouseDown={(e) => e.preventDefault()}
                       onClick={() => setSearchOpen(false)}
-                      className="flex items-center justify-between rounded-xl px-3 py-2 hover:bg-[#f7f7f7]"
+                      className="flex items-center justify-between rounded-lg px-3 py-2 hover:bg-[#f8fafc]"
                     >
                       <div>
-                        <div className="text-xs font-semibold text-[#0a0b0d]">{col.name}</div>
-                        <div className="text-[11px] text-[#5b616e]">
+                        <div className="text-xs font-semibold text-[#0f172a]">{col.name}</div>
+                        <div className="text-[11px] text-[#475569]">
                           {col.cityName} · {col.ownership}
                         </div>
                       </div>
-                      <span className="text-[11px] font-semibold text-[#0052ff]">&rarr;</span>
+                      <span className="text-[11px] font-semibold text-[#0f766e]">&rarr;</span>
                     </Link>
                   ))}
                 </div>
               )}
 
               {searchResults.hubs.length === 0 && searchResults.colleges.length === 0 && (
-                <div className="p-4 text-xs text-[#5b616e]">
+                <div className="p-4 text-xs text-[#475569]">
                   No direct matches found. Try searching for IIT, NIT, KIIT, CBSE, CHSE, OSSP, or NSP.
                 </div>
               )}
@@ -573,7 +573,7 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
           onClick={() => setMobileMenuOpen((prev) => !prev)}
           aria-expanded={mobileMenuOpen}
           aria-label="Toggle navigation menu"
-          className="order-2 rounded-full border border-white/25 px-3.5 py-1.5 text-xs font-semibold text-white md:hidden"
+          className="order-2 rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#0f172a] hover:bg-[#f1f5f9] md:hidden"
         >
           {mobileMenuOpen ? 'Close' : 'Menu'}
         </button>
@@ -582,9 +582,9 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
       {/* Category Strip */}
       <nav
         aria-label="Primary navigation"
-        className="border-t border-white/10 bg-[#16181c]"
+        className="border-t border-[#f1f5f9] bg-[#f8fafc]"
       >
-        <div className="mx-auto flex max-w-6xl items-center gap-1 overflow-x-auto px-4">
+        <div className="mx-auto flex max-w-7xl items-center gap-1 overflow-x-auto px-4 sm:px-6 lg:px-8">
           {MEGA_MENU.map((cat) => {
             const isActive = activeMenuId === cat.id;
             return (
@@ -597,8 +597,8 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
                   href={cat.href}
                   className={`inline-flex items-center gap-1 border-b-2 px-3 py-2.5 text-xs font-medium tracking-wide transition ${
                     isActive
-                      ? 'border-[#0052ff] text-white'
-                      : 'border-transparent text-[#a8acb3] hover:border-[#0052ff] hover:text-white'
+                      ? 'border-[#0f766e] text-[#0f766e]'
+                      : 'border-transparent text-[#475569] hover:border-[#0f766e] hover:text-[#0f172a]'
                   }`}
                 >
                   <span>{cat.label}</span>
@@ -617,11 +617,11 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
         <div
           onMouseEnter={handleCancelClose}
           onMouseLeave={handleScheduleClose}
-          className="absolute left-0 right-0 z-50 hidden border-b border-[#dee1e6] bg-white text-[#0a0b0d] shadow-[0_4px_12px_rgba(0,0,0,0.06)] md:block"
+          className="absolute left-0 right-0 z-50 hidden border-b border-[#e2e8f0] bg-white text-[#0f172a] shadow-[0_4px_12px_rgba(15,23,42,0.08)] md:block"
         >
-          <div className="mx-auto grid max-w-6xl grid-cols-12">
+          <div className="mx-auto grid max-w-7xl grid-cols-12 px-4 sm:px-6 lg:px-8">
             {/* Left Section Rail */}
-            <div className="col-span-3 border-r border-[#eef0f3] bg-[#f7f7f7] py-3">
+            <div className="col-span-3 border-r border-[#f1f5f9] bg-[#f8fafc] py-3">
               {activeCategory.sections.map((sec, idx) => {
                 const selected = idx === activeSectionIdx;
                 return (
@@ -632,20 +632,20 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
                     onClick={() => setActiveSectionIdx(idx)}
                     className={`flex w-full items-center justify-between px-4 py-2.5 text-left text-xs font-semibold transition ${
                       selected
-                        ? 'border-l-4 border-[#0052ff] bg-white text-[#0052ff]'
-                        : 'text-[#5b616e] hover:bg-white/70 hover:text-[#0a0b0d]'
+                        ? 'border-l-4 border-[#0f766e] bg-white text-[#0f766e]'
+                        : 'text-[#475569] hover:bg-white hover:text-[#0f172a]'
                     }`}
                   >
                     <span>{sec.label}</span>
-                    <span className="text-xs text-[#7c828a]">&rsaquo;</span>
+                    <span className="text-xs text-[#64748b]">&rsaquo;</span>
                   </button>
                 );
               })}
             </div>
 
             {/* Middle Directory Links */}
-            <div className="col-span-5 border-r border-[#eef0f3] p-5">
-              <div className="mb-2.5 text-[11px] font-semibold uppercase tracking-wider text-[#7c828a]">
+            <div className="col-span-5 border-r border-[#f1f5f9] p-5">
+              <div className="mb-2.5 text-[11px] font-semibold uppercase tracking-[0.3px] text-[#64748b]">
                 {activeSection.label}
               </div>
               <ul className="space-y-1.5">
@@ -654,7 +654,7 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
                     <Link
                       href={item.href}
                       onClick={() => setActiveMenuId(null)}
-                      className="block rounded-xl px-3 py-1.5 text-sm font-medium text-[#0a0b0d] hover:bg-[#f7f7f7] hover:text-[#0052ff]"
+                      className="block rounded-lg px-3 py-1.5 text-sm font-medium text-[#0f172a] hover:bg-[#f0fdfa] hover:text-[#0f766e]"
                     >
                       {item.label}
                     </Link>
@@ -664,8 +664,8 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
             </div>
 
             {/* Right Featured Panel */}
-            <div className="col-span-4 bg-[#f7f7f7]/60 p-5">
-              <div className="mb-2.5 text-[11px] font-semibold uppercase tracking-wider text-[#0a0b0d]">
+            <div className="col-span-4 bg-[#f8fafc] p-5">
+              <div className="mb-2.5 text-[11px] font-semibold uppercase tracking-[0.3px] text-[#0f172a]">
                 {activeSection.featuredTitle}
               </div>
               <ul className="space-y-1.5">
@@ -674,7 +674,7 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
                     <Link
                       href={feat.href}
                       onClick={() => setActiveMenuId(null)}
-                      className="block rounded-xl px-3 py-1.5 text-sm text-[#5b616e] hover:bg-white hover:text-[#0052ff]"
+                      className="block rounded-lg px-3 py-1.5 text-sm text-[#475569] hover:bg-white hover:text-[#0f766e]"
                     >
                       {feat.label}
                     </Link>
@@ -688,14 +688,14 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
 
       {/* Mobile Menu Drawer */}
       {mobileMenuOpen && (
-        <div className="border-t border-[#dee1e6] bg-white px-4 py-4 text-[#0a0b0d] md:hidden">
+        <div className="border-t border-[#e2e8f0] bg-white px-4 py-4 text-[#0f172a] md:hidden">
           <div className="space-y-3">
             {MEGA_MENU.map((cat) => (
-              <div key={cat.id} className="border-b border-[#dee1e6] pb-3 last:border-0">
+              <div key={cat.id} className="border-b border-[#f1f5f9] pb-3 last:border-0">
                 <Link
                   href={cat.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="block text-sm font-semibold text-[#0052ff]"
+                  className="block text-sm font-semibold text-[#0f766e]"
                 >
                   {cat.label}
                 </Link>
@@ -705,7 +705,7 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
                       key={lnk.href}
                       href={lnk.href}
                       onClick={() => setMobileMenuOpen(false)}
-                      className="rounded-full bg-[#eef0f3] px-3 py-1 text-xs font-medium text-[#0a0b0d] hover:bg-[#dee1e6]"
+                      className="rounded-full bg-[#f1f5f9] px-3 py-1 text-xs font-semibold text-[#1e293b] hover:bg-[#f0fdfa] hover:text-[#0f766e]"
                     >
                       {lnk.label}
                     </Link>

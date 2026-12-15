@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
@@ -104,12 +104,12 @@ export function CbsePercentageCalculator() {
       aria-label="Interactive CBSE Percentage Calculator"
       className="card-editorial p-5 sm:p-6"
     >
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#dee1e6] pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e2e8f0] pb-4">
         <div>
-          <h2 className="text-lg font-medium tracking-[-0.01em] text-[#0a0b0d]">
+          <h2 className="text-lg font-medium tracking-[-0.01em] text-[#0f172a]">
             CBSE Best-of-5 &amp; Eligibility Percentage Calculator
           </h2>
-          <p className="text-xs text-[#5b616e]">
+          <p className="text-xs text-[#475569]">
             Enter marks out of 100 per subject (includes sample marks by default; edits calculate live in your browser).
           </p>
         </div>
@@ -120,8 +120,8 @@ export function CbsePercentageCalculator() {
             onClick={() => handleClassSwitch('10')}
             className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
               boardClass === '10'
-                ? 'bg-[#0052ff] text-white'
-                : 'bg-[#eef0f3] text-[#0a0b0d] hover:bg-[#dee1e6]'
+                ? 'bg-[#0f766e] text-white'
+                : 'bg-[#f1f5f9] text-[#0f172a] hover:bg-[#e2e8f0]'
             }`}
           >
             Class 10
@@ -131,8 +131,8 @@ export function CbsePercentageCalculator() {
             onClick={() => handleClassSwitch('12')}
             className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
               boardClass === '12'
-                ? 'bg-[#0052ff] text-white'
-                : 'bg-[#eef0f3] text-[#0a0b0d] hover:bg-[#dee1e6]'
+                ? 'bg-[#0f766e] text-white'
+                : 'bg-[#f1f5f9] text-[#0f172a] hover:bg-[#e2e8f0]'
             }`}
           >
             Class 12
@@ -140,7 +140,7 @@ export function CbsePercentageCalculator() {
           <button
             type="button"
             onClick={handleClear}
-            className="rounded-full bg-[#eef0f3] px-3.5 py-1.5 text-xs font-medium text-[#5b616e] hover:bg-[#dee1e6] hover:text-[#0a0b0d]"
+            className="rounded-full bg-[#f1f5f9] px-3.5 py-1.5 text-xs font-medium text-[#475569] hover:bg-[#e2e8f0] hover:text-[#0f172a]"
           >
             Clear
           </button>
@@ -150,8 +150,8 @@ export function CbsePercentageCalculator() {
       <div className="mt-5 grid grid-cols-1 gap-6 lg:grid-cols-12">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:col-span-7">
           {subjects.map((sub) => (
-            <label key={sub.id} className="block rounded-2xl border border-[#dee1e6] bg-[#f7f7f7] p-3.5">
-              <span className="block text-xs font-medium text-[#0a0b0d]">{sub.label}</span>
+            <label key={sub.id} className="block rounded-xl border border-[#e2e8f0] bg-[#f8fafc] p-3.5">
+              <span className="block text-xs font-medium text-[#0f172a]">{sub.label}</span>
               <div className="mt-2 flex items-center gap-2">
                 <input
                   type="number"
@@ -161,29 +161,29 @@ export function CbsePercentageCalculator() {
                   value={sub.marks}
                   onChange={(e) => handleMarkChange(sub.id, e.target.value)}
                   placeholder="0-100"
-                  className="num-mono w-full rounded-full border border-[#dee1e6] bg-white px-3.5 py-1.5 text-sm font-medium text-[#0a0b0d] focus:border-[#0052ff] focus:outline-none"
+                  className="num-mono w-full rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-1.5 text-sm font-medium text-[#0f172a] focus:border-[#0f766e] focus:outline-none"
                 />
-                <span className="num-mono text-xs font-medium text-[#5b616e]">/ 100</span>
+                <span className="num-mono text-xs font-medium text-[#475569]">/ 100</span>
               </div>
             </label>
           ))}
         </div>
 
-        <div className="flex flex-col justify-between rounded-3xl border border-[#dee1e6] bg-[#f7f7f7] p-5 lg:col-span-5">
+        <div className="flex flex-col justify-between rounded-xl border border-[#e2e8f0] bg-[#f8fafc] p-5 lg:col-span-5">
           {stats ? (
             <div className="space-y-3.5">
               <div className="grid grid-cols-2 gap-3">
                 <div className="card-editorial p-3.5">
-                  <div className="text-[11px] font-medium uppercase tracking-wide text-[#5b616e]">Best-of-5 Score</div>
-                  <div className="num-mono mt-1 text-2xl font-medium text-[#0052ff]">{stats.best5Pct}%</div>
-                  <div className="num-mono text-xs text-[#5b616e]">{stats.best5Sum} / 500</div>
+                  <div className="text-[11px] font-medium uppercase tracking-wide text-[#475569]">Best-of-5 Score</div>
+                  <div className="num-mono mt-1 text-2xl font-medium text-[#0f766e]">{stats.best5Pct}%</div>
+                  <div className="num-mono text-xs text-[#475569]">{stats.best5Sum} / 500</div>
                 </div>
                 <div className="card-editorial p-3.5">
-                  <div className="text-[11px] font-medium uppercase tracking-wide text-[#5b616e]">
+                  <div className="text-[11px] font-medium uppercase tracking-wide text-[#475569]">
                     All {stats.enteredCount} Subjects
                   </div>
-                  <div className="num-mono mt-1 text-2xl font-medium text-[#0a0b0d]">{stats.allPct}%</div>
-                  <div className="num-mono text-xs text-[#5b616e]">
+                  <div className="num-mono mt-1 text-2xl font-medium text-[#0f172a]">{stats.allPct}%</div>
+                  <div className="num-mono text-xs text-[#475569]">
                     {stats.allSum} / {stats.allMax}
                   </div>
                 </div>
@@ -192,41 +192,41 @@ export function CbsePercentageCalculator() {
               <div className="card-editorial space-y-2 p-3.5 text-xs">
                 {stats.engBest4Pct !== null && (
                   <div className="flex items-center justify-between">
-                    <span className="text-[#5b616e]">English + Best 4 Subjects:</span>
-                    <span className="num-mono font-semibold text-[#0a0b0d]">{stats.engBest4Pct}%</span>
+                    <span className="text-[#475569]">English + Best 4 Subjects:</span>
+                    <span className="num-mono font-semibold text-[#0f172a]">{stats.engBest4Pct}%</span>
                   </div>
                 )}
                 {boardClass === '12' && stats.core3Pct !== null && (
                   <div className="flex items-center justify-between">
-                    <span className="text-[#5b616e]">Core 3 (PCM / PCB / Comm. Avg):</span>
-                    <span className="num-mono font-semibold text-[#0a0b0d]">{stats.core3Pct}%</span>
+                    <span className="text-[#475569]">Core 3 (PCM / PCB / Comm. Avg):</span>
+                    <span className="num-mono font-semibold text-[#0f172a]">{stats.core3Pct}%</span>
                   </div>
                 )}
                 <div className="flex items-center justify-between">
-                  <span className="text-[#5b616e]">Reference CGPA (÷ 9.5 scale):</span>
-                  <span className="num-mono font-semibold text-[#0a0b0d]">{stats.cgpaRef} / 10</span>
+                  <span className="text-[#475569]">Reference CGPA (÷ 9.5 scale):</span>
+                  <span className="num-mono font-semibold text-[#0f172a]">{stats.cgpaRef} / 10</span>
                 </div>
               </div>
 
               {boardClass === '12' && (
                 <div className="card-editorial space-y-1.5 p-3.5 text-xs">
-                  <div className="font-semibold text-[#05b169]">Eligibility Snapshot (General Norms)</div>
-                  <div className="text-[#5b616e]">
+                  <div className="font-semibold text-[#15803d]">Eligibility Snapshot (General Norms)</div>
+                  <div className="text-[#475569]">
                     JEE / NIT-IIT 75% Board Criteria:{' '}
-                    <span className="font-semibold text-[#0a0b0d]">
+                    <span className="font-semibold text-[#0f172a]">
                       {stats.best5Pct >= 75 ? 'Meets 75% Best-of-5 mark' : 'Below 75% (check top-20 percentile / OJEE)'}
                     </span>
                   </div>
                   {stats.core3Pct !== null && (
-                    <div className="text-[#5b616e]">
+                    <div className="text-[#475569]">
                       NEET-UG 50% PCB Aggregate:{' '}
-                      <span className="font-semibold text-[#0a0b0d]">
+                      <span className="font-semibold text-[#0f172a]">
                         {stats.core3Pct >= 50 ? 'Meets 50% Core-3 criteria' : 'Below 50% (check reserved category norm)'}
                       </span>
                     </div>
                   )}
                   <div className="pt-1">
-                    <Link href="/sams-odisha-plus-3-admission/" className="font-medium text-[#0052ff] hover:underline">
+                    <Link href="/sams-odisha-plus-3-admission/" className="font-medium text-[#0f766e] hover:underline">
                       Check SAMS Odisha +3 Cutoffs &rarr;
                     </Link>
                   </div>
@@ -234,7 +234,7 @@ export function CbsePercentageCalculator() {
               )}
             </div>
           ) : (
-            <div className="flex h-full items-center justify-center p-4 text-center text-sm text-[#5b616e]">
+            <div className="flex h-full items-center justify-center p-4 text-center text-sm text-[#475569]">
               Enter marks for at least 5 subjects (0–100) to calculate your CBSE Best-of-5 percentage and admission eligibility.
             </div>
           )}

@@ -1,4 +1,4 @@
-import Link from 'next/link';
+﻿import Link from 'next/link';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { FLAGSHIP_SLUGS, getCollegeBySlug, getMasterCollegeBySlug } from '@/lib/data/colleges';
@@ -87,46 +87,46 @@ export default async function CollegeCutoffPage({
 
       <section aria-label="Cutoff and intake summary" className="grid grid-cols-1 gap-4 md:grid-cols-3">
         <div className="card-editorial p-5">
-          <div className="text-[11px] font-medium uppercase tracking-wide text-[#5b616e]">Cutoff Snapshot</div>
-          <div className="num-mono mt-2 text-sm font-medium text-[#0a0b0d]">
+          <div className="text-[11px] font-medium uppercase tracking-wide text-[#475569]">Cutoff Snapshot</div>
+          <div className="num-mono mt-2 text-sm font-medium text-[#0f172a]">
             {master?.cutoffSnapshot ?? 'Refer to official counseling releases'}
           </div>
         </div>
         <div className="card-editorial p-5">
-          <div className="text-[11px] font-medium uppercase tracking-wide text-[#5b616e]">Seat Intake Snapshot</div>
-          <div className="num-mono mt-2 text-sm font-medium text-[#0a0b0d]">
+          <div className="text-[11px] font-medium uppercase tracking-wide text-[#475569]">Seat Intake Snapshot</div>
+          <div className="num-mono mt-2 text-sm font-medium text-[#0f172a]">
             {master?.seatIntakeSnapshot ?? 'Refer to official counseling releases'}
           </div>
         </div>
         <div className="card-editorial p-5">
-          <div className="text-[11px] font-medium uppercase tracking-wide text-[#5b616e]">Admission Channel</div>
-          <div className="mt-2 text-sm font-semibold text-[#0a0b0d]">
+          <div className="text-[11px] font-medium uppercase tracking-wide text-[#475569]">Admission Channel</div>
+          <div className="mt-2 text-sm font-semibold text-[#0f172a]">
             {master?.admissionChannel ?? 'Refer to official counseling releases'}
           </div>
         </div>
       </section>
 
       <section className="card-editorial space-y-3 p-6">
-        <h2 className="text-lg font-medium tracking-[-0.01em] text-[#0a0b0d]">Admission &amp; Cutoff Pathways (<span className="num-mono">{admissionYear}</span>)</h2>
-        <p className="text-sm text-[#5b616e]">
-          <strong className="font-semibold text-[#0a0b0d]">Admission Authority:</strong> {college.admission.admissionAuthority.value ?? 'Official Institute Portal'}
+        <h2 className="text-lg font-medium tracking-[-0.01em] text-[#0f172a]">Admission &amp; Cutoff Pathways (<span className="num-mono">{admissionYear}</span>)</h2>
+        <p className="text-sm text-[#475569]">
+          <strong className="font-semibold text-[#0f172a]">Admission Authority:</strong> {college.admission.admissionAuthority.value ?? 'Official Institute Portal'}
         </p>
-        <p className="text-sm text-[#5b616e]">
-          <strong className="font-semibold text-[#0a0b0d]">Accepted Entrance Exams:</strong> {exams.join(', ') || 'Merit-based'}
+        <p className="text-sm text-[#475569]">
+          <strong className="font-semibold text-[#0f172a]">Accepted Entrance Exams:</strong> {exams.join(', ') || 'Merit-based'}
         </p>
-        <p className="text-sm text-[#5b616e]">
-          <strong className="font-semibold text-[#0a0b0d]">Selection Process:</strong> {college.admission.selectionProcess.value ?? 'Counseling round merit allocation.'}
+        <p className="text-sm text-[#475569]">
+          <strong className="font-semibold text-[#0f172a]">Selection Process:</strong> {college.admission.selectionProcess.value ?? 'Counseling round merit allocation.'}
         </p>
-        <p className="text-xs leading-relaxed text-[#7c828a]">
+        <p className="text-xs leading-relaxed text-[#64748b]">
           Opening and closing ranks vary by category, domicile quota, and round. Consult official JoSAA, OJEE, MCC, or
           institutional counseling releases for exact {admissionYear} round-wise ranks.
         </p>
       </section>
 
       {toolLinks.length > 0 && (
-        <section className="card-editorial bg-[#f7f7f7] p-6">
-          <h2 className="text-base font-medium tracking-[-0.01em] text-[#0a0b0d]">Check Counseling Eligibility &amp; Rank Tools</h2>
-          <p className="mt-1.5 text-sm text-[#5b616e]">
+        <section className="card-editorial bg-[#f8fafc] p-6">
+          <h2 className="text-base font-medium tracking-[-0.01em] text-[#0f172a]">Check Counseling Eligibility &amp; Rank Tools</h2>
+          <p className="mt-1.5 text-sm text-[#475569]">
             Explore quota-wise counseling trends and college predictors relevant to {focusName}.
           </p>
           <div className="mt-4 flex flex-wrap gap-2.5">
@@ -134,7 +134,7 @@ export default async function CollegeCutoffPage({
               <Link
                 key={tool.href}
                 href={tool.href}
-                className="inline-flex items-center rounded-full bg-[#0052ff] px-4 py-2 text-xs font-medium text-white transition hover:bg-[#003ecc]"
+                className="inline-flex items-center rounded-lg bg-[#0f766e] px-4 py-2 text-xs font-medium text-white transition hover:bg-[#115e59]"
               >
                 {tool.label} &rarr;
               </Link>
@@ -144,10 +144,10 @@ export default async function CollegeCutoffPage({
       )}
 
       <div className="flex flex-wrap gap-3 text-sm font-medium">
-        <Link href={`/colleges/${college.slug}/courses/`} className="rounded-full bg-[#eef0f3] px-4 py-2 text-[#0052ff] hover:bg-[#dee1e6]">
+        <Link href={`/colleges/${college.slug}/courses/`} className="rounded-full bg-[#f1f5f9] px-4 py-2 text-[#0f766e] hover:bg-[#e2e8f0]">
           View {focusName} Courses &amp; Intake &rarr;
         </Link>
-        <Link href={`/colleges/${college.slug}/fees/`} className="rounded-full bg-[#eef0f3] px-4 py-2 text-[#0052ff] hover:bg-[#dee1e6]">
+        <Link href={`/colleges/${college.slug}/fees/`} className="rounded-full bg-[#f1f5f9] px-4 py-2 text-[#0f766e] hover:bg-[#e2e8f0]">
           View {focusName} Fees &rarr;
         </Link>
       </div>

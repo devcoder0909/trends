@@ -1,4 +1,4 @@
-import Link from 'next/link';
+﻿import Link from 'next/link';
 import type { Metadata } from 'next';
 import { getTrustPageBySlug } from '@/lib/seo/expansion';
 import { buildCanonical, buildNextMetadata } from '@/lib/seo/meta';
@@ -38,22 +38,22 @@ export default async function DisclaimerPage() {
       <Breadcrumbs items={breadcrumbs} />
 
       <article className="card-editorial space-y-5 p-6 sm:p-8">
-        <header className="space-y-2 border-b border-[#dee1e6] pb-4">
-          <div className="num-mono text-xs font-medium text-[#5b616e]">
+        <header className="space-y-2 border-b border-[#e2e8f0] pb-4">
+          <div className="num-mono text-xs font-medium text-[#475569]">
             Session {academicSession} · Last Updated: {lastUpdatedDisplay}
           </div>
-          <h1 className="text-2xl font-normal tracking-[-0.02em] text-[#0a0b0d] sm:text-3xl">
+          <h1 className="text-2xl font-semibold tracking-[-0.6px] text-[#0f172a] sm:text-3xl">
             Disclaimer &amp; Official Notification Notice
           </h1>
-          <p className="max-w-3xl text-sm text-[#5b616e] sm:text-base">
+          <p className="max-w-3xl text-sm text-[#475569] sm:text-base">
             Odisha College Directory is an independent informational portal and is not affiliated with OJEE, SAMS
             Odisha, JoSAA, MCC, CBSE, CHSE Odisha, or BSE Odisha.
           </p>
         </header>
 
         <section className="space-y-2">
-          <h2 className="text-base font-semibold text-[#0a0b0d]">1. Verify Final Notifications on Official Portals</h2>
-          <p className="text-sm leading-relaxed text-[#5b616e]">
+          <h2 className="text-base font-semibold text-[#0f172a]">1. Verify Final Notifications on Official Portals</h2>
+          <p className="text-sm leading-relaxed text-[#475569]">
             Counselling schedules, round-wise opening/closing ranks, reservation rules, tuition fees, and scholarship
             amounts are subject to revision by statutory authorities and individual universities. Applicants must verify
             the latest brochures and allotment notices on official portals before paying fees or locking choices.
@@ -61,8 +61,8 @@ export default async function DisclaimerPage() {
         </section>
 
         <section className="space-y-2">
-          <h2 className="text-base font-semibold text-[#0a0b0d]">2. Calculators &amp; Planning Tools</h2>
-          <p className="text-sm leading-relaxed text-[#5b616e]">
+          <h2 className="text-base font-semibold text-[#0f172a]">2. Calculators &amp; Planning Tools</h2>
+          <p className="text-sm leading-relaxed text-[#475569]">
             Interactive tools (percentage calculators, OJEE/NEET/SAMS +3 checkers, and fee/scholarship estimators) are
             provided strictly for academic planning. Official mark sheets, merit ranks, and sanction orders issued by the
             respective examination boards and counselling bodies remain final and binding.
@@ -70,25 +70,25 @@ export default async function DisclaimerPage() {
         </section>
 
         <section className="space-y-2">
-          <h2 className="text-base font-semibold text-[#0a0b0d]">3. No Paid Rankings or Endorsements</h2>
-          <p className="text-sm leading-relaxed text-[#5b616e]">
+          <h2 className="text-base font-semibold text-[#0f172a]">3. No Paid Rankings or Endorsements</h2>
+          <p className="text-sm leading-relaxed text-[#475569]">
             We do not accept payment to alter college listings, rankings, or verified data attributes. If you notice an
             outdated fee notice or affiliation change, please share the official institutional circular through our{' '}
-            <Link href="/contact/" className="font-medium text-[#0052ff] hover:underline">
+            <Link href="/contact/" className="font-medium text-[#0f766e] hover:underline">
               Contact page
             </Link>
             .
           </p>
         </section>
 
-        <footer className="flex flex-wrap gap-4 border-t border-[#dee1e6] pt-4 text-xs font-medium">
-          <Link href="/editorial-policy-and-data-sources/" className="text-[#0052ff] hover:underline">
+        <footer className="flex flex-wrap gap-4 border-t border-[#e2e8f0] pt-4 text-xs font-medium">
+          <Link href="/editorial-policy-and-data-sources/" className="text-[#0f766e] hover:underline">
             &larr; Editorial Policy &amp; 10 Official Portals
           </Link>
-          <Link href="/privacy-policy/" className="text-[#0052ff] hover:underline">
+          <Link href="/privacy-policy/" className="text-[#0f766e] hover:underline">
             Privacy Policy &rarr;
           </Link>
-          <Link href="/about/" className="text-[#0052ff] hover:underline">
+          <Link href="/about/" className="text-[#0f766e] hover:underline">
             About Us &rarr;
           </Link>
         </footer>

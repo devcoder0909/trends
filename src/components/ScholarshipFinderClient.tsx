@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
@@ -53,33 +53,33 @@ export function ScholarshipFinderClient({ schemes }: ScholarshipFinderClientProp
     <section
       id="eligibility-finder"
       aria-label="Interactive Odisha Scholarship Eligibility Finder"
-      className="card-editorial scroll-mt-24 bg-[#f7f7f7] p-6"
+      className="card-editorial scroll-mt-24 bg-[#f8fafc] p-6"
     >
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <div>
-          <h2 className="text-lg font-normal tracking-[-0.01em] text-[#0a0b0d] sm:text-xl">
+          <h2 className="text-lg font-semibold tracking-[-0.2px] text-[#0f172a] sm:text-xl">
             Interactive Odisha Scholarship Eligibility Checker
           </h2>
-          <p className="mt-1 text-sm text-[#5b616e]">
+          <p className="mt-1 text-sm text-[#475569]">
             Select your course level, category, annual family income, and last exam percentage to shortlist matching{' '}
-            <strong className="text-[#0a0b0d]">scholarship.odisha.gov.in</strong> schemes.
+            <strong className="text-[#0f172a]">scholarship.odisha.gov.in</strong> schemes.
           </p>
         </div>
         <Link
           href="/tools/odisha-college-fee-scholarship-roi-calculator/"
-          className="rounded-full bg-[#0052ff] px-4 py-2 text-xs font-medium text-white transition hover:bg-[#003ecc]"
+          className="rounded-lg bg-[#0f766e] px-4 py-2 text-xs font-medium text-white transition hover:bg-[#115e59]"
         >
           Open Net Fee &amp; ROI Calculator &rarr;
         </Link>
       </div>
 
       <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <label className="flex flex-col gap-1.5 text-xs font-medium text-[#5b616e]">
+        <label className="flex flex-col gap-1.5 text-xs font-medium text-[#475569]">
           Course Level
           <select
             value={selectedLevel}
             onChange={(e) => setSelectedLevel(e.target.value)}
-            className="rounded-full border border-[#dee1e6] bg-white px-3.5 py-2 text-sm font-normal text-[#0a0b0d] focus:border-[#0052ff] focus:outline-none"
+            className="rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-sm font-normal text-[#0f172a] focus:border-[#0f766e] focus:outline-none"
           >
             {LEVELS.map((lvl) => (
               <option key={lvl} value={lvl}>
@@ -89,12 +89,12 @@ export function ScholarshipFinderClient({ schemes }: ScholarshipFinderClientProp
           </select>
         </label>
 
-        <label className="flex flex-col gap-1.5 text-xs font-medium text-[#5b616e]">
+        <label className="flex flex-col gap-1.5 text-xs font-medium text-[#475569]">
           Social / Household Category
           <select
             value={selectedCategory}
             onChange={(e) => setSelectedCategory(e.target.value)}
-            className="rounded-full border border-[#dee1e6] bg-white px-3.5 py-2 text-sm font-normal text-[#0a0b0d] focus:border-[#0052ff] focus:outline-none"
+            className="rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-sm font-normal text-[#0f172a] focus:border-[#0f766e] focus:outline-none"
           >
             {CATEGORIES.map((cat) => (
               <option key={cat} value={cat}>
@@ -104,12 +104,12 @@ export function ScholarshipFinderClient({ schemes }: ScholarshipFinderClientProp
           </select>
         </label>
 
-        <label className="flex flex-col gap-1.5 text-xs font-medium text-[#5b616e]">
+        <label className="flex flex-col gap-1.5 text-xs font-medium text-[#475569]">
           Annual Family Income
           <select
             value={incomeBandRupees}
             onChange={(e) => setIncomeBandRupees(Number(e.target.value))}
-            className="rounded-full border border-[#dee1e6] bg-white px-3.5 py-2 text-sm font-normal text-[#0a0b0d] focus:border-[#0052ff] focus:outline-none"
+            className="rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-sm font-normal text-[#0f172a] focus:border-[#0f766e] focus:outline-none"
           >
             {INCOME_BRACKETS.map((b) => (
               <option key={b.label} value={b.maxRupees}>
@@ -119,7 +119,7 @@ export function ScholarshipFinderClient({ schemes }: ScholarshipFinderClientProp
           </select>
         </label>
 
-        <label className="flex flex-col gap-1.5 text-xs font-medium text-[#5b616e]">
+        <label className="flex flex-col gap-1.5 text-xs font-medium text-[#475569]">
           Qualifying Exam Marks (%)
           <input
             type="number"
@@ -128,25 +128,25 @@ export function ScholarshipFinderClient({ schemes }: ScholarshipFinderClientProp
             step={0.5}
             value={marksPercent}
             onChange={(e) => setMarksPercent(e.target.value)}
-            className="num-mono rounded-full border border-[#dee1e6] bg-white px-3.5 py-2 text-sm font-normal text-[#0a0b0d] focus:border-[#0052ff] focus:outline-none"
+            className="num-mono rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-sm font-normal text-[#0f172a] focus:border-[#0f766e] focus:outline-none"
           />
         </label>
       </div>
 
       <div className="mt-5 space-y-3">
-        <div className="num-mono text-xs font-medium uppercase tracking-wide text-[#5b616e]">
+        <div className="num-mono text-xs font-medium uppercase tracking-wide text-[#475569]">
           Matching OSSP Schemes ({matchingSchemes.length} found)
         </div>
 
         {matchingSchemes.length === 0 ? (
-          <div className="card-editorial p-4 text-sm text-[#5b616e]">
+          <div className="card-editorial p-4 text-sm text-[#475569]">
             No direct state income/merit match under selected filters. Note: Students above Rs 8L income or below 60% may still check{' '}
-            <strong className="text-[#0a0b0d]">Kalinga Sikhya Sathi (1% loan subvention)</strong>, <strong className="text-[#0a0b0d]">CHSE / university merit awards</strong>, or institutional scholarships on{' '}
+            <strong className="text-[#0f172a]">Kalinga Sikhya Sathi (1% loan subvention)</strong>, <strong className="text-[#0f172a]">CHSE / university merit awards</strong>, or institutional scholarships on{' '}
             <a
               href="https://scholarship.odisha.gov.in"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium text-[#0052ff] hover:underline"
+              className="font-medium text-[#0f766e] hover:underline"
             >
               scholarship.odisha.gov.in
             </a>
@@ -157,17 +157,17 @@ export function ScholarshipFinderClient({ schemes }: ScholarshipFinderClientProp
             {matchingSchemes.map((s) => (
               <div key={s.id} className="card-editorial p-5">
                 <div className="flex flex-wrap items-start justify-between gap-2">
-                  <div className="text-sm font-semibold text-[#0a0b0d]">{s.name}</div>
-                  <span className="num-mono rounded-full bg-[#eef0f3] px-3 py-0.5 text-xs font-medium text-[#05b169]">
+                  <div className="text-sm font-semibold text-[#0f172a]">{s.name}</div>
+                  <span className="num-mono rounded-full bg-[#f0fdf4] px-2.5 py-0.5 text-xs font-semibold text-[#15803d]">
                     {s.benefitAmount}
                   </span>
                 </div>
-                <div className="mt-1 text-xs font-medium text-[#0052ff]">{s.department}</div>
-                <div className="mt-2 text-xs leading-relaxed text-[#5b616e]">
-                  <strong className="text-[#0a0b0d]">Requirement:</strong> {s.minMarksLabel} · {s.incomeLimitLabel}
+                <div className="mt-1 text-xs font-medium text-[#0f766e]">{s.department}</div>
+                <div className="mt-2 text-xs leading-relaxed text-[#475569]">
+                  <strong className="text-[#0f172a]">Requirement:</strong> {s.minMarksLabel} · {s.incomeLimitLabel}
                 </div>
-                <div className="mt-1.5 text-xs text-[#7c828a]">
-                  <strong className="text-[#5b616e]">Note:</strong> {s.exclusions}
+                <div className="mt-1.5 text-xs text-[#64748b]">
+                  <strong className="text-[#475569]">Note:</strong> {s.exclusions}
                 </div>
               </div>
             ))}

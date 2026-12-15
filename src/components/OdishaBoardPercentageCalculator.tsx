@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
@@ -33,24 +33,24 @@ function getDivisionLabel(pct: number): { label: string; toneClass: string } {
   if (pct >= 60) {
     return {
       label: '1st Division (>= 60%)',
-      toneClass: 'border-[#dee1e6] bg-[#eef0f3] text-[#05b169]',
+      toneClass: 'border-[#e2e8f0] bg-[#f1f5f9] text-[#15803d]',
     };
   }
   if (pct >= 45) {
     return {
       label: '2nd Division (45% - 59.99%)',
-      toneClass: 'border-[#dee1e6] bg-[#eef0f3] text-[#0052ff]',
+      toneClass: 'border-[#e2e8f0] bg-[#f1f5f9] text-[#0f766e]',
     };
   }
   if (pct >= 33) {
     return {
       label: '3rd Division (33% - 44.99%)',
-      toneClass: 'border-[#dee1e6] bg-[#eef0f3] text-[#0a0b0d]',
+      toneClass: 'border-[#e2e8f0] bg-[#f1f5f9] text-[#0f172a]',
     };
   }
   return {
     label: 'Below 33% Aggregate',
-    toneClass: 'border-[#dee1e6] bg-[#eef0f3] text-[#5b616e]',
+    toneClass: 'border-[#e2e8f0] bg-[#f1f5f9] text-[#475569]',
   };
 }
 
@@ -157,12 +157,12 @@ export function OdishaBoardPercentageCalculator() {
       aria-label="Interactive BSE and CHSE Odisha 600-Mark Percentage Calculator"
       className="card-editorial p-5 sm:p-6"
     >
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#dee1e6] pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e2e8f0] pb-4">
         <div>
-          <h2 className="text-lg font-medium tracking-[-0.01em] text-[#0a0b0d]">
+          <h2 className="text-lg font-medium tracking-[-0.01em] text-[#0f172a]">
             BSE Odisha 10th &amp; CHSE +2 Percentage Calculator (<span className="num-mono">600</span> Marks)
           </h2>
-          <p className="text-xs text-[#5b616e]">
+          <p className="text-xs text-[#475569]">
             Enter marks out of 100 for all 6 subjects. Sample marks are prefilled and recalculate live in your browser.
           </p>
         </div>
@@ -173,8 +173,8 @@ export function OdishaBoardPercentageCalculator() {
             onClick={() => handleBoardChange('bse10')}
             className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
               board === 'bse10'
-                ? 'bg-[#0052ff] text-white'
-                : 'bg-[#eef0f3] text-[#0a0b0d] hover:bg-[#dee1e6]'
+                ? 'bg-[#0f766e] text-white'
+                : 'bg-[#f1f5f9] text-[#0f172a] hover:bg-[#e2e8f0]'
             }`}
           >
             BSE 10th (HSC)
@@ -184,8 +184,8 @@ export function OdishaBoardPercentageCalculator() {
             onClick={() => handleBoardChange('chse12')}
             className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
               board === 'chse12'
-                ? 'bg-[#0052ff] text-white'
-                : 'bg-[#eef0f3] text-[#0a0b0d] hover:bg-[#dee1e6]'
+                ? 'bg-[#0f766e] text-white'
+                : 'bg-[#f1f5f9] text-[#0f172a] hover:bg-[#e2e8f0]'
             }`}
           >
             CHSE +2 (Class 12)
@@ -193,14 +193,14 @@ export function OdishaBoardPercentageCalculator() {
           <button
             type="button"
             onClick={handleLoadSample}
-            className="rounded-full bg-[#eef0f3] px-3.5 py-1.5 text-xs font-medium text-[#0a0b0d] hover:bg-[#dee1e6]"
+            className="rounded-full bg-[#f1f5f9] px-3.5 py-1.5 text-xs font-medium text-[#0f172a] hover:bg-[#e2e8f0]"
           >
             Sample
           </button>
           <button
             type="button"
             onClick={handleClear}
-            className="rounded-full bg-[#eef0f3] px-3.5 py-1.5 text-xs font-medium text-[#5b616e] hover:bg-[#dee1e6] hover:text-[#0a0b0d]"
+            className="rounded-full bg-[#f1f5f9] px-3.5 py-1.5 text-xs font-medium text-[#475569] hover:bg-[#e2e8f0] hover:text-[#0f172a]"
           >
             Clear
           </button>
@@ -210,8 +210,8 @@ export function OdishaBoardPercentageCalculator() {
       <div className="mt-5 grid grid-cols-1 gap-6 lg:grid-cols-12">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:col-span-7">
           {subjects.map((sub) => (
-            <label key={sub.id} className="block rounded-2xl border border-[#dee1e6] bg-[#f7f7f7] p-3.5">
-              <span className="block text-xs font-medium text-[#0a0b0d]">{sub.label}</span>
+            <label key={sub.id} className="block rounded-xl border border-[#e2e8f0] bg-[#f8fafc] p-3.5">
+              <span className="block text-xs font-medium text-[#0f172a]">{sub.label}</span>
               <div className="mt-2 flex items-center gap-2">
                 <input
                   type="number"
@@ -221,52 +221,52 @@ export function OdishaBoardPercentageCalculator() {
                   value={sub.marks}
                   onChange={(e) => handleMarkChange(sub.id, e.target.value)}
                   placeholder="0-100"
-                  className="num-mono w-full rounded-full border border-[#dee1e6] bg-white px-3.5 py-1.5 text-sm font-medium text-[#0a0b0d] focus:border-[#0052ff] focus:outline-none"
+                  className="num-mono w-full rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-1.5 text-sm font-medium text-[#0f172a] focus:border-[#0f766e] focus:outline-none"
                 />
-                <span className="num-mono shrink-0 text-xs font-medium text-[#5b616e]">/ 100</span>
+                <span className="num-mono shrink-0 text-xs font-medium text-[#475569]">/ 100</span>
               </div>
             </label>
           ))}
         </div>
 
-        <div className="flex flex-col justify-between rounded-3xl border border-[#dee1e6] bg-[#f7f7f7] p-5 lg:col-span-5">
+        <div className="flex flex-col justify-between rounded-xl border border-[#e2e8f0] bg-[#f8fafc] p-5 lg:col-span-5">
           {result ? (
             <div className="space-y-3.5">
               <div className="grid grid-cols-2 gap-3">
                 <div className="card-editorial p-3.5">
-                  <div className="text-[11px] font-medium uppercase tracking-wide text-[#5b616e]">Total (Out of 600)</div>
-                  <div className="num-mono mt-1 text-2xl font-medium text-[#0a0b0d]">
+                  <div className="text-[11px] font-medium uppercase tracking-wide text-[#475569]">Total (Out of 600)</div>
+                  <div className="num-mono mt-1 text-2xl font-medium text-[#0f172a]">
                     {result.total600}
-                    <span className="text-sm font-medium text-[#7c828a]"> / 600</span>
+                    <span className="text-sm font-medium text-[#64748b]"> / 600</span>
                   </div>
-                  <div className="num-mono text-xs text-[#5b616e]">{result.enteredCount} / 6 subjects entered</div>
+                  <div className="num-mono text-xs text-[#475569]">{result.enteredCount} / 6 subjects entered</div>
                 </div>
 
                 <div className="card-editorial p-3.5">
-                  <div className="text-[11px] font-medium uppercase tracking-wide text-[#5b616e]">Overall Percentage</div>
-                  <div className="num-mono mt-1 text-2xl font-medium text-[#0052ff]">{result.pct600}%</div>
-                  <div className="text-xs text-[#5b616e]">
+                  <div className="text-[11px] font-medium uppercase tracking-wide text-[#475569]">Overall Percentage</div>
+                  <div className="num-mono mt-1 text-2xl font-medium text-[#0f766e]">{result.pct600}%</div>
+                  <div className="text-xs text-[#475569]">
                     {result.allSixEntered ? 'Full 600-mark scale' : 'Partial (out of 600)'}
                   </div>
                 </div>
               </div>
 
-              <div className={`rounded-2xl border px-3.5 py-2.5 text-xs font-semibold ${result.division.toneClass}`}>
+              <div className={`rounded-xl border px-3.5 py-2.5 text-xs font-semibold ${result.division.toneClass}`}>
                 Division Check: {result.division.label}
                 {board === 'bse10' && <span className="block pt-0.5 font-normal">BSE HSC Grade Band: {result.bseGrade}</span>}
               </div>
 
-              <div className="card-editorial space-y-2 p-3.5 text-xs text-[#5b616e]">
+              <div className="card-editorial space-y-2 p-3.5 text-xs text-[#475569]">
                 <div className="flex items-center justify-between">
                   <span>1st Division (&ge;60%) / 2nd (&ge;45%) / 3rd (&ge;33%)</span>
-                  <span className="font-semibold text-[#0a0b0d]">
+                  <span className="font-semibold text-[#0f172a]">
                     {result.pct600 >= 60 ? '1st Div' : result.pct600 >= 45 ? '2nd Div' : result.pct600 >= 33 ? '3rd Div' : 'Below 33%'}
                   </span>
                 </div>
 
                 <div className="flex items-center justify-between">
                   <span>Subject-wise Pass (&ge;33 each):</span>
-                  <span className={`font-semibold ${result.belowPassSubjects.length === 0 ? 'text-[#05b169]' : 'text-[#0a0b0d]'}`}>
+                  <span className={`font-semibold ${result.belowPassSubjects.length === 0 ? 'text-[#15803d]' : 'text-[#0f172a]'}`}>
                     {result.belowPassSubjects.length === 0
                       ? 'All entered >= 33'
                       : `${result.belowPassSubjects.length} subject(s) < 33`}
@@ -276,35 +276,35 @@ export function OdishaBoardPercentageCalculator() {
                 {board === 'chse12' && result.core3Pct !== null && (
                   <div className="flex items-center justify-between">
                     <span>Core 3 Electives (out of 300):</span>
-                    <span className="num-mono font-semibold text-[#0a0b0d]">{result.core3Pct}%</span>
+                    <span className="num-mono font-semibold text-[#0f172a]">{result.core3Pct}%</span>
                   </div>
                 )}
 
                 {board === 'chse12' && (
-                  <p className="border-t border-[#dee1e6] pt-1.5 text-[#5b616e]">{result.fourthOptionalNote}</p>
+                  <p className="border-t border-[#e2e8f0] pt-1.5 text-[#475569]">{result.fourthOptionalNote}</p>
                 )}
               </div>
 
               <div className="card-editorial p-3.5 text-xs">
-                <div className="font-semibold text-[#05b169]">Check SAMS Odisha Cutoff Eligibility</div>
+                <div className="font-semibold text-[#15803d]">Check SAMS Odisha Cutoff Eligibility</div>
                 <div className="mt-1.5 flex flex-wrap gap-3">
-                  <Link href="/sams-odisha-plus-2-admission/" className="font-medium text-[#0052ff] hover:underline">
+                  <Link href="/sams-odisha-plus-2-admission/" className="font-medium text-[#0f766e] hover:underline">
                     SAMS +2 Cutoffs (After 10th) &rarr;
                   </Link>
-                  <Link href="/sams-odisha-plus-3-admission/" className="font-medium text-[#0052ff] hover:underline">
+                  <Link href="/sams-odisha-plus-3-admission/" className="font-medium text-[#0f766e] hover:underline">
                     SAMS +3 Cutoffs (After +2) &rarr;
                   </Link>
                 </div>
               </div>
             </div>
           ) : (
-            <div className="flex h-full flex-col items-center justify-center gap-3 p-4 text-center text-sm text-[#5b616e]">
+            <div className="flex h-full flex-col items-center justify-center gap-3 p-4 text-center text-sm text-[#475569]">
               <p>Enter marks (0–100) across your 6 subjects to compute your 600-mark Odisha board total, percentage, and division.</p>
               <div className="flex flex-wrap justify-center gap-3 text-xs">
-                <Link href="/sams-odisha-plus-2-admission/" className="font-medium text-[#0052ff] hover:underline">
+                <Link href="/sams-odisha-plus-2-admission/" className="font-medium text-[#0f766e] hover:underline">
                   SAMS +2 Admission &rarr;
                 </Link>
-                <Link href="/sams-odisha-plus-3-admission/" className="font-medium text-[#0052ff] hover:underline">
+                <Link href="/sams-odisha-plus-3-admission/" className="font-medium text-[#0f766e] hover:underline">
                   SAMS +3 Admission &rarr;
                 </Link>
               </div>

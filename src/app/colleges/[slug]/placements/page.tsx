@@ -1,4 +1,4 @@
-import Link from 'next/link';
+﻿import Link from 'next/link';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import {
@@ -94,34 +94,34 @@ export default async function CollegePlacementsPage({
 
       <section aria-label="Placement KPI summary" className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="card-editorial p-5">
-          <div className="text-[11px] font-medium uppercase tracking-wide text-[#5b616e]">Average Package</div>
-          <div className="num-mono mt-2 text-base font-medium text-[#05b169]">{averagePackage}</div>
+          <div className="text-[11px] font-medium uppercase tracking-wide text-[#475569]">Average Package</div>
+          <div className="num-mono mt-2 text-base font-medium text-[#15803d]">{averagePackage}</div>
         </div>
         <div className="card-editorial p-5">
-          <div className="text-[11px] font-medium uppercase tracking-wide text-[#5b616e]">Median Package</div>
-          <div className="num-mono mt-2 text-base font-medium text-[#0a0b0d]">{medianPackage}</div>
+          <div className="text-[11px] font-medium uppercase tracking-wide text-[#475569]">Median Package</div>
+          <div className="num-mono mt-2 text-base font-medium text-[#0f172a]">{medianPackage}</div>
         </div>
         <div className="card-editorial p-5">
-          <div className="text-[11px] font-medium uppercase tracking-wide text-[#5b616e]">Highest Package</div>
-          <div className="num-mono mt-2 text-base font-medium text-[#05b169]">{highestPackage}</div>
+          <div className="text-[11px] font-medium uppercase tracking-wide text-[#475569]">Highest Package</div>
+          <div className="num-mono mt-2 text-base font-medium text-[#15803d]">{highestPackage}</div>
         </div>
         <div className="card-editorial p-5">
-          <div className="text-[11px] font-medium uppercase tracking-wide text-[#5b616e]">NIRF Standing</div>
-          <div className="num-mono mt-2 text-sm font-medium text-[#0a0b0d]">{stats.nirfSummary ?? 'Not yet verified'}</div>
+          <div className="text-[11px] font-medium uppercase tracking-wide text-[#475569]">NIRF Standing</div>
+          <div className="num-mono mt-2 text-sm font-medium text-[#0f172a]">{stats.nirfSummary ?? 'Not yet verified'}</div>
         </div>
       </section>
 
       {isMedical && (
         <section aria-label="Medical internship and bond details" className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div className="card-editorial bg-[#f7f7f7] p-5">
-            <div className="text-[11px] font-medium uppercase tracking-wide text-[#05b169]">Internship Stipend</div>
-            <div className="num-mono mt-2 text-base font-medium text-[#0a0b0d]">
+          <div className="card-editorial bg-[#f8fafc] p-5">
+            <div className="text-[11px] font-medium uppercase tracking-wide text-[#15803d]">Internship Stipend</div>
+            <div className="num-mono mt-2 text-base font-medium text-[#0f172a]">
               {ps?.internship_stipend || 'Not yet verified'}
             </div>
           </div>
-          <div className="card-editorial bg-[#f7f7f7] p-5">
-            <div className="text-[11px] font-medium uppercase tracking-wide text-[#5b616e]">Service Bond</div>
-            <div className="num-mono mt-2 text-base font-medium text-[#0a0b0d]">
+          <div className="card-editorial bg-[#f8fafc] p-5">
+            <div className="text-[11px] font-medium uppercase tracking-wide text-[#475569]">Service Bond</div>
+            <div className="num-mono mt-2 text-base font-medium text-[#0f172a]">
               {ps?.service_bond || 'Not yet verified'}
             </div>
           </div>
@@ -129,60 +129,60 @@ export default async function CollegePlacementsPage({
       )}
 
       <section className="card-editorial space-y-3 p-6">
-        <h2 className="text-lg font-medium tracking-[-0.01em] text-[#0a0b0d]">Top Recruiters</h2>
+        <h2 className="text-lg font-medium tracking-[-0.01em] text-[#0f172a]">Top Recruiters</h2>
         {topRecruiters.length > 0 ? (
           <div className="flex flex-wrap gap-2">
             {topRecruiters.map((recruiter) => (
               <span
                 key={recruiter}
-                className="rounded-full bg-[#eef0f3] px-3.5 py-1 text-xs font-medium text-[#0a0b0d]"
+                className="rounded-full bg-[#f1f5f9] px-3.5 py-1 text-xs font-medium text-[#0f172a]"
               >
                 {recruiter}
               </span>
             ))}
           </div>
         ) : (
-          <p className="text-sm text-[#5b616e]">Not yet verified</p>
+          <p className="text-sm text-[#475569]">Not yet verified</p>
         )}
       </section>
 
       <section className="card-editorial space-y-3 p-6">
-        <h2 className="text-lg font-medium tracking-[-0.01em] text-[#0a0b0d]">Placement Disclosure (<span className="num-mono">{currentYear}</span>)</h2>
-        <p className="text-sm text-[#5b616e]">
-          <strong className="font-semibold text-[#0a0b0d]">Verified Package Highlight:</strong>{' '}
-          <span className="num-mono text-[#0a0b0d]">
+        <h2 className="text-lg font-medium tracking-[-0.01em] text-[#0f172a]">Placement Disclosure (<span className="num-mono">{currentYear}</span>)</h2>
+        <p className="text-sm text-[#475569]">
+          <strong className="font-semibold text-[#0f172a]">Verified Package Highlight:</strong>{' '}
+          <span className="num-mono text-[#0f172a]">
             {stats.placementSummary ?? 'Awaiting direct NIRF / institutional placement report verification.'}
           </span>
         </p>
-        <p className="text-sm text-[#5b616e]">
-          <strong className="font-semibold text-[#0a0b0d]">Median Salary (Audited Field):</strong>{' '}
-          <span className="num-mono text-[#0a0b0d]">
+        <p className="text-sm text-[#475569]">
+          <strong className="font-semibold text-[#0f172a]">Median Salary (Audited Field):</strong>{' '}
+          <span className="num-mono text-[#0f172a]">
             {college.placements.medianSalaryInr.value
               ? `₹${college.placements.medianSalaryInr.value.toLocaleString('en-IN')}`
               : 'Not yet verified'}
           </span>
         </p>
         {college.placements.reportingNote && (
-          <p className="text-sm text-[#5b616e]">{college.placements.reportingNote}</p>
+          <p className="text-sm text-[#475569]">{college.placements.reportingNote}</p>
         )}
         {stats.nirfSummary && (
-          <p className="text-sm text-[#5b616e]">
-            <strong className="font-semibold text-[#0a0b0d]">NIRF Standing:</strong>{' '}
+          <p className="text-sm text-[#475569]">
+            <strong className="font-semibold text-[#0f172a]">NIRF Standing:</strong>{' '}
             <span className="num-mono">{stats.nirfSummary}</span>
           </p>
         )}
       </section>
 
       <div className="flex flex-wrap gap-3 text-sm font-medium">
-        <Link href={`/colleges/${college.slug}/fees/`} className="rounded-full bg-[#eef0f3] px-4 py-2 text-[#0052ff] hover:bg-[#dee1e6]">
+        <Link href={`/colleges/${college.slug}/fees/`} className="rounded-full bg-[#f1f5f9] px-4 py-2 text-[#0f766e] hover:bg-[#e2e8f0]">
           View {focusName} Fees &rarr;
         </Link>
-        <Link href={`/colleges/${college.slug}/cutoff/`} className="rounded-full bg-[#eef0f3] px-4 py-2 text-[#0052ff] hover:bg-[#dee1e6]">
+        <Link href={`/colleges/${college.slug}/cutoff/`} className="rounded-full bg-[#f1f5f9] px-4 py-2 text-[#0f766e] hover:bg-[#e2e8f0]">
           View {focusName} Cutoffs &rarr;
         </Link>
         <Link
           href="/tools/odisha-college-fee-scholarship-roi-calculator/"
-          className="rounded-full bg-[#0052ff] px-4 py-2 text-white hover:bg-[#003ecc]"
+          className="rounded-lg bg-[#0f766e] px-4 py-2 text-white hover:bg-[#115e59]"
         >
           Compare Fee vs ROI Calculator &rarr;
         </Link>

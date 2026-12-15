@@ -1,4 +1,4 @@
-import Link from 'next/link';
+﻿import Link from 'next/link';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getCompactColleges } from '@/lib/data/colleges';
@@ -305,32 +305,32 @@ export default async function InteractiveToolPage({
 
       <section className="card-editorial p-6 sm:p-8">
         <div className="mb-3 flex flex-wrap gap-2 text-xs font-medium">
-          <span className="rounded-full bg-[#eef0f3] px-3 py-1 text-[#0052ff]">
+          <span className="rounded-full border border-[#99f6e4] bg-[#f0fdfa] px-2.5 py-1 text-[#0f766e]">
             {cfg.badge}
           </span>
-          <span className="num-mono rounded-full bg-[#eef0f3] px-3 py-1 text-[#5b616e]">
+          <span className="num-mono rounded-full bg-[#f1f5f9] px-3 py-1 text-[#475569]">
             Session {academicSession} · Updated {lastUpdatedDisplay}
           </span>
           <a
             href={cfg.officialPortalUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-full bg-[#eef0f3] px-3 py-1 text-[#05b169] transition hover:bg-[#dee1e6]"
+            className="rounded-full bg-[#f0fdf4] px-2.5 py-1 text-[#15803d] transition hover:bg-[#e2e8f0]"
           >
             Official: {cfg.officialPortalLabel} &rarr;
           </a>
         </div>
 
-        <h1 className="text-2xl font-normal tracking-[-0.02em] text-[#0a0b0d] sm:text-3xl">{h1}</h1>
-        <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-[#5b616e] sm:text-base">{description}</p>
+        <h1 className="text-2xl font-semibold tracking-[-0.6px] text-[#0f172a] sm:text-3xl">{h1}</h1>
+        <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-[#475569] sm:text-base">{description}</p>
 
         {tool.toolInputs.length > 0 && (
           <div className="mt-4 flex flex-wrap items-center gap-1.5 text-xs">
-            <span className="font-medium text-[#5b616e]">Interactive Inputs:</span>
+            <span className="font-medium text-[#475569]">Interactive Inputs:</span>
             {tool.toolInputs.map((inputLabel) => (
               <span
                 key={inputLabel}
-                className="rounded-full bg-[#eef0f3] px-3 py-1 font-medium text-[#0a0b0d]"
+                className="rounded-full bg-[#f1f5f9] px-3 py-1 font-medium text-[#0f172a]"
               >
                 {inputLabel}
               </span>
@@ -342,7 +342,7 @@ export default async function InteractiveToolPage({
       <OdishaToolsClient toolId={tool.id} colleges={compactColleges} />
 
       <section aria-label="Related Odisha Admission Pillars and Exam Hubs" className="space-y-3">
-        <h2 className="text-lg font-normal tracking-[-0.01em] text-[#0a0b0d]">
+        <h2 className="text-lg font-semibold tracking-[-0.2px] text-[#0f172a]">
           Related Odisha Counselling Pillars &amp; Exam Hubs
         </h2>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -352,15 +352,15 @@ export default async function InteractiveToolPage({
               href={item.href}
               className="card-editorial-hover p-4"
             >
-              <p className="text-sm font-semibold text-[#0a0b0d]">{item.title}</p>
-              <p className="mt-1 text-xs text-[#5b616e]">{item.subtitle}</p>
+              <p className="text-sm font-semibold text-[#0f172a]">{item.title}</p>
+              <p className="mt-1 text-xs text-[#475569]">{item.subtitle}</p>
             </Link>
           ))}
         </div>
       </section>
 
       <section aria-label="More Odisha Interactive Admission Tools" className="space-y-3">
-        <h2 className="text-lg font-normal tracking-[-0.01em] text-[#0a0b0d]">
+        <h2 className="text-lg font-semibold tracking-[-0.2px] text-[#0f172a]">
           More Interactive Odisha Admission &amp; Fee Tools
         </h2>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -373,9 +373,9 @@ export default async function InteractiveToolPage({
                 href={`/tools/${other.slug}/`}
                 className="card-editorial-hover p-5"
               >
-                <p className="text-sm font-semibold text-[#0a0b0d]">{otherTitle}</p>
-                <p className="mt-1.5 line-clamp-2 text-xs text-[#5b616e]">{otherDesc}</p>
-                <span className="mt-3 inline-block text-xs font-medium text-[#0052ff]">
+                <p className="text-sm font-semibold text-[#0f172a]">{otherTitle}</p>
+                <p className="mt-1.5 line-clamp-2 text-xs text-[#475569]">{otherDesc}</p>
+                <span className="mt-3 inline-block text-xs font-medium text-[#0f766e]">
                   Open Tool &rarr;
                 </span>
               </Link>
@@ -386,15 +386,15 @@ export default async function InteractiveToolPage({
 
       {faqs.length > 0 && (
         <section aria-label="Frequently Asked Questions" className="space-y-3">
-          <h2 className="text-lg font-normal tracking-[-0.01em] text-[#0a0b0d]">Frequently Asked Questions</h2>
+          <h2 className="text-lg font-semibold tracking-[-0.2px] text-[#0f172a]">Frequently Asked Questions</h2>
           <div className="space-y-3">
             {faqs.map((faq) => (
               <div
                 key={faq.question}
                 className="card-editorial p-5"
               >
-                <h3 className="text-sm font-semibold text-[#0a0b0d]">{faq.question}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-[#5b616e]">{faq.answer}</p>
+                <h3 className="text-sm font-semibold text-[#0f172a]">{faq.question}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-[#475569]">{faq.answer}</p>
               </div>
             ))}
           </div>

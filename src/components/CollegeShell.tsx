@@ -63,26 +63,26 @@ export function CollegeShell({ college, activeTab, h1, subtitle, children }: Pro
       <section className="card-editorial p-6 sm:p-8">
         <div className="mb-4 flex flex-wrap gap-2 text-xs font-semibold">
           <span
-            className={`rounded-full bg-[#eef0f3] px-3 py-1 ${
-              isGovt ? 'text-[#05b169]' : 'text-[#0a0b0d]'
+            className={`rounded px-2.5 py-1 ${
+              isGovt ? 'bg-[#f0fdf4] text-[#15803d]' : 'bg-[#f1f5f9] text-[#1e293b]'
             }`}
           >
             {college.ownership}
           </span>
-          <span className="rounded-full bg-[#f7f7f7] px-3 py-1 text-[#5b616e]">
+          <span className="rounded bg-[#f1f5f9] px-2.5 py-1 text-[#475569]">
             {college.institutionType}
           </span>
           {naac && (
-            <span className="rounded-full bg-[#f7f7f7] px-3 py-1 text-[#05b169]">
+            <span className="rounded bg-[#f0fdf4] px-2.5 py-1 text-[#15803d]">
               NAAC {naac.gradeOrStatus}
             </span>
           )}
           {nirf && (
-            <span className="num-mono rounded-full bg-[#eef0f3] px-3 py-1 text-[#0052ff]">
+            <span className="num-mono rounded bg-[#f0fdfa] px-2.5 py-1 text-[#0f766e]">
               NIRF {nirf.year} {nirf.category} {nirf.rank ? `#${nirf.rank}` : `(${nirf.rankBand})`}
             </span>
           )}
-          <span className="rounded-full bg-[#f7f7f7] px-3 py-1 text-[#7c828a]">
+          <span className="num-mono rounded bg-[#f8fafc] px-2.5 py-1 text-[#64748b]">
             Session {academicSession} · Updated {lastUpdatedDisplay}
           </span>
         </div>
@@ -90,15 +90,15 @@ export function CollegeShell({ college, activeTab, h1, subtitle, children }: Pro
         <div className="flex items-start gap-4">
           <span
             aria-hidden="true"
-            className="num-mono hidden h-12 w-12 shrink-0 place-items-center rounded-full bg-[#0a0b0d] text-xs font-semibold text-white sm:inline-grid"
+            className="num-mono hidden h-12 w-12 shrink-0 place-items-center rounded-lg border border-[#e2e8f0] bg-[#f8fafc] text-xs font-semibold text-[#0f766e] sm:inline-grid"
           >
             {monogram}
           </span>
           <div>
-            <h1 className="text-2xl font-normal tracking-[-0.02em] text-[#0a0b0d] sm:text-4xl">
+            <h1 className="text-2xl font-semibold tracking-[-0.6px] text-[#0f172a] sm:text-[32px] sm:leading-[1.2]">
               {h1}
             </h1>
-            <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-[#5b616e] sm:text-base">{subtitle}</p>
+            <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-[#475569] sm:text-[15px]">{subtitle}</p>
           </div>
         </div>
 
@@ -110,7 +110,7 @@ export function CollegeShell({ college, activeTab, h1, subtitle, children }: Pro
               href={college.officialWebsite}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-full bg-[#0052ff] px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-[#003ecc]"
+              className="rounded-lg bg-[#0f766e] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#115e59]"
             >
               Visit Official Website ({new URL(college.officialWebsite).hostname}) &rarr;
             </a>
@@ -118,15 +118,15 @@ export function CollegeShell({ college, activeTab, h1, subtitle, children }: Pro
         </div>
 
         {tabs.length > 1 && (
-          <nav aria-label="College sections" className="mt-6 flex flex-wrap gap-2 border-t border-[#eef0f3] pt-4">
+          <nav aria-label="College sections" className="mt-6 flex flex-wrap gap-2 border-t border-[#f1f5f9] pt-4">
             {tabs.map((t) => (
               <Link
                 key={t.key}
                 href={t.href}
-                className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${
+                className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
                   activeTab === t.key
-                    ? 'bg-[#0a0b0d] text-white'
-                    : 'bg-[#eef0f3] text-[#0a0b0d] hover:bg-[#dee1e6]'
+                    ? 'border border-[#99f6e4] bg-[#f0fdfa] text-[#0f766e]'
+                    : 'bg-[#f1f5f9] text-[#1e293b] hover:bg-[#e2e8f0]'
                 }`}
               >
                 {t.label}

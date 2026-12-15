@@ -27,10 +27,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 
   return (
     <html lang="en-IN">
-      <body className="flex min-h-screen flex-col bg-white text-[#0a0b0d]">
+      <body className="flex min-h-screen flex-col bg-[#f8fafc] text-[#0f172a]">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-full focus:bg-[#0052ff] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-[#0f766e] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
         >
           Skip to content
         </a>
@@ -38,51 +38,51 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <SiteHeader colleges={compactColleges} siteName={SITE_NAME} />
 
         <DirectoryProvider colleges={compactColleges}>
-          <main id="main-content" className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 pb-24">
+          <main id="main-content" className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 pb-24 sm:px-6 lg:px-8">
             {children}
           </main>
           <CompareBar />
         </DirectoryProvider>
 
-        <footer className="border-t border-[#dee1e6] bg-white py-10 text-sm text-[#5b616e]">
-          <div className="mx-auto max-w-6xl space-y-6 px-4">
+        <footer className="border-t border-[#e2e8f0] bg-[#f8fafc] py-12 text-sm text-[#475569]">
+          <div className="mx-auto max-w-7xl space-y-6 px-4 sm:px-6 lg:px-8">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
-                <strong className="font-semibold text-[#0a0b0d]">{SITE_NAME}</strong>
-                <p className="mt-1 max-w-xl text-xs leading-relaxed text-[#5b616e]">
+                <strong className="font-semibold text-[#0f172a]">{SITE_NAME}</strong>
+                <p className="mt-1 max-w-xl text-xs leading-relaxed text-[#64748b]">
                   Source-transparent directory for <span className="num-mono">{academicSession}</span> admissions across JoSAA, OJEE, NEET-UG, CAT, and SAMS Odisha.
                   Last Updated: <span className="num-mono">{lastUpdatedDisplay}</span>.
                 </p>
               </div>
-              <div className="flex flex-wrap gap-4 text-xs font-medium text-[#5b616e]">
-                <Link href="/about/" className="hover:text-[#0052ff]">About</Link>
-                <Link href="/editorial-policy-and-data-sources/" className="hover:text-[#0052ff]">Editorial Policy</Link>
-                <Link href="/contact/" className="hover:text-[#0052ff]">Contact</Link>
-                <Link href="/privacy-policy/" className="hover:text-[#0052ff]">Privacy</Link>
-                <Link href="/disclaimer/" className="hover:text-[#0052ff]">Disclaimer</Link>
-                <Link href="/sitemap.xml" className="hover:text-[#0052ff]">Sitemap</Link>
+              <div className="flex flex-wrap gap-4 text-xs font-medium text-[#475569]">
+                <Link href="/about/" className="hover:text-[#0f766e]">About</Link>
+                <Link href="/editorial-policy-and-data-sources/" className="hover:text-[#0f766e]">Editorial Policy</Link>
+                <Link href="/contact/" className="hover:text-[#0f766e]">Contact</Link>
+                <Link href="/privacy-policy/" className="hover:text-[#0f766e]">Privacy</Link>
+                <Link href="/disclaimer/" className="hover:text-[#0f766e]">Disclaimer</Link>
+                <Link href="/sitemap.xml" className="hover:text-[#0f766e]">Sitemap</Link>
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-3 border-t border-[#dee1e6] pt-5 text-xs text-[#5b616e] sm:grid-cols-3 md:grid-cols-6">
-              <Link href="/colleges-bhubaneswar/" className="hover:text-[#0052ff]">Bhubaneswar Colleges</Link>
-              <Link href="/colleges-cuttack/" className="hover:text-[#0052ff]">Cuttack Colleges</Link>
-              <Link href="/colleges-rourkela/" className="hover:text-[#0052ff]">Rourkela Colleges</Link>
-              <Link href="/colleges-sambalpur/" className="hover:text-[#0052ff]">Sambalpur Colleges</Link>
-              <Link href="/colleges-berhampur/" className="hover:text-[#0052ff]">Berhampur Colleges</Link>
-              <Link href="/autonomous-colleges-odisha/" className="hover:text-[#0052ff]">Autonomous Colleges</Link>
-              <Link href="/btech-colleges-odisha/" className="hover:text-[#0052ff]">BTech Colleges</Link>
-              <Link href="/bca-colleges-odisha/" className="hover:text-[#0052ff]">BCA Colleges</Link>
-              <Link href="/bsc-colleges-odisha/" className="hover:text-[#0052ff]">BSc Colleges</Link>
-              <Link href="/private-colleges-odisha/" className="hover:text-[#0052ff]">Private Colleges</Link>
-              <Link href="/cbse-board/" className="hover:text-[#0052ff]">CBSE Board Hub</Link>
-              <Link href="/chse-board/" className="hover:text-[#0052ff]">CHSE Board Hub</Link>
-              <Link href="/ossp-odisha-scholarship-portal/" className="hover:text-[#0052ff]">OSSP Scholarship Portal</Link>
-              <Link href="/national-scholarship-portal/" className="hover:text-[#0052ff]">National Scholarship Portal (NSP)</Link>
-              <Link href="/chse-odisha-plus-2/" className="hover:text-[#0052ff]">CHSE Odisha +2</Link>
-              <Link href="/bse-odisha-10th/" className="hover:text-[#0052ff]">BSE Odisha 10th</Link>
-              <Link href="/cbse-class-10/" className="hover:text-[#0052ff]">CBSE Class 10</Link>
-              <Link href="/cbse-class-12/" className="hover:text-[#0052ff]">CBSE Class 12</Link>
+            <div className="grid grid-cols-2 gap-3 border-t border-[#e2e8f0] pt-5 text-xs text-[#475569] sm:grid-cols-3 md:grid-cols-6">
+              <Link href="/colleges-bhubaneswar/" className="hover:text-[#0f766e]">Bhubaneswar Colleges</Link>
+              <Link href="/colleges-cuttack/" className="hover:text-[#0f766e]">Cuttack Colleges</Link>
+              <Link href="/colleges-rourkela/" className="hover:text-[#0f766e]">Rourkela Colleges</Link>
+              <Link href="/colleges-sambalpur/" className="hover:text-[#0f766e]">Sambalpur Colleges</Link>
+              <Link href="/colleges-berhampur/" className="hover:text-[#0f766e]">Berhampur Colleges</Link>
+              <Link href="/autonomous-colleges-odisha/" className="hover:text-[#0f766e]">Autonomous Colleges</Link>
+              <Link href="/btech-colleges-odisha/" className="hover:text-[#0f766e]">BTech Colleges</Link>
+              <Link href="/bca-colleges-odisha/" className="hover:text-[#0f766e]">BCA Colleges</Link>
+              <Link href="/bsc-colleges-odisha/" className="hover:text-[#0f766e]">BSc Colleges</Link>
+              <Link href="/private-colleges-odisha/" className="hover:text-[#0f766e]">Private Colleges</Link>
+              <Link href="/cbse-board/" className="hover:text-[#0f766e]">CBSE Board Hub</Link>
+              <Link href="/chse-board/" className="hover:text-[#0f766e]">CHSE Board Hub</Link>
+              <Link href="/ossp-odisha-scholarship-portal/" className="hover:text-[#0f766e]">OSSP Scholarship Portal</Link>
+              <Link href="/national-scholarship-portal/" className="hover:text-[#0f766e]">National Scholarship Portal (NSP)</Link>
+              <Link href="/chse-odisha-plus-2/" className="hover:text-[#0f766e]">CHSE Odisha +2</Link>
+              <Link href="/bse-odisha-10th/" className="hover:text-[#0f766e]">BSE Odisha 10th</Link>
+              <Link href="/cbse-class-10/" className="hover:text-[#0f766e]">CBSE Class 10</Link>
+              <Link href="/cbse-class-12/" className="hover:text-[#0f766e]">CBSE Class 12</Link>
             </div>
           </div>
         </footer>
