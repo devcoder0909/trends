@@ -49,7 +49,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.9,
     },
     {
-      url: buildCanonical('/chse-odisha-board/'),
+      url: buildCanonical('/chse-board/'),
       lastModified: latestCollegeDate,
       changeFrequency: 'weekly',
       priority: 0.9,

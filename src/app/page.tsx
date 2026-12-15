@@ -267,7 +267,7 @@ export default async function HomePage() {
           <h2 className="text-xl font-bold text-slate-900">
             BSE Odisha 10th, CHSE +2 &amp; SAMS Admission Guides ({academicSession})
           </h2>
-          <Link href="/chse-odisha-board/" className="text-sm font-semibold text-emerald-700 hover:underline">
+          <Link href="/chse-board/" className="text-sm font-semibold text-emerald-700 hover:underline">
             Explore Full CHSE &amp; BSE Odisha Hub &rarr;
           </Link>
         </div>

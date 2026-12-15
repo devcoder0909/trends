@@ -3,6 +3,7 @@ import Link from 'next/link';
 import './globals.css';
 import { DirectoryProvider } from '@/components/DirectoryProvider';
 import { CompareBar } from '@/components/CompareBar';
+import { SiteHeader } from '@/components/SiteHeader';
 import { getCompactColleges } from '@/lib/data/colleges';
 import { getSeoYear } from '@/lib/seo/year';
 import { SITE_NAME, SITE_URL } from '@/lib/seo/meta';
@@ -34,52 +35,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           Skip to content
         </a>
 
-        <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
-          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-            <Link href="/" className="inline-flex items-center gap-2 font-bold text-slate-900">
-              <span className="inline-grid h-8 w-8 place-items-center rounded-lg bg-blue-700 text-xs font-extrabold text-white">
-                OC
-              </span>
-              <span>{SITE_NAME}</span>
-            </Link>
-
-            <nav aria-label="Primary navigation" className="flex flex-wrap items-center gap-4 text-sm font-medium text-slate-600">
-              <Link href="/colleges-odisha/" className="hover:text-blue-700">
-                All Colleges
-              </Link>
-              <Link href="/engineering-colleges-odisha/" className="hover:text-blue-700">
-                Engineering
-              </Link>
-              <Link href="/medical-colleges-odisha/" className="hover:text-blue-700">
-                Medical
-              </Link>
-              <Link href="/mba-colleges-odisha/" className="hover:text-blue-700">
-                MBA
-              </Link>
-              <Link href="/mca-colleges-odisha/" className="hover:text-blue-700">
-                MCA
-              </Link>
-              <Link href="/universities-odisha/" className="hover:text-blue-700">
-                Universities
-              </Link>
-              <Link href="/government-colleges-odisha/" className="hover:text-blue-700">
-                Govt Colleges
-              </Link>
-              <Link href="/cbse-board/" className="font-semibold text-indigo-700 hover:text-indigo-900">
-                CBSE 10th/12th
-              </Link>
-              <Link href="/chse-odisha-board/" className="font-semibold text-teal-700 hover:text-teal-900">
-                CHSE +2 / 10th
-              </Link>
-              <Link href="/ossp-odisha-scholarship-portal/" className="font-semibold text-emerald-700 hover:text-emerald-900">
-                OSSP Scholarships
-              </Link>
-              <Link href="/national-scholarship-portal/" className="font-semibold text-blue-700 hover:text-blue-900">
-                NSP Portal
-              </Link>
-            </nav>
-          </div>
-        </header>
+        <SiteHeader colleges={compactColleges} siteName={SITE_NAME} />
 
         <DirectoryProvider colleges={compactColleges}>
           <main id="main-content" className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 pb-24">
@@ -119,8 +75,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               <Link href="/bca-colleges-odisha/" className="hover:text-blue-700">BCA Colleges</Link>
               <Link href="/bsc-colleges-odisha/" className="hover:text-blue-700">BSc Colleges</Link>
               <Link href="/private-colleges-odisha/" className="hover:text-blue-700">Private Colleges</Link>
-              <Link href="/cbse-board/" className="hover:text-blue-700">CBSE 10th &amp; 12th Hub</Link>
-              <Link href="/chse-odisha-board/" className="hover:text-blue-700">CHSE +2 &amp; BSE 10th</Link>
+              <Link href="/cbse-board/" className="hover:text-blue-700">CBSE Board Hub</Link>
+              <Link href="/chse-board/" className="hover:text-blue-700">CHSE Board Hub</Link>
               <Link href="/ossp-odisha-scholarship-portal/" className="hover:text-blue-700">OSSP Scholarship Portal</Link>
               <Link href="/national-scholarship-portal/" className="hover:text-blue-700">National Scholarship Portal (NSP)</Link>
               <Link href="/chse-odisha-plus-2/" className="hover:text-blue-700">CHSE Odisha +2</Link>

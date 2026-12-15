@@ -425,7 +425,7 @@ export function getBoardPillarRichContent(
           ],
         },
         crossBoardLinks: [
-          { href: '/chse-odisha-board/', title: 'CHSE +2 & BSE 10th Board Hub', subtitle: 'Complete Odisha State Board portal' },
+          { href: '/chse-board/', title: 'CHSE +2 & BSE 10th Board Hub', subtitle: 'Complete Odisha State Board portal' },
           { href: '/bse-odisha-10th-syllabus-question-papers/', title: 'BSE 10th Syllabus & Model Papers', subtitle: 'Subject-wise HSC exam blueprint' },
           { href: '/sams-odisha-plus-2-admission/', title: 'SAMS Odisha +2 Admission Guide', subtitle: 'CAF form, Slide/Freeze/Float & merit' },
         ],
@@ -487,7 +487,7 @@ export function getBoardPillarRichContent(
           ],
         },
         crossBoardLinks: [
-          { href: '/chse-odisha-board/', title: 'CHSE +2 & BSE 10th Hub', subtitle: 'All Odisha State Board guides' },
+          { href: '/chse-board/', title: 'CHSE +2 & BSE 10th Hub', subtitle: 'All Odisha State Board guides' },
           { href: '/bse-odisha-10th/', title: 'BSE Odisha 10th Main Guide', subtitle: 'A1–F grading, passing marks & result' },
           { href: '/sams-odisha-plus-2-admission/', title: 'SAMS Odisha +2 Admission', subtitle: 'CAF form & Slide/Freeze/Float' },
         ],
@@ -543,7 +543,7 @@ export function getBoardPillarRichContent(
           ],
         },
         crossBoardLinks: [
-          { href: '/chse-odisha-board/', title: 'CHSE +2 & BSE 10th Hub', subtitle: 'Dedicated Odisha State Board portal' },
+          { href: '/chse-board/', title: 'CHSE +2 & BSE 10th Hub', subtitle: 'Dedicated Odisha State Board portal' },
           { href: '/chse-odisha-plus-2-syllabus-question-papers/', title: 'CHSE +2 Syllabus & PYQs', subtitle: 'Science, Commerce & Arts unit guide' },
           { href: '/ossp-odisha-scholarship-portal/', title: 'OSSP Odisha Scholarships', subtitle: 'e-Medhabruti & Godabarisha Laptop DBT' },
         ],
@@ -609,7 +609,7 @@ export function getBoardPillarRichContent(
           ],
         },
         crossBoardLinks: [
-          { href: '/chse-odisha-board/', title: 'CHSE +2 & BSE 10th Hub', subtitle: 'Dedicated Odisha State Board portal' },
+          { href: '/chse-board/', title: 'CHSE +2 & BSE 10th Hub', subtitle: 'Dedicated Odisha State Board portal' },
           { href: '/chse-odisha-plus-2/', title: 'CHSE +2 Main Pillar Guide', subtitle: '4th Optional, passing marks & Instant exam' },
           { href: '/sams-odisha-plus-3-admission/', title: 'SAMS +3 Degree Merit Guide', subtitle: 'Convert +2 marks into Honours seats' },
         ],
@@ -663,7 +663,7 @@ export function getBoardPillarRichContent(
           ],
         },
         crossBoardLinks: [
-          { href: '/chse-odisha-board/', title: 'CHSE +2 & BSE 10th Hub', subtitle: 'Dedicated Odisha State Board portal' },
+          { href: '/chse-board/', title: 'CHSE +2 & BSE 10th Hub', subtitle: 'Dedicated Odisha State Board portal' },
           { href: '/bse-odisha-10th/', title: 'BSE Odisha 10th (HSC) Guide', subtitle: 'Check 600-mark divisions & grades' },
           { href: '/bse-chse-odisha-percentage-calculator/', title: 'Odisha 600-Mark % Calculator', subtitle: 'Check percentage before filling CAF' },
         ],
@@ -861,7 +861,7 @@ function buildFallbackBoardContent(
           { href: '/ossp-odisha-scholarship-portal/', title: 'OSSP Scholarships Portal', subtitle: 'e-Medhabruti & state schemes' },
         ]
       : [
-          { href: '/chse-odisha-board/', title: 'CHSE +2 & BSE 10th Hub', subtitle: 'Dedicated Odisha State Board portal' },
+          { href: '/chse-board/', title: 'CHSE +2 & BSE 10th Hub', subtitle: 'Dedicated Odisha State Board portal' },
           { href: '/bse-chse-odisha-percentage-calculator/', title: 'Odisha 600-Mark % Calculator', subtitle: 'Check division & SAMS +2/+3 eligibility' },
           { href: '/ossp-odisha-scholarship-portal/', title: 'OSSP Scholarships Portal', subtitle: 'e-Medhabruti & Godabarisha Laptop DBT' },
         ],

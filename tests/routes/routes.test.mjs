@@ -48,7 +48,7 @@ const REQUIRED_ROUTES = [
   '/colleges/madhusudan-law-university/',
   '/boards/',
   '/cbse-board/',
-  '/chse-odisha-board/',
+  '/chse-board/',
   '/national-scholarship-portal/',
   '/bse-odisha-10th-syllabus-question-papers/',
   '/about/',
@@ -178,4 +178,18 @@ test('National Scholarship Portal (NSP) pillar covers OTR, FaceAuth, PFMS, CSSS 
   assert.equal(html.includes('PM-USP Central Sector Scheme'), true);
   assert.equal(html.includes('AICTE Pragati'), true);
   assert.equal(html.includes('PFMS'), true);
+});
+
+test('Shiksha/Collegedunia style header nav exposes CBSE & CHSE without Govt Colleges, Universities, All Colleges, or 10th/12th', async () => {
+  const html = await fs.readFile(path.resolve('out/index.html'), 'utf8');
+  const navMatch = html.match(/<nav\s+aria-label="Primary navigation"[^>]*>([\s\S]*?)<\/nav>/i)?.[1] || '';
+  assert.equal(navMatch.includes('CBSE'), true);
+  assert.equal(navMatch.includes('CHSE'), true);
+  assert.equal(navMatch.includes('/chse-board/'), true);
+  assert.equal(navMatch.includes('/cbse-board/'), true);
+  assert.equal(navMatch.includes('All Colleges'), false);
+  assert.equal(navMatch.includes('Govt Colleges'), false);
+  assert.equal(navMatch.includes('Universities'), false);
+  assert.equal(navMatch.includes('10th'), false);
+  assert.equal(navMatch.includes('12th'), false);
 });
