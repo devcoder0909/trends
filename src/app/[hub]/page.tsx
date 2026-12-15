@@ -25,6 +25,8 @@ import { DirectoryClient } from '@/components/DirectoryClient';
 import { RankingDirectoryClient } from '@/components/RankingDirectoryClient';
 import { CbsePageView } from '@/components/CbsePageView';
 import { ChseBseView } from '@/components/ChseBseView';
+import { ScholarshipPortalView } from '@/components/ScholarshipPortalView';
+import { getOdishaScholarshipDataset } from '@/lib/seo/scholarships';
 
 const RANKING_HUB_CONFIG: Record<string, { initialCourseKey: string; lockCity?: string; geographyLabel: string }> = {
   'colleges-bhubaneswar': { initialCourseKey: 'all', lockCity: 'Bhubaneswar', geographyLabel: 'Bhubaneswar' },
@@ -232,6 +234,18 @@ export default async function HubDirectoryPage({
     .filter((p) => p.slug !== page.slug);
 
   const factEntries = page.keyGroundedFacts ? Object.entries(page.keyGroundedFacts) : [];
+  if (page.slug === 'odisha-college-scholarships') {
+    const scholarshipDataset = await getOdishaScholarshipDataset();
+    return (
+      <ScholarshipPortalView
+        page={page}
+        dataset={scholarshipDataset}
+        colleges={orderedCompact}
+        relatedPages={relatedPages}
+      />
+    );
+  }
+
   const rankingConfig = RANKING_HUB_CONFIG[page.slug];
   const rankingPayload = rankingConfig ? await getRankingDirectoryPayload() : null;
 

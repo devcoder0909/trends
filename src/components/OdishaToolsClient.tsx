@@ -786,11 +786,11 @@ function FeeScholarshipRoiTool({ colleges }: { colleges: CompactCollege[] }) {
       if (course === '+3 Degree / BSc / BA / BCom') {
         annualScholarship = 10000;
         scholarshipNote =
-          'e-Medhabruti UG provides Rs 10,000/year (eligibility: >=60% in +2 and family income <= Rs 6 lakh/year).';
+          'e-Medhabruti UG provides Rs 10,000/year (eligibility: >=60% in +2 and family income <= Rs 8 lakh/year).';
       } else {
         annualScholarship = 20000;
         scholarshipNote =
-          'e-Medhabruti Technical/Professional provides Rs 20,000/year for BTech, MBA, and MBBS (family income <= Rs 6 lakh/year).';
+          'e-Medhabruti Technical/Professional provides Rs 20,000/year for BTech, MBA, and MBBS (family income <= Rs 8 lakh/year).';
       }
     } else if (scholarshipTier === 'Post-Matric / Nirman Shramik') {
       annualScholarship = 15000;

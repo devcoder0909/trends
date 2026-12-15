@@ -176,7 +176,7 @@ const TOOL_CONFIG: Record<string, ToolMetaConfig> = {
     faqs: (year, session) => [
       {
         question: `How much financial support does e-Medhabruti provide in Odisha (${session})?`,
-        answer: `Under Odisha State Scholarship Portal (scholarship.odisha.gov.in), e-Medhabruti provides Rs 10,000/year for UG (+3), Rs 15,000/year for PG, and Rs 20,000/year for Technical & Professional courses (BTech, MBBS, MBA, MCA) for eligible students with family income up to Rs 6 lakh/year.`,
+        answer: `Under Odisha State Scholarship Portal (scholarship.odisha.gov.in), e-Medhabruti provides Rs 10,000/year for UG (+3), Rs 15,000/year for PG, and Rs 20,000/year for Technical & Professional courses (BTech, MBBS, MBA, MCA) for eligible students with family income up to Rs 8 lakh/year.`,
       },
       {
         question: `What does the 5% TFW seat cover in Odisha ${year} admissions?`,
