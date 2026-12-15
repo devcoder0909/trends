@@ -34,13 +34,17 @@ export function ScholarshipPortalView({
 
   const breadcrumbs = [
     { name: 'Home', url: buildCanonical('/') },
-    { name: 'Odisha State Scholarship Portal', url: canonical },
+    { name: 'OSSP Odisha Scholarship Portal', url: canonical },
   ];
 
   const faqs: FaqItem[] = [
     {
-      question: `What is the official website of the Odisha State Scholarship Portal (${academicSession})?`,
-      answer: `The official Government of Odisha portal for e-Medhabruti, Post-Matric (SC/ST/OBC/SEBC), Gopabandhu Sikhya Sahayata, Nirman Shramik, Green Passage, Krishi Vidya Nidhi, and Godabarisha Vidyarthi Protsahana is https://scholarship.odisha.gov.in.`,
+      question: `What is OSSP (Odisha State Scholarship Portal) and what is the official OSSP portal URL (${academicSession})?`,
+      answer: `OSSP stands for the Odisha State Scholarship Portal (https://scholarship.odisha.gov.in), the single-window Government of Odisha platform where students apply for e-Medhabruti, Post-Matric (SC/ST/OBC/SEBC), Gopabandhu Sikhya Sahayata, Nirman Shramik, Green Passage, Krishi Vidya Nidhi, and Godabarisha Vidyarthi Protsahana scholarships.`,
+    },
+    {
+      question: 'How do I complete OSSP registration, OSSP login, and OSSP scholarship status check?',
+      answer: 'Visit scholarship.odisha.gov.in, click Registration to create an Aadhaar-authenticated OSSP User ID, sign in via Student Login to submit your scheme form, and use Check Status / Track Application with your Aadhaar or Application Number + OTP to track Institute Verification and DBT payment.',
     },
     {
       question: 'What is the family income limit and scholarship amount for e-Medhabruti in Odisha?',
@@ -181,6 +185,56 @@ export function ScholarshipPortalView({
         <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
           <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">DBT Requirement</div>
           <div className="mt-1 text-sm font-bold text-slate-900">Aadhaar + NPCI Bank Seeding</div>
+        </div>
+      </section>
+
+      <section aria-label="What is OSSP Odisha Scholarship Portal" className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+        <h2 className="text-xl font-bold text-slate-900">
+          What is OSSP Odisha (Odisha State Scholarship Portal)? OSSP Portal Guide ({academicSession})
+        </h2>
+        <div className="mt-2.5 space-y-2.5 text-sm leading-relaxed text-slate-700">
+          <p>
+            <strong>OSSP</strong> (Odisha State Scholarship Portal) is the centralized Government of Odisha online portal hosted at{' '}
+            <strong>scholarship.odisha.gov.in</strong>. Whether students search for <strong>OSSP portal</strong>,{' '}
+            <strong>OSSP Odisha</strong>, <strong>OSSP scholarship portal</strong>, or <strong>OSSP scholarship login &amp; status</strong>, all fresh applications, renewals, institute verifications, and Direct Benefit Transfer (DBT) disbursements across 5+ Odisha departments run through this single portal.
+          </p>
+          <p>
+            Through one Aadhaar-verified OSSP Student ID, eligible Odisha students in Class 11–12 (+2), +3 UG (BA, B.Sc, B.Com, BBA, BCA), Postgraduate (MA, M.Sc, M.Com), and Technical/Professional courses (B.Tech, MBBS, MBA, MCA, B.Pharm, Nursing, Diploma, ITI) can apply for the right state scholarship without visiting multiple department websites.
+          </p>
+        </div>
+
+        <div className="mt-4 overflow-x-auto rounded-xl border border-slate-200">
+          <table className="w-full border-collapse text-left text-xs sm:text-sm">
+            <thead className="bg-slate-50 font-semibold uppercase text-slate-600">
+              <tr className="border-b border-slate-200">
+                <th className="p-3">OSSP Portal Feature</th>
+                <th className="p-3">Purpose on scholarship.odisha.gov.in</th>
+                <th className="p-3">Required Input / Credential</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-200">
+              <tr className="hover:bg-slate-50">
+                <td className="p-3 font-semibold text-slate-900">OSSP New Registration</td>
+                <td className="p-3 text-slate-700">One-time Aadhaar e-KYC onboarding for fresh OSSP applicants</td>
+                <td className="p-3 text-slate-700">12-digit Aadhaar Number + Aadhaar-linked Mobile OTP</td>
+              </tr>
+              <tr className="hover:bg-slate-50">
+                <td className="p-3 font-semibold text-slate-900">OSSP Student Login</td>
+                <td className="p-3 text-slate-700">Apply fresh / renew scheme, edit draft &amp; upload documents</td>
+                <td className="p-3 text-slate-700">OSSP User ID / Aadhaar + Password</td>
+              </tr>
+              <tr className="hover:bg-slate-50">
+                <td className="p-3 font-semibold text-slate-900">OSSP Status Check (Track Application)</td>
+                <td className="p-3 text-slate-700">Track Institute Verification, Dept Scrutiny &amp; DBT Sanction</td>
+                <td className="p-3 text-slate-700">Application ID or Aadhaar Number + OTP</td>
+              </tr>
+              <tr className="hover:bg-slate-50">
+                <td className="p-3 font-semibold text-slate-900">OSSP Institute / Nodal Verification</td>
+                <td className="p-3 text-slate-700">Mandatory college verification before district/state disbursement</td>
+                <td className="p-3 text-slate-700">Verified Admission Roll / SAMS Barcode + Physical Check</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </section>
 

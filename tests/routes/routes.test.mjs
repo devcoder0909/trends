@@ -47,6 +47,8 @@ const REQUIRED_ROUTES = [
   '/colleges/nluo-cuttack/',
   '/colleges/madhusudan-law-university/',
   '/boards/',
+  '/cbse-board/',
+  '/chse-odisha-board/',
   '/bse-odisha-10th-syllabus-question-papers/',
   '/about/',
   '/contact/',
@@ -156,6 +158,8 @@ test('Bhubaneswar ranking directory enforces city accuracy, Govt ownership, and 
 
 test('Odisha State Scholarship Portal pillar covers OSSP schemes and NPCI DBT verification', async () => {
   const html = await fs.readFile(path.resolve('out/odisha-college-scholarships/index.html'), 'utf8');
+  assert.equal(html.includes('OSSP'), true);
+  assert.equal(html.includes('OSSP Student Login'), true);
   assert.equal(html.includes('scholarship.odisha.gov.in'), true);
   assert.equal(html.includes('e-Medhabruti'), true);
   assert.equal(html.includes('Nirman Shramik Kalyan Yojana'), true);

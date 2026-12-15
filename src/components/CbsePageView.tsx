@@ -38,7 +38,7 @@ export function CbsePageView({ page, allCbsePages, unifiedDirectoryPages }: Cbse
 
   const breadcrumbs = [
     { name: 'Home', url: buildCanonical('/') },
-    { name: 'CBSE & Odisha Boards', url: buildCanonical('/boards/') },
+    { name: 'CBSE Board (10th & 12th)', url: buildCanonical('/cbse-board/') },
     ...(parentCrumb ? [parentCrumb] : []),
     { name: page.label, url: canonical },
   ];

@@ -43,6 +43,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.9,
     },
     {
+      url: buildCanonical('/cbse-board/'),
+      lastModified: latestCollegeDate,
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    },
+    {
+      url: buildCanonical('/chse-odisha-board/'),
+      lastModified: latestCollegeDate,
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    },
+    {
       url: buildCanonical('/about/'),
       lastModified: '2026-12-14',
       changeFrequency: 'monthly',

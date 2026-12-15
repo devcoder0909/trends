@@ -111,8 +111,8 @@ export function BoardSeoSections({ rich, topicKeywords, childrenAfterOverview }:
       <RichDataTable id="grading-passing" table={rich.secondaryTable} />
 
       {rich.crossBoardLinks.length > 0 && (
-        <section aria-label="Cross-board comparison and guides" className="space-y-3">
-          <h2 className="text-lg font-bold text-slate-900">Compare CBSE, CHSE +2 &amp; BSE Odisha Boards</h2>
+        <section aria-label={rich.crossHeading} className="space-y-3">
+          <h2 className="text-lg font-bold text-slate-900">{rich.crossHeading}</h2>
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
             {rich.crossBoardLinks.map((link) => (
               <Link

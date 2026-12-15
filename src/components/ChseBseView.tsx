@@ -86,7 +86,7 @@ export function ChseBseView({ page, allBoardPillars, unifiedDirectoryPages }: Ch
 
   const breadcrumbs = [
     { name: 'Home', url: buildCanonical('/') },
-    { name: 'CBSE & Odisha Boards', url: buildCanonical('/boards/') },
+    { name: 'CHSE +2 & BSE Odisha 10th', url: buildCanonical('/chse-odisha-board/') },
     ...(parentCrumb ? [parentCrumb] : []),
     { name: page.label, url: canonical },
   ];

@@ -113,6 +113,8 @@ test('sitemap.xml excludes draft/404 pages and covers all 68 researched keyword 
   }
 
   assert.ok(locs.has('/boards/'), '/boards/ master board hub missing from sitemap.xml');
+  assert.ok(locs.has('/cbse-board/'), '/cbse-board/ CBSE hub missing from sitemap.xml');
+  assert.ok(locs.has('/chse-odisha-board/'), '/chse-odisha-board/ CHSE/BSE Odisha hub missing from sitemap.xml');
 
   const expansion = JSON.parse(await fs.readFile(path.resolve('data/seo/expansion.json'), 'utf8'));
   for (const b of expansion.chseBseBoardPillars) {

@@ -65,11 +65,14 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               <Link href="/government-colleges-odisha/" className="hover:text-blue-700">
                 Govt Colleges
               </Link>
-              <Link href="/boards/" className="font-semibold text-indigo-700 hover:text-indigo-900">
-                10th &amp; 12th Boards
+              <Link href="/cbse-board/" className="font-semibold text-indigo-700 hover:text-indigo-900">
+                CBSE 10th/12th
+              </Link>
+              <Link href="/chse-odisha-board/" className="font-semibold text-teal-700 hover:text-teal-900">
+                CHSE +2 / 10th
               </Link>
               <Link href="/odisha-college-scholarships/" className="font-semibold text-emerald-700 hover:text-emerald-900">
-                Scholarships
+                OSSP Scholarships
               </Link>
             </nav>
           </div>
@@ -113,8 +116,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               <Link href="/bca-colleges-odisha/" className="hover:text-blue-700">BCA Colleges</Link>
               <Link href="/bsc-colleges-odisha/" className="hover:text-blue-700">BSc Colleges</Link>
               <Link href="/private-colleges-odisha/" className="hover:text-blue-700">Private Colleges</Link>
-              <Link href="/boards/" className="hover:text-blue-700">CBSE &amp; CHSE Boards</Link>
-              <Link href="/odisha-college-scholarships/" className="hover:text-blue-700">Odisha Scholarship Portal</Link>
+              <Link href="/cbse-board/" className="hover:text-blue-700">CBSE 10th &amp; 12th Hub</Link>
+              <Link href="/chse-odisha-board/" className="hover:text-blue-700">CHSE +2 &amp; BSE 10th</Link>
+              <Link href="/odisha-college-scholarships/" className="hover:text-blue-700">OSSP Scholarship Portal</Link>
               <Link href="/chse-odisha-plus-2/" className="hover:text-blue-700">CHSE Odisha +2</Link>
               <Link href="/bse-odisha-10th/" className="hover:text-blue-700">BSE Odisha 10th</Link>
               <Link href="/cbse-class-10/" className="hover:text-blue-700">CBSE Class 10</Link>
