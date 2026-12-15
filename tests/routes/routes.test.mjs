@@ -202,7 +202,7 @@ test('BTech & MBA ranking pages render hybrid Card/Table view toggles, facet cou
     const html = await fs.readFile(path.resolve(routePath), 'utf8');
     assert.equal(html.includes('Card View'), true);
     assert.equal(html.includes('Table View'), true);
-    assert.equal(html.includes('FILTERS ('), true);
+    assert.equal(html.includes('All Filters ('), true);
     assert.equal(html.includes('OSSP / TFW Net Fee'), true);
     assert.equal(html.includes('/images/colleges/'), true);
   }
@@ -237,7 +237,12 @@ test('programmatic course, stream, and location routes exist with clean SaaS car
     assert.equal(html.includes('Site ↗'), false, `${route} must not contain Site ↗`);
     assert.equal(html.includes('Site &nearr;'), false, `${route} must not contain Site ↗`);
     assert.equal(html.includes('View College'), true, `${route} must use View College CTA`);
-    assert.equal(html.includes('href="/btech/') || html.includes('href="/btech/bhubaneswar/'), true, `${route} must render URL-based course chips`);
+    assert.equal(html.includes('All Filters ('), true, `${route} must render 2-row Collegedunia filter bar`);
+    if (route === '/colleges/') {
+      assert.equal(html.includes('Clear All'), false, '/colleges/ must start unfiltered with 0 active filter chips');
+    } else {
+      assert.equal(html.includes('Clear All'), true, `${route} must render dismissible active filter chips`);
+    }
   }
 
   const cguHtml = await fs.readFile(path.resolve('out/colleges/cv-raman-global/index.html'), 'utf8');
@@ -259,4 +264,19 @@ test('programmatic course, stream, and location routes exist with clean SaaS car
   const homeHtml = await fs.readFile(path.resolve('out/index.html'), 'utf8');
   assert.equal(homeHtml.includes('Top Ba Colleges'), false, 'Homepage must capitalize Top BA Colleges correctly');
   assert.equal(homeHtml.includes('Top BA Colleges in Odisha'), true);
+});
+
+test('SSR preset routes pre-hydrate hierarchical Stream, Degree, and State chips', async () => {
+  const btechHtml = await fs.readFile(path.resolve('out/btech/index.html'), 'utf8');
+  assert.equal(btechHtml.includes('Clear All'), true);
+  assert.equal(btechHtml.includes('Engineering'), true);
+  assert.equal(btechHtml.includes('B.Tech'), true);
+
+  const engHtml = await fs.readFile(path.resolve('out/engineering/index.html'), 'utf8');
+  assert.equal(engHtml.includes('Clear All'), true);
+  assert.equal(engHtml.includes('Engineering'), true);
+
+  const mgmtHtml = await fs.readFile(path.resolve('out/management/index.html'), 'utf8');
+  assert.equal(mgmtHtml.includes('Clear All'), true);
+  assert.equal(mgmtHtml.includes('Management'), true);
 });

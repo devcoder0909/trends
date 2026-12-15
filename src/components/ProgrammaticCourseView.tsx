@@ -1,7 +1,9 @@
 import React from 'react';
 import Link from 'next/link';
 import type { ComputedCourseNavItem } from '@/lib/data/course-nav';
+import type { CourseTabDefinition, EnrichedRankingCollege } from '@/lib/data/course-rankings';
 import type { ProgrammaticCourseRouteData } from '@/lib/seo/programmatic-taxonomy';
+import { getPresetForSlug } from '@/lib/data/stream-taxonomy';
 import { buildCanonical, SITE_NAME } from '@/lib/seo/meta';
 import { getSeoYear } from '@/lib/seo/year';
 import {
@@ -11,25 +13,29 @@ import {
   buildSimpleItemListSchema,
   type FaqItem,
 } from '@/lib/schema/jsonld';
-import { Breadcrumbs } from './Breadcrumbs';
-import { CourseNavChips } from './CourseNavChips';
-import { DirectoryClient } from './DirectoryClient';
+import { CollegeDirectory } from './CollegeDirectory';
 import { JsonLd } from './JsonLd';
-import { ArrowRightIcon, BookOpenIcon, GraduationCapIcon, MapPinIcon, ShieldCheckIcon } from './Icons';
+import { ArrowRightIcon, BookOpenIcon, GraduationCapIcon, MapPinIcon } from './Icons';
 
 interface ProgrammaticCourseViewProps {
   data: ProgrammaticCourseRouteData;
   navItems: ComputedCourseNavItem[];
+  allColleges: EnrichedRankingCollege[];
+  courseRankings: Record<string, CourseTabDefinition>;
 }
 
-export function ProgrammaticCourseView({ data, navItems }: ProgrammaticCourseViewProps) {
+export function ProgrammaticCourseView({
+  data,
+  navItems,
+  allColleges,
+  courseRankings,
+}: ProgrammaticCourseViewProps) {
   const { currentYear, academicSession, lastUpdatedDisplay } = getSeoYear();
   const canonical = buildCanonical(data.pathname);
   const govtCount = data.matchingColleges.filter(
     (c) => c.ownership === 'Government' || c.ownership === 'Government-Aided',
   ).length;
   const pvtCount = data.matchingColleges.length - govtCount;
-  const nirfCount = data.matchingColleges.filter((c) => Boolean(c.nirfSummary)).length;
 
   const scopeLabel = data.cityName ? `${data.cityName}, Odisha` : 'Odisha';
   const cleanCourse = data.def.titleLabel;
@@ -85,10 +91,7 @@ export function ProgrammaticCourseView({ data, navItems }: ProgrammaticCourseVie
               slug: data.def.key,
               name: data.courseMeta.name,
               shortName: data.courseMeta.shortName,
-              level:
-                data.courseMeta.level === 'Postgraduate'
-                  ? 'Postgraduate'
-                  : 'Undergraduate',
+              level: data.courseMeta.level === 'Postgraduate' ? 'Postgraduate' : 'Undergraduate',
               stream: data.courseMeta.stream,
               categorySlug: data.def.key,
               typicalDurationYears: data.courseMeta.typicalDurationYears ?? 3,
@@ -106,38 +109,32 @@ export function ProgrammaticCourseView({ data, navItems }: ProgrammaticCourseVie
     ...(faqs.length >= 2 ? [buildFaqSchema(faqs)] : []),
   ];
 
+  const preset = getPresetForSlug(data.def.key, data.cityName ?? undefined);
+
   return (
     <div className="space-y-5">
       <JsonLd schemas={schemas} />
-      <Breadcrumbs items={breadcrumbs} />
 
-      <CourseNavChips items={navItems} ariaLabel="Universal course and stream navigation" />
+      <CollegeDirectory
+        colleges={allColleges}
+        courseRankings={courseRankings}
+        initialFilters={preset}
+        initialH1={data.h1}
+        initialSubtitle={data.introParagraph}
+        breadcrumbs={breadcrumbs.map((b) => ({ name: b.name, href: new URL(b.url).pathname }))}
+        lockCity={data.cityName ?? undefined}
+        currentYear={currentYear}
+        academicSession={academicSession}
+        lastUpdatedDisplay={lastUpdatedDisplay}
+      />
 
-      <section className="card-editorial p-5 sm:p-7">
-        <div className="mb-3 flex flex-wrap items-center gap-2 text-xs font-semibold">
-          <span className="inline-flex items-center gap-1 rounded bg-[#f0fdf4] px-2.5 py-1 text-[#15803d]">
-            <ShieldCheckIcon className="h-3.5 w-3.5" />
-            <span className="num-mono">{data.matchingColleges.length} Verified Colleges</span>
-          </span>
-          <span className="num-mono rounded border border-[#ffcab8] bg-[#fff3ee] px-2.5 py-1 text-[#ff5522]">
-            Session {academicSession}
-          </span>
-          <span className="num-mono rounded bg-[#f1f5f9] px-2.5 py-1 text-[#475569]">
-            Govt: {govtCount} · Private: {pvtCount}
-            {nirfCount > 0 ? ` · NIRF Ranked: ${nirfCount}` : ''}
-          </span>
-        </div>
-
-        <h1 className="text-2xl font-semibold tracking-[-0.5px] text-[#0f172a] sm:text-[32px] sm:leading-[1.2]">
-          {data.h1}
-        </h1>
-        <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-[#475569] sm:text-[15px]">
-          {data.introParagraph}
-        </p>
-
-        {data.courseMeta && (
-          <div className="mt-4 grid grid-cols-1 gap-3 border-t border-[#f1f5f9] pt-4 text-xs sm:grid-cols-3">
-            <div className="rounded-lg bg-[#f8fafc] p-3">
+      {data.courseMeta && (
+        <section aria-label={`${cleanCourse} program overview`} className="card-editorial p-5">
+          <h2 className="mb-3 text-base font-semibold text-[#0f172a]">
+            {cleanCourse} Eligibility, Exams &amp; Career Pathways ({academicSession})
+          </h2>
+          <div className="grid grid-cols-1 gap-3 text-xs sm:grid-cols-3">
+            <div className="rounded-lg bg-[#f8fafc] p-3.5">
               <div className="flex items-center gap-1.5 font-semibold text-[#64748b]">
                 <GraduationCapIcon className="h-3.5 w-3.5 text-[#ff5522]" />
                 <span>Degree Level &amp; Duration</span>
@@ -147,7 +144,7 @@ export function ProgrammaticCourseView({ data, navItems }: ProgrammaticCourseVie
                 {data.courseMeta.typicalDurationYears ? ` · ${data.courseMeta.typicalDurationYears} Years` : ''}
               </div>
             </div>
-            <div className="rounded-lg bg-[#f8fafc] p-3">
+            <div className="rounded-lg bg-[#f8fafc] p-3.5">
               <div className="flex items-center gap-1.5 font-semibold text-[#64748b]">
                 <BookOpenIcon className="h-3.5 w-3.5 text-[#ff5522]" />
                 <span>Accepted Entrance Exams</span>
@@ -156,15 +153,15 @@ export function ProgrammaticCourseView({ data, navItems }: ProgrammaticCourseVie
                 {data.courseMeta.commonEntranceExams.join(', ')}
               </div>
             </div>
-            <div className="rounded-lg bg-[#f8fafc] p-3">
+            <div className="rounded-lg bg-[#f8fafc] p-3.5">
               <div className="font-semibold text-[#64748b]">Career Pathways</div>
               <div className="mt-1 font-medium text-[#0f172a]">
                 {data.courseMeta.careerPathways.slice(0, 3).join(', ')}
               </div>
             </div>
           </div>
-        )}
-      </section>
+        </section>
+      )}
 
       {data.availableCities.length > 0 && (
         <section aria-label={`Browse ${cleanCourse} colleges by city`} className="card-editorial p-4">
@@ -183,37 +180,51 @@ export function ProgrammaticCourseView({ data, navItems }: ProgrammaticCourseVie
               </Link>
             )}
           </div>
-          <div className="chip-scroll">
+          <div className="flex flex-wrap gap-2">
             {data.availableCities.map((c) => {
               const isCurrent = data.citySlug === c.citySlug;
               return (
-                <span key={c.citySlug} className="inline-flex shrink-0">
-                  <Link
-                    href={c.href}
-                    className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full px-3 text-xs font-semibold transition ${
-                      isCurrent
-                        ? 'bg-[#0f172a] text-white'
-                        : 'border border-[#e2e8f0] bg-white text-[#1e293b] hover:border-[#ffcab8] hover:text-[#ff5522]'
-                    }`}
-                  >
-                    <span>{c.cityName}</span>
-                    <span className={`num-mono text-[10px] ${isCurrent ? 'text-white/80' : 'text-[#64748b]'}`}>
-                      {c.count}
-                    </span>
-                  </Link>
-                  {' '}
-                </span>
+                <Link
+                  key={c.citySlug}
+                  href={c.href}
+                  className={`inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-xs font-semibold transition ${
+                    isCurrent
+                      ? 'bg-[#0f172a] text-white'
+                      : 'border border-[#e2e8f0] bg-white text-[#1e293b] hover:border-[#ffcab8] hover:text-[#ff5522]'
+                  }`}
+                >
+                  <span>{c.cityName}</span>
+                  <span className={`num-mono text-[10px] ${isCurrent ? 'text-white/80' : 'text-[#64748b]'}`}>
+                    {c.count}
+                  </span>
+                </Link>
               );
             })}
           </div>
         </section>
       )}
 
-      <DirectoryClient
-        colleges={data.matchingColleges}
-        lockCity={data.cityName ?? undefined}
-        heading={`${cleanCourse} Colleges in ${scopeLabel}`}
-      />
+      {navItems.length > 0 && (
+        <nav aria-label="Related course and stream directories" className="card-editorial p-4">
+          <div className="mb-2 text-xs font-semibold text-[#64748b]">Related Stream &amp; Course Directories</div>
+          <ul className="flex flex-wrap gap-2 text-xs">
+            {navItems.map((item) => (
+              <li key={item.key}>
+                <Link
+                  href={item.href}
+                  className={`inline-flex h-7 items-center gap-1 rounded-full px-3 font-semibold transition ${
+                    item.isActive
+                      ? 'bg-[#ff5522] text-white'
+                      : 'border border-[#e2e8f0] bg-[#f8fafc] text-[#1e293b] hover:border-[#ffcab8] hover:text-[#ff5522]'
+                  }`}
+                >
+                  <span>{item.label}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
 
       {faqs.length > 0 && (
         <section aria-label="Course Frequently Asked Questions" className="space-y-3">

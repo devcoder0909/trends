@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getCompactColleges } from '@/lib/data/colleges';
+import { getRankingDirectoryPayload } from '@/lib/data/course-rankings';
 import { buildCourseNavItems } from '@/lib/data/course-nav';
 import { buildNextMetadata } from '@/lib/seo/meta';
 import {
@@ -42,10 +43,11 @@ export default async function ProgrammaticCourseCityPage({
   params: Promise<{ hub: string; city: string }>;
 }) {
   const { hub, city } = await params;
-  const [page, allColleges, rankedSlugsMap] = await Promise.all([
+  const [page, allColleges, rankedSlugsMap, rankingPayload] = await Promise.all([
     getProgrammaticCoursePage(hub, city),
     getCompactColleges(),
     getRankedSlugsByCourseMap(),
+    getRankingDirectoryPayload(),
   ]);
   if (!page) notFound();
 
@@ -54,6 +56,14 @@ export default async function ProgrammaticCourseCityPage({
     lockCity: page.cityName ?? undefined,
     rankedSlugsByCourse: rankedSlugsMap,
   });
+  const courseRankingsMap = Object.fromEntries(rankingPayload.courseTabs.map((t) => [t.slugKey, t]));
 
-  return <ProgrammaticCourseView data={page} navItems={navItems} />;
+  return (
+    <ProgrammaticCourseView
+      data={page}
+      navItems={navItems}
+      allColleges={rankingPayload.colleges}
+      courseRankings={courseRankingsMap}
+    />
+  );
 }

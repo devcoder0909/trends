@@ -1,27 +1,9 @@
 'use client';
 
 import React, { createContext, useContext, useEffect, useState } from 'react';
+import type { CompactCollegeInfo } from '@/lib/data/colleges';
 
-export interface CompactCollegeInfo {
-  slug: string;
-  name: string;
-  shortName: string;
-  cityName: string;
-  district: string;
-  ownership: string;
-  institutionType: string;
-  naacGrade: string | null;
-  nirfSummary: string | null;
-  feeSummary: string | null;
-  seatSummary: string | null;
-  placementSummary: string | null;
-  exams: string[];
-  courses: string[];
-  streams: string[];
-  officialWebsite: string | null;
-  logoUrl: string | null;
-  isFlagship: boolean;
-}
+export type { CompactCollegeInfo };
 
 interface DirectoryContextValue {
   allColleges: CompactCollegeInfo[];

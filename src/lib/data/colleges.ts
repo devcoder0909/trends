@@ -269,10 +269,18 @@ export async function getCompactColleges() {
   ]);
   return colleges.map((c) => {
     const stats = extractCollegeDisplayStats(c, seedMap.get(c.slug), masterMap.get(c.slug));
+    const master = masterMap.get(c.slug);
+    const courseTitles = Array.from(
+      new Set([
+        ...c.courses.map((cr) => cr.courseName),
+        ...(master?.offeredCourses || []).map((oc) => oc.course),
+      ]),
+    );
     return {
       slug: c.slug,
       name: c.name,
       shortName: c.shortName || c.name,
+      stateName: c.stateName || 'Odisha',
       cityName: c.cityName,
       district: c.district || c.cityName,
       ownership: c.ownership,
@@ -284,6 +292,7 @@ export async function getCompactColleges() {
       placementSummary: stats.placementSummary,
       exams: c.admission.acceptedExams.value ?? [],
       courses: c.courses.map((cr) => cr.degree),
+      courseTitles,
       streams: c.categorySlugs,
       officialWebsite: c.officialWebsite,
       logoUrl: logoMap.get(c.slug) ?? null,

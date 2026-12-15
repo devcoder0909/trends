@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { getCompactColleges, getPublishedColleges } from '@/lib/data/colleges';
 import { buildCourseNavItems } from '@/lib/data/course-nav';
 import { getRankingDirectoryPayload } from '@/lib/data/course-rankings';
+import { getPresetForSlug } from '@/lib/data/stream-taxonomy';
 import {
   getAllProgrammaticCoursePages,
   getProgrammaticCoursePage,
@@ -28,8 +29,7 @@ import { buildHubSiloProfile } from '@/lib/seo/silos';
 import { smartTitle } from '@/lib/seo/seo-core';
 import { JsonLd } from '@/components/JsonLd';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
-import { DirectoryClient } from '@/components/DirectoryClient';
-import { RankingDirectoryClient } from '@/components/RankingDirectoryClient';
+import { CollegeDirectory } from '@/components/CollegeDirectory';
 import { CbsePageView } from '@/components/CbsePageView';
 import { ChseBseView } from '@/components/ChseBseView';
 import { ScholarshipPortalView } from '@/components/ScholarshipPortalView';
@@ -200,15 +200,24 @@ export default async function HubDirectoryPage({
     }
     const progPage = await getProgrammaticCoursePage(slug, null);
     if (progPage) {
-      const [compactColleges, rankedSlugsMap] = await Promise.all([
+      const [compactColleges, rankedSlugsMap, rankingPayload] = await Promise.all([
         getCompactColleges(),
         getRankedSlugsByCourseMap(),
+        getRankingDirectoryPayload(),
       ]);
       const navItems = buildCourseNavItems(compactColleges, {
         activeKey: progPage.def.key,
         rankedSlugsByCourse: rankedSlugsMap,
       });
-      return <ProgrammaticCourseView data={progPage} navItems={navItems} />;
+      const courseRankingsMap = Object.fromEntries(rankingPayload.courseTabs.map((t) => [t.slugKey, t]));
+      return (
+        <ProgrammaticCourseView
+          data={progPage}
+          navItems={navItems}
+          allColleges={rankingPayload.colleges}
+          courseRankings={courseRankingsMap}
+        />
+      );
     }
     notFound();
   }
@@ -316,10 +325,12 @@ export default async function HubDirectoryPage({
     page.slug === 'polytechnic-colleges-in-odisha';
 
   const rankingConfig = RANKING_HUB_CONFIG[page.slug];
-  const [rankingPayload, rankedSlugsMap] = rankingConfig
-    ? await Promise.all([getRankingDirectoryPayload(), getRankedSlugsByCourseMap()])
-    : [null, null];
-  const courseNavItems = rankingConfig && rankingPayload
+  const [rankingPayload, rankedSlugsMap] = await Promise.all([
+    getRankingDirectoryPayload(),
+    rankingConfig ? getRankedSlugsByCourseMap() : Promise.resolve(null),
+  ]);
+  const courseRankingsMap = Object.fromEntries(rankingPayload.courseTabs.map((t) => [t.slugKey, t]));
+  const courseNavItems = rankingConfig
     ? buildCourseNavItems(allCompact, {
         activeKey: rankingConfig.initialCourseKey,
         lockCity: rankingConfig.lockCity,
@@ -331,24 +342,40 @@ export default async function HubDirectoryPage({
     <div className="space-y-6">
       <JsonLd schemas={schemas} />
 
-      {rankingConfig && rankingPayload ? (
+      {rankingConfig ? (
         <>
-          <RankingDirectoryClient
+          <CollegeDirectory
             colleges={rankingPayload.colleges}
-            courseTabs={rankingPayload.courseTabs}
-            courseNavItems={courseNavItems}
-            initialCourseKey={rankingConfig.initialCourseKey}
-            initialOwnership={rankingConfig.initialOwnership}
-            initialSortBy={rankingConfig.initialSortBy}
+            courseRankings={courseRankingsMap}
+            initialFilters={getPresetForSlug(page.slug, rankingConfig.lockCity)}
+            initialH1={page.h1}
+            initialSubtitle={page.description}
+            breadcrumbs={breadcrumbs.map((b) => ({ name: b.name, href: new URL(b.url).pathname }))}
             lockCity={rankingConfig.lockCity}
-            geographyLabel={rankingConfig.geographyLabel}
             currentYear={currentYear}
             academicSession={academicSession}
             lastUpdatedDisplay={lastUpdatedDisplay}
-            defaultHeader={true}
-            pageH1={page.h1}
-            siloBreadcrumbs={breadcrumbs.map((b) => ({ name: b.name, href: new URL(b.url).pathname }))}
           />
+          {courseNavItems.length > 0 && (
+            <nav aria-label={`Explore ${rankingConfig.geographyLabel} courses`} className="card-editorial p-4">
+              <div className="mb-2 text-xs font-semibold text-[#64748b]">
+                Explore {rankingConfig.geographyLabel} Colleges by Stream &amp; Degree
+              </div>
+              <ul className="flex flex-wrap gap-2 text-xs">
+                {courseNavItems.map((item) => (
+                  <li key={item.key}>
+                    <Link
+                      href={item.href}
+                      className="inline-flex h-7 items-center gap-1 rounded-full border border-[#e2e8f0] bg-[#f8fafc] px-3 font-semibold text-[#1e293b] transition hover:border-[#ffcab8] hover:text-[#ff5522]"
+                    >
+                      <span>{item.label}</span>
+                      <span className="num-mono text-[10px] text-[#64748b]">({item.count})</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
           {isDiplomaPage && (
             <section aria-label="SAMS Odisha Diploma Admission and Branches Guide" className="card-editorial bg-[#f8fafc] p-5 sm:p-6">
               <h2 className="text-base font-semibold tracking-[-0.2px] text-[#0f172a] sm:text-lg">
@@ -465,69 +492,82 @@ export default async function HubDirectoryPage({
           )}
 
           {!isTopRankedList && (
-            <DirectoryClient
-              colleges={orderedCompact}
+            <CollegeDirectory
+              colleges={
+                page.kind === 'pillar-guide'
+                  ? rankingPayload.colleges.filter((c) => orderedCompact.some((oc) => oc.slug === c.slug))
+                  : rankingPayload.colleges
+              }
+              courseRankings={courseRankingsMap}
+              initialFilters={
+                page.kind === 'pillar-guide'
+                  ? { state: 'Odisha' }
+                  : getPresetForSlug(page.slug, page.lockedCity)
+              }
               lockCity={page.lockedCity}
-              heading={`Filter ${page.label}`}
-              priorityCourses={page.slug.includes('medical') ? ['MBBS'] : undefined}
-              priorityExams={page.slug.includes('medical') ? ['NEET'] : undefined}
+              currentYear={currentYear}
+              academicSession={academicSession}
+              lastUpdatedDisplay={lastUpdatedDisplay}
+              hideHero={true}
             />
           )}
 
-          <section
-            aria-label="Structured comparison table"
-            className="table-shell"
-          >
-            <table className="data-table">
-              <thead>
-                <tr>
-                  {hasRankedOrder && <th className="w-14 text-center">Rank</th>}
-                  <th>College</th>
-                  <th>City</th>
-                  <th>Ownership</th>
-                  <th>NIRF / NAAC</th>
-                  <th>Entrance Exams</th>
-                  <th className="text-right">Action</th>
-                </tr>
-              </thead>
-              <tbody>
-                {orderedCompact.map((c) => {
-                  const rank = rankBySlug.get(c.slug);
-                  return (
-                    <tr key={c.slug}>
-                      {hasRankedOrder && (
-                        <td className="num-mono text-center font-semibold text-[#ff5522]">
-                          {rank ? `#${rank}` : '—'}
+          {isTopRankedList && (
+            <section
+              aria-label="Structured comparison table"
+              className="table-shell"
+            >
+              <table className="data-table">
+                <thead>
+                  <tr>
+                    {hasRankedOrder && <th className="w-14 text-center">Rank</th>}
+                    <th>College</th>
+                    <th>City</th>
+                    <th>Ownership</th>
+                    <th>NIRF / NAAC</th>
+                    <th>Entrance Exams</th>
+                    <th className="text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {orderedCompact.map((c) => {
+                    const rank = rankBySlug.get(c.slug);
+                    return (
+                      <tr key={c.slug}>
+                        {hasRankedOrder && (
+                          <td className="num-mono text-center font-semibold text-[#ff5522]">
+                            {rank ? `#${rank}` : '—'}
+                          </td>
+                        )}
+                        <td className="font-semibold text-[#0f172a]">
+                          <Link href={`/colleges/${c.slug}/`} className="text-[#ff5522] hover:underline">
+                            {c.shortName}
+                          </Link>
                         </td>
-                      )}
-                      <td className="font-semibold text-[#0f172a]">
-                        <Link href={`/colleges/${c.slug}/`} className="text-[#ff5522] hover:underline">
-                          {c.shortName}
-                        </Link>
-                      </td>
-                      <td className="text-[#475569]">{c.cityName}</td>
-                      <td className="text-[#475569]">{c.ownership}</td>
-                      <td className="num-mono text-[#475569]">
-                        {[c.nirfSummary, c.naacGrade ? `NAAC ${c.naacGrade}` : null]
-                          .filter(Boolean)
-                          .join(' · ') || '—'}
-                      </td>
-                      <td className="text-[#475569]">{c.exams.slice(0, 3).join(', ') || '—'}</td>
-                      <td className="text-right">
-                        <Link
-                          href={`/colleges/${c.slug}/`}
-                          className="inline-flex items-center gap-1 rounded-md bg-[#ff5522] px-2.5 py-1 text-xs font-semibold text-white transition hover:bg-[#e04416]"
-                        >
-                          <span>View College</span>
-                          <ArrowRightIcon className="h-3 w-3" />
-                        </Link>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </section>
+                        <td className="text-[#475569]">{c.cityName}</td>
+                        <td className="text-[#475569]">{c.ownership}</td>
+                        <td className="num-mono text-[#475569]">
+                          {[c.nirfSummary, c.naacGrade ? `NAAC ${c.naacGrade}` : null]
+                            .filter(Boolean)
+                            .join(' · ') || '—'}
+                        </td>
+                        <td className="text-[#475569]">{c.exams.slice(0, 3).join(', ') || '—'}</td>
+                        <td className="text-right">
+                          <Link
+                            href={`/colleges/${c.slug}/`}
+                            className="inline-flex items-center gap-1 rounded-md bg-[#ff5522] px-2.5 py-1 text-xs font-semibold text-white transition hover:bg-[#e04416]"
+                          >
+                            <span>View College</span>
+                            <ArrowRightIcon className="h-3 w-3" />
+                          </Link>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </section>
+          )}
         </>
       )}
 

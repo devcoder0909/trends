@@ -92,7 +92,7 @@ export function CollegeCard({
 
             <p className="mt-1 flex items-center gap-1 truncate text-xs text-[#64748b]">
               <MapPinIcon className="h-3.5 w-3.5 shrink-0 text-[#94a3b8]" />
-              <span className="truncate">{college.cityName}, Odisha · {college.institutionType}</span>
+              <span className="truncate">{college.cityName}, {college.stateName || 'India'} · {college.institutionType}</span>
             </p>
           </div>
         </div>

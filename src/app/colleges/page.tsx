@@ -1,43 +1,34 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { getCompactColleges } from '@/lib/data/colleges';
-import { buildCourseNavItems } from '@/lib/data/course-nav';
-import { getRankedSlugsByCourseMap } from '@/lib/seo/programmatic-taxonomy';
+import { getRankingDirectoryPayload } from '@/lib/data/course-rankings';
+import { getPresetForSlug, STREAM_LIST } from '@/lib/data/stream-taxonomy';
 import { buildCanonical, buildNextMetadata } from '@/lib/seo/meta';
 import { getSeoYear } from '@/lib/seo/year';
 import { buildBreadcrumbSchema, buildSimpleItemListSchema } from '@/lib/schema/jsonld';
-import { Breadcrumbs } from '@/components/Breadcrumbs';
-import { CourseNavChips } from '@/components/CourseNavChips';
-import { DirectoryClient } from '@/components/DirectoryClient';
+import { CollegeDirectory } from '@/components/CollegeDirectory';
 import { JsonLd } from '@/components/JsonLd';
-import { ArrowRightIcon, MapPinIcon, ShieldCheckIcon } from '@/components/Icons';
+import { ArrowRightIcon, MapPinIcon } from '@/components/Icons';
 
 export async function generateMetadata(): Promise<Metadata> {
-  const colleges = await getCompactColleges();
+  const { colleges } = await getRankingDirectoryPayload();
   const { academicSession } = getSeoYear();
 
   return buildNextMetadata({
     titleCandidates: [
-      `Colleges Directory India (${academicSession}) - Verified Odisha`,
-      `Verified Colleges Directory ${academicSession} - Fees & Courses`,
+      `Colleges Directory India (${academicSession}) - Fees & Rankings`,
+      `Verified Colleges Directory ${academicSession} - All Streams`,
     ],
-    description: `Browse ${colleges.length} verified government and private colleges starting with Odisha for ${academicSession}. Filter by stream, city, fees, and entrance exam.`,
+    description: `Browse ${colleges.length} verified government and private colleges across India (starting with Odisha) for ${academicSession} with fees, NIRF ranks, and exams.`,
     pathname: '/colleges/',
     type: 'website',
   });
 }
 
 export default async function CollegesIndexPage() {
-  const [colleges, rankedSlugsMap] = await Promise.all([
-    getCompactColleges(),
-    getRankedSlugsByCourseMap(),
-  ]);
-  const { academicSession, lastUpdatedDisplay } = getSeoYear();
+  const { colleges, courseTabs } = await getRankingDirectoryPayload();
+  const { currentYear, academicSession, lastUpdatedDisplay } = getSeoYear();
   const canonical = buildCanonical('/colleges/');
-  const navItems = buildCourseNavItems(colleges, {
-    activeKey: 'all',
-    rankedSlugsByCourse: rankedSlugsMap,
-  });
+  const courseRankingsMap = Object.fromEntries(courseTabs.map((t) => [t.slugKey, t]));
 
   const breadcrumbs = [
     { name: 'Home', url: buildCanonical('/') },
@@ -59,41 +50,51 @@ export default async function CollegesIndexPage() {
   return (
     <div className="space-y-5">
       <JsonLd schemas={schemas} />
-      <Breadcrumbs items={breadcrumbs} />
 
-      <CourseNavChips items={navItems} ariaLabel="Browse colleges by stream or course" />
+      <CollegeDirectory
+        colleges={colleges}
+        courseRankings={courseRankingsMap}
+        initialFilters={getPresetForSlug('colleges')}
+        initialH1={`Top Colleges in India (${academicSession}) - Starting with Odisha`}
+        initialSubtitle={`Filter ${colleges.length} verified government and private colleges by Stream, Degree, Specialization, State, City, and Entrance Exam.`}
+        breadcrumbs={[
+          { name: 'Home', href: '/' },
+          { name: 'Colleges', href: '/colleges/' },
+        ]}
+        currentYear={currentYear}
+        academicSession={academicSession}
+        lastUpdatedDisplay={lastUpdatedDisplay}
+      />
 
-      <section className="card-editorial p-5 sm:p-7">
-        <div className="mb-3 flex flex-wrap items-center gap-2 text-xs font-semibold">
-          <span className="inline-flex items-center gap-1 rounded bg-[#f0fdf4] px-2.5 py-1 text-[#15803d]">
-            <ShieldCheckIcon className="h-3.5 w-3.5" />
-            <span className="num-mono">{colleges.length} Verified Institutions</span>
-          </span>
-          <span className="num-mono rounded border border-[#ffcab8] bg-[#fff3ee] px-2.5 py-1 text-[#ff5522]">
-            Session {academicSession} · Updated {lastUpdatedDisplay}
-          </span>
-        </div>
-
-        <h1 className="text-2xl font-semibold tracking-[-0.5px] text-[#0f172a] sm:text-[32px] sm:leading-[1.2]">
-          College Discovery Directory ({academicSession})
-        </h1>
-        <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-[#475569] sm:text-[15px]">
-          Explore verified Indian colleges starting with Odisha&apos;s engineering, medical, management, degree, and diploma institutions.
-        </p>
-
-        <div className="mt-4 flex flex-wrap gap-2">
+      <section aria-label="Browse by state and stream" className="card-editorial flex flex-wrap items-center justify-between gap-3 p-4">
+        <div className="flex flex-wrap items-center gap-2 text-xs">
           <Link
             href="/colleges/odisha/"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#ff5522] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#e04416]"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#ffcab8] bg-[#fff3ee] px-3 py-1.5 font-semibold text-[#ff5522] hover:bg-[#ffe4d9]"
           >
             <MapPinIcon className="h-3.5 w-3.5" />
-            <span>Open Odisha State Hub ({colleges.length})</span>
-            <ArrowRightIcon className="h-3.5 w-3.5" />
+            <span>Odisha Colleges ({colleges.length})</span>
+            <ArrowRightIcon className="h-3 w-3" />
           </Link>
+          {STREAM_LIST.slice(0, 5).map((st) => {
+            const slug =
+              st.key === 'Computer Applications'
+                ? 'bca'
+                : st.key === 'Medical'
+                  ? 'medical-colleges-odisha'
+                  : st.key.toLowerCase();
+            return (
+              <Link
+                key={st.key}
+                href={`/${slug}/`}
+                className="rounded-full border border-[#e2e8f0] bg-white px-3 py-1.5 font-semibold text-[#1e293b] hover:border-[#ffcab8] hover:text-[#ff5522]"
+              >
+                {st.label}
+              </Link>
+            );
+          })}
         </div>
       </section>
-
-      <DirectoryClient colleges={colleges} heading="Search & Filter All Verified Colleges" />
     </div>
   );
 }
