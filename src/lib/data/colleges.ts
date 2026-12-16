@@ -6,6 +6,7 @@ import {
   compactCourseTag,
   formatConciseFee,
   formatConcisePlacement,
+  formatSinglePackage,
   type CourseFeeEntry,
 } from './formatters';
 
@@ -313,6 +314,7 @@ export async function getCompactColleges() {
       courseFees,
       seatSummary: stats.seatSummary,
       placementSummary: stats.placementSummary,
+      cardPackage: formatSinglePackage(master?.placementsSummary ?? stats.placementSummary),
       exams: c.admission.acceptedExams.value ?? [],
       courses: cleanCourses,
       courseTitles,

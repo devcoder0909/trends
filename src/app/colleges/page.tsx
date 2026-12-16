@@ -22,7 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
       `Colleges Directory India (${academicSession}) - Fees & Rankings`,
       `Verified Colleges Directory ${academicSession} - All Streams`,
     ],
-    description: `Browse ${colleges.length} verified government and private colleges across India (starting with Odisha) for ${academicSession} with fees, NIRF ranks, and exams.`,
+    description: `Browse ${colleges.length} verified government and private colleges across India for ${academicSession} with fees, NIRF ranks, cutoffs, and entrance exams.`,
     pathname: '/colleges/',
     type: 'website',
   });
@@ -76,7 +76,7 @@ export default async function CollegesIndexPage() {
         colleges={colleges}
         courseRankings={courseRankingsMap}
         initialFilters={getPresetForSlug('colleges')}
-        initialH1={`Top Colleges in India (${academicSession}) - Starting with Odisha`}
+        initialH1={`Top Colleges in India (${academicSession})`}
         initialSubtitle={`Filter ${colleges.length} verified government and private colleges by Stream, Degree, Specialization, State, City, and Entrance Exam.`}
         articleSlot={<CategorySeoArticle article={resolveCategorySeoArticle('all')} />}
         quickFactsSlot={

@@ -202,7 +202,8 @@ test('Shiksha/Collegedunia style header nav exposes CBSE & CHSE without Govt Col
   assert.equal(html.includes('aria-label="Search colleges, exams, boards, courses and news"'), true);
   assert.equal(navMatch.includes('hidden lg:block'), true, 'Tablet viewports must collapse overflow nav tabs into MORE');
   assert.equal(html.includes('sticky top-0 z-40'), true, 'Sticky header must sit at z-40 above z-30 scrim');
-  assert.equal(html.includes('relative z-50 max-w-xl flex-1'), true, 'Desktop search overlay container must sit at z-50 above z-40 mega-menu');
+  assert.equal(html.includes('relative z-50 max-w-md flex-1 lg:max-w-lg'), true, 'Desktop search overlay container must sit at z-50 above z-40 mega-menu');
+  assert.equal(html.includes('/images/brand-logo.png'), true, 'Header must render uploaded brand logo image');
 });
 
 test('BTech & MBA ranking pages render hybrid Card/Table view toggles, facet counts, and flagship deep links', async () => {
@@ -284,8 +285,8 @@ test('programmatic course, stream, and location routes exist with clean SaaS car
   const homeHtml = await fs.readFile(path.resolve('out/index.html'), 'utf8');
   assert.equal(homeHtml.includes('Top Ba Colleges'), false, 'Homepage must capitalize Top BA Colleges correctly');
   assert.equal(homeHtml.includes('Top BA Colleges in Odisha'), true);
-  assert.equal(homeHtml.includes('Top Colleges in Odisha'), true, 'Homepage H1 must target Top Colleges in Odisha');
-  assert.equal(homeHtml.includes('Explore All 79 Odisha Colleges'), true, 'Homepage primary CTA must highlight all 79 verified colleges');
+  assert.equal(homeHtml.includes('Top Colleges, Exams &amp; Boards in India'), true, 'Homepage H1 must target India-wide Colleges, Exams & Boards');
+  assert.equal(homeHtml.includes('Explore All Colleges'), true, 'Homepage primary CTA must point to All-India Colleges');
   assert.equal(homeHtml.includes('Updated <time'), false, 'Homepage hero must not render Updated date badge');
   assert.equal(homeHtml.includes('Bhubaneswar Course Feeds'), false, 'Live Verified Index must not keep legacy Bhubaneswar Course Feeds label');
   assert.equal(homeHtml.includes('OUTR 215%+ ROI'), false, 'Live Verified Index must replace OUTR 215%+ ROI with verified portal links');
@@ -294,7 +295,7 @@ test('programmatic course, stream, and location routes exist with clean SaaS car
   assert.equal(homeHtml.includes('Board Hubs'), true);
   assert.equal(homeHtml.includes('snap-x snap-mandatory'), true, 'Homepage must use compact horizontal scroll tracks');
   assert.equal(homeHtml.includes('data-hscroll="true"'), true, 'Homepage must enable uniform horizontal cursor/touch scrolling');
-  assert.equal(homeHtml.includes('Scroll Featured verified Odisha colleges right'), true, 'Homepage must render horizontal carousel scroll controls');
+  assert.equal(homeHtml.includes('Scroll Featured verified colleges right'), true, 'Homepage must render horizontal carousel scroll controls');
   assert.equal(homeHtml.includes('aria-label="Mobile quick navigation"'), true, 'Mobile-first bottom app navigation dock must render');
   assert.equal(homeHtml.includes('Site ↗'), false, 'Homepage must not render Site ↗');
   assert.equal(homeHtml.includes('Site &nearr;'), false, 'Homepage must not render Site &nearr;');
@@ -326,9 +327,11 @@ test('Card fee and placement formatting stays concise on Homepage and Medical di
   assert.equal(homeVisible.includes('~INR 5.85 K'), false);
   assert.equal(homeVisible.includes('(program ref)'), false);
   assert.equal(homeVisible.includes('(reported)'), false);
-  assert.equal(homeVisible.includes('₹5,856 (MBBS Total)'), true);
-  assert.equal(homeVisible.includes('₹26,300/mo Stipend'), true);
-  assert.equal(homeVisible.includes('₹21.13 Lakh (MBA)'), true);
+  assert.equal(homeVisible.includes('(MBBS Total)'), false);
+  assert.equal(homeVisible.includes('NIRF 14'), true);
+  assert.equal(homeVisible.includes('₹5,856'), true);
+  assert.equal(homeVisible.includes('₹26,300/mo'), true);
+  assert.equal(homeVisible.includes('₹21.13L'), true);
 });
 
 test('Category and course pages render unique 300+ word SSR editorial guides with headings and links', async () => {

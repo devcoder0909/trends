@@ -49,8 +49,79 @@ export function compactCourseTag(raw: string): string {
 
 export function formatCoursesSummaryList(courses: string[], maxItems = 3): string {
   const deduped = Array.from(new Set(courses.map((c) => compactCourseTag(c)).filter(Boolean)));
-  const shown = deduped.slice(0, maxItems).join(', ');
-  return deduped.length > maxItems ? `${shown} +${deduped.length - maxItems}` : shown;
+  return deduped.slice(0, maxItems).join(', ');
+}
+
+export function formatCompactNirf(raw: string | null | undefined): string | null {
+  if (!raw) return null;
+  const rankMatch = raw.match(/#\s*(\d+)/);
+  if (rankMatch) return `NIRF ${rankMatch[1]}`;
+  const bandMatch = raw.match(/\(([^)]+)\)/);
+  if (bandMatch) return `NIRF ${bandMatch[1].trim()}`;
+  return null;
+}
+
+export function formatCompactNaac(raw: string | null | undefined): string | null {
+  if (!raw) return null;
+  const grade = raw
+    .replace(/\([^)]*\)/g, '')
+    .replace(/^Grade\s+/i, '')
+    .trim();
+  return grade ? `NAAC ${grade}` : null;
+}
+
+export function formatFeeAmountOnly(raw: string | null | undefined): string | null {
+  if (!raw) return null;
+  return (
+    raw
+      .replace(/\s*\([^)]*\)\s*/g, '')
+      .replace(/\s*Lakhs?\b/gi, 'L')
+      .replace(/\s+/g, ' ')
+      .trim() || null
+  );
+}
+
+export function formatCardExamLabel(raw: string): string {
+  return raw
+    .replace(/\s*\([^)]*\)/g, '')
+    .replace(/\s*\/.*$/, '')
+    .replace(/\s+Entrance$/i, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+export function formatSinglePackage(
+  input: PlacementSummaryInput | string | null | undefined,
+): { label: 'Median' | 'Avg' | 'Stipend'; value: string } | null {
+  if (!input) return null;
+  if (typeof input === 'string') {
+    const stip = input.match(/(₹[\d,.]+\s*\/mo)/i);
+    if (stip) return { label: 'Stipend', value: stip[1].replace(/\s+/g, '') };
+    const med = input.match(/Med(?:ian)?\s+(₹[\d.,–-]+\s*LPA)/i);
+    if (med) return { label: 'Median', value: med[1].replace(/\s+/g, ' ').replace(' LPA', ' LPA') };
+    const avg = input.match(/Avg\s+(₹[\d.,–-]+\s*LPA)/i);
+    if (avg) return { label: 'Avg', value: avg[1].replace(/\s+/g, ' ') };
+    const first = input.match(/(₹[\d.,–-]+\s*LPA)/i);
+    if (first) return { label: 'Avg', value: first[1].replace(/\s+/g, ' ') };
+    return null;
+  }
+
+  const med = cleanLpaSegment(input.median_package_lpa);
+  if (med) return { label: 'Median', value: med };
+
+  const avg = cleanLpaSegment(input.average_package_lpa);
+  if (avg) return { label: 'Avg', value: avg };
+
+  if (input.internship_stipend) {
+    const stip = input.internship_stipend
+      .replace(/~?\bINR\s*/gi, '₹')
+      .replace(/\/month\b/gi, '/mo')
+      .replace(/\s+/g, '')
+      .trim();
+    if (stip) return { label: 'Stipend', value: stip };
+  }
+
+  return null;
 }
 
 /**

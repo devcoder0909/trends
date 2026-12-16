@@ -5,17 +5,19 @@ import Link from 'next/link';
 import { useDirectory, type CompactCollegeInfo } from './DirectoryProvider';
 import { CollegeLogo } from './CollegeLogo';
 import {
+  formatCardExamLabel,
+  formatCompactNaac,
+  formatCompactNirf,
   formatConciseFee,
-  formatConcisePlacement,
   formatCoursesSummaryList,
+  formatFeeAmountOnly,
+  formatSinglePackage,
   pickPrimaryFeeForTokens,
 } from '@/lib/data/formatters';
 import { resolveExamHref } from '@/lib/exam-links';
 import {
   ArrowRightIcon,
-  AwardIcon,
   BookmarkIcon,
-  GraduationCapIcon,
   MapPinIcon,
   ScaleIcon,
 } from './Icons';
@@ -56,120 +58,143 @@ export function CollegeCard({
       ]
     : college.exams;
 
+  const compactNirf = formatCompactNirf(college.nirfSummary);
+  const compactNaac = formatCompactNaac(college.naacGrade);
   const coursesSummary = formatCoursesSummaryList(displayCourses, 3);
-  const primaryFee =
+  const rawPrimaryFee =
     pickPrimaryFeeForTokens(college.courseFees || [], college.feeSummary, priorityCourses || []) ??
     formatConciseFee(college.feeSummary);
-  const concisePlacement = formatConcisePlacement(college.placementSummary);
-  const extraTag = priorityExams?.length && displayExams.length > 0 ? displayExams[0] : null;
+  const feeAmount = formatFeeAmountOnly(rawPrimaryFee);
+
+  const cardPkg =
+    college.cardPackage ?? formatSinglePackage(college.placementSummary);
+
+  const seenExams = new Set<string>();
+  const topExams: Array<{ raw: string; label: string; href: string | null }> = [];
+  for (const ex of displayExams) {
+    const label = formatCardExamLabel(ex);
+    const key = label.toLowerCase();
+    if (!label || seenExams.has(key)) continue;
+    seenExams.add(key);
+    topExams.push({ raw: ex, label, href: resolveExamHref(ex) ?? resolveExamHref(label) });
+    if (topExams.length === 2) break;
+  }
 
   return (
     <article className="card-editorial-hover flex h-full flex-col p-3.5 sm:p-4">
-      <div className="space-y-3 pb-3.5">
-        <div className="flex items-start gap-3">
-          <CollegeLogo
-            name={college.name}
-            shortName={college.shortName}
-            logoUrl={college.logoUrl}
-            ownership={college.ownership}
-            size="md"
-          />
-          <div className="min-w-0 flex-1">
-            <div className="mb-1 flex flex-wrap items-center gap-1.5">
-              <span
-                className={`rounded px-1.5 py-0.5 text-[10px] font-semibold tracking-[0.2px] ${
-                  isGovt ? 'border border-[#bbf7d0] bg-[#f0fdf4] text-[#15803d]' : 'bg-[#f1f5f9] text-[#334155]'
-                }`}
-              >
-                {college.ownership}
-              </span>
-              {college.naacGrade && (
-                <span className="inline-flex items-center gap-1 rounded bg-[#f0fdf4] px-1.5 py-0.5 text-[10px] font-semibold text-[#15803d]">
-                  <AwardIcon className="h-3 w-3" />
-                  <span>NAAC {college.naacGrade}</span>
-                </span>
-              )}
-              {college.nirfSummary && (
-                <span className="num-mono rounded border border-[#ffcab8] bg-[#fff3ee] px-1.5 py-0.5 text-[10px] font-semibold text-[#f35514]">
-                  {college.nirfSummary}
-                </span>
-              )}
-            </div>
+      {/* Row 1: Uniform Single-Line Badges Strip */}
+      <div className="mb-2.5 flex min-h-[22px] flex-nowrap items-center justify-between gap-2 overflow-hidden">
+        <span
+          className={`shrink-0 rounded px-2 py-0.5 text-[10px] font-semibold tracking-[0.2px] ${
+            isGovt ? 'border border-[#bbf7d0] bg-[#f0fdf4] text-[#15803d]' : 'border border-[#e2e8f0] bg-[#f1f5f9] text-[#334155]'
+          }`}
+        >
+          {isGovt ? 'Government' : college.ownership}
+        </span>
 
-            <h3 className="line-clamp-2 min-h-[2.75rem] text-[15px] font-semibold leading-[1.35] text-[#0f172a]">
-              <Link prefetch={false} href={`/colleges/${college.slug}/`} className="hover:text-[#f35514] hover:underline">
-                {college.name}
-              </Link>
-            </h3>
-
-            <p className="mt-1 flex items-center gap-1 truncate text-xs text-[#475569]">
-              <MapPinIcon className="h-3.5 w-3.5 shrink-0 text-[#94a3b8]" />
-              <span className="truncate">{college.cityName}, {college.stateName || 'India'} · {college.institutionType}</span>
-            </p>
-          </div>
-        </div>
-
-        <div className="divide-y divide-[#f1f5f9] rounded-lg border border-[#f1f5f9] bg-[#f8fafc] text-xs">
-          {coursesSummary && (
-            <div className="flex items-center justify-between gap-2.5 px-3 py-2 sm:gap-4">
-              <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-[11px] font-medium text-[#475569]">
-                <GraduationCapIcon className="h-3.5 w-3.5 text-[#94a3b8]" />
-                <span>Courses</span>
-              </span>
-              <span className="min-w-0 truncate text-right font-medium text-[#0f172a]">
-                {coursesSummary}
-              </span>
-            </div>
+        <div className="flex min-w-0 items-center gap-1.5 overflow-hidden">
+          {compactNirf && (
+            <span className="num-mono shrink-0 rounded border border-[#ffcab8] bg-[#fff3ee] px-1.5 py-0.5 text-[10px] font-semibold text-[#f35514]">
+              {compactNirf}
+            </span>
           )}
-
-          {extraTag && (() => {
-            const examHref = resolveExamHref(extraTag);
-            return (
-              <div className="flex items-center justify-between gap-2.5 px-3 py-2 sm:gap-4">
-                <span className="shrink-0 whitespace-nowrap text-[11px] font-medium text-[#475569]">Entrance</span>
-                {examHref ? (
-                  <Link
-                    prefetch={false}
-                    href={examHref}
-                    className="min-w-0 truncate text-right font-semibold text-[#f35514] hover:underline"
-                  >
-                    {extraTag}
-                  </Link>
-                ) : (
-                  <span className="min-w-0 truncate text-right font-medium text-[#0f172a]">{extraTag}</span>
-                )}
-              </div>
-            );
-          })()}
-
-          {primaryFee && (
-            <div className="flex items-center justify-between gap-2.5 px-3 py-2 sm:gap-4">
-              <span className="shrink-0 whitespace-nowrap text-[11px] font-medium text-[#475569]">Fees</span>
-              <span className="num-mono min-w-0 truncate text-right font-medium text-[#0f172a]">
-                {primaryFee}
-              </span>
-            </div>
+          {!compactNirf && compactNaac && (
+            <span className="shrink-0 rounded border border-[#bbf7d0] bg-[#f0fdf4] px-1.5 py-0.5 text-[10px] font-semibold text-[#15803d]">
+              {compactNaac}
+            </span>
           )}
-
-          {concisePlacement && (
-            <div className="flex items-center justify-between gap-2.5 px-3 py-2 sm:gap-4">
-              <span className="shrink-0 whitespace-nowrap text-[11px] font-medium text-[#475569]">Placements</span>
-              <span className="num-mono min-w-0 truncate text-right font-medium text-[#15803d]">
-                {concisePlacement}
-              </span>
-            </div>
+          {compactNirf && compactNaac && (
+            <span className="hidden shrink-0 truncate rounded border border-[#bbf7d0] bg-[#f0fdf4] px-1.5 py-0.5 text-[10px] font-semibold text-[#15803d] sm:inline-block">
+              {compactNaac}
+            </span>
           )}
         </div>
       </div>
 
-      <div className="mt-auto flex items-center justify-between gap-2 border-t border-[#f1f5f9] pt-3">
+      {/* Row 2: Logo + Name + City, State */}
+      <div className="mb-3 flex items-start gap-3">
+        <CollegeLogo
+          name={college.name}
+          shortName={college.shortName}
+          logoUrl={college.logoUrl}
+          ownership={college.ownership}
+          size="md"
+        />
+        <div className="min-w-0 flex-1">
+          <h3 className="line-clamp-2 min-h-[2.6rem] text-[14px] font-semibold leading-[1.3] text-[#0f172a] sm:text-[15px]">
+            <Link prefetch={false} href={`/colleges/${college.slug}/`} className="hover:text-[#f35514] hover:underline">
+              {college.name}
+            </Link>
+          </h3>
+          <p className="mt-1 flex items-center gap-1 truncate text-xs text-[#64748b]">
+            <MapPinIcon className="h-3.5 w-3.5 shrink-0 text-[#94a3b8]" />
+            <span className="truncate">{college.cityName}, {college.stateName || 'India'}</span>
+          </p>
+        </div>
+      </div>
+
+      {/* Row 3: Aligned Metrics Box */}
+      <div className="overflow-hidden rounded-xl border border-[#e2e8f0] bg-[#f8fafc] text-xs">
+        <div className="grid grid-cols-2 divide-x divide-[#e2e8f0]">
+          <div className="min-w-0 px-3 py-2">
+            <div className="text-[10px] font-medium uppercase tracking-[0.3px] text-[#64748b]">Fees</div>
+            <div className="num-mono mt-0.5 truncate text-[13px] font-semibold text-[#0f172a]">
+              {feeAmount || '—'}
+            </div>
+          </div>
+          <div className="min-w-0 px-3 py-2">
+            <div className="text-[10px] font-medium uppercase tracking-[0.3px] text-[#64748b]">
+              {cardPkg ? (cardPkg.label === 'Median' ? 'Median Pkg' : cardPkg.label === 'Avg' ? 'Avg Pkg' : 'Stipend') : 'Median Pkg'}
+            </div>
+            <div className={`num-mono mt-0.5 truncate text-[13px] font-semibold ${cardPkg ? 'text-[#15803d]' : 'text-[#94a3b8]'}`}>
+              {cardPkg ? cardPkg.value : '—'}
+            </div>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-[58px_1fr] items-center gap-2 border-t border-[#e2e8f0] px-3 py-2">
+          <span className="text-[11px] font-medium text-[#64748b]">Courses</span>
+          <span className="min-w-0 truncate text-right font-medium text-[#0f172a]">
+            {coursesSummary || '—'}
+          </span>
+        </div>
+
+        <div className="grid grid-cols-[58px_1fr] items-center gap-2 border-t border-[#e2e8f0] px-3 py-2">
+          <span className="text-[11px] font-medium text-[#64748b]">Entrance</span>
+          <div className="flex min-w-0 items-center justify-end gap-1.5 overflow-hidden">
+            {topExams.length > 0 ? (
+              topExams.map((ex, idx) => (
+                <React.Fragment key={ex.raw}>
+                  {idx > 0 && <span className="shrink-0 text-[#cbd5e1]">·</span>}
+                  {ex.href ? (
+                    <Link
+                      prefetch={false}
+                      href={ex.href}
+                      className="truncate font-semibold text-[#f35514] hover:underline"
+                    >
+                      {ex.label}
+                    </Link>
+                  ) : (
+                    <span className="truncate font-medium text-[#0f172a]">{ex.label}</span>
+                  )}
+                </React.Fragment>
+              ))
+            ) : (
+              <span className="text-[#94a3b8]">—</span>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Row 4: Aligned Footer Actions */}
+      <div className="mt-auto flex items-center justify-between gap-2 pt-3">
         <div className="flex items-center gap-1.5">
           <button
             type="button"
             onClick={() => toggleShortlist(college.slug)}
             aria-pressed={isSaved}
             aria-label={isSaved ? `Remove ${college.shortName} from shortlist` : `Save ${college.shortName}`}
-            className={`inline-flex h-10 items-center gap-1 rounded-lg px-2.5 text-xs font-medium transition sm:h-8 ${
+            className={`inline-flex h-9 items-center gap-1 whitespace-nowrap rounded-lg px-2.5 text-xs font-medium transition sm:h-8 ${
               isSaved
                 ? 'border border-[#ffcab8] bg-[#fff3ee] text-[#f35514]'
                 : 'border border-[#e2e8f0] bg-white text-[#475569] hover:bg-[#f8fafc] hover:text-[#0f172a]'
@@ -184,7 +209,7 @@ export function CollegeCard({
             onClick={() => toggleCompare(college.slug)}
             aria-pressed={isCompared}
             aria-label={isCompared ? `Remove ${college.shortName} from compare` : `Compare ${college.shortName}`}
-            className={`inline-flex h-10 items-center gap-1 rounded-lg px-2.5 text-xs font-medium transition sm:h-8 ${
+            className={`inline-flex h-9 items-center gap-1 whitespace-nowrap rounded-lg px-2.5 text-xs font-medium transition sm:h-8 ${
               isCompared
                 ? 'bg-[#0f172a] text-white'
                 : 'border border-[#e2e8f0] bg-white text-[#475569] hover:bg-[#f8fafc] hover:text-[#0f172a]'
@@ -198,7 +223,7 @@ export function CollegeCard({
         <Link
           prefetch={false}
           href={`/colleges/${college.slug}/`}
-          className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-[#f35514] px-3.5 text-xs font-semibold text-white transition hover:bg-[#9a3412] sm:h-8"
+          className="inline-flex h-9 items-center gap-1 whitespace-nowrap rounded-lg bg-[#f35514] px-3 text-xs font-semibold text-white transition hover:bg-[#9a3412] sm:h-8"
         >
           <span>View College</span>
           <ArrowRightIcon className="h-3.5 w-3.5" />

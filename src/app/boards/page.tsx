@@ -18,10 +18,10 @@ export async function generateMetadata(): Promise<Metadata> {
   const { currentYear, academicSession } = getSeoYear();
   return buildNextMetadata({
     titleCandidates: [
-      `CBSE, CHSE +2 & BSE Odisha 10th Guides ${academicSession}`,
-      `CBSE & Odisha Board (CHSE, BSE) Hub ${currentYear}`,
+      `CBSE & State Board Guides ${academicSession} - Class 10 & 12`,
+      `CBSE & State Board Hub ${currentYear} - Syllabus & Dates`,
     ],
-    description: `Complete CBSE Class 10 & 12, CHSE Odisha +2, and BSE Odisha 10th HSC ${academicSession} hub: syllabi, passing marks, SQP, calculators & SAMS +2/+3 links.`,
+    description: `Unified India board exam hub for CBSE Class 10 & 12, CHSE +2, and BSE 10th (${academicSession}): syllabi, date sheets, passing marks, SQP, and calculators.`,
     pathname: '/boards/',
     type: 'article',
   });
@@ -37,14 +37,14 @@ export default async function BoardsHubPage() {
   const canonical = buildCanonical('/boards/');
   const breadcrumbs = [
     { name: 'Home', url: buildCanonical('/') },
-    { name: 'CBSE & Odisha Boards', url: canonical },
+    { name: 'Boards Hub', url: canonical },
   ];
 
   const cbseMainAndFunnels = cbsePages.filter((p) => p.kind !== 'cbse-subject');
   const cbseClass10Subjects = cbsePages.filter((p) => p.kind === 'cbse-subject' && p.classLevel === 'Class 10');
   const cbseClass12Subjects = cbsePages.filter((p) => p.kind === 'cbse-subject' && p.classLevel === 'Class 12');
 
-  const h1 = `CBSE Class 10 & 12, CHSE +2 & BSE Odisha 10th Board Hub (${academicSession})`;
+  const h1 = `CBSE & State Board Exam Hub (${academicSession}): Class 10 & 12 Guides`;
   const description =
     `Unified board exam authority covering CBSE Class 10 & 12, BSE Odisha 10th (HSC), and CHSE Odisha +2: official syllabi, passing norms, grading rules, calculators, and SAMS / OJEE college admission pathways.`;
 

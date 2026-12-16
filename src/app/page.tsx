@@ -53,7 +53,7 @@ export function generateMetadata(): Metadata {
       `India College & Exam Hub: Colleges, CBSE & Exams ${academicSession}`,
       `India College & Exam Hub (${academicSession}) - Fees & Exams`,
     ],
-    description: `Explore All-India entrance exams (JEE Main, NEET UG, CUET, GATE, CLAT), CBSE & CHSE boards, education news, scholarships, and 79 verified Odisha colleges for ${academicSession}.`,
+    description: `Explore All-India entrance exams (JEE Main, NEET UG, CUET, GATE, CLAT), CBSE & state boards, education news, scholarships, and verified colleges for ${academicSession}.`,
     pathname: '/',
   });
 }
@@ -158,56 +158,35 @@ export default async function HomePage() {
             </div>
 
             <h1 className="text-2xl font-semibold tracking-[-0.6px] text-[#0f172a] sm:text-[32px] sm:leading-[1.15]">
-              Top Colleges in Odisha <span className="num-mono">{academicSession}</span>: Fees, Cutoffs, Admissions &amp; Rankings
+              Top Colleges, Exams &amp; Boards in India <span className="num-mono">{academicSession}</span>: Fees, Cutoffs &amp; Alerts
             </h1>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#475569]">
-              Compare Odisha&apos;s verified engineering, medical, diploma, law, pharmacy, MBA, MCA, BCA, and autonomous colleges across
-              JoSAA, OJEE, NEET-UG, CLAT, and SAMS Odisha portals.
+              Explore verified colleges, national and state entrance exams, CBSE &amp; state board updates, scholarships,
+              and calculators across JEE Main, NEET-UG, CUET, GATE, CLAT, JoSAA, and OJEE.
             </p>
 
             <div className="mt-4 flex flex-col gap-2.5 md:flex-row md:flex-wrap md:items-center md:gap-2">
               <Link prefetch={false}
-                href="/colleges-odisha/"
+                href="/colleges/"
                 className="inline-flex w-full shrink-0 items-center justify-center gap-1.5 rounded-lg bg-[#f35514] px-4 py-2.5 text-xs font-semibold text-white shadow-xs transition hover:bg-[#9a3412] md:w-auto md:py-2"
               >
-                <span>{`Explore All ${colleges.length} Odisha Colleges →`}</span>
+                <span>Explore All Colleges &rarr;</span>
               </Link>
 
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:contents">
-                <Link prefetch={false}
-                  href="/colleges-bhubaneswar/"
-                  className="inline-flex min-h-[38px] shrink-0 items-center justify-center gap-1.5 rounded-lg border border-slate-200/80 bg-white/90 px-3 py-1.5 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-orange-50/50 hover:text-orange-600 md:min-h-0"
-                >
-                  <AwardIcon className="h-3.5 w-3.5 shrink-0 text-[#f35514]" />
-                  <span className="truncate">Bhubaneswar Rankings</span>
-                </Link>
-                <Link prefetch={false}
-                  href="/top-10-colleges-in-odisha/"
-                  className="inline-flex min-h-[38px] shrink-0 items-center justify-center gap-1.5 rounded-lg border border-slate-200/80 bg-white/90 px-3 py-1.5 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-orange-50/50 hover:text-orange-600 md:min-h-0"
-                >
-                  <TrophyIcon className="h-3.5 w-3.5 shrink-0 text-[#f35514]" />
-                  <span className="truncate">{`Top 10 Colleges ${currentYear}`}</span>
-                </Link>
-                <Link prefetch={false}
-                  href="/top-diploma-colleges-in-odisha/"
-                  className="inline-flex min-h-[38px] shrink-0 items-center justify-center gap-1.5 rounded-lg border border-slate-200/80 bg-white/90 px-3 py-1.5 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-orange-50/50 hover:text-orange-600 md:min-h-0"
-                >
-                  <CpuIcon className="h-3.5 w-3.5 shrink-0 text-[#475569]" />
-                  <span className="truncate">Diploma &amp; Polytechnic</span>
-                </Link>
-                <Link prefetch={false}
-                  href="/compare/"
-                  className="inline-flex min-h-[38px] shrink-0 items-center justify-center gap-1.5 rounded-lg border border-slate-200/80 bg-white/90 px-3 py-1.5 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-orange-50/50 hover:text-orange-600 md:min-h-0"
-                >
-                  <ScaleIcon className="h-3.5 w-3.5 shrink-0 text-[#475569]" />
-                  <span className="truncate">Compare Colleges</span>
-                </Link>
                 <Link prefetch={false}
                   href="/exams/"
                   className="inline-flex min-h-[38px] shrink-0 items-center justify-center gap-1.5 rounded-lg border border-slate-200/80 bg-white/90 px-3 py-1.5 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-orange-50/50 hover:text-orange-600 md:min-h-0"
                 >
                   <BookOpenIcon className="h-3.5 w-3.5 shrink-0 text-[#f35514]" />
                   <span className="truncate">All-India Exams</span>
+                </Link>
+                <Link prefetch={false}
+                  href="/cbse-board/"
+                  className="inline-flex min-h-[38px] shrink-0 items-center justify-center gap-1.5 rounded-lg border border-slate-200/80 bg-white/90 px-3 py-1.5 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-orange-50/50 hover:text-orange-600 md:min-h-0"
+                >
+                  <AwardIcon className="h-3.5 w-3.5 shrink-0 text-[#f35514]" />
+                  <span className="truncate">{`CBSE Board ${currentYear + 1}`}</span>
                 </Link>
                 <Link prefetch={false}
                   href="/tools/marks-percentile-estimator/"
@@ -217,11 +196,32 @@ export default async function HomePage() {
                   <span className="truncate">Percentile Estimator</span>
                 </Link>
                 <Link prefetch={false}
-                  href="/boards/"
+                  href="/top-10-colleges-in-odisha/"
+                  className="inline-flex min-h-[38px] shrink-0 items-center justify-center gap-1.5 rounded-lg border border-slate-200/80 bg-white/90 px-3 py-1.5 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-orange-50/50 hover:text-orange-600 md:min-h-0"
+                >
+                  <TrophyIcon className="h-3.5 w-3.5 shrink-0 text-[#f35514]" />
+                  <span className="truncate">{`Top 10 Colleges ${currentYear}`}</span>
+                </Link>
+                <Link prefetch={false}
+                  href="/compare/"
+                  className="inline-flex min-h-[38px] shrink-0 items-center justify-center gap-1.5 rounded-lg border border-slate-200/80 bg-white/90 px-3 py-1.5 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-orange-50/50 hover:text-orange-600 md:min-h-0"
+                >
+                  <ScaleIcon className="h-3.5 w-3.5 shrink-0 text-[#475569]" />
+                  <span className="truncate">Compare Colleges</span>
+                </Link>
+                <Link prefetch={false}
+                  href="/top-diploma-colleges-in-odisha/"
+                  className="inline-flex min-h-[38px] shrink-0 items-center justify-center gap-1.5 rounded-lg border border-slate-200/80 bg-white/90 px-3 py-1.5 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-orange-50/50 hover:text-orange-600 md:min-h-0"
+                >
+                  <CpuIcon className="h-3.5 w-3.5 shrink-0 text-[#475569]" />
+                  <span className="truncate">Diploma &amp; Polytechnic</span>
+                </Link>
+                <Link prefetch={false}
+                  href="/news/"
                   className="col-span-2 inline-flex min-h-[38px] shrink-0 items-center justify-center gap-1.5 rounded-lg border border-slate-200/80 bg-white/90 px-3 py-1.5 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-orange-50/50 hover:text-orange-600 sm:col-span-1 md:min-h-0"
                 >
-                  <BookOpenIcon className="h-3.5 w-3.5 shrink-0 text-[#475569]" />
-                  <span className="truncate">CBSE &amp; CHSE Boards</span>
+                  <FileCheckIcon className="h-3.5 w-3.5 shrink-0 text-[#15803d]" />
+                  <span className="truncate">Latest News &amp; Alerts</span>
                 </Link>
               </div>
             </div>
@@ -240,16 +240,16 @@ export default async function HomePage() {
                   <span className="truncate">Counselling Portals</span>
                 </span>
                 <span className="flex shrink-0 items-center gap-1 text-xs font-semibold text-[#0f172a]">
-                  <Link prefetch={false} href="/ojee-counselling-odisha/" className="text-[#f35514] hover:text-orange-600 hover:underline">
-                    OJEE
+                  <Link prefetch={false} href="/exams/jee-main-2027/" className="text-[#f35514] hover:text-orange-600 hover:underline">
+                    JEE
                   </Link>
                   <span className="text-slate-300">·</span>
-                  <Link prefetch={false} href="/sams-odisha-plus-3-admission/" className="text-[#f35514] hover:text-orange-600 hover:underline">
-                    SAMS +3
+                  <Link prefetch={false} href="/exams/neet-ug-2027/" className="text-[#f35514] hover:text-orange-600 hover:underline">
+                    NEET
                   </Link>
                   <span className="text-slate-300">·</span>
-                  <Link prefetch={false} href="/odisha-btech-cutoff-jee-main/" className="text-[#f35514] hover:text-orange-600 hover:underline">
-                    JoSAA
+                  <Link prefetch={false} href="/exams/cuet-ug-2027/" className="text-[#f35514] hover:text-orange-600 hover:underline">
+                    CUET
                   </Link>
                 </span>
               </div>
@@ -290,12 +290,12 @@ export default async function HomePage() {
                   <span className="truncate">Scholarships</span>
                 </span>
                 <span className="flex shrink-0 items-center gap-1 text-xs font-semibold">
-                  <Link prefetch={false} href="/ossp-odisha-scholarship-portal/" className="text-[#f35514] hover:text-orange-600 hover:underline">
-                    OSSP
-                  </Link>
-                  <span className="text-slate-300">+</span>
                   <Link prefetch={false} href="/national-scholarship-portal/" className="text-[#f35514] hover:text-orange-600 hover:underline">
                     NSP
+                  </Link>
+                  <span className="text-slate-300">+</span>
+                  <Link prefetch={false} href="/ossp-odisha-scholarship-portal/" className="text-[#f35514] hover:text-orange-600 hover:underline">
+                    OSSP
                   </Link>
                 </span>
               </div>
@@ -305,27 +305,27 @@ export default async function HomePage() {
       </section>
 
       {/* Course & Stream Quick Pills */}
-      <CourseNavChips items={courseNavItems} ariaLabel="Browse Odisha colleges by stream or course" />
+      <CourseNavChips items={courseNavItems} ariaLabel="Browse colleges by stream or course" />
 
       {/* Latest News & Exam Alerts Strip */}
       <LatestNewsStrip
         posts={latestNews}
         heading="Latest News & Exam Alerts"
-        subheading="Verified CHSE Odisha, CBSE 2027, entrance exam & scholarship updates"
+        subheading="Verified CBSE 2027, board exams, entrance exams & scholarship updates"
       />
 
       {/* Featured Verified Colleges — Horizontal Scroll Showcase */}
       <HorizontalCarousel
-        ariaLabel="Featured verified Odisha colleges"
+        ariaLabel="Featured verified colleges"
         title={
           <>
-            Featured Verified Odisha Colleges (<span className="num-mono">{academicSession}</span>)
+            Featured Verified Colleges (<span className="num-mono">{academicSession}</span>)
           </>
         }
-        subtitle="Swipe flagship NIRF-ranked, INI, state government & top private campuses"
+        subtitle="Swipe flagship NIRF-ranked, INI, government & top private campuses"
         icon={<AwardIcon className="h-4 w-4" />}
         iconTone="brand"
-        actionHref="/colleges/odisha/"
+        actionHref="/colleges/"
         actionLabel={`Browse All ${colleges.length}`}
         scrollStep={340}
       >
@@ -341,7 +341,7 @@ export default async function HomePage() {
         <HorizontalCarousel
           embedded
           ariaLabel="Browse by stream and institution category"
-          title="Browse Odisha Colleges by Stream & Category"
+          title="Browse Colleges by Stream & Category"
           icon={<CompassIcon className="h-4 w-4" />}
           iconTone="brand"
           actionHref="/colleges/"
@@ -372,7 +372,7 @@ export default async function HomePage() {
           <HorizontalCarousel
             embedded
             ariaLabel="Course-wise directories"
-            title="Course-Wise Odisha Directories"
+            title="Course-Wise College Directories"
             icon={<LayersIcon className="h-4 w-4" />}
             iconTone="sky"
             scrollStep={260}
@@ -406,7 +406,7 @@ export default async function HomePage() {
             <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[#bbf7d0] bg-[#f0fdf4] text-[#15803d]">
               <MapPinIcon className="h-3.5 w-3.5" />
             </span>
-            <h2 className="text-sm font-semibold text-[#0f172a] sm:text-base">Major Education Hubs in Odisha</h2>
+            <h2 className="text-sm font-semibold text-[#0f172a] sm:text-base">Major Education Hubs</h2>
           </div>
 
           <div
@@ -524,7 +524,7 @@ export default async function HomePage() {
             icon={<ScaleIcon className="h-4 w-4" />}
             iconTone="sky"
             actionHref="/compare/"
-            actionLabel="Compare Odisha Colleges"
+            actionLabel="Compare Colleges"
             scrollStep={260}
           >
             {comparisonPages.map((cmp) => (
@@ -551,10 +551,10 @@ export default async function HomePage() {
       <div className="card-editorial space-y-5 p-4 sm:p-5">
         <HorizontalCarousel
           embedded
-          ariaLabel="CBSE and Odisha CHSE BSE board guides"
+          ariaLabel="CBSE and state board guides"
           title={
             <>
-              CBSE, BSE 10th &amp; CHSE +2 Board Guides (<span className="num-mono">{academicSession}</span>)
+              CBSE &amp; State Board Guides (<span className="num-mono">{academicSession}</span>)
             </>
           }
           icon={<BookOpenIcon className="h-4 w-4" />}
@@ -628,7 +628,7 @@ export default async function HomePage() {
         <div className="border-t border-[#f1f5f9] pt-4">
           <HorizontalCarousel
             embedded
-            ariaLabel="Odisha entrance exam hubs and interactive tools"
+            ariaLabel="Entrance exam hubs and interactive tools"
             title={
               <>
                 Entrance Exam Hubs &amp; Interactive Calculators (<span className="num-mono">{currentYear}</span>)
@@ -678,30 +678,6 @@ export default async function HomePage() {
       <section aria-label="National and State Scholarship Portals">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Link prefetch={false}
-            href="/ossp-odisha-scholarship-portal/"
-            className="card-editorial-hover flex h-full items-start gap-3.5 p-4"
-          >
-            <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#bbf7d0] bg-[#f0fdf4] text-[#15803d]">
-              <LandmarkIcon className="h-5 w-5" />
-            </span>
-            <div className="min-w-0 flex-1">
-              <div className="text-[11px] font-semibold uppercase tracking-[0.3px] text-[#15803d]">
-                Odisha State Scholarship Portal
-              </div>
-              <div className="mt-0.5 text-sm font-semibold text-[#0f172a] sm:text-[15px]">
-                OSSP Odisha: e-Medhabruti, Post-Matric &amp; Status ({currentYear})
-              </div>
-              <p className="mt-1 line-clamp-2 text-xs text-[#475569]">
-                Eligibility finder for e-Medhabruti, Gopabandhu GSSY, Nirman Shramik, Green Passage &amp; Krishi Vidya Nidhi.
-              </p>
-              <div className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[#f35514]">
-                <span>Open OSSP Guide</span>
-                <ArrowRightIcon className="h-3.5 w-3.5" />
-              </div>
-            </div>
-          </Link>
-
-          <Link prefetch={false}
             href="/national-scholarship-portal/"
             className="card-editorial-hover flex h-full items-start gap-3.5 p-4"
           >
@@ -720,6 +696,30 @@ export default async function HomePage() {
               </p>
               <div className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[#f35514]">
                 <span>Open NSP Guide</span>
+                <ArrowRightIcon className="h-3.5 w-3.5" />
+              </div>
+            </div>
+          </Link>
+
+          <Link prefetch={false}
+            href="/ossp-odisha-scholarship-portal/"
+            className="card-editorial-hover flex h-full items-start gap-3.5 p-4"
+          >
+            <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#bbf7d0] bg-[#f0fdf4] text-[#15803d]">
+              <LandmarkIcon className="h-5 w-5" />
+            </span>
+            <div className="min-w-0 flex-1">
+              <div className="text-[11px] font-semibold uppercase tracking-[0.3px] text-[#15803d]">
+                State Scholarship Portal
+              </div>
+              <div className="mt-0.5 text-sm font-semibold text-[#0f172a] sm:text-[15px]">
+                OSSP Odisha: e-Medhabruti, Post-Matric &amp; Status ({currentYear})
+              </div>
+              <p className="mt-1 line-clamp-2 text-xs text-[#475569]">
+                Eligibility finder for e-Medhabruti, Gopabandhu GSSY, Nirman Shramik, Green Passage &amp; Krishi Vidya Nidhi.
+              </p>
+              <div className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[#f35514]">
+                <span>Open OSSP Guide</span>
                 <ArrowRightIcon className="h-3.5 w-3.5" />
               </div>
             </div>
