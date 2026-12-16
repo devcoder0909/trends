@@ -94,13 +94,13 @@ export function MobileBottomNav() {
               href={tab.href}
               aria-current={active ? 'page' : undefined}
               className={`relative flex flex-col items-center justify-center gap-0.5 px-1 text-[10.5px] font-semibold transition active:bg-[#fff3ee] ${
-                active ? 'text-[#ff5522]' : 'text-[#475569] hover:text-[#ff5522]'
+                active ? 'text-[#c2410c]' : 'text-[#475569] hover:text-[#c2410c]'
               }`}
             >
               {active && (
                 <span
                   aria-hidden="true"
-                  className="absolute inset-x-4 top-0 h-0.5 rounded-b-full bg-[#ff5522]"
+                  className="absolute inset-x-4 top-0 h-0.5 rounded-b-full bg-[#c2410c]"
                 />
               )}
               <Icon className="h-4 w-4 shrink-0" />

@@ -626,7 +626,7 @@ export function CollegeDirectory({
           className="w-full max-h-[80vh] overflow-y-auto rounded-t-2xl border-t border-[#e2e8f0] bg-white p-4 pb-[calc(1.25rem+env(safe-area-inset-bottom))] shadow-[0_8px_24px_rgba(15,23,42,0.14)] sm:absolute sm:left-0 sm:top-full sm:mt-2 sm:max-h-none sm:max-w-md sm:rounded-xl sm:border sm:p-4"
         >
           <div className="mb-2.5 flex items-center justify-between sm:hidden">
-            <span className="text-xs font-semibold uppercase tracking-wide text-[#64748b]">
+            <span className="text-xs font-semibold uppercase tracking-wide text-[#475569]">
               Filter by {titles[openPopover]}
             </span>
             <button
@@ -658,7 +658,7 @@ export function CollegeDirectory({
               <button
                 type="button"
                 onClick={handleClearCurrent}
-                className="shrink-0 text-xs font-semibold text-[#ff5522] hover:underline"
+                className="shrink-0 text-xs font-semibold text-[#c2410c] hover:underline"
               >
                 Clear
               </button>
@@ -666,7 +666,7 @@ export function CollegeDirectory({
           </div>
 
           {filteredOpts.length === 0 ? (
-            <p className="py-2 text-xs text-[#64748b]">No matching {titles[openPopover].toLowerCase()} options.</p>
+            <p className="py-2 text-xs text-[#475569]">No matching {titles[openPopover].toLowerCase()} options.</p>
           ) : (
             <div className="flex max-h-56 flex-wrap gap-2 overflow-y-auto">
               {filteredOpts.map((opt) => {
@@ -678,12 +678,12 @@ export function CollegeDirectory({
                     onClick={() => handleSelect(opt.value)}
                     className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition ${
                       selected
-                        ? 'bg-[#ff5522] text-white'
-                        : 'border border-[#e2e8f0] bg-white text-[#1e293b] hover:border-[#ffcab8] hover:text-[#ff5522]'
+                        ? 'bg-[#c2410c] text-white'
+                        : 'border border-[#e2e8f0] bg-white text-[#1e293b] hover:border-[#ffcab8] hover:text-[#c2410c]'
                     }`}
                   >
                     <span>{opt.label}</span>
-                    <span className={`num-mono text-[10px] ${selected ? 'text-white/85' : 'text-[#64748b]'}`}>
+                    <span className={`num-mono text-[10px] ${selected ? 'text-white/85' : 'text-[#475569]'}`}>
                       ({opt.count})
                     </span>
                   </button>
@@ -728,7 +728,7 @@ export function CollegeDirectory({
                   {idx === breadcrumbs.length - 1 ? (
                     <span className="font-semibold text-[#0f172a]">{crumb.name}</span>
                   ) : (
-                    <Link href={crumb.href} className="font-medium text-[#ff5522] hover:underline">
+                    <Link href={crumb.href} className="font-medium text-[#c2410c] hover:underline">
                       {crumb.name}
                     </Link>
                   )}
@@ -742,7 +742,7 @@ export function CollegeDirectory({
               <ShieldCheckIcon className="h-3.5 w-3.5" />
               <span>Verified Data · Updated <span className="num-mono">{lastUpdatedDisplay}</span></span>
             </span>
-            <span className="num-mono rounded border border-[#ffcab8] bg-[#fff3ee] px-2.5 py-0.5 text-[#ff5522]">
+            <span className="num-mono rounded border border-[#ffcab8] bg-[#fff3ee] px-2.5 py-0.5 text-[#c2410c]">
               Session {academicSession}
             </span>
           </div>
@@ -770,7 +770,7 @@ export function CollegeDirectory({
               type="button"
               onClick={() => triggerScrollRef.current?.scrollBy({ left: -200, behavior: 'smooth' })}
               aria-label="Scroll filters left"
-              className="z-10 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#e2e8f0] bg-white text-[#475569] shadow-xs transition hover:border-[#ffcab8] hover:text-[#ff5522]"
+              className="z-10 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#e2e8f0] bg-white text-[#475569] shadow-xs transition hover:border-[#ffcab8] hover:text-[#c2410c]"
             >
               <ChevronLeftIcon className="h-4 w-4" />
             </button>
@@ -799,7 +799,7 @@ export function CollegeDirectory({
                 aria-expanded={allFiltersOpen}
                 className={`inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-xs font-semibold transition sm:h-8 sm:px-3 ${
                   allFiltersOpen || activeChips.length > 0
-                    ? 'border-[#ffcab8] bg-[#fff3ee] text-[#ff5522]'
+                    ? 'border-[#ffcab8] bg-[#fff3ee] text-[#c2410c]'
                     : 'border-[#e2e8f0] bg-[#f8fafc] text-[#0f172a] hover:border-[#ffcab8]'
                 }`}
               >
@@ -820,8 +820,8 @@ export function CollegeDirectory({
                       aria-expanded={isOpen}
                       className={`inline-flex h-10 shrink-0 items-center gap-1 rounded-full border px-3.5 text-xs font-semibold transition sm:h-8 sm:px-3 ${
                         isOpen || hasVal
-                          ? 'border-[#ffcab8] bg-[#fff3ee] text-[#ff5522]'
-                          : 'border-[#e2e8f0] bg-white text-[#1e293b] hover:border-[#ffcab8] hover:text-[#ff5522]'
+                          ? 'border-[#ffcab8] bg-[#fff3ee] text-[#c2410c]'
+                          : 'border-[#e2e8f0] bg-white text-[#1e293b] hover:border-[#ffcab8] hover:text-[#c2410c]'
                       }`}
                     >
                       <span>{pill.activeValue ? `${pill.label}: ${pill.activeValue}` : pill.label}</span>
@@ -835,7 +835,7 @@ export function CollegeDirectory({
                 onClick={() => updateFilters((p) => ({ ...p, savedOnly: !p.savedOnly }))}
                 className={`inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-xs font-semibold transition sm:h-8 sm:px-3 ${
                   filters.savedOnly
-                    ? 'border-[#ffcab8] bg-[#fff3ee] text-[#ff5522]'
+                    ? 'border-[#ffcab8] bg-[#fff3ee] text-[#c2410c]'
                     : 'border-[#e2e8f0] bg-white text-[#1e293b] hover:border-[#ffcab8]'
                 }`}
               >
@@ -857,7 +857,7 @@ export function CollegeDirectory({
               type="button"
               onClick={() => triggerScrollRef.current?.scrollBy({ left: 200, behavior: 'smooth' })}
               aria-label="Scroll filters right"
-              className="z-10 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#e2e8f0] bg-white text-[#475569] shadow-xs transition hover:border-[#ffcab8] hover:text-[#ff5522]"
+              className="z-10 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#e2e8f0] bg-white text-[#475569] shadow-xs transition hover:border-[#ffcab8] hover:text-[#c2410c]"
             >
               <ChevronRightIcon className="h-4 w-4" />
             </button>
@@ -871,7 +871,7 @@ export function CollegeDirectory({
         {allFiltersOpen && (
           <div className="mt-3 grid grid-cols-1 gap-3 border-t border-[#f1f5f9] pt-3 sm:grid-cols-2 lg:grid-cols-4">
             <div>
-              <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wide text-[#64748b]">Stream</label>
+              <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wide text-[#475569]">Stream</label>
               <select
                 value={filters.stream || ''}
                 onChange={(e) => updateFilters((p) => handleStreamChange(e.target.value || null, p))}
@@ -886,7 +886,7 @@ export function CollegeDirectory({
               </select>
             </div>
             <div>
-              <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wide text-[#64748b]">Degree</label>
+              <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wide text-[#475569]">Degree</label>
               <select
                 value={filters.degree || ''}
                 onChange={(e) => updateFilters((p) => handleDegreeChange(e.target.value || null, p))}
@@ -902,7 +902,7 @@ export function CollegeDirectory({
             </div>
             {!lockCity && (
               <div>
-                <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wide text-[#64748b]">City</label>
+                <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wide text-[#475569]">City</label>
                 <select
                   value={filters.city || ''}
                   onChange={(e) => updateFilters((p) => ({ ...p, city: e.target.value || null }))}
@@ -918,7 +918,7 @@ export function CollegeDirectory({
               </div>
             )}
             <div>
-              <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wide text-[#64748b]">Entrance Exam</label>
+              <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wide text-[#475569]">Entrance Exam</label>
               <select
                 value={filters.exam || ''}
                 onChange={(e) => updateFilters((p) => ({ ...p, exam: e.target.value || null }))}
@@ -944,7 +944,7 @@ export function CollegeDirectory({
                 type="button"
                 onClick={chip.clear}
                 aria-label={`Remove ${chip.label} filter`}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#ffcab8] bg-[#fff3ee] px-3 py-1 font-semibold text-[#ff5522] transition hover:bg-[#ffe4d9]"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#ffcab8] bg-[#fff3ee] px-3 py-1 font-semibold text-[#c2410c] transition hover:bg-[#ffe4d9]"
               >
                 <span>{chip.label}</span>
                 <XIcon className="h-3 w-3" />
@@ -953,7 +953,7 @@ export function CollegeDirectory({
             <button
               type="button"
               onClick={clearAllFilters}
-              className="px-1.5 text-xs font-semibold text-[#475569] underline hover:text-[#ff5522]"
+              className="px-1.5 text-xs font-semibold text-[#475569] underline hover:text-[#c2410c]"
             >
               Clear All
             </button>
@@ -965,7 +965,7 @@ export function CollegeDirectory({
       <div className="card-editorial flex flex-col gap-2.5 px-3.5 py-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-3 sm:px-4">
         <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
           <div className="text-sm font-semibold text-[#0f172a]">
-            Found <span className="num-mono text-[#ff5522]">{rankedAndSorted.length}</span> Colleges
+            Found <span className="num-mono text-[#c2410c]">{rankedAndSorted.length}</span> Colleges
           </div>
           <div className="relative w-full sm:w-64">
             <SearchIcon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#94a3b8] sm:left-2.5 sm:h-3.5 sm:w-3.5" />
@@ -989,7 +989,7 @@ export function CollegeDirectory({
                 setViewMode('table');
               }}
               className={`inline-flex h-9 items-center gap-1 rounded-md px-2.5 transition sm:h-7 ${
-                viewMode === 'table' ? 'bg-white text-[#ff5522] shadow-[0_1px_2px_rgba(15,23,42,0.06)]' : 'text-[#475569] hover:text-[#0f172a]'
+                viewMode === 'table' ? 'bg-white text-[#c2410c] shadow-[0_1px_2px_rgba(15,23,42,0.06)]' : 'text-[#475569] hover:text-[#0f172a]'
               }`}
             >
               <TableIcon className="h-3.5 w-3.5" />
@@ -1002,7 +1002,7 @@ export function CollegeDirectory({
                 setViewMode('cards');
               }}
               className={`inline-flex h-9 items-center gap-1 rounded-md px-2.5 transition sm:h-7 ${
-                viewMode === 'cards' ? 'bg-white text-[#ff5522] shadow-[0_1px_2px_rgba(15,23,42,0.06)]' : 'text-[#475569] hover:text-[#0f172a]'
+                viewMode === 'cards' ? 'bg-white text-[#c2410c] shadow-[0_1px_2px_rgba(15,23,42,0.06)]' : 'text-[#475569] hover:text-[#0f172a]'
               }`}
             >
               <LayoutGridIcon className="h-3.5 w-3.5" />
@@ -1035,7 +1035,7 @@ export function CollegeDirectory({
           <button
             type="button"
             onClick={clearAllFilters}
-            className="mt-3 rounded-lg bg-[#ff5522] px-4 py-2 text-xs font-semibold text-white hover:bg-[#e04416]"
+            className="mt-3 rounded-lg bg-[#c2410c] px-4 py-2 text-xs font-semibold text-white hover:bg-[#9a3412]"
           >
             Reset Filters
           </button>
@@ -1070,7 +1070,7 @@ export function CollegeDirectory({
 
                 return (
                   <tr key={c.slug}>
-                    <td className="num-mono align-top py-5 text-center font-semibold text-[#ff5522]">
+                    <td className="num-mono align-top py-5 text-center font-semibold text-[#c2410c]">
                       #{idx + 1}
                     </td>
                     <td className="align-top py-5">
@@ -1085,11 +1085,11 @@ export function CollegeDirectory({
                         <div className="min-w-0">
                           <Link
                             href={`/colleges/${c.slug}/`}
-                            className="font-semibold leading-snug text-[#0f172a] hover:text-[#ff5522] hover:underline"
+                            className="font-semibold leading-snug text-[#0f172a] hover:text-[#c2410c] hover:underline"
                           >
                             {c.name}
                           </Link>
-                          <div className="mt-0.5 text-xs text-[#64748b]">
+                          <div className="mt-0.5 text-xs text-[#475569]">
                             {c.cityName}, {c.stateName || 'India'} ·{' '}
                             <span className={isGovt ? 'font-semibold text-[#15803d]' : 'text-[#475569]'}>
                               {c.ownershipDisplay}
@@ -1150,7 +1150,7 @@ export function CollegeDirectory({
                       <div className="ml-auto flex w-40 flex-col gap-2">
                         <Link
                           href={`/colleges/${c.slug}/`}
-                          className="inline-flex h-8 w-full items-center justify-center gap-1 rounded-lg bg-[#ff5522] px-3 text-xs font-semibold text-white transition hover:bg-[#e04416]"
+                          className="inline-flex h-8 w-full items-center justify-center gap-1 rounded-lg bg-[#c2410c] px-3 text-xs font-semibold text-white transition hover:bg-[#9a3412]"
                         >
                           <span>View College</span>
                           <ArrowRightIcon className="h-3 w-3" />
@@ -1162,7 +1162,7 @@ export function CollegeDirectory({
                             aria-pressed={isSaved}
                             className={`inline-flex items-center gap-1 transition ${
                               isSaved
-                                ? 'font-semibold text-[#ff5522]'
+                                ? 'font-semibold text-[#c2410c]'
                                 : 'text-slate-500 hover:text-[#0f172a]'
                             }`}
                           >
@@ -1188,7 +1188,7 @@ export function CollegeDirectory({
                               target="_blank"
                               rel="noopener noreferrer"
                               aria-label={`Visit official website of ${c.shortName}`}
-                              className="inline-flex items-center text-slate-500 transition hover:text-[#ff5522]"
+                              className="inline-flex items-center text-slate-500 transition hover:text-[#c2410c]"
                             >
                               {'Site ↗'}
                             </a>
@@ -1226,7 +1226,7 @@ export function CollegeDirectory({
                           />
                           <span
                             className={`num-mono absolute -left-1.5 -top-1.5 rounded-md px-1.5 py-0.5 text-[10px] font-semibold shadow-xs ${
-                              idx < 3 ? 'bg-[#ff5522] text-white' : 'bg-[#0f172a] text-white'
+                              idx < 3 ? 'bg-[#c2410c] text-white' : 'bg-[#0f172a] text-white'
                             }`}
                           >
                             #{idx + 1}
@@ -1249,18 +1249,18 @@ export function CollegeDirectory({
                               </span>
                             )}
                             {c.nirfSummary && (
-                              <span className="num-mono shrink-0 rounded border border-[#ffcab8] bg-[#fff3ee] px-1.5 py-0.5 text-[#ff5522]">
+                              <span className="num-mono shrink-0 rounded border border-[#ffcab8] bg-[#fff3ee] px-1.5 py-0.5 text-[#c2410c]">
                                 {c.nirfSummary}
                               </span>
                             )}
                           </div>
 
                           <h3 className="line-clamp-2 min-h-[2.75rem] text-[15px] font-semibold leading-snug tracking-[-0.1px] text-[#0f172a]">
-                            <Link href={`/colleges/${c.slug}/`} className="hover:text-[#ff5522] hover:underline">
+                            <Link href={`/colleges/${c.slug}/`} className="hover:text-[#c2410c] hover:underline">
                               {c.name}
                             </Link>
                           </h3>
-                          <p className="mt-0.5 flex items-center gap-1 truncate text-xs text-[#64748b]">
+                          <p className="mt-0.5 flex items-center gap-1 truncate text-xs text-[#475569]">
                             <MapPinIcon className="h-3.5 w-3.5 shrink-0 text-[#94a3b8]" />
                             <span className="truncate">{c.cityName}, {c.stateName || 'India'} · {c.institutionType}</span>
                           </p>
@@ -1277,7 +1277,7 @@ export function CollegeDirectory({
                     <div className="divide-y divide-[#f1f5f9] rounded-lg border border-[#f1f5f9] bg-[#f8fafc] text-xs">
                       {item.cardCourses && (
                         <div className="flex items-center justify-between gap-4 px-3 py-2">
-                          <span className="shrink-0 whitespace-nowrap text-[11px] font-medium text-[#64748b]">Courses</span>
+                          <span className="shrink-0 whitespace-nowrap text-[11px] font-medium text-[#475569]">Courses</span>
                           <span className="whitespace-nowrap truncate text-right font-medium text-[#0f172a]">
                             {item.cardCourses}
                           </span>
@@ -1286,7 +1286,7 @@ export function CollegeDirectory({
 
                       {item.cardFee && (
                         <div className="flex items-center justify-between gap-4 px-3 py-2">
-                          <span className="shrink-0 whitespace-nowrap text-[11px] font-medium text-[#64748b]">Fees</span>
+                          <span className="shrink-0 whitespace-nowrap text-[11px] font-medium text-[#475569]">Fees</span>
                           <span className="num-mono whitespace-nowrap text-right font-semibold text-[#0f172a]">
                             {item.cardFee}
                           </span>
@@ -1295,7 +1295,7 @@ export function CollegeDirectory({
 
                       {item.cardPlacement && (
                         <div className="flex items-center justify-between gap-4 px-3 py-2">
-                          <span className="shrink-0 whitespace-nowrap text-[11px] font-medium text-[#64748b]">Placements</span>
+                          <span className="shrink-0 whitespace-nowrap text-[11px] font-medium text-[#475569]">Placements</span>
                           <span className="num-mono whitespace-nowrap text-right font-medium text-[#15803d]">
                             {item.cardPlacement}
                           </span>
@@ -1304,7 +1304,7 @@ export function CollegeDirectory({
 
                       {item.prioritizedExams.length > 0 && (
                         <div className="flex items-center justify-between gap-4 px-3 py-2">
-                          <span className="shrink-0 whitespace-nowrap text-[11px] font-medium text-[#64748b]">Entrance</span>
+                          <span className="shrink-0 whitespace-nowrap text-[11px] font-medium text-[#475569]">Entrance</span>
                           <span className="whitespace-nowrap truncate text-right font-medium text-[#0f172a]">
                             {item.prioritizedExams.slice(0, 2).join(', ')}
                           </span>
@@ -1321,7 +1321,7 @@ export function CollegeDirectory({
                         aria-pressed={isSaved}
                         className={`inline-flex h-8 items-center gap-1 rounded-lg px-2.5 text-xs font-medium transition ${
                           isSaved
-                            ? 'border border-[#ffcab8] bg-[#fff3ee] text-[#ff5522]'
+                            ? 'border border-[#ffcab8] bg-[#fff3ee] text-[#c2410c]'
                             : 'border border-[#e2e8f0] bg-white text-[#475569] hover:bg-[#f8fafc] hover:text-[#0f172a]'
                         }`}
                       >
@@ -1357,7 +1357,7 @@ export function CollegeDirectory({
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={`Visit official website of ${c.shortName}`}
-                          className="inline-flex h-8 items-center rounded-lg border border-[#e2e8f0] bg-white px-2.5 text-xs font-semibold text-[#475569] transition hover:border-[#ffcab8] hover:text-[#ff5522]"
+                          className="inline-flex h-8 items-center rounded-lg border border-[#e2e8f0] bg-white px-2.5 text-xs font-semibold text-[#475569] transition hover:border-[#ffcab8] hover:text-[#c2410c]"
                         >
                           {'Site ↗'}
                         </a>
@@ -1366,7 +1366,7 @@ export function CollegeDirectory({
 
                     <Link
                       href={`/colleges/${c.slug}/`}
-                      className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#ff5522] px-3.5 text-xs font-semibold text-white transition hover:bg-[#e04416]"
+                      className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#c2410c] px-3.5 text-xs font-semibold text-white transition hover:bg-[#9a3412]"
                     >
                       <span>View College</span>
                       <ArrowRightIcon className="h-3.5 w-3.5" />
@@ -1383,14 +1383,14 @@ export function CollegeDirectory({
                 <button
                   type="button"
                   onClick={() => setVisibleCount((prev) => prev + pageSize)}
-                  className="inline-flex items-center gap-2 rounded-lg border border-[#e2e8f0] bg-white px-5 py-2.5 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:text-[#ff5522]"
+                  className="inline-flex items-center gap-2 rounded-lg border border-[#e2e8f0] bg-white px-5 py-2.5 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:text-[#c2410c]"
                 >
                   <span>Show More Colleges ({Math.min(pageSize, overflowItems.length)} of {overflowItems.length} remaining)</span>
                 </button>
               </div>
 
               <nav aria-label="More verified colleges" className="card-editorial bg-[#f8fafc] p-4">
-                <div className="mb-2 text-[11px] font-semibold uppercase tracking-[0.3px] text-[#64748b]">
+                <div className="mb-2 text-[11px] font-semibold uppercase tracking-[0.3px] text-[#475569]">
                   More Verified Institutions ({overflowItems.length})
                 </div>
                 <ul className="grid grid-cols-1 gap-x-4 gap-y-1.5 text-xs sm:grid-cols-2 lg:grid-cols-3">
@@ -1398,7 +1398,7 @@ export function CollegeDirectory({
                     <li key={item.college.slug} className="truncate">
                       <Link
                         href={`/colleges/${item.college.slug}/`}
-                        className="font-medium text-[#1e293b] hover:text-[#ff5522] hover:underline"
+                        className="font-medium text-[#1e293b] hover:text-[#c2410c] hover:underline"
                       >
                         {item.college.name} ({item.college.cityName})
                       </Link>

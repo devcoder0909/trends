@@ -3,6 +3,13 @@
   "version": "2.0.0",
   "private": true,
   "type": "module",
+  "browserslist": [
+    "chrome >= 100",
+    "edge >= 100",
+    "firefox >= 100",
+    "safari >= 15.4",
+    "ios_saf >= 15.4"
+  ],
   "description": "Production-ready, SEO-optimized Odisha College Directory built with Next.js App Router, TypeScript, and Tailwind CSS.",
   "scripts": {
     "dev": "next dev",

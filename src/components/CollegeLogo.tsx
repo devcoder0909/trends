@@ -71,18 +71,24 @@ export function CollegeLogo({
       className={`inline-flex shrink-0 items-center justify-center overflow-hidden rounded-lg border border-slate-200 bg-white ${sizeClass} ${className}`}
     >
       {showImage ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={logoUrl as string}
-          alt={`${displayName} official logo`}
-          width={px}
-          height={px}
-          loading={priority ? 'eager' : 'lazy'}
-          fetchPriority={priority ? 'high' : undefined}
-          decoding="async"
-          onError={() => setImgError(true)}
-          className="h-full w-full object-contain p-1"
-        />
+        <picture className="h-full w-full">
+          <source
+            srcSet={(logoUrl as string).replace(/\.(png|jpe?g)$/i, '.webp')}
+            type="image/webp"
+          />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={logoUrl as string}
+            alt={`${displayName} official logo`}
+            width={px}
+            height={px}
+            loading={priority ? 'eager' : 'lazy'}
+            fetchPriority={priority ? 'high' : undefined}
+            decoding="async"
+            onError={() => setImgError(true)}
+            className="h-full w-full object-contain p-1"
+          />
+        </picture>
       ) : (
         <span
           aria-hidden="true"

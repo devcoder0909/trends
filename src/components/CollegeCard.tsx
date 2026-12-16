@@ -89,19 +89,19 @@ export function CollegeCard({
                 </span>
               )}
               {college.nirfSummary && (
-                <span className="num-mono rounded border border-[#ffcab8] bg-[#fff3ee] px-1.5 py-0.5 text-[10px] font-semibold text-[#ff5522]">
+                <span className="num-mono rounded border border-[#ffcab8] bg-[#fff3ee] px-1.5 py-0.5 text-[10px] font-semibold text-[#c2410c]">
                   {college.nirfSummary}
                 </span>
               )}
             </div>
 
             <h3 className="line-clamp-2 min-h-[2.75rem] text-[15px] font-semibold leading-[1.35] text-[#0f172a]">
-              <Link href={`/colleges/${college.slug}/`} className="hover:text-[#ff5522] hover:underline">
+              <Link href={`/colleges/${college.slug}/`} className="hover:text-[#c2410c] hover:underline">
                 {college.name}
               </Link>
             </h3>
 
-            <p className="mt-1 flex items-center gap-1 truncate text-xs text-[#64748b]">
+            <p className="mt-1 flex items-center gap-1 truncate text-xs text-[#475569]">
               <MapPinIcon className="h-3.5 w-3.5 shrink-0 text-[#94a3b8]" />
               <span className="truncate">{college.cityName}, {college.stateName || 'India'} · {college.institutionType}</span>
             </p>
@@ -111,7 +111,7 @@ export function CollegeCard({
         <div className="divide-y divide-[#f1f5f9] rounded-lg border border-[#f1f5f9] bg-[#f8fafc] text-xs">
           {coursesSummary && (
             <div className="flex items-center justify-between gap-2.5 px-3 py-2 sm:gap-4">
-              <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-[11px] font-medium text-[#64748b]">
+              <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-[11px] font-medium text-[#475569]">
                 <GraduationCapIcon className="h-3.5 w-3.5 text-[#94a3b8]" />
                 <span>Courses</span>
               </span>
@@ -123,14 +123,14 @@ export function CollegeCard({
 
           {extraTag && (
             <div className="flex items-center justify-between gap-2.5 px-3 py-2 sm:gap-4">
-              <span className="shrink-0 whitespace-nowrap text-[11px] font-medium text-[#64748b]">Entrance</span>
+              <span className="shrink-0 whitespace-nowrap text-[11px] font-medium text-[#475569]">Entrance</span>
               <span className="min-w-0 truncate text-right font-medium text-[#0f172a]">{extraTag}</span>
             </div>
           )}
 
           {primaryFee && (
             <div className="flex items-center justify-between gap-2.5 px-3 py-2 sm:gap-4">
-              <span className="shrink-0 whitespace-nowrap text-[11px] font-medium text-[#64748b]">Fees</span>
+              <span className="shrink-0 whitespace-nowrap text-[11px] font-medium text-[#475569]">Fees</span>
               <span className="num-mono min-w-0 truncate text-right font-medium text-[#0f172a]">
                 {primaryFee}
               </span>
@@ -139,7 +139,7 @@ export function CollegeCard({
 
           {concisePlacement && (
             <div className="flex items-center justify-between gap-2.5 px-3 py-2 sm:gap-4">
-              <span className="shrink-0 whitespace-nowrap text-[11px] font-medium text-[#64748b]">Placements</span>
+              <span className="shrink-0 whitespace-nowrap text-[11px] font-medium text-[#475569]">Placements</span>
               <span className="num-mono min-w-0 truncate text-right font-medium text-[#15803d]">
                 {concisePlacement}
               </span>
@@ -157,7 +157,7 @@ export function CollegeCard({
             aria-label={isSaved ? `Remove ${college.shortName} from shortlist` : `Save ${college.shortName}`}
             className={`inline-flex h-10 items-center gap-1 rounded-lg px-2.5 text-xs font-medium transition sm:h-8 ${
               isSaved
-                ? 'border border-[#ffcab8] bg-[#fff3ee] text-[#ff5522]'
+                ? 'border border-[#ffcab8] bg-[#fff3ee] text-[#c2410c]'
                 : 'border border-[#e2e8f0] bg-white text-[#475569] hover:bg-[#f8fafc] hover:text-[#0f172a]'
             }`}
           >
@@ -183,7 +183,7 @@ export function CollegeCard({
 
         <Link
           href={`/colleges/${college.slug}/`}
-          className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-[#ff5522] px-3.5 text-xs font-semibold text-white transition hover:bg-[#e04416] sm:h-8"
+          className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-[#c2410c] px-3.5 text-xs font-semibold text-white transition hover:bg-[#9a3412] sm:h-8"
         >
           <span>View College</span>
           <ArrowRightIcon className="h-3.5 w-3.5" />

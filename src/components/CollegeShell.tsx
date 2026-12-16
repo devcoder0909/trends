@@ -75,11 +75,11 @@ export async function CollegeShell({ college, activeTab, h1, subtitle, logoUrl, 
             </span>
           )}
           {nirf && (
-            <span className="num-mono rounded bg-[#fff3ee] px-2.5 py-1 text-[#ff5522]">
+            <span className="num-mono rounded bg-[#fff3ee] px-2.5 py-1 text-[#c2410c]">
               NIRF {nirf.year} {nirf.category} {nirf.rank ? `#${nirf.rank}` : `(${nirf.rankBand})`}
             </span>
           )}
-          <span className="num-mono inline-flex items-center gap-1 rounded bg-[#f8fafc] px-2.5 py-1 text-[#64748b]">
+          <span className="num-mono inline-flex items-center gap-1 rounded bg-[#f8fafc] px-2.5 py-1 text-[#475569]">
             <ShieldCheckIcon className="h-3.5 w-3.5 text-[#15803d]" />
             <span>Session {academicSession} · Updated {lastUpdatedDisplay}</span>
           </span>
@@ -98,7 +98,7 @@ export async function CollegeShell({ college, activeTab, h1, subtitle, logoUrl, 
             <h1 className="text-2xl font-semibold tracking-[-0.5px] text-[#0f172a] sm:text-[30px] sm:leading-[1.2]">
               {h1}
             </h1>
-            <p className="mt-1.5 inline-flex items-center gap-1.5 text-xs font-medium text-[#64748b]">
+            <p className="mt-1.5 inline-flex items-center gap-1.5 text-xs font-medium text-[#475569]">
               <MapPinIcon className="h-3.5 w-3.5 text-[#94a3b8]" />
               <span>{college.cityName}, Odisha</span>
             </p>
@@ -115,7 +115,7 @@ export async function CollegeShell({ college, activeTab, h1, subtitle, logoUrl, 
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Visit official website of ${focusName}`}
-              className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg bg-[#ff5522] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#e04416] sm:min-h-0"
+              className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg bg-[#c2410c] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#9a3412] sm:min-h-0"
             >
               <span>Visit</span>
               <ExternalLinkIcon className="h-3.5 w-3.5" />
@@ -131,7 +131,7 @@ export async function CollegeShell({ college, activeTab, h1, subtitle, logoUrl, 
                 href={t.href}
                 className={`shrink-0 rounded-full px-3.5 py-2 text-xs font-semibold transition sm:py-1.5 ${
                   activeTab === t.key
-                    ? 'border border-[#ffcab8] bg-[#fff3ee] text-[#ff5522]'
+                    ? 'border border-[#ffcab8] bg-[#fff3ee] text-[#c2410c]'
                     : 'bg-[#f1f5f9] text-[#1e293b] hover:bg-[#e2e8f0]'
                 }`}
               >

@@ -809,7 +809,7 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
               <MenuIcon className="h-5 w-5" />
             </button>
             <Link href="/" className="inline-flex min-w-0 items-center gap-2 font-semibold text-[#0f172a]">
-              <span className="inline-grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#ff5522] text-xs font-semibold text-white">
+              <span className="inline-grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#c2410c] text-xs font-semibold text-white">
                 OC
               </span>
               <span className="truncate text-sm tracking-tight">{siteName}</span>
@@ -824,7 +824,7 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
                 setMobileSearchOpen(true);
               }}
               aria-label="Search colleges, courses and exams"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-[#475569] transition hover:bg-[#f1f5f9] hover:text-[#ff5522]"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-[#475569] transition hover:bg-[#f1f5f9] hover:text-[#c2410c]"
             >
               <SearchIcon className="h-5 w-5" />
             </button>
@@ -832,10 +832,10 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
             <Link
               href="/colleges/odisha/"
               aria-label={`Saved shortlist (${shortlistedSlugs.length})`}
-              className="inline-flex h-11 min-w-[44px] items-center justify-center gap-1 rounded-lg px-2 text-xs font-semibold text-[#0f172a] transition hover:bg-[#fff3ee] hover:text-[#ff5522]"
+              className="inline-flex h-11 min-w-[44px] items-center justify-center gap-1 rounded-lg px-2 text-xs font-semibold text-[#0f172a] transition hover:bg-[#fff3ee] hover:text-[#c2410c]"
             >
-              <BookmarkIcon className="h-4 w-4 text-[#ff5522]" filled={shortlistedSlugs.length > 0} />
-              <span className="num-mono rounded-full bg-[#fff3ee] px-1.5 py-0.5 text-[11px] leading-none text-[#ff5522]">
+              <BookmarkIcon className="h-4 w-4 text-[#c2410c]" filled={shortlistedSlugs.length > 0} />
+              <span className="num-mono rounded-full bg-[#fff3ee] px-1.5 py-0.5 text-[11px] leading-none text-[#c2410c]">
                 {shortlistedSlugs.length}
               </span>
             </Link>
@@ -845,7 +845,7 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
         {/* Desktop & Tablet Top Bar (>= 768px) */}
         <div className="relative z-50 mx-auto hidden max-w-7xl items-center justify-between gap-4 px-4 py-2.5 sm:px-6 md:flex lg:px-8">
           <Link href="/" className="inline-flex shrink-0 items-center gap-2.5 font-semibold text-[#0f172a]">
-            <span className="inline-grid h-9 w-9 place-items-center rounded-lg bg-[#ff5522] text-xs font-semibold text-white">
+            <span className="inline-grid h-9 w-9 place-items-center rounded-lg bg-[#c2410c] text-xs font-semibold text-white">
               OC
             </span>
             <span className="text-sm tracking-tight lg:text-base">{siteName}</span>
@@ -885,7 +885,7 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
               />
               <button
                 type="submit"
-                className="shrink-0 rounded-md bg-[#ff5522] px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-[#e04416] sm:text-sm"
+                className="shrink-0 rounded-md bg-[#c2410c] px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-[#9a3412] sm:text-sm"
               >
                 Search
               </button>
@@ -895,7 +895,7 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
               <div className="absolute left-0 right-0 top-full z-50 mt-2 max-h-96 overflow-y-auto rounded-xl border border-[#e2e8f0] bg-white text-[#0f172a] shadow-[0_8px_24px_rgba(15,23,42,0.1)]">
                 {searchResults.hubs.length > 0 && (
                   <div className="border-b border-[#f1f5f9] p-3">
-                    <div className="px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.3px] text-[#64748b]">
+                    <div className="px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.3px] text-[#475569]">
                       Popular Portals &amp; Guides
                     </div>
                     {searchResults.hubs.map((hub) => (
@@ -906,7 +906,7 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
                         onClick={() => closeDesktopSearch(true)}
                         className="block rounded-lg px-3 py-2 hover:bg-[#fff3ee]"
                       >
-                        <div className="text-xs font-semibold text-[#ff5522]">{hub.title}</div>
+                        <div className="text-xs font-semibold text-[#c2410c]">{hub.title}</div>
                         <div className="text-[11px] text-[#475569]">{hub.subtitle}</div>
                       </Link>
                     ))}
@@ -915,7 +915,7 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
 
                 {searchResults.colleges.length > 0 && (
                   <div className="p-3">
-                    <div className="px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.3px] text-[#64748b]">
+                    <div className="px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.3px] text-[#475569]">
                       Verified Institutions
                     </div>
                     {searchResults.colleges.map((col) => (
@@ -932,7 +932,7 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
                             {col.cityName} · {col.ownership}
                           </div>
                         </div>
-                        <ArrowRightIcon className="h-3.5 w-3.5 text-[#ff5522]" />
+                        <ArrowRightIcon className="h-3.5 w-3.5 text-[#c2410c]" />
                       </Link>
                     ))}
                   </div>
@@ -949,11 +949,11 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
 
           <Link
             href="/colleges/odisha/"
-            className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-lg border border-[#e2e8f0] bg-[#f8fafc] px-3 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#ff5522]"
+            className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-lg border border-[#e2e8f0] bg-[#f8fafc] px-3 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#c2410c]"
           >
-            <BookmarkIcon className="h-3.5 w-3.5 text-[#ff5522]" filled={shortlistedSlugs.length > 0} />
+            <BookmarkIcon className="h-3.5 w-3.5 text-[#c2410c]" filled={shortlistedSlugs.length > 0} />
             <span>Saved</span>
-            <span className="num-mono rounded-full bg-white px-1.5 py-0.5 text-[11px] text-[#ff5522]">
+            <span className="num-mono rounded-full bg-white px-1.5 py-0.5 text-[11px] text-[#c2410c]">
               {shortlistedSlugs.length}
             </span>
           </Link>
@@ -1115,7 +1115,7 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
 
           <div className="flex-1 space-y-4 overflow-y-auto p-4">
             <div>
-              <div className="mb-2 text-[11px] font-semibold uppercase tracking-[0.3px] text-[#64748b]">
+              <div className="mb-2 text-[11px] font-semibold uppercase tracking-[0.3px] text-[#475569]">
                 Trending Quick Searches
               </div>
               <div className="flex flex-wrap gap-2">
@@ -1125,7 +1125,7 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
                       key={pill.label}
                       href={pill.href}
                       onClick={() => setMobileSearchOpen(false)}
-                      className="inline-flex min-h-[36px] items-center rounded-full border border-[#e2e8f0] bg-[#f8fafc] px-3.5 py-1.5 text-xs font-semibold text-[#1e293b] hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#ff5522]"
+                      className="inline-flex min-h-[36px] items-center rounded-full border border-[#e2e8f0] bg-[#f8fafc] px-3.5 py-1.5 text-xs font-semibold text-[#1e293b] hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#c2410c]"
                     >
                       {pill.label}
                     </Link>
@@ -1134,7 +1134,7 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
                       key={pill.label}
                       type="button"
                       onClick={() => setSearchQuery(pill.query || pill.label)}
-                      className="inline-flex min-h-[36px] items-center rounded-full border border-[#e2e8f0] bg-[#f8fafc] px-3.5 py-1.5 text-xs font-semibold text-[#1e293b] hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#ff5522]"
+                      className="inline-flex min-h-[36px] items-center rounded-full border border-[#e2e8f0] bg-[#f8fafc] px-3.5 py-1.5 text-xs font-semibold text-[#1e293b] hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#c2410c]"
                     >
                       {pill.label}
                     </button>
@@ -1145,7 +1145,7 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
 
             {searchResults.hubs.length > 0 && (
               <div>
-                <div className="mb-2 text-[11px] font-semibold uppercase tracking-[0.3px] text-[#64748b]">
+                <div className="mb-2 text-[11px] font-semibold uppercase tracking-[0.3px] text-[#475569]">
                   Courses, Exams &amp; Guides
                 </div>
                 <div className="divide-y divide-[#f1f5f9] rounded-xl border border-[#e2e8f0] bg-white">
@@ -1157,10 +1157,10 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
                       className="flex min-h-[44px] items-center justify-between gap-2 px-3.5 py-2.5 hover:bg-[#fff3ee]"
                     >
                       <div className="min-w-0">
-                        <div className="truncate text-xs font-semibold text-[#ff5522]">{hub.title}</div>
+                        <div className="truncate text-xs font-semibold text-[#c2410c]">{hub.title}</div>
                         <div className="truncate text-[11px] text-[#475569]">{hub.subtitle}</div>
                       </div>
-                      <ArrowRightIcon className="h-3.5 w-3.5 shrink-0 text-[#ff5522]" />
+                      <ArrowRightIcon className="h-3.5 w-3.5 shrink-0 text-[#c2410c]" />
                     </Link>
                   ))}
                 </div>
@@ -1169,7 +1169,7 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
 
             {searchResults.colleges.length > 0 && (
               <div>
-                <div className="mb-2 text-[11px] font-semibold uppercase tracking-[0.3px] text-[#64748b]">
+                <div className="mb-2 text-[11px] font-semibold uppercase tracking-[0.3px] text-[#475569]">
                   Matching Institutions
                 </div>
                 <div className="divide-y divide-[#f1f5f9] rounded-xl border border-[#e2e8f0] bg-white">
@@ -1186,7 +1186,7 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
                           {col.cityName} · {col.ownership} · {col.courses.slice(0, 2).join(', ')}
                         </div>
                       </div>
-                      <ArrowRightIcon className="h-3.5 w-3.5 shrink-0 text-[#ff5522]" />
+                      <ArrowRightIcon className="h-3.5 w-3.5 shrink-0 text-[#c2410c]" />
                     </Link>
                   ))}
                 </div>
@@ -1223,7 +1223,7 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
                 onClick={() => setMobileMenuOpen(false)}
                 className="inline-flex items-center gap-2 font-semibold text-[#0f172a]"
               >
-                <span className="inline-grid h-8 w-8 place-items-center rounded-lg bg-[#ff5522] text-xs font-semibold text-white">
+                <span className="inline-grid h-8 w-8 place-items-center rounded-lg bg-[#c2410c] text-xs font-semibold text-white">
                   OC
                 </span>
                 <span className="text-sm">{siteName}</span>
@@ -1255,7 +1255,7 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
                       <Link
                         href={cat.href}
                         onClick={() => setMobileMenuOpen(false)}
-                        className="flex min-h-[44px] flex-1 items-center px-2 text-sm font-semibold text-[#0f172a] hover:text-[#ff5522]"
+                        className="flex min-h-[44px] flex-1 items-center px-2 text-sm font-semibold text-[#0f172a] hover:text-[#c2410c]"
                       >
                         {cat.label}
                       </Link>
@@ -1264,9 +1264,9 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
                         onClick={() => toggleMobileCategory(cat.id)}
                         aria-expanded={isOpen}
                         aria-label={`Toggle ${cat.label} links`}
-                        className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-[#475569] hover:bg-[#f8fafc] hover:text-[#ff5522]"
+                        className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-[#475569] hover:bg-[#f8fafc] hover:text-[#c2410c]"
                       >
-                        <ChevronDownIcon className={`h-4 w-4 transition-transform ${isOpen ? 'rotate-180 text-[#ff5522]' : ''}`} />
+                        <ChevronDownIcon className={`h-4 w-4 transition-transform ${isOpen ? 'rotate-180 text-[#c2410c]' : ''}`} />
                       </button>
                     </div>
 
@@ -1277,7 +1277,7 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
                             key={lnk.href}
                             href={lnk.href}
                             onClick={() => setMobileMenuOpen(false)}
-                            className="flex min-h-[40px] items-center justify-between rounded-lg px-3 py-1.5 text-xs font-medium text-[#1e293b] hover:bg-white hover:text-[#ff5522]"
+                            className="flex min-h-[40px] items-center justify-between rounded-lg px-3 py-1.5 text-xs font-medium text-[#1e293b] hover:bg-white hover:text-[#c2410c]"
                           >
                             <span>{lnk.label}</span>
                             <ChevronRightIcon className="h-3.5 w-3.5 shrink-0 text-[#94a3b8]" />
@@ -1301,7 +1301,7 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
               <Link
                 href="/compare/"
                 onClick={() => setMobileMenuOpen(false)}
-                className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#ff5522] px-3 text-xs font-semibold text-white"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#c2410c] px-3 text-xs font-semibold text-white"
               >
                 Compare Colleges
               </Link>

@@ -58,10 +58,10 @@ export function generateMetadata(): Metadata {
 
 function renderStreamIcon(slug: string) {
   if (slug.includes('engineering') || slug.includes('btech') || slug.includes('diploma')) {
-    return <CpuIcon className="h-4 w-4 text-[#ff5522]" />;
+    return <CpuIcon className="h-4 w-4 text-[#c2410c]" />;
   }
   if (slug.includes('mba') || slug.includes('bba') || slug.includes('management')) {
-    return <BriefcaseIcon className="h-4 w-4 text-[#ff5522]" />;
+    return <BriefcaseIcon className="h-4 w-4 text-[#c2410c]" />;
   }
   if (slug.includes('medical') || slug.includes('pharmacy') || slug.includes('nursing')) {
     return <StethoscopeIcon className="h-4 w-4 text-[#15803d]" />;
@@ -145,7 +145,7 @@ export default async function HomePage() {
                   <span className="num-mono">{colleges.length}</span> Verified Institutions
                 </span>
               </span>
-              <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#ffcab8] bg-[#fff3ee] px-2.5 py-0.5 text-[#ff5522]">
+              <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#ffcab8] bg-[#fff3ee] px-2.5 py-0.5 text-[#c2410c]">
                 <ShieldCheckIcon className="h-3.5 w-3.5" />
                 <span>
                   Session <span className="num-mono">{academicSession}</span>
@@ -164,7 +164,7 @@ export default async function HomePage() {
             <div className="mt-4 flex flex-col gap-2.5 md:flex-row md:flex-wrap md:items-center md:gap-2">
               <Link
                 href="/colleges-odisha/"
-                className="inline-flex w-full shrink-0 items-center justify-center gap-1.5 rounded-lg bg-[#ff5522] px-4 py-2.5 text-xs font-semibold text-white shadow-xs transition hover:bg-[#e04416] md:w-auto md:py-2"
+                className="inline-flex w-full shrink-0 items-center justify-center gap-1.5 rounded-lg bg-[#c2410c] px-4 py-2.5 text-xs font-semibold text-white shadow-xs transition hover:bg-[#9a3412] md:w-auto md:py-2"
               >
                 <span>{`Explore All ${colleges.length} Odisha Colleges →`}</span>
               </Link>
@@ -174,35 +174,35 @@ export default async function HomePage() {
                   href="/colleges-bhubaneswar/"
                   className="inline-flex min-h-[38px] shrink-0 items-center justify-center gap-1.5 rounded-lg border border-slate-200/80 bg-white/90 px-3 py-1.5 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-orange-50/50 hover:text-orange-600 md:min-h-0"
                 >
-                  <AwardIcon className="h-3.5 w-3.5 shrink-0 text-[#ff5522]" />
+                  <AwardIcon className="h-3.5 w-3.5 shrink-0 text-[#c2410c]" />
                   <span className="truncate">Bhubaneswar Rankings</span>
                 </Link>
                 <Link
                   href="/top-10-colleges-in-odisha/"
                   className="inline-flex min-h-[38px] shrink-0 items-center justify-center gap-1.5 rounded-lg border border-slate-200/80 bg-white/90 px-3 py-1.5 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-orange-50/50 hover:text-orange-600 md:min-h-0"
                 >
-                  <TrophyIcon className="h-3.5 w-3.5 shrink-0 text-[#ff5522]" />
+                  <TrophyIcon className="h-3.5 w-3.5 shrink-0 text-[#c2410c]" />
                   <span className="truncate">{`Top 10 Colleges ${currentYear}`}</span>
                 </Link>
                 <Link
                   href="/top-diploma-colleges-in-odisha/"
                   className="inline-flex min-h-[38px] shrink-0 items-center justify-center gap-1.5 rounded-lg border border-slate-200/80 bg-white/90 px-3 py-1.5 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-orange-50/50 hover:text-orange-600 md:min-h-0"
                 >
-                  <CpuIcon className="h-3.5 w-3.5 shrink-0 text-[#64748b]" />
+                  <CpuIcon className="h-3.5 w-3.5 shrink-0 text-[#475569]" />
                   <span className="truncate">Diploma &amp; Polytechnic</span>
                 </Link>
                 <Link
                   href="/compare/"
                   className="inline-flex min-h-[38px] shrink-0 items-center justify-center gap-1.5 rounded-lg border border-slate-200/80 bg-white/90 px-3 py-1.5 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-orange-50/50 hover:text-orange-600 md:min-h-0"
                 >
-                  <ScaleIcon className="h-3.5 w-3.5 shrink-0 text-[#64748b]" />
+                  <ScaleIcon className="h-3.5 w-3.5 shrink-0 text-[#475569]" />
                   <span className="truncate">Compare Colleges</span>
                 </Link>
                 <Link
                   href="/boards/"
                   className="col-span-2 inline-flex min-h-[38px] shrink-0 items-center justify-center gap-1.5 rounded-lg border border-slate-200/80 bg-white/90 px-3 py-1.5 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-orange-50/50 hover:text-orange-600 sm:col-span-1 md:min-h-0"
                 >
-                  <BookOpenIcon className="h-3.5 w-3.5 shrink-0 text-[#64748b]" />
+                  <BookOpenIcon className="h-3.5 w-3.5 shrink-0 text-[#475569]" />
                   <span className="truncate">CBSE &amp; CHSE Boards</span>
                 </Link>
               </div>
@@ -210,27 +210,27 @@ export default async function HomePage() {
           </div>
 
           <div className="rounded-xl border border-slate-200/80 bg-white/90 p-4 shadow-[0_1px_4px_rgba(15,23,42,0.03)] sm:p-5 lg:col-span-4">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-2.5 text-[11px] font-semibold uppercase tracking-[0.3px] text-[#64748b]">
+            <div className="flex items-center justify-between border-b border-slate-100 pb-2.5 text-[11px] font-semibold uppercase tracking-[0.3px] text-[#475569]">
               <span>Live Verified Index</span>
-              <span className="num-mono rounded-full bg-orange-50 px-2 py-0.5 text-[#ff5522]">{academicSession}</span>
+              <span className="num-mono rounded-full bg-orange-50 px-2 py-0.5 text-[#c2410c]">{academicSession}</span>
             </div>
 
             <div className="mt-2 grid grid-cols-1 gap-1 sm:grid-cols-2 lg:grid-cols-1">
               <div className="group flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 transition hover:bg-orange-50/60 hover:text-orange-600">
                 <span className="inline-flex min-w-0 items-center gap-2 text-xs font-medium text-[#475569] group-hover:text-orange-600">
-                  <CompassIcon className="h-3.5 w-3.5 shrink-0 text-[#ff5522]" />
+                  <CompassIcon className="h-3.5 w-3.5 shrink-0 text-[#c2410c]" />
                   <span className="truncate">Counselling Portals</span>
                 </span>
                 <span className="flex shrink-0 items-center gap-1 text-xs font-semibold text-[#0f172a]">
-                  <Link href="/ojee-counselling-odisha/" className="text-[#ff5522] hover:text-orange-600 hover:underline">
+                  <Link href="/ojee-counselling-odisha/" className="text-[#c2410c] hover:text-orange-600 hover:underline">
                     OJEE
                   </Link>
                   <span className="text-slate-300">·</span>
-                  <Link href="/sams-odisha-plus-3-admission/" className="text-[#ff5522] hover:text-orange-600 hover:underline">
+                  <Link href="/sams-odisha-plus-3-admission/" className="text-[#c2410c] hover:text-orange-600 hover:underline">
                     SAMS +3
                   </Link>
                   <span className="text-slate-300">·</span>
-                  <Link href="/odisha-btech-cutoff-jee-main/" className="text-[#ff5522] hover:text-orange-600 hover:underline">
+                  <Link href="/odisha-btech-cutoff-jee-main/" className="text-[#c2410c] hover:text-orange-600 hover:underline">
                     JoSAA
                   </Link>
                 </span>
@@ -256,11 +256,11 @@ export default async function HomePage() {
                   <span className="truncate">Board Hubs</span>
                 </span>
                 <span className="flex shrink-0 items-center gap-1 text-xs font-semibold">
-                  <Link href="/cbse-board/" className="text-[#ff5522] hover:text-orange-600 hover:underline">
+                  <Link href="/cbse-board/" className="text-[#c2410c] hover:text-orange-600 hover:underline">
                     CBSE
                   </Link>
                   <span className="text-slate-300">&amp;</span>
-                  <Link href="/chse-board/" className="text-[#ff5522] hover:text-orange-600 hover:underline">
+                  <Link href="/chse-board/" className="text-[#c2410c] hover:text-orange-600 hover:underline">
                     CHSE
                   </Link>
                 </span>
@@ -268,15 +268,15 @@ export default async function HomePage() {
 
               <div className="group flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 transition hover:bg-orange-50/60 hover:text-orange-600">
                 <span className="inline-flex min-w-0 items-center gap-2 text-xs font-medium text-[#475569] group-hover:text-orange-600">
-                  <AwardIcon className="h-3.5 w-3.5 shrink-0 text-[#ff5522]" />
+                  <AwardIcon className="h-3.5 w-3.5 shrink-0 text-[#c2410c]" />
                   <span className="truncate">Scholarships</span>
                 </span>
                 <span className="flex shrink-0 items-center gap-1 text-xs font-semibold">
-                  <Link href="/ossp-odisha-scholarship-portal/" className="text-[#ff5522] hover:text-orange-600 hover:underline">
+                  <Link href="/ossp-odisha-scholarship-portal/" className="text-[#c2410c] hover:text-orange-600 hover:underline">
                     OSSP
                   </Link>
                   <span className="text-slate-300">+</span>
-                  <Link href="/national-scholarship-portal/" className="text-[#ff5522] hover:text-orange-600 hover:underline">
+                  <Link href="/national-scholarship-portal/" className="text-[#c2410c] hover:text-orange-600 hover:underline">
                     NSP
                   </Link>
                 </span>
@@ -334,7 +334,7 @@ export default async function HomePage() {
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="truncate text-xs font-semibold text-[#0f172a] sm:text-[13px]">{hub.label}</div>
-                  <div className="mt-0.5 truncate text-[11px] text-[#64748b]">
+                  <div className="mt-0.5 truncate text-[11px] text-[#475569]">
                     {hub.defaultExams.slice(0, 3).join(', ')}
                   </div>
                 </div>
@@ -359,14 +359,14 @@ export default async function HomePage() {
                   className="card-editorial-hover flex h-full w-full flex-col justify-between p-3"
                 >
                   <div className="flex items-center gap-2">
-                    <GraduationCapIcon className="h-4 w-4 shrink-0 text-[#ff5522]" />
+                    <GraduationCapIcon className="h-4 w-4 shrink-0 text-[#c2410c]" />
                     <span className="truncate text-xs font-semibold text-[#0f172a] sm:text-[13px]">
                       {cw.slug === 'polytechnic-colleges-in-odisha'
                         ? 'Polytechnic & Diploma'
                         : cw.label.replace(' Colleges in Odisha', '')}
                     </span>
                   </div>
-                  <div className="num-mono mt-2 inline-flex items-center justify-between text-[11px] font-semibold text-[#ff5522]">
+                  <div className="num-mono mt-2 inline-flex items-center justify-between text-[11px] font-semibold text-[#c2410c]">
                     <span>{cw.rankedRefs.length} colleges</span>
                     <ChevronRightIcon className="h-3.5 w-3.5" />
                   </div>
@@ -395,7 +395,7 @@ export default async function HomePage() {
                   className="card-editorial-hover flex h-full w-full items-center justify-between gap-2 px-3 py-2.5"
                 >
                   <span className="flex min-w-0 items-center gap-1.5">
-                    <MapPinIcon className="h-3.5 w-3.5 shrink-0 text-[#ff5522]" />
+                    <MapPinIcon className="h-3.5 w-3.5 shrink-0 text-[#c2410c]" />
                     <span className="truncate text-xs font-semibold text-[#0f172a]">
                       {hub.label.replace('Colleges in ', '')}
                     </span>
@@ -407,8 +407,8 @@ export default async function HomePage() {
           </div>
 
           <div className="flex items-center gap-2 pt-0.5">
-            <span className="inline-flex shrink-0 items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.3px] text-[#64748b]">
-              <FilterIcon className="h-3 w-3 text-[#ff5522]" />
+            <span className="inline-flex shrink-0 items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.3px] text-[#475569]">
+              <FilterIcon className="h-3 w-3 text-[#c2410c]" />
               <span>Focused Lists:</span>
             </span>
             <div className="chip-scroll flex-1 pb-0.5">
@@ -416,7 +416,7 @@ export default async function HomePage() {
                 <span key={item.slug} className="inline-flex shrink-0">
                   <Link
                     href={`/${item.slug}/`}
-                    className="shrink-0 rounded-full border border-[#e2e8f0] bg-[#f8fafc] px-3 py-1 text-xs font-medium text-[#1e293b] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#ff5522]"
+                    className="shrink-0 rounded-full border border-[#e2e8f0] bg-[#f8fafc] px-3 py-1 text-xs font-medium text-[#1e293b] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#c2410c]"
                   >
                     {item.label}
                   </Link>
@@ -447,7 +447,7 @@ export default async function HomePage() {
               className="card-editorial-hover flex h-full w-full flex-col justify-between p-3.5"
             >
               <div>
-                <div className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.3px] text-[#ff5522]">
+                <div className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.3px] text-[#c2410c]">
                   <FileCheckIcon className="h-3 w-3" />
                   <span>{guide.badgeLabel}</span>
                 </div>
@@ -455,7 +455,7 @@ export default async function HomePage() {
                   {guide.h1}
                 </div>
               </div>
-              <div className="mt-2.5 inline-flex items-center gap-1 border-t border-dashed border-[#f1f5f9] pt-2 text-xs font-semibold text-[#ff5522]">
+              <div className="mt-2.5 inline-flex items-center gap-1 border-t border-dashed border-[#f1f5f9] pt-2 text-xs font-semibold text-[#c2410c]">
                 <span>Read Guide</span>
                 <ArrowRightIcon className="h-3.5 w-3.5" />
               </div>
@@ -478,10 +478,10 @@ export default async function HomePage() {
               <div key={list.slug} className="flex w-[235px] shrink-0 snap-start">
                 <Link
                   href={`/${list.slug}/`}
-                  className="card-editorial-hover flex h-full w-full items-center justify-between gap-2 bg-[#f8fafc] px-3 py-2.5 text-xs font-semibold text-[#0f172a] hover:bg-white hover:text-[#ff5522]"
+                  className="card-editorial-hover flex h-full w-full items-center justify-between gap-2 bg-[#f8fafc] px-3 py-2.5 text-xs font-semibold text-[#0f172a] hover:bg-white hover:text-[#c2410c]"
                 >
                   <span className="flex min-w-0 items-center gap-2">
-                    <TrophyIcon className="h-3.5 w-3.5 shrink-0 text-[#ff5522]" />
+                    <TrophyIcon className="h-3.5 w-3.5 shrink-0 text-[#c2410c]" />
                     <span className="truncate">{list.label}</span>
                   </span>
                   <ChevronRightIcon className="h-3.5 w-3.5 shrink-0 text-[#94a3b8]" />
@@ -499,7 +499,7 @@ export default async function HomePage() {
             icon={<ScaleIcon className="h-4 w-4" />}
             iconTone="sky"
             actionHref="/compare/"
-            actionLabel="View All"
+            actionLabel="Compare Odisha Colleges"
             scrollStep={260}
           >
             {comparisonPages.map((cmp) => (
@@ -508,11 +508,11 @@ export default async function HomePage() {
                   href={cmp.fullSlug}
                   className="card-editorial-hover flex h-full w-full flex-col justify-between bg-[#f8fafc] p-3 hover:bg-white"
                 >
-                  <div className="flex items-center gap-1.5 text-xs font-semibold text-[#ff5522]">
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-[#c2410c]">
                     <ScaleIcon className="h-3.5 w-3.5 shrink-0" />
                     <span className="truncate">{smartTitle(cmp.primaryKeyword)}</span>
                   </div>
-                  <div className="mt-1 truncate text-[11px] text-[#64748b]">
+                  <div className="mt-1 truncate text-[11px] text-[#475569]">
                     {cmp.comparisonAxes.slice(0, 2).join(' · ')}
                   </div>
                 </Link>
@@ -544,7 +544,7 @@ export default async function HomePage() {
                 href={`/${item.slug}/`}
                 className="card-editorial-hover flex h-full w-full flex-col justify-between p-3"
               >
-                <div className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.3px] text-[#ff5522]">
+                <div className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.3px] text-[#c2410c]">
                   <BookOpenIcon className="h-3 w-3" />
                   <span>{item.classLevel}</span>
                 </div>
@@ -571,7 +571,7 @@ export default async function HomePage() {
         <div className="flex flex-wrap items-center gap-2 border-t border-[#f1f5f9] pt-3">
           <Link
             href="/cbse-board/"
-            className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-[#ff5522] hover:underline"
+            className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-[#c2410c] hover:underline"
           >
             <span>CBSE Hub</span>
             <ChevronRightIcon className="h-3 w-3" />
@@ -590,7 +590,7 @@ export default async function HomePage() {
               <span key={sub.slug} className="inline-flex shrink-0">
                 <Link
                   href={`/${sub.slug}/`}
-                  className="shrink-0 rounded-full border border-[#e2e8f0] bg-[#f8fafc] px-3 py-1 text-xs font-medium text-[#1e293b] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#ff5522]"
+                  className="shrink-0 rounded-full border border-[#e2e8f0] bg-[#f8fafc] px-3 py-1 text-xs font-medium text-[#1e293b] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#c2410c]"
                 >
                   {sub.label}
                 </Link>
@@ -619,7 +619,7 @@ export default async function HomePage() {
                   href={exam.fullSlug}
                   className="card-editorial-hover flex h-full w-full flex-col justify-between p-3"
                 >
-                  <div className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.3px] text-[#ff5522]">
+                  <div className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.3px] text-[#c2410c]">
                     <FileCheckIcon className="h-3 w-3" />
                     <span>Exam Hub</span>
                   </div>
@@ -669,7 +669,7 @@ export default async function HomePage() {
               <p className="mt-1 line-clamp-2 text-xs text-[#475569]">
                 Eligibility finder for e-Medhabruti, Gopabandhu GSSY, Nirman Shramik, Green Passage &amp; Krishi Vidya Nidhi.
               </p>
-              <div className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[#ff5522]">
+              <div className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[#c2410c]">
                 <span>Open OSSP Guide</span>
                 <ArrowRightIcon className="h-3.5 w-3.5" />
               </div>
@@ -693,7 +693,7 @@ export default async function HomePage() {
               <p className="mt-1 line-clamp-2 text-xs text-[#475569]">
                 Complete guide for 14-digit OTR, PM-USP CSSS, AICTE Pragati/Saksham, NMMS, UGC Ishan Uday &amp; FaceAuth.
               </p>
-              <div className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[#ff5522]">
+              <div className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[#c2410c]">
                 <span>Open NSP Guide</span>
                 <ArrowRightIcon className="h-3.5 w-3.5" />
               </div>
