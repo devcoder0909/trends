@@ -15,6 +15,10 @@
     "data:validate": "node scripts/validate/validate-all.mjs",
     "data:report": "node scripts/report/generate-report.mjs",
     "build:post": "node scripts/build/post-build.mjs",
+    "seo:indexnow": "node scripts/seo/submit-indexnow.mjs",
+    "seo:indexnow:dry": "node scripts/seo/submit-indexnow.mjs --local --dry-run",
+    "seo:google-indexing": "node scripts/seo/submit-google-indexing.mjs",
+    "seo:google-indexing:dry": "node scripts/seo/submit-google-indexing.mjs --local --dry-run",
     "test": "node --test tests/data/*.test.mjs tests/seo/*.test.mjs tests/routes/*.test.mjs"
   },
   "dependencies": {
