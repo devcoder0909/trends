@@ -5,6 +5,7 @@ import path from 'node:path';
 const SITE_URL = 'https://trendingrightnow.online';
 const TOKEN_URL = 'https://oauth2.googleapis.com/token';
 const INDEXING_ENDPOINT = 'https://indexing.googleapis.com/v3/urlNotifications:publish';
+const STATE_PATH = path.resolve('data/seo/indexing-state.json');
 const DEFAULT_DAILY_LIMIT = 200;
 
 function extractLocs(xml) {
@@ -40,6 +41,49 @@ async function collectUrlsFromLocalOut() {
     for (const loc of extractLocs(xml)) urls.add(loc);
   }
   return Array.from(urls);
+}
+
+async function loadState() {
+  try {
+    const raw = await fs.readFile(STATE_PATH, 'utf8');
+    const parsed = JSON.parse(raw);
+    return { submittedAt: parsed.submittedAt && typeof parsed.submittedAt === 'object' ? parsed.submittedAt : {} };
+  } catch {
+    return { submittedAt: {} };
+  }
+}
+
+async function saveState(state) {
+  await fs.mkdir(path.dirname(STATE_PATH), { recursive: true });
+  await fs.writeFile(STATE_PATH, JSON.stringify(state, null, 2) + '\n', 'utf8');
+}
+
+function prioritizeUrls(allUrls, submittedAt, limit) {
+  const neverSubmitted = [];
+  const previouslySubmitted = [];
+
+  for (const url of allUrls) {
+    const ts = submittedAt[url];
+    if (!ts) {
+      neverSubmitted.push(url);
+    } else {
+      previouslySubmitted.push({ url, ts });
+    }
+  }
+
+  // Oldest-submitted URLs loop next after all unindexed/new URLs are queued first
+  previouslySubmitted.sort((a, b) => a.ts.localeCompare(b.ts) || a.url.localeCompare(b.url));
+
+  const ordered = [
+    ...neverSubmitted,
+    ...previouslySubmitted.map((item) => item.url),
+  ];
+
+  return {
+    selected: ordered.slice(0, limit),
+    unsubmittedCount: neverSubmitted.length,
+    loopedCount: Math.max(0, Math.min(limit, ordered.length) - neverSubmitted.length),
+  };
 }
 
 function base64Url(input) {
@@ -103,11 +147,16 @@ async function main() {
   const limitArg = args.find((a) => a.startsWith('--limit='));
   const limit = limitArg ? Number(limitArg.split('=')[1]) : DEFAULT_DAILY_LIMIT;
 
-  const urls = (useLocal ? await collectUrlsFromLocalOut() : await collectUrlsFromRemote()).slice(0, limit);
-  console.log(`Prepared ${urls.length} URLs for Google Indexing API (limit=${limit}).`);
+  const allUrls = useLocal ? await collectUrlsFromLocalOut() : await collectUrlsFromRemote();
+  const state = await loadState();
+  const { selected, unsubmittedCount, loopedCount } = prioritizeUrls(allUrls, state.submittedAt, limit);
+
+  console.log(
+    `Total URLs: ${allUrls.length} | Unsubmitted-first: ${Math.min(unsubmittedCount, limit)} | Looped oldest: ${loopedCount} | Batch: ${selected.length}`,
+  );
 
   if (isDryRun) {
-    console.log('Dry run enabled. Sample URLs:', urls.slice(0, 5));
+    console.log('Dry run enabled. First 5 queued URLs:', selected.slice(0, 5));
     return;
   }
 
@@ -124,20 +173,22 @@ async function main() {
   let okCount = 0;
   let failCount = 0;
 
-  for (const url of urls) {
+  for (const url of selected) {
     const res = await publishUrl(url, accessToken);
     if (res.ok) {
       okCount++;
+      state.submittedAt[url] = new Date().toISOString();
     } else {
       failCount++;
       console.error(`FAIL [${res.status}] ${url}: ${res.body}`);
       if (res.status === 429) {
-        console.error('Daily Google Indexing API quota reached (HTTP 429). Stopping batch.');
+        console.error('Daily Google Indexing API quota reached (HTTP 429). Saving progress and stopping batch.');
         break;
       }
     }
   }
 
+  await saveState(state);
   console.log(`Google Indexing API complete: ${okCount} succeeded, ${failCount} failed.`);
   if (okCount === 0 && failCount > 0) {
     process.exit(1);

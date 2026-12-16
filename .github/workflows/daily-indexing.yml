@@ -6,6 +6,9 @@ on:
     - cron: '30 2 * * *'
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   indexnow:
     name: Submit sitemap URLs to IndexNow & Google Indexing API
@@ -23,7 +26,7 @@ jobs:
         continue-on-error: true
         run: node scripts/seo/submit-indexnow.mjs
 
-      - name: Submit live sitemap URLs to Google Indexing API
+      - name: Submit live sitemap URLs to Google Indexing API (unindexed-first + loop)
         env:
           GOOGLE_INDEXING_KEY_JSON: ${{ secrets.GOOGLE_INDEXING_KEY_JSON }}
         run: |
@@ -31,4 +34,14 @@ jobs:
             node scripts/seo/submit-google-indexing.mjs
           else
             echo "GOOGLE_INDEXING_KEY_JSON secret is not set; skipping Google Indexing API."
+          fi
+
+      - name: Commit updated indexing cursor state
+        run: |
+          if [ -n "$(git status --porcelain data/seo/indexing-state.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add data/seo/indexing-state.json
+            git commit -m "chore(seo): update daily Google indexing state [skip ci]"
+            git push
           fi
