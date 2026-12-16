@@ -6,15 +6,14 @@ import { CompareBar } from '@/components/CompareBar';
 import { GlobalHorizontalScroll } from '@/components/GlobalHorizontalScroll';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { SiteHeader } from '@/components/SiteHeader';
-import { getCompactColleges } from '@/lib/data/colleges';
 import { getSeoYear } from '@/lib/seo/year';
 import { SITE_NAME, SITE_URL } from '@/lib/seo/meta';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: `${SITE_NAME} - Verified Colleges in Odisha`,
+  title: `${SITE_NAME} - Colleges, Exams, Boards & News in India`,
   description:
-    'Discover verified government and private colleges in Odisha with NIRF rankings, tuition fees, entrance exams, and official portals.',
+    'Explore colleges, All-India entrance exams, CBSE & state boards, scholarships, calculators, and verified education news across India.',
   verification: {
     google: process.env.NEXT_PUBLIC_GSC_VERIFICATION || undefined,
     other: process.env.NEXT_PUBLIC_BING_VERIFICATION
@@ -23,8 +22,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const compactColleges = await getCompactColleges();
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   const { academicSession, lastUpdatedDisplay } = getSeoYear();
 
   return (
@@ -37,9 +35,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           Skip to content
         </a>
 
-        <DirectoryProvider colleges={compactColleges}>
+        <DirectoryProvider>
           <GlobalHorizontalScroll />
-          <SiteHeader colleges={compactColleges} siteName={SITE_NAME} />
+          <SiteHeader siteName={SITE_NAME} />
           <main id="main-content" className="mx-auto w-full max-w-7xl flex-1 px-3 py-4 pb-20 sm:px-6 sm:py-5 md:pb-12 lg:px-8">
             {children}
           </main>
@@ -53,48 +51,48 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               <div>
                 <strong className="font-semibold text-[#0f172a]">{SITE_NAME}</strong>
                 <p className="mt-1 max-w-xl text-xs leading-relaxed text-[#64748b]">
-                  Source-transparent directory for <span className="num-mono">{academicSession}</span> admissions across JoSAA, OJEE, NEET-UG, CAT, and SAMS Odisha.
+                  Source-transparent India education hub for <span className="num-mono">{academicSession}</span> admissions across JEE Main, NEET UG, CUET, GATE, CLAT, CBSE, CHSE, JoSAA, OJEE, and SAMS Odisha.
                   Last Updated: <span className="num-mono">{lastUpdatedDisplay}</span>.
                 </p>
               </div>
               <div className="flex flex-wrap gap-4 text-xs font-medium text-[#475569]">
-                <Link href="/about/" className="hover:text-[#ff5522]">About</Link>
-                <Link href="/editorial-policy-and-data-sources/" className="hover:text-[#ff5522]">Editorial Policy</Link>
-                <Link href="/contact/" className="hover:text-[#ff5522]">Contact</Link>
-                <Link href="/privacy-policy/" className="hover:text-[#ff5522]">Privacy</Link>
-                <Link href="/disclaimer/" className="hover:text-[#ff5522]">Disclaimer</Link>
-                <Link href="/news/" className="hover:text-[#ff5522]">News</Link>
-                <Link href="/rss.xml" className="hover:text-[#ff5522]">RSS Feed</Link>
-                <Link href="/sitemap.xml" className="hover:text-[#ff5522]">Sitemap</Link>
+                <Link prefetch={false} href="/about/" className="hover:text-[#ff5522]">About</Link>
+                <Link prefetch={false} href="/editorial-policy-and-data-sources/" className="hover:text-[#ff5522]">Editorial Policy</Link>
+                <Link prefetch={false} href="/contact/" className="hover:text-[#ff5522]">Contact</Link>
+                <Link prefetch={false} href="/privacy-policy/" className="hover:text-[#ff5522]">Privacy</Link>
+                <Link prefetch={false} href="/disclaimer/" className="hover:text-[#ff5522]">Disclaimer</Link>
+                <Link prefetch={false} href="/news/" className="hover:text-[#ff5522]">News</Link>
+                <Link prefetch={false} href="/rss.xml" className="hover:text-[#ff5522]">RSS Feed</Link>
+                <Link prefetch={false} href="/sitemap.xml" className="hover:text-[#ff5522]">Sitemap</Link>
               </div>
             </div>
 
             <div className="grid grid-cols-2 gap-3 border-t border-[#e2e8f0] pt-5 text-xs text-[#475569] sm:grid-cols-3 md:grid-cols-6">
-              <Link href="/colleges/" className="hover:text-[#ff5522]">All Colleges</Link>
-              <Link href="/colleges/odisha/" className="hover:text-[#ff5522]">Odisha Colleges</Link>
-              <Link href="/engineering/" className="hover:text-[#ff5522]">Engineering</Link>
-              <Link href="/management/" className="hover:text-[#ff5522]">Management</Link>
-              <Link href="/science/" className="hover:text-[#ff5522]">Science</Link>
-              <Link href="/colleges-bhubaneswar/" className="hover:text-[#ff5522]">Bhubaneswar Colleges</Link>
-              <Link href="/colleges-cuttack/" className="hover:text-[#ff5522]">Cuttack Colleges</Link>
-              <Link href="/colleges-rourkela/" className="hover:text-[#ff5522]">Rourkela Colleges</Link>
-              <Link href="/colleges-sambalpur/" className="hover:text-[#ff5522]">Sambalpur Colleges</Link>
-              <Link href="/colleges-berhampur/" className="hover:text-[#ff5522]">Berhampur Colleges</Link>
-              <Link href="/autonomous-colleges-odisha/" className="hover:text-[#ff5522]">Autonomous Colleges</Link>
-              <Link href="/btech/" className="hover:text-[#ff5522]">B.Tech Directory</Link>
-              <Link href="/bca/" className="hover:text-[#ff5522]">BCA Directory</Link>
-              <Link href="/mba/" className="hover:text-[#ff5522]">MBA Directory</Link>
-              <Link href="/cbse-board/" className="hover:text-[#ff5522]">CBSE Board Hub</Link>
-              <Link href="/chse-board/" className="hover:text-[#ff5522]">CHSE Board Hub</Link>
-              <Link href="/boards/" className="hover:text-[#ff5522]">All Boards Hub</Link>
-              <Link href="/compare/" className="hover:text-[#ff5522]">Compare Colleges</Link>
-              <Link href="/top-diploma-colleges-in-odisha/" className="hover:text-[#ff5522]">Diploma Colleges</Link>
-              <Link href="/ossp-odisha-scholarship-portal/" className="hover:text-[#ff5522]">OSSP Scholarship Portal</Link>
-              <Link href="/national-scholarship-portal/" className="hover:text-[#ff5522]">National Scholarship Portal (NSP)</Link>
-              <Link href="/chse-odisha-plus-2/" className="hover:text-[#ff5522]">CHSE Odisha +2</Link>
-              <Link href="/bse-odisha-10th/" className="hover:text-[#ff5522]">BSE Odisha 10th</Link>
-              <Link href="/cbse-class-10/" className="hover:text-[#ff5522]">CBSE Class 10</Link>
-              <Link href="/cbse-class-12/" className="hover:text-[#ff5522]">CBSE Class 12</Link>
+              <Link prefetch={false} href="/colleges/" className="hover:text-[#ff5522]">All Colleges</Link>
+              <Link prefetch={false} href="/colleges/odisha/" className="hover:text-[#ff5522]">Odisha Colleges</Link>
+              <Link prefetch={false} href="/engineering/" className="hover:text-[#ff5522]">Engineering</Link>
+              <Link prefetch={false} href="/management/" className="hover:text-[#ff5522]">Management</Link>
+              <Link prefetch={false} href="/science/" className="hover:text-[#ff5522]">Science</Link>
+              <Link prefetch={false} href="/colleges-bhubaneswar/" className="hover:text-[#ff5522]">Bhubaneswar Colleges</Link>
+              <Link prefetch={false} href="/colleges-cuttack/" className="hover:text-[#ff5522]">Cuttack Colleges</Link>
+              <Link prefetch={false} href="/colleges-rourkela/" className="hover:text-[#ff5522]">Rourkela Colleges</Link>
+              <Link prefetch={false} href="/colleges-sambalpur/" className="hover:text-[#ff5522]">Sambalpur Colleges</Link>
+              <Link prefetch={false} href="/colleges-berhampur/" className="hover:text-[#ff5522]">Berhampur Colleges</Link>
+              <Link prefetch={false} href="/autonomous-colleges-odisha/" className="hover:text-[#ff5522]">Autonomous Colleges</Link>
+              <Link prefetch={false} href="/btech/" className="hover:text-[#ff5522]">B.Tech Directory</Link>
+              <Link prefetch={false} href="/bca/" className="hover:text-[#ff5522]">BCA Directory</Link>
+              <Link prefetch={false} href="/mba/" className="hover:text-[#ff5522]">MBA Directory</Link>
+              <Link prefetch={false} href="/cbse-board/" className="hover:text-[#ff5522]">CBSE Board Hub</Link>
+              <Link prefetch={false} href="/chse-board/" className="hover:text-[#ff5522]">CHSE Board Hub</Link>
+              <Link prefetch={false} href="/boards/" className="hover:text-[#ff5522]">All Boards Hub</Link>
+              <Link prefetch={false} href="/compare/" className="hover:text-[#ff5522]">Compare Colleges</Link>
+              <Link prefetch={false} href="/top-diploma-colleges-in-odisha/" className="hover:text-[#ff5522]">Diploma Colleges</Link>
+              <Link prefetch={false} href="/ossp-odisha-scholarship-portal/" className="hover:text-[#ff5522]">OSSP Scholarship Portal</Link>
+              <Link prefetch={false} href="/national-scholarship-portal/" className="hover:text-[#ff5522]">National Scholarship Portal (NSP)</Link>
+              <Link prefetch={false} href="/chse-odisha-plus-2/" className="hover:text-[#ff5522]">CHSE Odisha +2</Link>
+              <Link prefetch={false} href="/bse-odisha-10th/" className="hover:text-[#ff5522]">BSE Odisha 10th</Link>
+              <Link prefetch={false} href="/cbse-class-10/" className="hover:text-[#ff5522]">CBSE Class 10</Link>
+              <Link prefetch={false} href="/cbse-class-12/" className="hover:text-[#ff5522]">CBSE Class 12</Link>
             </div>
           </div>
         </footer>

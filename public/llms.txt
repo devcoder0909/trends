@@ -1,6 +1,6 @@
-# Odisha College Directory (https://trendingrightnow.online)
+# India College & Exam Hub (https://trendingrightnow.online)
 
-> Verified, source-attributed directory of 79 published government, autonomous, national-importance, deemed, and private colleges in Odisha (2026-27 academic session), built directly from AISHE, UGC, NIRF 2025, AICTE, NMC, OJEE, SAMS Odisha, and official institutional portals. Zero fabricated placement or fee numbers.
+> Source-transparent India education platform covering All-India entrance exams (JEE Main, NEET UG, CUET UG, GATE, CLAT), CBSE & CHSE/BSE board hubs, scholarships (NSP & OSSP), verified education news, and 79 published government, autonomous, national-importance, deemed, and private colleges in Odisha (2026-27 academic session). Built from NTA, CBSE, AISHE, UGC, NIRF 2025, AICTE, NMC, NSP, OJEE, SAMS Odisha, and official institutional portals. Zero fabricated placement or fee numbers.
 
 ## Core Odisha College & Stream Hubs
 - [All Colleges in Odisha](https://trendingrightnow.online/colleges-odisha/): Filter all 79 verified Government and Private/Deemed institutions across Odisha.

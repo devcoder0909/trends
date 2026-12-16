@@ -11,7 +11,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const trustPage = await getTrustPageBySlug('privacy-policy');
   return buildNextMetadata({
     titleCandidates: [
-      trustPage?.titleTemplate ?? 'Privacy Policy - Odisha College Directory',
+      trustPage?.titleTemplate ?? 'Privacy Policy - India College & Exam Hub',
       'Privacy Policy - Local Storage & Data Practices',
     ],
     description:
@@ -44,7 +44,7 @@ export default async function PrivacyPolicyPage() {
             Privacy Policy
           </h1>
           <p className="max-w-3xl text-sm text-[#475569] sm:text-base">
-            Odisha College Directory is designed as a lightweight, privacy-respecting informational resource with no
+            India College &amp; Exam Hub is designed as a lightweight, privacy-respecting informational resource with no
             user login walls or personal data harvesting.
           </p>
         </header>

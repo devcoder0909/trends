@@ -83,7 +83,7 @@ export default async function NewsIndexPage() {
 
       <section className="card-editorial p-5 sm:p-7">
         <div className="mb-3 flex flex-wrap items-center gap-2 text-xs font-semibold">
-          <span className="rounded-full border border-[#ffcab8] bg-[#fff3ee] px-2.5 py-1 text-[#c2410c]">
+          <span className="rounded-full border border-[#ffcab8] bg-[#fff3ee] px-2.5 py-1 text-[#f35514]">
             Verified News Desk
           </span>
           <span className="num-mono rounded-full bg-[#f1f5f9] px-3 py-1 font-medium text-[#475569]">
@@ -91,7 +91,7 @@ export default async function NewsIndexPage() {
           </span>
           <a
             href="/rss.xml"
-            className="rounded-full border border-[#e2e8f0] bg-white px-2.5 py-1 font-semibold text-[#0f172a] hover:border-[#ffcab8] hover:text-[#c2410c]"
+            className="rounded-full border border-[#e2e8f0] bg-white px-2.5 py-1 font-semibold text-[#0f172a] hover:border-[#ffcab8] hover:text-[#f35514]"
           >
             RSS Feed ↗
           </a>

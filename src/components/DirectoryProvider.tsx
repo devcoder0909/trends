@@ -1,12 +1,30 @@
 'use client';
 
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import type { CompactCollegeInfo } from '@/lib/data/colleges';
 
 export type { CompactCollegeInfo };
 
+export interface SearchCollegeEntry {
+  slug: string;
+  name: string;
+  shortName: string;
+  cityName: string;
+  district?: string;
+  ownership: string;
+  institutionType: string;
+  naacGrade?: string;
+  nirfSummary?: string;
+  feeSummary?: string;
+  placementSummary?: string;
+  exams: string[];
+  courses: string[];
+  officialWebsite?: string;
+  logoUrl?: string;
+}
+
 interface DirectoryContextValue {
-  allColleges: CompactCollegeInfo[];
+  allColleges: SearchCollegeEntry[];
   shortlistedSlugs: string[];
   compareSlugs: string[];
   compareDrawerOpen: boolean;
@@ -14,6 +32,7 @@ interface DirectoryContextValue {
   toggleShortlist: (slug: string) => void;
   toggleCompare: (slug: string) => void;
   clearCompare: () => void;
+  ensureCollegesLoaded: () => void;
 }
 
 const DirectoryContext = createContext<DirectoryContextValue | null>(null);
@@ -21,29 +40,64 @@ const DirectoryContext = createContext<DirectoryContextValue | null>(null);
 const SHORTLIST_KEY = 'odisha_college_shortlist_v1';
 const COMPARE_KEY = 'odisha_college_compare_v1';
 
-export function DirectoryProvider({
-  children,
-  colleges,
-}: {
-  children: React.ReactNode;
-  colleges: CompactCollegeInfo[];
-}) {
+let cachedIndexPromise: Promise<SearchCollegeEntry[]> | null = null;
+let cachedIndexData: SearchCollegeEntry[] | null = null;
+
+function fetchCollegesIndex(): Promise<SearchCollegeEntry[]> {
+  if (cachedIndexData) return Promise.resolve(cachedIndexData);
+  if (!cachedIndexPromise) {
+    cachedIndexPromise = fetch('/colleges-index.json', { credentials: 'same-origin' })
+      .then((res) => (res.ok ? (res.json() as Promise<SearchCollegeEntry[]>) : []))
+      .then((data) => {
+        if (Array.isArray(data) && data.length > 0) {
+          cachedIndexData = data;
+          return data;
+        }
+        cachedIndexPromise = null;
+        return [];
+      })
+      .catch(() => {
+        cachedIndexPromise = null;
+        return [];
+      });
+  }
+  return cachedIndexPromise;
+}
+
+export function DirectoryProvider({ children }: { children: React.ReactNode }) {
+  const [allColleges, setAllColleges] = useState<SearchCollegeEntry[]>(() => cachedIndexData ?? []);
   const [shortlistedSlugs, setShortlistedSlugs] = useState<string[]>([]);
   const [compareSlugs, setCompareSlugs] = useState<string[]>([]);
   const [compareDrawerOpen, setCompareDrawerOpen] = useState(false);
 
+  const ensureCollegesLoaded = useCallback(() => {
+    if (cachedIndexData) {
+      setAllColleges((prev) => (prev.length > 0 ? prev : cachedIndexData!));
+      return;
+    }
+    void fetchCollegesIndex().then((data) => {
+      if (data.length > 0) setAllColleges(data);
+    });
+  }, []);
+
   useEffect(() => {
     try {
       const savedShortlist = JSON.parse(localStorage.getItem(SHORTLIST_KEY) || '[]');
+      const hasShortlist = Array.isArray(savedShortlist) && savedShortlist.length > 0;
       if (Array.isArray(savedShortlist)) setShortlistedSlugs(savedShortlist);
       const savedCompare = JSON.parse(localStorage.getItem(COMPARE_KEY) || '[]');
+      const hasCompare = Array.isArray(savedCompare) && savedCompare.length > 0;
       if (Array.isArray(savedCompare)) setCompareSlugs(savedCompare.slice(0, 3));
+      if (hasShortlist || hasCompare) {
+        ensureCollegesLoaded();
+      }
     } catch {
       // ignore storage errors
     }
-  }, []);
+  }, [ensureCollegesLoaded]);
 
   const toggleShortlist = (slug: string) => {
+    ensureCollegesLoaded();
     setShortlistedSlugs((prev) => {
       const next = prev.includes(slug) ? prev.filter((s) => s !== slug) : [...prev, slug];
       try {
@@ -56,6 +110,7 @@ export function DirectoryProvider({
   };
 
   const toggleCompare = (slug: string) => {
+    ensureCollegesLoaded();
     setCompareSlugs((prev) => {
       let next: string[];
       if (prev.includes(slug)) {
@@ -87,7 +142,7 @@ export function DirectoryProvider({
   return (
     <DirectoryContext.Provider
       value={{
-        allColleges: colleges,
+        allColleges,
         shortlistedSlugs,
         compareSlugs,
         compareDrawerOpen,
@@ -95,6 +150,7 @@ export function DirectoryProvider({
         toggleShortlist,
         toggleCompare,
         clearCompare,
+        ensureCollegesLoaded,
       }}
     >
       {children}

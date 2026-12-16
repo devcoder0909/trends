@@ -417,7 +417,7 @@ export function RankingDirectoryClient({
                   {idx === siloBreadcrumbs.length - 1 ? (
                     <span className="shrink-0 font-semibold text-[#0f172a]">{crumb.name}</span>
                   ) : (
-                    <Link href={crumb.href} className="shrink-0 font-medium text-[#ff5522] hover:underline">
+                    <Link prefetch={false} href={crumb.href} className="shrink-0 font-medium text-[#ff5522] hover:underline">
                       {crumb.name}
                     </Link>
                   )}
@@ -425,7 +425,7 @@ export function RankingDirectoryClient({
               ))
             ) : (
               <>
-                <Link href="/" className="shrink-0 font-medium text-[#ff5522] hover:underline">
+                <Link prefetch={false} href="/" className="shrink-0 font-medium text-[#ff5522] hover:underline">
                   Home
                 </Link>
                 <ChevronRightIcon className="h-3.5 w-3.5 shrink-0 text-[#94a3b8]" />
@@ -616,7 +616,7 @@ export function RankingDirectoryClient({
                           size="xs"
                         />
                         <div className="min-w-0">
-                          <Link href={`/colleges/${item.college.slug}/`} className="font-semibold text-[#0f172a] hover:text-[#ff5522] hover:underline">
+                          <Link prefetch={false} href={`/colleges/${item.college.slug}/`} className="font-semibold text-[#0f172a] hover:text-[#ff5522] hover:underline">
                             {item.college.shortName}
                           </Link>
                           {!lockCity && <span className="ml-1.5 text-xs text-[#64748b]">({item.college.cityName})</span>}
@@ -922,7 +922,7 @@ export function RankingDirectoryClient({
                               size="sm"
                             />
                             <div className="min-w-0">
-                              <Link href={`/colleges/${c.slug}/`} className="font-semibold text-[#0f172a] hover:text-[#ff5522] hover:underline">
+                              <Link prefetch={false} href={`/colleges/${c.slug}/`} className="font-semibold text-[#0f172a] hover:text-[#ff5522] hover:underline">
                                 {c.name}
                               </Link>
                               <div className="mt-0.5 text-xs text-[#64748b]">
@@ -933,13 +933,13 @@ export function RankingDirectoryClient({
                               </div>
                               {c.isFlagship && (
                                 <div className="mt-1 flex flex-wrap gap-2 text-[11px] font-semibold text-[#ff5522]">
-                                  <Link href={`/colleges/${c.slug}/courses/`} className="hover:underline">Courses</Link>
+                                  <Link prefetch={false} href={`/colleges/${c.slug}/courses/`} className="hover:underline">Courses</Link>
                                   <span className="text-[#cbd5e1]">·</span>
-                                  <Link href={`/colleges/${c.slug}/fees/`} className="hover:underline">Fees</Link>
+                                  <Link prefetch={false} href={`/colleges/${c.slug}/fees/`} className="hover:underline">Fees</Link>
                                   <span className="text-[#cbd5e1]">·</span>
-                                  <Link href={`/colleges/${c.slug}/placements/`} className="hover:underline">Placements</Link>
+                                  <Link prefetch={false} href={`/colleges/${c.slug}/placements/`} className="hover:underline">Placements</Link>
                                   <span className="text-[#cbd5e1]">·</span>
-                                  <Link href={`/colleges/${c.slug}/cutoff/`} className="hover:underline">Cutoff</Link>
+                                  <Link prefetch={false} href={`/colleges/${c.slug}/cutoff/`} className="hover:underline">Cutoff</Link>
                                 </div>
                               )}
                             </div>
@@ -949,7 +949,7 @@ export function RankingDirectoryClient({
                           <div className="num-mono font-semibold text-[#0f172a]">{item.feeLabel}</div>
                           <div className="text-[11px] text-[#64748b]">{item.courseLabel} Total Fee</div>
                           {item.feeInr !== null && item.feeInr > 0 && (
-                            <Link
+                            <Link prefetch={false}
                               href="/ossp-odisha-scholarship-portal/"
                               className="mt-0.5 inline-block text-[11px] font-semibold text-[#ff5522] hover:underline"
                             >
@@ -987,7 +987,7 @@ export function RankingDirectoryClient({
                               <ScaleIcon className="h-3 w-3" />
                               <span>{isCompared ? 'Added' : 'Compare'}</span>
                             </button>
-                            <Link
+                            <Link prefetch={false}
                               href={`/colleges/${c.slug}/`}
                               className="inline-flex h-7 items-center gap-1 rounded-lg bg-[#ff5522] px-3 text-[11px] font-semibold text-white transition hover:bg-[#e04416]"
                             >
@@ -1054,7 +1054,7 @@ export function RankingDirectoryClient({
                           </div>
 
                           <h3 className="text-[15px] font-semibold leading-snug tracking-[-0.1px] text-[#0f172a] sm:text-base">
-                            <Link href={`/colleges/${c.slug}/`} className="hover:text-[#ff5522] hover:underline">
+                            <Link prefetch={false} href={`/colleges/${c.slug}/`} className="hover:text-[#ff5522] hover:underline">
                               {c.name}
                             </Link>
                           </h3>
@@ -1078,7 +1078,7 @@ export function RankingDirectoryClient({
                         <div className="num-mono mt-0.5 truncate text-xs font-semibold text-[#0f172a] sm:text-sm">{item.feeLabel}</div>
                         <div className="truncate text-[11px] text-[#64748b]">{item.courseLabel}</div>
                         {item.feeInr !== null && item.feeInr > 0 && (
-                          <Link
+                          <Link prefetch={false}
                             href="/ossp-odisha-scholarship-portal/"
                             className="mt-0.5 hidden text-[11px] font-semibold text-[#ff5522] hover:underline sm:inline-block"
                           >
@@ -1152,7 +1152,7 @@ export function RankingDirectoryClient({
                         </button>
                       </div>
 
-                      <Link
+                      <Link prefetch={false}
                         href={`/colleges/${c.slug}/`}
                         className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#ff5522] px-3.5 text-xs font-semibold text-white transition hover:bg-[#e04416]"
                       >
@@ -1183,7 +1183,7 @@ export function RankingDirectoryClient({
                     <ul className="grid grid-cols-1 gap-x-4 gap-y-1.5 text-xs sm:grid-cols-2 lg:grid-cols-3">
                       {overflowItems.map((item) => (
                         <li key={item.college.slug} className="truncate">
-                          <Link
+                          <Link prefetch={false}
                             href={`/colleges/${item.college.slug}/`}
                             className="font-medium text-[#1e293b] hover:text-[#ff5522] hover:underline"
                           >
@@ -1210,7 +1210,7 @@ export function RankingDirectoryClient({
             {kpi.cheapestGovtItem && (
               <li>
                 <strong className="font-semibold text-[#0f172a]">Most Affordable Government Option:</strong>{' '}
-                <Link href={`/colleges/${kpi.cheapestGovtItem.college.slug}/`} className="font-semibold text-[#ff5522] hover:underline">
+                <Link prefetch={false} href={`/colleges/${kpi.cheapestGovtItem.college.slug}/`} className="font-semibold text-[#ff5522] hover:underline">
                   {kpi.cheapestGovtItem.college.name}
                 </Link>{' '}
                 (<span className="num-mono">{kpi.cheapestGovtItem.feeLabel}</span> · Strictly verified{' '}
@@ -1220,7 +1220,7 @@ export function RankingDirectoryClient({
             {kpi.bestRoiItem && (
               <li>
                 <strong className="font-semibold text-[#0f172a]">Top Verified ROI Pick:</strong>{' '}
-                <Link href={`/colleges/${kpi.bestRoiItem.college.slug}/`} className="font-semibold text-[#ff5522] hover:underline">
+                <Link prefetch={false} href={`/colleges/${kpi.bestRoiItem.college.slug}/`} className="font-semibold text-[#ff5522] hover:underline">
                   {kpi.bestRoiItem.college.name}
                 </Link>{' '}
                 — <strong className="num-mono text-[#15803d]">{kpi.bestRoiItem.roiPercent}% ROI</strong> (
@@ -1241,13 +1241,13 @@ export function RankingDirectoryClient({
           </h2>
           <p className="mt-2.5 text-sm leading-relaxed text-[#475569]">{activeTab.cutoffSummary}</p>
           <div className="mt-4 flex flex-wrap gap-2 text-xs font-semibold">
-            <Link href="/tools/ojee-rank-college-predictor/" className="rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-1.5 text-[#ff5522] transition hover:bg-[#fff3ee]">
+            <Link prefetch={false} href="/tools/ojee-rank-college-predictor/" className="rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-1.5 text-[#ff5522] transition hover:bg-[#fff3ee]">
               OJEE Rank Predictor &rarr;
             </Link>
-            <Link href="/tools/sams-odisha-plus-3-cutoff-checker/" className="rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-1.5 text-[#ff5522] transition hover:bg-[#fff3ee]">
+            <Link prefetch={false} href="/tools/sams-odisha-plus-3-cutoff-checker/" className="rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-1.5 text-[#ff5522] transition hover:bg-[#fff3ee]">
               SAMS +3 Cutoff Checker &rarr;
             </Link>
-            <Link href="/tools/odisha-college-fee-scholarship-roi-calculator/" className="rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-1.5 text-[#ff5522] transition hover:bg-[#fff3ee]">
+            <Link prefetch={false} href="/tools/odisha-college-fee-scholarship-roi-calculator/" className="rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-1.5 text-[#ff5522] transition hover:bg-[#fff3ee]">
               Fee &amp; e-Medhabruti Calculator &rarr;
             </Link>
           </div>

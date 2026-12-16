@@ -107,8 +107,9 @@ export default async function EditorialPolicyPage() {
             Editorial Policy &amp; Verified Official Data Sources
           </h1>
           <p className="max-w-3xl text-sm leading-relaxed text-[#475569] sm:text-base">
-            Odisha College Directory publishes institution, board, scholarship, and counselling information sourced
-            exclusively from public statutory bodies, government admission portals, and official university domains.
+            India College &amp; Exam Hub publishes institution, entrance exam, board, scholarship, and counselling
+            information sourced exclusively from public statutory bodies, government admission portals, and official
+            university domains across India.
           </p>
         </header>
 

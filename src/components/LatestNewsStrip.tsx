@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { formatNewsDate, type NewsCategory, type NewsPost } from '@/lib/news';
 
 export const NEWS_BADGE_CLASS: Record<NewsCategory, string> = {
-  Boards: 'border-[#ffcab8] bg-[#fff3ee] text-[#c2410c]',
+  Boards: 'border-[#ffcab8] bg-[#fff3ee] text-[#f35514]',
   Exams: 'border-[#bae6fd] bg-[#f0f9ff] text-[#0369a1]',
   Colleges: 'border-[#bbf7d0] bg-[#f0fdf4] text-[#15803d]',
   Scholarships: 'border-[#fde68a] bg-[#fffbeb] text-[#b45309]',
@@ -54,7 +54,7 @@ export function LatestNewsStrip({
           </h2>
           {subheading && <p className="mt-0.5 text-xs text-[#475569] sm:text-sm">{subheading}</p>}
         </div>
-        <Link href={viewAllHref} className="shrink-0 text-xs font-semibold text-[#c2410c] hover:underline">
+        <Link href={viewAllHref} className="shrink-0 text-xs font-semibold text-[#f35514] hover:underline">
           All News &rarr;
         </Link>
       </div>
@@ -109,7 +109,7 @@ export function LatestNewsStrip({
               </div>
               <div className="mt-3 flex items-center justify-between text-xs font-semibold">
                 <span className="num-mono font-normal text-[#475569]">{post.readingMinutes} min read</span>
-                <span className="text-[#c2410c]">Read Alert &rarr;</span>
+                <span className="text-[#f35514]">Read Alert &rarr;</span>
               </div>
             </div>
           </Link>

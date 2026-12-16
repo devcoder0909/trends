@@ -46,8 +46,8 @@ export default async function DisclaimerPage() {
             Disclaimer &amp; Official Notification Notice
           </h1>
           <p className="max-w-3xl text-sm text-[#475569] sm:text-base">
-            Odisha College Directory is an independent informational portal and is not affiliated with OJEE, SAMS
-            Odisha, JoSAA, MCC, CBSE, CHSE Odisha, or BSE Odisha.
+            India College &amp; Exam Hub is an independent informational portal and is not affiliated with NTA, JoSAA,
+            MCC, CBSE, OJEE, SAMS Odisha, CHSE Odisha, or BSE Odisha.
           </p>
         </header>
 

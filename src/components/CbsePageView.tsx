@@ -133,7 +133,7 @@ export function CbsePageView({ page, allCbsePages, unifiedDirectoryPages }: Cbse
 
       <section className="card-editorial p-5 sm:p-7">
         <div className="mb-3 flex flex-wrap gap-2 text-xs font-medium">
-          <span className="rounded-full border border-[#ffcab8] bg-[#fff3ee] px-2.5 py-1 font-semibold text-[#c2410c]">
+          <span className="rounded-full border border-[#ffcab8] bg-[#fff3ee] px-2.5 py-1 font-semibold text-[#f35514]">
             {page.badgeLabel}
           </span>
           <span className="rounded-full border border-[#bbf7d0] bg-[#f0fdf4] px-2.5 py-1 font-semibold text-[#15803d]">
@@ -153,7 +153,7 @@ export function CbsePageView({ page, allCbsePages, unifiedDirectoryPages }: Cbse
             By{' '}
             <Link
               href="/editorial-policy-and-data-sources/"
-              className="font-semibold text-[#0f172a] hover:text-[#c2410c] hover:underline"
+              className="font-semibold text-[#0f172a] hover:text-[#f35514] hover:underline"
             >
               Editorial Desk
             </Link>
@@ -166,13 +166,13 @@ export function CbsePageView({ page, allCbsePages, unifiedDirectoryPages }: Cbse
             </time>
           </span>
           <span aria-hidden="true">·</span>
-          <Link href="/cbse-board/" className="font-semibold text-[#c2410c] hover:underline">
+          <Link href="/cbse-board/" className="font-semibold text-[#f35514] hover:underline">
             &larr; CBSE {admissionYear} Hub
           </Link>
         </div>
 
         <div className="mt-4 rounded-xl border border-[#ffcab8] bg-[#fff3ee]/70 p-4">
-          <div className="text-[11px] font-semibold uppercase tracking-wide text-[#c2410c]">
+          <div className="text-[11px] font-semibold uppercase tracking-wide text-[#f35514]">
             Direct Answer Summary
           </div>
           <p className="mt-1 text-sm leading-relaxed text-[#0f172a]">
@@ -273,7 +273,7 @@ export function CbsePageView({ page, allCbsePages, unifiedDirectoryPages }: Cbse
                   href={src}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="break-all font-medium text-[#c2410c] hover:underline"
+                  className="break-all font-medium text-[#f35514] hover:underline"
                 >
                   {src} ↗
                 </a>
@@ -326,13 +326,13 @@ export function CbsePageView({ page, allCbsePages, unifiedDirectoryPages }: Cbse
               <Link
                 key={card.href}
                 href={card.href}
-                className="card-editorial-hover flex items-center justify-between px-4 py-3.5 text-sm font-semibold text-[#0f172a] hover:text-[#c2410c]"
+                className="card-editorial-hover flex items-center justify-between px-4 py-3.5 text-sm font-semibold text-[#0f172a] hover:text-[#f35514]"
               >
                 <div>
                   <div>{card.title}</div>
                   <div className="text-xs font-normal text-[#475569]">{card.meta}</div>
                 </div>
-                <span aria-hidden="true" className="text-[#c2410c]">&rarr;</span>
+                <span aria-hidden="true" className="text-[#f35514]">&rarr;</span>
               </Link>
             ))}
           </div>
@@ -347,7 +347,7 @@ export function CbsePageView({ page, allCbsePages, unifiedDirectoryPages }: Cbse
               <Link
                 key={sp.slug}
                 href={`/${sp.slug}/`}
-                className="card-editorial-hover flex items-center justify-between px-4 py-3.5 text-sm font-medium text-[#c2410c]"
+                className="card-editorial-hover flex items-center justify-between px-4 py-3.5 text-sm font-medium text-[#f35514]"
               >
                 <span>{sp.label}</span>
                 <span aria-hidden="true">&rarr;</span>
@@ -365,7 +365,7 @@ export function CbsePageView({ page, allCbsePages, unifiedDirectoryPages }: Cbse
               <Link
                 key={sub.slug}
                 href={`/${sub.slug}/`}
-                className="card-editorial-hover p-4 text-sm font-semibold text-[#0f172a] hover:text-[#c2410c]"
+                className="card-editorial-hover p-4 text-sm font-semibold text-[#0f172a] hover:text-[#f35514]"
               >
                 <div>{sub.label}</div>
                 <div className="num-mono mt-1 text-xs font-normal text-[#475569]">Code: {sub.subjectCodes.join(', ')}</div>
@@ -383,7 +383,7 @@ export function CbsePageView({ page, allCbsePages, unifiedDirectoryPages }: Cbse
               <Link
                 key={sub.slug}
                 href={`/${sub.slug}/`}
-                className="card-editorial-hover p-4 text-sm font-semibold text-[#0f172a] hover:text-[#c2410c]"
+                className="card-editorial-hover p-4 text-sm font-semibold text-[#0f172a] hover:text-[#f35514]"
               >
                 <div>{sub.label}</div>
                 <div className="num-mono mt-1 text-xs font-normal text-[#475569]">Code: {sub.subjectCodes.join(', ')}</div>

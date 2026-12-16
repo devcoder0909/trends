@@ -44,14 +44,6 @@ export function GlobalHorizontalScroll() {
       }
     };
 
-    const onPointerOver = (e: PointerEvent) => {
-      if (e.pointerType !== 'mouse' || !(e.target instanceof Element)) return;
-      const el = e.target.closest(HSCROLL_SELECTOR);
-      if (el instanceof HTMLElement) {
-        syncOverflowHint(el);
-      }
-    };
-
     const onPointerDown = (e: PointerEvent) => {
       if (e.pointerType !== 'mouse' || e.button !== 0) return;
       if (
@@ -128,7 +120,6 @@ export function GlobalHorizontalScroll() {
       scroller.scrollLeft += e.deltaY;
     };
 
-    document.addEventListener('pointerover', onPointerOver, { passive: true });
     document.addEventListener('pointerdown', onPointerDown);
     window.addEventListener('pointermove', onPointerMove, { passive: false });
     window.addEventListener('pointerup', endDrag);
@@ -141,7 +132,6 @@ export function GlobalHorizontalScroll() {
       if (activeEl && moved) {
         restoreStyles(activeEl);
       }
-      document.removeEventListener('pointerover', onPointerOver);
       document.removeEventListener('pointerdown', onPointerDown);
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerup', endDrag);

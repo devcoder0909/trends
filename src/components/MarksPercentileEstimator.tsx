@@ -61,8 +61,8 @@ export function MarksPercentileEstimator() {
             onClick={() => setExam('jee')}
             className={`min-h-[40px] rounded-full border px-4 py-1.5 text-xs font-semibold transition ${
               isJee
-                ? 'border-[#c2410c] bg-[#c2410c] text-white'
-                : 'border-[#e2e8f0] bg-[#f8fafc] text-[#0f172a] hover:border-[#ffcab8] hover:text-[#c2410c]'
+                ? 'border-[#f35514] bg-[#f35514] text-white'
+                : 'border-[#e2e8f0] bg-[#f8fafc] text-[#0f172a] hover:border-[#ffcab8] hover:text-[#f35514]'
             }`}
           >
             JEE Main 2027 (0–300)
@@ -74,8 +74,8 @@ export function MarksPercentileEstimator() {
             onClick={() => setExam('neet')}
             className={`min-h-[40px] rounded-full border px-4 py-1.5 text-xs font-semibold transition ${
               !isJee
-                ? 'border-[#c2410c] bg-[#c2410c] text-white'
-                : 'border-[#e2e8f0] bg-[#f8fafc] text-[#0f172a] hover:border-[#ffcab8] hover:text-[#c2410c]'
+                ? 'border-[#f35514] bg-[#f35514] text-white'
+                : 'border-[#e2e8f0] bg-[#f8fafc] text-[#0f172a] hover:border-[#ffcab8] hover:text-[#f35514]'
             }`}
           >
             NEET UG 2027 (0–720)
@@ -87,7 +87,7 @@ export function MarksPercentileEstimator() {
           <select
             value={category}
             onChange={(e) => setCategory(e.target.value as typeof category)}
-            className="h-9 rounded-lg border border-[#e2e8f0] bg-white px-2.5 text-xs font-semibold text-[#0f172a] focus:border-[#c2410c] focus:outline-none"
+            className="h-9 rounded-lg border border-[#e2e8f0] bg-white px-2.5 text-xs font-semibold text-[#0f172a] focus:border-[#f35514] focus:outline-none"
           >
             <option value="GEN">General (UR)</option>
             <option value="EWS">GEN-EWS</option>
@@ -116,7 +116,7 @@ export function MarksPercentileEstimator() {
                 if (isJee) setJeeMarks(v);
                 else setNeetScore(v);
               }}
-              className="num-mono h-10 w-24 rounded-lg border border-[#e2e8f0] bg-[#f8fafc] px-3 text-center text-base font-semibold text-[#0f172a] focus:border-[#c2410c] focus:bg-white focus:outline-none"
+              className="num-mono h-10 w-24 rounded-lg border border-[#e2e8f0] bg-[#f8fafc] px-3 text-center text-base font-semibold text-[#0f172a] focus:border-[#f35514] focus:bg-white focus:outline-none"
             />
             <span className="num-mono text-xs font-medium text-[#475569]">/ {maxScore}</span>
           </div>
@@ -134,7 +134,7 @@ export function MarksPercentileEstimator() {
             if (isJee) setJeeMarks(v);
             else setNeetScore(v);
           }}
-          className="h-2.5 w-full cursor-pointer appearance-none rounded-lg bg-[#e2e8f0] accent-[#c2410c]"
+          className="h-2.5 w-full cursor-pointer appearance-none rounded-lg bg-[#e2e8f0] accent-[#f35514]"
         />
         <div className="num-mono flex justify-between text-[11px] font-medium text-[#475569]">
           <span>0</span>
@@ -148,7 +148,7 @@ export function MarksPercentileEstimator() {
       {/* Results Strip */}
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <div className="rounded-xl border border-[#ffcab8] bg-[#fff3ee] p-4">
-          <div className="text-[11px] font-semibold uppercase tracking-wide text-[#c2410c]">
+          <div className="text-[11px] font-semibold uppercase tracking-wide text-[#f35514]">
             Estimated Percentile Band
           </div>
           <div className="num-mono mt-1 text-xl font-bold text-[#0f172a]">

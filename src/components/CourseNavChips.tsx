@@ -60,8 +60,8 @@ export function CourseNavChips({
               aria-current={item.isActive ? 'page' : undefined}
               className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full px-3 text-xs font-semibold transition ${
                 item.isActive
-                  ? 'bg-[#c2410c] text-white shadow-xs'
-                  : 'border border-[#e2e8f0] bg-white text-[#1e293b] hover:border-[#ffcab8] hover:bg-[#fff9f7] hover:text-[#c2410c]'
+                  ? 'bg-[#f35514] text-white shadow-xs'
+                  : 'border border-[#e2e8f0] bg-white text-[#1e293b] hover:border-[#ffcab8] hover:bg-[#fff9f7] hover:text-[#f35514]'
               }`}
             >
               <span className={item.isActive ? 'text-white' : 'text-[#475569]'}>

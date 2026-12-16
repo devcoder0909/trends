@@ -68,7 +68,7 @@ export default async function ExamsDirectoryPage() {
 
       <section className="card-editorial p-5 sm:p-7">
         <div className="mb-3 flex flex-wrap items-center gap-2 text-xs font-semibold">
-          <span className="rounded-full border border-[#ffcab8] bg-[#fff3ee] px-2.5 py-1 text-[#c2410c]">
+          <span className="rounded-full border border-[#ffcab8] bg-[#fff3ee] px-2.5 py-1 text-[#f35514]">
             All-India Exam Hub
           </span>
           <span className="num-mono rounded-full bg-[#f1f5f9] px-3 py-1 font-medium text-[#475569]">
@@ -125,7 +125,7 @@ export default async function ExamsDirectoryPage() {
               </div>
               <div className="mt-2.5 flex items-center justify-between text-xs">
                 <span className="num-mono text-[#475569]">{ox.acceptingCollegeSlugs.length} colleges</span>
-                <span className="font-semibold text-[#c2410c]">Open &rarr;</span>
+                <span className="font-semibold text-[#f35514]">Open &rarr;</span>
               </div>
             </Link>
           ))}

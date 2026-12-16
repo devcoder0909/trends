@@ -35,11 +35,11 @@ export function CbseFaqAccordion({
             open={defaultOpenFirst && idx === 0}
             className="group rounded-lg border border-[#e2e8f0] bg-white open:border-[#ffcab8]"
           >
-            <summary className="flex cursor-pointer list-none items-start justify-between gap-3 px-4 py-3 text-left text-sm font-semibold text-[#0f172a] hover:text-[#c2410c] [&::-webkit-details-marker]:hidden">
+            <summary className="flex cursor-pointer list-none items-start justify-between gap-3 px-4 py-3 text-left text-sm font-semibold text-[#0f172a] hover:text-[#f35514] [&::-webkit-details-marker]:hidden">
               <span>{item.question}</span>
               <span
                 aria-hidden="true"
-                className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#fff3ee] text-xs font-semibold text-[#c2410c] transition-transform duration-150 group-open:rotate-180"
+                className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#fff3ee] text-xs font-semibold text-[#f35514] transition-transform duration-150 group-open:rotate-180"
               >
                 &#9662;
               </span>

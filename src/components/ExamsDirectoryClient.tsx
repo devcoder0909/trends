@@ -39,8 +39,8 @@ const STATUSES: Array<'All' | ExamStatus> = [
 
 export const EXAM_STATUS_BADGE: Record<ExamStatus, string> = {
   'Registration Open': 'border-[#bbf7d0] bg-[#f0fdf4] text-[#15803d]',
-  'Admit Card Out': 'border-[#ffcab8] bg-[#fff3ee] text-[#c2410c]',
-  'Exam Ongoing': 'border-[#ffcab8] bg-[#fff3ee] text-[#c2410c]',
+  'Admit Card Out': 'border-[#ffcab8] bg-[#fff3ee] text-[#f35514]',
+  'Exam Ongoing': 'border-[#ffcab8] bg-[#fff3ee] text-[#f35514]',
   'Result Awaited': 'border-[#fde68a] bg-[#fffbeb] text-[#b45309]',
   Upcoming: 'border-[#bae6fd] bg-[#f0f9ff] text-[#0369a1]',
 };
@@ -83,8 +83,8 @@ export function ExamsDirectoryClient({ exams }: { exams: ExamDirectoryCard[] }) 
                 onClick={() => setCategory(cat)}
                 className={`inline-flex min-h-[38px] shrink-0 items-center rounded-full border px-3.5 py-1.5 text-xs font-semibold transition ${
                   active
-                    ? 'border-[#c2410c] bg-[#c2410c] text-white'
-                    : 'border-[#e2e8f0] bg-[#f8fafc] text-[#0f172a] hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#c2410c]'
+                    ? 'border-[#f35514] bg-[#f35514] text-white'
+                    : 'border-[#e2e8f0] bg-[#f8fafc] text-[#0f172a] hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#f35514]'
                 }`}
               >
                 {cat}
@@ -102,7 +102,7 @@ export function ExamsDirectoryClient({ exams }: { exams: ExamDirectoryCard[] }) 
               id="exam-status-filter"
               value={status}
               onChange={(e) => setStatus(e.target.value as 'All' | ExamStatus)}
-              className="h-10 rounded-lg border border-[#e2e8f0] bg-white px-3 text-xs font-semibold text-[#0f172a] focus:border-[#c2410c] focus:outline-none"
+              className="h-10 rounded-lg border border-[#e2e8f0] bg-white px-3 text-xs font-semibold text-[#0f172a] focus:border-[#f35514] focus:outline-none"
             >
               {STATUSES.map((st) => (
                 <option key={st} value={st}>
@@ -119,7 +119,7 @@ export function ExamsDirectoryClient({ exams }: { exams: ExamDirectoryCard[] }) 
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search JEE, NEET, CUET, GATE, CLAT..."
-              className="h-10 w-full rounded-lg border border-[#e2e8f0] bg-[#f8fafc] px-3.5 text-sm text-[#0f172a] placeholder:text-[#64748b] focus:border-[#c2410c] focus:bg-white focus:outline-none"
+              className="h-10 w-full rounded-lg border border-[#e2e8f0] bg-[#f8fafc] px-3.5 text-sm text-[#0f172a] placeholder:text-[#64748b] focus:border-[#f35514] focus:bg-white focus:outline-none"
             />
           </label>
         </div>
@@ -139,7 +139,7 @@ export function ExamsDirectoryClient({ exams }: { exams: ExamDirectoryCard[] }) 
               setStatus('All');
               setQuery('');
             }}
-            className="font-semibold text-[#c2410c] hover:underline"
+            className="font-semibold text-[#f35514] hover:underline"
           >
             Clear filters
           </button>
@@ -165,7 +165,7 @@ export function ExamsDirectoryClient({ exams }: { exams: ExamDirectoryCard[] }) 
                 </div>
 
                 <h2 className="text-base font-semibold leading-snug text-[#0f172a]">
-                  <Link href={`/exams/${exam.slug}/`} className="hover:text-[#c2410c] hover:underline">
+                  <Link href={`/exams/${exam.slug}/`} className="hover:text-[#f35514] hover:underline">
                     {exam.shortName}
                   </Link>
                 </h2>
@@ -183,20 +183,20 @@ export function ExamsDirectoryClient({ exams }: { exams: ExamDirectoryCard[] }) 
 
               <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#f1f5f9] pt-3 text-xs font-semibold">
                 <div className="flex flex-wrap gap-2.5">
-                  <Link href={`/exams/${exam.slug}/dates/`} className="text-[#475569] hover:text-[#c2410c]">
+                  <Link href={`/exams/${exam.slug}/dates/`} className="text-[#475569] hover:text-[#f35514]">
                     Dates
                   </Link>
-                  <Link href={`/exams/${exam.slug}/syllabus/`} className="text-[#475569] hover:text-[#c2410c]">
+                  <Link href={`/exams/${exam.slug}/syllabus/`} className="text-[#475569] hover:text-[#f35514]">
                     Syllabus
                   </Link>
                   <Link
                     href={exam.hasCollegesSpoke ? `/exams/${exam.slug}/accepting-colleges/` : `/exams/${exam.slug}/cutoff/`}
-                    className="text-[#475569] hover:text-[#c2410c]"
+                    className="text-[#475569] hover:text-[#f35514]"
                   >
                     {exam.hasCollegesSpoke ? 'Colleges' : 'Cutoffs'}
                   </Link>
                 </div>
-                <Link href={`/exams/${exam.slug}/`} className="text-[#c2410c] hover:underline">
+                <Link href={`/exams/${exam.slug}/`} className="text-[#f35514] hover:underline">
                   Full Hub &rarr;
                 </Link>
               </div>

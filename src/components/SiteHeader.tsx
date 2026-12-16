@@ -3,7 +3,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { useDirectory, type CompactCollegeInfo } from './DirectoryProvider';
+import { useDirectory } from './DirectoryProvider';
 import {
   ArrowRightIcon,
   BookmarkIcon,
@@ -15,7 +15,6 @@ import {
 } from './Icons';
 
 interface SiteHeaderProps {
-  colleges: CompactCollegeInfo[];
   siteName: string;
 }
 
@@ -531,74 +530,213 @@ const MEGA_MENU: MegaMenuCategory[] = [
   },
 ];
 
+type SearchItemType =
+  | 'college'
+  | 'exam'
+  | 'course'
+  | 'board'
+  | 'news'
+  | 'scholarship'
+  | 'tool'
+  | 'compare'
+  | 'guide';
+
+interface SearchIndexItem {
+  t: string;
+  u: string;
+  k: SearchItemType;
+  s?: string;
+  q?: string;
+}
+
+const SEARCH_CATEGORY_META: Array<{ key: 'all' | SearchItemType; label: string }> = [
+  { key: 'all', label: 'All' },
+  { key: 'board', label: 'Boards' },
+  { key: 'exam', label: 'Exams' },
+  { key: 'news', label: 'News' },
+  { key: 'course', label: 'Courses' },
+  { key: 'college', label: 'Colleges' },
+  { key: 'scholarship', label: 'Scholarships' },
+  { key: 'tool', label: 'Tools' },
+  { key: 'compare', label: 'Compare' },
+];
+
+const SEARCH_CATEGORY_LABELS: Record<SearchItemType, string> = {
+  board: 'Boards & Guides',
+  exam: 'Exams & Hubs',
+  news: 'News & Alerts',
+  course: 'Courses & Directories',
+  college: 'Colleges',
+  scholarship: 'Scholarships',
+  tool: 'Tools & Calculators',
+  compare: 'Comparisons',
+  guide: 'Guides',
+};
+
+const SEARCH_CATEGORY_BADGE: Record<SearchItemType, string> = {
+  board: 'bg-sky-50 text-sky-700 border-sky-200',
+  exam: 'bg-orange-50 text-[#f35514] border-[#ffcab8]',
+  news: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+  course: 'bg-slate-100 text-slate-700 border-slate-200',
+  college: 'bg-white text-slate-700 border-slate-200',
+  scholarship: 'bg-amber-50 text-amber-800 border-amber-200',
+  tool: 'bg-violet-50 text-violet-700 border-violet-200',
+  compare: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+  guide: 'bg-slate-50 text-slate-600 border-slate-200',
+};
+
+const SEARCH_GROUP_ORDER: SearchItemType[] = [
+  'news',
+  'board',
+  'exam',
+  'scholarship',
+  'tool',
+  'course',
+  'college',
+  'compare',
+  'guide',
+];
+
+let cachedSearchIndex: SearchIndexItem[] | null = null;
+let cachedSearchPromise: Promise<SearchIndexItem[]> | null = null;
+
+function loadSearchIndex(): Promise<SearchIndexItem[]> {
+  if (cachedSearchIndex) return Promise.resolve(cachedSearchIndex);
+  if (!cachedSearchPromise) {
+    cachedSearchPromise = fetch('/search-index.json', { credentials: 'same-origin' })
+      .then((res) => (res.ok ? (res.json() as Promise<SearchIndexItem[]>) : []))
+      .then((data) => {
+        if (Array.isArray(data) && data.length > 0) {
+          cachedSearchIndex = data;
+          return data;
+        }
+        cachedSearchPromise = null;
+        return [];
+      })
+      .catch(() => {
+        cachedSearchPromise = null;
+        return [];
+      });
+  }
+  return cachedSearchPromise;
+}
+
+function scoreSearchItem(item: SearchIndexItem, rawQuery: string, tokens: string[]): number {
+  const title = item.t.toLowerCase();
+  const sub = (item.s || '').toLowerCase();
+  const url = item.u.toLowerCase();
+  const kw = item.q || '';
+  const hay = `${title} ${sub} ${url} ${kw}`;
+
+  for (const tok of tokens) {
+    if (!hay.includes(tok)) return 0;
+  }
+
+  let score = 0;
+  if (title === rawQuery) score += 140;
+  else if (title.startsWith(rawQuery)) score += 100;
+  else if (title.includes(rawQuery)) score += 80;
+  else if (tokens.every((tok) => title.includes(tok))) score += 60;
+
+  if (url.includes(rawQuery.replace(/\s+/g, '-'))) score += 45;
+  if (kw.includes(rawQuery)) score += 35;
+
+  for (const tok of tokens) {
+    if (title.includes(tok)) score += 18;
+    else if (url.includes(tok)) score += 12;
+    else if (kw.includes(tok)) score += 10;
+    else score += 6;
+  }
+
+  // Float main hubs and fresh news slightly above deeper spoke pages
+  const depth = item.u.split('/').filter(Boolean).length;
+  if (depth === 1) score += 12;
+  if (item.k === 'news') score += 8;
+  if (item.k === 'board' && url === '/cbse-board/') score += 20;
+  if (item.k === 'board' && url === '/chse-board/') score += 20;
+
+  return score;
+}
+
 const TRENDING_SEARCH_PILLS: Array<{ label: string; query?: string; href?: string }> = [
-  { label: 'IIT Bhubaneswar', href: '/colleges/iit-bhubaneswar/' },
-  { label: 'B.Tech Odisha', href: '/btech/' },
-  { label: 'OJEE Exam', href: '/exams/ojee/' },
-  { label: 'MBA / XIMB', query: 'MBA' },
-  { label: 'MBBS Odisha', href: '/medical-colleges-odisha/' },
-  { label: 'OSSP Portal', href: '/ossp-odisha-scholarship-portal/' },
-  { label: 'CBSE SQP', href: '/cbse-sample-papers-class-10-12/' },
-  { label: 'CHSE +2', href: '/chse-board/' },
+  { label: 'CBSE 2027', query: 'cbse' },
+  { label: 'JEE Main 2027', href: '/exams/jee-main-2027/' },
+  { label: 'NEET UG 2027', href: '/exams/neet-ug-2027/' },
+  { label: 'CUET UG 2027', href: '/exams/cuet-ug-2027/' },
+  { label: 'Latest News', href: '/news/' },
+  { label: 'Percentile Estimator', href: '/tools/marks-percentile-estimator/' },
+  { label: 'NSP Scholarship', href: '/national-scholarship-portal/' },
+  { label: 'CHSE +2', query: 'chse' },
 ];
 
-const QUICK_SEARCH_ROUTES: Array<{ title: string; subtitle: string; href: string; keywords: string }> = [
+const QUICK_SEARCH_ROUTES: SearchIndexItem[] = [
   {
-    title: 'OSSP Odisha Scholarship Portal',
-    subtitle: 'e-Medhabruti, Post-Matric, Nirman Shramik, Krishi Vidya Nidhi',
-    href: '/ossp-odisha-scholarship-portal/',
-    keywords: 'ossp scholarship portal odisha e-medhabruti post matric nirman shramik',
+    t: 'CBSE Board Exams 2027 Hub',
+    u: '/cbse-board/',
+    k: 'board',
+    s: 'Date sheet, practicals, sample papers, syllabus, results & calculators',
+    q: 'cbse board 2027 class 10 12 date sheet syllabus sqp sample papers result digilocker',
   },
   {
-    title: 'National Scholarship Portal (NSP)',
-    subtitle: '14-Digit OTR, FaceAuth, PFMS Payment Status, CSSS, AICTE Pragati',
-    href: '/national-scholarship-portal/',
-    keywords: 'nsp national scholarship portal otr faceauth pfms csss pragati nmms',
+    t: 'All-India Entrance Exams Directory (2027)',
+    u: '/exams/',
+    k: 'exam',
+    s: 'JEE Main, NEET UG, CUET, GATE, CLAT, CBSE, OJEE & state hubs',
+    q: 'india entrance exams 2027 jee main neet cuet gate clat ojee',
   },
   {
-    title: 'CBSE Board Hub',
-    subtitle: 'Syllabus, Sample Question Papers (SQP), Date Sheet & Calculators',
-    href: '/cbse-board/',
-    keywords: 'cbse board syllabus sqp sample paper result best of 5',
+    t: 'Education News, Board Updates & Exam Alerts',
+    u: '/news/',
+    k: 'news',
+    s: 'Latest admit cards, date sheets, counselling alerts & exam news',
+    q: 'news updates alerts admit card date sheet result chse cbse',
   },
   {
-    title: 'CHSE Odisha Board Hub',
-    subtitle: 'CHSE +2, BSE HSC, SAMS +2/+3 & 600-Mark Percentage Calculator',
-    href: '/chse-board/',
-    keywords: 'chse board odisha bse hsc matric sams plus 2 3 instant exam',
+    t: 'All-India Colleges Directory',
+    u: '/colleges/',
+    k: 'course',
+    s: 'Explore verified engineering, medical, MBA, science & degree colleges',
+    q: 'india colleges universities btech mba mbbs bca mca',
   },
   {
-    title: 'OJEE Exam & Counselling Hub',
-    subtitle: 'B.Tech LE, MBA, MCA, B.Pharm Participating Colleges & Predictor',
-    href: '/exams/ojee/',
-    keywords: 'ojee exam counselling mca mba btech le',
+    t: 'National Scholarship Portal (NSP)',
+    u: '/national-scholarship-portal/',
+    k: 'scholarship',
+    s: '14-Digit OTR, FaceAuth, PFMS payment status, CSSS & AICTE Pragati',
+    q: 'nsp national scholarship portal otr faceauth pfms csss pragati nmms',
   },
   {
-    title: 'B.Tech Colleges in Odisha',
-    subtitle: 'IIT, NIT, OUTR, VSSUT, IIIT, KIIT, SOA Cutoffs & ROI',
-    href: '/btech-colleges-odisha/',
-    keywords: 'btech engineering colleges odisha bhubaneswar',
+    t: 'OSSP Odisha Scholarship Portal',
+    u: '/ossp-odisha-scholarship-portal/',
+    k: 'scholarship',
+    s: 'e-Medhabruti, Post-Matric, Nirman Shramik & Krishi Vidya Nidhi',
+    q: 'ossp scholarship portal odisha e-medhabruti post matric',
   },
   {
-    title: 'MBA Colleges in Odisha',
-    subtitle: 'IIM Sambalpur, XIMB, IMI, KIIT, SOA Placements & Cutoffs',
-    href: '/mba-colleges-odisha/',
-    keywords: 'mba pgdm management ximb xgmt cat',
+    t: 'CHSE Odisha Board Hub',
+    u: '/chse-board/',
+    k: 'board',
+    s: 'CHSE +2, BSE HSC, SAMS +2/+3 & 600-mark percentage calculator',
+    q: 'chse board odisha bse hsc matric sams plus 2 3 admit card',
   },
   {
-    title: 'Medical Colleges in Odisha',
-    subtitle: 'AIIMS, SCB, MKCG, VIMSAR, KIMS, SUM NEET Seat Matrix',
-    href: '/medical-colleges-odisha/',
-    keywords: 'medical mbbs neet bams nursing pharmacy',
+    t: 'Marks to Percentile & Rank Estimator',
+    u: '/tools/marks-percentile-estimator/',
+    k: 'tool',
+    s: 'Interactive JEE Main & NEET UG score-to-percentile calculator',
+    q: 'marks percentile rank estimator calculator jee neet 2027',
   },
 ];
 
-export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
+export function SiteHeader({ siteName }: SiteHeaderProps) {
   const router = useRouter();
   const pathname = usePathname();
   const { shortlistedSlugs } = useDirectory();
 
   const [searchQuery, setSearchQuery] = useState('');
+  const [searchCategory, setSearchCategory] = useState<'all' | SearchItemType>('all');
+  const [searchIndex, setSearchIndex] = useState<SearchIndexItem[]>(() => cachedSearchIndex ?? []);
+  const [searchLoading, setSearchLoading] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const [activeMenuId, setActiveMenuId] = useState<string | null>(null);
@@ -630,35 +768,93 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
   const activeSection = activeCategory?.sections[activeSectionIdx] || activeCategory?.sections[0] || null;
   const showLeftRail = Boolean(activeCategory && activeCategory.sections.length > 1);
 
+  const ensureSearchIndex = () => {
+    if (cachedSearchIndex) {
+      if (searchIndex.length === 0) setSearchIndex(cachedSearchIndex);
+      return;
+    }
+    setSearchLoading(true);
+    void loadSearchIndex().then((data) => {
+      if (data.length > 0) setSearchIndex(data);
+      setSearchLoading(false);
+    });
+  };
+
   const searchResults = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
+    const pool = searchIndex.length > 0 ? searchIndex : QUICK_SEARCH_ROUTES;
+
     if (!q) {
+      const counts: Record<string, number> = { all: QUICK_SEARCH_ROUTES.length };
+      for (const item of pool) {
+        counts[item.k] = (counts[item.k] || 0) + 1;
+      }
+      counts.all = pool.length;
+
+      if (searchCategory !== 'all') {
+        const filtered = pool.filter((item) => item.k === searchCategory);
+        return {
+          total: filtered.length,
+          flat: filtered.slice(0, 20),
+          groups: [{ k: searchCategory, items: filtered.slice(0, 20) }],
+          counts,
+        };
+      }
+
+      const defaultGroups: Array<{ k: SearchItemType; items: SearchIndexItem[] }> = (
+        [
+          { k: 'news', items: pool.filter((i) => i.k === 'news').slice(0, 3) },
+          { k: 'board', items: pool.filter((i) => i.k === 'board').slice(0, 3) },
+          { k: 'exam', items: pool.filter((i) => i.k === 'exam').slice(0, 4) },
+          { k: 'scholarship', items: pool.filter((i) => i.k === 'scholarship').slice(0, 2) },
+          { k: 'college', items: pool.filter((i) => i.k === 'college').slice(0, 4) },
+        ] satisfies Array<{ k: SearchItemType; items: SearchIndexItem[] }>
+      ).filter((g) => g.items.length > 0);
+
+      const fallbackFlat = searchIndex.length > 0 ? defaultGroups.flatMap((g) => g.items) : QUICK_SEARCH_ROUTES;
       return {
-        hubs: QUICK_SEARCH_ROUTES.slice(0, 5),
-        colleges: colleges.slice(0, 5),
+        total: fallbackFlat.length,
+        flat: fallbackFlat,
+        groups: searchIndex.length > 0 ? defaultGroups : [{ k: 'guide' as SearchItemType, items: QUICK_SEARCH_ROUTES }],
+        counts,
       };
     }
 
-    const matchingHubs = QUICK_SEARCH_ROUTES.filter(
-      (r) =>
-        r.title.toLowerCase().includes(q) ||
-        r.subtitle.toLowerCase().includes(q) ||
-        r.keywords.toLowerCase().includes(q),
-    ).slice(0, 4);
+    const tokens = q.split(/\s+/).filter(Boolean);
+    const scored: Array<{ item: SearchIndexItem; score: number }> = [];
+    for (const item of pool) {
+      const score = scoreSearchItem(item, q, tokens);
+      if (score > 0) scored.push({ item, score });
+    }
+    scored.sort((a, b) => b.score - a.score || a.item.t.localeCompare(b.item.t));
 
-    const matchingColleges = colleges
-      .filter(
-        (c) =>
-          c.name.toLowerCase().includes(q) ||
-          c.shortName.toLowerCase().includes(q) ||
-          c.cityName.toLowerCase().includes(q) ||
-          c.courses.some((course) => course.toLowerCase().includes(q)) ||
-          c.exams.some((ex) => ex.toLowerCase().includes(q)),
-      )
-      .slice(0, 6);
+    const counts: Record<string, number> = { all: scored.length };
+    for (const entry of scored) {
+      counts[entry.item.k] = (counts[entry.item.k] || 0) + 1;
+    }
 
-    return { hubs: matchingHubs, colleges: matchingColleges };
-  }, [searchQuery, colleges]);
+    const filtered =
+      searchCategory === 'all'
+        ? scored
+        : scored.filter((entry) => entry.item.k === searchCategory);
+
+    const groups: Array<{ k: SearchItemType; items: SearchIndexItem[] }> = [];
+    if (searchCategory === 'all') {
+      for (const k of SEARCH_GROUP_ORDER) {
+        const groupItems = filtered.filter((entry) => entry.item.k === k).map((e) => e.item);
+        if (groupItems.length > 0) groups.push({ k, items: groupItems });
+      }
+    } else if (filtered.length > 0) {
+      groups.push({ k: searchCategory, items: filtered.map((e) => e.item) });
+    }
+
+    return {
+      total: filtered.length,
+      flat: filtered.map((e) => e.item),
+      groups,
+      counts,
+    };
+  }, [searchQuery, searchCategory, searchIndex]);
 
   const clearHoverTimers = () => {
     if (openTimerRef.current) {
@@ -688,6 +884,7 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
   const openDesktopSearch = () => {
     clearHoverTimers();
     clearSearchBlurTimer();
+    ensureSearchIndex();
     searchOpenRef.current = true;
     setActiveMenuId(null);
     setSearchOpen(true);
@@ -756,12 +953,14 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
     };
   }, []);
 
-  // Auto-focus full-screen mobile search input when opened
+  // Auto-focus full-screen mobile search input and lazily load unified search index when opened
   useEffect(() => {
     if (mobileSearchOpen) {
+      ensureSearchIndex();
       const id = setTimeout(() => mobileSearchInputRef.current?.focus(), 40);
       return () => clearTimeout(id);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mobileSearchOpen]);
 
   // Prevent background page scroll when mobile drawer or mobile search overlay is open
@@ -820,9 +1019,7 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const firstHref =
-      searchResults.hubs[0]?.href ||
-      (searchResults.colleges[0] ? `/colleges/${searchResults.colleges[0].slug}/` : '/colleges-odisha/');
+    const firstHref = searchResults.flat[0]?.u || '/colleges/';
     closeDesktopSearch(true);
     setMobileSearchOpen(false);
     router.push(firstHref);
@@ -865,9 +1062,9 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
             >
               <MenuIcon className="h-5 w-5" />
             </button>
-            <Link href="/" className="inline-flex min-w-0 items-center gap-2 font-semibold text-[#0f172a]">
-              <span className="inline-grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#c2410c] text-xs font-semibold text-white">
-                OC
+            <Link prefetch={false} href="/" className="inline-flex min-w-0 items-center gap-2 font-semibold text-[#0f172a]">
+              <span className="inline-grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#f35514] text-xs font-semibold text-white">
+                IC
               </span>
               <span className="truncate text-sm tracking-tight">{siteName}</span>
             </Link>
@@ -880,19 +1077,19 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
                 setMobileMenuOpen(false);
                 setMobileSearchOpen(true);
               }}
-              aria-label="Search colleges, courses and exams"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-[#475569] transition hover:bg-[#f1f5f9] hover:text-[#c2410c]"
+              aria-label="Search colleges, exams, boards, courses and news"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-[#475569] transition hover:bg-[#f1f5f9] hover:text-[#f35514]"
             >
               <SearchIcon className="h-5 w-5" />
             </button>
 
-            <Link
+            <Link prefetch={false}
               href="/colleges/odisha/"
               aria-label={`Saved shortlist (${shortlistedSlugs.length})`}
-              className="inline-flex h-11 min-w-[44px] items-center justify-center gap-1 rounded-lg px-2 text-xs font-semibold text-[#0f172a] transition hover:bg-[#fff3ee] hover:text-[#c2410c]"
+              className="inline-flex h-11 min-w-[44px] items-center justify-center gap-1 rounded-lg px-2 text-xs font-semibold text-[#0f172a] transition hover:bg-[#fff3ee] hover:text-[#f35514]"
             >
-              <BookmarkIcon className="h-4 w-4 text-[#c2410c]" filled={shortlistedSlugs.length > 0} />
-              <span className="num-mono rounded-full bg-[#fff3ee] px-1.5 py-0.5 text-[11px] leading-none text-[#c2410c]">
+              <BookmarkIcon className="h-4 w-4 text-[#f35514]" filled={shortlistedSlugs.length > 0} />
+              <span className="num-mono rounded-full bg-[#fff3ee] px-1.5 py-0.5 text-[11px] leading-none text-[#f35514]">
                 {shortlistedSlugs.length}
               </span>
             </Link>
@@ -901,9 +1098,9 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
 
         {/* Desktop & Tablet Top Bar (>= 768px) */}
         <div className="relative z-50 mx-auto hidden max-w-7xl items-center justify-between gap-4 px-4 py-2.5 sm:px-6 md:flex lg:px-8">
-          <Link href="/" className="inline-flex shrink-0 items-center gap-2.5 font-semibold text-[#0f172a]">
-            <span className="inline-grid h-9 w-9 place-items-center rounded-lg bg-[#c2410c] text-xs font-semibold text-white">
-              OC
+          <Link prefetch={false} href="/" className="inline-flex shrink-0 items-center gap-2.5 font-semibold text-[#0f172a]">
+            <span className="inline-grid h-9 w-9 place-items-center rounded-lg bg-[#f35514] text-xs font-semibold text-white">
+              IC
             </span>
             <span className="text-sm tracking-tight lg:text-base">{siteName}</span>
           </Link>
@@ -936,81 +1133,122 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
                   setSearchQuery(e.target.value);
                   openDesktopSearch();
                 }}
-                aria-label="Search Colleges, Courses, Exams, CBSE, CHSE and Scholarships"
-                placeholder="Search Colleges, Courses, Exams, CBSE, CHSE & Scholarships"
+                aria-label="Search Colleges, Exams, CBSE, CHSE, Courses, News and Scholarships"
+                placeholder="Search Colleges, Exams, CBSE, CHSE, Courses, News & Scholarships"
                 className="w-full bg-transparent px-2.5 py-1 text-xs text-[#0f172a] placeholder:text-[#94a3b8] focus:outline-none sm:text-sm"
               />
               <button
                 type="submit"
-                className="shrink-0 rounded-md bg-[#c2410c] px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-[#9a3412] sm:text-sm"
+                className="shrink-0 rounded-md bg-[#f35514] px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-[#9a3412] sm:text-sm"
               >
                 Search
               </button>
             </form>
 
             {searchOpen && (
-              <div className="absolute left-0 right-0 top-full z-50 mt-2 max-h-96 overflow-y-auto rounded-xl border border-[#e2e8f0] bg-white text-[#0f172a] shadow-[0_8px_24px_rgba(15,23,42,0.1)]">
-                {searchResults.hubs.length > 0 && (
-                  <div className="border-b border-[#f1f5f9] p-3">
-                    <div className="px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.3px] text-[#475569]">
-                      Popular Portals &amp; Guides
-                    </div>
-                    {searchResults.hubs.map((hub) => (
-                      <Link
-                        key={hub.href}
-                        href={hub.href}
+              <div className="absolute left-0 right-0 top-full z-50 mt-2 flex max-h-[75vh] flex-col overflow-hidden rounded-xl border border-[#e2e8f0] bg-white text-[#0f172a] shadow-[0_12px_32px_rgba(15,23,42,0.14)]">
+                {/* Category Filter Chips */}
+                <div className="chip-scroll border-b border-[#f1f5f9] bg-[#f8fafc] px-3 py-2">
+                  {SEARCH_CATEGORY_META.map((cat) => {
+                    const count = searchResults.counts[cat.key] ?? 0;
+                    if (cat.key !== 'all' && searchQuery.trim() && count === 0) return null;
+                    const active = searchCategory === cat.key;
+                    return (
+                      <button
+                        key={cat.key}
+                        type="button"
                         onMouseDown={(e) => e.preventDefault()}
-                        onClick={() => closeDesktopSearch(true)}
-                        className="block rounded-lg px-3 py-2 hover:bg-[#fff3ee]"
+                        onClick={() => setSearchCategory(cat.key)}
+                        className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-semibold transition ${
+                          active
+                            ? 'border-[#f35514] bg-[#f35514] text-white'
+                            : 'border-[#e2e8f0] bg-white text-[#334155] hover:border-[#ffcab8] hover:text-[#f35514]'
+                        }`}
                       >
-                        <div className="text-xs font-semibold text-[#c2410c]">{hub.title}</div>
-                        <div className="text-[11px] text-[#475569]">{hub.subtitle}</div>
-                      </Link>
-                    ))}
-                  </div>
-                )}
+                        <span>{cat.label}</span>
+                        <span className={`num-mono text-[10px] ${active ? 'text-white/90' : 'text-[#64748b]'}`}>
+                          {count}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
 
-                {searchResults.colleges.length > 0 && (
-                  <div className="p-3">
-                    <div className="px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.3px] text-[#475569]">
-                      Verified Institutions
-                    </div>
-                    {searchResults.colleges.map((col) => (
-                      <Link
-                        key={col.slug}
-                        href={`/colleges/${col.slug}/`}
-                        onMouseDown={(e) => e.preventDefault()}
-                        onClick={() => closeDesktopSearch(true)}
-                        className="flex items-center justify-between rounded-lg px-3 py-2 hover:bg-[#f8fafc]"
-                      >
-                        <div>
-                          <div className="text-xs font-semibold text-[#0f172a]">{col.name}</div>
-                          <div className="text-[11px] text-[#475569]">
-                            {col.cityName} · {col.ownership}
+                {/* Result Summary Bar */}
+                <div className="flex items-center justify-between border-b border-[#f1f5f9] px-3.5 py-1.5 text-[11px] text-[#475569]">
+                  <span>
+                    {searchLoading && searchIndex.length === 0
+                      ? 'Loading full India search index…'
+                      : searchQuery.trim()
+                        ? `Found ${searchResults.total} result${searchResults.total === 1 ? '' : 's'} for "${searchQuery.trim()}"`
+                        : 'Popular across India — Exams, Boards, News & Colleges'}
+                  </span>
+                  {searchQuery.trim() && (
+                    <button
+                      type="button"
+                      onMouseDown={(e) => e.preventDefault()}
+                      onClick={() => {
+                        setSearchQuery('');
+                        setSearchCategory('all');
+                      }}
+                      className="font-semibold text-[#f35514] hover:underline"
+                    >
+                      Clear
+                    </button>
+                  )}
+                </div>
+
+                {/* Grouped Results */}
+                <div className="flex-1 overflow-y-auto">
+                  {searchResults.groups.map((group) => (
+                    <div key={group.k} className="border-b border-[#f1f5f9] p-2.5 last:border-b-0">
+                      <div className="px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.4px] text-[#64748b]">
+                        {SEARCH_CATEGORY_LABELS[group.k]} ({group.items.length})
+                      </div>
+                      {group.items.map((item) => (
+                        <Link prefetch={false}
+                          key={item.u}
+                          href={item.u}
+                          onMouseDown={(e) => e.preventDefault()}
+                          onClick={() => closeDesktopSearch(true)}
+                          className="flex items-center justify-between gap-2.5 rounded-lg px-2.5 py-2 transition hover:bg-[#fff3ee]"
+                        >
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-center gap-1.5">
+                              <span
+                                className={`shrink-0 rounded border px-1.5 py-0.5 text-[10px] font-semibold capitalize leading-none ${SEARCH_CATEGORY_BADGE[item.k]}`}
+                              >
+                                {item.k}
+                              </span>
+                              <span className="truncate text-xs font-semibold text-[#0f172a]">{item.t}</span>
+                            </div>
+                            {item.s && (
+                              <div className="mt-0.5 truncate text-[11px] text-[#475569]">{item.s}</div>
+                            )}
                           </div>
-                        </div>
-                        <ArrowRightIcon className="h-3.5 w-3.5 text-[#c2410c]" />
-                      </Link>
-                    ))}
-                  </div>
-                )}
+                          <ArrowRightIcon className="h-3.5 w-3.5 shrink-0 text-[#f35514]" />
+                        </Link>
+                      ))}
+                    </div>
+                  ))}
 
-                {searchResults.hubs.length === 0 && searchResults.colleges.length === 0 && (
-                  <div className="p-4 text-xs text-[#475569]">
-                    No direct matches found. Try searching for IIT, NIT, KIIT, CBSE, CHSE, OSSP, or NSP.
-                  </div>
-                )}
+                  {searchResults.total === 0 && (
+                    <div className="p-5 text-center text-xs text-[#475569]">
+                      No matches found for &ldquo;{searchQuery.trim()}&rdquo;. Try CBSE, CHSE, JEE Main, NEET, CUET, News, NSP, OSSP, B.Tech, or MBA.
+                    </div>
+                  )}
+                </div>
               </div>
             )}
           </div>
 
-          <Link
+          <Link prefetch={false}
             href="/colleges/odisha/"
-            className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-lg border border-[#e2e8f0] bg-[#f8fafc] px-3 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#c2410c]"
+            className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-lg border border-[#e2e8f0] bg-[#f8fafc] px-3 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#f35514]"
           >
-            <BookmarkIcon className="h-3.5 w-3.5 text-[#c2410c]" filled={shortlistedSlugs.length > 0} />
+            <BookmarkIcon className="h-3.5 w-3.5 text-[#f35514]" filled={shortlistedSlugs.length > 0} />
             <span>Saved</span>
-            <span className="num-mono rounded-full bg-white px-1.5 py-0.5 text-[11px] text-[#c2410c]">
+            <span className="num-mono rounded-full bg-white px-1.5 py-0.5 text-[11px] text-[#f35514]">
               {shortlistedSlugs.length}
             </span>
           </Link>
@@ -1033,7 +1271,7 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
                     onMouseEnter={() => handleHoverOpenCategory(cat.id)}
                     className={`shrink-0 ${cat.hideOnTablet ? 'hidden lg:block' : ''}`}
                   >
-                    <Link
+                    <Link prefetch={false}
                       href={cat.href}
                       onClick={() => {
                         clearHoverTimers();
@@ -1092,7 +1330,7 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
                   <ul className={showLeftRail ? 'space-y-1' : 'grid grid-cols-2 gap-1.5'}>
                     {activeSection.links.map((item) => (
                       <li key={item.href}>
-                        <Link
+                        <Link prefetch={false}
                           href={item.href}
                           onClick={() => {
                             clearHoverTimers();
@@ -1117,7 +1355,7 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
                     <ul className="space-y-1">
                       {activeSection.featuredLinks.map((feat) => (
                         <li key={feat.href}>
-                          <Link
+                          <Link prefetch={false}
                             href={feat.href}
                             onClick={() => {
                               clearHoverTimers();
@@ -1144,7 +1382,7 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="Search Odisha College Directory"
+          aria-label="Search India College & Exam Hub"
           className="fixed inset-0 z-50 flex flex-col bg-white md:hidden"
         >
           <div className="flex h-14 items-center gap-2 border-b border-[#e2e8f0] px-2.5">
@@ -1155,7 +1393,7 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search colleges, courses, exams, CBSE, OSSP..."
+                placeholder="Search colleges, exams, CBSE, courses, news..."
                 aria-label="Mobile directory search"
                 className="h-11 w-full rounded-lg border border-[#e2e8f0] bg-[#f8fafc] pl-9 pr-3 text-base text-[#0f172a] placeholder:text-[#94a3b8] focus:border-[#ff5522] focus:bg-white focus:outline-none"
               />
@@ -1170,6 +1408,31 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
             </button>
           </div>
 
+          <div className="chip-scroll border-b border-[#f1f5f9] bg-[#f8fafc] px-3 py-2">
+            {SEARCH_CATEGORY_META.map((cat) => {
+              const count = searchResults.counts[cat.key] ?? 0;
+              if (cat.key !== 'all' && searchQuery.trim() && count === 0) return null;
+              const active = searchCategory === cat.key;
+              return (
+                <button
+                  key={cat.key}
+                  type="button"
+                  onClick={() => setSearchCategory(cat.key)}
+                  className={`inline-flex min-h-[34px] shrink-0 items-center gap-1 rounded-full border px-3 py-1 text-xs font-semibold transition ${
+                    active
+                      ? 'border-[#f35514] bg-[#f35514] text-white'
+                      : 'border-[#e2e8f0] bg-white text-[#334155]'
+                  }`}
+                >
+                  <span>{cat.label}</span>
+                  <span className={`num-mono text-[10px] ${active ? 'text-white/90' : 'text-[#64748b]'}`}>
+                    {count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
           <div className="flex-1 space-y-4 overflow-y-auto p-4">
             <div>
               <div className="mb-2 text-[11px] font-semibold uppercase tracking-[0.3px] text-[#475569]">
@@ -1178,11 +1441,11 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
               <div className="flex flex-wrap gap-2">
                 {TRENDING_SEARCH_PILLS.map((pill) =>
                   pill.href ? (
-                    <Link
+                    <Link prefetch={false}
                       key={pill.label}
                       href={pill.href}
                       onClick={() => setMobileSearchOpen(false)}
-                      className="inline-flex min-h-[36px] items-center rounded-full border border-[#e2e8f0] bg-[#f8fafc] px-3.5 py-1.5 text-xs font-semibold text-[#1e293b] hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#c2410c]"
+                      className="inline-flex min-h-[36px] items-center rounded-full border border-[#e2e8f0] bg-[#f8fafc] px-3.5 py-1.5 text-xs font-semibold text-[#1e293b] hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#f35514]"
                     >
                       {pill.label}
                     </Link>
@@ -1190,8 +1453,11 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
                     <button
                       key={pill.label}
                       type="button"
-                      onClick={() => setSearchQuery(pill.query || pill.label)}
-                      className="inline-flex min-h-[36px] items-center rounded-full border border-[#e2e8f0] bg-[#f8fafc] px-3.5 py-1.5 text-xs font-semibold text-[#1e293b] hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#c2410c]"
+                      onClick={() => {
+                        setSearchCategory('all');
+                        setSearchQuery(pill.query || pill.label);
+                      }}
+                      className="inline-flex min-h-[36px] items-center rounded-full border border-[#e2e8f0] bg-[#f8fafc] px-3.5 py-1.5 text-xs font-semibold text-[#1e293b] hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#f35514]"
                     >
                       {pill.label}
                     </button>
@@ -1200,59 +1466,64 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
               </div>
             </div>
 
-            {searchResults.hubs.length > 0 && (
-              <div>
+            <div className="flex items-center justify-between text-[11px] text-[#475569]">
+              <span>
+                {searchLoading && searchIndex.length === 0
+                  ? 'Loading full India search index…'
+                  : searchQuery.trim()
+                    ? `Found ${searchResults.total} result${searchResults.total === 1 ? '' : 's'} for "${searchQuery.trim()}"`
+                    : 'Popular across India — Exams, Boards, News & Colleges'}
+              </span>
+              {searchQuery.trim() && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchQuery('');
+                    setSearchCategory('all');
+                  }}
+                  className="font-semibold text-[#f35514] hover:underline"
+                >
+                  Clear
+                </button>
+              )}
+            </div>
+
+            {searchResults.groups.map((group) => (
+              <div key={group.k}>
                 <div className="mb-2 text-[11px] font-semibold uppercase tracking-[0.3px] text-[#475569]">
-                  Courses, Exams &amp; Guides
+                  {SEARCH_CATEGORY_LABELS[group.k]} ({group.items.length})
                 </div>
                 <div className="divide-y divide-[#f1f5f9] rounded-xl border border-[#e2e8f0] bg-white">
-                  {searchResults.hubs.map((hub) => (
-                    <Link
-                      key={hub.href}
-                      href={hub.href}
+                  {group.items.map((item) => (
+                    <Link prefetch={false}
+                      key={item.u}
+                      href={item.u}
                       onClick={() => setMobileSearchOpen(false)}
                       className="flex min-h-[44px] items-center justify-between gap-2 px-3.5 py-2.5 hover:bg-[#fff3ee]"
                     >
-                      <div className="min-w-0">
-                        <div className="truncate text-xs font-semibold text-[#c2410c]">{hub.title}</div>
-                        <div className="truncate text-[11px] text-[#475569]">{hub.subtitle}</div>
-                      </div>
-                      <ArrowRightIcon className="h-3.5 w-3.5 shrink-0 text-[#c2410c]" />
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {searchResults.colleges.length > 0 && (
-              <div>
-                <div className="mb-2 text-[11px] font-semibold uppercase tracking-[0.3px] text-[#475569]">
-                  Matching Institutions
-                </div>
-                <div className="divide-y divide-[#f1f5f9] rounded-xl border border-[#e2e8f0] bg-white">
-                  {searchResults.colleges.map((col) => (
-                    <Link
-                      key={col.slug}
-                      href={`/colleges/${col.slug}/`}
-                      onClick={() => setMobileSearchOpen(false)}
-                      className="flex min-h-[44px] items-center justify-between gap-2 px-3.5 py-2.5 hover:bg-[#f8fafc]"
-                    >
-                      <div className="min-w-0">
-                        <div className="truncate text-xs font-semibold text-[#0f172a]">{col.name}</div>
-                        <div className="truncate text-[11px] text-[#475569]">
-                          {col.cityName} · {col.ownership} · {col.courses.slice(0, 2).join(', ')}
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center gap-1.5">
+                          <span
+                            className={`shrink-0 rounded border px-1.5 py-0.5 text-[10px] font-semibold capitalize leading-none ${SEARCH_CATEGORY_BADGE[item.k]}`}
+                          >
+                            {item.k}
+                          </span>
+                          <span className="truncate text-xs font-semibold text-[#0f172a]">{item.t}</span>
                         </div>
+                        {item.s && (
+                          <div className="mt-0.5 truncate text-[11px] text-[#475569]">{item.s}</div>
+                        )}
                       </div>
-                      <ArrowRightIcon className="h-3.5 w-3.5 shrink-0 text-[#c2410c]" />
+                      <ArrowRightIcon className="h-3.5 w-3.5 shrink-0 text-[#f35514]" />
                     </Link>
                   ))}
                 </div>
               </div>
-            )}
+            ))}
 
-            {searchResults.hubs.length === 0 && searchResults.colleges.length === 0 && (
+            {searchResults.total === 0 && (
               <div className="rounded-xl border border-[#e2e8f0] bg-[#f8fafc] p-4 text-xs text-[#475569]">
-                No matches found. Try IIT, NIT, KIIT, B.Tech, MBA, NEET, OJEE, CBSE, CHSE, or OSSP.
+                No matches found. Try CBSE, CHSE, JEE Main, NEET, CUET, News, NSP, OSSP, B.Tech, or MBA.
               </div>
             )}
           </div>
@@ -1275,13 +1546,13 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
 
           <div className="relative z-10 flex h-full w-[86vw] max-w-sm flex-col bg-white text-[#0f172a] shadow-2xl">
             <div className="flex h-14 shrink-0 items-center justify-between border-b border-[#e2e8f0] px-4">
-              <Link
+              <Link prefetch={false}
                 href="/"
                 onClick={() => setMobileMenuOpen(false)}
                 className="inline-flex items-center gap-2 font-semibold text-[#0f172a]"
               >
-                <span className="inline-grid h-8 w-8 place-items-center rounded-lg bg-[#c2410c] text-xs font-semibold text-white">
-                  OC
+                <span className="inline-grid h-8 w-8 place-items-center rounded-lg bg-[#f35514] text-xs font-semibold text-white">
+                  IC
                 </span>
                 <span className="text-sm">{siteName}</span>
               </Link>
@@ -1309,10 +1580,10 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
                 return (
                   <div key={cat.id} className="py-1">
                     <div className="flex min-h-[44px] items-center justify-between gap-2">
-                      <Link
+                      <Link prefetch={false}
                         href={cat.href}
                         onClick={() => setMobileMenuOpen(false)}
-                        className="flex min-h-[44px] flex-1 items-center px-2 text-sm font-semibold text-[#0f172a] hover:text-[#c2410c]"
+                        className="flex min-h-[44px] flex-1 items-center px-2 text-sm font-semibold text-[#0f172a] hover:text-[#f35514]"
                       >
                         {cat.label}
                       </Link>
@@ -1321,20 +1592,20 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
                         onClick={() => toggleMobileCategory(cat.id)}
                         aria-expanded={isOpen}
                         aria-label={`Toggle ${cat.label} links`}
-                        className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-[#475569] hover:bg-[#f8fafc] hover:text-[#c2410c]"
+                        className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-[#475569] hover:bg-[#f8fafc] hover:text-[#f35514]"
                       >
-                        <ChevronDownIcon className={`h-4 w-4 transition-transform ${isOpen ? 'rotate-180 text-[#c2410c]' : ''}`} />
+                        <ChevronDownIcon className={`h-4 w-4 transition-transform ${isOpen ? 'rotate-180 text-[#f35514]' : ''}`} />
                       </button>
                     </div>
 
                     {isOpen && (
                       <div className="mb-2 space-y-0.5 rounded-xl bg-[#f8fafc] p-2">
                         {dedupedLinks.map((lnk) => (
-                          <Link
+                          <Link prefetch={false}
                             key={lnk.href}
                             href={lnk.href}
                             onClick={() => setMobileMenuOpen(false)}
-                            className="flex min-h-[40px] items-center justify-between rounded-lg px-3 py-1.5 text-xs font-medium text-[#1e293b] hover:bg-white hover:text-[#c2410c]"
+                            className="flex min-h-[40px] items-center justify-between rounded-lg px-3 py-1.5 text-xs font-medium text-[#1e293b] hover:bg-white hover:text-[#f35514]"
                           >
                             <span>{lnk.label}</span>
                             <ChevronRightIcon className="h-3.5 w-3.5 shrink-0 text-[#94a3b8]" />
@@ -1348,17 +1619,17 @@ export function SiteHeader({ colleges, siteName }: SiteHeaderProps) {
             </div>
 
             <div className="grid grid-cols-2 gap-2 border-t border-[#e2e8f0] bg-[#f8fafc] p-3">
-              <Link
+              <Link prefetch={false}
                 href="/colleges/"
                 onClick={() => setMobileMenuOpen(false)}
                 className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-[#e2e8f0] bg-white px-3 text-xs font-semibold text-[#0f172a]"
               >
                 All India Colleges
               </Link>
-              <Link
+              <Link prefetch={false}
                 href="/compare/"
                 onClick={() => setMobileMenuOpen(false)}
-                className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#c2410c] px-3 text-xs font-semibold text-white"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#f35514] px-3 text-xs font-semibold text-white"
               >
                 Compare Colleges
               </Link>

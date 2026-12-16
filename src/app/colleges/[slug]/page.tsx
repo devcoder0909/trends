@@ -489,7 +489,7 @@ export default async function CollegeProfilePage({
                   <Link
                     key={examName}
                     href={href}
-                    className="rounded-md border border-[#ffcab8] bg-[#fff3ee] px-2 py-0.5 text-xs font-semibold text-[#c2410c] hover:bg-[#ffe4d6]"
+                    className="rounded-md border border-[#ffcab8] bg-[#fff3ee] px-2 py-0.5 text-xs font-semibold text-[#f35514] hover:bg-[#ffe4d6]"
                   >
                     {examName}
                   </Link>

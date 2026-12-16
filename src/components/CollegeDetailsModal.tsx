@@ -155,7 +155,7 @@ export function CollegeDetailsModal({
                   {college.offeredCourses.map((oc) => (
                     <tr key={oc.course}>
                       <td className="font-semibold text-[#0f172a]">{oc.course}</td>
-                      <td className="num-mono whitespace-nowrap text-[#475569]">{oc.duration === 'Verify on official portal' ? '—' : oc.duration}</td>
+                      <td className="num-mono whitespace-nowrap text-[#475569]">{!oc.duration || oc.duration === 'Verify on official portal' ? '—' : oc.duration}</td>
                       <td className="num-mono whitespace-nowrap text-right font-semibold text-[#0f172a]">{oc.totalFeesInr || '—'}</td>
                     </tr>
                   ))}

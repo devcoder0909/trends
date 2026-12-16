@@ -57,7 +57,7 @@ export default function MarksPercentileEstimatorPage() {
 
       <section className="card-editorial p-5 sm:p-7">
         <div className="mb-3 flex flex-wrap gap-2 text-xs font-semibold">
-          <span className="rounded-full border border-[#ffcab8] bg-[#fff3ee] px-2.5 py-1 text-[#c2410c]">
+          <span className="rounded-full border border-[#ffcab8] bg-[#fff3ee] px-2.5 py-1 text-[#f35514]">
             Interactive Tool
           </span>
           <span className="rounded-full bg-[#f1f5f9] px-2.5 py-1 text-[#475569]">
@@ -77,15 +77,15 @@ export default function MarksPercentileEstimatorPage() {
 
       <section aria-label="More exam tools and hubs" className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <Link href="/exams/jee-main-2027/" className="card-editorial-hover p-4">
-          <div className="text-xs font-semibold text-[#c2410c]">Exam Hub</div>
+          <div className="text-xs font-semibold text-[#f35514]">Exam Hub</div>
           <div className="mt-1 text-sm font-semibold text-[#0f172a]">JEE Main 2027 Hub &rarr;</div>
         </Link>
         <Link href="/exams/neet-ug-2027/" className="card-editorial-hover p-4">
-          <div className="text-xs font-semibold text-[#c2410c]">Exam Hub</div>
+          <div className="text-xs font-semibold text-[#f35514]">Exam Hub</div>
           <div className="mt-1 text-sm font-semibold text-[#0f172a]">NEET UG 2027 Hub &rarr;</div>
         </Link>
         <Link href="/exams/" className="card-editorial-hover p-4">
-          <div className="text-xs font-semibold text-[#c2410c]">Directory</div>
+          <div className="text-xs font-semibold text-[#f35514]">Directory</div>
           <div className="mt-1 text-sm font-semibold text-[#0f172a]">All-India Exam Directory &rarr;</div>
         </Link>
       </section>

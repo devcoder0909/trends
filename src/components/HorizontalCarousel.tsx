@@ -7,7 +7,7 @@ import { ArrowRightIcon, ChevronLeftIcon, ChevronRightIcon } from './Icons';
 export type IconTone = 'brand' | 'green' | 'sky' | 'slate';
 
 const TONE_CLASSES: Record<IconTone, string> = {
-  brand: 'border-[#ffcab8] bg-[#fff3ee] text-[#c2410c]',
+  brand: 'border-[#ffcab8] bg-[#fff3ee] text-[#f35514]',
   green: 'border-[#bbf7d0] bg-[#f0fdf4] text-[#15803d]',
   sky: 'border-[#bae6fd] bg-[#f0f9ff] text-[#0369a1]',
   slate: 'border-[#e2e8f0] bg-[#f8fafc] text-[#475569]',
@@ -103,7 +103,7 @@ export function HorizontalCarousel({
           {actionHref && actionLabel && (
             <Link
               href={actionHref}
-              className="inline-flex items-center gap-1 text-xs font-semibold text-[#c2410c] hover:underline sm:text-[13px]"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[#f35514] hover:underline sm:text-[13px]"
             >
               <span>{actionLabel}</span>
               <ArrowRightIcon className="h-3.5 w-3.5" />
@@ -116,7 +116,7 @@ export function HorizontalCarousel({
                 onClick={() => scrollByAmount(-scrollStep)}
                 disabled={!canScrollLeft}
                 aria-label={`Scroll ${ariaLabel} left`}
-                className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-[#e2e8f0] bg-white text-[#475569] transition hover:border-[#ffcab8] hover:text-[#c2410c] disabled:cursor-not-allowed disabled:opacity-35"
+                className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-[#e2e8f0] bg-white text-[#475569] transition hover:border-[#ffcab8] hover:text-[#f35514] disabled:cursor-not-allowed disabled:opacity-35"
               >
                 <ChevronLeftIcon className="h-3.5 w-3.5" />
               </button>
@@ -125,7 +125,7 @@ export function HorizontalCarousel({
                 onClick={() => scrollByAmount(scrollStep)}
                 disabled={!canScrollRight}
                 aria-label={`Scroll ${ariaLabel} right`}
-                className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-[#e2e8f0] bg-white text-[#475569] transition hover:border-[#ffcab8] hover:text-[#c2410c] disabled:cursor-not-allowed disabled:opacity-35"
+                className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-[#e2e8f0] bg-white text-[#475569] transition hover:border-[#ffcab8] hover:text-[#f35514] disabled:cursor-not-allowed disabled:opacity-35"
               >
                 <ChevronRightIcon className="h-3.5 w-3.5" />
               </button>

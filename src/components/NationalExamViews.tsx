@@ -13,13 +13,13 @@ import { EXAM_STATUS_BADGE } from './ExamsDirectoryClient';
 
 const TIMELINE_DOT: Record<'completed' | 'active' | 'upcoming', string> = {
   completed: 'bg-[#15803d] ring-[#dcfce7]',
-  active: 'bg-[#c2410c] ring-[#ffe4d6]',
+  active: 'bg-[#f35514] ring-[#ffe4d6]',
   upcoming: 'bg-[#94a3b8] ring-[#f1f5f9]',
 };
 
 const TIMELINE_LABEL: Record<'completed' | 'active' | 'upcoming', string> = {
   completed: 'text-[#15803d] bg-[#f0fdf4] border-[#bbf7d0]',
-  active: 'text-[#c2410c] bg-[#fff3ee] border-[#ffcab8]',
+  active: 'text-[#f35514] bg-[#fff3ee] border-[#ffcab8]',
   upcoming: 'text-[#475569] bg-[#f8fafc] border-[#e2e8f0]',
 };
 
@@ -53,8 +53,8 @@ export function ExamSubNavTabs({
             aria-current={isCurrent ? 'page' : undefined}
             className={`inline-flex min-h-[36px] shrink-0 items-center rounded-full border px-3.5 py-1.5 text-xs font-semibold transition ${
               isCurrent
-                ? 'border-[#c2410c] bg-[#c2410c] text-white'
-                : 'border-transparent bg-[#f1f5f9] text-[#0f172a] hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#c2410c]'
+                ? 'border-[#f35514] bg-[#f35514] text-white'
+                : 'border-transparent bg-[#f1f5f9] text-[#0f172a] hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#f35514]'
             }`}
           >
             {tab.label}
@@ -153,7 +153,7 @@ export function NationalExamHubView({
         </h1>
 
         <div className="mt-4 rounded-xl border border-[#ffcab8] bg-[#fff3ee]/70 p-4">
-          <div className="text-[11px] font-semibold uppercase tracking-wide text-[#c2410c]">
+          <div className="text-[11px] font-semibold uppercase tracking-wide text-[#f35514]">
             Quick Answer
           </div>
           <p className="mt-1 text-sm leading-relaxed text-[#0f172a]">{exam.quickAnswer}</p>
@@ -222,7 +222,7 @@ export function NationalExamHubView({
           <h2 className="text-xl font-semibold tracking-[-0.4px] text-[#0f172a]">
             {exam.shortName} Important Dates Timeline
           </h2>
-          <Link href={`/exams/${exam.slug}/dates/`} className="text-xs font-semibold text-[#c2410c] hover:underline">
+          <Link href={`/exams/${exam.slug}/dates/`} className="text-xs font-semibold text-[#f35514] hover:underline">
             View Full Dates Page &rarr;
           </Link>
         </div>
@@ -234,7 +234,7 @@ export function NationalExamHubView({
           <h2 className="text-xl font-semibold tracking-[-0.4px] text-[#0f172a]">
             {exam.shortName} Exam Pattern
           </h2>
-          <Link href={`/exams/${exam.slug}/syllabus/`} className="text-xs font-semibold text-[#c2410c] hover:underline">
+          <Link href={`/exams/${exam.slug}/syllabus/`} className="text-xs font-semibold text-[#f35514] hover:underline">
             View Syllabus &amp; Pattern &rarr;
           </Link>
         </div>
@@ -253,7 +253,7 @@ export function NationalExamHubView({
                 <tr key={row.section}>
                   <td className="font-semibold text-[#0f172a]">{row.section}</td>
                   <td className="num-mono text-[#475569]">{row.questions}</td>
-                  <td className="num-mono font-semibold text-[#c2410c]">{row.marks}</td>
+                  <td className="num-mono font-semibold text-[#f35514]">{row.marks}</td>
                   <td className="text-[#475569]">{row.notes}</td>
                 </tr>
               ))}
@@ -398,7 +398,7 @@ export function NationalExamSpokeView({
                       <tr key={row.subject}>
                         <td className="font-semibold text-[#0f172a]">{row.subject}</td>
                         <td className="text-[#475569]">{row.topics}</td>
-                        <td className="num-mono font-semibold text-[#c2410c]">{row.weightage}</td>
+                        <td className="num-mono font-semibold text-[#f35514]">{row.weightage}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -426,7 +426,7 @@ export function NationalExamSpokeView({
                     <tr key={row.section}>
                       <td className="font-semibold text-[#0f172a]">{row.section}</td>
                       <td className="num-mono text-[#475569]">{row.questions}</td>
-                      <td className="num-mono font-semibold text-[#c2410c]">{row.marks}</td>
+                      <td className="num-mono font-semibold text-[#f35514]">{row.marks}</td>
                       <td className="text-[#475569]">{row.notes}</td>
                     </tr>
                   ))}
@@ -456,7 +456,7 @@ export function NationalExamSpokeView({
                   {exam.cutoffNotes.map((row) => (
                     <tr key={row.category}>
                       <td className="font-semibold text-[#0f172a]">{row.category}</td>
-                      <td className="num-mono font-semibold text-[#c2410c]">{row.benchmark}</td>
+                      <td className="num-mono font-semibold text-[#f35514]">{row.benchmark}</td>
                       <td className="text-[#475569]">{row.notes}</td>
                     </tr>
                   ))}
@@ -471,7 +471,7 @@ export function NationalExamSpokeView({
               href={exam.officialUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-[#c2410c] hover:underline"
+              className="font-semibold text-[#f35514] hover:underline"
             >
               {new URL(exam.officialUrl).hostname} ↗
             </a>
@@ -503,7 +503,7 @@ export function NationalExamSpokeView({
               </p>
             </div>
             {exam.relatedDirectoryHref && exam.relatedDirectoryLabel && (
-              <Link href={exam.relatedDirectoryHref} className="text-xs font-semibold text-[#c2410c] hover:underline">
+              <Link href={exam.relatedDirectoryHref} className="text-xs font-semibold text-[#f35514] hover:underline">
                 {exam.relatedDirectoryLabel} &rarr;
               </Link>
             )}
@@ -548,7 +548,7 @@ export function NationalExamSpokeView({
 
       <div className="text-xs text-[#475569]">
         Explore more exams:{' '}
-        <Link href="/exams/" className="font-semibold text-[#c2410c] hover:underline">
+        <Link href="/exams/" className="font-semibold text-[#f35514] hover:underline">
           View All-India Exam Directory ({SITE_URL.replace('https://', '')}/exams/) &rarr;
         </Link>
       </div>

@@ -3,7 +3,7 @@ import { getSeoYear } from './year';
 import { buildCleanDescription } from './seo-core';
 
 export const SITE_URL = (process.env.SITE_URL || 'https://trendingrightnow.online').replace(/\/+$/, '');
-export const SITE_NAME = process.env.NEXT_PUBLIC_SITE_NAME || 'Odisha College Directory';
+export const SITE_NAME = process.env.NEXT_PUBLIC_SITE_NAME || 'India College & Exam Hub';
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-default.png`;
 
 export function buildCanonical(pathname: string): string {
@@ -39,7 +39,7 @@ export function fitSeoDescription(primary: string, extension?: string): string {
 
   const extSentences = (
     extension ??
-    `Covers verified approvals, ${academicSession} fees, and official admission portals across Odisha.`
+    `Covers verified approvals, ${academicSession} fees, exams, and official admission portals across India.`
   )
     .split(/(?<=[.!?])\s+/)
     .map((s) => s.trim())
@@ -70,7 +70,7 @@ export function buildNextMetadata(input: {
     : DEFAULT_OG_IMAGE;
   const ogImageWidth = input.image ? input.imageWidth ?? 1200 : 1200;
   const ogImageHeight = input.image ? input.imageHeight ?? 630 : 630;
-  const ogImageAlt = input.imageAlt ?? `${SITE_NAME} - Verified Odisha Colleges`;
+  const ogImageAlt = input.imageAlt ?? `${SITE_NAME} - India Colleges, Exams & Boards`;
 
   return {
     title,

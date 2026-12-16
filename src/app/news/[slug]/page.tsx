@@ -153,7 +153,7 @@ export default async function NewsArticlePage({
             By{' '}
             <Link
               href="/editorial-policy-and-data-sources/"
-              className="font-semibold text-[#0f172a] hover:text-[#c2410c] hover:underline"
+              className="font-semibold text-[#0f172a] hover:text-[#f35514] hover:underline"
             >
               Editorial Desk
             </Link>
@@ -183,7 +183,7 @@ export default async function NewsArticlePage({
         {/* Answer-First Summary Box */}
         {post.summary && (
           <div className="mt-5 rounded-xl border border-[#ffcab8] bg-[#fff3ee]/70 p-4">
-            <div className="text-[11px] font-semibold uppercase tracking-wide text-[#c2410c]">
+            <div className="text-[11px] font-semibold uppercase tracking-wide text-[#f35514]">
               Quick Summary
             </div>
             <p className="mt-1 text-sm leading-relaxed text-[#0f172a]">{post.summary}</p>
@@ -267,7 +267,7 @@ export default async function NewsArticlePage({
                 <div className="text-sm font-semibold text-[#0f172a]">{hub.label}</div>
                 <div className="truncate text-xs text-[#475569]">{hub.desc}</div>
               </div>
-              <span aria-hidden="true" className="shrink-0 font-semibold text-[#c2410c]">
+              <span aria-hidden="true" className="shrink-0 font-semibold text-[#f35514]">
                 &rarr;
               </span>
             </Link>
@@ -280,7 +280,7 @@ export default async function NewsArticlePage({
         <section aria-label="More education news updates" className="space-y-3">
           <div className="flex items-center justify-between">
             <h2 className="text-lg font-semibold tracking-[-0.2px] text-[#0f172a]">More Education News</h2>
-            <Link href="/news/" className="text-xs font-semibold text-[#c2410c] hover:underline">
+            <Link href="/news/" className="text-xs font-semibold text-[#f35514] hover:underline">
               View All News &rarr;
             </Link>
           </div>
@@ -302,7 +302,7 @@ export default async function NewsArticlePage({
                   </div>
                   <div className="line-clamp-2 text-sm font-semibold text-[#0f172a]">{item.title}</div>
                 </div>
-                <div className="mt-2 text-xs font-semibold text-[#c2410c]">Read Alert &rarr;</div>
+                <div className="mt-2 text-xs font-semibold text-[#f35514]">Read Alert &rarr;</div>
               </Link>
             ))}
           </div>

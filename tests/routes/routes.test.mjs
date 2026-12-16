@@ -199,7 +199,7 @@ test('Shiksha/Collegedunia style header nav exposes CBSE & CHSE without Govt Col
   assert.equal(navMatch.includes('12th'), false);
   assert.equal(html.includes('aria-label="Open navigation menu"'), true);
   assert.equal(html.includes('h-11 w-11'), true, 'Mobile header controls must meet 44x44px touch targets');
-  assert.equal(html.includes('aria-label="Search colleges, courses and exams"'), true);
+  assert.equal(html.includes('aria-label="Search colleges, exams, boards, courses and news"'), true);
   assert.equal(navMatch.includes('hidden lg:block'), true, 'Tablet viewports must collapse overflow nav tabs into MORE');
   assert.equal(html.includes('sticky top-0 z-40'), true, 'Sticky header must sit at z-40 above z-30 scrim');
   assert.equal(html.includes('relative z-50 max-w-xl flex-1'), true, 'Desktop search overlay container must sit at z-50 above z-40 mega-menu');
@@ -612,4 +612,30 @@ test('All-India /exams directory, 6 exam hubs, 24 spokes, estimator tool, and ex
 
   const nitHtml = await fs.readFile(path.resolve('out/colleges/nit-rourkela/index.html'), 'utf8');
   assert.equal(nitHtml.includes('href="/exams/jee-main-2027/"'), true, 'NIT Rourkela exam badge must link to /exams/jee-main-2027/');
+});
+
+test('unified /search-index.json covers news, exams, courses, boards, tools, and all CBSE pages', async () => {
+  const raw = await fs.readFile(path.resolve('out/search-index.json'), 'utf8');
+  const items = JSON.parse(raw);
+  assert.equal(Array.isArray(items) && items.length >= 250, true, `Expected >=250 search items, got ${items.length}`);
+  const kinds = new Set(items.map((i) => i.k));
+  for (const k of ['college', 'exam', 'course', 'board', 'news', 'scholarship', 'tool', 'compare']) {
+    assert.equal(kinds.has(k), true, `Missing search category: ${k}`);
+  }
+  const cbseUrls = items
+    .filter((i) => {
+      const hay = `${i.t} ${i.s || ''} ${i.u} ${i.q || ''}`.toLowerCase();
+      return hay.includes('cbse');
+    })
+    .map((i) => i.u);
+  assert.equal(cbseUrls.length >= 15, true, `Expected >=15 CBSE results in search index, got ${cbseUrls.length}`);
+  assert.equal(cbseUrls.includes('/cbse-board/'), true);
+  assert.equal(cbseUrls.includes('/cbse-class-10/'), true);
+  assert.equal(cbseUrls.includes('/cbse-class-12/'), true);
+  assert.equal(cbseUrls.includes('/cbse-board-date-sheet-class-10-12/'), true);
+  assert.equal(cbseUrls.includes('/exams/cbse-board-2027/'), true);
+  assert.equal(cbseUrls.includes('/news/cbse-board-exam-2027-date-sheet-practicals/'), true);
+
+  const homeHtml = await fs.readFile(path.resolve('out/index.html'), 'utf8');
+  assert.equal(homeHtml.includes('India College &amp; Exam Hub'), true, 'Site identity should reflect India-wide platform');
 });

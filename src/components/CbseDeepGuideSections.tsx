@@ -61,7 +61,7 @@ export function CbseDeepGuideSections({
                       href={row.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[#c2410c] hover:underline"
+                      className="text-[#f35514] hover:underline"
                     >
                       {row.portal} ↗
                     </a>
@@ -139,7 +139,7 @@ export function CbseDeepGuideSections({
                   {CBSE_CLASS_10_SUBJECT_GUIDE.map((row) => (
                     <tr key={row.subject}>
                       <td className="font-semibold text-[#0f172a]">{row.subject}</td>
-                      <td className="num-mono whitespace-nowrap text-[#c2410c]">{row.code}</td>
+                      <td className="num-mono whitespace-nowrap text-[#f35514]">{row.code}</td>
                       <td className="text-[#475569]">{row.ncertFocus}</td>
                       <td className="text-[#475569]">{row.recommendedBooks}</td>
                       <td className="text-[#475569]">{row.pyqTip}</td>
@@ -174,7 +174,7 @@ export function CbseDeepGuideSections({
                   {CBSE_CLASS_12_SUBJECT_GUIDE.map((row) => (
                     <tr key={row.subject}>
                       <td className="font-semibold text-[#0f172a]">{row.subject}</td>
-                      <td className="num-mono whitespace-nowrap text-[#c2410c]">{row.code}</td>
+                      <td className="num-mono whitespace-nowrap text-[#f35514]">{row.code}</td>
                       <td className="text-[#475569]">{row.ncertFocus}</td>
                       <td className="text-[#475569]">{row.recommendedBooks}</td>
                       <td className="text-[#475569]">{row.pyqTip}</td>
@@ -202,7 +202,7 @@ export function CbseDeepGuideSections({
             href="https://cbseacademic.nic.in"
             target="_blank"
             rel="noopener noreferrer"
-            className="font-semibold text-[#c2410c] hover:underline"
+            className="font-semibold text-[#f35514] hover:underline"
           >
             cbseacademic.nic.in ↗
           </a>{' '}
@@ -245,7 +245,7 @@ export function CbseDeepGuideSections({
         </div>
         <p className="text-xs leading-relaxed text-[#475569]">
           Looking up your <strong>10th class CBSE board result</strong> or <strong>Class 12 CBSE board result</strong> to calculate eligibility? Use our interactive{' '}
-          <Link href="/cbse-10th-12th-percentage-calculator/" className="font-semibold text-[#c2410c] hover:underline">
+          <Link href="/cbse-10th-12th-percentage-calculator/" className="font-semibold text-[#f35514] hover:underline">
             CBSE Best-of-5 Percentage Calculator &rarr;
           </Link>
           {' '}to verify JoSAA 75% and NEET 50% PCB aggregates instantly.
@@ -267,16 +267,16 @@ export function CbseDeepGuideSections({
             href="https://saras.cbse.gov.in"
             target="_blank"
             rel="noopener noreferrer"
-            className="font-semibold text-[#c2410c] hover:underline"
+            className="font-semibold text-[#f35514] hover:underline"
           >
             CBSE SARAS Affiliation Directory (saras.cbse.gov.in) ↗
           </a>
           , filter by State (e.g., Odisha) and District (Bhubaneswar, Cuttack, Rourkela, Sambalpur, Berhampur), and confirm the school’s active affiliation number, validity period, and senior secondary stream approval. In Odisha, schools are overseen by the{' '}
-          <Link href="/cbse-bhubaneswar-region-odisha/" className="font-semibold text-[#c2410c] hover:underline">
+          <Link href="/cbse-bhubaneswar-region-odisha/" className="font-semibold text-[#f35514] hover:underline">
             CBSE Regional Office, Bhubaneswar
           </Link>
           , and Class 10 pass-outs can also compare Junior Colleges via{' '}
-          <Link href="/sams-odisha-plus-2-admission/" className="font-semibold text-[#c2410c] hover:underline">
+          <Link href="/sams-odisha-plus-2-admission/" className="font-semibold text-[#f35514] hover:underline">
             SAMS Odisha +2 Admission
           </Link>
           .
@@ -291,7 +291,7 @@ export function CbseDeepGuideSections({
               <Link
                 key={lnk.href}
                 href={lnk.href}
-                className="inline-flex min-h-[34px] items-center rounded-full border border-[#e2e8f0] bg-white px-3 py-1 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#c2410c]"
+                className="inline-flex min-h-[34px] items-center rounded-full border border-[#e2e8f0] bg-white px-3 py-1 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#f35514]"
               >
                 {lnk.label} &rarr;
               </Link>

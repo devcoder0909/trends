@@ -71,7 +71,7 @@ export async function GET() {
     `    <title>${escapeXml(`${SITE_NAME} — Education News & Exam Alerts`)}</title>`,
     `    <link>${escapeXml(`${SITE_URL}/news/`)}</link>`,
     `    <atom:link href="${escapeXml(`${SITE_URL}/rss.xml`)}" rel="self" type="application/rss+xml" />`,
-    '    <description>Verified board exam updates, admit cards, date sheets, OJEE/JEE/NEET alerts, and Odisha scholarship news.</description>',
+    '    <description>Verified India board exam updates, admit cards, date sheets, JEE/NEET/CUET/OJEE alerts, and scholarship news.</description>',
     '    <language>en-IN</language>',
     `    <lastBuildDate>${lastBuildDate}</lastBuildDate>`,
     itemsXml.join('\n'),

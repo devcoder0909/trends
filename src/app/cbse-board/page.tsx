@@ -181,7 +181,7 @@ export default async function CbseBoardHubPage() {
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div className="min-w-0 flex-1">
             <div className="mb-3 flex flex-wrap items-center gap-2 text-xs font-medium">
-              <span className="rounded-full border border-[#ffcab8] bg-[#fff3ee] px-2.5 py-1 font-semibold text-[#c2410c]">
+              <span className="rounded-full border border-[#ffcab8] bg-[#fff3ee] px-2.5 py-1 font-semibold text-[#f35514]">
                 CBSE Board Hub {admissionYear}
               </span>
               <span className="rounded-full border border-[#bbf7d0] bg-[#f0fdf4] px-2.5 py-1 font-semibold text-[#15803d]">
@@ -215,7 +215,7 @@ export default async function CbseBoardHubPage() {
             By{' '}
             <Link
               href="/editorial-policy-and-data-sources/"
-              className="font-semibold text-[#0f172a] hover:text-[#c2410c] hover:underline"
+              className="font-semibold text-[#0f172a] hover:text-[#f35514] hover:underline"
             >
               Editorial Desk
             </Link>
@@ -234,7 +234,7 @@ export default async function CbseBoardHubPage() {
               href="https://www.cbse.gov.in"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-[#c2410c] hover:underline"
+              className="font-semibold text-[#f35514] hover:underline"
             >
               cbse.gov.in ↗
             </a>{' '}
@@ -243,7 +243,7 @@ export default async function CbseBoardHubPage() {
               href="https://cbseacademic.nic.in"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-[#c2410c] hover:underline"
+              className="font-semibold text-[#f35514] hover:underline"
             >
               cbseacademic.nic.in ↗
             </a>
@@ -288,7 +288,7 @@ export default async function CbseBoardHubPage() {
           <a
             key={item.href}
             href={item.href}
-            className="inline-flex min-h-[36px] shrink-0 items-center rounded-full border border-transparent bg-[#f1f5f9] px-3.5 py-1.5 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#c2410c]"
+            className="inline-flex min-h-[36px] shrink-0 items-center rounded-full border border-transparent bg-[#f1f5f9] px-3.5 py-1.5 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#f35514]"
           >
             {item.label}
           </a>
@@ -297,7 +297,7 @@ export default async function CbseBoardHubPage() {
 
       {/* Collapsible Table of Contents (100% SSR HTML via <details>) */}
       <details className="card-editorial group p-4 sm:px-5">
-        <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-sm font-semibold text-[#0f172a] hover:text-[#c2410c] [&::-webkit-details-marker]:hidden">
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-sm font-semibold text-[#0f172a] hover:text-[#f35514] [&::-webkit-details-marker]:hidden">
           <span>Table of Contents ({tocItems.length} Sections)</span>
           <span
             aria-hidden="true"
@@ -311,9 +311,9 @@ export default async function CbseBoardHubPage() {
             <li key={item.href}>
               <a
                 href={item.href}
-                className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-[#475569] hover:bg-[#fff3ee] hover:text-[#c2410c]"
+                className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-[#475569] hover:bg-[#fff3ee] hover:text-[#f35514]"
               >
-                <span className="num-mono text-xs font-semibold text-[#c2410c]">{idx + 1}.</span>
+                <span className="num-mono text-xs font-semibold text-[#f35514]">{idx + 1}.</span>
                 <span>{item.label}</span>
               </a>
             </li>
@@ -356,7 +356,7 @@ export default async function CbseBoardHubPage() {
           </div>
           <Link
             href="/cbse-board-date-sheet-class-10-12/"
-            className="text-xs font-semibold text-[#c2410c] hover:underline"
+            className="text-xs font-semibold text-[#f35514] hover:underline"
           >
             View Full Date Sheet &rarr;
           </Link>
@@ -380,7 +380,7 @@ export default async function CbseBoardHubPage() {
           </div>
           <Link
             href="/cbse-sample-papers-class-10-12/"
-            className="text-xs font-semibold text-[#c2410c] hover:underline"
+            className="text-xs font-semibold text-[#f35514] hover:underline"
           >
             Open Full SQP Guide &rarr;
           </Link>
@@ -416,7 +416,7 @@ export default async function CbseBoardHubPage() {
           </div>
           <Link
             href="/cbse-practical-exam-admit-card/"
-            className="text-xs font-semibold text-[#c2410c] hover:underline"
+            className="text-xs font-semibold text-[#f35514] hover:underline"
           >
             Read Full SOP &amp; Admit Card Guide &rarr;
           </Link>
@@ -441,10 +441,10 @@ export default async function CbseBoardHubPage() {
             </p>
           </div>
           <div className="flex flex-wrap gap-3 text-xs font-semibold">
-            <Link href="/cbse-class-10-two-phase-exam/" className="text-[#c2410c] hover:underline">
+            <Link href="/cbse-class-10-two-phase-exam/" className="text-[#f35514] hover:underline">
               Two-Phase Guide &rarr;
             </Link>
-            <Link href="/cbse-10th-12th-percentage-calculator/" className="text-[#c2410c] hover:underline">
+            <Link href="/cbse-10th-12th-percentage-calculator/" className="text-[#f35514] hover:underline">
               Best-of-5 Calculator &rarr;
             </Link>
           </div>
@@ -485,13 +485,13 @@ export default async function CbseBoardHubPage() {
               className="card-editorial-hover flex flex-col justify-between p-5"
             >
               <div>
-                <div className="text-[11px] font-semibold uppercase tracking-wide text-[#c2410c]">
+                <div className="text-[11px] font-semibold uppercase tracking-wide text-[#f35514]">
                   {guide.tag}
                 </div>
                 <div className="mt-1 text-sm font-semibold text-[#0f172a]">{guide.title}</div>
                 <p className="mt-1.5 text-xs leading-relaxed text-[#475569]">{guide.desc}</p>
               </div>
-              <div className="mt-3 text-xs font-semibold text-[#c2410c]">Open Guide &rarr;</div>
+              <div className="mt-3 text-xs font-semibold text-[#f35514]">Open Guide &rarr;</div>
             </Link>
           ))}
         </div>
@@ -510,7 +510,7 @@ export default async function CbseBoardHubPage() {
                   {cp.classLevel}
                 </div>
                 <div className="mt-1 text-sm font-semibold text-[#0f172a]">{cp.label}</div>
-                <div className="mt-1 text-xs font-medium text-[#c2410c]">Explore &rarr;</div>
+                <div className="mt-1 text-xs font-medium text-[#f35514]">Explore &rarr;</div>
               </Link>
             ))}
         </div>
@@ -527,7 +527,7 @@ export default async function CbseBoardHubPage() {
               <Link
                 key={sub.slug}
                 href={`/${sub.slug}/`}
-                className="card-editorial-hover p-4 text-sm font-semibold text-[#0f172a] hover:text-[#c2410c]"
+                className="card-editorial-hover p-4 text-sm font-semibold text-[#0f172a] hover:text-[#f35514]"
               >
                 <div>{sub.label}</div>
                 <div className="num-mono mt-1 text-xs font-normal text-[#475569]">
@@ -547,7 +547,7 @@ export default async function CbseBoardHubPage() {
               <Link
                 key={sub.slug}
                 href={`/${sub.slug}/`}
-                className="card-editorial-hover p-4 text-sm font-semibold text-[#0f172a] hover:text-[#c2410c]"
+                className="card-editorial-hover p-4 text-sm font-semibold text-[#0f172a] hover:text-[#f35514]"
               >
                 <div>{sub.label}</div>
                 <div className="num-mono mt-1 text-xs font-normal text-[#475569]">
@@ -567,7 +567,7 @@ export default async function CbseBoardHubPage() {
         <CbseFaqAccordion items={CBSE_EXTENDED_MASTER_FAQS} compact={false} defaultOpenFirst />
         <div className="pt-1 text-xs text-[#475569]">
           Comparing CBSE against Odisha State Board norms?{' '}
-          <Link href="/boards/" className="font-semibold text-[#c2410c] hover:underline">
+          <Link href="/boards/" className="font-semibold text-[#f35514] hover:underline">
             View Side-by-Side Board Comparison Matrix &rarr;
           </Link>
         </div>
