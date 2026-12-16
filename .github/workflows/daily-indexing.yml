@@ -17,9 +17,10 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
 
       - name: Submit live sitemap URLs to IndexNow
+        continue-on-error: true
         run: node scripts/seo/submit-indexnow.mjs
 
       - name: Submit live sitemap URLs to Google Indexing API
