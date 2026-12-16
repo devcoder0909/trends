@@ -23,7 +23,11 @@ jobs:
         run: node scripts/seo/submit-indexnow.mjs
 
       - name: Submit live sitemap URLs to Google Indexing API
-        if: ${{ secrets.GOOGLE_INDEXING_KEY_JSON != '' }}
         env:
           GOOGLE_INDEXING_KEY_JSON: ${{ secrets.GOOGLE_INDEXING_KEY_JSON }}
-        run: node scripts/seo/submit-google-indexing.mjs
+        run: |
+          if [ -n "$GOOGLE_INDEXING_KEY_JSON" ]; then
+            node scripts/seo/submit-google-indexing.mjs
+          else
+            echo "GOOGLE_INDEXING_KEY_JSON secret is not set; skipping Google Indexing API."
+          fi
