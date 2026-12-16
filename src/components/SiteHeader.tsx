@@ -416,7 +416,7 @@ const MEGA_MENU: MegaMenuCategory[] = [
   },
   {
     id: 'more',
-    label: 'MORE',
+    label: 'MORE STREAMS',
     href: '/colleges-bhubaneswar/',
     sections: [
       {
