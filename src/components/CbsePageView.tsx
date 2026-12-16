@@ -10,10 +10,21 @@ import {
   buildSimpleItemListSchema,
 } from '@/lib/schema/jsonld';
 import { getBoardPillarRichContent } from '@/lib/seo/board-content';
+import { CBSE_MICRO_FAQS } from '@/lib/seo/cbse-2027-data';
+import { buildDeepPageFaqs } from '@/lib/seo/cbse-deep-guide';
+import { CbseDeepGuideSections } from './CbseDeepGuideSections';
 import { JsonLd } from './JsonLd';
 import { Breadcrumbs } from './Breadcrumbs';
 import { BoardSeoSections } from './BoardSeoSections';
 import { CbsePercentageCalculator } from './CbsePercentageCalculator';
+import { CbseFaqAccordion } from './CbseFaqAccordion';
+import {
+  CbseAfter12thStrip,
+  CbseDateSheetTables,
+  CbseExamPatternTables,
+  CbseSqpTables,
+  CbseTimelineTable,
+} from './CbseTables';
 
 interface CbsePageViewProps {
   page: UnifiedCbsePage;
@@ -22,15 +33,21 @@ interface CbsePageViewProps {
 }
 
 export function CbsePageView({ page, allCbsePages, unifiedDirectoryPages }: CbsePageViewProps) {
-  const { currentYear, academicSession, lastUpdatedDisplay, lastUpdatedIso } = getSeoYear();
+  const { currentYear, academicSession, admissionYear, lastUpdatedDisplay, lastUpdatedIso } = getSeoYear();
   const canonical = buildCanonical(`/${page.slug}/`);
-  const rich = getBoardPillarRichContent(page.slug, { currentYear, academicSession });
+  const rich = getBoardPillarRichContent(page.slug, { currentYear, academicSession, admissionYear });
 
   const cbseByPath = new Map(allCbsePages.map((p) => [`/${p.slug}/`, p]));
   const dirByPath = new Map(unifiedDirectoryPages.map((p) => [`/${p.slug}/`, p]));
 
   const parentCrumb =
-    page.slug === 'cbse-class-10' || page.slug === 'cbse-class-12'
+    page.slug === 'cbse-class-10' ||
+    page.slug === 'cbse-class-12' ||
+    page.slug === 'cbse-board-date-sheet-class-10-12' ||
+    page.slug === 'cbse-practical-exam-admit-card' ||
+    page.slug === 'cbse-sample-papers-class-10-12' ||
+    page.slug === 'cbse-bhubaneswar-region-odisha' ||
+    page.slug === 'cbse-10th-12th-percentage-calculator'
       ? null
       : page.classLevel === 'Class 10' || page.slug === 'courses-after-10th'
         ? { name: 'CBSE Class 10', url: buildCanonical('/cbse-class-10/') }
@@ -38,12 +55,12 @@ export function CbsePageView({ page, allCbsePages, unifiedDirectoryPages }: Cbse
 
   const breadcrumbs = [
     { name: 'Home', url: buildCanonical('/') },
-    { name: 'CBSE Board (10th & 12th)', url: buildCanonical('/cbse-board/') },
+    { name: 'CBSE Board', url: buildCanonical('/cbse-board/') },
     ...(parentCrumb ? [parentCrumb] : []),
     { name: page.label, url: canonical },
   ];
 
-  const faqs = rich.faqs;
+  const faqs = buildDeepPageFaqs(rich.faqs, page.slug, admissionYear, academicSession);
 
   const cbseByPathList = page.spokeLinks
     .map((p) => cbseByPath.get(p))
@@ -78,6 +95,7 @@ export function CbsePageView({ page, allCbsePages, unifiedDirectoryPages }: Cbse
       headline: page.h1,
       description: page.description,
       canonicalUrl: canonical,
+      datePublished: '2026-12-14',
       dateModified: lastUpdatedIso,
       publisherName: SITE_NAME,
       siteUrl: SITE_URL,
@@ -100,28 +118,67 @@ export function CbsePageView({ page, allCbsePages, unifiedDirectoryPages }: Cbse
     page.slug.includes('biology') ||
     page.slug.includes('computer-science');
 
+  const isDateSheetPage = page.slug === 'cbse-board-date-sheet-class-10-12';
+  const isSqpPage = page.slug === 'cbse-sample-papers-class-10-12';
+  const isTwoPhasePage = page.slug === 'cbse-class-10-two-phase-exam';
+  const isPracticalPage = page.slug === 'cbse-practical-exam-admit-card';
+  const showAfter12thStrip =
+    page.classLevel !== 'Class 10' &&
+    page.classLevel !== 'After Class 10';
+
   return (
     <div className="space-y-7">
       <JsonLd schemas={schemas} />
       <Breadcrumbs items={breadcrumbs} />
 
-      <section className="card-editorial p-6 sm:p-8">
+      <section className="card-editorial p-5 sm:p-7">
         <div className="mb-3 flex flex-wrap gap-2 text-xs font-medium">
-          <span className="rounded-full border border-[#ffcab8] bg-[#fff3ee] px-2.5 py-1 text-[#ff5522]">
+          <span className="rounded-full border border-[#ffcab8] bg-[#fff3ee] px-2.5 py-1 font-semibold text-[#c2410c]">
             {page.badgeLabel}
           </span>
-          <span className="rounded-full bg-[#f0fdf4] px-2.5 py-1 text-[#15803d]">
+          <span className="rounded-full border border-[#bbf7d0] bg-[#f0fdf4] px-2.5 py-1 font-semibold text-[#15803d]">
             {page.classLevel}
           </span>
           <span className="num-mono rounded-full bg-[#f1f5f9] px-3 py-1 text-[#475569]">
-            Session {academicSession} · Updated {lastUpdatedDisplay}
+            Session {academicSession}
           </span>
         </div>
 
-        <h1 className="text-2xl font-semibold tracking-[-0.6px] text-[#0f172a] sm:text-3xl">
+        <h1 className="text-2xl font-semibold leading-tight tracking-[-0.5px] text-[#0f172a] sm:text-3xl">
           {page.h1}
         </h1>
-        <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-[#475569] sm:text-base">{page.description}</p>
+
+        <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-[#f1f5f9] pt-3 text-xs text-[#475569]">
+          <span>
+            By{' '}
+            <Link
+              href="/editorial-policy-and-data-sources/"
+              className="font-semibold text-[#0f172a] hover:text-[#c2410c] hover:underline"
+            >
+              Editorial Desk
+            </Link>
+          </span>
+          <span aria-hidden="true">·</span>
+          <span>
+            Updated{' '}
+            <time dateTime={lastUpdatedIso} className="num-mono font-semibold text-[#0f172a]">
+              {lastUpdatedDisplay}
+            </time>
+          </span>
+          <span aria-hidden="true">·</span>
+          <Link href="/cbse-board/" className="font-semibold text-[#c2410c] hover:underline">
+            &larr; CBSE {admissionYear} Hub
+          </Link>
+        </div>
+
+        <div className="mt-4 rounded-xl border border-[#ffcab8] bg-[#fff3ee]/70 p-4">
+          <div className="text-[11px] font-semibold uppercase tracking-wide text-[#c2410c]">
+            Direct Answer Summary
+          </div>
+          <p className="mt-1 text-sm leading-relaxed text-[#0f172a]">
+            {page.description} For the {admissionYear} board cycle, CBSE released the official date sheet on November 6, 2026 at cbse.gov.in: regular practicals run January 1 – February 13, Class 10 Phase 1 runs February 16 – March 9 (optional Phase 2 in May), and Class 12 runs February 16 – April 9. Official {academicSession} syllabi and SQPs live on cbseacademic.nic.in.
+          </p>
+        </div>
 
         {page.subjectCodes.length > 0 && (
           <div className="chip-scroll mt-3.5 text-xs">
@@ -144,6 +201,46 @@ export function CbsePageView({ page, allCbsePages, unifiedDirectoryPages }: Cbse
         childrenAfterOverview={
           <>
             {page.isCalculator && <CbsePercentageCalculator />}
+
+            {isDateSheetPage && (
+              <section aria-label={`CBSE Date Sheet ${admissionYear} Full Tables`} className="space-y-5">
+                <h2 className="text-xl font-semibold tracking-[-0.4px] text-[#0f172a]">
+                  Subject-Wise CBSE Date Sheet <span className="num-mono">{admissionYear}</span> (Class 10 &amp; Class 12)
+                </h2>
+                <CbseDateSheetTables year={admissionYear} showFullLink={false} />
+                <div className="space-y-2.5 pt-2">
+                  <h2 className="text-lg font-semibold tracking-[-0.3px] text-[#0f172a]">
+                    Full Board Exam Timeline (<span className="num-mono">{admissionYear}</span>)
+                  </h2>
+                  <CbseTimelineTable year={admissionYear} />
+                </div>
+                <CbseFaqAccordion title="Date Sheet — Commonly Asked Questions" items={CBSE_MICRO_FAQS.dateSheet} />
+              </section>
+            )}
+
+            {isSqpPage && (
+              <section aria-label={`CBSE ${academicSession} SQP and Pattern Tables`} className="space-y-5">
+                <h2 className="text-xl font-semibold tracking-[-0.4px] text-[#0f172a]">
+                  Subject-Wise CBSE <span className="num-mono">{academicSession}</span> Sample Papers &amp; Marking Schemes
+                </h2>
+                <CbseSqpTables session={academicSession} />
+                <div className="space-y-2.5 pt-2">
+                  <h2 className="text-lg font-semibold tracking-[-0.3px] text-[#0f172a]">
+                    <span className="num-mono">{admissionYear}</span> Question Paper Weightage (50/20/30 Split)
+                  </h2>
+                  <CbseExamPatternTables year={admissionYear} />
+                </div>
+                <CbseFaqAccordion title="Sample Papers (SQP) — Commonly Asked Questions" items={CBSE_MICRO_FAQS.samplePapers} />
+              </section>
+            )}
+
+            {isTwoPhasePage && (
+              <CbseFaqAccordion title="Two-Phase Exam — Quick Answers" items={CBSE_MICRO_FAQS.twoPhase} />
+            )}
+
+            {isPracticalPage && (
+              <CbseFaqAccordion title="Practicals & Admit Card — Quick Answers" items={CBSE_MICRO_FAQS.admitCard} />
+            )}
 
             {(page.keySubjects.length > 0 || page.keyStreams.length > 0) && (
               <section aria-label="Core CBSE subjects and streams" className="card-editorial p-6">
@@ -168,7 +265,7 @@ export function CbsePageView({ page, allCbsePages, unifiedDirectoryPages }: Cbse
 
       <section aria-label="Official CBSE framework and sources" className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <div className="card-editorial p-6">
-          <h2 className="text-base font-medium tracking-[-0.01em] text-[#0f172a]">Official CBSE Academic &amp; Exam Portals</h2>
+          <h2 className="text-base font-semibold tracking-[-0.01em] text-[#0f172a]">Official CBSE Academic &amp; Exam Portals</h2>
           <ul className="mt-3 space-y-2 text-sm">
             {page.officialSources.map((src) => (
               <li key={src} className="flex items-center justify-between gap-2 border-b border-[#e2e8f0] pb-2 last:border-0">
@@ -176,9 +273,9 @@ export function CbsePageView({ page, allCbsePages, unifiedDirectoryPages }: Cbse
                   href={src}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="break-all font-medium text-[#ff5522] hover:underline"
+                  className="break-all font-medium text-[#c2410c] hover:underline"
                 >
-                  {src}
+                  {src} ↗
                 </a>
                 <span className="shrink-0 text-xs text-[#475569]">Official</span>
               </li>
@@ -187,22 +284,25 @@ export function CbsePageView({ page, allCbsePages, unifiedDirectoryPages }: Cbse
         </div>
 
         <div className="card-editorial p-6">
-          <h2 className="text-base font-medium tracking-[-0.01em] text-[#0f172a]">Assessment Pattern &amp; Passing Norms</h2>
+          <h2 className="text-base font-semibold tracking-[-0.01em] text-[#0f172a]">Assessment Pattern &amp; Passing Norms</h2>
           <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-[#475569]">
             {page.kind === 'cbse-subject' ? (
               <>
                 <li>
                   Standard Evaluation Split:{' '}
-                  <strong className="font-semibold text-[#0f172a]">{isSciencePractical ? '70 Marks Theory + 30 Marks Practical' : '80 Marks Theory + 20 Marks Internal Assessment'}</strong>.
+                  <strong className="font-semibold text-[#0f172a]">
+                    {isSciencePractical ? '70 Marks Theory + 30 Marks Practical' : '80 Marks Theory + 20 Marks Internal Assessment'}
+                  </strong>
+                  .
                 </li>
                 <li>Passing Criteria: 33% aggregate/subject minimum as per CBSE Board norms (Class 12 requires separate pass in Theory &amp; Practical).</li>
                 <li>Core Textbooks: Follow official NCERT textbooks alongside cbseacademic.nic.in Sample Question Papers (SQP).</li>
               </>
             ) : (
               <>
-                <li>Board Exam Timings: Typically 10:30 AM – 1:30 PM IST (refer to final cbse.gov.in date sheet PDF).</li>
+                <li>Board Exam Timings: 10:30 AM – 1:30 PM IST (15-min reading time from 10:15 AM).</li>
                 <li>Passing Standard: Minimum 33% marks required across subjects under CBSE examination bye-laws.</li>
-                <li>Digilocker / Results Portal: Digital marksheets and migration certificates are issued via CBSE Results &amp; DigiLocker.</li>
+                <li>DigiLocker / Results Portal: Digital marksheets and migration certificates are issued via results.cbse.nic.in &amp; DigiLocker.</li>
               </>
             )}
           </ul>
@@ -215,8 +315,8 @@ export function CbsePageView({ page, allCbsePages, unifiedDirectoryPages }: Cbse
           aria-label="College admission and career pathways in Odisha"
           className="card-editorial scroll-mt-24 bg-[#f8fafc] p-6"
         >
-          <h2 className="mb-1 text-lg font-medium tracking-[-0.01em] text-[#0f172a]">
-            Next Step: Admissions &amp; Top Colleges in Odisha (<span className="num-mono">{currentYear}</span>)
+          <h2 className="mb-1 text-lg font-semibold tracking-[-0.01em] text-[#0f172a]">
+            Next Step: Admissions &amp; Top Colleges in Odisha (<span className="num-mono">{admissionYear}</span>)
           </h2>
           <p className="mb-4 text-sm text-[#475569]">
             Explore verified degree directories, SAMS +3 cutoffs, and entrance exam hubs matched to {page.label}.
@@ -226,13 +326,13 @@ export function CbsePageView({ page, allCbsePages, unifiedDirectoryPages }: Cbse
               <Link
                 key={card.href}
                 href={card.href}
-                className="card-editorial-hover flex items-center justify-between px-4 py-3.5 text-sm font-semibold text-[#0f172a] hover:text-[#ff5522]"
+                className="card-editorial-hover flex items-center justify-between px-4 py-3.5 text-sm font-semibold text-[#0f172a] hover:text-[#c2410c]"
               >
                 <div>
                   <div>{card.title}</div>
                   <div className="text-xs font-normal text-[#475569]">{card.meta}</div>
                 </div>
-                <span className="text-[#ff5522]">&rarr;</span>
+                <span aria-hidden="true" className="text-[#c2410c]">&rarr;</span>
               </Link>
             ))}
           </div>
@@ -241,16 +341,16 @@ export function CbsePageView({ page, allCbsePages, unifiedDirectoryPages }: Cbse
 
       {spokeCards.length > 0 && (
         <section aria-label="Related CBSE subject and preparation resources">
-          <h2 className="mb-3 text-lg font-medium tracking-[-0.01em] text-[#0f172a]">Related CBSE Guides &amp; Subject Pages</h2>
+          <h2 className="mb-3 text-lg font-semibold tracking-[-0.01em] text-[#0f172a]">Related CBSE Guides &amp; Subject Pages</h2>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3">
             {spokeCards.map((sp) => (
               <Link
                 key={sp.slug}
                 href={`/${sp.slug}/`}
-                className="card-editorial-hover flex items-center justify-between px-4 py-3.5 text-sm font-medium text-[#ff5522]"
+                className="card-editorial-hover flex items-center justify-between px-4 py-3.5 text-sm font-medium text-[#c2410c]"
               >
                 <span>{sp.label}</span>
-                <span>&rarr;</span>
+                <span aria-hidden="true">&rarr;</span>
               </Link>
             ))}
           </div>
@@ -259,13 +359,13 @@ export function CbsePageView({ page, allCbsePages, unifiedDirectoryPages }: Cbse
 
       {(page.slug === 'cbse-class-10' || page.slug === 'cbse-class-10-syllabus') && (
         <section aria-label="Class 10 Subject Directories">
-          <h2 className="mb-3 text-lg font-medium tracking-[-0.01em] text-[#0f172a]">Class 10 Subject-Wise Syllabus &amp; SQP Pages</h2>
+          <h2 className="mb-3 text-lg font-semibold tracking-[-0.01em] text-[#0f172a]">Class 10 Subject-Wise Syllabus &amp; SQP Pages</h2>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-4">
             {class10Subjects.map((sub) => (
               <Link
                 key={sub.slug}
                 href={`/${sub.slug}/`}
-                className="card-editorial-hover p-4 text-sm font-semibold text-[#0f172a] hover:text-[#ff5522]"
+                className="card-editorial-hover p-4 text-sm font-semibold text-[#0f172a] hover:text-[#c2410c]"
               >
                 <div>{sub.label}</div>
                 <div className="num-mono mt-1 text-xs font-normal text-[#475569]">Code: {sub.subjectCodes.join(', ')}</div>
@@ -277,13 +377,13 @@ export function CbsePageView({ page, allCbsePages, unifiedDirectoryPages }: Cbse
 
       {(page.slug === 'cbse-class-12' || page.slug === 'cbse-class-12-syllabus') && (
         <section aria-label="Class 12 Subject Directories">
-          <h2 className="mb-3 text-lg font-medium tracking-[-0.01em] text-[#0f172a]">Class 12 Subject-Wise Syllabus &amp; SQP Pages</h2>
+          <h2 className="mb-3 text-lg font-semibold tracking-[-0.01em] text-[#0f172a]">Class 12 Subject-Wise Syllabus &amp; SQP Pages</h2>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3">
             {class12Subjects.map((sub) => (
               <Link
                 key={sub.slug}
                 href={`/${sub.slug}/`}
-                className="card-editorial-hover p-4 text-sm font-semibold text-[#0f172a] hover:text-[#ff5522]"
+                className="card-editorial-hover p-4 text-sm font-semibold text-[#0f172a] hover:text-[#c2410c]"
               >
                 <div>{sub.label}</div>
                 <div className="num-mono mt-1 text-xs font-normal text-[#475569]">Code: {sub.subjectCodes.join(', ')}</div>
@@ -293,17 +393,23 @@ export function CbsePageView({ page, allCbsePages, unifiedDirectoryPages }: Cbse
         </section>
       )}
 
+      {/* Comprehensive CBSE Portals, NCERT/Reference Books, PYQs, DigiLocker & Schools Guide */}
+      <CbseDeepGuideSections
+        slug={page.slug}
+        label={page.label}
+        classLevel={page.classLevel}
+        examYear={admissionYear}
+        academicSession={academicSession}
+      />
+
       <section id="faqs" aria-label="Frequently Asked Questions" className="space-y-3 scroll-mt-24">
-        <h2 className="text-xl font-semibold tracking-[-0.4px] text-[#0f172a]">Frequently Asked Questions (<span className="num-mono">{currentYear}</span>)</h2>
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          {faqs.map((faq) => (
-            <div key={faq.question} className="card-editorial p-5">
-              <h3 className="text-sm font-semibold text-[#0f172a]">{faq.question}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-[#475569]">{faq.answer}</p>
-            </div>
-          ))}
-        </div>
+        <h2 className="text-xl font-semibold tracking-[-0.4px] text-[#0f172a]">
+          Frequently Asked Questions (<span className="num-mono">{admissionYear}</span>)
+        </h2>
+        <CbseFaqAccordion items={faqs} compact={false} defaultOpenFirst />
       </section>
+
+      {showAfter12thStrip && <CbseAfter12thStrip year={admissionYear} />}
     </div>
   );
 }

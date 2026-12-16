@@ -60,7 +60,7 @@
     "lastmod": "2026-12-16"
   },
   "/boards/": {
-    "hash": "8b12a2daa5c4f073eeaf8a98930ee61ac81b949d",
+    "hash": "32995093a9865c7a3702ccb77c0196d2d7c0cdf9",
     "lastmod": "2026-12-16"
   },
   "/bpharm-colleges-in-odisha/": {
@@ -148,83 +148,91 @@
     "lastmod": "2026-12-16"
   },
   "/cbse-10th-12th-percentage-calculator/": {
-    "hash": "686573c3a53b159c3e8cc1fe55fd596d7b724a1b",
+    "hash": "bfdb34977c7e9abb18e525b9fedc2289284686f5",
     "lastmod": "2026-12-16"
   },
   "/cbse-bhubaneswar-region-odisha/": {
-    "hash": "4f8bc423385ef43491aec906750ff87eb6b7bd09",
+    "hash": "0ff199c92069019e27dbc79da7b7e82e658ffeee",
     "lastmod": "2026-12-16"
   },
   "/cbse-board/": {
-    "hash": "a4c530a2232fb2f537ec30d98f11a815d25111e6",
+    "hash": "0803805db519ce4a892544e162d4cf3c8371f7af",
     "lastmod": "2026-12-16"
   },
   "/cbse-board-date-sheet-class-10-12/": {
-    "hash": "cb6b5108192ee7f09d2d44d630ff0b789a6b9be3",
+    "hash": "56871054e3d54760bd316d59632d60589224ca66",
     "lastmod": "2026-12-16"
   },
   "/cbse-class-10/": {
-    "hash": "5a95590207ba3c78dfd26ab3223ce05d6a8082f7",
+    "hash": "746a10a0b2a266a9413bbc0fa42e6d3ac62102a1",
     "lastmod": "2026-12-16"
   },
   "/cbse-class-10-english-syllabus-sample-paper/": {
-    "hash": "bc7d427f132c164417ec6e321dbf4baf5792da01",
+    "hash": "16484515efa3b2bf17602d4e79a2a98e2323ed6b",
     "lastmod": "2026-12-16"
   },
   "/cbse-class-10-maths-syllabus-sample-paper/": {
-    "hash": "14bf71f3615c294ec66b549c18e264cedb702144",
+    "hash": "e2e3242fd610d6a86c41b9728483419e97b9cd6e",
     "lastmod": "2026-12-16"
   },
   "/cbse-class-10-science-syllabus-sample-paper/": {
-    "hash": "18a945cac161eda5882b13a54eacfd7c6f28ef46",
+    "hash": "c559d975da043dd17d1dd52f8e6202baab8d6c7e",
     "lastmod": "2026-12-16"
   },
   "/cbse-class-10-social-science-syllabus/": {
-    "hash": "c275974ae4d4e1e76ca4b3a806d0d3c6f4bdd387",
+    "hash": "52d0b916bfbce837132c0923570fc958b90635ba",
     "lastmod": "2026-12-16"
   },
   "/cbse-class-10-syllabus/": {
-    "hash": "70e3567667ba67ae0421379c950e96c525ecb43a",
+    "hash": "bfb09e1647120bd3582ef0467e6c63d093d7c141",
+    "lastmod": "2026-12-16"
+  },
+  "/cbse-class-10-two-phase-exam/": {
+    "hash": "9378eafd730e71538f8d6bb489341a9e92d3db9d",
     "lastmod": "2026-12-16"
   },
   "/cbse-class-12/": {
-    "hash": "74dd3be20b98b61b5bcb9b5214c0365bdf25cda7",
+    "hash": "54d80419b4712cdb7380076de410a16da7dadfd1",
     "lastmod": "2026-12-16"
   },
   "/cbse-class-12-accountancy-business-studies-economics/": {
-    "hash": "efad46941fa08ef77459c2599ebab533cf124c1f",
+    "hash": "99801ef0dfe1f4cb5e49808a5f968d3684316855",
     "lastmod": "2026-12-16"
   },
   "/cbse-class-12-biology-syllabus-sample-paper/": {
-    "hash": "5a4a78857ad6b7326b7cc7306f56cf971caeade3",
+    "hash": "030397609c00d35df77853b2c08363829387d05f",
     "lastmod": "2026-12-16"
   },
   "/cbse-class-12-chemistry-syllabus-sample-paper/": {
-    "hash": "16059b613f1d26b556fa360539a9a69f6bc01eda",
+    "hash": "79bbbedae609f06b01bbfc35629f6a6ef0a2fcf6",
     "lastmod": "2026-12-16"
   },
   "/cbse-class-12-computer-science-ip-syllabus/": {
-    "hash": "332b0612d59c1bd36acbe11c4f61214d3a72c1f7",
+    "hash": "003b40a1a458b6d5a75b5d6c3ef7375f4df5508b",
     "lastmod": "2026-12-16"
   },
   "/cbse-class-12-maths-syllabus-sample-paper/": {
-    "hash": "96dfee172710bba62f69b9220f69c2aebcca39df",
+    "hash": "4e6d69741e8e7846004389e94b78039cbf2d4cfc",
     "lastmod": "2026-12-16"
   },
   "/cbse-class-12-physics-syllabus-sample-paper/": {
-    "hash": "d85782b422c5e3ff4875d61fcc99029e457ec43d",
+    "hash": "4ed764ac65d4689c16552d8e1a598da122d72816",
     "lastmod": "2026-12-16"
   },
   "/cbse-class-12-syllabus/": {
-    "hash": "4d327ac57167b9ef210389bb9f42e7499de51fe4",
+    "hash": "2698c987b92db4aa6e3d45c222fa6f5c07f2de9c",
+    "lastmod": "2026-12-16"
+  },
+  "/cbse-practical-exam-admit-card/": {
+    "hash": "cb4dda6b3bfa8606ae3815221d12a23e5662e3ee",
     "lastmod": "2026-12-16"
   },
   "/cbse-sample-papers-class-10-12/": {
-    "hash": "e723c94a2f3481f51524c4d24311ac2cbbd0481c",
+    "hash": "37d9d98d26274f8ca0e31b5af096d8ce33423f2a",
     "lastmod": "2026-12-16"
   },
   "/chse-board/": {
-    "hash": "f99c0a2b9ff04c8c77f0133cd425b235acecc3c7",
+    "hash": "58170c30afad4c9de2bf1efdf8fba491df597ecb",
     "lastmod": "2026-12-16"
   },
   "/chse-odisha-plus-2/": {
@@ -244,7 +252,7 @@
     "lastmod": "2026-12-16"
   },
   "/colleges/abit-cuttack/": {
-    "hash": "7d3bc303c1a89b4a1a7ab17e4cd5dfb632a5ff47",
+    "hash": "bff3a2c9b07971b588ab556edacdd1ca13812e22",
     "lastmod": "2026-12-16"
   },
   "/colleges/aiims-bhubaneswar/fees/": {
@@ -252,7 +260,7 @@
     "lastmod": "2026-12-16"
   },
   "/colleges/aiims-bhubaneswar/": {
-    "hash": "12ed513b6704d71b0676fb8a15a5417cfde880e8",
+    "hash": "b5a00e6d1705ef2481a0b1187dc52c4c10023811",
     "lastmod": "2026-12-16"
   },
   "/colleges/aiims-bhubaneswar/placements/": {
@@ -260,51 +268,51 @@
     "lastmod": "2026-12-16"
   },
   "/colleges/asbm-university/": {
-    "hash": "8788fbbbb8446eba1838278bbd68e9973ed36070",
+    "hash": "fdb9a51de8d516902fdfac31e39e40b8c5d21795",
     "lastmod": "2026-12-16"
   },
   "/colleges/bb-medical-balangir/": {
-    "hash": "e3a5a65693ab6c4324f1692df7039eae5facda36",
+    "hash": "12bd1f138a7e10f978a1899db8ff79cb2b44bc29",
     "lastmod": "2026-12-16"
   },
   "/colleges/berhampur-university/": {
-    "hash": "2d82744781e1a4dc4d0d93487af41d6d7363207e",
+    "hash": "f22dabc35e59062d08b7dc88b26594cf73f187bd",
     "lastmod": "2026-12-16"
   },
   "/colleges/bhadrak-autonomous/": {
-    "hash": "d767db63b8ebcd88cf211f727ed52777c54bad67",
+    "hash": "1dc83f02cb91bf8446cf524714f2f8a7acc55b47",
     "lastmod": "2026-12-16"
   },
   "/colleges/bhubaneswar-polytechnic/": {
-    "hash": "dc26a4edcfc72b27b2bc917efbc3d9d8daa74238",
+    "hash": "c80c75e9999bf391cd98a68c089d588a2bae5cf4",
     "lastmod": "2026-12-16"
   },
   "/colleges/bimsr-bhubaneswar/": {
-    "hash": "b4a78ea39865979949688eaaa6ab83c78baf487e",
+    "hash": "63874e7c5534fa8ae9b57f693951fa6d8515e34c",
     "lastmod": "2026-12-16"
   },
   "/colleges/birla-global-university/": {
-    "hash": "50456c4b4a40abc417e1e30b2d5ee1da4f50a4f2",
+    "hash": "f59db2836659b05feb8f5c2f3f686071aa3d3ff1",
     "lastmod": "2026-12-16"
   },
   "/colleges/bjb-autonomous-college-bhubaneswar/": {
-    "hash": "1eb41e014e68aff56367c44befc1398753c59061",
+    "hash": "f7e7d7620d30626fe7609c88e44e105597471aa1",
     "lastmod": "2026-12-16"
   },
   "/colleges/bput-rourkela/": {
-    "hash": "c00a0af5aa83b12286d44ed7142e9f8f58219958",
+    "hash": "8457adee9095cd570487acf4a0ad82199333e8d0",
     "lastmod": "2026-12-16"
   },
   "/colleges/ce-bhubaneswar/": {
-    "hash": "a8b904948c336222811caecf80c77bcee831ecb4",
+    "hash": "a071753ac304424f9ec912f8304e11882e0c5d59",
     "lastmod": "2026-12-16"
   },
   "/colleges/centurion-university/": {
-    "hash": "6a80777f0426099078b5ce371d9536f071dd8d02",
+    "hash": "6b4cf7d5e8a74c08ab4746bbaac33da9983e6348",
     "lastmod": "2026-12-16"
   },
   "/colleges/cps-mohuda-ganjam/": {
-    "hash": "ae6982052c76bd7b84851c72d13598b29ea6de8f",
+    "hash": "bd74790cf895f316da9ff35274f1a2463f44e624",
     "lastmod": "2026-12-16"
   },
   "/colleges/cv-raman-global/fees/": {
@@ -312,7 +320,7 @@
     "lastmod": "2026-12-16"
   },
   "/colleges/cv-raman-global/": {
-    "hash": "51f1004778c021e394c116a255e125d09e270bf0",
+    "hash": "9fa2718698731ce500f3a5e54716b36fdf916a39",
     "lastmod": "2026-12-16"
   },
   "/colleges/cv-raman-global/placements/": {
@@ -320,83 +328,83 @@
     "lastmod": "2026-12-16"
   },
   "/colleges/driems-university-cuttack/": {
-    "hash": "1e84fe8ed8922b8441ad081515a4172d4ab701e3",
+    "hash": "7c008aabb7606e3ee6f181781d913a9656d98c3f",
     "lastmod": "2026-12-16"
   },
   "/colleges/east-bhubaneswar/": {
-    "hash": "436577876628921d42528b9747a7e519e0648dd5",
+    "hash": "05fb54818c2ca462e18f353413dd3601f517db8f",
     "lastmod": "2026-12-16"
   },
   "/colleges/fakir-mohan-university/": {
-    "hash": "1eb662357f26d435833397622072017f4d1a1302",
+    "hash": "a77693fa8e4eb44ced1e457255dd405afa5a0b9d",
     "lastmod": "2026-12-16"
   },
   "/colleges/fm-medical-balasore/": {
-    "hash": "715e3810a5cb67a95662f5eb8d49bc42b88d4dfa",
+    "hash": "e23674d844c4e98ffe922d68f810d96e70f4599a",
     "lastmod": "2026-12-16"
   },
   "/colleges/gangadhar-meher-university-sambalpur/": {
-    "hash": "bd82456574204519b5da71275505b9df492a85b7",
+    "hash": "95cfd05e9086a62027a65f4e87b28e4d8e5b4b83",
     "lastmod": "2026-12-16"
   },
   "/colleges/gce-kalahandi/": {
-    "hash": "c88f5e2059473dad290e94db3ed0664897040f5d",
+    "hash": "8ef3a427a06f015b6d813a3fb6830ed95ea12edd",
     "lastmod": "2026-12-16"
   },
   "/colleges/gce-keonjhar/": {
-    "hash": "ceb736333accbc65abb853a88c4d30327f604f12",
+    "hash": "401bd257c9bacf89a12cd6b204c9bfdb5537f50d",
     "lastmod": "2026-12-16"
   },
   "/colleges/gec-autonomous/": {
-    "hash": "1ac830a7a4b55f4f226774bc971be8fd1572bbd6",
+    "hash": "d362cffc6653f0a16789616552e47792ff622fd7",
     "lastmod": "2026-12-16"
   },
   "/colleges/giet-bhubaneswar/": {
-    "hash": "f56521915f537a1c1150ce6a364274cff5f7b3e7",
+    "hash": "8a30f210744bce79c37c87a4ac060a1f140573d3",
     "lastmod": "2026-12-16"
   },
   "/colleges/giet-university/": {
-    "hash": "985a47cbbf76e1f6002a72b2522e87418cf8896c",
+    "hash": "09c4cdd00cbcdd03deb0cbf13acd6f3a1384382c",
     "lastmod": "2026-12-16"
   },
   "/colleges/gift-autonomous/": {
-    "hash": "23a27f24b4c3b6af4ee62120a88994ae5c622a45",
+    "hash": "a88f0eedeaf4f5e8a0e579d27c85b4dc38bcf873",
     "lastmod": "2026-12-16"
   },
   "/colleges/gita-autonomous/": {
-    "hash": "e72b2793332e1295058c9a961206469cbdb34d38",
+    "hash": "64d81abfd56100fee91032afdad915ef1db435e4",
     "lastmod": "2026-12-16"
   },
   "/colleges/gitam-bhubaneswar/": {
-    "hash": "820f10e9970a4171e14fbed10b2e76f8fc7e0120",
+    "hash": "dd1241da2c9e5a48b1fe6ef8ed49771f99c8c6dc",
     "lastmod": "2026-12-16"
   },
   "/colleges/government-autonomous-college-rourkela/": {
-    "hash": "6d617dc575710dd69cdb16a9a63da88466044fef",
+    "hash": "fa571a3ed08d4084736a5121aeebc11165c6de75",
     "lastmod": "2026-12-16"
   },
   "/colleges/government-polytechnic-bhubaneswar/": {
-    "hash": "7a72c486d582564e1fc7a662b93a3996f2b512ac",
+    "hash": "0d8cfdd2e5155f76541d6326ae07f55f949eac1d",
     "lastmod": "2026-12-16"
   },
   "/colleges/hitech-medical-bbsr/": {
-    "hash": "4b3515504abbbc563617cf353924cb5920ce496f",
+    "hash": "89a1a3113189a22856cd174d10c9107510528e94",
     "lastmod": "2026-12-16"
   },
   "/colleges/hitech-medical-rkl/": {
-    "hash": "b2d7e7d5c95a5f981fffcc4340f20a38af95ec84",
+    "hash": "8121f3fee5ee4545d6c16ea71a7caa764c9ffc6c",
     "lastmod": "2026-12-16"
   },
   "/colleges/hitech-pharmacy-bbsr/": {
-    "hash": "1b7267cd6cda3b4f83e4011ac053d6f44d8e93f1",
+    "hash": "34032b0082752439aa66e9c6ff0f212c309d0a98",
     "lastmod": "2026-12-16"
   },
   "/colleges/ict-bhubaneswar/": {
-    "hash": "bd202b4bb04dce5618b7877ad8387885d4478d3b",
+    "hash": "b6b9d22d3409ea96a8242e9b04b3ce9fa528859e",
     "lastmod": "2026-12-16"
   },
   "/colleges/igit-sarang/": {
-    "hash": "cac257605893842ed42e3896e2daaeac22ea0bb9",
+    "hash": "fefd79ab7e66a9f911cc6d63c9fd950411e25915",
     "lastmod": "2026-12-16"
   },
   "/colleges/igit-sarang/placements/": {
@@ -404,11 +412,11 @@
     "lastmod": "2026-12-16"
   },
   "/colleges/ihm-bhubaneswar/": {
-    "hash": "ad4e3ed866309a6229d01c6be6c3e912c617daa0",
+    "hash": "e604cd5d4fcdc57d8ee32f8e8266a8449f469682",
     "lastmod": "2026-12-16"
   },
   "/colleges/iiit-bhubaneswar/": {
-    "hash": "80dbd5b8208891d50949f4489c9a057090ae9283",
+    "hash": "a7487b1716567e4e5a712a27b95b084e0ec6f0f0",
     "lastmod": "2026-12-16"
   },
   "/colleges/iiit-bhubaneswar/placements/": {
@@ -420,7 +428,7 @@
     "lastmod": "2026-12-16"
   },
   "/colleges/iim-sambalpur/": {
-    "hash": "8fe4971f3dab3d37fe5471fc72d024c0b117efd4",
+    "hash": "2de3eba2bab64c61ad17022dd8ca5831598d2006",
     "lastmod": "2026-12-16"
   },
   "/colleges/iim-sambalpur/placements/": {
@@ -428,7 +436,7 @@
     "lastmod": "2026-12-16"
   },
   "/colleges/iiser-berhampur/": {
-    "hash": "1be486628c3fbcc654e58f5403092052fb69bfab",
+    "hash": "09f26f5089c5e64a6769c8dbc0b56d519536ba7a",
     "lastmod": "2026-12-16"
   },
   "/colleges/iit-bhubaneswar/fees/": {
@@ -436,7 +444,7 @@
     "lastmod": "2026-12-16"
   },
   "/colleges/iit-bhubaneswar/": {
-    "hash": "3dcb37f7256c356cb954dbfbe436a53df570192a",
+    "hash": "ff5e21f35b151cbbad85bfd8f2a1e7c38e87c8c5",
     "lastmod": "2026-12-16"
   },
   "/colleges/iit-bhubaneswar/placements/": {
@@ -444,11 +452,11 @@
     "lastmod": "2026-12-16"
   },
   "/colleges/iittm-bhubaneswar/": {
-    "hash": "c3d63a5a13200dc0d2376113d1aab4c357d72cd7",
+    "hash": "ffd2adecc144409cfeef240aeea0f9a79ec74d82",
     "lastmod": "2026-12-16"
   },
   "/colleges/imi-bhubaneswar/": {
-    "hash": "27060152b31d531ad482f1de77eec20e594dcc1a",
+    "hash": "a611ef56f6f8272233cb357efb61c68d30eac58f",
     "lastmod": "2026-12-16"
   },
   "/colleges/imi-bhubaneswar/placements/": {
@@ -456,11 +464,11 @@
     "lastmod": "2026-12-16"
   },
   "/colleges/imis-bhubaneswar/": {
-    "hash": "656a8de7e9d796e6680572cdd2a01dc3b72a6eae",
+    "hash": "f40f6a3343e745595c46059e80f8f527e6e442f7",
     "lastmod": "2026-12-16"
   },
   "/colleges/ims-sum-hospital/": {
-    "hash": "f91485c9535959cfbf34af7fcecd455742c5108b",
+    "hash": "0720fc73dd08529b3c8c3800b6d7f36b0d6b27b9",
     "lastmod": "2026-12-16"
   },
   "/colleges/": {
@@ -468,7 +476,7 @@
     "lastmod": "2026-12-16"
   },
   "/colleges/khallikote-unitary-university-berhampur/": {
-    "hash": "a34d9736cfc559e4776ab3e9b05a36c75147aa70",
+    "hash": "4e7de1f17aff4e210141e281db604b4923b14ea5",
     "lastmod": "2026-12-16"
   },
   "/colleges/kiit-bhubaneswar/fees/": {
@@ -476,7 +484,7 @@
     "lastmod": "2026-12-16"
   },
   "/colleges/kiit-bhubaneswar/": {
-    "hash": "a459b3fb32f9069a5973efa8b5dfd3426cb7d82f",
+    "hash": "87725d547dc5e148b563a4508feaaf45bd8ebbe6",
     "lastmod": "2026-12-16"
   },
   "/colleges/kiit-bhubaneswar/placements/": {
@@ -484,31 +492,31 @@
     "lastmod": "2026-12-16"
   },
   "/colleges/kims-bhubaneswar/": {
-    "hash": "3bd352445ea6db97047bc3d83c0f4112ff216c3f",
+    "hash": "bd36b518115dbfd5812bd3ced1df17d7c3d80317",
     "lastmod": "2026-12-16"
   },
   "/colleges/kiss-bhubaneswar/": {
-    "hash": "6f52825f0568b7645f42d335e4eca27b25e97469",
+    "hash": "95423f0ddbb0eab371ddd16ba952bf36417a0ead",
     "lastmod": "2026-12-16"
   },
   "/colleges/madhusudan-law-university/": {
-    "hash": "81e044a66a4736b7a1cb3805b53e439f5f2dc011",
+    "hash": "a00faa9556886f8149c3f79100820f03f0298349",
     "lastmod": "2026-12-16"
   },
   "/colleges/mkcg-medical-college-berhampur/": {
-    "hash": "94640bdecdc55d2fe4b96934bae76b711962ce6c",
+    "hash": "ea2987a8d399a0adddbab8b8e9d73712a3c44dad",
     "lastmod": "2026-12-16"
   },
   "/colleges/mpc-autonomous/": {
-    "hash": "6d91575fdcfb44b72228d7665551d77288367f52",
+    "hash": "26354c89e87697dd51776831f69e4c40f793b066",
     "lastmod": "2026-12-16"
   },
   "/colleges/niser-bhubaneswar/": {
-    "hash": "d6e5b293412277362d72721c55d2d81fd7115627",
+    "hash": "01a9d9f2b1c7fbbd20625ed1b61c3db23bf0f253",
     "lastmod": "2026-12-16"
   },
   "/colleges/nist-university/": {
-    "hash": "e55b284ac3e2bd291c68f6f1b7f13f7ec9bd6d08",
+    "hash": "111943279228400b142bc7ee83d242b16fc87fc3",
     "lastmod": "2026-12-16"
   },
   "/colleges/nit-rourkela/fees/": {
@@ -516,7 +524,7 @@
     "lastmod": "2026-12-16"
   },
   "/colleges/nit-rourkela/": {
-    "hash": "569aba13796421f4280517ac3a44b7682caa767c",
+    "hash": "10bc4622ad6b54b43a6448414b0ea2e2ef225df2",
     "lastmod": "2026-12-16"
   },
   "/colleges/nit-rourkela/placements/": {
@@ -524,7 +532,7 @@
     "lastmod": "2026-12-16"
   },
   "/colleges/nluo-cuttack/": {
-    "hash": "7139f8541b1a34e7d20d4447d2de14416fbe2c76",
+    "hash": "2f8f77d10428a0d443286a0ff2dd2856ba637f37",
     "lastmod": "2026-12-16"
   },
   "/colleges/odisha/": {
@@ -532,11 +540,11 @@
     "lastmod": "2026-12-16"
   },
   "/colleges/ouat-bhubaneswar/": {
-    "hash": "79684e37cc31588e1d4f29f5384e3a9e4fcb1046",
+    "hash": "75bb11ba1163c325033e0304277aaa265b2aeead",
     "lastmod": "2026-12-16"
   },
   "/colleges/outr-bhubaneswar/": {
-    "hash": "254efcb4930b87cc3d704da3039023cdce44e3e5",
+    "hash": "fc612ac125a963720b1ef7ac2290cd1e07192664",
     "lastmod": "2026-12-16"
   },
   "/colleges/outr-bhubaneswar/placements/": {
@@ -544,39 +552,39 @@
     "lastmod": "2026-12-16"
   },
   "/colleges/parala-maharaja-engineering-college-berhampur/": {
-    "hash": "f1f66482c414eda1f4fbbf8b456eb612bfd7c174",
+    "hash": "9c87b0afca16ddbc3f651ce7cc6eef7a22bb5277",
     "lastmod": "2026-12-16"
   },
   "/colleges/prm-baripada/": {
-    "hash": "a42f60f5bcdf8a082e0c03c6898aff9500a4f953",
+    "hash": "69c771684fce4f12e9025eb887f29642e7e693a9",
     "lastmod": "2026-12-16"
   },
   "/colleges/rajdhani-college/": {
-    "hash": "2e397a553e591a953fb1b21296e56277e700d209",
+    "hash": "d7e1a8c88520a939787633fe44654e5f49c9150d",
     "lastmod": "2026-12-16"
   },
   "/colleges/rama-devi-university/": {
-    "hash": "23e9ea168b46baa83ff7ec713ef904757769f45d",
+    "hash": "d15ae8e26f1a31693edd6bde36a21bbec78eae0e",
     "lastmod": "2026-12-16"
   },
   "/colleges/ravenshaw-university-cuttack/": {
-    "hash": "332276651cfd0d9e914310a06e2d2b0ffb940ab6",
+    "hash": "af19017cdca0cc787556b42a3492a37c102385ba",
     "lastmod": "2026-12-16"
   },
   "/colleges/rcm-bhubaneswar/": {
-    "hash": "68cefe63839804a748aac70d733a4a0cb2f6ccf0",
+    "hash": "20fce7772ed479cd2c24addc7ac5f13a33e709f6",
     "lastmod": "2026-12-16"
   },
   "/colleges/rie-bhubaneswar/": {
-    "hash": "56f25023b34a56cf9e21e0bfe0533415d24e280d",
+    "hash": "e7a6b28809efb62af92722f31524d24a69330206",
     "lastmod": "2026-12-16"
   },
   "/colleges/roland-pharmacy-berhampur/": {
-    "hash": "f57f81fc8b7ff483c4aa83e1e359d6bb8237e0f8",
+    "hash": "7c0723968b3ec724e23afb0e2559e88e7580c61a",
     "lastmod": "2026-12-16"
   },
   "/colleges/sambalpur-university/": {
-    "hash": "e4bafc4a5b1c205d7bcd60c5a39c8bd0d7ef12a3",
+    "hash": "6c52f6169c493cf8a831794889cfdf74ec886d7f",
     "lastmod": "2026-12-16"
   },
   "/colleges/scb-medical-college-cuttack/fees/": {
@@ -584,15 +592,15 @@
     "lastmod": "2026-12-16"
   },
   "/colleges/scb-medical-college-cuttack/": {
-    "hash": "0956f067ba388f6ac7e6be00b9726dff1e762846",
+    "hash": "cfaf8bd9b088497792b79c0d324de0c82cc5a155",
     "lastmod": "2026-12-16"
   },
   "/colleges/shailabala-womens-autonomous-college-cuttack/": {
-    "hash": "632f97a08e8b25b4af9aa18b3d8fc488e04ce2b8",
+    "hash": "13a2da724cf6b9bcdff2db26707ce9b4cb6401ef",
     "lastmod": "2026-12-16"
   },
   "/colleges/silicon-university-bhubaneswar/": {
-    "hash": "47cf358783eabd8f223c89c878fcd646b11391f2",
+    "hash": "82752f01c6f9f43adde24cd40015a323c5f8041a",
     "lastmod": "2026-12-16"
   },
   "/colleges/silicon-university-bhubaneswar/placements/": {
@@ -600,11 +608,11 @@
     "lastmod": "2026-12-16"
   },
   "/colleges/sjmch-puri/": {
-    "hash": "ffb81873ff078413009d5339a889c93728d0bc53",
+    "hash": "f55e8d27183cf651b7da4e621dbe4c0859eb3e9c",
     "lastmod": "2026-12-16"
   },
   "/colleges/sln-koraput/": {
-    "hash": "01e316700f9629824cdf4fa599efc198c117d70b",
+    "hash": "106953e0b61b0ac83f381db8155e73f472191b63",
     "lastmod": "2026-12-16"
   },
   "/colleges/soa-university-bhubaneswar/fees/": {
@@ -612,7 +620,7 @@
     "lastmod": "2026-12-16"
   },
   "/colleges/soa-university-bhubaneswar/": {
-    "hash": "5330279ddfd42ec198cf2325c2556512d29c7774",
+    "hash": "643ae1937a0b74cf1fefe0d853dfb760bede0cf2",
     "lastmod": "2026-12-16"
   },
   "/colleges/soa-university-bhubaneswar/placements/": {
@@ -620,11 +628,11 @@
     "lastmod": "2026-12-16"
   },
   "/colleges/sri-sri-university/": {
-    "hash": "b128707c11a25668de783c44d449f24fd5aaead4",
+    "hash": "49f79f4b3acce866cffb85fec21398d22fce5706",
     "lastmod": "2026-12-16"
   },
   "/colleges/trident-academy/": {
-    "hash": "77d89493da3cf9d30ca2df0c6e66ec440aee7561",
+    "hash": "18b9247de3aa5f481da71dd7742f3b7dd12a1c05",
     "lastmod": "2026-12-16"
   },
   "/colleges/utkal-university-bhubaneswar/fees/": {
@@ -632,19 +640,19 @@
     "lastmod": "2026-12-16"
   },
   "/colleges/utkal-university-bhubaneswar/": {
-    "hash": "dca91c4d3553ccd6be19539576e97d814b6848d3",
+    "hash": "03bbfd2452dd56566447494c088dcf66afe1d766",
     "lastmod": "2026-12-16"
   },
   "/colleges/vimsar-burla-sambalpur/": {
-    "hash": "1c1cd94ea0e32e819034646923a974e1f924761f",
+    "hash": "f4742ac80418a110e60b5c4b9cf9c2c05f7c6f7b",
     "lastmod": "2026-12-16"
   },
   "/colleges/vivekanand-nursing-bbsr/": {
-    "hash": "ce8626c33c9dd3be7497e100ecec633c30f47a51",
+    "hash": "ace4648266d38eb9c25342d40f2821364c573e7c",
     "lastmod": "2026-12-16"
   },
   "/colleges/vssut-burla-sambalpur/": {
-    "hash": "a39934af8bae118cd1ece9047978394add659e39",
+    "hash": "06beda5986a7f8cb0ba8c055ab1be6110808f76f",
     "lastmod": "2026-12-16"
   },
   "/colleges/vssut-burla-sambalpur/placements/": {
@@ -656,7 +664,7 @@
     "lastmod": "2026-12-16"
   },
   "/colleges/xim-university-bhubaneswar/": {
-    "hash": "a7af80f15c20d1c53261753d09fecaefe72877e8",
+    "hash": "a595870315eb5fecf3a1562a72b17a67db1f993c",
     "lastmod": "2026-12-16"
   },
   "/colleges/xim-university-bhubaneswar/placements/": {
@@ -736,19 +744,19 @@
     "lastmod": "2026-12-15"
   },
   "/courses-after-10th/": {
-    "hash": "33fafdbc9f6b6a2a955d6b34da54b451c2271702",
+    "hash": "0340433c0538582863ff4deefea871937053a9c1",
     "lastmod": "2026-12-16"
   },
   "/courses-after-12th-arts/": {
-    "hash": "8e6f09800f573c9f03b442c464b5765bec5f444b",
+    "hash": "633c5dec5c7b2c918e950cf654c73b380dfc0d81",
     "lastmod": "2026-12-16"
   },
   "/courses-after-12th-commerce/": {
-    "hash": "dcd1095df82bb2593e146f160d7904ea8e164251",
+    "hash": "290054111fbebdbbc2f6e41b73ec5606f74066b2",
     "lastmod": "2026-12-16"
   },
   "/courses-after-12th-science/": {
-    "hash": "4bae78431b5de6586a9bf99187f7ca2d21b11f70",
+    "hash": "121379612b77d56537a2766a5bd4310978656bbc",
     "lastmod": "2026-12-16"
   },
   "/dental-colleges-in-odisha/": {
@@ -807,8 +815,112 @@
     "hash": "449b227bad65f48cb6496cda6afb5cb0dda08d64",
     "lastmod": "2026-12-16"
   },
+  "/exams/cbse-board-2027/accepting-colleges/": {
+    "hash": "ce0ec4bed1ede5f10a89759f6d6e63800e43667c",
+    "lastmod": "2026-12-16"
+  },
+  "/exams/cbse-board-2027/cutoff/": {
+    "hash": "1ec8fa0e013d173c8e3ae226937e65a40bea29a3",
+    "lastmod": "2026-12-16"
+  },
+  "/exams/cbse-board-2027/dates/": {
+    "hash": "7141dbf920192094f7ee7207981b268a6376cf98",
+    "lastmod": "2026-12-16"
+  },
+  "/exams/cbse-board-2027/": {
+    "hash": "da3df639904f01e021127241499a2e157d43a7a1",
+    "lastmod": "2026-12-16"
+  },
+  "/exams/cbse-board-2027/syllabus/": {
+    "hash": "12ae158eea913db91f9c70792cebd1e419e8505a",
+    "lastmod": "2026-12-16"
+  },
+  "/exams/clat-2027/accepting-colleges/": {
+    "hash": "225a97db2a082cb7b1c69e7ed1ce25aee3848cfa",
+    "lastmod": "2026-12-16"
+  },
+  "/exams/clat-2027/cutoff/": {
+    "hash": "296007882bd0fc9f5399069016c51ab574156d2e",
+    "lastmod": "2026-12-16"
+  },
+  "/exams/clat-2027/dates/": {
+    "hash": "5d314167eca35e6c51a71c5273e7a475f9f3bc71",
+    "lastmod": "2026-12-16"
+  },
+  "/exams/clat-2027/": {
+    "hash": "886bf9e11f7204fd05e8215785ee5474aedc715d",
+    "lastmod": "2026-12-16"
+  },
+  "/exams/clat-2027/syllabus/": {
+    "hash": "d379fb76a22387dfe4648735d6a47d2e0905583a",
+    "lastmod": "2026-12-16"
+  },
   "/exams/clat-odisha/": {
     "hash": "2457cf3a826e6536867142dd0dcb00ac771c4e25",
+    "lastmod": "2026-12-16"
+  },
+  "/exams/cuet-ug-2027/accepting-colleges/": {
+    "hash": "25abeb32569503ed6fa23151a15fc9685d51514a",
+    "lastmod": "2026-12-16"
+  },
+  "/exams/cuet-ug-2027/cutoff/": {
+    "hash": "1081cb89ce77e802d434da482df955c0a1556243",
+    "lastmod": "2026-12-16"
+  },
+  "/exams/cuet-ug-2027/dates/": {
+    "hash": "05078b694b1091f1ed426b0252a8afc9d567b275",
+    "lastmod": "2026-12-16"
+  },
+  "/exams/cuet-ug-2027/": {
+    "hash": "9f1a50f8a77b4f5972da87bedc8952f3df4541bd",
+    "lastmod": "2026-12-16"
+  },
+  "/exams/cuet-ug-2027/syllabus/": {
+    "hash": "ac60ad8af3ac4ac37372090aff48246ab9f2d8ab",
+    "lastmod": "2026-12-16"
+  },
+  "/exams/gate-2027/accepting-colleges/": {
+    "hash": "446dafe8a69e48ba92042565a357cb586e59d2db",
+    "lastmod": "2026-12-16"
+  },
+  "/exams/gate-2027/cutoff/": {
+    "hash": "989a94bd32dc08c95c0fbdca15f4c85f1622ac2d",
+    "lastmod": "2026-12-16"
+  },
+  "/exams/gate-2027/dates/": {
+    "hash": "3c087dbff7e9d803836e7d8f8cabb4f00fb74df3",
+    "lastmod": "2026-12-16"
+  },
+  "/exams/gate-2027/": {
+    "hash": "5ddfa56a36938591abffab0ab4b8b6f64db31811",
+    "lastmod": "2026-12-16"
+  },
+  "/exams/gate-2027/syllabus/": {
+    "hash": "eae0bdad179e975b0c7909edcdedf17becf377dc",
+    "lastmod": "2026-12-16"
+  },
+  "/exams/": {
+    "hash": "cadb81a53cc7b3efa7b0a3672aedd67849f907cb",
+    "lastmod": "2026-12-16"
+  },
+  "/exams/jee-main-2027/accepting-colleges/": {
+    "hash": "339be913a634b1750fd3b9c10ca009a406fafba1",
+    "lastmod": "2026-12-16"
+  },
+  "/exams/jee-main-2027/cutoff/": {
+    "hash": "47056a502d01f06659fa6d826c4d3bf5be6c06db",
+    "lastmod": "2026-12-16"
+  },
+  "/exams/jee-main-2027/dates/": {
+    "hash": "94b423b39b487e46f36116ff72aaf018a408dfec",
+    "lastmod": "2026-12-16"
+  },
+  "/exams/jee-main-2027/": {
+    "hash": "23dc167e3adb253e0b75fa2b32b4d37254610386",
+    "lastmod": "2026-12-16"
+  },
+  "/exams/jee-main-2027/syllabus/": {
+    "hash": "ea6c887c33a45f8ae9f78ab87405b9ee12f270d9",
     "lastmod": "2026-12-16"
   },
   "/exams/jee-main-odisha/": {
@@ -817,6 +929,26 @@
   },
   "/exams/kiitee/": {
     "hash": "d9116f338b50291c9e29d93dd46c29c3318efc00",
+    "lastmod": "2026-12-16"
+  },
+  "/exams/neet-ug-2027/accepting-colleges/": {
+    "hash": "d0a76946b11894cbc207789a74a2f1fef10d97bb",
+    "lastmod": "2026-12-16"
+  },
+  "/exams/neet-ug-2027/cutoff/": {
+    "hash": "4c7da7a54e5d86732d2f5216a98db8c4208e1980",
+    "lastmod": "2026-12-16"
+  },
+  "/exams/neet-ug-2027/dates/": {
+    "hash": "5400c53aa823707452cea6be6ba5c39c2d83478c",
+    "lastmod": "2026-12-16"
+  },
+  "/exams/neet-ug-2027/": {
+    "hash": "e3f1ec0191f1b76952518d8eb50e985f90860d22",
+    "lastmod": "2026-12-16"
+  },
+  "/exams/neet-ug-2027/syllabus/": {
+    "hash": "d168129936f91703dc71452a792d21e64a644ace",
     "lastmod": "2026-12-16"
   },
   "/exams/neet-ug-odisha/": {
@@ -860,7 +992,7 @@
     "lastmod": "2026-12-16"
   },
   "/": {
-    "hash": "0bf66a2632678779316140b747b07cf628ed64c0",
+    "hash": "b4a13d7d8418e857ed61789ae1edf050b1b4e22c",
     "lastmod": "2026-12-16"
   },
   "/law-colleges-in-odisha/": {
@@ -1003,6 +1135,18 @@
     "hash": "7186556b2f5ed5086e43fbda69083828b586574e",
     "lastmod": "2026-12-16"
   },
+  "/news/cbse-board-exam-2027-date-sheet-practicals/": {
+    "hash": "a038ba31ab5e2ce1feaa09162d2ab79f340af671",
+    "lastmod": "2026-12-16"
+  },
+  "/news/chse-odisha-admit-card-2027-released/": {
+    "hash": "6b16a1bac9722e6a83a70856d01ab45a08730ac5",
+    "lastmod": "2026-12-16"
+  },
+  "/news/": {
+    "hash": "5e3293088fd81351503778c0ad25bfcc0a3eb0a9",
+    "lastmod": "2026-12-16"
+  },
   "/nirf-ranked-colleges-in-odisha/": {
     "hash": "ef95ff707766f4f01aeb65523d41d48ee2c2ad58",
     "lastmod": "2026-12-16"
@@ -1105,6 +1249,10 @@
   },
   "/tools/jee-main-marks-vs-percentile-rank-predictor/": {
     "hash": "1c14c2f7e54c5a489c3be6153346f834fb5e121f",
+    "lastmod": "2026-12-16"
+  },
+  "/tools/marks-percentile-estimator/": {
+    "hash": "52b4965ac2a7ef585ee211b8c1eab208053104f4",
     "lastmod": "2026-12-16"
   },
   "/tools/neet-ug-score-vs-rank-college-predictor/": {

@@ -1,0 +1,86 @@
+{
+  "slug": "cbse-board-2027",
+  "name": "CBSE Board Exams 2027 (Class 10 & Class 12)",
+  "shortName": "CBSE Board 2027",
+  "category": "Boards",
+  "conductingBody": "Central Board of Secondary Education (CBSE)",
+  "officialUrl": "https://www.cbse.gov.in",
+  "level": "National",
+  "status": "Upcoming",
+  "nextKeyDate": "Practicals: Jan 1 – Feb 13 · Theory: Feb 16, 2027",
+  "lastUpdated": "2026-12-16",
+  "seoTitle": "CBSE Board 2027 Exam: Date Sheet, Syllabus & Result",
+  "seoDescription": "CBSE Board 2027 exam guide: Nov 6 date sheet, Jan 1-Feb 13 practicals, Class 10 Phase 1 & 2, NCERT/SQP books, 50/20/30 pattern & DigiLocker results.",
+  "quickAnswer": "CBSE released the official Class 10 and Class 12 Board Exam 2027 date sheet on November 6, 2026. Regular practicals run Jan 1 – Feb 13, 2027, Class 10 Phase 1 runs Feb 16 – Mar 9 (optional Phase 2 in May), and Class 12 runs Feb 16 – Apr 9, 2027.",
+  "highlights": [
+    { "label": "Conducting Body", "value": "Central Board of Secondary Education (CBSE)" },
+    { "label": "Date Sheet Release", "value": "November 6, 2026 (cbse.gov.in)" },
+    { "label": "Regular Practicals", "value": "January 1 – February 13, 2027" },
+    { "label": "Class 10 Phase 1 & 2", "value": "Phase 1: Feb 16 – Mar 9, 2027 · Phase 2: May 2027" },
+    { "label": "Class 12 Theory Window", "value": "February 16 – April 9, 2027" },
+    { "label": "Standard Timing", "value": "10:30 AM – 1:30 PM IST (reading from 10:15 AM)" },
+    { "label": "Question Pattern", "value": "50% Competency · 20% MCQ · 30% Descriptive" },
+    { "label": "Attendance Rule", "value": "Minimum 75% (calculated up to Jan 1, 2027)" }
+  ],
+  "timeline": [
+    { "event": "Official 2027 Date Sheet Released", "date": "Nov 6, 2026", "startDate": "2026-11-06", "status": "completed" },
+    { "event": "Winter-Bound School Practicals", "date": "Nov 9 – Dec 19, 2026", "startDate": "2026-11-09", "status": "active" },
+    { "event": "Regular School Practicals & IA", "date": "Jan 1 – Feb 13, 2027", "startDate": "2027-01-01", "status": "upcoming" },
+    { "event": "Class 10 Phase 1 Board Exams", "date": "Feb 16 – Mar 9, 2027", "startDate": "2027-02-16", "status": "upcoming" },
+    { "event": "Class 12 Board Exams", "date": "Feb 16 – Apr 9, 2027", "startDate": "2027-02-16", "status": "upcoming" },
+    { "event": "Class 10 Phase 2 (Optional Improvement)", "date": "May 2027", "startDate": "2027-05-01", "status": "upcoming" }
+  ],
+  "pattern": [
+    { "section": "Competency-Based Questions", "questions": "Case / Source / Assertion-Reason", "marks": "50%", "notes": "Real-life application & analytical questions" },
+    { "section": "Objective Type / MCQs", "questions": "Standalone MCQs", "marks": "20%", "notes": "Direct conceptual clarity checks" },
+    { "section": "Descriptive (Short & Long)", "questions": "2M, 3M & 5M Answers", "marks": "30%", "notes": "Stepwise Marking Scheme evaluation" }
+  ],
+  "syllabusOverview": [
+    { "subject": "Class 10 Core", "topics": "Maths Std/Basic (041/241), Science (086), SST (087), English (184/101), Hindi & Odia (013)", "weightage": "80T + 20 IA" },
+    { "subject": "Class 12 Lab Papers", "topics": "Physics (042), Chemistry (043), Biology (044), CS (083) & IP (065)", "weightage": "70T + 30 Practical" },
+    { "subject": "Class 12 Non-Lab Papers", "topics": "Maths (041/241), Accountancy (055), BST (054), Economics (030), English Core (301)", "weightage": "80T + 20 IA/Project" }
+  ],
+  "cutoffNotes": [
+    { "category": "Class 10 Pass Rule", "benchmark": "33% Combined", "notes": "Theory + Internal Assessment out of 100" },
+    { "category": "Class 12 Pass Rule", "benchmark": "33% Separate", "notes": "23/70 Theory & 10/30 Practical (or 27/80 & 7/20)" },
+    { "category": "JoSAA / NEET Benchmarks", "benchmark": "75% / 50% PCB", "notes": "Check exact brochure rules after Class 12 results" }
+  ],
+  "faqs": [
+    {
+      "question": "Where can I view the complete CBSE Board Exams 2027 guide and subject tables?",
+      "answer": "Visit our dedicated CBSE Board Exams 2027 Hub (/cbse-board/) for full subject-wise date sheets, 2026-27 SQP links, NCERT & reference books, DigiLocker steps, two-phase rules, and the Best-of-5 calculator."
+    },
+    {
+      "question": "What is the difference between cbse.gov.in, cbseacademic.nic.in, and cbseresults.nic.in?",
+      "answer": "cbse.gov.in is the main portal for circulars and date sheets; cbseacademic.nic.in hosts Class 9-12 syllabi, Sample Question Papers (SQP), and Marking Schemes; cbseresults.nic.in and results.cbse.nic.in publish scorecards."
+    },
+    {
+      "question": "What are the passing marks in CBSE Class 10 vs Class 12?",
+      "answer": "Class 10 students need 33% combined marks out of 100. Class 12 students must score 33% separately in Theory AND separately in Practical/Internal Assessment."
+    },
+    {
+      "question": "When is the CBSE Board Result Date 2027 expected for Class 10 and Class 12?",
+      "answer": "Class 10 Phase 1 results are expected in April 2027, Class 12 results in May 2027, and Class 10 Phase 2 consolidated results in June 2027 on cbseresults.nic.in and DigiLocker."
+    },
+    {
+      "question": "How do students download their DigiLocker CBSE result marksheet?",
+      "answer": "Sign in at digilocker.gov.in with your school-issued 6-digit Security PIN or Aadhaar-linked mobile number, pick Central Board of Secondary Education (CBSE), enter Roll Number and Year 2027, and download the signed PDF."
+    },
+    {
+      "question": "Which reference books pair best with NCERT for CBSE Class 10 and Class 12?",
+      "answer": "Finish NCERT textbooks and NCERT solutions for Class 10 Maths / Class 12 NCERT books first. Add Oswaal books for Class 10, Educart Class 10 question banks, and SL Arora Physics Class 12 for extra practice."
+    },
+    {
+      "question": "How do parents verify CBSE schools near me for Class 9-12 admission?",
+      "answer": "Search by state, district, and pin code on the official CBSE SARAS portal (saras.cbse.gov.in) to confirm valid affiliation status and approved senior secondary streams."
+    },
+    {
+      "question": "Is 75% attendance compulsory for CBSE Board Exams 2027?",
+      "answer": "Yes. Regular candidates need 75% attendance calculated up to January 1, 2027. Up to 25% relaxation is allowed only for documented medical or authorized sports cases routed via the school to the Regional Office."
+    }
+  ],
+  "collegeFilterKey": "",
+  "newsTags": ["CBSE", "Date Sheet", "Practicals"],
+  "relatedDirectoryHref": "/cbse-board/",
+  "relatedDirectoryLabel": "Open Full CBSE Board Exams 2027 Hub"
+}

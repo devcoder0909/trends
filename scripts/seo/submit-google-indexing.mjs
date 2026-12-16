@@ -1,90 +1,19 @@
 import crypto from 'node:crypto';
-import fs from 'node:fs/promises';
-import path from 'node:path';
+import {
+  collectUrlsFromLocalOut,
+  collectUrlsFromRemote,
+  loadManifestHashes,
+  loadState,
+  parseCliArgs,
+  saveState,
+  selectUrlsToSubmit,
+  SITE_URL,
+  waitForUrlsLive,
+} from './indexing-utils.mjs';
 
-const SITE_URL = 'https://trendingrightnow.online';
 const TOKEN_URL = 'https://oauth2.googleapis.com/token';
 const INDEXING_ENDPOINT = 'https://indexing.googleapis.com/v3/urlNotifications:publish';
-const STATE_PATH = path.resolve('data/seo/indexing-state.json');
 const DEFAULT_DAILY_LIMIT = 200;
-
-function extractLocs(xml) {
-  return Array.from(xml.matchAll(/<loc>([^<]+)<\/loc>/gi)).map((m) => m[1].trim());
-}
-
-async function collectUrlsFromRemote() {
-  const indexRes = await fetch(`${SITE_URL}/sitemap.xml`);
-  if (!indexRes.ok) {
-    throw new Error(`Failed to fetch ${SITE_URL}/sitemap.xml: HTTP ${indexRes.status}`);
-  }
-  const indexXml = await indexRes.text();
-  const childSitemaps = extractLocs(indexXml);
-  if (childSitemaps.length === 0) return extractLocs(indexXml);
-
-  const urls = new Set();
-  for (const smUrl of childSitemaps) {
-    const res = await fetch(smUrl);
-    if (!res.ok) throw new Error(`Failed to fetch ${smUrl}: HTTP ${res.status}`);
-    for (const loc of extractLocs(await res.text())) urls.add(loc);
-  }
-  return Array.from(urls);
-}
-
-async function collectUrlsFromLocalOut() {
-  const outDir = path.resolve('out');
-  const indexXml = await fs.readFile(path.join(outDir, 'sitemap.xml'), 'utf8');
-  const childSitemaps = extractLocs(indexXml);
-  const urls = new Set();
-  for (const smUrl of childSitemaps) {
-    const filename = new URL(smUrl).pathname.replace(/^\//, '');
-    const xml = await fs.readFile(path.join(outDir, filename), 'utf8');
-    for (const loc of extractLocs(xml)) urls.add(loc);
-  }
-  return Array.from(urls);
-}
-
-async function loadState() {
-  try {
-    const raw = await fs.readFile(STATE_PATH, 'utf8');
-    const parsed = JSON.parse(raw);
-    return { submittedAt: parsed.submittedAt && typeof parsed.submittedAt === 'object' ? parsed.submittedAt : {} };
-  } catch {
-    return { submittedAt: {} };
-  }
-}
-
-async function saveState(state) {
-  await fs.mkdir(path.dirname(STATE_PATH), { recursive: true });
-  await fs.writeFile(STATE_PATH, JSON.stringify(state, null, 2) + '\n', 'utf8');
-}
-
-function prioritizeUrls(allUrls, submittedAt, limit) {
-  const neverSubmitted = [];
-  const previouslySubmitted = [];
-
-  for (const url of allUrls) {
-    const ts = submittedAt[url];
-    if (!ts) {
-      neverSubmitted.push(url);
-    } else {
-      previouslySubmitted.push({ url, ts });
-    }
-  }
-
-  // Oldest-submitted URLs loop next after all unindexed/new URLs are queued first
-  previouslySubmitted.sort((a, b) => a.ts.localeCompare(b.ts) || a.url.localeCompare(b.url));
-
-  const ordered = [
-    ...neverSubmitted,
-    ...previouslySubmitted.map((item) => item.url),
-  ];
-
-  return {
-    selected: ordered.slice(0, limit),
-    unsubmittedCount: neverSubmitted.length,
-    loopedCount: Math.max(0, Math.min(limit, ordered.length) - neverSubmitted.length),
-  };
-}
 
 function base64Url(input) {
   return Buffer.from(input)
@@ -141,22 +70,33 @@ async function publishUrl(url, accessToken) {
 }
 
 async function main() {
-  const args = process.argv.slice(2);
-  const isDryRun = args.includes('--dry-run');
-  const useLocal = args.includes('--local');
-  const limitArg = args.find((a) => a.startsWith('--limit='));
-  const limit = limitArg ? Number(limitArg.split('=')[1]) : DEFAULT_DAILY_LIMIT;
+  const opts = parseCliArgs(process.argv.slice(2));
+  const limit = opts.limit ?? DEFAULT_DAILY_LIMIT;
 
-  const allUrls = useLocal ? await collectUrlsFromLocalOut() : await collectUrlsFromRemote();
-  const state = await loadState();
-  const { selected, unsubmittedCount, loopedCount } = prioritizeUrls(allUrls, state.submittedAt, limit);
+  const allUrls = opts.useLocal ? await collectUrlsFromLocalOut() : await collectUrlsFromRemote();
+  const [state, manifestHashes] = await Promise.all([loadState(), loadManifestHashes()]);
+
+  const { selected, explicitCount, unsubmittedCount, changedCount, loopedCount } = selectUrlsToSubmit({
+    allUrls,
+    submittedAt: state.submittedAt,
+    submittedHashes: state.submittedHashes,
+    manifestHashes,
+    explicitUrls: opts.explicitUrls,
+    changedOnly: opts.changedOnly,
+    limit,
+  });
 
   console.log(
-    `Total URLs: ${allUrls.length} | Unsubmitted-first: ${Math.min(unsubmittedCount, limit)} | Looped oldest: ${loopedCount} | Batch: ${selected.length}`,
+    `[Google Indexing] Total: ${allUrls.length} | Explicit new: ${explicitCount} | Unsubmitted: ${unsubmittedCount} | Changed: ${changedCount} | Looped: ${loopedCount} | Batch: ${selected.length} (${opts.useLocal ? 'local out/' : SITE_URL}${opts.changedOnly ? ', changed-only' : ''})`,
   );
 
-  if (isDryRun) {
-    console.log('Dry run enabled. First 5 queued URLs:', selected.slice(0, 5));
+  if (selected.length === 0) {
+    console.log('No new or updated URLs require Google Indexing submission.');
+    return;
+  }
+
+  if (opts.isDryRun) {
+    console.log('Dry run enabled. First 10 queued URLs:', selected.slice(0, 10));
     return;
   }
 
@@ -169,15 +109,30 @@ async function main() {
     throw new Error('Invalid GOOGLE_INDEXING_KEY_JSON: missing client_email or private_key.');
   }
 
+  let toPublish = selected;
+  if (opts.waitLive) {
+    const waitTargets =
+      opts.explicitUrls.length > 0 && selected.length > 25 ? opts.explicitUrls : selected.slice(0, 25);
+    const liveTargets = new Set(await waitForUrlsLive(waitTargets, opts.waitSeconds));
+    toPublish = selected.filter((u) => !waitTargets.includes(u) || liveTargets.has(u));
+    if (toPublish.length === 0) {
+      console.log('No target URLs returned HTTP 200 within wait window; skipping submission.');
+      return;
+    }
+  }
+
   const accessToken = await getGoogleAccessToken(serviceAccount);
   let okCount = 0;
   let failCount = 0;
 
-  for (const url of selected) {
+  for (const url of toPublish) {
     const res = await publishUrl(url, accessToken);
     if (res.ok) {
       okCount++;
       state.submittedAt[url] = new Date().toISOString();
+      if (manifestHashes[url]) {
+        state.submittedHashes[url] = manifestHashes[url];
+      }
     } else {
       failCount++;
       console.error(`FAIL [${res.status}] ${url}: ${res.body}`);

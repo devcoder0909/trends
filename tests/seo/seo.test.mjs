@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { auditDir } from '../../scripts/report/seo-audit.mjs';
+import { selectUrlsToSubmit } from '../../scripts/seo/indexing-utils.mjs';
 
 async function walkHtml(dir) {
   const entries = await fs.readdir(dir, { withFileTypes: true });
@@ -259,4 +260,60 @@ test('built HTML passes pre-deploy SEO audit with zero critical or high issues',
       .map((r) => `${r.file}: ${r.issues.map((i) => `[${i.sev}] ${i.msg}`).join('; ')}`)
       .join('\n')}`,
   );
+});
+
+test('instant indexing selector prioritizes explicit new URLs, unsubmitted, changed hashes, then daily loop', () => {
+  const baseUrls = [
+    'https://trendingrightnow.online/old-unchanged/',
+    'https://trendingrightnow.online/updated-page/',
+    'https://trendingrightnow.online/brand-new/',
+    'https://trendingrightnow.online/older-loop/',
+  ];
+  const submittedAt = {
+    'https://trendingrightnow.online/old-unchanged/': '2026-12-15T00:00:00.000Z',
+    'https://trendingrightnow.online/updated-page/': '2026-12-14T00:00:00.000Z',
+    'https://trendingrightnow.online/older-loop/': '2026-12-10T00:00:00.000Z',
+  };
+  const submittedHashes = {
+    'https://trendingrightnow.online/old-unchanged/': 'h1',
+    'https://trendingrightnow.online/updated-page/': 'h2-old',
+    'https://trendingrightnow.online/older-loop/': 'h4',
+  };
+  const manifestHashes = {
+    'https://trendingrightnow.online/old-unchanged/': 'h1',
+    'https://trendingrightnow.online/updated-page/': 'h2-new',
+    'https://trendingrightnow.online/older-loop/': 'h4',
+  };
+
+  const pushMode = selectUrlsToSubmit({
+    allUrls: baseUrls,
+    submittedAt,
+    submittedHashes,
+    manifestHashes,
+    explicitUrls: ['https://trendingrightnow.online/news/new-post/'],
+    changedOnly: true,
+    limit: 200,
+  });
+  assert.deepEqual(pushMode.selected, [
+    'https://trendingrightnow.online/news/new-post/',
+    'https://trendingrightnow.online/brand-new/',
+    'https://trendingrightnow.online/updated-page/',
+  ]);
+  assert.equal(pushMode.loopedCount, 0);
+
+  const dailyMode = selectUrlsToSubmit({
+    allUrls: baseUrls,
+    submittedAt,
+    submittedHashes,
+    manifestHashes,
+    changedOnly: false,
+    limit: 4,
+  });
+  assert.deepEqual(dailyMode.selected, [
+    'https://trendingrightnow.online/brand-new/',
+    'https://trendingrightnow.online/updated-page/',
+    'https://trendingrightnow.online/older-loop/',
+    'https://trendingrightnow.online/old-unchanged/',
+  ]);
+  assert.equal(dailyMode.loopedCount, 2);
 });

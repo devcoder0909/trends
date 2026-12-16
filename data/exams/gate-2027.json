@@ -1,0 +1,59 @@
+{
+  "slug": "gate-2027",
+  "name": "GATE 2027 (Graduate Aptitude Test in Engineering)",
+  "shortName": "GATE 2027",
+  "category": "Engineering",
+  "conductingBody": "IIT Madras",
+  "officialUrl": "https://gate2027.iitm.ac.in",
+  "level": "National",
+  "status": "Upcoming",
+  "nextKeyDate": "City Allotment: Jan 4, 2027 · Exam: Feb 6–21, 2027",
+  "lastUpdated": "2026-12-16",
+  "seoTitle": "GATE 2027 (IIT Madras): Dates, Pattern & Results",
+  "seoDescription": "GATE 2027 by IIT Madras: exam dates Feb 6, 7, 13, 14, 20 & 21, 2027, city allotment Jan 4, result Mar 19, 100-mark CBT pattern & M.Tech/PSU pathways.",
+  "quickAnswer": "GATE 2027 is organized by IIT Madras across February 6, 7, 13, 14, 20, and 21, 2027 in two daily CBT shifts (9:30 AM and 2:30 PM). Registration has closed; exam city allotment releases January 4, 2027 and results declare March 19, 2027 at gate2027.iitm.ac.in.",
+  "highlights": [
+    { "label": "Organizing Institute", "value": "IIT Madras" },
+    { "label": "Official Portal", "value": "gate2027.iitm.ac.in" },
+    { "label": "Registration Status", "value": "Closed (Sep 2 – Oct 2026)" },
+    { "label": "Exam City Allotment", "value": "January 4, 2027" },
+    { "label": "Exam Dates", "value": "Feb 6, 7, 13, 14, 20 & 21, 2027" },
+    { "label": "Shift Timings", "value": "FN: 9:30 AM – 12:30 PM · AN: 2:30 PM – 5:30 PM" },
+    { "label": "Result Date", "value": "March 19, 2027" },
+    { "label": "Score Validity", "value": "3 Years (M.Tech / PhD / PSU Recruitment)" }
+  ],
+  "timeline": [
+    { "event": "Regular Online Registration", "date": "Sep 2 – Oct 5, 2026", "startDate": "2026-09-02", "status": "completed" },
+    { "event": "Extended Registration Window Closed", "date": "October 2026", "startDate": "2026-10-06", "status": "completed" },
+    { "event": "Exam City Allotment Notification", "date": "Jan 4, 2027", "startDate": "2027-01-04", "status": "active" },
+    { "event": "GATE 2027 Examination (Weekend Shifts)", "date": "Feb 6–21, 2027", "startDate": "2027-02-06", "status": "upcoming" },
+    { "event": "GATE 2027 Result Declaration", "date": "Mar 19, 2027", "startDate": "2027-03-19", "status": "upcoming" }
+  ],
+  "pattern": [
+    { "section": "General Aptitude (GA)", "questions": "10 Questions (5×1M + 5×2M)", "marks": "15", "notes": "Verbal, Quantitative, Analytical & Spatial Aptitude" },
+    { "section": "Engineering Maths / Core Subject", "questions": "55 Questions (25×1M + 30×2M)", "marks": "85", "notes": "MCQs, MSQs & NAT questions across chosen discipline" },
+    { "section": "Total", "questions": "65 Questions", "marks": "100", "notes": "3 Hours CBT · Negative marking on MCQs only (-1/3 or -2/3)" }
+  ],
+  "syllabusOverview": [
+    { "subject": "General Aptitude", "topics": "Grammar, comprehension, numerical computation, data interpretation & spatial aptitude", "weightage": "15 Marks" },
+    { "subject": "Core Discipline + Maths", "topics": "Paper-specific engineering/science syllabus published on gate2027.iitm.ac.in", "weightage": "85 Marks" }
+  ],
+  "cutoffNotes": [
+    { "category": "M.Tech Admission (COAP / CCMT)", "benchmark": "Paper-specific GATE score", "notes": "IITs use COAP; NITs/IIITs (incl. NIT Rourkela) use CCMT counselling" },
+    { "category": "PSU Recruitment", "benchmark": "Top AIR / Discipline Cutoff", "notes": "Varies annually across Maharatna & Navratna PSUs" }
+  ],
+  "faqs": [
+    {
+      "question": "Which IIT is organizing GATE 2027?",
+      "answer": "IIT Madras is the organizing institute for GATE 2027. All official notifications, city slips, and results publish at gate2027.iitm.ac.in."
+    },
+    {
+      "question": "When are the GATE 2027 exam and result dates?",
+      "answer": "GATE 2027 exams are scheduled on February 6, 7, 13, 14, 20, and 21, 2027, and results are scheduled for March 19, 2027."
+    }
+  ],
+  "collegeFilterKey": "GATE",
+  "newsTags": ["GATE", "M.Tech"],
+  "relatedDirectoryHref": "/top-mtech-colleges-in-odisha/",
+  "relatedDirectoryLabel": "Explore Top M.Tech Colleges in Odisha"
+}

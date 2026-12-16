@@ -11,6 +11,7 @@ import {
   getUnifiedBoardPillars,
 } from '@/lib/seo/expansion';
 import { getComparisonPages, getUnifiedFlatPages } from '@/lib/seo/pillars';
+import { getAllNews } from '@/lib/news';
 import { buildNextMetadata, SITE_NAME, SITE_URL } from '@/lib/seo/meta';
 import { getSeoYear } from '@/lib/seo/year';
 import { smartTitle } from '@/lib/seo/seo-core';
@@ -19,6 +20,7 @@ import { JsonLd } from '@/components/JsonLd';
 import { CourseNavChips } from '@/components/CourseNavChips';
 import { CollegeCard } from '@/components/CollegeCard';
 import { HorizontalCarousel } from '@/components/HorizontalCarousel';
+import { LatestNewsStrip } from '@/components/LatestNewsStrip';
 import {
   ArrowRightIcon,
   AwardIcon,
@@ -82,7 +84,7 @@ function renderStreamIcon(slug: string) {
 }
 
 export default async function HomePage() {
-  const [colleges, unifiedPages, cbsePages, boardPillars, examHubs, interactiveTools, comparisonPages, rankedSlugsMap] =
+  const [colleges, unifiedPages, cbsePages, boardPillars, examHubs, interactiveTools, comparisonPages, rankedSlugsMap, allNews] =
     await Promise.all([
       getCompactColleges(),
       getUnifiedFlatPages(),
@@ -92,7 +94,9 @@ export default async function HomePage() {
       getInteractiveTools(),
       getComparisonPages(),
       getRankedSlugsByCourseMap(),
+      getAllNews(),
     ]);
+  const latestNews = allNews.slice(0, 4);
 
   const courseNavItems = buildCourseNavItems(colleges, {
     activeKey: 'all',
@@ -199,6 +203,20 @@ export default async function HomePage() {
                   <span className="truncate">Compare Colleges</span>
                 </Link>
                 <Link
+                  href="/exams/"
+                  className="inline-flex min-h-[38px] shrink-0 items-center justify-center gap-1.5 rounded-lg border border-slate-200/80 bg-white/90 px-3 py-1.5 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-orange-50/50 hover:text-orange-600 md:min-h-0"
+                >
+                  <BookOpenIcon className="h-3.5 w-3.5 shrink-0 text-[#c2410c]" />
+                  <span className="truncate">All-India Exams</span>
+                </Link>
+                <Link
+                  href="/tools/marks-percentile-estimator/"
+                  className="inline-flex min-h-[38px] shrink-0 items-center justify-center gap-1.5 rounded-lg border border-slate-200/80 bg-white/90 px-3 py-1.5 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-orange-50/50 hover:text-orange-600 md:min-h-0"
+                >
+                  <CalculatorIcon className="h-3.5 w-3.5 shrink-0 text-[#0369a1]" />
+                  <span className="truncate">Percentile Estimator</span>
+                </Link>
+                <Link
                   href="/boards/"
                   className="col-span-2 inline-flex min-h-[38px] shrink-0 items-center justify-center gap-1.5 rounded-lg border border-slate-200/80 bg-white/90 px-3 py-1.5 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-orange-50/50 hover:text-orange-600 sm:col-span-1 md:min-h-0"
                 >
@@ -288,6 +306,13 @@ export default async function HomePage() {
 
       {/* Course & Stream Quick Pills */}
       <CourseNavChips items={courseNavItems} ariaLabel="Browse Odisha colleges by stream or course" />
+
+      {/* Latest News & Exam Alerts Strip */}
+      <LatestNewsStrip
+        posts={latestNews}
+        heading="Latest News & Exam Alerts"
+        subheading="Verified CHSE Odisha, CBSE 2027, entrance exam & scholarship updates"
+      />
 
       {/* Featured Verified Colleges — Horizontal Scroll Showcase */}
       <HorizontalCarousel

@@ -188,9 +188,10 @@ const CBSE_SUBJECT_UNIT_TABLES: Record<
 
 export function getBoardPillarRichContent(
   slug: string,
-  ctx: { currentYear: number; academicSession: string },
+  ctx: { currentYear: number; academicSession: string; admissionYear?: number },
 ): BoardPillarRichContent {
   const { currentYear, academicSession } = ctx;
+  const examYear = ctx.admissionYear ?? currentYear;
 
   if (slug in CBSE_SUBJECT_UNIT_TABLES) {
     const sub = CBSE_SUBJECT_UNIT_TABLES[slug];
@@ -257,6 +258,250 @@ export function getBoardPillarRichContent(
   }
 
   switch (slug) {
+    case 'cbse-class-10-two-phase-exam':
+      return {
+        crossHeading: 'More CBSE Class 10 & 2027 Board Guides',
+        quickFacts: [
+          { label: 'Phase 1 (Mandatory)', value: `Feb 16 – Mar 9, ${examYear} (83 subjects)` },
+          { label: 'Phase 2 (Optional)', value: `May ${examYear} (Up to 3 subjects)` },
+          { label: 'Scoring Rule', value: 'Best-of-Two retained per subject' },
+          { label: 'Essential Repeat Trigger', value: 'Absent / Fail in 3+ Phase 1 subjects' },
+        ],
+        overviewHeading: `CBSE Class 10 Two-Phase Exam ${examYear}: Phase 1 vs Phase 2 Rules Explained`,
+        overviewParagraphs: [
+          `Aligned with NEP 2020, CBSE conducts the Class 10 Board Exam in two phases for ${examYear}: Phase 1 (Feb 16 – Mar 9, ${examYear}) is compulsory for every regular student, while Phase 2 (May ${examYear}) is an optional improvement and compartment window.`,
+          `Do not treat Phase 2 as a replacement for Phase 1. Students who skip or fail 3 or more subjects in Phase 1 are categorized as Essential Repeat and barred from sitting in May ${examYear}, costing a full academic year. Internal assessments (20 marks) are conducted once before Phase 1 and carried forward unchanged.`,
+        ],
+        patternTable: {
+          heading: `CBSE Class 10 Phase 1 vs Phase 2 Comparison (${examYear})`,
+          intro: 'Verified operational differences between the mandatory February exam and optional May exam.',
+          columns: ['Parameter', `Phase 1 (Feb–Mar ${examYear})`, `Phase 2 (May ${examYear})`],
+          rows: [
+            ['Attendance Requirement', 'Mandatory for all regular LOC candidates', 'Optional — only eligible passed/compartment students'],
+            ['Syllabus Coverage', '100% full academic session syllabus', '100% full academic session syllabus (no split)'],
+            ['Max Subjects Allowed', 'All enrolled Class 10 subjects', 'Up to 3 subjects (improvement) or 1–2 compartment'],
+            ['Internal Assessment (20M)', 'Conducted Jan 1 – Feb 13 before Phase 1', 'Carried forward — cannot be re-attempted'],
+            ['Scoring & Marksheet', 'Base score; unlocks provisional Class 11', 'Best-of-Two score retained on consolidated marksheet'],
+            ['Result Window (Expected)', `April ${examYear} (results.cbse.nic.in)`, `June ${examYear} (consolidated update)`],
+          ],
+        },
+        secondaryTable: {
+          heading: `Who Can Appear in Class 10 Phase 2 (May ${examYear})?`,
+          intro: 'Category-wise eligibility after Phase 1 results are declared.',
+          columns: ['Candidate Category', 'Phase 2 Eligibility', 'Outcome / Class 11 Impact'],
+          rows: [
+            ['Passed All Subjects', 'Eligible to improve up to 3 core subjects/languages', 'Higher of Phase 1 or Phase 2 mark kept; provisional Class 11 continues'],
+            ['Compartment (1–2 Subjects)', 'Eligible to clear failed subjects in May window', 'Saves an entire academic year upon passing'],
+            ['Pass by Replacement', 'May sit Phase 2 to clear the replaced main subject', 'Updates core subject status for Class 11 stream eligibility'],
+            ['Absent / Fail in 3+ Subjects', 'NOT eligible — Essential Repeat category', 'Must re-appear in the following annual board cycle'],
+          ],
+        },
+        crossBoardLinks: [
+          { href: '/cbse-board/', title: `CBSE Board Exams ${examYear} Hub`, subtitle: 'Full schedule, SQPs & highlights' },
+          { href: '/cbse-board-date-sheet-class-10-12/', title: `CBSE Date Sheet ${examYear}`, subtitle: 'Subject-wise Phase 1 dates & timings' },
+          { href: '/cbse-practical-exam-admit-card/', title: `Practicals & Admit Card ${examYear}`, subtitle: 'SOP, 75% attendance & documents' },
+        ],
+        faqs: [
+          {
+            question: `Is Phase 1 compulsory for all CBSE Class 10 students in ${examYear}?`,
+            answer: `Yes. Every regular Class 10 candidate registered via the LOC must appear in Phase 1 (Feb 16 – Mar 9, ${examYear}). Skipping or failing 3 or more subjects places the candidate in Essential Repeat, disqualifying them from Phase 2.`,
+          },
+          {
+            question: 'How does the Best-of-Two scoring rule work in Phase 2?',
+            answer: 'If a student sits for Phase 2 to improve marks in an eligible subject, CBSE retains the higher score between Phase 1 and Phase 2 on the final consolidated marksheet.',
+          },
+          {
+            question: 'Can Class 10 students take provisional Class 11 admission after Phase 1 results?',
+            answer: `Yes. Schools can grant provisional Class 11 admission based on Phase 1 results (expected April ${examYear}), and final marksheets update once Phase 2 results publish in June ${examYear}.`,
+          },
+          {
+            question: 'Are practicals or internal assessments repeated in Phase 2?',
+            answer: 'No. Internal assessments (20 marks) are conducted only once during the regular session (Jan 1 – Feb 13) and are automatically carried forward to Phase 2.',
+          },
+        ],
+      };
+
+    case 'cbse-practical-exam-admit-card':
+      return {
+        crossHeading: `More CBSE ${examYear} Readiness Guides`,
+        quickFacts: [
+          { label: 'Regular Practicals', value: `Jan 1 – Feb 13, ${examYear}` },
+          { label: 'Winter-Bound Practicals', value: 'Nov 9 – Dec 19, 2026' },
+          { label: 'Mandatory Attendance', value: '75% min (cut-off: Jan 1)' },
+          { label: 'Admit Card Window', value: `First week of Feb ${examYear} (Exp.)` },
+        ],
+        overviewHeading: `CBSE Practical Exam SOP, 75% Attendance Rule & Admit Card ${examYear}`,
+        overviewParagraphs: [
+          `CBSE conducts Class 10 and Class 12 Practical Examinations, Project Work, and Internal Assessments for regular schools from January 1 to February 13, ${examYear} (winter-bound schools: November 9 to December 19, 2026). Uploaded marks lock concurrently on the CBSE portal and are treated as final with zero post-submission correction requests entertained.`,
+          `To receive the ${examYear} Board Admit Card, regular students must meet the mandatory 75% attendance requirement compiled up to January 1, ${examYear}. Schools may only apply for up to 25% relaxation/condonation via the Regional Office for documented medical emergencies or authorized national/international sports events.`,
+        ],
+        patternTable: {
+          heading: `CBSE ${examYear} Practical Exam SOP & Attendance Timeline`,
+          intro: 'Operational rules enforced by schools and external examiners.',
+          columns: ['SOP Item', 'Official Window / Limit', 'Key Compliance Rule'],
+          rows: [
+            ['Regular School Practicals', `Jan 1 – Feb 13, ${examYear}`, 'Strict deadline; no extension past Feb 13 as theory starts Feb 16'],
+            ['Absentee / Clash Rescheduling', `Within Jan 1 – Feb 13, ${examYear}`, 'Permitted only inside official window for valid medical/sports clash'],
+            ['Marks Upload Lock', 'Same-day concurrent upload', 'Marks become final immediately — verify practical record before viva'],
+            ['75% Attendance Cut-Off', `January 1, ${examYear}`, 'Compiled by school; up to 25% condonation needs RO approval & proofs'],
+            ['Regular Admit Card', `First week of Feb ${examYear} (Exp.)`, 'Issued by school with Principal stamp; verify name, DOB & subject codes'],
+            ['Private Admit Card', `First week of Feb ${examYear} (Exp.)`, 'Downloaded online from cbse.gov.in Pariksha Sangam'],
+          ],
+        },
+        secondaryTable: {
+          heading: 'Exam-Day Documents & Prohibited Items Checklist',
+          intro: 'Carry verified items to avoid entry delays at the CBSE exam centre.',
+          columns: ['Item Type', 'Allowed at Centre', 'Not Permitted'],
+          rows: [
+            ['Identity & Entry', 'Printed Admit Card (signed) + School ID (Regular) / Govt Photo ID (Private)', 'Digital phone photo of Admit Card without printout'],
+            ['Stationery', 'Transparent pouch, blue/royal-blue ballpoint/gel pens, geometry box, transparent water bottle', 'Opaque pencil boxes, whitener/correction fluid, loose notes'],
+            ['Electronics & Wearables', 'Basic analog wristwatch (check centre circular)', 'Smartwatches, mobile phones, earbuds, Bluetooth, calculators'],
+          ],
+        },
+        crossBoardLinks: [
+          { href: '/cbse-board/', title: `CBSE Board Exams ${examYear} Hub`, subtitle: 'All dates, SQPs & pattern tables' },
+          { href: '/cbse-board-date-sheet-class-10-12/', title: `CBSE Date Sheet ${examYear}`, subtitle: 'Class 10 & 12 exam timings & codes' },
+          { href: '/cbse-class-10-two-phase-exam/', title: `Class 10 Two-Phase Guide`, subtitle: 'Phase 1 vs May Phase 2 rules' },
+        ],
+        faqs: [
+          {
+            question: `What happens if a student has below 75% attendance for CBSE ${examYear}?`,
+            answer: `Schools compile attendance up to January 1, ${examYear}. Candidates below 75% are ineligible for admit cards unless granted condonation (up to 25%) for documented medical emergencies or authorized sports participation through the CBSE Regional Office.`,
+          },
+          {
+            question: 'Can a student reschedule a missed CBSE practical exam after February 13?',
+            answer: `No. Schools can only reschedule missed practicals due to valid reasons within the official window ending February 13, ${examYear}.`,
+          },
+          {
+            question: 'Can practical marks be changed after the school uploads them?',
+            answer: 'No. CBSE treats concurrently uploaded practical and internal assessment marks as final and does not entertain correction requests after submission.',
+          },
+          {
+            question: 'What details should students verify on their CBSE 2027 Admit Card?',
+            answer: 'Verify spelling of candidate/parent names, Date of Birth, roll number, subject names & codes (especially Maths 041 vs 241), photograph, exam centre code, and Principal signature (regular students).',
+          },
+        ],
+      };
+
+    case 'cbse-bhubaneswar-region-odisha':
+      return {
+        crossHeading: 'More CBSE Odisha & College Admission Guides',
+        quickFacts: [
+          { label: 'Regional Office', value: 'Bhubaneswar (1 of 16 ROs in India)' },
+          { label: 'Jurisdiction', value: 'Odisha & West Bengal' },
+          { label: 'RO Address', value: 'Shailashree Vihar, BBSR – 751021' },
+          { label: 'Odia (013) Exam', value: `Feb 27, ${examYear} (Class 10)` },
+        ],
+        overviewHeading: `CBSE Regional Office Bhubaneswar, Odia (013) & Courses After 12th in Odisha (${examYear})`,
+        overviewParagraphs: [
+          `CBSE Regional Office, Bhubaneswar — located at Plot No. 4 (Pt.), Shailashree Vihar, Chandrashekharpur, Bhubaneswar, Odisha – 751021 — is one of 16 CBSE Regional Offices across India, overseeing affiliated schools across Odisha and West Bengal.`,
+          `CBSE students in Odisha preparing for Class 10 Odia (Code 013) or transitioning after Class 12 into Odisha degree colleges must understand SAMS Odisha +2/+3 marks normalization (5 main subjects out of 500 vs BSE/CHSE 600-mark format), OJEE/JEE/NEET state quotas, and OSSP scholarship eligibility.`,
+        ],
+        patternTable: {
+          heading: 'CBSE Bhubaneswar Region Details & Odisha Admission Mapping',
+          intro: 'Key regional contact info, jurisdiction, and post-board portals for Odisha students.',
+          columns: ['Area', 'Verified Detail', 'Official Portal / Next Step'],
+          rows: [
+            ['Regional Office Address', 'Plot No. 4 (Pt.), Shailashree Vihar, Chandrashekharpur, Bhubaneswar – 751021', 'cbse.gov.in (Regional Offices)'],
+            ['Territorial Jurisdiction', 'Odisha & West Bengal (verify latest notices on cbse.gov.in)', 'Condone attendance / school queries via RO'],
+            ['Class 10 Odia (013)', `Scheduled Feb 27, ${examYear} (10:30 AM – 1:30 PM IST)`, 'SQP on cbseacademic.nic.in'],
+            ['SAMS +2 & +3 Admissions', 'CBSE 5 main subjects (out of 500) normalized to percentage', 'samsodisha.gov.in / degree.samsodisha.gov.in'],
+            ['State Scholarships (OSSP)', 'Odisha domicile CBSE pass-outs qualify for e-Medhabruti & Post-Matric', 'scholarship.odisha.gov.in'],
+          ],
+        },
+        secondaryTable: {
+          heading: `Top Courses After CBSE 12th in Odisha (${examYear})`,
+          intro: 'Match your Class 12 stream directly to entrance exams and Odisha college directories.',
+          columns: ['Class 12 Stream', 'Popular UG Degree Courses', 'Primary Entrance / Portal'],
+          rows: [
+            ['Science (PCM)', 'B.Tech, B.Arch, BCA, B.Sc (+3 CS/Math/Physics)', 'JEE Main (JoSAA), OJEE, KIITEE, SAAT, SAMS +3'],
+            ['Science (PCB)', 'MBBS, BDS, B.Pharm, B.Sc Nursing, B.Sc Agri', 'NEET-UG (MCC + DMET/OJEE 85%), OUAT, OJEE'],
+            ['Commerce', 'B.Com (Hons), BBA, Integrated MBA, BBA LLB, CA/CS', 'SAMS +3 Merit, CLAT, University Tests'],
+            ['Humanities / Arts', 'BA (Hons), BA LLB, Hotel Management, B.Ed, Journalism', 'SAMS +3 Merit, CLAT, NCHM JEE'],
+          ],
+        },
+        crossBoardLinks: [
+          { href: '/cbse-board/', title: `CBSE Board Exams ${examYear} Hub`, subtitle: 'Date sheet, SQP & exam pattern' },
+          { href: '/sams-odisha-plus-3-admission/', title: 'SAMS Odisha +3 Admission', subtitle: 'Cutoff trends & degree normalization' },
+          { href: '/ossp-odisha-scholarship-portal/', title: 'OSSP Odisha Scholarships', subtitle: 'e-Medhabruti & NPCI DBT guide' },
+        ],
+        faqs: [
+          {
+            question: 'Where is the CBSE Regional Office in Odisha located?',
+            answer: 'The CBSE Regional Office, Bhubaneswar is located at Plot No. 4 (Pt.), Shailashree Vihar, Chandrashekharpur, Bhubaneswar, Odisha – 751021.',
+          },
+          {
+            question: 'How many CBSE Regional Offices are there in India?',
+            answer: 'CBSE operates 16 Regional Offices across India, including Bhubaneswar, to decentralize affiliation, examinations, and attendance condonation.',
+          },
+          {
+            question: 'How does SAMS Odisha normalize CBSE marks against CHSE/BSE 600-mark totals?',
+            answer: 'SAMS converts CBSE Class 10 and Class 12 marks from 5 main subjects (out of 500) into an equivalent percentage to compare fairly against BSE/CHSE 600-mark students.',
+          },
+          {
+            question: 'Can CBSE Odisha students apply for OSSP scholarships?',
+            answer: 'Yes. Odisha-domicile CBSE students who meet income and merit criteria (such as >=60% for e-Medhabruti) can apply on scholarship.odisha.gov.in.',
+          },
+        ],
+      };
+
+    case 'cbse-10th-12th-percentage-calculator':
+      return {
+        crossHeading: 'More CBSE Rules & Admission Guides',
+        quickFacts: [
+          { label: 'Official CBSE %?', value: 'No official overall % or division' },
+          { label: 'Standard Rule', value: 'Best-of-5 (Lang + Top 4 subjects)' },
+          { label: 'JoSAA / NIT / IIT', value: '75% Gen (65% SC/ST) or Top 20%ile' },
+          { label: 'NEET-UG PCB Rule', value: '50% Gen (40% SC/ST/OBC, 45% PwD)' },
+        ],
+        overviewHeading: `CBSE Best-of-5 Percentage Rule, JoSAA 75% & NEET 50% Guide (${examYear})`,
+        overviewParagraphs: [
+          `CBSE does not award an overall percentage, division, or merit list on Class 10 or Class 12 marksheets. Instead, schools, universities, and counselling portals calculate percentages using either Best-of-5 (English + highest 4 subjects) or specific mandatory subject groups.`,
+          `Use the interactive calculator below to switch between Class 10 and Class 12, compare Best-of-5 against all-subject averages, verify your English + Best-4 percentage, and check reference thresholds for JoSAA (75%) and NEET-UG (50% PCB).`,
+        ],
+        patternTable: {
+          heading: `CBSE Percentage Rules Across Major ${examYear} Admission Portals`,
+          intro: 'Confirm exact subject inclusion rules in the active official information brochure.',
+          columns: ['Portal / Purpose', 'Subjects Counted', 'Minimum Requirement'],
+          rows: [
+            ['School / General Best-of-5', '1 compulsory Language (English) + highest 4 subjects', 'No fixed CBSE minimum (varies by school/stream)'],
+            ['JoSAA (IIT / NIT / IIIT)', 'Physics + Chemistry + Maths + 1 Language + 1 other subject', '75% Gen/EWS/OBC-NCL (65% SC/ST) or Top 20%ile'],
+            ['NEET-UG (MBBS / BDS)', 'Physics + Chemistry + Biology/Biotech (incl. Practical)', '50% PCB Gen/EWS (40% SC/ST/OBC, 45% PwD)'],
+            ['OJEE B.Tech State Quota', 'Physics + Maths + 1 Chemistry/Bio/CS/Vocational', '45% aggregate (40% reserved categories)'],
+            ['SAMS Odisha +3 Honours', '5 main subjects out of 500 normalized to %', 'Subject & college merit cutoff'],
+          ],
+        },
+        secondaryTable: {
+          heading: 'Passing & Skill-Subject Replacement Quick Rules',
+          intro: 'Key CBSE examination bye-law thresholds affecting percentage calculations.',
+          columns: ['Rule', 'Class 10', 'Class 12'],
+          rows: [
+            ['Minimum Passing Marks', '33% combined (Theory + Internal)', '33% separately in Theory & Practical/IA'],
+            ['6th / Additional Subject', 'Passed skill/6th subject can replace 1 failed elective', 'Improves Best-of-5 for general use; JoSAA still mandates PCM'],
+            ['CGPA Reference Factor', 'Indicative % ÷ 9.5 conversion (where requested)', 'Not officially printed on current marksheets'],
+          ],
+        },
+        crossBoardLinks: [
+          { href: '/cbse-board/', title: `CBSE Board Exams ${examYear} Hub`, subtitle: 'Full schedule, SQPs & exam rules' },
+          { href: '/cbse-class-10-two-phase-exam/', title: 'Class 10 Two-Phase Guide', subtitle: 'Best-of-Two improvement rules' },
+          { href: '/cbse-bhubaneswar-region-odisha/', title: 'CBSE BBSR & Odisha Pathways', subtitle: 'SAMS +3 & courses after 12th' },
+        ],
+        faqs: [
+          {
+            question: 'Does Best-of-5 work for JEE Main / JoSAA 75% eligibility?',
+            answer: 'JoSAA counts exactly 5 subjects: Physics, Chemistry, Mathematics, one Language, and one other subject with the highest marks. You cannot drop Physics, Chemistry, or Mathematics.',
+          },
+          {
+            question: 'How do you convert CBSE marks to percentage for Class 10?',
+            answer: 'Add marks of your 5 main subjects (usually English + top 4) and divide the total by 500, then multiply by 100.',
+          },
+          {
+            question: 'Does CBSE still declare a First or Second Division?',
+            answer: 'No. CBSE discontinued declaring overall divisions, percentages, and topper lists; only subject-wise marks and positional grades (A1–E) are printed.',
+          },
+        ],
+      };
+
     case 'cbse-class-10':
       return {
         crossHeading: 'More CBSE Class 10 & 12 Guides',

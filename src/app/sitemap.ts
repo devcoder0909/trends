@@ -8,12 +8,14 @@ import {
   getUnifiedBoardPillars,
 } from '@/lib/seo/expansion';
 import { getComparisonPages, getUnifiedFlatPages } from '@/lib/seo/pillars';
+import { getAllNews } from '@/lib/news';
+import { EXAM_SPOKE_SECTIONS, getAllExams } from '@/lib/exams';
 import { buildCanonical } from '@/lib/seo/meta';
 
 export const dynamic = 'force-static';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [colleges, unifiedPages, programmaticCourses, cbsePages, boardPillars, examHubs, interactiveTools, comparisonPages] =
+  const [colleges, unifiedPages, programmaticCourses, cbsePages, boardPillars, examHubs, interactiveTools, comparisonPages, newsPosts, nationalExams] =
     await Promise.all([
       getPublishedColleges(),
       getUnifiedFlatPages(),
@@ -23,6 +25,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       getEntranceExamHubs(),
       getInteractiveTools(),
       getComparisonPages(),
+      getAllNews(),
+      getAllExams(),
     ]);
 
   const latestCollegeDate =
@@ -79,6 +83,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: latestCollegeDate,
       changeFrequency: 'weekly',
       priority: 0.9,
+    },
+    {
+      url: buildCanonical('/news/'),
+      lastModified: newsPosts[0]?.updatedAt ?? latestCollegeDate,
+      changeFrequency: 'daily',
+      priority: 0.9,
+    },
+    {
+      url: buildCanonical('/exams/'),
+      lastModified: latestCollegeDate,
+      changeFrequency: 'daily',
+      priority: 0.9,
+    },
+    {
+      url: buildCanonical('/tools/marks-percentile-estimator/'),
+      lastModified: latestCollegeDate,
+      changeFrequency: 'weekly',
+      priority: 0.85,
     },
     {
       url: buildCanonical('/about/'),
@@ -142,6 +164,23 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     });
   }
 
+  for (const exam of nationalExams) {
+    entries.push({
+      url: buildCanonical(`/exams/${exam.slug}/`),
+      lastModified: exam.lastUpdated,
+      changeFrequency: 'daily',
+      priority: 0.9,
+    });
+    for (const section of EXAM_SPOKE_SECTIONS) {
+      entries.push({
+        url: buildCanonical(`/exams/${exam.slug}/${section}/`),
+        lastModified: exam.lastUpdated,
+        changeFrequency: 'weekly',
+        priority: 0.8,
+      });
+    }
+  }
+
   for (const exam of examHubs) {
     entries.push({
       url: buildCanonical(exam.fullSlug),
@@ -175,6 +214,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: latestCollegeDate,
       changeFrequency: 'weekly',
       priority: page.citySlug ? 0.8 : 0.85,
+    });
+  }
+
+  for (const post of newsPosts) {
+    entries.push({
+      url: buildCanonical(post.urlPath),
+      lastModified: post.updatedAt,
+      changeFrequency: 'daily',
+      priority: 0.85,
     });
   }
 

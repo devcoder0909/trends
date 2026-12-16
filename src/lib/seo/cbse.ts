@@ -120,15 +120,30 @@ function toHumanLabel(slug: string): string {
 
 export async function getUnifiedCbsePages(): Promise<UnifiedCbsePage[]> {
   const ds = await getCbseDataset();
-  const { currentYear, academicSession } = getSeoYear();
+  const { currentYear, academicSession, admissionYear } = getSeoYear();
   const pages: UnifiedCbsePage[] = [];
 
   for (const p of ds.mainPillars) {
-    const h1 = applySeoTokens(p.h1Template || p.titleTemplate);
+    const isExamYearPillar =
+      p.id === 'cbse-pillar-datesheet' ||
+      p.id === 'cbse-pillar-two-phase' ||
+      p.id === 'cbse-pillar-practical-admit';
+    const replaceExamYear = (str: string) =>
+      isExamYearPillar
+        ? str.replaceAll('{YEAR}', String(admissionYear)).replaceAll('{SESSION}', academicSession)
+        : applySeoTokens(str);
+
+    const h1 = replaceExamYear(p.h1Template || p.titleTemplate);
+    const compactPillarMap: Record<string, string> = {
+      'cbse-pillar-datesheet': `CBSE Date Sheet ${admissionYear} Class 10 & 12 - Time Table`,
+      'cbse-pillar-two-phase': `CBSE Class 10 Two-Phase Exam ${admissionYear}: Rules Guide`,
+      'cbse-pillar-practical-admit': `CBSE Practical Exam & Admit Card ${admissionYear}: SOP`,
+    };
     const titleCandidates = Array.from(
       new Set([
-        applySeoTokens(p.titleTemplate),
-        applySeoTokens(p.titleTemplate)
+        compactPillarMap[p.id] || '',
+        replaceExamYear(p.titleTemplate),
+        replaceExamYear(p.titleTemplate)
           .replace(/Sample Papers & Date Sheet/i, 'Syllabus & SQP')
           .replace(/Syllabus, Passing Marks & Date Sheet/i, 'Syllabus & Passing Marks')
           .replace(/Passing Marks, Streams & SQP/i, 'Streams & Passing Marks')
@@ -136,8 +151,8 @@ export async function getUnifiedCbsePages(): Promise<UnifiedCbsePage[]> {
           .replace(/Subject-Wise PDF & Weightage/i, 'Subject-Wise PDF')
           .replace(/SQP & Marking Scheme/i, 'SQP & Blueprint')
           .replace(/Subject-Wise Time Table/i, 'Time Table PDF'),
-        `CBSE Board ${p.primaryKeyword.replace(/^cbse\s*/i, '')} ${currentYear}`,
-      ]),
+        `CBSE Board ${p.primaryKeyword.replace(/^cbse\s*/i, '')} ${isExamYearPillar ? admissionYear : currentYear}`,
+      ].filter(Boolean)),
     );
 
     const defaultSpokes =
@@ -163,7 +178,7 @@ export async function getUnifiedCbsePages(): Promise<UnifiedCbsePage[]> {
       classLevel: p.id.includes('10') && !p.id.includes('12') ? 'Class 10' : p.id.includes('12') && !p.id.includes('10') ? 'Class 12' : 'Class 10 & 12',
       h1,
       titleCandidates,
-      description: applySeoTokens(p.metaDescriptionTemplate),
+      description: replaceExamYear(p.metaDescriptionTemplate),
       primaryKeyword: p.primaryKeyword,
       secondaryKeywords: p.secondaryKeywords,
       keySubjects: p.keySubjects,

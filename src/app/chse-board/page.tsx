@@ -1,6 +1,7 @@
 ﻿import Link from 'next/link';
 import type { Metadata } from 'next';
 import { getUnifiedBoardPillars } from '@/lib/seo/expansion';
+import { getNewsMatchingTags } from '@/lib/news';
 import { buildCanonical, buildNextMetadata, SITE_NAME, SITE_URL } from '@/lib/seo/meta';
 import { getSeoYear } from '@/lib/seo/year';
 import {
@@ -12,6 +13,7 @@ import {
 } from '@/lib/schema/jsonld';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { JsonLd } from '@/components/JsonLd';
+import { LatestNewsStrip } from '@/components/LatestNewsStrip';
 
 export async function generateMetadata(): Promise<Metadata> {
   const { currentYear, academicSession } = getSeoYear();
@@ -20,15 +22,22 @@ export async function generateMetadata(): Promise<Metadata> {
       `CHSE Odisha +2 & BSE 10th Board ${academicSession}: Guide`,
       `CHSE +2 & BSE Odisha 10th Hub ${currentYear}: Syllabus`,
     ],
-    description: `Dedicated CHSE Odisha +2 (Science, Commerce, Arts) & BSE Odisha 10th HSC ${academicSession} hub: 600-mark pattern, 4th optional rule, passing marks & SAMS +2/+3 links.`,
+    description: `Dedicated CHSE Odisha +2 & BSE 10th HSC ${academicSession} hub: 600-mark pattern, 4th optional rule, passing marks, admit card alerts & SAMS +2/+3 links.`,
     pathname: '/chse-board/',
     type: 'article',
+    image: '/images/news/chse-odisha-admit-card-2027.jpg',
+    imageWidth: 1200,
+    imageHeight: 675,
+    imageAlt: 'CHSE Odisha Plus Two (+2) Board Hub and Admit Card 2027 updates',
   });
 }
 
 export default async function ChseBoardHubPage() {
   const { currentYear, academicSession, lastUpdatedDisplay, lastUpdatedIso } = getSeoYear();
-  const odishaPillars = await getUnifiedBoardPillars();
+  const [odishaPillars, chseNews] = await Promise.all([
+    getUnifiedBoardPillars(),
+    getNewsMatchingTags(['CHSE', 'BSE'], 3),
+  ]);
 
   const canonical = buildCanonical('/chse-board/');
   const breadcrumbs = [
@@ -65,6 +74,10 @@ export default async function ChseBoardHubPage() {
       headline: h1,
       description,
       canonicalUrl: canonical,
+      imageUrl: `${SITE_URL}/images/news/chse-odisha-admit-card-2027.jpg`,
+      imageWidth: 1200,
+      imageHeight: 675,
+      imageCaption: 'CHSE Odisha Plus Two (+2) Board Hub and Admit Card 2027 updates.',
       dateModified: lastUpdatedIso,
       publisherName: SITE_NAME,
       siteUrl: SITE_URL,
@@ -123,6 +136,12 @@ export default async function ChseBoardHubPage() {
           </a>
         </div>
       </section>
+
+      <LatestNewsStrip
+        posts={chseNews}
+        heading="Latest CHSE & Odisha Board News"
+        compact
+      />
 
       <section id="bse-vs-chse" aria-label="CHSE Odisha +2 vs BSE Odisha 10th Rules" className="space-y-3 scroll-mt-24">
         <h2 className="text-xl font-semibold tracking-[-0.4px] text-[#0f172a]">

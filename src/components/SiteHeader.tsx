@@ -234,9 +234,27 @@ const MEGA_MENU: MegaMenuCategory[] = [
   {
     id: 'exams',
     label: 'EXAMS',
-    href: '/exams/ojee/',
+    href: '/exams/',
     hideOnTablet: true,
     sections: [
+      {
+        id: 'exams-india',
+        label: 'All-India Exam Hubs (2027)',
+        links: [
+          { label: 'All-India Exams Directory', href: '/exams/' },
+          { label: 'JEE Main 2027 Hub', href: '/exams/jee-main-2027/' },
+          { label: 'NEET UG 2027 Hub', href: '/exams/neet-ug-2027/' },
+          { label: 'CUET UG 2027 Hub', href: '/exams/cuet-ug-2027/' },
+          { label: 'GATE 2027 Hub (IIT Madras)', href: '/exams/gate-2027/' },
+          { label: 'CLAT 2027 Hub', href: '/exams/clat-2027/' },
+          { label: 'CBSE Board 2027 Hub', href: '/exams/cbse-board-2027/' },
+        ],
+        featuredTitle: 'Interactive Estimator Tool',
+        featuredLinks: [
+          { label: 'JEE & NEET Marks-to-Percentile', href: '/tools/marks-percentile-estimator/' },
+          { label: 'Education News & Exam Alerts', href: '/news/' },
+        ],
+      },
       {
         id: 'exams-state',
         label: 'State & Engineering Exams',
@@ -303,17 +321,19 @@ const MEGA_MENU: MegaMenuCategory[] = [
         ],
         featuredTitle: 'Subject Focus',
         featuredLinks: [
-          { label: 'CBSE Class 12 Physics', href: '/cbse-class-12-physics/' },
-          { label: 'CBSE Class 12 Mathematics', href: '/cbse-class-12-maths/' },
-          { label: 'CBSE Class 12 Chemistry', href: '/cbse-class-12-chemistry/' },
+          { label: 'CBSE Class 12 Physics', href: '/cbse-class-12-physics-syllabus-sample-paper/' },
+          { label: 'CBSE Class 12 Mathematics', href: '/cbse-class-12-maths-syllabus-sample-paper/' },
+          { label: 'CBSE Class 12 Chemistry', href: '/cbse-class-12-chemistry-syllabus-sample-paper/' },
         ],
       },
       {
         id: 'cbse-tools',
         label: 'Tools & Date Sheets',
         links: [
+          { label: 'CBSE Date Sheet & Timings 2027', href: '/cbse-board-date-sheet-class-10-12/' },
+          { label: 'Class 10 Two-Phase Exam Guide', href: '/cbse-class-10-two-phase-exam/' },
+          { label: 'Practical Exam & Admit Card Guide', href: '/cbse-practical-exam-admit-card/' },
           { label: 'CBSE Sample Question Papers (SQP)', href: '/cbse-sample-papers-class-10-12/' },
-          { label: 'CBSE Board Date Sheet & Timings', href: '/cbse-board-date-sheet-class-10-12/' },
           { label: 'CBSE Best-of-5 Percentage Tool', href: '/cbse-10th-12th-percentage-calculator/' },
         ],
         featuredTitle: 'Next Steps',
@@ -410,6 +430,43 @@ const MEGA_MENU: MegaMenuCategory[] = [
         featuredLinks: [
           { label: 'Low-Fee B.Tech Colleges in Odisha', href: '/btech-colleges-odisha-low-fees/' },
           { label: 'Low-Fee MBA Colleges in Odisha', href: '/mba-colleges-odisha-low-fees/' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'news',
+    label: 'NEWS',
+    href: '/news/',
+    hideOnTablet: true,
+    sections: [
+      {
+        id: 'news-boards',
+        label: 'Board Updates & Admit Cards',
+        links: [
+          { label: 'All Education News & Alerts', href: '/news/' },
+          { label: 'CHSE Admit Card 2027 Released', href: '/news/chse-odisha-admit-card-2027-released/' },
+          { label: 'CBSE 2027 Date Sheet & Practicals', href: '/news/cbse-board-exam-2027-date-sheet-practicals/' },
+        ],
+        featuredTitle: 'Official Board Hubs',
+        featuredLinks: [
+          { label: 'CBSE Board Exams 2027 Hub', href: '/cbse-board/' },
+          { label: 'CHSE Odisha Board Hub', href: '/chse-board/' },
+        ],
+      },
+      {
+        id: 'news-exams',
+        label: 'Exam & Scholarship Feeds',
+        links: [
+          { label: 'OJEE 2027 Exam Hub', href: '/exams/ojee/' },
+          { label: 'JEE Main Odisha Hub', href: '/exams/jee-main-odisha/' },
+          { label: 'NEET UG Odisha Hub', href: '/exams/neet-ug-odisha/' },
+          { label: 'RSS XML Feed', href: '/rss.xml' },
+        ],
+        featuredTitle: 'Scholarships',
+        featuredLinks: [
+          { label: 'OSSP Odisha Scholarships', href: '/ossp-odisha-scholarship-portal/' },
+          { label: 'National Scholarship Portal', href: '/national-scholarship-portal/' },
         ],
       },
     ],

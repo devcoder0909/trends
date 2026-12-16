@@ -10,6 +10,7 @@ import {
   formatCoursesSummaryList,
   pickPrimaryFeeForTokens,
 } from '@/lib/data/formatters';
+import { resolveExamHref } from '@/lib/exam-links';
 import {
   ArrowRightIcon,
   AwardIcon,
@@ -121,12 +122,24 @@ export function CollegeCard({
             </div>
           )}
 
-          {extraTag && (
-            <div className="flex items-center justify-between gap-2.5 px-3 py-2 sm:gap-4">
-              <span className="shrink-0 whitespace-nowrap text-[11px] font-medium text-[#475569]">Entrance</span>
-              <span className="min-w-0 truncate text-right font-medium text-[#0f172a]">{extraTag}</span>
-            </div>
-          )}
+          {extraTag && (() => {
+            const examHref = resolveExamHref(extraTag);
+            return (
+              <div className="flex items-center justify-between gap-2.5 px-3 py-2 sm:gap-4">
+                <span className="shrink-0 whitespace-nowrap text-[11px] font-medium text-[#475569]">Entrance</span>
+                {examHref ? (
+                  <Link
+                    href={examHref}
+                    className="min-w-0 truncate text-right font-semibold text-[#c2410c] hover:underline"
+                  >
+                    {extraTag}
+                  </Link>
+                ) : (
+                  <span className="min-w-0 truncate text-right font-medium text-[#0f172a]">{extraTag}</span>
+                )}
+              </div>
+            );
+          })()}
 
           {primaryFee && (
             <div className="flex items-center justify-between gap-2.5 px-3 py-2 sm:gap-4">

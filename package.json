@@ -26,12 +26,18 @@
     "seo:indexnow:dry": "node scripts/seo/submit-indexnow.mjs --local --dry-run",
     "seo:google-indexing": "node scripts/seo/submit-google-indexing.mjs",
     "seo:google-indexing:dry": "node scripts/seo/submit-google-indexing.mjs --local --dry-run",
+    "seo:index-new": "node scripts/seo/submit-indexnow.mjs --changed-only --wait-live && node scripts/seo/submit-google-indexing.mjs --changed-only --wait-live",
+    "seo:index-new:dry": "node scripts/seo/submit-indexnow.mjs --changed-only --local --dry-run && node scripts/seo/submit-google-indexing.mjs --changed-only --local --dry-run",
     "test": "node --test tests/data/*.test.mjs tests/seo/*.test.mjs tests/routes/*.test.mjs"
   },
   "dependencies": {
+    "gray-matter": "^4.0.3",
     "next": "^15.3.3",
     "react": "^19.1.0",
-    "react-dom": "^19.1.0"
+    "react-dom": "^19.1.0",
+    "remark": "^15.0.1",
+    "remark-gfm": "^4.0.1",
+    "remark-html": "^16.0.1"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.1.8",

@@ -1,0 +1,67 @@
+{
+  "slug": "neet-ug-2027",
+  "name": "NEET UG 2027 (National Eligibility cum Entrance Test)",
+  "shortName": "NEET UG 2027",
+  "category": "Medical",
+  "conductingBody": "National Testing Agency (NTA)",
+  "officialUrl": "https://neet.nta.nic.in",
+  "level": "National",
+  "status": "Upcoming",
+  "nextKeyDate": "Expected Reg: Feb 2027 · Exam: May 2, 2027 (Tentative)",
+  "lastUpdated": "2026-12-16",
+  "seoTitle": "NEET UG 2027: Expected Dates, Pattern & Colleges",
+  "seoDescription": "NEET UG 2027 guide: expected Feb 2027 registration, May 2 tentative exam date, 720-mark PCB pattern, cutoffs, 15% AIQ & 85% state quota MBBS colleges.",
+  "quickAnswer": "NEET UG 2027 is India’s single national entrance exam for MBBS, BDS, BAMS, BHMS, and allied medical admissions. NTA has not yet published the 2027 bulletin; registration typically opens in February 2027 with the exam tentatively expected on Sunday, May 2, 2027 at neet.nta.nic.in.",
+  "highlights": [
+    { "label": "Conducting Body", "value": "National Testing Agency (NTA)" },
+    { "label": "Courses Covered", "value": "MBBS, BDS, BAMS, BHMS, BUMS & Allied Medical" },
+    { "label": "Expected Exam Mode", "value": "Pen-and-Paper (Offline OMR) — check final 2027 bulletin" },
+    { "label": "Expected Registration", "value": "February – March 2027 (Tentative)" },
+    { "label": "Expected Exam Date", "value": "May 2, 2027 (Tentative — First Sunday of May)" },
+    { "label": "Total Marks & Duration", "value": "720 Marks (180 Compulsory Qs) · 3 Hours" },
+    { "label": "Marking Scheme", "value": "+4 Correct, -1 Incorrect" },
+    { "label": "Counselling Split", "value": "15% AIQ + AIIMS (MCC) · 85% State Quota" }
+  ],
+  "timeline": [
+    { "event": "Official Information Bulletin & Notification", "date": "Jan – Feb 2027 (Expected)", "startDate": "2027-02-01", "status": "upcoming" },
+    { "event": "Online Application Registration", "date": "Feb – Mar 2027 (Expected)", "startDate": "2027-02-07", "status": "upcoming" },
+    { "event": "Application Correction Window", "date": "March 2027 (Expected)", "startDate": "2027-03-15", "status": "upcoming" },
+    { "event": "Admit Card Release", "date": "Late April 2027 (Expected)", "startDate": "2027-04-28", "status": "upcoming" },
+    { "event": "NEET UG 2027 Exam Date", "date": "May 2, 2027 (Tentative)", "startDate": "2027-05-02", "status": "upcoming" }
+  ],
+  "pattern": [
+    { "section": "Physics", "questions": "45 Questions", "marks": "180", "notes": "NCERT Class 11 & 12 Physics core units" },
+    { "section": "Chemistry", "questions": "45 Questions", "marks": "180", "notes": "Physical, Organic & Inorganic Chemistry" },
+    { "section": "Biology (Botany + Zoology)", "questions": "90 Questions", "marks": "360", "notes": "50% of total paper score — NCERT line-by-line focus" },
+    { "section": "Total", "questions": "180 Questions", "marks": "720", "notes": "+4 / -1 marking · confirm exact 2027 bulletin rules" }
+  ],
+  "syllabusOverview": [
+    { "subject": "Biology (Botany & Zoology)", "topics": "Diversity, Cell Structure, Human/Plant Physiology, Reproduction, Genetics, Biotechnology & Ecology", "weightage": "360 Marks (50%)" },
+    { "subject": "Physics", "topics": "Mechanics, Thermodynamics, Waves, Electrostatics, Current, Magnetism, Optics & Modern Physics", "weightage": "180 Marks (25%)" },
+    { "subject": "Chemistry", "topics": "Mole Concept, Thermodynamics, Equilibrium, Electrochemistry, Chemical Bonding, Coordination & Organic", "weightage": "180 Marks (25%)" }
+  ],
+  "cutoffNotes": [
+    { "category": "General / EWS (Qualifying Percentile)", "benchmark": "50th Percentile", "notes": "50% PCB aggregate in Class 12 required for MBBS admission" },
+    { "category": "OBC / SC / ST (Qualifying Percentile)", "benchmark": "40th Percentile", "notes": "40% PCB aggregate in Class 12 required" },
+    { "category": "Top Govt GMCs / AIIMS Reference", "benchmark": "645–685+ / 720 (Trend)", "notes": "Varies sharply by paper difficulty & state domicile quota" }
+  ],
+  "faqs": [
+    {
+      "question": "Has NTA officially released the NEET UG 2027 exam date?",
+      "answer": "As of December 16, 2026, NTA has not yet released the official NEET UG 2027 information bulletin. Based on annual trends, registration is expected in February 2027 and the exam tentatively on May 2, 2027."
+    },
+    {
+      "question": "What Class 12 PCB percentage is needed for NEET UG MBBS eligibility?",
+      "answer": "General/EWS candidates require 50% aggregate in Physics, Chemistry, and Biology (including practicals) plus English; SC/ST/OBC require 40% and PwD candidates require 45%."
+    },
+    {
+      "question": "How are MBBS seats divided between MCC and State counselling?",
+      "answer": "All-India institutions (like AIIMS) and 15% of state government medical seats are filled via MCC (mcc.nic.in), while 85% of state government medical seats run through state authorities (e.g., DMET/OJEE in Odisha)."
+    }
+  ],
+  "collegeFilterKey": "NEET",
+  "newsTags": ["NEET", "NEET-UG", "MBBS"],
+  "relatedDirectoryHref": "/medical-colleges-odisha/",
+  "relatedDirectoryLabel": "Explore Medical (MBBS) Colleges in Odisha",
+  "estimatorTab": "neet"
+}

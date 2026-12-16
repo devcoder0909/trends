@@ -146,6 +146,10 @@ export function buildArticleSchema(input: {
   headline: string;
   description: string;
   canonicalUrl: string;
+  imageUrl?: string;
+  imageWidth?: number;
+  imageHeight?: number;
+  imageCaption?: string;
   datePublished?: string;
   dateModified: string;
   publisherName: string;
@@ -159,6 +163,23 @@ export function buildArticleSchema(input: {
     headline: input.headline,
     description: input.description,
     url: input.canonicalUrl,
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': input.canonicalUrl,
+    },
+    ...(input.imageUrl
+      ? {
+          image: [
+            {
+              '@type': 'ImageObject',
+              url: input.imageUrl,
+              ...(input.imageWidth ? { width: input.imageWidth } : {}),
+              ...(input.imageHeight ? { height: input.imageHeight } : {}),
+              ...(input.imageCaption ? { caption: input.imageCaption } : {}),
+            },
+          ],
+        }
+      : {}),
     datePublished: input.datePublished ?? '2026-12-14',
     dateModified: input.dateModified,
     ...(input.keywords && input.keywords.length > 0 ? { keywords: input.keywords.join(', ') } : {}),
@@ -174,5 +195,97 @@ export function buildArticleSchema(input: {
       url: input.siteUrl,
     },
     inLanguage: 'en-IN',
+  };
+}
+
+export function buildNewsArticleSchema(input: {
+  headline: string;
+  description: string;
+  canonicalUrl: string;
+  imageUrl?: string;
+  imageWidth?: number;
+  imageHeight?: number;
+  imageCaption?: string;
+  datePublished: string;
+  dateModified: string;
+  articleSection: string;
+  publisherName: string;
+  siteUrl: string;
+  keywords?: string[];
+}): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'NewsArticle',
+    headline: input.headline,
+    description: input.description,
+    url: input.canonicalUrl,
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': input.canonicalUrl,
+    },
+    ...(input.imageUrl
+      ? {
+          image: [
+            {
+              '@type': 'ImageObject',
+              url: input.imageUrl,
+              ...(input.imageWidth ? { width: input.imageWidth } : {}),
+              ...(input.imageHeight ? { height: input.imageHeight } : {}),
+              ...(input.imageCaption ? { caption: input.imageCaption } : {}),
+            },
+          ],
+        }
+      : {}),
+    datePublished: input.datePublished,
+    dateModified: input.dateModified,
+    articleSection: input.articleSection,
+    ...(input.keywords && input.keywords.length > 0 ? { keywords: input.keywords.join(', ') } : {}),
+    author: {
+      '@type': 'Organization',
+      name: input.publisherName,
+      url: input.siteUrl,
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: input.publisherName,
+      url: input.siteUrl,
+    },
+    inLanguage: 'en-IN',
+  };
+}
+
+export function buildEventSchema(input: {
+  name: string;
+  description: string;
+  startDate: string;
+  endDate?: string;
+  url: string;
+  organizerName: string;
+  organizerUrl: string;
+  countryName?: string;
+}): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Event',
+    name: input.name,
+    description: input.description,
+    startDate: input.startDate,
+    ...(input.endDate ? { endDate: input.endDate } : {}),
+    eventStatus: 'https://schema.org/EventScheduled',
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    location: {
+      '@type': 'Place',
+      name: `${input.countryName ?? 'India'} Examination Centres`,
+      address: {
+        '@type': 'PostalAddress',
+        addressCountry: 'IN',
+      },
+    },
+    organizer: {
+      '@type': 'Organization',
+      name: input.organizerName,
+      url: input.organizerUrl,
+    },
+    url: input.url,
   };
 }

@@ -39,6 +39,8 @@
       ],
       "spokeLinks": [
         "/cbse-class-10-syllabus/",
+        "/cbse-class-10-two-phase-exam/",
+        "/cbse-practical-exam-admit-card/",
         "/cbse-sample-papers-class-10-12/",
         "/cbse-board-date-sheet-class-10-12/",
         "/courses-after-10th/"
@@ -73,6 +75,7 @@
       ],
       "spokeLinks": [
         "/cbse-class-12-syllabus/",
+        "/cbse-practical-exam-admit-card/",
         "/cbse-sample-papers-class-10-12/",
         "/cbse-board-date-sheet-class-10-12/",
         "/courses-after-12th-science/",
@@ -135,8 +138,8 @@
       "keySubjects": [],
       "keyStreams": [],
       "officialSources": [
-        "https://cbseacademic.nic.in/sqp_classx_2026-27.html",
-        "https://cbseacademic.nic.in/SQP_CLASSXii_2026-27.html"
+        "https://cbseacademic.nic.in/SQP_CLASSX_2026-27.html",
+        "https://cbseacademic.nic.in/SQP_CLASSXII_2026-27.html"
       ],
       "spokeLinks": []
     },
@@ -158,7 +161,62 @@
       "officialSources": [
         "https://www.cbse.gov.in"
       ],
-      "spokeLinks": []
+      "spokeLinks": [
+        "/cbse-class-10-two-phase-exam/",
+        "/cbse-practical-exam-admit-card/",
+        "/cbse-sample-papers-class-10-12/"
+      ]
+    },
+    {
+      "id": "cbse-pillar-two-phase",
+      "slug": "cbse-class-10-two-phase-exam",
+      "primaryKeyword": "cbse class 10 two phase exam",
+      "secondaryKeywords": [
+        "cbse two board exams class 10",
+        "cbse class 10 phase 1 vs phase 2",
+        "cbse class 10 improvement exam may"
+      ],
+      "searchIntent": "Informational / Policy Guide",
+      "titleTemplate": "CBSE Class 10 Two-Phase Exam {YEAR}: Phase 1 vs Phase 2",
+      "metaDescriptionTemplate": "Complete CBSE Class 10 two-phase board exam {YEAR} guide: compulsory Phase 1 vs optional May Phase 2 rules, Best-of-Two scoring & Essential Repeat trap.",
+      "h1Template": "CBSE Class 10 Two-Phase Exam {YEAR}: Phase 1 vs Phase 2 Rules Guide",
+      "keySubjects": [],
+      "keyStreams": [],
+      "officialSources": [
+        "https://www.cbse.gov.in",
+        "https://cbseacademic.nic.in"
+      ],
+      "spokeLinks": [
+        "/cbse-board-date-sheet-class-10-12/",
+        "/cbse-practical-exam-admit-card/",
+        "/cbse-class-10/",
+        "/cbse-10th-12th-percentage-calculator/"
+      ]
+    },
+    {
+      "id": "cbse-pillar-practical-admit",
+      "slug": "cbse-practical-exam-admit-card",
+      "primaryKeyword": "cbse practical exam and admit card",
+      "secondaryKeywords": [
+        "cbse practical exam dates",
+        "cbse admit card 75 percent attendance",
+        "cbse practical sop guidelines"
+      ],
+      "searchIntent": "Informational / Exam Readiness",
+      "titleTemplate": "CBSE Practical Exam & Admit Card {YEAR}: SOP & 75% Rule",
+      "metaDescriptionTemplate": "CBSE {YEAR} practical exam SOP & admit card guide: Jan 1 – Feb 13 dates, mandatory 75% attendance cutoff, condonation rules & exam-day checklist.",
+      "h1Template": "CBSE Practical Exam & Admit Card {YEAR}: SOP, Documents & 75% Attendance",
+      "keySubjects": [],
+      "keyStreams": [],
+      "officialSources": [
+        "https://www.cbse.gov.in",
+        "https://cbseacademic.nic.in"
+      ],
+      "spokeLinks": [
+        "/cbse-board-date-sheet-class-10-12/",
+        "/cbse-class-10-two-phase-exam/",
+        "/cbse-sample-papers-class-10-12/"
+      ]
     }
   ],
   "subjectCoursePages": [

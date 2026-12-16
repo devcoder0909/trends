@@ -1,0 +1,59 @@
+{
+  "slug": "cuet-ug-2027",
+  "name": "CUET UG 2027 (Common University Entrance Test)",
+  "shortName": "CUET UG 2027",
+  "category": "CUET & UG",
+  "conductingBody": "National Testing Agency (NTA)",
+  "officialUrl": "https://cuet.nta.nic.in",
+  "level": "National",
+  "status": "Upcoming",
+  "nextKeyDate": "Expected Reg: Jan–Mar 2027 · Exam: May–Jun 2027",
+  "lastUpdated": "2026-12-16",
+  "seoTitle": "CUET UG 2027: Expected Dates, Pattern & Syllabus",
+  "seoDescription": "CUET UG 2027 guide: expected Jan-Mar registration, May-June exam window, hybrid CBT/OMR pattern, domain subjects, syllabus & central university links.",
+  "quickAnswer": "CUET UG 2027 is the national common entrance exam conducted by NTA for undergraduate admissions across Central, State, Deemed, and participating Private universities. As of Dec 2026, official dates are awaited; registration is expected Jan–Mar 2027 and exams in May–June 2027 at cuet.nta.nic.in.",
+  "highlights": [
+    { "label": "Conducting Body", "value": "National Testing Agency (NTA)" },
+    { "label": "Official Portal", "value": "cuet.nta.nic.in / nta.ac.in" },
+    { "label": "Degree Programs", "value": "B.A., B.Sc., B.Com., BBA, BCA & Integrated UG" },
+    { "label": "Exam Mode", "value": "Hybrid Mode (CBT / OMR depending on subject)" },
+    { "label": "Expected Registration", "value": "January – March 2027 (Tentative)" },
+    { "label": "Expected Exam Window", "value": "May – June 2027 (Tentative)" },
+    { "label": "Marking Scheme", "value": "+5 Correct, -1 Incorrect (verify 2027 bulletin)" },
+    { "label": "University Scope", "value": "Central Universities (DU, BHU, JNU) + participating state/private" }
+  ],
+  "timeline": [
+    { "event": "CUET UG 2027 Information Bulletin", "date": "Jan – Feb 2027 (Expected)", "startDate": "2027-01-25", "status": "upcoming" },
+    { "event": "Online Application Window", "date": "Jan – Mar 2027 (Expected)", "startDate": "2027-02-01", "status": "upcoming" },
+    { "event": "Correction Window", "date": "March 2027 (Expected)", "startDate": "2027-03-20", "status": "upcoming" },
+    { "event": "CUET UG 2027 Testing Window", "date": "May – Jun 2027 (Tentative)", "startDate": "2027-05-15", "status": "upcoming" }
+  ],
+  "pattern": [
+    { "section": "Section I: Languages", "questions": "Check 2027 bulletin", "marks": "Subject-wise", "notes": "English, Hindi, Odia & regional/foreign languages" },
+    { "section": "Section II: Domain Subjects", "questions": "Check 2027 bulletin", "marks": "Subject-wise", "notes": "NCERT Class 12 aligned (Physics, Maths, Accountancy, History, etc.)" },
+    { "section": "Section III: General Aptitude Test", "questions": "Check 2027 bulletin", "marks": "Subject-wise", "notes": "GK, Current Affairs, Reasoning & Quantitative Aptitude" }
+  ],
+  "syllabusOverview": [
+    { "subject": "Languages", "topics": "Reading comprehension (factual, literary, narrative), vocabulary & verbal ability", "weightage": "Per chosen paper" },
+    { "subject": "Domain Subjects", "topics": "Strictly aligned to Class 12 NCERT curriculum for chosen honours degree", "weightage": "Per university rule" },
+    { "subject": "General Test", "topics": "General knowledge, logical & analytical reasoning, basic numerical ability", "weightage": "Required by select programs" }
+  ],
+  "cutoffNotes": [
+    { "category": "Top Central Universities (DU / BHU Honours)", "benchmark": "High NTA normalized percentile", "notes": "Each university sets program-specific subject combinations & merit lists" },
+    { "category": "State & Private Participating Campuses", "benchmark": "Program-dependent", "notes": "Verify university-specific admission portals after CUET scores release" }
+  ],
+  "faqs": [
+    {
+      "question": "Has NTA announced the official CUET UG 2027 dates?",
+      "answer": "Not yet as of December 16, 2026. Based on prior NTA cycles, registration is expected between January and March 2027 with the testing window in May–June 2027."
+    },
+    {
+      "question": "Does CUET UG 2027 follow the Class 12 NCERT syllabus?",
+      "answer": "Yes. Domain subjects in CUET UG are aligned directly to Class 12 NCERT textbooks, making simultaneous CBSE/CHSE board and CUET preparation practical."
+    }
+  ],
+  "collegeFilterKey": "CUET",
+  "newsTags": ["CUET", "CUET-UG"],
+  "relatedDirectoryHref": "/colleges-odisha/",
+  "relatedDirectoryLabel": "Explore UG Degree Colleges in Odisha"
+}

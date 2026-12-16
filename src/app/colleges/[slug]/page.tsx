@@ -14,6 +14,7 @@ import {
 import type { CollegeCourseOffering } from '@/lib/data/types';
 import { getComparisonPages } from '@/lib/seo/pillars';
 import { getCollegeMainMetadata } from '@/lib/seo/college-meta';
+import { resolveExamHref } from '@/lib/exam-links';
 import { compareLinksFor, relatedColleges, smartTitle } from '@/lib/seo/seo-core';
 import { buildCanonical, SITE_NAME } from '@/lib/seo/meta';
 import { getSeoYear } from '@/lib/seo/year';
@@ -480,7 +481,31 @@ export default async function CollegeProfilePage({
         )}
         <div className="card-editorial p-4 sm:p-5">
           <div className="text-[11px] font-semibold uppercase tracking-[0.3px] text-[#64748b]">Entrance Exams</div>
-          <div className="mt-1.5 text-sm font-semibold text-[#0f172a]">{exams}</div>
+          <div className="mt-1.5 flex flex-wrap gap-1.5">
+            {(college.admission.acceptedExams.value ?? []).length > 0 ? (
+              (college.admission.acceptedExams.value ?? []).map((examName) => {
+                const href = resolveExamHref(examName);
+                return href ? (
+                  <Link
+                    key={examName}
+                    href={href}
+                    className="rounded-md border border-[#ffcab8] bg-[#fff3ee] px-2 py-0.5 text-xs font-semibold text-[#c2410c] hover:bg-[#ffe4d6]"
+                  >
+                    {examName}
+                  </Link>
+                ) : (
+                  <span
+                    key={examName}
+                    className="rounded-md bg-[#f1f5f9] px-2 py-0.5 text-xs font-semibold text-[#0f172a]"
+                  >
+                    {examName}
+                  </span>
+                );
+              })
+            ) : (
+              <span className="text-sm font-semibold text-[#0f172a]">{exams}</span>
+            )}
+          </div>
         </div>
         {rankingAccreditationText && (
           <div className="card-editorial p-4 sm:p-5">

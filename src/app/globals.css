@@ -116,4 +116,34 @@
     font-family: inherit;
     font-variant-numeric: tabular-nums;
   }
+  .news-prose {
+    @apply space-y-4 text-sm leading-relaxed text-[#475569] sm:text-[15px];
+  }
+  .news-prose h2 {
+    @apply pt-3 text-xl font-semibold tracking-[-0.4px] text-[#0f172a];
+  }
+  .news-prose h3 {
+    @apply pt-2 text-base font-semibold tracking-[-0.2px] text-[#0f172a];
+  }
+  .news-prose strong {
+    @apply font-semibold text-[#0f172a];
+  }
+  .news-prose ul {
+    @apply list-disc space-y-1.5 pl-5;
+  }
+  .news-prose ol {
+    @apply list-decimal space-y-2 pl-5;
+  }
+  .news-prose li {
+    @apply leading-relaxed;
+  }
+  .news-prose blockquote {
+    @apply rounded-xl border-l-4 border-[#c2410c] bg-[#fff3ee]/70 px-4 py-3 text-sm text-[#0f172a];
+  }
+  .news-prose a {
+    @apply font-semibold text-[#c2410c] hover:underline;
+  }
+  .news-prose code {
+    @apply rounded bg-[#f1f5f9] px-1.5 py-0.5 font-mono text-[13px] text-[#0f172a];
+  }
 }

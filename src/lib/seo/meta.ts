@@ -55,10 +55,22 @@ export function buildNextMetadata(input: {
   pathname: string;
   noindex?: boolean;
   type?: 'website' | 'article';
+  image?: string;
+  imageWidth?: number;
+  imageHeight?: number;
+  imageAlt?: string;
 }): Metadata {
   const title = fitSeoTitle(input.titleCandidates);
   const description = fitSeoDescription(input.description, input.descriptionExtension);
   const canonical = buildCanonical(input.pathname);
+  const ogImageUrl = input.image
+    ? input.image.startsWith('http')
+      ? input.image
+      : `${SITE_URL}${input.image.startsWith('/') ? '' : '/'}${input.image}`
+    : DEFAULT_OG_IMAGE;
+  const ogImageWidth = input.image ? input.imageWidth ?? 1200 : 1200;
+  const ogImageHeight = input.image ? input.imageHeight ?? 630 : 630;
+  const ogImageAlt = input.imageAlt ?? `${SITE_NAME} - Verified Odisha Colleges`;
 
   return {
     title,
@@ -68,7 +80,17 @@ export function buildNextMetadata(input: {
     },
     robots: input.noindex
       ? { index: false, follow: true }
-      : { index: true, follow: true },
+      : {
+          index: true,
+          follow: true,
+          googleBot: {
+            index: true,
+            follow: true,
+            'max-image-preview': 'large',
+            'max-snippet': -1,
+            'max-video-preview': -1,
+          },
+        },
     openGraph: {
       title,
       description,
@@ -78,10 +100,10 @@ export function buildNextMetadata(input: {
       locale: 'en_IN',
       images: [
         {
-          url: DEFAULT_OG_IMAGE,
-          width: 1200,
-          height: 630,
-          alt: `${SITE_NAME} - Verified Odisha Colleges`,
+          url: ogImageUrl,
+          width: ogImageWidth,
+          height: ogImageHeight,
+          alt: ogImageAlt,
         },
       ],
     },
@@ -89,7 +111,12 @@ export function buildNextMetadata(input: {
       card: 'summary_large_image',
       title,
       description,
-      images: [DEFAULT_OG_IMAGE],
+      images: [
+        {
+          url: ogImageUrl,
+          alt: ogImageAlt,
+        },
+      ],
     },
   };
 }

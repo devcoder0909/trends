@@ -1,56 +1,20 @@
-import fs from 'node:fs/promises';
-import path from 'node:path';
+import {
+  collectUrlsFromLocalOut,
+  collectUrlsFromRemote,
+  loadManifestHashes,
+  loadState,
+  parseCliArgs,
+  saveState,
+  selectUrlsToSubmit,
+  SITE_HOST,
+  SITE_URL,
+  waitForUrlsLive,
+} from './indexing-utils.mjs';
 
-const SITE_HOST = 'trendingrightnow.online';
-const SITE_URL = `https://${SITE_HOST}`;
 const INDEXNOW_KEY = '8f3c9a4e1b7d42c6a90e5d2f18c4b7a3';
 const KEY_LOCATION = `${SITE_URL}/${INDEXNOW_KEY}.txt`;
 const INDEXNOW_ENDPOINT = 'https://api.indexnow.org/indexnow';
 const BATCH_SIZE = 10000;
-
-function extractLocs(xml) {
-  return Array.from(xml.matchAll(/<loc>([^<]+)<\/loc>/gi)).map((m) => m[1].trim());
-}
-
-async function collectUrlsFromRemote() {
-  const indexRes = await fetch(`${SITE_URL}/sitemap.xml`);
-  if (!indexRes.ok) {
-    throw new Error(`Failed to fetch ${SITE_URL}/sitemap.xml: HTTP ${indexRes.status}`);
-  }
-  const indexXml = await indexRes.text();
-  const childSitemaps = extractLocs(indexXml);
-  if (childSitemaps.length === 0) {
-    return extractLocs(indexXml);
-  }
-
-  const urls = new Set();
-  for (const smUrl of childSitemaps) {
-    const res = await fetch(smUrl);
-    if (!res.ok) {
-      throw new Error(`Failed to fetch section sitemap ${smUrl}: HTTP ${res.status}`);
-    }
-    const xml = await res.text();
-    for (const loc of extractLocs(xml)) {
-      urls.add(loc);
-    }
-  }
-  return Array.from(urls);
-}
-
-async function collectUrlsFromLocalOut() {
-  const outDir = path.resolve('out');
-  const indexXml = await fs.readFile(path.join(outDir, 'sitemap.xml'), 'utf8');
-  const childSitemaps = extractLocs(indexXml);
-  const urls = new Set();
-  for (const smUrl of childSitemaps) {
-    const filename = new URL(smUrl).pathname.replace(/^\//, '');
-    const xml = await fs.readFile(path.join(outDir, filename), 'utf8');
-    for (const loc of extractLocs(xml)) {
-      urls.add(loc);
-    }
-  }
-  return Array.from(urls);
-}
 
 async function submitBatch(urlList) {
   const res = await fetch(INDEXNOW_ENDPOINT, {
@@ -71,27 +35,63 @@ async function submitBatch(urlList) {
 }
 
 async function main() {
-  const args = new Set(process.argv.slice(2));
-  const isDryRun = args.has('--dry-run');
-  const useLocal = args.has('--local');
-
-  const urls = useLocal ? await collectUrlsFromLocalOut() : await collectUrlsFromRemote();
-  if (urls.length === 0) {
+  const opts = parseCliArgs(process.argv.slice(2));
+  const allUrls = opts.useLocal ? await collectUrlsFromLocalOut() : await collectUrlsFromRemote();
+  if (allUrls.length === 0 && opts.explicitUrls.length === 0) {
     throw new Error('No URLs found in sitemaps.');
   }
 
-  console.log(`Collected ${urls.length} indexable URLs (${useLocal ? 'local out/' : SITE_URL}).`);
+  const [state, manifestHashes] = await Promise.all([loadState(), loadManifestHashes()]);
+  const { selected, explicitCount, unsubmittedCount, changedCount } = selectUrlsToSubmit({
+    allUrls,
+    submittedAt: state.indexNowSubmittedAt,
+    submittedHashes: state.indexNowHashes,
+    manifestHashes,
+    explicitUrls: opts.explicitUrls,
+    changedOnly: opts.changedOnly,
+    limit: opts.limit ?? Infinity,
+  });
 
-  if (isDryRun) {
-    console.log('Dry run enabled. Sample URLs:', urls.slice(0, 5));
+  console.log(
+    `[IndexNow] Total: ${allUrls.length} | Explicit new: ${explicitCount} | Unsubmitted: ${unsubmittedCount} | Changed: ${changedCount} | Batch: ${selected.length} (${opts.useLocal ? 'local out/' : SITE_URL}${opts.changedOnly ? ', changed-only' : ''})`,
+  );
+
+  if (selected.length === 0) {
+    console.log('No new or updated URLs require IndexNow submission.');
     return;
   }
 
-  for (let i = 0; i < urls.length; i += BATCH_SIZE) {
-    const batch = urls.slice(i, i + BATCH_SIZE);
-    const { status } = await submitBatch(batch);
-    console.log(`Submitted batch ${Math.floor(i / BATCH_SIZE) + 1} (${batch.length} URLs) -> HTTP ${status}`);
+  if (opts.isDryRun) {
+    console.log('Dry run enabled. First 10 queued URLs:', selected.slice(0, 10));
+    return;
   }
+
+  let toSubmit = selected;
+  if (opts.waitLive) {
+    const waitTargets =
+      opts.explicitUrls.length > 0 && selected.length > 25 ? opts.explicitUrls : selected.slice(0, 25);
+    const liveTargets = new Set(await waitForUrlsLive(waitTargets, opts.waitSeconds));
+    toSubmit = selected.filter((u) => !waitTargets.includes(u) || liveTargets.has(u));
+    if (toSubmit.length === 0) {
+      console.log('No target URLs returned HTTP 200 within wait window; skipping IndexNow submission.');
+      return;
+    }
+  }
+
+  for (let i = 0; i < toSubmit.length; i += BATCH_SIZE) {
+    const batch = toSubmit.slice(i, i + BATCH_SIZE);
+    const { status } = await submitBatch(batch);
+    const nowIso = new Date().toISOString();
+    for (const url of batch) {
+      state.indexNowSubmittedAt[url] = nowIso;
+      if (manifestHashes[url]) {
+        state.indexNowHashes[url] = manifestHashes[url];
+      }
+    }
+    console.log(`Submitted IndexNow batch ${Math.floor(i / BATCH_SIZE) + 1} (${batch.length} URLs) -> HTTP ${status}`);
+  }
+
+  await saveState(state);
 }
 
 main().catch((err) => {

@@ -63,6 +63,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 <Link href="/contact/" className="hover:text-[#ff5522]">Contact</Link>
                 <Link href="/privacy-policy/" className="hover:text-[#ff5522]">Privacy</Link>
                 <Link href="/disclaimer/" className="hover:text-[#ff5522]">Disclaimer</Link>
+                <Link href="/news/" className="hover:text-[#ff5522]">News</Link>
+                <Link href="/rss.xml" className="hover:text-[#ff5522]">RSS Feed</Link>
                 <Link href="/sitemap.xml" className="hover:text-[#ff5522]">Sitemap</Link>
               </div>
             </div>

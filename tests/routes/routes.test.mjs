@@ -423,3 +423,193 @@ test('AEO/GEO Quick Facts tables, comparison verdict summaries, llms.txt, and AI
     assert.equal(toolHtml.includes('<h1'), true, `Missing H1 on ${toolRoute}`);
   }
 });
+
+test('CBSE Board Exams 2027 hub and child pages render SSR tables, micro-FAQs, funnel strip, and valid links', async () => {
+  const cbseHub = await fs.readFile(path.resolve('out/cbse-board/index.html'), 'utf8');
+  assert.equal(cbseHub.includes('CBSE Board Exams 2027: Date Sheet (Released)'), true);
+  assert.equal(cbseHub.includes('<time dateTime="') || cbseHub.includes('<time datetime="'), true, 'Missing <time> trust stamp');
+  assert.equal(cbseHub.includes('Editorial Desk'), true);
+  assert.equal(cbseHub.includes('aria-label="CBSE hub section jump navigation"'), true);
+  assert.equal(cbseHub.includes('16 Regional Offices across India (Bhubaneswar + 15 others)'), true);
+  assert.equal(cbseHub.includes('Nov 6, 2026'), true);
+  assert.equal(cbseHub.includes('Jan 1 – Feb 13, 2027'), true);
+  assert.equal(cbseHub.includes('Feb 16 – Mar 9, 2027'), true);
+  assert.equal(cbseHub.includes('Feb 16 – Apr 9, 2027'), true);
+  assert.equal(cbseHub.includes('50%'), true);
+  assert.equal(cbseHub.includes('SQP_CLASSX_2026-27.html'), true);
+  assert.equal(cbseHub.includes('SQP_CLASSXII_2026-27.html'), true);
+  assert.equal(cbseHub.includes('SQP_CLASSXii_2026-27.html'), false, 'Broken mixed-case SQP URL must be fixed');
+  assert.equal(cbseHub.includes('<details'), true, 'Expected native SSR <details> accordions and TOC');
+  assert.equal(cbseHub.includes('Upcoming Entrance Exams &amp; Top Colleges After 12th in Odisha'), true);
+  for (const href of [
+    '/cbse-board-date-sheet-class-10-12/',
+    '/cbse-class-10-two-phase-exam/',
+    '/cbse-practical-exam-admit-card/',
+    '/cbse-sample-papers-class-10-12/',
+    '/cbse-10th-12th-percentage-calculator/',
+    '/cbse-bhubaneswar-region-odisha/',
+    '/exams/jee-main-odisha/',
+    '/exams/neet-ug-odisha/',
+    '/exams/ojee/',
+    '/exams/kiitee/',
+    '/exams/clat-odisha/',
+    '/btech-colleges-odisha/',
+    '/medical-colleges-odisha/',
+    '/top-bba-colleges-in-odisha/',
+    '/bca-colleges-odisha/',
+  ]) {
+    assert.equal(cbseHub.includes(`href="${href}"`), true, `/cbse-board/ missing required link: ${href}`);
+  }
+
+  for (const broken of [
+    'href="/cbse-class-12-physics/"',
+    'href="/cbse-class-12-maths/"',
+    'href="/cbse-class-12-chemistry/"',
+  ]) {
+    assert.equal(cbseHub.includes(broken), false, `Found broken CBSE link ${broken}`);
+  }
+
+  const llms = await fs.readFile(path.resolve('out/llms.txt'), 'utf8');
+  assert.equal(llms.includes('/cbse-class-10-two-phase-exam/'), true);
+  assert.equal(llms.includes('/cbse-practical-exam-admit-card/'), true);
+  assert.equal(llms.includes('/cbse-bhubaneswar-region-odisha/'), true);
+
+  const boardsSitemap = await fs.readFile(path.resolve('out/sitemap-boards.xml'), 'utf8');
+  assert.equal(boardsSitemap.includes('/cbse-class-10-two-phase-exam/'), true);
+  assert.equal(boardsSitemap.includes('/cbse-practical-exam-admit-card/'), true);
+
+  const twoPhase = await fs.readFile(path.resolve('out/cbse-class-10-two-phase-exam/index.html'), 'utf8');
+  assert.equal(twoPhase.includes('Essential Repeat'), true);
+  assert.equal(twoPhase.includes('Best-of-Two'), true);
+
+  const practical = await fs.readFile(path.resolve('out/cbse-practical-exam-admit-card/index.html'), 'utf8');
+  assert.equal(practical.includes('75%'), true);
+  assert.equal(practical.includes('Jan 1 – Feb 13, 2027'), true);
+});
+
+test('Markdown /news engine builds index, articles, RSS feed, sitemap-news.xml, and hub strips', async () => {
+  const newsIndex = await fs.readFile(path.resolve('out/news/index.html'), 'utf8');
+  assert.equal(newsIndex.includes('Education News, Board Updates &amp; Exam Alerts'), true);
+  assert.equal(newsIndex.includes('CHSE Odisha Admit Card 2027 Released for Plus Two (+2) Exams; How to Download'), true);
+  assert.equal(newsIndex.includes('CBSE Board Exam 2027 Date Sheet, Syllabus, SQP &amp; Result Guide'), true);
+  assert.equal(newsIndex.includes('_template'), false, '_template.md must be ignored by getAllNews()');
+  assert.equal(newsIndex.includes('optional-custom-slug-defaults-to-filename'), false, '_template.md must not be rendered');
+
+  const chseArticle = await fs.readFile(
+    path.resolve('out/news/chse-odisha-admit-card-2027-released/index.html'),
+    'utf8',
+  );
+  assert.equal(chseArticle.includes('coechseodisha@gmail.com'), true);
+  assert.equal(chseArticle.includes('SAMS e-Space'), true);
+  assert.equal(chseArticle.includes('December 22, 2026 to January 3, 2027'), true);
+  assert.equal(chseArticle.includes('February 16 to March 31, 2027'), true);
+  assert.equal(chseArticle.includes('href="/chse-board/"'), true);
+  assert.equal(chseArticle.includes('href="/sams-odisha-plus-3-admission/"'), true);
+  assert.equal(chseArticle.includes('data-table'), true, 'Markdown table must be wrapped in .data-table');
+  const chseLdTypes = Array.from(
+    chseArticle.matchAll(/<script\s+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi),
+  ).map((m) => JSON.parse(m[1])['@type']);
+  assert.equal(chseLdTypes.includes('NewsArticle'), true);
+  assert.equal(chseLdTypes.includes('BreadcrumbList'), true);
+  assert.equal(chseLdTypes.includes('FAQPage'), true);
+
+  const cbseArticle = await fs.readFile(
+    path.resolve('out/news/cbse-board-exam-2027-date-sheet-practicals/index.html'),
+    'utf8',
+  );
+  assert.equal(cbseArticle.includes('Jan 1 – Feb 13, 2027'), true);
+  assert.equal(cbseArticle.includes('Feb 16 – Mar 9, 2027'), true);
+
+  const rssXml = await fs.readFile(path.resolve('out/rss.xml'), 'utf8');
+  assert.equal(rssXml.includes('<rss version="2.0"'), true);
+  assert.equal(rssXml.includes('/news/chse-odisha-admit-card-2027-released/'), true);
+  assert.equal(rssXml.includes('/news/cbse-board-exam-2027-date-sheet-practicals/'), true);
+
+  const sitemapNews = await fs.readFile(path.resolve('out/sitemap-news.xml'), 'utf8');
+  assert.equal(sitemapNews.includes('https://trendingrightnow.online/news/'), true);
+  assert.equal(sitemapNews.includes('/news/chse-odisha-admit-card-2027-released/'), true);
+  assert.equal(sitemapNews.includes('/news/cbse-board-exam-2027-date-sheet-practicals/'), true);
+
+  const homeHtml = await fs.readFile(path.resolve('out/index.html'), 'utf8');
+  assert.equal(homeHtml.includes('Latest News &amp; Exam Alerts'), true);
+  assert.equal(homeHtml.includes('/news/chse-odisha-admit-card-2027-released/'), true);
+  assert.equal(homeHtml.includes('href="/news/"'), true);
+
+  const chseHub = await fs.readFile(path.resolve('out/chse-board/index.html'), 'utf8');
+  assert.equal(chseHub.includes('Latest CHSE &amp; Odisha Board News'), true);
+  assert.equal(chseHub.includes('/news/chse-odisha-admit-card-2027-released/'), true);
+
+  const cbseHub = await fs.readFile(path.resolve('out/cbse-board/index.html'), 'utf8');
+  assert.equal(cbseHub.includes('Latest CBSE Board News &amp; Circulars'), true);
+  assert.equal(cbseHub.includes('/news/cbse-board-exam-2027-date-sheet-practicals/'), true);
+  assert.equal(cbseHub.includes('/images/news/cbse-board-exam-2027.jpg'), true);
+
+  // Featured images, ImageObject JSON-LD, Google Discover max-image-preview, Image Sitemap & RSS media
+  assert.equal((await fs.stat(path.resolve('out/images/news/chse-odisha-admit-card-2027.jpg'))).isFile(), true);
+  assert.equal((await fs.stat(path.resolve('out/images/news/cbse-board-exam-2027.jpg'))).isFile(), true);
+  assert.equal(chseArticle.includes('/images/news/chse-odisha-admit-card-2027.jpg'), true);
+  assert.equal(chseArticle.includes('max-image-preview:large'), true);
+  assert.equal(chseArticle.includes('"@type":"ImageObject"'), true);
+  assert.equal(cbseArticle.includes('/images/news/cbse-board-exam-2027.jpg'), true);
+  assert.equal(cbseArticle.includes('max-image-preview:large'), true);
+  assert.equal(sitemapNews.includes('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"'), true);
+  assert.equal(sitemapNews.includes('<image:loc>https://trendingrightnow.online/images/news/chse-odisha-admit-card-2027.jpg</image:loc>'), true);
+  assert.equal(sitemapNews.includes('<image:loc>https://trendingrightnow.online/images/news/cbse-board-exam-2027.jpg</image:loc>'), true);
+  assert.equal(rssXml.includes('<enclosure url="https://trendingrightnow.online/images/news/chse-odisha-admit-card-2027.jpg"'), true);
+  assert.equal(rssXml.includes('<media:content url="https://trendingrightnow.online/images/news/cbse-board-exam-2027.jpg"'), true);
+});
+
+test('All-India /exams directory, 6 exam hubs, 24 spokes, estimator tool, and exam links build cleanly', async () => {
+  const examsIndex = await fs.readFile(path.resolve('out/exams/index.html'), 'utf8');
+  assert.equal(examsIndex.includes('All-India Entrance Exams'), true);
+  assert.equal(examsIndex.includes('JEE Main 2027'), true);
+  assert.equal(examsIndex.includes('NEET UG 2027'), true);
+  assert.equal(examsIndex.includes('CUET UG 2027'), true);
+  assert.equal(examsIndex.includes('GATE 2027'), true);
+  assert.equal(examsIndex.includes('CLAT 2027'), true);
+  assert.equal(examsIndex.includes('CBSE Board 2027'), true);
+
+  const slugs = [
+    'jee-main-2027',
+    'neet-ug-2027',
+    'cuet-ug-2027',
+    'gate-2027',
+    'clat-2027',
+    'cbse-board-2027',
+  ];
+  const spokes = ['dates', 'syllabus', 'cutoff', 'accepting-colleges'];
+  const sitemapExams = await fs.readFile(path.resolve('out/sitemap-exams-tools.xml'), 'utf8');
+  assert.equal(sitemapExams.includes('https://trendingrightnow.online/exams/'), true);
+  assert.equal(sitemapExams.includes('https://trendingrightnow.online/tools/marks-percentile-estimator/'), true);
+
+  for (const slug of slugs) {
+    const hubHtml = await fs.readFile(path.resolve('out/exams', slug, 'index.html'), 'utf8');
+    assert.equal(hubHtml.includes('Quick Answer'), true, `${slug}: missing Quick Answer callout`);
+    assert.equal(hubHtml.includes('max-image-preview:large'), true, `${slug}: missing max-image-preview:large`);
+    const ldTypes = Array.from(
+      hubHtml.matchAll(/<script\s+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi),
+    ).map((m) => JSON.parse(m[1])['@type']);
+    assert.equal(ldTypes.includes('BreadcrumbList'), true, `${slug}: missing BreadcrumbList`);
+    assert.equal(ldTypes.includes('FAQPage'), true, `${slug}: missing FAQPage`);
+    if (slug !== 'clat-2027') {
+      assert.equal(ldTypes.includes('Event'), true, `${slug}: missing Event JSON-LD`);
+    }
+    assert.equal(sitemapExams.includes(`/exams/${slug}/`), true, `${slug}: missing from sitemap`);
+
+    for (const sp of spokes) {
+      const spokePath = path.resolve('out/exams', slug, sp, 'index.html');
+      assert.equal((await fs.stat(spokePath)).isFile(), true, `Missing spoke /exams/${slug}/${sp}/`);
+      assert.equal(sitemapExams.includes(`/exams/${slug}/${sp}/`), true, `Spoke missing from sitemap: ${slug}/${sp}`);
+    }
+  }
+
+  const cbseExamHub = await fs.readFile(path.resolve('out/exams/cbse-board-2027/index.html'), 'utf8');
+  assert.equal(cbseExamHub.includes('/news/cbse-board-exam-2027-date-sheet-practicals/'), true, 'CBSE exam hub must pull matching examSlug news');
+
+  const estimator = await fs.readFile(path.resolve('out/tools/marks-percentile-estimator/index.html'), 'utf8');
+  assert.equal(estimator.includes('type="range"'), true, 'Estimator must render interactive range slider');
+  assert.equal(estimator.includes('/exams/jee-main-2027/accepting-colleges/'), true);
+
+  const nitHtml = await fs.readFile(path.resolve('out/colleges/nit-rourkela/index.html'), 'utf8');
+  assert.equal(nitHtml.includes('href="/exams/jee-main-2027/"'), true, 'NIT Rourkela exam badge must link to /exams/jee-main-2027/');
+});

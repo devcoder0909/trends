@@ -10,6 +10,7 @@ function escXml(str) {
 }
 
 export function sectionOfRoute(routePath) {
+  if (routePath.startsWith('/news/')) return 'news';
   if (routePath.startsWith('/colleges/')) return 'colleges';
   if (routePath.startsWith('/compare/')) return 'compare';
   if (routePath.startsWith('/exams/') || routePath.startsWith('/tools/')) return 'exams-tools';
@@ -36,6 +37,7 @@ export async function generateSectionSitemaps(outDir, htmlFiles, today = new Dat
   const nextManifest = {};
   const sections = {
     lists: [],
+    news: [],
     colleges: [],
     compare: [],
     'exams-tools': [],
@@ -59,7 +61,14 @@ export async function generateSectionSitemaps(outDir, htmlFiles, today = new Dat
     nextManifest[rel] = { hash, lastmod };
 
     const sec = sectionOfRoute(rel);
-    (sections[sec] ||= []).push({ loc: `${SITE}${rel}`, lastmod });
+    let imageMeta = null;
+    if (sec === 'news') {
+      const figImg = html.match(/<figure[^>]*>[\s\S]*?<img[^>]*src="(\/images\/news\/[^"]+)"[^>]*alt="([^"]*)"/i);
+      if (figImg) {
+        imageMeta = { loc: `${SITE}${figImg[1]}`, title: figImg[2].replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'") };
+      }
+    }
+    (sections[sec] ||= []).push({ loc: `${SITE}${rel}`, lastmod, imageMeta });
   }
 
   const indexRows = [];
@@ -69,10 +78,18 @@ export async function generateSectionSitemaps(outDir, htmlFiles, today = new Dat
     urls.sort((a, b) => a.loc.localeCompare(b.loc));
     totalUrls += urls.length;
     const filename = `sitemap-${sec}.xml`;
+    const hasImages = urls.some((u) => u.imageMeta);
     const body =
       '<?xml version="1.0" encoding="UTF-8"?>\n' +
-      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-      urls.map((u) => `  <url><loc>${escXml(u.loc)}</loc><lastmod>${u.lastmod}</lastmod></url>`).join('\n') +
+      `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"${hasImages ? ' xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"' : ''}>\n` +
+      urls
+        .map((u) => {
+          const imgTag = u.imageMeta
+            ? `<image:image><image:loc>${escXml(u.imageMeta.loc)}</image:loc><image:title>${escXml(u.imageMeta.title)}</image:title></image:image>`
+            : '';
+          return `  <url><loc>${escXml(u.loc)}</loc><lastmod>${u.lastmod}</lastmod>${imgTag}</url>`;
+        })
+        .join('\n') +
       '\n</urlset>\n';
 
     await fs.writeFile(path.join(outDir, filename), body, 'utf8');

@@ -1,0 +1,61 @@
+{
+  "slug": "clat-2027",
+  "name": "CLAT 2027 (Common Law Admission Test)",
+  "shortName": "CLAT 2027",
+  "category": "Law",
+  "conductingBody": "Consortium of National Law Universities (CNLU)",
+  "officialUrl": "https://consortiumofnlus.ac.in",
+  "level": "National",
+  "status": "Result Awaited",
+  "nextKeyDate": "Exam Held: Dec 6, 2026 · Result Awaited",
+  "lastUpdated": "2026-12-16",
+  "seoTitle": "CLAT 2027: Answer Key, Result Status & NLUs",
+  "seoDescription": "CLAT 2027 updates: offline exam held Dec 6, 2026, provisional answer key Dec 9, objections closed Dec 11, results awaited & NLU counselling guide.",
+  "quickAnswer": "CLAT 2027 was conducted offline by the Consortium of NLUs on Sunday, December 6, 2026 (2:00 PM – 4:00 PM). The provisional answer key released December 9, 2026 with objections closing December 11. Final results and rank lists are awaited at consortiumofnlus.ac.in.",
+  "highlights": [
+    { "label": "Conducting Body", "value": "Consortium of National Law Universities (CNLU)" },
+    { "label": "Official Portal", "value": "consortiumofnlus.ac.in" },
+    { "label": "Exam Date (Completed)", "value": "December 6, 2026 (2:00 PM – 4:00 PM)" },
+    { "label": "Provisional Answer Key", "value": "Released December 9, 2026" },
+    { "label": "Objection Window", "value": "Closed December 11, 2026" },
+    { "label": "Current Status", "value": "Final Result & Counselling Awaited" },
+    { "label": "UG Paper Format", "value": "120 Passage-Based MCQs · 2 Hours · +1 / -0.25" },
+    { "label": "Participating Law Univ.", "value": "24 NLUs (incl. NLUO Cuttack) + private law schools" }
+  ],
+  "timeline": [
+    { "event": "CLAT 2027 Offline Exam Conducted", "date": "Dec 6, 2026", "startDate": "2026-12-06", "status": "completed" },
+    { "event": "Provisional Answer Key Released", "date": "Dec 9, 2026", "startDate": "2026-12-09", "status": "completed" },
+    { "event": "Answer Key Objection Window Closed", "date": "Dec 11, 2026", "startDate": "2026-12-11", "status": "completed" },
+    { "event": "Final Result & Scorecard Release", "date": "Awaited (Dec 2026)", "status": "active" },
+    { "event": "Centralized NLU Counselling Rounds", "date": "Following Result Declaration", "status": "upcoming" }
+  ],
+  "pattern": [
+    { "section": "English Language", "questions": "22–26 Qs (~20%)", "marks": "22–26", "notes": "Comprehension passages & inference questions" },
+    { "section": "Current Affairs & GK", "questions": "28–32 Qs (~25%)", "marks": "28–32", "notes": "News passages & contemporary legal/national events" },
+    { "section": "Legal Reasoning", "questions": "28–32 Qs (~25%)", "marks": "28–32", "notes": "Applying legal principles from given passages" },
+    { "section": "Logical Reasoning", "questions": "22–26 Qs (~20%)", "marks": "22–26", "notes": "Argument analysis & critical reasoning" },
+    { "section": "Quantitative Techniques", "questions": "10–14 Qs (~10%)", "marks": "10–14", "notes": "Data interpretation, ratios & Class 10 maths" }
+  ],
+  "syllabusOverview": [
+    { "subject": "Reading & Comprehension Core", "topics": "All 5 UG sections rely on ~450-word passages testing analytical & legal comprehension", "weightage": "120 Marks Total" },
+    { "subject": "Legal & Current Affairs", "topics": "Constitutional principles, contracts, torts, national & global events from the past year", "weightage": "~50% Combined" }
+  ],
+  "cutoffNotes": [
+    { "category": "Tier-1 NLUs (NLSIU, NALSAR, WBNUJS, NLUJ)", "benchmark": "Top ~500 AIR (Gen Ref.)", "notes": "Confirm exact round-wise ranks upon CLAT 2027 counselling" },
+    { "category": "NLUO Cuttack (Odisha)", "benchmark": "State Domicile + AIQ Categories", "notes": "Check official NLUO & Consortium seat matrix after results" }
+  ],
+  "faqs": [
+    {
+      "question": "What is the latest status of CLAT 2027 results?",
+      "answer": "CLAT 2027 was conducted on December 6, 2026 and the provisional answer key objection window closed on December 11, 2026. Final scorecards and counselling schedules are awaited on consortiumofnlus.ac.in."
+    },
+    {
+      "question": "Which top law universities in Odisha accept CLAT 2027?",
+      "answer": "National Law University Odisha (NLUO) Cuttack admits via Consortium CLAT counselling, alongside private universities such as KIIT School of Law and SOA National Institute of Law."
+    }
+  ],
+  "collegeFilterKey": "CLAT",
+  "newsTags": ["CLAT", "Law", "NLU"],
+  "relatedDirectoryHref": "/law-colleges-in-odisha/",
+  "relatedDirectoryLabel": "Explore Law Colleges in Odisha"
+}

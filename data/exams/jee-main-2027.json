@@ -1,0 +1,68 @@
+{
+  "slug": "jee-main-2027",
+  "name": "JEE Main 2027 (Joint Entrance Examination Main)",
+  "shortName": "JEE Main 2027",
+  "category": "Engineering",
+  "conductingBody": "National Testing Agency (NTA)",
+  "officialUrl": "https://jeemain.nta.nic.in",
+  "level": "National",
+  "status": "Upcoming",
+  "nextKeyDate": "City Slip: Dec 30, 2026 · Exam: Jan 20–28, 2027",
+  "lastUpdated": "2026-12-16",
+  "seoTitle": "JEE Main 2027: Dates, Pattern, Cutoff & Colleges",
+  "seoDescription": "JEE Main 2027 hub: Session 1 exam dates (Jan 20-28, 2027), city slip (Dec 30), admit card (Jan 13), 300-mark pattern, cutoffs & accepting colleges.",
+  "quickAnswer": "JEE Main 2027 Session 1 is conducted by NTA on January 20, 21, 22, 23, 24, and 28, 2027 for B.E./B.Tech, B.Arch, and B.Planning admissions across NITs, IIITs, GFTIs, and state engineering colleges. City slips release Dec 30, 2026 and admit cards Jan 13, 2027 at jeemain.nta.nic.in.",
+  "highlights": [
+    { "label": "Conducting Body", "value": "National Testing Agency (NTA)" },
+    { "label": "Exam Level", "value": "National (Undergraduate Engineering & Architecture)" },
+    { "label": "Mode of Exam", "value": "Computer-Based Test (CBT) — Paper 1 (B.E./B.Tech)" },
+    { "label": "Session 1 Exam Dates", "value": "Jan 20, 21, 22, 23, 24 & 28, 2027" },
+    { "label": "City Intimation / Admit Card", "value": "Dec 30, 2026 / Jan 13, 2027" },
+    { "label": "Duration & Total Marks", "value": "3 Hours · 300 Marks (75 Questions)" },
+    { "label": "Marking Scheme", "value": "+4 Correct, -1 Incorrect (MCQs & Numerical)" },
+    { "label": "Counselling Channels", "value": "JoSAA, CSAB & State Quotas (incl. OJEE)" }
+  ],
+  "timeline": [
+    { "event": "Session 1 Online Registration", "date": "Oct 24 – Nov 22, 2026", "startDate": "2026-10-24", "status": "completed" },
+    { "event": "Extended Registration (Late Fee ₹500)", "date": "Nov 23 – Nov 26, 2026", "startDate": "2026-11-23", "status": "completed" },
+    { "event": "Application Correction Window", "date": "Nov 27 – Nov 29, 2026", "startDate": "2026-11-27", "status": "completed" },
+    { "event": "Exam City Intimation Slip Release", "date": "Dec 30, 2026", "startDate": "2026-12-30", "status": "active" },
+    { "event": "Session 1 Admit Card Download", "date": "Jan 13, 2027", "startDate": "2027-01-13", "status": "upcoming" },
+    { "event": "JEE Main 2027 Session 1 Exam", "date": "Jan 20 – Jan 28, 2027", "startDate": "2027-01-20", "status": "upcoming" }
+  ],
+  "pattern": [
+    { "section": "Physics", "questions": "25 (20 MCQ + 5 Numerical)", "marks": "100", "notes": "Class 11 & 12 NCERT core, Mechanics, Electromagnetism, Optics" },
+    { "section": "Chemistry", "questions": "25 (20 MCQ + 5 Numerical)", "marks": "100", "notes": "Physical, Organic & Inorganic Chemistry" },
+    { "section": "Mathematics", "questions": "25 (20 MCQ + 5 Numerical)", "marks": "100", "notes": "Calculus, Algebra, Coordinate Geometry, Vectors & 3D" },
+    { "section": "Total (Paper 1 B.E./B.Tech)", "questions": "75 Questions", "marks": "300", "notes": "3 Hours CBT · +4 / -1 marking" }
+  ],
+  "syllabusOverview": [
+    { "subject": "Physics", "topics": "Kinematics, Laws of Motion, Electrostatics, Current Electricity, Magnetism, Optics, Modern Physics, Semiconductors", "weightage": "100 Marks (33.3%)" },
+    { "subject": "Chemistry", "topics": "Atomic Structure, Thermodynamics, Equilibrium, Electrochemistry, Kinetics, d/f-Block, Coordination, Organic Reactions", "weightage": "100 Marks (33.3%)" },
+    { "subject": "Mathematics", "topics": "Sets/Functions, Matrices, Complex Numbers, P&C, Binomial, Calculus, Straight Lines/Conics, Vectors, 3D & Probability", "weightage": "100 Marks (33.3%)" }
+  ],
+  "cutoffNotes": [
+    { "category": "General (UR) — JEE Advanced Qualifying (Ref.)", "benchmark": "~93+ Percentile", "notes": "Check official NTA percentile cutoff upon Session 2 result" },
+    { "category": "EWS / OBC-NCL — Qualifying (Ref.)", "benchmark": "~80+ Percentile", "notes": "Subject to official category reservation rules" },
+    { "category": "SC / ST — Qualifying (Ref.)", "benchmark": "~50–62+ Percentile", "notes": "JoSAA also requires 75% (65% SC/ST) or Top 20%ile in Class 12" }
+  ],
+  "faqs": [
+    {
+      "question": "When are JEE Main 2027 Session 1 exam dates?",
+      "answer": "NTA has scheduled JEE Main 2027 Session 1 on January 20, 21, 22, 23, 24, and 28, 2027. Check your exact shift on the admit card releasing January 13, 2027 at jeemain.nta.nic.in."
+    },
+    {
+      "question": "When will the JEE Main 2027 Exam City Slip release?",
+      "answer": "The Session 1 exam city intimation slip is scheduled for December 30, 2026 on jeemain.nta.nic.in."
+    },
+    {
+      "question": "What is the Class 12 board eligibility criteria for NITs and IIITs via JoSAA?",
+      "answer": "JoSAA mandates 75% aggregate (65% for SC/ST) across Physics, Chemistry, Mathematics, one Language, and one 5th subject, or being in the top 20 percentile of the respective board."
+    }
+  ],
+  "collegeFilterKey": "JEE",
+  "newsTags": ["JEE", "JEE Main", "Engineering"],
+  "relatedDirectoryHref": "/btech-colleges-odisha/",
+  "relatedDirectoryLabel": "Explore B.Tech Colleges in Odisha",
+  "estimatorTab": "jee"
+}

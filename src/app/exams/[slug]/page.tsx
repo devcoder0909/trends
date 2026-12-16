@@ -27,6 +27,10 @@ import {
 import { JsonLd } from '@/components/JsonLd';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { DirectoryClient } from '@/components/DirectoryClient';
+import { LatestNewsStrip } from '@/components/LatestNewsStrip';
+import { NationalExamHubView } from '@/components/NationalExamViews';
+import { getCollegesForExam, getAllExams, getExamBySlug } from '@/lib/exams';
+import { getNewsByExamSlug, getNewsMatchingTags } from '@/lib/news';
 
 export const dynamicParams = false;
 
@@ -100,8 +104,18 @@ function orderToolsForExam(examSlug: string, tools: InteractiveToolEntry[]): Int
 }
 
 export async function generateStaticParams() {
-  const hubs = await getEntranceExamHubs();
-  return hubs.map((exam) => ({ slug: exam.slug }));
+  const [odishaHubs, nationalExams] = await Promise.all([
+    getEntranceExamHubs(),
+    getAllExams(),
+  ]);
+  const seen = new Set<string>();
+  return [...nationalExams.map((e) => e.slug), ...odishaHubs.map((exam) => exam.slug)]
+    .filter((slug) => {
+      if (seen.has(slug)) return false;
+      seen.add(slug);
+      return true;
+    })
+    .map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({
@@ -110,6 +124,20 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
+  const nationalExam = await getExamBySlug(slug);
+  if (nationalExam) {
+    return buildNextMetadata({
+      titleCandidates: [
+        nationalExam.seoTitle || '',
+        `${nationalExam.shortName}: Dates, Pattern & Colleges`,
+        `${nationalExam.shortName} Dates, Syllabus & Cutoffs`,
+      ].filter(Boolean),
+      description: nationalExam.seoDescription || nationalExam.quickAnswer,
+      pathname: `/exams/${nationalExam.slug}/`,
+      type: 'article',
+    });
+  }
+
   const exam = await getEntranceExamBySlug(slug);
   if (!exam) return {};
 
@@ -127,6 +155,21 @@ export default async function EntranceExamHubPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+  const nationalExam = await getExamBySlug(slug);
+  if (nationalExam) {
+    const [latestNews, matchingColleges] = await Promise.all([
+      getNewsByExamSlug(nationalExam.slug, nationalExam.newsTags ?? [nationalExam.shortName], 3),
+      getCollegesForExam(nationalExam),
+    ]);
+    return (
+      <NationalExamHubView
+        exam={nationalExam}
+        latestNews={latestNews}
+        collegeCount={matchingColleges.length}
+      />
+    );
+  }
+
   const [allRecords, allCompact, allExams, allTools] = await Promise.all([
     getPublishedColleges(),
     getCompactColleges(),
@@ -208,6 +251,17 @@ export default async function EntranceExamHubPage({
 
   const orderedTools = orderToolsForExam(exam.slug, allTools);
   const otherExams = allExams.filter((item) => item.slug !== exam.slug);
+  const examTagMap: Record<string, string[]> = {
+    ojee: ['OJEE'],
+    kiitee: ['KIITEE'],
+    saat: ['SAAT'],
+    'jee-main-odisha': ['JEE', 'JEE Main'],
+    'neet-ug-odisha': ['NEET', 'NEET-UG'],
+    'xgmt-cat-xat-odisha': ['CAT', 'XAT', 'XGMT'],
+    'clat-odisha': ['CLAT'],
+    'ouat-entrance': ['OUAT'],
+  };
+  const examNews = await getNewsMatchingTags(examTagMap[exam.slug] ?? [examLabel], 3);
 
   return (
     <div className="space-y-7">
@@ -381,6 +435,12 @@ export default async function EntranceExamHubPage({
           </div>
         </section>
       )}
+
+      <LatestNewsStrip
+        posts={examNews}
+        heading={`Latest ${examLabel} News & Alerts`}
+        compact
+      />
 
       <section aria-label="Frequently Asked Questions" className="space-y-3">
         <h2 className="text-xl font-semibold tracking-[-0.4px] text-[#0f172a]">Frequently Asked Questions (<span className="num-mono">{currentYear}</span>)</h2>
