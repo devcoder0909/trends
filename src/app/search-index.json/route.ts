@@ -1,5 +1,7 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { NextResponse } from 'next/server';
-import { getCompactColleges } from '@/lib/data/colleges';
+import { getCompactColleges, isFlagshipCollege } from '@/lib/data/colleges';
 import { getAllNews } from '@/lib/news';
 import { EXAM_SPOKE_SECTIONS, getAllExams } from '@/lib/exams';
 import { getUnifiedCbsePages } from '@/lib/seo/cbse';
@@ -10,27 +12,15 @@ import {
 } from '@/lib/seo/expansion';
 import { applySeoTokens, getComparisonPages, getUnifiedFlatPages } from '@/lib/seo/pillars';
 import { getAllProgrammaticCoursePages } from '@/lib/seo/programmatic-taxonomy';
+import { ALL_INDIA_BOARDS, DEDICATED_BOARD_PROFILES } from '@/lib/seo/india-boards';
+import {
+  COLLEGE_ALIASES_BY_SLUG,
+  ROUTE_ALIASES_BY_URL,
+  type SearchIndexItem,
+  type SearchItemType,
+} from '@/lib/search/smart-search';
 
 export const dynamic = 'force-static';
-
-export type SearchItemType =
-  | 'college'
-  | 'exam'
-  | 'course'
-  | 'board'
-  | 'news'
-  | 'scholarship'
-  | 'tool'
-  | 'compare'
-  | 'guide';
-
-export interface SearchIndexItem {
-  t: string; // display title
-  u: string; // pathname
-  k: SearchItemType; // category
-  s?: string; // concise subtitle
-  q?: string; // extra lowercase search keywords
-}
 
 const SPOKE_LABELS: Record<string, string> = {
   dates: 'Important Dates & Schedule',
@@ -39,11 +29,53 @@ const SPOKE_LABELS: Record<string, string> = {
   'accepting-colleges': 'Accepting Colleges',
 };
 
-function cleanSub(text?: string | null, max = 96): string | undefined {
+const COLLEGE_EXAM_PARENT: Record<string, string> = {
+  '/exams/kiitee/': 'kiit-bhubaneswar',
+  '/exams/saat/': 'soa-university-bhubaneswar',
+};
+
+function cleanSub(text?: string | null, max = 80): string | undefined {
   if (!text) return undefined;
   const cleaned = text.replace(/\s+/g, ' ').trim();
   if (!cleaned) return undefined;
   return cleaned.length > max ? `${cleaned.slice(0, max - 1).trim()}…` : cleaned;
+}
+
+function resolveOptimizedLogo(logoUrl: string | null | undefined): string | undefined {
+  if (!logoUrl) return undefined;
+  const webpCandidate = logoUrl.replace(/\.(png|jpe?g)$/i, '.webp');
+  if (webpCandidate !== logoUrl) {
+    const absWebp = path.resolve(process.cwd(), 'public', webpCandidate.replace(/^\/+/, ''));
+    if (fs.existsSync(absWebp)) return webpCandidate;
+  }
+  const absOrig = path.resolve(process.cwd(), 'public', logoUrl.replace(/^\/+/, ''));
+  return fs.existsSync(absOrig) ? logoUrl : undefined;
+}
+
+function formatCollegeDisplayTitle(name: string, shortName: string, aliases: string[]): string {
+  // Keep crisp acronyms upfront for iconic brands like "KIIT – Kalinga Institute of Industrial Technology"
+  const shortPrefix = shortName.split(/\s+/)[0]?.trim() || '';
+  if (
+    shortPrefix.length >= 2 &&
+    shortPrefix.length <= 6 &&
+    shortPrefix === shortPrefix.toUpperCase() &&
+    !name.toUpperCase().startsWith(shortPrefix)
+  ) {
+    return `${shortPrefix} – ${name}`;
+  }
+  const firstAlias = aliases[0]?.toUpperCase();
+  if (firstAlias && firstAlias.length >= 2 && firstAlias.length <= 6 && !name.toUpperCase().startsWith(firstAlias)) {
+    return `${firstAlias} – ${name}`;
+  }
+  return name;
+}
+
+function formatCollegeTypeLabel(institutionType: string, ownership: string): string {
+  if (/autonomous/i.test(institutionType)) return 'Autonomous';
+  if (/university/i.test(institutionType)) return 'University';
+  if (/central institute|ini/i.test(institutionType)) return 'Government';
+  if (/government/i.test(ownership)) return 'Government';
+  return ownership || 'College';
 }
 
 export async function GET() {
@@ -75,121 +107,182 @@ export async function GET() {
   const seen = new Set<string>();
 
   const push = (item: SearchIndexItem) => {
-    const key = item.u.endsWith('/') ? item.u : `${item.u}/`;
+    const key = item.u.includes('#') || item.u.endsWith('/') ? item.u : `${item.u}/`;
     if (seen.has(key)) return;
     seen.add(key);
-    items.push({ ...item, u: key });
+    const aliases = ROUTE_ALIASES_BY_URL[key] || item.a;
+    items.push({ ...item, u: key, ...(aliases && aliases.length > 0 ? { a: aliases } : {}) });
   };
 
-  // Core hubs
+  // Core India-wide hubs
   push({
     t: 'All-India Colleges Directory',
     u: '/colleges/',
     k: 'course',
-    s: 'Search verified colleges, fees, rankings & cutoffs across India',
-    q: 'india colleges directory universities btech mba mbbs government private',
+    s: 'Verified colleges, fees, rankings & cutoffs',
+    q: 'india colleges directory universities government private',
+    r: true,
   });
   push({
     t: 'Odisha Colleges Directory',
     u: '/colleges/odisha/',
     k: 'course',
-    s: `${colleges.length} verified govt & private colleges in Odisha`,
+    s: `${colleges.length} verified govt & private colleges`,
     q: 'odisha colleges bhubaneswar cuttack rourkela sambalpur berhampur',
   });
   push({
     t: 'All-India Entrance Exams Directory (2027)',
     u: '/exams/',
     k: 'exam',
-    s: 'JEE Main, NEET UG, CUET, GATE, CLAT, CBSE, OJEE & state exams',
+    s: 'JEE Main, NEET UG, CUET, GATE, CLAT, OJEE',
     q: 'all india entrance exams 2027 dates syllabus cutoff admit card',
+    r: true,
   });
   push({
     t: 'Education News, Board Updates & Exam Alerts',
     u: '/news/',
     k: 'news',
-    s: 'Latest board exam notifications, admit cards, date sheets & alerts',
-    q: 'education news alerts updates admit card date sheet result notification',
+    s: 'Latest admit cards, date sheets & exam alerts',
+    q: 'education news alerts updates admit card date sheet result',
+    r: true,
   });
   push({
-    t: 'All Boards Hub (CBSE, CHSE & BSE)',
+    t: 'All-India School Education Boards Hub (2026-27)',
     u: '/boards/',
     k: 'board',
-    s: 'Class 10 & 12 board hubs, date sheets, sample papers & calculators',
-    q: 'boards cbse chse bse class 10 12 date sheet syllabus sample papers',
+    s: 'CBSE, ICSE/ISC, NIOS, 28 States & 8 UTs',
+    q: 'boards all india education board directory cbse icse isc cisce nios ib cambridge state boards ut class 10 12',
+    r: true,
   });
   push({
     t: 'CBSE Board Exams 2027 Hub',
     u: '/cbse-board/',
     k: 'board',
-    s: 'Date sheet, practicals, sample papers, syllabus, pattern, results & DigiLocker',
-    q: 'cbse board 2027 class 10 12 date sheet syllabus sqp sample papers admit card results digilocker ncert cbse gov in',
+    s: 'Date sheet, practicals, SQP, syllabus & results',
+    q: 'cbse board 2027 class 10 12 date sheet syllabus sample papers admit card results digilocker ncert',
+    r: true,
   });
   push({
     t: 'CHSE Odisha Board (+2) & BSE (10th) Hub',
     u: '/chse-board/',
     k: 'board',
-    s: 'CHSE +2 admit card, timetable, syllabus, SAMS +2/+3 & calculators',
-    q: 'chse odisha board plus two 12th bse hsc 10th matric sams admit card result',
+    s: 'CHSE +2 admit card, timetable & syllabus',
+    q: 'chse odisha board plus two 12th bse hsc 10th matric sams admit card',
+    r: true,
   });
   push({
     t: 'National Scholarship Portal (NSP)',
     u: '/national-scholarship-portal/',
     k: 'scholarship',
-    s: '14-digit OTR, FaceAuth, PFMS payment status, CSSS & AICTE Pragati',
-    q: 'nsp national scholarship portal india otr faceauth pfms csss pragati nmms post matric',
+    s: 'OTR, FaceAuth, PFMS status, CSSS & AICTE Pragati',
+    q: 'nsp national scholarship portal india otr faceauth pfms csss pragati nmms',
+    r: true,
   });
   push({
     t: 'OSSP Odisha Scholarship Portal',
     u: '/ossp-odisha-scholarship-portal/',
     k: 'scholarship',
-    s: 'e-Medhabruti, Post-Matric, Nirman Shramik & Krishi Vidya Nidhi',
+    s: 'e-Medhabruti, Post-Matric & Nirman Shramik',
     q: 'ossp scholarship portal odisha e-medhabruti post matric dbt npci',
+    r: true,
   });
   push({
-    t: 'Marks to Percentile & Rank Estimator (JEE Main & NEET)',
+    t: 'Marks to Percentile & Rank Estimator',
     u: '/tools/marks-percentile-estimator/',
     k: 'tool',
-    s: 'Interactive score-to-percentile & rank calculator for India exams',
-    q: 'jee main neet ug marks percentile rank estimator calculator tool 2027',
+    s: 'JEE Main & NEET UG score estimator',
+    q: 'jee main neet ug marks percentile rank estimator calculator',
+    r: true,
   });
   push({
     t: 'Compare Colleges Side-by-Side',
     u: '/compare/',
     k: 'compare',
-    s: 'Compare fees, placements, NIRF ranks, cutoffs & approvals',
-    q: 'compare colleges fees placements nirf cutoff india odisha',
+    s: 'Compare fees, placements, NIRF ranks & cutoffs',
+    q: 'compare colleges fees placements nirf cutoff',
+    r: true,
   });
 
-  // News articles (prioritized fresh content)
+  // Verified Colleges FIRST (with verified official logos, short location, and verified aliases)
+  for (const col of colleges) {
+    const aliases = COLLEGE_ALIASES_BY_SLUG[col.slug] || [];
+    const typeLabel = formatCollegeTypeLabel(col.institutionType, col.ownership);
+    const displayTitle = formatCollegeDisplayTitle(col.name, col.shortName, aliases);
+    const state = col.stateName || 'Odisha';
+    const logo = resolveOptimizedLogo(col.logoUrl);
+    const flagship = isFlagshipCollege(col.slug);
+
+    push({
+      t: displayTitle,
+      u: `/colleges/${col.slug}/`,
+      k: 'college',
+      s: `${col.cityName}, ${state} · ${typeLabel}`,
+      sn: col.shortName,
+      lg: logo,
+      ow: col.ownership,
+      p: col.slug,
+      r: flagship || Boolean(col.nirfSummary),
+      a: Array.from(
+        new Set([
+          col.shortName.toLowerCase(),
+          ...aliases.map((x) => x.toLowerCase()),
+        ]),
+      ),
+      q: [col.cityName, col.district, state, col.ownership, col.institutionType, ...col.courses]
+        .join(' ')
+        .toLowerCase(),
+    });
+
+    // Dedicated sub-pages for flagship colleges (Courses, Fees, Placements, Cutoff)
+    if (flagship) {
+      const labelPrefix = col.shortName.split(/\s+/)[0] === col.shortName.split(/\s+/)[0]?.toUpperCase()
+        ? col.shortName.split(/\s+/)[0]
+        : col.shortName;
+      const subPages: Array<{ tab: string; title: string; kind: SearchItemType; kw: string }> = [
+        { tab: 'courses', title: `${labelPrefix} Courses & Programs`, kind: 'course', kw: 'courses programs degrees intake' },
+        { tab: 'fees', title: `${labelPrefix} Fees & Fee Structure`, kind: 'guide', kw: 'fees tuition hostel fee structure' },
+        { tab: 'placements', title: `${labelPrefix} Placements & Packages`, kind: 'guide', kw: 'placements package median salary recruiters' },
+        { tab: 'cutoff', title: `${labelPrefix} Cutoff & Admission Ranks`, kind: 'guide', kw: 'cutoff ranks admission opening closing' },
+      ];
+      for (const sp of subPages) {
+        const subHtmlPath = path.resolve(process.cwd(), 'src/app/colleges/[slug]', sp.tab, 'page.tsx');
+        if (!fs.existsSync(subHtmlPath)) continue;
+        push({
+          t: sp.title,
+          u: `/colleges/${col.slug}/${sp.tab}/`,
+          k: sp.kind,
+          s: `${col.shortName} · ${col.cityName}, ${state}`,
+          p: col.slug,
+          a: aliases.map((al) => `${al} ${sp.tab}`),
+          q: `${col.name} ${col.shortName} ${aliases.join(' ')} ${sp.kw}`.toLowerCase(),
+        });
+      }
+    }
+  }
+
+  // News articles
   for (const post of newsPosts) {
     push({
       t: post.title,
       u: post.urlPath,
       k: 'news',
-      s: cleanSub(`${post.category} · ${post.updatedAt} · ${post.summary}`),
+      s: cleanSub(`${post.category} · ${post.updatedAt}`),
       q: [post.category, ...post.tags, post.examSlug || '', post.focusKeyword || '']
         .join(' ')
         .toLowerCase(),
+      r: Boolean(post.featured),
     });
   }
 
   // National exams + spoke routes
   for (const exam of nationalExams) {
     push({
-      t: `${exam.name} (${exam.level})`,
+      t: exam.name,
       u: `/exams/${exam.slug}/`,
       k: 'exam',
       s: cleanSub(`${exam.status} · ${exam.conductingBody}`),
-      q: [
-        exam.shortName,
-        exam.name,
-        exam.category,
-        exam.level,
-        exam.status,
-        exam.conductingBody,
-        exam.collegeFilterKey || '',
-        exam.slug.replace(/-/g, ' '),
-      ]
+      r: true,
+      q: [exam.shortName, exam.name, exam.category, exam.level, exam.conductingBody, exam.slug.replace(/-/g, ' ')]
         .join(' ')
         .toLowerCase(),
     });
@@ -198,43 +291,36 @@ export async function GET() {
         t: `${exam.shortName}: ${SPOKE_LABELS[section] || section}`,
         u: `/exams/${exam.slug}/${section}/`,
         k: 'exam',
-        s: cleanSub(`${exam.name} · ${SPOKE_LABELS[section] || section}`),
+        s: cleanSub(exam.name),
         q: `${exam.shortName} ${exam.name} ${exam.category} ${section} ${SPOKE_LABELS[section] || ''}`.toLowerCase(),
       });
     }
   }
 
-  // Regional exam hubs
+  // Regional & university exam hubs
   for (const hub of examHubs) {
+    const parentSlug = COLLEGE_EXAM_PARENT[hub.fullSlug];
     push({
       t: applySeoTokens(hub.titleTemplate),
       u: hub.fullSlug,
       k: 'exam',
       s: cleanSub(applySeoTokens(hub.metaDescriptionTemplate)),
+      r: hub.slug === 'ojee' || hub.slug === 'kiitee' || hub.slug === 'saat',
+      ...(parentSlug ? { p: parentSlug } : {}),
       q: [hub.primaryKeyword, ...hub.secondaryKeywords, hub.slug.replace(/-/g, ' ')]
         .join(' ')
         .toLowerCase(),
     });
   }
 
-  // All CBSE pages (pillars, subject guides, calculators, funnels)
+  // All CBSE pages
   for (const cbse of cbsePages) {
-    const isTool = Boolean(cbse.isCalculator);
     push({
       t: cbse.h1,
       u: `/${cbse.slug}/`,
-      k: isTool ? 'tool' : 'board',
+      k: cbse.isCalculator ? 'tool' : 'board',
       s: cleanSub(cbse.description),
-      q: [
-        'cbse',
-        'cbse board',
-        cbse.label,
-        cbse.slug.replace(/-/g, ' '),
-        cbse.kind,
-        cbse.classLevel,
-        cbse.primaryKeyword,
-        ...cbse.secondaryKeywords,
-      ]
+      q: ['cbse', 'cbse board', cbse.label, cbse.slug.replace(/-/g, ' '), cbse.classLevel, cbse.primaryKeyword, ...cbse.secondaryKeywords]
         .join(' ')
         .toLowerCase(),
     });
@@ -248,6 +334,38 @@ export async function GET() {
       k: 'board',
       s: cleanSub(bp.description),
       q: [bp.label, bp.boardLevel, bp.slug.replace(/-/g, ' '), bp.primaryKeyword, ...bp.secondaryKeywords]
+        .join(' ')
+        .toLowerCase(),
+    });
+  }
+
+  // Dedicated All-India Board Profile Pages (/boards/[slug]/)
+  for (const profile of DEDICATED_BOARD_PROFILES) {
+    push({
+      t: `${profile.shortName} — ${profile.fullName}`,
+      u: `/boards/${profile.slug}/`,
+      k: 'board',
+      s: cleanSub(`${profile.category} · ${profile.classesLabel}`),
+      r: profile.category === 'National',
+      a: [profile.shortName.toLowerCase(), profile.slug.replace(/-/g, ' ')],
+      q: [profile.shortName, profile.fullName, profile.jurisdiction, profile.classesLabel, profile.officialDomain, 'board class 10 class 12']
+        .join(' ')
+        .toLowerCase(),
+    });
+  }
+
+  // Complete All-India State & UT board directory anchors (so global search finds every state/UT authority)
+  const dedicatedJurisdictions = new Set(DEDICATED_BOARD_PROFILES.map((p) => p.jurisdiction.toLowerCase()));
+  for (const j of ALL_INDIA_BOARDS) {
+    if (j.category === 'national' || dedicatedJurisdictions.has(j.name.toLowerCase())) continue;
+    const shortNames = j.boards.map((b) => b.shortName).join(', ');
+    push({
+      t: `${j.name} Board (${shortNames})`,
+      u: `/boards/#board-${j.id}`,
+      k: 'board',
+      s: cleanSub(`${j.category === 'ut' ? 'Union Territory' : j.category === 'international' ? 'International Curriculum' : 'State Board'} · Class ${j.classes.join(' & ')}`),
+      a: Array.from(new Set([j.name.toLowerCase(), ...j.boards.map((b) => b.shortName.toLowerCase()), ...j.aliases.map((a) => a.toLowerCase())])),
+      q: [j.name, j.region, ...j.aliases, ...j.boards.flatMap((b) => [b.name, b.shortName, b.officialDomain, b.level])]
         .join(' ')
         .toLowerCase(),
     });
@@ -277,6 +395,21 @@ export async function GET() {
     });
   }
 
+  // Programmatic course + city directories (add main course hubs BEFORE longtail pages!)
+  for (const cp of coursePages) {
+    const isMainCourse = !cp.citySlug;
+    push({
+      t: cp.h1,
+      u: cp.pathname,
+      k: 'course',
+      s: cleanSub(`${cp.matchingColleges.length} colleges · ${cp.def.label}${cp.cityName ? ` in ${cp.cityName}` : ''}`),
+      r: isMainCourse,
+      q: [cp.def.label, cp.slug, cp.cityName || '', cp.pathname.replace(/\//g, ' ').replace(/-/g, ' ')]
+        .join(' ')
+        .toLowerCase(),
+    });
+  }
+
   // Unified flat pages (scholarships, pillars, streams, cities, top lists)
   for (const page of flatPages) {
     const k: SearchItemType = page.slug.includes('scholarship')
@@ -297,35 +430,6 @@ export async function GET() {
     });
   }
 
-  // Programmatic course + city directories
-  for (const cp of coursePages) {
-    push({
-      t: cp.h1,
-      u: cp.pathname,
-      k: 'course',
-      s: cleanSub(`${cp.matchingColleges.length} colleges · ${cp.def.label}${cp.cityName ? ` in ${cp.cityName}` : ''}`),
-      q: [cp.def.label, cp.slug, cp.cityName || '', cp.pathname.replace(/\//g, ' ').replace(/-/g, ' ')]
-        .join(' ')
-        .toLowerCase(),
-    });
-  }
-
-  // Verified colleges
-  for (const col of colleges) {
-    const meta = [col.cityName, col.stateName || 'India', col.ownership, col.nirfSummary]
-      .filter(Boolean)
-      .join(' · ');
-    push({
-      t: col.name,
-      u: `/colleges/${col.slug}/`,
-      k: 'college',
-      s: cleanSub(meta),
-      q: [col.shortName, col.cityName, col.district, col.stateName || 'india', col.ownership, ...col.courses, ...col.exams]
-        .join(' ')
-        .toLowerCase(),
-    });
-  }
-
   // Trust & editorial guides
   push({
     t: 'About India College & Exam Hub',
@@ -338,7 +442,7 @@ export async function GET() {
     t: 'Editorial Policy & Official Data Sources',
     u: '/editorial-policy-and-data-sources/',
     k: 'guide',
-    s: 'How we verify fees, cutoffs, rankings & board updates',
+    s: 'How we verify fees, cutoffs & rankings',
     q: 'editorial policy data sources verification',
   });
   push({

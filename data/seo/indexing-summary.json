@@ -1,0 +1,37 @@
+{
+  "generatedAt": "2026-12-17T05:33:36.105Z",
+  "siteUrl": "https://trendingrightnow.online",
+  "totals": {
+    "discoveredHtml": 401,
+    "eligible": 344,
+    "inSitemap": 344,
+    "missingFromSitemap": 0,
+    "orphans": 0,
+    "noindex": 57,
+    "canonicalMismatch": 0,
+    "h1Issues": 0,
+    "pendingQueue": 344,
+    "gscPass": 0,
+    "gscNonPass": 0,
+    "uninspected": 344,
+    "failedRetries": 0
+  },
+  "sitemaps": [
+    "sitemap.xml",
+    "sitemap-lists.xml",
+    "sitemap-news.xml",
+    "sitemap-colleges.xml",
+    "sitemap-compare.xml",
+    "sitemap-exams-tools.xml",
+    "sitemap-boards.xml"
+  ],
+  "missingFromSitemapUrls": [],
+  "orphanUrls": [],
+  "gsc": {
+    "status": "not_configured",
+    "property": null,
+    "lastSyncAt": null,
+    "sitemapsSubmitted": [],
+    "note": "Run \"npm run seo:gsc-sync\" with GSC_SERVICE_ACCOUNT_KEY_JSON (or GOOGLE_INDEXING_KEY_JSON) to sync sitemaps and inspect URLs."
+  }
+}

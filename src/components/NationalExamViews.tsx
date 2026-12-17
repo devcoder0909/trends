@@ -475,7 +475,7 @@ export function NationalExamSpokeView({
             >
               {new URL(exam.officialUrl).hostname} ↗
             </a>
-            .
+            . Always validate category-wise opening and closing ranks from the latest counselling brochure before locking final preferences during seat allotment.
             {exam.estimatorTab && (
               <div className="mt-3">
                 <Link href="/tools/marks-percentile-estimator/" className="pill-cta-primary">
@@ -487,6 +487,37 @@ export function NationalExamSpokeView({
         </section>
       )}
 
+      {(section === 'dates' || section === 'syllabus' || section === 'cutoff') && (
+        <section className="card-editorial space-y-2 p-5">
+          <h2 className="text-base font-semibold text-[#0f172a]">
+            Official Verification Checklist for {exam.shortName}
+          </h2>
+          <ul className="list-disc space-y-1 pl-5 text-sm leading-relaxed text-[#475569]">
+            <li>
+              Download the latest information bulletin, syllabus PDF, and date revisions only from{' '}
+              <a
+                href={exam.officialUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-[#f35514] hover:underline"
+              >
+                {new URL(exam.officialUrl).hostname}
+              </a>
+              .
+            </li>
+            <li>Keep government photo ID, category/PwD certificates (if applicable), and recent passport photographs ready before the registration window closes.</li>
+            <li>Review previous-year exam patterns, negative marking norms, and tie-breaking criteria early so mock practice matches official scoring.</li>
+            <li>
+              Explore{' '}
+              <Link href={`/exams/${exam.slug}/accepting-colleges/`} className="font-semibold text-[#f35514] hover:underline">
+                verified colleges accepting {exam.shortName}
+              </Link>{' '}
+              and compare total course fees against placement outcomes before counselling begins.
+            </li>
+          </ul>
+        </section>
+      )}
+
       {section === 'accepting-colleges' && (
         <section className="space-y-4">
           <div className="flex flex-wrap items-end justify-between gap-2">
@@ -495,11 +526,7 @@ export function NationalExamSpokeView({
                 Colleges Accepting {exam.shortName} ({colleges.length} Listed)
               </h2>
               <p className="mt-1 text-sm text-[#475569]">
-                Verified colleges matched dynamically from our structured directory using{' '}
-                <code className="rounded bg-[#f1f5f9] px-1.5 py-0.5 text-xs text-[#0f172a]">
-                  {exam.collegeFilterKey || exam.category}
-                </code>
-                .
+                Verified colleges from our structured directory that recognize {exam.shortName} scores for admission.
               </p>
             </div>
             {exam.relatedDirectoryHref && exam.relatedDirectoryLabel && (

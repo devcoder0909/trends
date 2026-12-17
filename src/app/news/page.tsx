@@ -118,6 +118,20 @@ export default async function NewsIndexPage() {
       </section>
 
       <NewsIndexClient posts={cardData} />
+
+      <section className="card-editorial space-y-2 p-5">
+        <h2 className="text-base font-semibold text-[#0f172a]">
+          How We Verify Education Alerts &amp; Exam Notifications
+        </h2>
+        <p className="text-sm leading-relaxed text-[#475569]">
+          Every alert published on India College &amp; Exam Hub is cross-checked against primary notices from statutory
+          bodies including CBSE (<code>cbse.gov.in</code>), CHSE Odisha and SAMS e-Space (<code>samsodisha.gov.in</code>),
+          NTA (<code>nta.ac.in</code>), OJEE (<code>ojee.nic.in</code>), and official scholarship portals (NSP &amp;
+          OSSP). Each post includes its verification timestamp, structured timeline table, official portal link, and
+          updated RSS feed entry so students can track critical exam dates, admit card releases, and result links in
+          one reliable feed.
+        </p>
+      </section>
     </div>
   );
 }

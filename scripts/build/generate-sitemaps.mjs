@@ -14,7 +14,7 @@ export function sectionOfRoute(routePath) {
   if (routePath.startsWith('/colleges/')) return 'colleges';
   if (routePath.startsWith('/compare/')) return 'compare';
   if (routePath.startsWith('/exams/') || routePath.startsWith('/tools/')) return 'exams-tools';
-  if (/cbse|chse|bse-|courses-after|scholarship|^\/boards\/?$/.test(routePath)) return 'boards';
+  if (/cbse|chse|bse-|courses-after|scholarship|^\/boards(?:\/|$)/.test(routePath)) return 'boards';
   return 'lists';
 }
 
@@ -116,6 +116,7 @@ export async function generateSectionSitemaps(outDir, htmlFiles, today = new Dat
     'User-agent: *',
     'Allow: /',
     'Disallow: /api/',
+    'Disallow: /admin/',
     'Disallow: /*?stream=*',
     'Disallow: /*?degree=*',
     'Disallow: /*?spec=*',

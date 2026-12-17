@@ -70,7 +70,20 @@ async function publishUrl(url, accessToken) {
 }
 
 async function main() {
-  const opts = parseCliArgs(process.argv.slice(2));
+  const argv = process.argv.slice(2);
+  if (!argv.includes('--confirm-jobposting-or-livestream')) {
+    console.warn(
+      '[BLOCKED BY POLICY] Google Indexing API v3 (indexing.googleapis.com) is restricted exclusively to JobPosting and livestream BroadcastEvent pages.\n' +
+        'Ordinary education, college, course, board, and exam URLs must NOT be submitted here.\n' +
+        'Use the compliant Search Console workflow instead:\n' +
+        '  npm run seo:audit\n' +
+        '  npm run seo:gsc-sync\n' +
+        '  npm run seo:indexnow\n' +
+        'Pass --confirm-jobposting-or-livestream only if submitting eligible JobPosting or BroadcastEvent URLs.',
+    );
+    return;
+  }
+  const opts = parseCliArgs(argv);
   const limit = opts.limit ?? DEFAULT_DAILY_LIMIT;
 
   const allUrls = opts.useLocal ? await collectUrlsFromLocalOut() : await collectUrlsFromRemote();

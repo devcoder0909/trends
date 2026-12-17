@@ -1,4 +1,4 @@
-name: Instant & Daily Indexing (IndexNow & Google)
+name: Daily SEO Health, GSC Sync & IndexNow
 
 on:
   push:
@@ -11,10 +11,14 @@ on:
       - 'src/lib/seo/**'
       - 'public/**'
       - 'scripts/build/**'
+      - 'scripts/seo/**'
     paths-ignore:
       - 'data/seo/indexing-state.json'
+      - 'data/seo/indexing-queue.json'
+      - 'data/seo/indexing-summary.json'
+      - 'data/seo/sitemap-manifest.json'
   schedule:
-    # Runs daily at 02:30 UTC (08:00 AM IST) to loop older URLs & catch any missed items
+    # Runs daily at 02:30 UTC (08:00 AM IST) for sitemap sync, backlog inspection & IndexNow
     - cron: '30 2 * * *'
   workflow_dispatch:
 
@@ -26,8 +30,8 @@ permissions:
   contents: write
 
 jobs:
-  index:
-    name: Submit new/updated or queued URLs to IndexNow & Google Indexing API
+  seo-sync:
+    name: Build audit, health check, GSC sync & IndexNow
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -39,90 +43,83 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
+          cache: 'npm'
 
-      - name: Detect newly added or edited /news posts from push
-        id: detect
-        run: |
-          if [ "${{ github.event_name }}" != "push" ]; then
-            echo "changed_only=false" >> "$GITHUB_OUTPUT"
-            echo "urls_flag=" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          BEFORE="${{ github.event.before }}"
-          SHA="${{ github.sha }}"
-          if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
-            CHANGED=""
-          else
-            CHANGED="$(git diff --name-only --diff-filter=AM "$BEFORE" "$SHA" -- 'content/news/*.md' || true)"
-          fi
-          URLS="$(CHANGED="$CHANGED" node -e '
-            const fs = require("node:fs");
-            const path = require("node:path");
-            const files = (process.env.CHANGED || "").split(/\r?\n/).filter(Boolean);
-            const urls = new Set();
-            for (const f of files) {
-              const base = path.basename(f);
-              if (base.startsWith("_") || !base.endsWith(".md")) continue;
-              let slug = base.replace(/\.md$/i, "").toLowerCase().replace(/[^a-z0-9-]+/g, "-");
-              if (fs.existsSync(f)) {
-                const text = fs.readFileSync(f, "utf8");
-                const m = text.match(/^slug:\s*["\x27]?([^"\x27\r\n]+)["\x27]?/m);
-                if (m && m[1].trim()) slug = m[1].trim().replace(/^\/+|\/+$/g, "");
-              }
-              urls.add(`https://trendingrightnow.online/news/${slug}/`);
-            }
-            if (urls.size > 0) urls.add("https://trendingrightnow.online/news/");
-            process.stdout.write(Array.from(urls).join(","));
-          ')"
-          echo "changed_only=true" >> "$GITHUB_OUTPUT"
-          if [ -n "$URLS" ]; then
-            echo "urls=$URLS" >> "$GITHUB_OUTPUT"
-            echo "Detected priority news URLs: $URLS"
-          else
-            echo "urls=" >> "$GITHUB_OUTPUT"
-          fi
+      - name: Install dependencies
+        run: npm ci
 
-      - name: Submit URLs to IndexNow (instant on push, full on daily schedule)
-        continue-on-error: true
+      - name: Build static site, run indexing audit & strict SEO health monitor
+        run: npm run build && npm run seo:audit && node scripts/seo/health-check.mjs --strict
+
+      - name: Upload SEO backlog & health report artifacts
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seo-audit-reports
+          path: |
+            reports/seo-indexing-backlog.csv
+            reports/seo-health-report.json
+            reports/seo-health-report.md
+          if-no-files-found: ignore
+
+      - name: Sync sitemaps & inspect backlog queue via Google Search Console API
+        id: gsc
         env:
-          PRIORITY_URLS: ${{ steps.detect.outputs.urls }}
+          GSC_SERVICE_ACCOUNT_KEY_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_KEY_JSON }}
+          GOOGLE_INDEXING_KEY_JSON: ${{ secrets.GOOGLE_INDEXING_KEY_JSON }}
+          GSC_SITE_URL: ${{ vars.GSC_SITE_URL }}
         run: |
-          if [ "${{ steps.detect.outputs.changed_only }}" = "true" ]; then
-            if [ -n "$PRIORITY_URLS" ]; then
-              node scripts/seo/submit-indexnow.mjs --changed-only --wait-live --urls="$PRIORITY_URLS"
-            else
-              node scripts/seo/submit-indexnow.mjs --changed-only --wait-live
-            fi
+          if [ -n "$GSC_SERVICE_ACCOUNT_KEY_JSON" ] || [ -n "$GOOGLE_INDEXING_KEY_JSON" ]; then
+            node scripts/seo/gsc-sync.mjs --inspect-limit=25
+            echo "status=executed" >> "$GITHUB_OUTPUT"
+          else
+            echo "No GSC_SERVICE_ACCOUNT_KEY_JSON or GOOGLE_INDEXING_KEY_JSON secret configured; skipping live GSC API calls."
+            echo "status=credentials_missing" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Submit URLs to IndexNow (Bing, Yandex, Naver, Copilot)
+        id: indexnow
+        continue-on-error: true
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            node scripts/seo/submit-indexnow.mjs --changed-only --wait-live
           else
             node scripts/seo/submit-indexnow.mjs
           fi
+          echo "status=done" >> "$GITHUB_OUTPUT"
 
-      - name: Submit URLs to Google Indexing API (new/updated first on push, unsubmitted-first + loop daily)
-        env:
-          GOOGLE_INDEXING_KEY_JSON: ${{ secrets.GOOGLE_INDEXING_KEY_JSON }}
-          PRIORITY_URLS: ${{ steps.detect.outputs.urls }}
+      - name: Write workflow summary notification
+        if: always()
         run: |
-          if [ -n "$GOOGLE_INDEXING_KEY_JSON" ]; then
-            if [ "${{ steps.detect.outputs.changed_only }}" = "true" ]; then
-              if [ -n "$PRIORITY_URLS" ]; then
-                node scripts/seo/submit-google-indexing.mjs --changed-only --wait-live --urls="$PRIORITY_URLS"
-              else
-                node scripts/seo/submit-google-indexing.mjs --changed-only --wait-live
-              fi
-            else
-              node scripts/seo/submit-google-indexing.mjs
-            fi
-          else
-            echo "GOOGLE_INDEXING_KEY_JSON secret is not set; skipping Google Indexing API."
-          fi
+          node -e '
+            const fs = require("node:fs");
+            const out = ["## SEO Audit & Indexing Automation Summary", ""];
+            if (fs.existsSync("data/seo/indexing-summary.json")) {
+              const s = JSON.parse(fs.readFileSync("data/seo/indexing-summary.json", "utf8"));
+              const t = s.totals || {};
+              out.push("| Metric | Value |", "| :--- | ---: |");
+              out.push(`| Discovered HTML | ${t.discoveredHtml ?? "-"} |`);
+              out.push(`| Eligible URLs | ${t.eligible ?? "-"} |`);
+              out.push(`| In Sitemaps | ${t.inSitemap ?? "-"} |`);
+              out.push(`| Missing From Sitemap | ${t.missingFromSitemap ?? "-"} |`);
+              out.push(`| Orphans | ${t.orphans ?? "-"} |`);
+              out.push(`| Noindex (Excluded) | ${t.noindex ?? "-"} |`);
+              out.push(`| GSC PASS (Indexed) | ${t.gscPass ?? "-"} |`);
+              out.push(`| GSC Non-PASS | ${t.gscNonPass ?? "-"} |`);
+              out.push(`| Pending Queue | ${t.pendingQueue ?? "-"} |`);
+              out.push(`| GSC Status | ${s.gsc?.status ?? "unknown"} |`);
+            }
+            out.push("", "Note: Uses GSC Sitemaps API + URL Inspection API (Google Indexing API v3 is restricted to JobPosting/BroadcastEvent).");
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, out.join("\n") + "\n");
+          '
 
-      - name: Commit updated indexing cursor state
+      - name: Commit updated SEO audit queue & state
         run: |
-          if [ -n "$(git status --porcelain data/seo/indexing-state.json)" ]; then
+          if [ -n "$(git status --porcelain data/seo/indexing-queue.json data/seo/indexing-summary.json data/seo/indexing-state.json)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "github-actions[bot]@users.noreply.github.com"
-            git add data/seo/indexing-state.json
-            git commit -m "chore(seo): update indexing state [skip ci]"
+            git add data/seo/indexing-queue.json data/seo/indexing-summary.json data/seo/indexing-state.json
+            git commit -m "chore(seo): update GSC audit queue and indexing state [skip ci]"
             git pull --rebase origin main || true
             git push
           fi

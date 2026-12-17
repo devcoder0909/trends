@@ -10,6 +10,7 @@ import {
 import { getComparisonPages, getUnifiedFlatPages } from '@/lib/seo/pillars';
 import { getAllNews } from '@/lib/news';
 import { EXAM_SPOKE_SECTIONS, getAllExams } from '@/lib/exams';
+import { DEDICATED_BOARD_PROFILES } from '@/lib/seo/india-boards';
 import { buildCanonical } from '@/lib/seo/meta';
 
 export const dynamic = 'force-static';
@@ -158,6 +159,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   for (const bp of boardPillars) {
     entries.push({
       url: buildCanonical(`/${bp.slug}/`),
+      lastModified: latestCollegeDate,
+      changeFrequency: 'weekly',
+      priority: 0.85,
+    });
+  }
+
+  for (const board of DEDICATED_BOARD_PROFILES) {
+    entries.push({
+      url: buildCanonical(`/boards/${board.slug}/`),
       lastModified: latestCollegeDate,
       changeFrequency: 'weekly',
       priority: 0.85,

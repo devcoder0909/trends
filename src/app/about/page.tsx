@@ -11,27 +11,60 @@ export const metadata: Metadata = buildNextMetadata({
 
 export default function AboutPage() {
   return (
-    <article className="card-editorial space-y-5 p-6 sm:p-8">
-      <h1 className="text-2xl font-semibold tracking-[-0.6px] text-[#0f172a] sm:text-3xl">About India College &amp; Exam Hub</h1>
-      <p className="text-[#475569]">
-        India College &amp; Exam Hub is a lightweight, source-transparent education platform built to help students
-        across India discover colleges, national and state entrance exams, CBSE and state board updates, scholarships,
-        and planning tools without fabricated reviews or clutter.
-      </p>
-      <h2 className="text-lg font-medium text-[#0f172a]">Verification &amp; Source Attribution</h2>
-      <p className="text-sm leading-relaxed text-[#475569]">
-        Every profile and guide prioritizes official public records from NTA, CBSE, AISHE, UGC, NIRF, AICTE, NMC,
-        NSP, OJEE, SAMS Odisha, and official university websites. When fee structures or placement figures have not been
-        directly verified from an official notice, they are marked as unverified rather than estimated.
-      </p>
-      <p className="flex flex-wrap gap-3">
-        <Link href="/colleges/" className="rounded-full bg-[#f1f5f9] px-4 py-2 text-sm font-medium text-[#ff5522] hover:bg-[#e2e8f0]">
-          Explore All-India colleges &rarr;
+    <article className="card-editorial space-y-6 p-6 sm:p-8">
+      <div className="space-y-2">
+        <p className="text-xs font-semibold uppercase tracking-wide text-[#f35514]">
+          Editorial Standards &amp; Trust
+        </p>
+        <h1 className="text-2xl font-semibold tracking-[-0.6px] text-[#0f172a] sm:text-3xl">
+          About India College &amp; Exam Hub
+        </h1>
+        <p className="text-sm leading-relaxed text-[#475569] sm:text-base">
+          India College &amp; Exam Hub (TrendingRightNow) is a lightweight, source-transparent education platform built
+          to help students, parents, and counsellors across India discover verified colleges, national and state
+          entrance examinations, CBSE and state school boards, scholarships, and exam updates without fabricated reviews
+          or sponsored ranking distortion.
+        </p>
+      </div>
+
+      <section className="space-y-2">
+        <h2 className="text-lg font-semibold text-[#0f172a]">Official Data Sources &amp; Verification</h2>
+        <p className="text-sm leading-relaxed text-[#475569]">
+          Every institutional profile, exam guide, board directory entry, and scholarship walkthrough prioritizes
+          primary public disclosures published by statutory authorities and official institutional portals:
+        </p>
+        <ul className="list-disc space-y-1 pl-5 text-sm text-[#475569]">
+          <li>Higher education &amp; rankings: NIRF, AISHE, UGC, AICTE, NMC, PCI, BCI, and official university websites.</li>
+          <li>Entrance examinations &amp; counselling: NTA (JEE Main, NEET-UG, CUET), IIT GATE portals, Consortium of NLUs (CLAT), JoSAA, MCC, OJEE, and SAMS Odisha.</li>
+          <li>School boards: CBSE (cbse.gov.in / cbseacademic.nic.in), CISCE (ICSE &amp; ISC), NIOS, and verified state/UT education boards across India.</li>
+          <li>Scholarships: National Scholarship Portal (scholarships.gov.in) and Odisha State Scholarship Portal (scholarship.odisha.gov.in).</li>
+        </ul>
+      </section>
+
+      <section className="space-y-2">
+        <h2 className="text-lg font-semibold text-[#0f172a]">Zero-Fabrication &amp; Update Policy</h2>
+        <p className="text-sm leading-relaxed text-[#475569]">
+          When tuition fees, seat intake counts, cutoff ranks, or placement packages have not been directly confirmed
+          from an official notice or NIRF submission, they are kept blank or withheld from indexing rather than
+          estimated. We never publish synthetic star ratings, fake student reviews, or misleading placement claims.
+          Automated schema, link, and metadata validation runs on every production build before deployment.
+        </p>
+      </section>
+
+      <div className="flex flex-wrap gap-2.5 pt-1 text-sm font-medium">
+        <Link href="/editorial-policy-and-data-sources/" className="rounded-lg bg-[#f35514] px-4 py-2 text-white hover:bg-[#9a3412]">
+          Read Editorial Policy &rarr;
         </Link>
-        <Link href="/exams/" className="rounded-full bg-[#f1f5f9] px-4 py-2 text-sm font-medium text-[#0f172a] hover:bg-[#e2e8f0]">
-          Browse All-India exams &rarr;
+        <Link href="/colleges/" className="rounded-lg border border-[#e2e8f0] bg-white px-4 py-2 text-[#0f172a] hover:border-[#ffcab8] hover:text-[#f35514]">
+          Explore All-India Colleges
         </Link>
-      </p>
+        <Link href="/exams/" className="rounded-lg border border-[#e2e8f0] bg-white px-4 py-2 text-[#0f172a] hover:border-[#ffcab8] hover:text-[#f35514]">
+          Browse Entrance Exams
+        </Link>
+        <Link href="/boards/" className="rounded-lg border border-[#e2e8f0] bg-white px-4 py-2 text-[#0f172a] hover:border-[#ffcab8] hover:text-[#f35514]">
+          All-India Boards Hub
+        </Link>
+      </div>
     </article>
   );
 }

@@ -173,6 +173,21 @@ export default async function CollegePlacementsPage({
         )}
       </section>
 
+      <section className="card-editorial space-y-3 p-6">
+        <h2 className="text-lg font-medium tracking-[-0.01em] text-[#0f172a]">How to Evaluate &amp; Verify {focusName} Placement Data</h2>
+        <p className="text-sm leading-relaxed text-[#475569]">
+          Students comparing {college.name} against alternative institutions should prioritize audited median salary
+          figures over headline highest CTC numbers, because median packages reflect the typical outcome earned by
+          half of the graduating batch rather than a single international or outlier offer.
+        </p>
+        <ul className="list-disc space-y-1 pl-5 text-sm text-[#475569]">
+          <li>Compare total multi-year tuition and hostel fees directly against median salary to calculate realistic payback time.</li>
+          <li>Cross-check branch-wise placement percentages and higher-studies counts published in the annual NIRF Data Submitted PDF.</li>
+          <li>For medical and allied health programs, evaluate rotating internship stipends, clinical bed exposure, and applicable state service bonds instead of corporate CTC metrics.</li>
+          <li>Verify official recruiter lists and placement brochures directly on the institution&apos;s verified placement cell portal before admission counselling.</li>
+        </ul>
+      </section>
+
       <div className="flex flex-wrap gap-3 text-sm font-medium">
         <Link href={`/colleges/${college.slug}/fees/`} className="rounded-full bg-[#f1f5f9] px-4 py-2 text-[#ff5522] hover:bg-[#e2e8f0]">
           View {focusName} Fees &rarr;

@@ -120,7 +120,11 @@ export function buildCleanDescription(
     const next = out ? `${out} ${s}` : s;
     if (next.length > max) {
       if (!out) {
-        out = s.slice(0, max - 1).replace(/[,:;.\s-]+$/, '').replace(/\s+\S*$/, '') + '.';
+        let cut = s.slice(0, max - 1).replace(/[,:;.\s-]+$/, '').replace(/\s+\S*$/, '');
+        while (/\s+(?:for|and|or|in|of|with|to|the|on|via|across|by|at|from|as|into|per|a|an|is|are|using|including|between|among|than|that|which)$/i.test(cut)) {
+          cut = cut.replace(/\s+\S+$/, '');
+        }
+        out = cut.replace(/[,:;.\s-]+$/, '') + '.';
       }
       continue;
     }
@@ -128,12 +132,12 @@ export function buildCleanDescription(
     if (out.length >= min) break;
   }
 
-  // If still below min, append a single complete Odisha context sentence whose length lands cleanly in [min, max]
+  // If still below min, append a single complete India-neutral sentence whose length lands cleanly in [min, max]
   if (out.length < min) {
     const pads = [
-      'Check verified approvals, entrance routes, and official portals in Odisha.',
-      'View verified eligibility, approved seats, and official portals in Odisha.',
-      'Compare verified fees, admissions, and official portals in Odisha.',
+      'Check verified approvals, official portals, and schedules across India.',
+      'View verified eligibility, approved seats, and official portal links.',
+      'Compare verified fees, admissions, and official portals across India.',
       'Check official admission portals, fees, and approved courses.',
       'Verify official portals, fees, and admission guidelines.',
       'Check official admission portals and approved courses.',
@@ -143,27 +147,26 @@ export function buildCleanDescription(
       'Explore verified fees and official portals.',
       'Verify approved courses and official links.',
       'Check verified fees and admission portals.',
-      'Explore official Odisha admission details.',
-      'Compare verified Odisha college details.',
+      'Explore official admission details online.',
+      'Compare verified official college details.',
       'Verify official portal links and fees.',
       'Check official portals and cutoffs.',
       'See verified fees and courses.',
       'Verify official data online.',
       'Check official portal info.',
-      'Compare Odisha options online.',
-      'Explore Odisha college details.',
-      'Official Odisha portal guide.',
-      'Verified Odisha data inside.',
+      'Compare verified options online.',
+      'Explore official portal details.',
+      'Official verified guide.',
+      'Verified details inside.',
       'Check verified fees today.',
-      'Official Odisha guide.',
-      'Verified Odisha data.',
-      'Check Odisha details.',
-      'Odisha portal guide.',
-      'Verify fees online.',
-      'Full guide online.',
-      'See Odisha guide.',
+      'Official portal guide.',
+      'Verified data inside.',
+      'Check full details.',
+      'See full guide.',
+      'View full info.',
       'Check info now.',
       'See more info.',
+      'Get full info.',
     ];
     for (const p of pads) {
       const candidate = out ? `${out} ${p}` : p;

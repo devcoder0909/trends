@@ -99,7 +99,7 @@ export function getCollegeSubPageMetadata(
         `${short} Placements ${currentYear} - Packages & ROI`,
         `${short} Placement Report ${currentYear}`,
       ],
-      description: `Explore ${college.name} ${currentYear} placement figures, verified median and highest salary disclosures, and career outcome records in Odisha.`,
+      description: `${short} ${currentYear} placement report: verified salary packages, top recruiters, NIRF career outcomes, and official campus disclosure links.`,
       pathname: `/colleges/${college.slug}/placements/`,
       noindex: !hasData,
       type: 'website',

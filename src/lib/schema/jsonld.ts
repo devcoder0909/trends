@@ -23,8 +23,31 @@ export function buildWebsiteSchema(siteUrl: string, siteName: string): Record<st
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: siteName,
-    url: siteUrl,
+    alternateName: 'TrendingRightNow',
+    url: `${siteUrl.replace(/\/+$/, '')}/`,
     inLanguage: 'en-IN',
+  };
+}
+
+export function buildOrganizationSchema(
+  siteUrl: string,
+  siteName: string,
+  logoUrl: string,
+): Record<string, unknown> {
+  const cleanUrl = siteUrl.replace(/\/+$/, '');
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: siteName,
+    alternateName: 'TrendingRightNow',
+    url: `${cleanUrl}/`,
+    logo: logoUrl,
+    description:
+      'Source-transparent Indian education platform covering verified colleges, entrance exams, CBSE and state school boards, scholarships, and exam updates.',
+    areaServed: {
+      '@type': 'Country',
+      name: 'India',
+    },
   };
 }
 

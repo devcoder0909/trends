@@ -1,0 +1,280 @@
+import Link from 'next/link';
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import {
+  DEDICATED_BOARD_PROFILES,
+  getDedicatedBoardBySlug,
+} from '@/lib/seo/india-boards';
+import { buildCanonical, buildNextMetadata, SITE_NAME, SITE_URL } from '@/lib/seo/meta';
+import { getSeoYear } from '@/lib/seo/year';
+import {
+  buildArticleSchema,
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+} from '@/lib/schema/jsonld';
+import { Breadcrumbs } from '@/components/Breadcrumbs';
+import { JsonLd } from '@/components/JsonLd';
+import { ArrowRightIcon, ExternalLinkIcon } from '@/components/Icons';
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return DEDICATED_BOARD_PROFILES.map((b) => ({ slug: b.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const board = getDedicatedBoardBySlug(slug);
+  if (!board) return {};
+  return buildNextMetadata({
+    titleCandidates: board.metaTitleCandidates,
+    description: board.metaDescription,
+    pathname: `/boards/${board.slug}/`,
+    type: 'article',
+  });
+}
+
+export default async function BoardProfilePage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const board = getDedicatedBoardBySlug(slug);
+  if (!board) notFound();
+
+  const { academicSession, lastUpdatedDisplay, lastUpdatedIso } = getSeoYear();
+  const canonical = buildCanonical(`/boards/${board.slug}/`);
+  const breadcrumbs = [
+    { name: 'Home', url: buildCanonical('/') },
+    { name: 'Boards Hub', url: buildCanonical('/boards/') },
+    { name: board.shortName, url: canonical },
+  ];
+
+  const schemas = [
+    buildBreadcrumbSchema(breadcrumbs),
+    buildArticleSchema({
+      headline: board.h1,
+      description: board.metaDescription,
+      canonicalUrl: canonical,
+      dateModified: lastUpdatedIso,
+      publisherName: SITE_NAME,
+      siteUrl: SITE_URL,
+      keywords: [board.shortName, board.fullName, board.jurisdiction, board.classesLabel],
+      aboutName: board.fullName,
+    }),
+    buildFaqSchema(board.faqs),
+  ];
+
+  const otherBoards = DEDICATED_BOARD_PROFILES.filter((b) => b.slug !== board.slug).slice(0, 6);
+
+  return (
+    <div className="space-y-6">
+      <JsonLd schemas={schemas} />
+      <Breadcrumbs items={breadcrumbs} />
+
+      <section className="card-editorial space-y-3 p-5 sm:p-7">
+        <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
+          <span className="rounded-full border border-[#ffcab8] bg-[#fff3ee] px-2.5 py-0.5 text-[#f35514]">
+            {board.category} Board
+          </span>
+          <span className="rounded-full bg-[#f0fdf4] px-2.5 py-0.5 text-[#15803d]">
+            {board.classesLabel}
+          </span>
+          <span className="num-mono rounded-full bg-[#f1f5f9] px-2.5 py-0.5 text-[#475569]">
+            Session {academicSession} · Updated {lastUpdatedDisplay}
+          </span>
+        </div>
+
+        <h1 className="text-2xl font-semibold leading-tight tracking-[-0.5px] text-[#0f172a] sm:text-3xl">
+          {board.h1}
+        </h1>
+        <p className="max-w-3xl text-sm leading-relaxed text-[#475569] sm:text-base">{board.overview}</p>
+
+        <div className="flex flex-wrap gap-2 pt-1">
+          <a
+            href={board.officialUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#f35514] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#9a3412]"
+          >
+            <span>Official Portal ({board.officialDomain})</span>
+            <ExternalLinkIcon className="h-3.5 w-3.5" />
+          </a>
+          {board.secondaryUrl && board.secondaryDomain && (
+            <a
+              href={board.secondaryUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#e2e8f0] bg-white px-4 py-2 text-xs font-semibold text-[#0f172a] hover:border-[#ffcab8] hover:text-[#f35514]"
+            >
+              <span>{board.secondaryLabel || board.secondaryDomain}</span>
+              <ExternalLinkIcon className="h-3.5 w-3.5" />
+            </a>
+          )}
+        </div>
+      </section>
+
+      <section aria-label={`${board.shortName} Quick Facts`} className="space-y-3">
+        <h2 className="text-xl font-semibold tracking-[-0.4px] text-[#0f172a]">
+          {board.shortName} Overview &amp; Examination Structure
+        </h2>
+        <div className="table-shell">
+          <table className="data-table">
+            <thead>
+              <tr>
+                <th className="w-56">Particulars</th>
+                <th>Verified Details</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td className="font-semibold text-[#0f172a]">Full Board Name</td>
+                <td className="text-[#475569]">{board.fullName}</td>
+              </tr>
+              <tr>
+                <td className="font-semibold text-[#0f172a]">Jurisdiction</td>
+                <td className="text-[#475569]">{board.jurisdiction}</td>
+              </tr>
+              <tr>
+                <td className="font-semibold text-[#0f172a]">Classes Covered</td>
+                <td className="text-[#475569]">{board.classesLabel}</td>
+              </tr>
+              {board.examSystem.map((row) => (
+                <tr key={row.label}>
+                  <td className="font-semibold text-[#0f172a]">{row.label}</td>
+                  <td className="text-[#475569]">{row.value}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <section className="card-editorial p-5">
+          <h2 className="text-base font-semibold text-[#0f172a]">Passing Criteria</h2>
+          <p className="mt-1.5 text-sm leading-relaxed text-[#475569]">{board.passingCriteria}</p>
+        </section>
+        <section className="card-editorial p-5">
+          <h2 className="text-base font-semibold text-[#0f172a]">Grading &amp; Division System</h2>
+          <p className="mt-1.5 text-sm leading-relaxed text-[#475569]">{board.gradingSystem}</p>
+        </section>
+      </div>
+
+      {(board.class10Details || board.class12Details) && (
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          {board.class10Details && (
+            <section className="card-editorial p-5">
+              <h2 className="text-base font-semibold text-[#0f172a]">Class 10 Examination Details</h2>
+              <p className="mt-1.5 text-sm leading-relaxed text-[#475569]">{board.class10Details}</p>
+            </section>
+          )}
+          {board.class12Details && (
+            <section className="card-editorial p-5">
+              <h2 className="text-base font-semibold text-[#0f172a]">Class 12 Examination Details</h2>
+              <p className="mt-1.5 text-sm leading-relaxed text-[#475569]">{board.class12Details}</p>
+            </section>
+          )}
+        </div>
+      )}
+
+      <section aria-label={`Official Verification and Next Steps for ${board.shortName}`} className="card-editorial space-y-2 p-5">
+        <h2 className="text-base font-semibold text-[#0f172a]">
+          How to Verify Official {board.shortName} Circulars, Results &amp; Next Steps
+        </h2>
+        <p className="text-sm leading-relaxed text-[#475569]">
+          Students and schools should verify syllabus revisions, examination timetables, admit cards, and result links
+          solely through the official {board.shortName} domain ({board.officialDomain}) rather than forwarded PDFs or
+          unofficial portals. Digital marksheets and passing certificates for most Indian school boards are also issued
+          through DigiLocker once official results are declared.
+        </p>
+        <p className="text-sm leading-relaxed text-[#475569]">
+          After completing {board.classesLabel}, candidates planning undergraduate admissions can compare national
+          timelines in our{' '}
+          <Link prefetch={false} href="/exams/" className="font-semibold text-[#f35514] hover:underline">
+            All-India Entrance Exams Directory
+          </Link>
+          , verify central funding eligibility via the{' '}
+          <Link prefetch={false} href="/national-scholarship-portal/" className="font-semibold text-[#f35514] hover:underline">
+            National Scholarship Portal (NSP)
+          </Link>
+          , or review verified institutions in the{' '}
+          <Link prefetch={false} href="/colleges/" className="font-semibold text-[#f35514] hover:underline">
+            Colleges Directory
+          </Link>
+          .
+        </p>
+      </section>
+
+      <section aria-label="Verified Resources" className="card-editorial p-5">
+        <h2 className="text-base font-semibold text-[#0f172a]">Verified {board.shortName} Resources</h2>
+        <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+          {board.keyResources.map((res) =>
+            res.external ? (
+              <a
+                key={res.href}
+                href={res.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between gap-2 rounded-lg border border-[#e2e8f0] bg-[#f8fafc] px-3.5 py-2.5 text-xs font-semibold text-[#0f172a] hover:border-[#ffcab8] hover:text-[#f35514]"
+              >
+                <span>{res.label}</span>
+                <ExternalLinkIcon className="h-3.5 w-3.5 shrink-0 text-[#f35514]" />
+              </a>
+            ) : (
+              <Link
+                prefetch={false}
+                key={res.href}
+                href={res.href}
+                className="flex items-center justify-between gap-2 rounded-lg border border-[#e2e8f0] bg-[#f8fafc] px-3.5 py-2.5 text-xs font-semibold text-[#0f172a] hover:border-[#ffcab8] hover:text-[#f35514]"
+              >
+                <span>{res.label}</span>
+                <ArrowRightIcon className="h-3.5 w-3.5 shrink-0 text-[#f35514]" />
+              </Link>
+            ),
+          )}
+        </div>
+      </section>
+
+      <section aria-label="Frequently Asked Questions" className="space-y-3">
+        <h2 className="text-xl font-semibold tracking-[-0.4px] text-[#0f172a]">
+          {board.shortName} Frequently Asked Questions
+        </h2>
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+          {board.faqs.map((faq) => (
+            <div key={faq.question} className="card-editorial p-4">
+              <h3 className="text-sm font-semibold text-[#0f172a]">{faq.question}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-[#475569]">{faq.answer}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section aria-label="Explore Other Indian Education Boards" className="card-editorial p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-base font-semibold text-[#0f172a]">Explore Other Indian Education Boards</h2>
+          <Link prefetch={false} href="/boards/" className="text-xs font-semibold text-[#f35514] hover:underline">
+            All 28 States &amp; 8 UTs &rarr;
+          </Link>
+        </div>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {otherBoards.map((ob) => (
+            <Link
+              prefetch={false}
+              key={ob.slug}
+              href={`/boards/${ob.slug}/`}
+              className="rounded-full border border-[#e2e8f0] bg-[#f8fafc] px-3 py-1.5 text-xs font-semibold text-[#0f172a] hover:border-[#ffcab8] hover:text-[#f35514]"
+            >
+              {ob.shortName}
+            </Link>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}

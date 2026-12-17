@@ -23,7 +23,7 @@ const MOBILE_NAV_TABS = [
   {
     key: 'colleges',
     label: 'Colleges',
-    href: '/colleges-odisha/',
+    href: '/colleges/',
     icon: BuildingIcon,
     match: (p: string) =>
       p.startsWith('/colleges') ||
@@ -40,7 +40,7 @@ const MOBILE_NAV_TABS = [
   {
     key: 'exams',
     label: 'Exams',
-    href: '/exams/ojee/',
+    href: '/exams/',
     icon: GraduationCapIcon,
     match: (p: string) =>
       p.startsWith('/exams') ||
@@ -90,6 +90,7 @@ export function MobileBottomNav() {
           const Icon = tab.icon;
           return (
             <Link
+              prefetch={false}
               key={tab.key}
               href={tab.href}
               aria-current={active ? 'page' : undefined}

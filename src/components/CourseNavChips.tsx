@@ -56,6 +56,7 @@ export function CourseNavChips({
         {items.map((item) => (
           <React.Fragment key={item.key}>
             <Link
+              prefetch={false}
               href={item.href}
               aria-current={item.isActive ? 'page' : undefined}
               className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full px-3 text-xs font-semibold transition ${

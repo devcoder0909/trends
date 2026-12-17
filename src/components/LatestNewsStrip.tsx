@@ -54,7 +54,7 @@ export function LatestNewsStrip({
           </h2>
           {subheading && <p className="mt-0.5 text-xs text-[#475569] sm:text-sm">{subheading}</p>}
         </div>
-        <Link href={viewAllHref} className="shrink-0 text-xs font-semibold text-[#f35514] hover:underline">
+        <Link prefetch={false} href={viewAllHref} className="shrink-0 text-xs font-semibold text-[#f35514] hover:underline">
           All News &rarr;
         </Link>
       </div>
@@ -68,6 +68,7 @@ export function LatestNewsStrip({
       >
         {posts.map((post) => (
           <Link
+            prefetch={false}
             key={post.slug}
             href={post.urlPath}
             className="card-editorial-hover flex h-full flex-col overflow-hidden"

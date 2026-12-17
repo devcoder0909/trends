@@ -64,7 +64,10 @@ test('built Next.js HTML pages satisfy 30-60 title, 140-155 desc, canonical, H1,
     );
     assert.equal(html.includes('odisha.collegesdirectory.in'), false, `${rel}: stale domain leaked into HTML`);
     const isCollegeSubPage = /^\/colleges\/[^/]+\/(fees|cutoff|placements|courses)\/$/.test(rel);
-    if (isCollegeSubPage) {
+    const isAdminPage = rel.startsWith('/admin/');
+    if (isAdminPage) {
+      assert.match(robots || '', /noindex/i, `${rel}: admin utility page must be noindex`);
+    } else if (isCollegeSubPage) {
       assert.match(robots || '', /^(index|noindex),\s*follow/i, `${rel}: invalid robots directive`);
     } else {
       assert.match(robots || '', /index,\s*follow/i, `${rel} must be indexable`);

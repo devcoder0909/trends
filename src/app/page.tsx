@@ -15,7 +15,7 @@ import { getAllNews } from '@/lib/news';
 import { buildNextMetadata, SITE_NAME, SITE_URL } from '@/lib/seo/meta';
 import { getSeoYear } from '@/lib/seo/year';
 import { smartTitle } from '@/lib/seo/seo-core';
-import { buildWebsiteSchema } from '@/lib/schema/jsonld';
+import { buildOrganizationSchema, buildWebsiteSchema } from '@/lib/schema/jsonld';
 import { JsonLd } from '@/components/JsonLd';
 import { CourseNavChips } from '@/components/CourseNavChips';
 import { CollegeCard } from '@/components/CollegeCard';
@@ -53,7 +53,7 @@ export function generateMetadata(): Metadata {
       `India College & Exam Hub: Colleges, CBSE & Exams ${academicSession}`,
       `India College & Exam Hub (${academicSession}) - Fees & Exams`,
     ],
-    description: `Explore All-India entrance exams (JEE Main, NEET UG, CUET, GATE, CLAT), CBSE & state boards, education news, scholarships, and verified colleges for ${academicSession}.`,
+    description: `Explore JEE Main, NEET UG, CUET, GATE, CLAT, CBSE & state boards, scholarships, exam news, and verified colleges across India (${academicSession}).`,
     pathname: '/',
   });
 }
@@ -136,7 +136,12 @@ export default async function HomePage() {
 
   return (
     <div className="space-y-5">
-      <JsonLd schemas={[buildWebsiteSchema(SITE_URL, SITE_NAME)]} />
+      <JsonLd
+        schemas={[
+          buildWebsiteSchema(SITE_URL, SITE_NAME),
+          buildOrganizationSchema(SITE_URL, SITE_NAME, `${SITE_URL}/images/brand-logo.png`),
+        ]}
+      />
 
       {/* Hero Section */}
       <section className="rounded-2xl border border-slate-200/80 bg-gradient-to-br from-white via-orange-50/40 to-slate-50 p-4 text-[#0f172a] shadow-[0_2px_10px_rgba(15,23,42,0.04)] sm:p-6">

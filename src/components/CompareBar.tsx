@@ -102,6 +102,7 @@ export function CompareBar() {
                 {compareItems.length >= 2 && <ArrowRightIcon className="h-3.5 w-3.5" />}
               </button>
               <Link
+                prefetch={false}
                 href="/compare/"
                 className="inline-flex min-h-[40px] items-center gap-1 rounded-lg border border-[#e2e8f0] bg-white px-3 py-1.5 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:text-[#f35514] sm:min-h-0"
               >
@@ -262,7 +263,13 @@ export function CompareBar() {
                             rel="noopener noreferrer"
                             className="text-[#f35514] hover:underline"
                           >
-                            {new URL(c.officialWebsite).hostname}
+                            {(() => {
+                              try {
+                                return new URL(c.officialWebsite).hostname;
+                              } catch {
+                                return 'Visit Site';
+                              }
+                            })()}
                           </a>
                         ) : (
                           '—'

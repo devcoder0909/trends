@@ -62,8 +62,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <Link prefetch={false} href="/privacy-policy/" className="hover:text-[#ff5522]">Privacy</Link>
                 <Link prefetch={false} href="/disclaimer/" className="hover:text-[#ff5522]">Disclaimer</Link>
                 <Link prefetch={false} href="/news/" className="hover:text-[#ff5522]">News</Link>
-                <Link prefetch={false} href="/rss.xml" className="hover:text-[#ff5522]">RSS Feed</Link>
-                <Link prefetch={false} href="/sitemap.xml" className="hover:text-[#ff5522]">Sitemap</Link>
+                <a href="/rss.xml" className="hover:text-[#ff5522]">RSS Feed</a>
+                <a href="/sitemap.xml" className="hover:text-[#ff5522]">Sitemap</a>
               </div>
             </div>
 

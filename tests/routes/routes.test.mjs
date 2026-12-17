@@ -639,6 +639,162 @@ test('unified /search-index.json covers news, exams, courses, boards, tools, and
   assert.equal(cbseUrls.includes('/exams/cbse-board-2027/'), true);
   assert.equal(cbseUrls.includes('/news/cbse-board-exam-2027-date-sheet-practicals/'), true);
 
+  // Verify official college logos on flagship college records and never on exams/courses/news
+  const kiitItem = items.find((i) => i.u === '/colleges/kiit-bhubaneswar/');
+  assert.equal(kiitItem?.lg, '/images/colleges/kiit-bhubaneswar.webp');
+  assert.equal(items.some((i) => i.k !== 'college' && Boolean(i.lg)), false, 'Non-college items must not carry logos');
+
+  // Verify smart relevance ranking for all 10 core queries, typos, and cap <= 8
+  const { runSmartSearch } = await import('../../src/lib/search/smart-search.ts');
+  const expectedTop = [
+    ['KIIT', '/colleges/kiit-bhubaneswar/'],
+    ['BJB', '/colleges/bjb-autonomous-college-bhubaneswar/'],
+    ['BJB College', '/colleges/bjb-autonomous-college-bhubaneswar/'],
+    ['bjb clg', '/colleges/bjb-autonomous-college-bhubaneswar/'],
+    ['SOA', '/colleges/soa-university-bhubaneswar/'],
+    ['ITER', '/colleges/soa-university-bhubaneswar/'],
+    ['Ravenshaw', '/colleges/ravenshaw-university-cuttack/'],
+    ['Utkal', '/colleges/utkal-university-bhubaneswar/'],
+    ['OJEE', '/exams/ojee/'],
+    ['JEE Main', '/exams/jee-main-2027/'],
+    ['B.Tech', '/btech/'],
+    ['btech', '/btech/'],
+    ['MBA', '/mba/'],
+    ['kitt', '/colleges/kiit-bhubaneswar/'],
+    ['ravenshw', '/colleges/ravenshaw-university-cuttack/'],
+    ['ojeee', '/exams/ojee/'],
+  ];
+  for (const [query, expectedUrl] of expectedTop) {
+    const ranked = runSmartSearch(items, query, { limit: 8 });
+    assert.equal(ranked.length >= 1 && ranked.length <= 8, true, `"${query}" must return 1-8 results, got ${ranked.length}`);
+    assert.equal(ranked[0]?.item.u, expectedUrl, `"${query}" expected #1 ${expectedUrl}, got ${ranked[0]?.item.u}`);
+  }
+  assert.equal(runSmartSearch(items, 'xyzzyqq99', { limit: 8 }).length, 0, 'Nonsense query must return 0 results');
+
   const homeHtml = await fs.readFile(path.resolve('out/index.html'), 'utf8');
   assert.equal(homeHtml.includes('India College &amp; Exam Hub'), true, 'Site identity should reflect India-wide platform');
+});
+
+test('All-India Boards Hub covers 5 national/intl bodies, 28 states, 8 UTs, 12 dedicated pages, centered mobile/tablet header, and admin audit', async () => {
+  const boardsHtml = await fs.readFile(path.resolve('out/boards/index.html'), 'utf8');
+  assert.equal(boardsHtml.includes('India School Education Boards Hub 2026-27: Class 10 &amp; 12'), true);
+  assert.equal(boardsHtml.includes('Search your board, state or examination...'), true);
+  for (const label of [
+    'CBSE',
+    'CISCE',
+    'NIOS',
+    'International Baccalaureate',
+    'Cambridge International',
+    'Andhra Pradesh',
+    'Arunachal Pradesh',
+    'Assam',
+    'ASSEB',
+    'Bihar',
+    'Chhattisgarh',
+    'Goa',
+    'Gujarat',
+    'Haryana',
+    'Himachal Pradesh',
+    'Jharkhand',
+    'Karnataka',
+    'KSEAB',
+    'Kerala',
+    'Madhya Pradesh',
+    'Maharashtra',
+    'Manipur',
+    'Meghalaya',
+    'Mizoram',
+    'Nagaland',
+    'Odisha',
+    'Punjab',
+    'Rajasthan',
+    'Sikkim',
+    'Tamil Nadu',
+    'Telangana',
+    'TGBIE',
+    'Tripura',
+    'Uttar Pradesh',
+    'Uttarakhand',
+    'West Bengal',
+    'Andaman and Nicobar Islands',
+    'Chandigarh',
+    'Dadra and Nagar Haveli and Daman and Diu',
+    'Delhi',
+    'Jammu and Kashmir',
+    'Ladakh',
+    'Lakshadweep',
+    'Puducherry',
+  ]) {
+    assert.equal(boardsHtml.includes(label), true, `/boards/ missing "${label}"`);
+  }
+
+  const boardsSitemap = await fs.readFile(path.resolve('out/sitemap-boards.xml'), 'utf8');
+  const dedicatedSlugs = [
+    'cbse',
+    'icse',
+    'isc',
+    'nios',
+    'odisha',
+    'maharashtra',
+    'bihar',
+    'up',
+    'west-bengal',
+    'tamil-nadu',
+    'karnataka',
+    'kerala',
+  ];
+  for (const slug of dedicatedSlugs) {
+    const file = path.resolve('out/boards', slug, 'index.html');
+    assert.equal((await fs.stat(file)).isFile(), true, `Missing dedicated board page /boards/${slug}/`);
+    assert.equal(boardsSitemap.includes(`https://trendingrightnow.online/boards/${slug}/`), true, `Missing /boards/${slug}/ in sitemap-boards.xml`);
+  }
+
+  // Mobile & Tablet centered logo header classes
+  const homeHtml = await fs.readFile(path.resolve('out/index.html'), 'utf8');
+  assert.equal(homeHtml.includes('left-1/2 top-1/2 inline-flex shrink-0 -translate-x-1/2 -translate-y-1/2 items-center'), true, 'Mobile/tablet logo must be horizontally centered');
+  assert.equal(homeHtml.includes('md:flex lg:hidden'), true, 'Tablet centered header bar must render at md..lg');
+
+  // Search index includes All-India boards
+  const items = JSON.parse(await fs.readFile(path.resolve('out/search-index.json'), 'utf8'));
+  const boardBlob = items.filter((i) => i.k === 'board').map((i) => `${i.t} ${(i.a || []).join(' ')} ${i.q || ''}`.toLowerCase()).join('\n');
+  for (const kw of ['icse', 'isc', 'nios', 'upmsp', 'bseb', 'msbshse', 'kseab', 'asseb', 'tgbie']) {
+    assert.equal(boardBlob.includes(kw), true, `search-index.json missing board keyword "${kw}"`);
+  }
+
+  // Admin indexing dashboard must be noindex, disallowed in robots.txt, and excluded from sitemap
+  const robotsTxt = await fs.readFile(path.resolve('out/robots.txt'), 'utf8');
+  assert.equal(robotsTxt.includes('Disallow: /admin/'), true, 'robots.txt must disallow /admin/');
+  const adminHtml = await fs.readFile(path.resolve('out/admin/indexing/index.html'), 'utf8');
+  assert.match(adminHtml, /<meta\s+name="robots"\s+content="[^"]*noindex/i, '/admin/indexing/ must be noindex');
+  const sitemapIndex = await fs.readFile(path.resolve('out/sitemap.xml'), 'utf8');
+  const childSitemaps = Array.from(sitemapIndex.matchAll(/<loc>([^<]+)<\/loc>/g)).map((m) => new URL(m[1]).pathname.slice(1));
+  for (const sm of childSitemaps) {
+    const xml = await fs.readFile(path.resolve('out', sm), 'utf8');
+    assert.equal(xml.includes('/admin/'), false, `${sm} must exclude /admin/`);
+  }
+
+  // Homepage Organization + WebSite JSON-LD & clean non-truncated meta description
+  const homeLdTypes = Array.from(homeHtml.matchAll(/<script\s+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)).map(
+    (m) => JSON.parse(m[1])['@type'],
+  );
+  assert.equal(homeLdTypes.includes('WebSite'), true, 'Homepage must emit WebSite JSON-LD');
+  assert.equal(homeLdTypes.includes('Organization'), true, 'Homepage must emit Organization JSON-LD');
+  const homeDesc = homeHtml.match(/<meta\s+name="description"\s+content="([^"]*)"/i)?.[1] || '';
+  assert.equal(/\b(for|and|in|of|with|to|the)\.$/i.test(homeDesc), false, `Homepage description truncated: "${homeDesc}"`);
+
+  // Zero duplicate ItemList schema on /boards/
+  const boardsLdTypes = Array.from(boardsHtml.matchAll(/<script\s+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)).map(
+    (m) => JSON.parse(m[1])['@type'],
+  );
+  assert.equal(boardsLdTypes.filter((t) => t === 'ItemList').length, 1, '/boards/ must emit exactly 1 ItemList JSON-LD');
+
+  // Strict SEO health check across all built HTML pages (0 broken links, 0 orphans, 0 schema errors, 0 canonical issues)
+  const { runLocalHealthAudit } = await import('../../scripts/seo/health-check.mjs');
+  const health = await runLocalHealthAudit(path.resolve('out'));
+  assert.equal(health.totals.brokenLinks, 0, `Broken internal links: ${JSON.stringify(health.brokenLinks)}`);
+  assert.equal(health.totals.canonicalIssues, 0, `Canonical issues: ${JSON.stringify(health.canonicalIssues)}`);
+  assert.equal(health.totals.schemaIssues, 0, `Schema issues: ${JSON.stringify(health.schemaIssues)}`);
+  assert.equal(health.totals.orphans, 0, `Orphan pages: ${JSON.stringify(health.orphans)}`);
+  assert.equal(health.totals.missingFromSitemap, 0, `Missing from sitemap: ${JSON.stringify(health.missingFromSitemap)}`);
+  assert.equal(health.totals.redirectLoops, 0, `Redirect loops: ${JSON.stringify(health.redirects.loops)}`);
 });

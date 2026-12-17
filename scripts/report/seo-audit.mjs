@@ -51,7 +51,8 @@ export function auditHtml(html, url = '') {
   const h1s = countOf(/<h1[\s>]/gi, html);
   if (h1s !== 1) add('high', `Page has ${h1s} <h1> tags (needs exactly 1)`);
 
-  if (!metaContent(html, 'property', 'og:image')) add('warn', 'No og:image');
+  const robots = metaContent(html, 'name', 'robots') || '';
+  if (!/noindex/i.test(robots) && !metaContent(html, 'property', 'og:image')) add('warn', 'No og:image');
   if (/^article$/i.test(metaContent(html, 'property', 'og:type') || '') && /\/(colleges|compare)\//.test(url)) {
     add('warn', 'og:type is "article" on a college/compare page');
   }
@@ -61,7 +62,11 @@ export function auditHtml(html, url = '') {
   }
   if (/Keyword:\s/.test(text)) add('critical', 'Visible "Keyword:" label');
   if (/Record count in directory/i.test(text)) add('high', 'Debug text visible: "Record count in directory"');
-  if (/\b(Collegedunia|Shiksha|Careers360|CollegeDekho)\b/.test(text)) {
+  const textWithoutOfficialHindiBoardNames = text.replace(
+    /\b(?:Madhyamik\s+Shiksha\s+(?:Parishad|Mandal|Board)|Samagra\s+Shiksha|Sarva\s+Shiksha)\b/gi,
+    '',
+  );
+  if (/\b(Collegedunia|Shiksha|Careers360|CollegeDekho)\b/.test(textWithoutOfficialHindiBoardNames)) {
     add('critical', 'Competitor name appears in page body');
   }
   if (/pillar consolidates|single evergreen hub|on one canonical page/i.test(text)) {
@@ -73,7 +78,6 @@ export function auditHtml(html, url = '') {
   if (notVerified >= 3) add('high', `${notVerified} "Not yet verified" cells`);
   if (verifyPortal >= 5) add('high', `${verifyPortal} placeholder cells`);
 
-  const robots = metaContent(html, 'name', 'robots') || '';
   if (!/noindex/i.test(robots) && title && /cutoff|placement|fee/i.test(title) && /Refer to official counseling releases/i.test(text)) {
     add('critical', 'Indexable title promises cutoff/fees/placements without real data');
   }

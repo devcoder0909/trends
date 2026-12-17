@@ -102,6 +102,7 @@ export function HorizontalCarousel({
         <div className="flex shrink-0 items-center gap-2">
           {actionHref && actionLabel && (
             <Link
+              prefetch={false}
               href={actionHref}
               className="inline-flex items-center gap-1 text-xs font-semibold text-[#f35514] hover:underline sm:text-[13px]"
             >

@@ -35,8 +35,20 @@
 - [OSSP Odisha Scholarship Portal](https://trendingrightnow.online/ossp-odisha-scholarship-portal/): e-Medhabruti, Post-Matric, Nirman Shramik Kalyan Yojana, Krishi Vidya Nidhi, Green Passage & NPCI DBT guide.
 - [National Scholarship Portal (NSP)](https://trendingrightnow.online/national-scholarship-portal/): 14-digit OTR, FaceAuth KYC, PFMS status, Central Sector Scheme, and AICTE Pragati/Saksham.
 
-## School Board Hubs
-- [School Boards Hub](https://trendingrightnow.online/boards/): Consolidated CBSE, CHSE +2, and BSE HSC Odisha board guides and percentage calculators.
+## School Board Hubs (All-India 2026-27)
+- [India School Education Boards Hub (2026-27)](https://trendingrightnow.online/boards/): Complete directory covering CBSE, CISCE (ICSE & ISC), NIOS, IB, Cambridge, all 28 Indian states, and all 8 Union Territories with official portals and Class 10/12 guides.
+- [CBSE Board Profile (All-India)](https://trendingrightnow.online/boards/cbse/): Overview, exam system, passing marks, grading, and official cbse.gov.in links.
+- [ICSE Class 10 Board Profile (CISCE)](https://trendingrightnow.online/boards/icse/): Subjects, assessment split, passing rules, and cisce.org portal.
+- [ISC Class 12 Board Profile (CISCE)](https://trendingrightnow.online/boards/isc/): Stream rules, English requirement, passing marks, and cisce.org portal.
+- [NIOS Open Schooling Profile](https://trendingrightnow.online/boards/nios/): Secondary, Senior Secondary, On-Demand Exams, and nios.ac.in resources.
+- [Odisha State Boards Profile (BSE & CHSE)](https://trendingrightnow.online/boards/odisha/): HSC Class 10 & Plus Two Class 12 overview linking to Odisha board hubs.
+- [Maharashtra Board Profile (MSBSHSE)](https://trendingrightnow.online/boards/maharashtra/): SSC (Class 10) & HSC (Class 12) structure and mahahsscboard.in links.
+- [Bihar Board Profile (BSEB)](https://trendingrightnow.online/boards/bihar/): Matric & Intermediate pattern, marking rules, and biharboardonline.bihar.gov.in.
+- [Uttar Pradesh Board Profile (UPMSP)](https://trendingrightnow.online/boards/up/): High School & Intermediate exams and upmsp.edu.in portal.
+- [West Bengal Boards Profile (WBBSE & WBCHSE)](https://trendingrightnow.online/boards/west-bengal/): Madhyamik & Uchha Madhyamik structure and official portals.
+- [Tamil Nadu Board Profile (TN DGE)](https://trendingrightnow.online/boards/tamil-nadu/): SSLC (Class 10) & HSC (+1/+2) rules and dge.tn.gov.in links.
+- [Karnataka Board Profile (KSEAB)](https://trendingrightnow.online/boards/karnataka/): Unified SSLC & II PUC authority (merged KSEEB & DPUE).
+- [Kerala Boards Profile (Pareeksha Bhavan & DHSE)](https://trendingrightnow.online/boards/kerala/): SSLC & Plus Two grading, passing rules, and official portals.
 - [CBSE Board Exams 2027 Hub](https://trendingrightnow.online/cbse-board/): Nov 6, 2026 date sheet, Jan 1 – Feb 13 practicals, Class 10 Phase 1 & 2, Class 12 schedule, 50/20/30 exam pattern & 2026–27 SQPs.
 - [CBSE Date Sheet & Timings 2027](https://trendingrightnow.online/cbse-board-date-sheet-class-10-12/): Subject-wise Class 10 & Class 12 board exam dates, subject codes, and 10:30 AM – 1:30 PM timings.
 - [CBSE Class 10 Two-Phase Exam 2027 Guide](https://trendingrightnow.online/cbse-class-10-two-phase-exam/): Mandatory Phase 1 vs optional May Phase 2 rules, Best-of-Two scoring, and Essential Repeat trigger.
