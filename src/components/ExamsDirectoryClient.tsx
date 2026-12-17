@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import type { ExamCategory, ExamStatus } from '@/lib/exams';
+import { ExamLogo } from './ExamLogo';
 
 export interface ExamDirectoryCard {
   slug: string;
@@ -164,12 +165,17 @@ export function ExamsDirectoryClient({ exams }: { exams: ExamDirectoryCard[] }) 
                   </span>
                 </div>
 
-                <h2 className="text-base font-semibold leading-snug text-[#0f172a]">
-                  <Link href={`/exams/${exam.slug}/`} className="hover:text-[#f35514] hover:underline">
-                    {exam.shortName}
-                  </Link>
-                </h2>
-                <p className="mt-1 text-xs font-medium text-[#475569]">{exam.conductingBody}</p>
+                <div className="flex items-start gap-3">
+                  <ExamLogo slug={exam.slug} name={exam.shortName} size="md" />
+                  <div className="min-w-0 flex-1">
+                    <h2 className="text-base font-semibold leading-snug text-[#0f172a]">
+                      <Link href={`/exams/${exam.slug}/`} className="hover:text-[#f35514] hover:underline">
+                        {exam.shortName}
+                      </Link>
+                    </h2>
+                    <p className="mt-0.5 text-xs font-medium text-[#475569]">{exam.conductingBody}</p>
+                  </div>
+                </div>
 
                 <div className="mt-3 rounded-lg border border-[#f1f5f9] bg-[#f8fafc] px-3 py-2 text-xs">
                   <div className="text-[11px] font-medium text-[#475569]">Next Key Date</div>

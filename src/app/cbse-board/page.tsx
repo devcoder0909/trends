@@ -18,6 +18,7 @@ import {
   buildSimpleItemListSchema,
 } from '@/lib/schema/jsonld';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
+import { BoardLogo } from '@/components/BoardLogo';
 import { JsonLd } from '@/components/JsonLd';
 import { CbseFaqAccordion } from '@/components/CbseFaqAccordion';
 import { LatestNewsStrip } from '@/components/LatestNewsStrip';
@@ -213,17 +214,7 @@ export default async function CbseBoardHubPage() {
             </h1>
           </div>
 
-          <div className="shrink-0 overflow-hidden rounded-xl border border-[#e2e8f0] bg-[#d2ecf5] p-2 sm:w-32">
-            <img
-              src="/images/news/cbse-board-exam-2027.jpg"
-              alt={`Official CBSE emblem for CBSE Board Exams ${admissionYear}`}
-              width={780}
-              height={468}
-              loading="eager"
-              decoding="sync"
-              className="h-16 w-auto mx-auto object-contain sm:h-20"
-            />
-          </div>
+          <BoardLogo id="cbse" name="CBSE" size="lg" priority />
         </div>
 
         <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-[#f1f5f9] pt-3 text-xs text-[#475569]">

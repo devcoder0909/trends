@@ -9,6 +9,7 @@ import { JsonLd } from './JsonLd';
 import { CbseFaqAccordion } from './CbseFaqAccordion';
 import { LatestNewsStrip } from './LatestNewsStrip';
 import { CollegeCard } from './CollegeCard';
+import { ExamLogo } from './ExamLogo';
 import { EXAM_STATUS_BADGE } from './ExamsDirectoryClient';
 
 const TIMELINE_DOT: Record<'completed' | 'active' | 'upcoming', string> = {
@@ -136,21 +137,27 @@ export function NationalExamHubView({
       <Breadcrumbs items={breadcrumbs} />
 
       <section className="card-editorial p-5 sm:p-7">
-        <div className="mb-3 flex flex-wrap items-center gap-2 text-xs font-semibold">
-          <span className={`rounded-full border px-2.5 py-1 ${EXAM_STATUS_BADGE[exam.status]}`}>
-            {exam.status}
-          </span>
-          <span className="rounded-full bg-[#f1f5f9] px-2.5 py-1 text-[#0f172a]">
-            {exam.level} · {exam.category}
-          </span>
-          <span className="num-mono rounded-full bg-[#f8fafc] px-2.5 py-1 font-medium text-[#475569]">
-            Updated <time dateTime={exam.lastUpdated}>{exam.lastUpdated}</time>
-          </span>
-        </div>
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+          <div className="min-w-0 flex-1">
+            <div className="mb-3 flex flex-wrap items-center gap-2 text-xs font-semibold">
+              <span className={`rounded-full border px-2.5 py-1 ${EXAM_STATUS_BADGE[exam.status]}`}>
+                {exam.status}
+              </span>
+              <span className="rounded-full bg-[#f1f5f9] px-2.5 py-1 text-[#0f172a]">
+                {exam.level} · {exam.category}
+              </span>
+              <span className="num-mono rounded-full bg-[#f8fafc] px-2.5 py-1 font-medium text-[#475569]">
+                Updated <time dateTime={exam.lastUpdated}>{exam.lastUpdated}</time>
+              </span>
+            </div>
 
-        <h1 className="text-2xl font-semibold leading-tight tracking-[-0.5px] text-[#0f172a] sm:text-3xl">
-          {exam.name}: Dates, Syllabus, Pattern &amp; Accepting Colleges
-        </h1>
+            <h1 className="text-2xl font-semibold leading-tight tracking-[-0.5px] text-[#0f172a] sm:text-3xl">
+              {exam.name}: Dates, Syllabus, Pattern &amp; Accepting Colleges
+            </h1>
+          </div>
+
+          <ExamLogo slug={exam.slug} name={exam.shortName} size="lg" priority />
+        </div>
 
         <div className="mt-4 rounded-xl border border-[#ffcab8] bg-[#fff3ee]/70 p-4">
           <div className="text-[11px] font-semibold uppercase tracking-wide text-[#f35514]">
@@ -329,18 +336,24 @@ export function NationalExamSpokeView({
       <Breadcrumbs items={breadcrumbs} />
 
       <section className="card-editorial p-5 sm:p-7">
-        <div className="mb-2.5 flex flex-wrap items-center gap-2 text-xs font-semibold">
-          <span className={`rounded-full border px-2.5 py-0.5 ${EXAM_STATUS_BADGE[exam.status]}`}>
-            {exam.status}
-          </span>
-          <span className="num-mono rounded-full bg-[#f1f5f9] px-2.5 py-0.5 font-medium text-[#475569]">
-            Updated <time dateTime={exam.lastUpdated}>{exam.lastUpdated}</time>
-          </span>
-        </div>
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+          <div className="min-w-0 flex-1">
+            <div className="mb-2.5 flex flex-wrap items-center gap-2 text-xs font-semibold">
+              <span className={`rounded-full border px-2.5 py-0.5 ${EXAM_STATUS_BADGE[exam.status]}`}>
+                {exam.status}
+              </span>
+              <span className="num-mono rounded-full bg-[#f1f5f9] px-2.5 py-0.5 font-medium text-[#475569]">
+                Updated <time dateTime={exam.lastUpdated}>{exam.lastUpdated}</time>
+              </span>
+            </div>
 
-        <h1 className="text-2xl font-semibold leading-tight tracking-[-0.5px] text-[#0f172a] sm:text-3xl">
-          {exam.shortName} {sectionLabel}
-        </h1>
+            <h1 className="text-2xl font-semibold leading-tight tracking-[-0.5px] text-[#0f172a] sm:text-3xl">
+              {exam.shortName} {sectionLabel}
+            </h1>
+          </div>
+
+          <ExamLogo slug={exam.slug} name={exam.shortName} size="md" priority />
+        </div>
         <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#475569]">
           {exam.quickAnswer}
         </p>

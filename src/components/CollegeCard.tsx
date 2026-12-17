@@ -22,12 +22,30 @@ import {
   ScaleIcon,
 } from './Icons';
 
+export type CollegeCardCollege = Pick<
+  CompactCollegeInfo,
+  | 'slug'
+  | 'name'
+  | 'shortName'
+  | 'logoUrl'
+  | 'ownership'
+  | 'nirfSummary'
+  | 'naacGrade'
+  | 'courses'
+  | 'exams'
+  | 'courseFees'
+  | 'feeSummary'
+  | 'cardPackage'
+  | 'cityName'
+  | 'stateName'
+> & { placementSummary?: string | null };
+
 export function CollegeCard({
   college,
   priorityCourses,
   priorityExams,
 }: {
-  college: CompactCollegeInfo;
+  college: CollegeCardCollege;
   priorityCourses?: string[];
   priorityExams?: string[];
 }) {
@@ -67,7 +85,7 @@ export function CollegeCard({
   const feeAmount = formatFeeAmountOnly(rawPrimaryFee);
 
   const cardPkg =
-    college.cardPackage ?? formatSinglePackage(college.placementSummary);
+    college.cardPackage ?? formatSinglePackage(college.placementSummary ?? null);
 
   const seenExams = new Set<string>();
   const topExams: Array<{ raw: string; label: string; href: string | null }> = [];
@@ -94,7 +112,7 @@ export function CollegeCard({
 
         <div className="flex min-w-0 items-center gap-1.5 overflow-hidden">
           {compactNirf && (
-            <span className="num-mono shrink-0 rounded border border-[#ffcab8] bg-[#fff3ee] px-1.5 py-0.5 text-[10px] font-semibold text-[#f35514]">
+            <span className="num-mono shrink-0 rounded border border-[#ffcab8] bg-[#fff3ee] px-1.5 py-0.5 text-[10px] font-semibold text-[#c2410c]">
               {compactNirf}
             </span>
           )}
@@ -122,12 +140,12 @@ export function CollegeCard({
         />
         <div className="min-w-0 flex-1">
           <h3 className="line-clamp-2 min-h-[2.6rem] text-[14px] font-semibold leading-[1.3] text-[#0f172a] sm:text-[15px]">
-            <Link prefetch={false} href={`/colleges/${college.slug}/`} className="hover:text-[#f35514] hover:underline">
+            <Link prefetch={false} href={`/colleges/${college.slug}/`} className="hover:text-[#c2410c] hover:underline">
               {college.name}
             </Link>
           </h3>
           <p className="mt-1 flex items-center gap-1 truncate text-xs text-[#64748b]">
-            <MapPinIcon className="h-3.5 w-3.5 shrink-0 text-[#94a3b8]" />
+            <MapPinIcon className="h-3.5 w-3.5 shrink-0 text-[#64748b]" />
             <span className="truncate">{college.cityName}, {college.stateName || 'India'}</span>
           </p>
         </div>
@@ -146,7 +164,7 @@ export function CollegeCard({
             <div className="text-[10px] font-medium uppercase tracking-[0.3px] text-[#64748b]">
               {cardPkg ? (cardPkg.label === 'Median' ? 'Median Pkg' : cardPkg.label === 'Avg' ? 'Avg Pkg' : 'Stipend') : 'Median Pkg'}
             </div>
-            <div className={`num-mono mt-0.5 truncate text-[13px] font-semibold ${cardPkg ? 'text-[#15803d]' : 'text-[#94a3b8]'}`}>
+            <div className={`num-mono mt-0.5 truncate text-[13px] font-semibold ${cardPkg ? 'text-[#15803d]' : 'text-[#64748b]'}`}>
               {cardPkg ? cardPkg.value : '—'}
             </div>
           </div>
@@ -170,7 +188,7 @@ export function CollegeCard({
                     <Link
                       prefetch={false}
                       href={ex.href}
-                      className="truncate font-semibold text-[#f35514] hover:underline"
+                      className="truncate font-semibold text-[#c2410c] hover:underline"
                     >
                       {ex.label}
                     </Link>
@@ -180,7 +198,7 @@ export function CollegeCard({
                 </React.Fragment>
               ))
             ) : (
-              <span className="text-[#94a3b8]">—</span>
+              <span className="text-[#64748b]">—</span>
             )}
           </div>
         </div>
@@ -196,7 +214,7 @@ export function CollegeCard({
             aria-label={isSaved ? `Remove ${college.shortName} from shortlist` : `Save ${college.shortName}`}
             className={`inline-flex h-9 items-center gap-1 whitespace-nowrap rounded-lg px-2.5 text-xs font-medium transition sm:h-8 ${
               isSaved
-                ? 'border border-[#ffcab8] bg-[#fff3ee] text-[#f35514]'
+                ? 'border border-[#ffcab8] bg-[#fff3ee] text-[#c2410c]'
                 : 'border border-[#e2e8f0] bg-white text-[#475569] hover:bg-[#f8fafc] hover:text-[#0f172a]'
             }`}
           >
@@ -223,7 +241,7 @@ export function CollegeCard({
         <Link
           prefetch={false}
           href={`/colleges/${college.slug}/`}
-          className="inline-flex h-9 items-center gap-1 whitespace-nowrap rounded-lg bg-[#f35514] px-3 text-xs font-semibold text-white transition hover:bg-[#9a3412] sm:h-8"
+          className="inline-flex h-9 items-center gap-1 whitespace-nowrap rounded-lg bg-[#c2410c] px-3 text-xs font-semibold text-white transition hover:bg-[#9a3412] sm:h-8"
         >
           <span>View College</span>
           <ArrowRightIcon className="h-3.5 w-3.5" />

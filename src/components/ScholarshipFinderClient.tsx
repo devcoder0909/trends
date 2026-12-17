@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import type { OdishaScholarshipScheme } from '@/lib/seo/scholarships';
+import { ScholarshipLogo } from './ScholarshipLogo';
 
 interface ScholarshipFinderClientProps {
   schemes: OdishaScholarshipScheme[];
@@ -156,13 +157,18 @@ export function ScholarshipFinderClient({ schemes }: ScholarshipFinderClientProp
           <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
             {matchingSchemes.map((s) => (
               <div key={s.id} className="card-editorial p-5">
-                <div className="flex flex-wrap items-start justify-between gap-2">
-                  <div className="text-sm font-semibold text-[#0f172a]">{s.name}</div>
-                  <span className="num-mono rounded-full bg-[#f0fdf4] px-2.5 py-0.5 text-xs font-semibold text-[#15803d]">
-                    {s.benefitAmount}
-                  </span>
+                <div className="flex items-start gap-3">
+                  <ScholarshipLogo id={s.id} name={s.name} size="sm" />
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <div className="text-sm font-semibold text-[#0f172a]">{s.name}</div>
+                      <span className="num-mono rounded-full bg-[#f0fdf4] px-2.5 py-0.5 text-xs font-semibold text-[#15803d]">
+                        {s.benefitAmount}
+                      </span>
+                    </div>
+                    <div className="mt-1 text-xs font-medium text-[#ff5522]">{s.department}</div>
+                  </div>
                 </div>
-                <div className="mt-1 text-xs font-medium text-[#ff5522]">{s.department}</div>
                 <div className="mt-2 text-xs leading-relaxed text-[#475569]">
                   <strong className="text-[#0f172a]">Requirement:</strong> {s.minMarksLabel} · {s.incomeLimitLabel}
                 </div>

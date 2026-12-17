@@ -12,6 +12,7 @@ import {
 import { getBoardPillarRichContent } from '@/lib/seo/board-content';
 import { JsonLd } from './JsonLd';
 import { Breadcrumbs } from './Breadcrumbs';
+import { BoardLogo } from './BoardLogo';
 import { BoardSeoSections } from './BoardSeoSections';
 import { OdishaBoardPercentageCalculator } from './OdishaBoardPercentageCalculator';
 
@@ -146,21 +147,32 @@ export function ChseBseView({ page, allBoardPillars, unifiedDirectoryPages }: Ch
       <Breadcrumbs items={breadcrumbs} />
 
       <section className="card-editorial p-6 sm:p-8">
-        <div className="mb-3 flex flex-wrap gap-2 text-xs font-medium">
-          <span className="rounded-full border border-[#ffcab8] bg-[#fff3ee] px-2.5 py-1 text-[#ff5522]">
-            {page.badgeLabel}
-          </span>
-          <span className="rounded-full bg-[#f0fdf4] px-2.5 py-1 text-[#15803d]">
-            {page.boardLevel}
-          </span>
-          <span className="num-mono rounded-full bg-[#f1f5f9] px-3 py-1 text-[#475569]">
-            Session {academicSession} · Updated {lastUpdatedDisplay}
-          </span>
-        </div>
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+          <div className="min-w-0 flex-1">
+            <div className="mb-3 flex flex-wrap gap-2 text-xs font-medium">
+              <span className="rounded-full border border-[#ffcab8] bg-[#fff3ee] px-2.5 py-1 text-[#ff5522]">
+                {page.badgeLabel}
+              </span>
+              <span className="rounded-full bg-[#f0fdf4] px-2.5 py-1 text-[#15803d]">
+                {page.boardLevel}
+              </span>
+              <span className="num-mono rounded-full bg-[#f1f5f9] px-3 py-1 text-[#475569]">
+                Session {academicSession} · Updated {lastUpdatedDisplay}
+              </span>
+            </div>
 
-        <h1 className="text-2xl font-semibold tracking-[-0.6px] text-[#0f172a] sm:text-3xl">
-          {page.h1}
-        </h1>
+            <h1 className="text-2xl font-semibold tracking-[-0.6px] text-[#0f172a] sm:text-3xl">
+              {page.h1}
+            </h1>
+          </div>
+
+          <BoardLogo
+            id={page.slug.includes('bse-odisha') ? 'odisha-bse' : 'odisha-chse'}
+            name={page.slug.includes('bse-odisha') ? 'BSE Odisha' : 'CHSE Odisha'}
+            size="md"
+            priority
+          />
+        </div>
         <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-[#475569] sm:text-base">{page.description}</p>
       </section>
 

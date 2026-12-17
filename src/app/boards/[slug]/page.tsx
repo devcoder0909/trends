@@ -15,6 +15,7 @@ import {
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { JsonLd } from '@/components/JsonLd';
 import { ArrowRightIcon, ExternalLinkIcon } from '@/components/Icons';
+import { BoardLogo } from '@/components/BoardLogo';
 
 export const dynamicParams = false;
 
@@ -78,21 +79,27 @@ export default async function BoardProfilePage({
       <Breadcrumbs items={breadcrumbs} />
 
       <section className="card-editorial space-y-3 p-5 sm:p-7">
-        <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
-          <span className="rounded-full border border-[#ffcab8] bg-[#fff3ee] px-2.5 py-0.5 text-[#f35514]">
-            {board.category} Board
-          </span>
-          <span className="rounded-full bg-[#f0fdf4] px-2.5 py-0.5 text-[#15803d]">
-            {board.classesLabel}
-          </span>
-          <span className="num-mono rounded-full bg-[#f1f5f9] px-2.5 py-0.5 text-[#475569]">
-            Session {academicSession} · Updated {lastUpdatedDisplay}
-          </span>
-        </div>
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+          <div className="min-w-0 flex-1 space-y-3">
+            <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
+              <span className="rounded-full border border-[#ffcab8] bg-[#fff3ee] px-2.5 py-0.5 text-[#f35514]">
+                {board.category} Board
+              </span>
+              <span className="rounded-full bg-[#f0fdf4] px-2.5 py-0.5 text-[#15803d]">
+                {board.classesLabel}
+              </span>
+              <span className="num-mono rounded-full bg-[#f1f5f9] px-2.5 py-0.5 text-[#475569]">
+                Session {academicSession} · Updated {lastUpdatedDisplay}
+              </span>
+            </div>
 
-        <h1 className="text-2xl font-semibold leading-tight tracking-[-0.5px] text-[#0f172a] sm:text-3xl">
-          {board.h1}
-        </h1>
+            <h1 className="text-2xl font-semibold leading-tight tracking-[-0.5px] text-[#0f172a] sm:text-3xl">
+              {board.h1}
+            </h1>
+          </div>
+
+          <BoardLogo id={board.slug} name={board.shortName} size="lg" priority />
+        </div>
         <p className="max-w-3xl text-sm leading-relaxed text-[#475569] sm:text-base">{board.overview}</p>
 
         <div className="flex flex-wrap gap-2 pt-1">

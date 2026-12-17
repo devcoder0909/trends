@@ -12,6 +12,7 @@ import {
   type IndiaRegion,
 } from '@/lib/seo/india-boards';
 import { ArrowRightIcon, ExternalLinkIcon, SearchIcon, XIcon } from './Icons';
+import { BoardLogo } from './BoardLogo';
 
 type BoardFilterKey = 'all' | 'national' | 'state' | 'ut' | 'class10' | 'class12';
 
@@ -228,9 +229,12 @@ export function IndiaBoardsDirectory() {
                     onClick={() => setDropdownOpen(false)}
                     className="flex items-center justify-between gap-2 rounded-lg px-3 py-2 transition hover:bg-[#fff3ee]"
                   >
-                    <div className="min-w-0">
-                      <div className="truncate text-[13px] font-semibold text-[#0f172a]">{res.label}</div>
-                      <div className="truncate text-[11px] text-[#64748b]">{res.sub}</div>
+                    <div className="flex min-w-0 items-center gap-2.5">
+                      <BoardLogo id={res.entry.id} name={res.entry.name} size="xs" />
+                      <div className="min-w-0">
+                        <div className="truncate text-[13px] font-semibold text-[#0f172a]">{res.label}</div>
+                        <div className="truncate text-[11px] text-[#64748b]">{res.sub}</div>
+                      </div>
                     </div>
                     <ArrowRightIcon className="h-3.5 w-3.5 shrink-0 text-[#f35514]" />
                   </Link>
@@ -289,7 +293,10 @@ export function IndiaBoardsDirectory() {
                     Class {board.classes.join(' & ')}
                   </span>
                 </div>
-                <h3 className="mt-2.5 text-base font-semibold text-[#0f172a]">{board.name}</h3>
+                <div className="mt-2.5 flex items-center gap-3">
+                  <BoardLogo id={board.id} name={board.name} size="md" priority />
+                  <h3 className="text-base font-semibold text-[#0f172a]">{board.name}</h3>
+                </div>
                 <p className="mt-1 text-xs leading-relaxed text-[#475569]">{board.summary}</p>
                 <div className="mt-2.5 space-y-1 text-xs text-[#334155]">
                   {board.boards.map((auth) => (
@@ -356,10 +363,13 @@ export function IndiaBoardsDirectory() {
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
             {intlCards.map((intl) => (
               <div key={intl.id} id={`board-${intl.id}`} className="flex items-start justify-between gap-3 rounded-lg border border-[#e2e8f0] bg-white p-3">
-                <div className="min-w-0">
-                  <div className="text-sm font-semibold text-[#0f172a]">{intl.name}</div>
-                  <div className="mt-0.5 text-xs text-[#475569]">
-                    {intl.boards[0].name} · {intl.boards[0].level}
+                <div className="flex min-w-0 items-center gap-2.5">
+                  <BoardLogo id={intl.id} name={intl.name} size="sm" />
+                  <div className="min-w-0">
+                    <div className="text-sm font-semibold text-[#0f172a]">{intl.name}</div>
+                    <div className="mt-0.5 text-xs text-[#475569]">
+                      {intl.boards[0].name} · {intl.boards[0].level}
+                    </div>
                   </div>
                 </div>
                 <a
@@ -445,7 +455,10 @@ export function IndiaBoardsDirectory() {
                     Class {entry.classes.join(' & ')}
                   </span>
                 </div>
-                <div className="mt-1 text-sm font-semibold text-[#0f172a]">{entry.name}</div>
+                <div className="mt-1.5 flex items-center gap-2.5">
+                  <BoardLogo id={entry.id} name={entry.name} size="sm" />
+                  <div className="min-w-0 text-sm font-semibold text-[#0f172a]">{entry.name}</div>
+                </div>
                 <div className="mt-1 space-y-0.5 text-xs text-[#475569]">
                   {entry.boards.map((b) => (
                     <div key={b.shortName} className="flex items-center justify-between gap-2">
@@ -493,7 +506,10 @@ export function IndiaBoardsDirectory() {
             <article key={st.id} id={`board-${st.id}`} className="card-editorial flex flex-col justify-between p-3.5">
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <h3 className="text-[13px] font-semibold text-[#0f172a]">{st.name}</h3>
+                  <div className="flex min-w-0 items-center gap-2">
+                    <BoardLogo id={st.id} name={st.name} size="sm" />
+                    <h3 className="truncate text-[13px] font-semibold text-[#0f172a]">{st.name}</h3>
+                  </div>
                   <span className="num-mono shrink-0 rounded bg-[#f1f5f9] px-1.5 py-0.5 text-[10px] font-semibold text-[#334155]">
                     {st.classes.join(' & ')}
                   </span>
@@ -545,7 +561,10 @@ export function IndiaBoardsDirectory() {
           {UT_BOARDS_DIRECTORY.map((ut) => (
             <article key={ut.id} id={`board-${ut.id}`} className="card-editorial p-3.5">
               <div className="flex items-start justify-between gap-2">
-                <h3 className="text-[13px] font-semibold leading-snug text-[#0f172a]">{ut.name}</h3>
+                <div className="flex min-w-0 items-center gap-2">
+                  <BoardLogo id={ut.id} name={ut.name} size="sm" />
+                  <h3 className="text-[13px] font-semibold leading-snug text-[#0f172a]">{ut.name}</h3>
+                </div>
                 <span className="num-mono shrink-0 rounded bg-[#f1f5f9] px-1.5 py-0.5 text-[10px] font-semibold text-[#334155]">
                   {ut.classes.join(' & ')}
                 </span>

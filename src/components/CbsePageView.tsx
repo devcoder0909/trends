@@ -15,6 +15,7 @@ import { buildDeepPageFaqs } from '@/lib/seo/cbse-deep-guide';
 import { CbseDeepGuideSections } from './CbseDeepGuideSections';
 import { JsonLd } from './JsonLd';
 import { Breadcrumbs } from './Breadcrumbs';
+import { BoardLogo } from './BoardLogo';
 import { BoardSeoSections } from './BoardSeoSections';
 import { CbsePercentageCalculator } from './CbsePercentageCalculator';
 import { CbseFaqAccordion } from './CbseFaqAccordion';
@@ -132,21 +133,27 @@ export function CbsePageView({ page, allCbsePages, unifiedDirectoryPages }: Cbse
       <Breadcrumbs items={breadcrumbs} />
 
       <section className="card-editorial p-5 sm:p-7">
-        <div className="mb-3 flex flex-wrap gap-2 text-xs font-medium">
-          <span className="rounded-full border border-[#ffcab8] bg-[#fff3ee] px-2.5 py-1 font-semibold text-[#f35514]">
-            {page.badgeLabel}
-          </span>
-          <span className="rounded-full border border-[#bbf7d0] bg-[#f0fdf4] px-2.5 py-1 font-semibold text-[#15803d]">
-            {page.classLevel}
-          </span>
-          <span className="num-mono rounded-full bg-[#f1f5f9] px-3 py-1 text-[#475569]">
-            Session {academicSession}
-          </span>
-        </div>
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+          <div className="min-w-0 flex-1">
+            <div className="mb-3 flex flex-wrap gap-2 text-xs font-medium">
+              <span className="rounded-full border border-[#ffcab8] bg-[#fff3ee] px-2.5 py-1 font-semibold text-[#f35514]">
+                {page.badgeLabel}
+              </span>
+              <span className="rounded-full border border-[#bbf7d0] bg-[#f0fdf4] px-2.5 py-1 font-semibold text-[#15803d]">
+                {page.classLevel}
+              </span>
+              <span className="num-mono rounded-full bg-[#f1f5f9] px-3 py-1 text-[#475569]">
+                Session {academicSession}
+              </span>
+            </div>
 
-        <h1 className="text-2xl font-semibold leading-tight tracking-[-0.5px] text-[#0f172a] sm:text-3xl">
-          {page.h1}
-        </h1>
+            <h1 className="text-2xl font-semibold leading-tight tracking-[-0.5px] text-[#0f172a] sm:text-3xl">
+              {page.h1}
+            </h1>
+          </div>
+
+          <BoardLogo id="cbse" name="CBSE" size="md" priority />
+        </div>
 
         <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-[#f1f5f9] pt-3 text-xs text-[#475569]">
           <span>

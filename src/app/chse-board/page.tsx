@@ -12,6 +12,7 @@ import {
   type FaqItem,
 } from '@/lib/schema/jsonld';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
+import { BoardLogo } from '@/components/BoardLogo';
 import { JsonLd } from '@/components/JsonLd';
 import { LatestNewsStrip } from '@/components/LatestNewsStrip';
 
@@ -125,19 +126,28 @@ export default async function ChseBoardHubPage() {
       <Breadcrumbs items={breadcrumbs} />
 
       <section className="card-editorial p-6 sm:p-8">
-        <div className="mb-3 flex flex-wrap gap-2 text-xs font-medium">
-          <span className="rounded-full bg-[#f0fdf4] px-2.5 py-1 text-[#15803d]">
-            Dedicated CHSE &amp; Odisha Board Hub
-          </span>
-          <span className="num-mono rounded-full bg-[#f1f5f9] px-3 py-1 text-[#0f172a]">
-            {odishaPillars.length} CHSE &amp; BSE Guides
-          </span>
-          <span className="num-mono rounded-full bg-[#f1f5f9] px-3 py-1 text-[#475569]">
-            Session {academicSession} · Updated {lastUpdatedDisplay}
-          </span>
-        </div>
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+          <div className="min-w-0 flex-1">
+            <div className="mb-3 flex flex-wrap gap-2 text-xs font-medium">
+              <span className="rounded-full bg-[#f0fdf4] px-2.5 py-1 text-[#15803d]">
+                Dedicated CHSE &amp; Odisha Board Hub
+              </span>
+              <span className="num-mono rounded-full bg-[#f1f5f9] px-3 py-1 text-[#0f172a]">
+                {odishaPillars.length} CHSE &amp; BSE Guides
+              </span>
+              <span className="num-mono rounded-full bg-[#f1f5f9] px-3 py-1 text-[#475569]">
+                Session {academicSession} · Updated {lastUpdatedDisplay}
+              </span>
+            </div>
 
-        <h1 className="text-2xl font-semibold tracking-[-0.6px] text-[#0f172a] sm:text-3xl">{h1}</h1>
+            <h1 className="text-2xl font-semibold tracking-[-0.6px] text-[#0f172a] sm:text-3xl">{h1}</h1>
+          </div>
+
+          <div className="flex shrink-0 items-center gap-2">
+            <BoardLogo id="odisha-chse" name="CHSE Odisha" size="lg" priority />
+            <BoardLogo id="odisha-bse" name="BSE Odisha" size="lg" priority />
+          </div>
+        </div>
         <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-[#475569] sm:text-base">{description}</p>
 
         <div className="mt-4 flex flex-wrap gap-2">

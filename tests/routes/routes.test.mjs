@@ -836,3 +836,55 @@ test('Ranking expansion: 8 consolidated redirects, 5 unlocked cutoff pages, 25 b
   assert.equal((await fs.stat(path.resolve('out/news/jee-advanced-2027-exam-date-iit-delhi/index.html'))).isFile(), true);
   assert.equal((await fs.stat(path.resolve('out/news/kiitee-saat-2027-registration-open/index.html'))).isFile(), true);
 });
+
+test('External board logos render from upload.wikimedia.org with CSP and no-referrer policy', async () => {
+  const headers = await fs.readFile(path.resolve('out/_headers'), 'utf8');
+  assert.match(headers, /img-src\s+[^;\n]*https:\/\/upload\.wikimedia\.org/i, 'CSP img-src must allow https://upload.wikimedia.org');
+
+  const { getBoardLogoUrl } = await import('../../src/lib/seo/board-logos.ts');
+  const boardSlugs = (await fs.readdir(path.resolve('out/boards'), { withFileTypes: true }))
+    .filter((d) => d.isDirectory())
+    .map((d) => d.name);
+  assert.equal(boardSlugs.length >= 25, true, `Expected >=25 board profile directories, got ${boardSlugs.length}`);
+  for (const slug of boardSlugs) {
+    const url = getBoardLogoUrl(slug);
+    assert.match(url || '', /^https:\/\/upload\.wikimedia\.org\//, `Missing external logo for board profile "${slug}"`);
+    const html = await fs.readFile(path.resolve('out/boards', slug, 'index.html'), 'utf8');
+    assert.equal(html.includes('https://upload.wikimedia.org/'), true, `boards/${slug}/ must render external Wikimedia board logo`);
+    assert.match(html, /referrerpolicy="no-referrer"/i, `boards/${slug}/ must set referrerpolicy="no-referrer" on external logos`);
+  }
+
+  for (const rel of [
+    'boards/index.html',
+    'cbse-board/index.html',
+    'chse-board/index.html',
+    'exams/index.html',
+    'national-scholarship-portal/index.html',
+    'ossp-odisha-scholarship-portal/index.html',
+  ]) {
+    const html = await fs.readFile(path.resolve('out', rel), 'utf8');
+    assert.equal(html.includes('https://upload.wikimedia.org/'), true, `${rel} must render external Wikimedia logo`);
+    assert.match(html, /referrerpolicy="no-referrer"/i, `${rel} must set referrerpolicy="no-referrer" on external logos`);
+  }
+
+  const { getScholarshipLogoUrl } = await import('../../src/lib/seo/scholarship-logos.ts');
+  for (const file of ['data/seo/nsp.json', 'data/seo/scholarships.json']) {
+    const dataset = JSON.parse(await fs.readFile(path.resolve(file), 'utf8'));
+    for (const s of dataset.schemes) {
+      const url = getScholarshipLogoUrl(s.id);
+      assert.match(url || '', /^https:\/\/upload\.wikimedia\.org\//, `Missing external logo for scholarship "${s.id}"`);
+    }
+  }
+
+  const { getExamLogoUrl } = await import('../../src/lib/seo/exam-logos.ts');
+  const examFiles = (await fs.readdir(path.resolve('data/exams'))).filter((f) => f.endsWith('.json'));
+  assert.equal(examFiles.length >= 14, true, `Expected >=14 exam JSON files, got ${examFiles.length}`);
+  for (const file of examFiles) {
+    const slug = file.replace(/\.json$/, '');
+    const url = getExamLogoUrl(slug);
+    assert.match(url || '', /^https:\/\/upload\.wikimedia\.org\//, `Missing external logo for exam "${slug}"`);
+    const html = await fs.readFile(path.resolve('out/exams', slug, 'index.html'), 'utf8');
+    assert.equal(html.includes('https://upload.wikimedia.org/'), true, `exams/${slug}/ must render external Wikimedia exam logo`);
+    assert.match(html, /referrerpolicy="no-referrer"/i, `exams/${slug}/ must set referrerpolicy="no-referrer" on external logos`);
+  }
+});

@@ -1,26 +1,38 @@
+import { Fragment } from 'react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { getCompactColleges } from '@/lib/data/colleges';
 import { buildCourseNavItems } from '@/lib/data/course-nav';
 import { getRankedSlugsByCourseMap } from '@/lib/seo/programmatic-taxonomy';
 import { HUB_DEFINITIONS } from '@/lib/seo/hubs';
-import { getUnifiedCbsePages } from '@/lib/seo/cbse';
 import {
   getEntranceExamHubs,
   getInteractiveTools,
-  getUnifiedBoardPillars,
 } from '@/lib/seo/expansion';
 import { getComparisonPages, getUnifiedFlatPages } from '@/lib/seo/pillars';
+import { DEDICATED_BOARD_PROFILES } from '@/lib/seo/india-boards';
+import { getNspDataset } from '@/lib/seo/nsp';
+import { getOdishaScholarshipDataset } from '@/lib/seo/scholarships';
+import { getAllExams } from '@/lib/exams';
 import { getAllNews } from '@/lib/news';
 import { buildNextMetadata, SITE_NAME, SITE_URL } from '@/lib/seo/meta';
 import { getSeoYear } from '@/lib/seo/year';
 import { smartTitle } from '@/lib/seo/seo-core';
-import { buildOrganizationSchema, buildWebsiteSchema } from '@/lib/schema/jsonld';
+import {
+  buildFaqSchema,
+  buildOrganizationSchema,
+  buildSimpleItemListSchema,
+  buildWebsiteSchema,
+  type FaqItem,
+} from '@/lib/schema/jsonld';
 import { JsonLd } from '@/components/JsonLd';
-import { CourseNavChips } from '@/components/CourseNavChips';
-import { CollegeCard } from '@/components/CollegeCard';
+import { HomeHeroSearch } from '@/components/HomeHeroSearch';
+import { HomeExamsShowcase } from '@/components/HomeExamsShowcase';
+import { CollegeCard, type CollegeCardCollege } from '@/components/CollegeCard';
 import { HorizontalCarousel } from '@/components/HorizontalCarousel';
 import { LatestNewsStrip } from '@/components/LatestNewsStrip';
+import { BoardLogo } from '@/components/BoardLogo';
+import { ScholarshipLogo } from '@/components/ScholarshipLogo';
 import {
   ArrowRightIcon,
   AwardIcon,
@@ -29,12 +41,12 @@ import {
   BuildingIcon,
   CalculatorIcon,
   CheckCircleIcon,
+  ChevronDownIcon,
   ChevronRightIcon,
   CodeIcon,
   CompassIcon,
   CpuIcon,
   FileCheckIcon,
-  FilterIcon,
   FlaskIcon,
   GraduationCapIcon,
   LandmarkIcon,
@@ -53,273 +65,445 @@ export function generateMetadata(): Metadata {
       `India College & Exam Hub: Colleges, CBSE & Exams ${academicSession}`,
       `India College & Exam Hub (${academicSession}) - Fees & Exams`,
     ],
-    description: `Explore JEE Main, NEET UG, CUET, GATE, CLAT, CBSE & state boards, scholarships, exam news, and verified colleges across India (${academicSession}).`,
+    description: `Explore verified colleges, 14 entrance exams, CBSE & 25 school board hubs, free calculators, scholarships, and exam alerts across India for ${academicSession}.`,
     pathname: '/',
   });
 }
 
-function renderStreamIcon(slug: string) {
-  if (slug.includes('engineering') || slug.includes('btech') || slug.includes('diploma')) {
-    return <CpuIcon className="h-4 w-4 text-[#f35514]" />;
+function renderGoalIcon(key: string, active: boolean) {
+  const tone = active ? 'text-white' : 'text-[#475569]';
+  switch (key) {
+    case 'all':
+      return <CompassIcon className={`h-4 w-4 shrink-0 ${tone}`} />;
+    case 'engineering':
+    case 'btech':
+    case 'mtech':
+    case 'polytechnic':
+      return <CpuIcon className={`h-4 w-4 shrink-0 ${active ? 'text-white' : 'text-[#c2410c]'}`} />;
+    case 'management':
+    case 'mba':
+    case 'bba':
+      return <BriefcaseIcon className={`h-4 w-4 shrink-0 ${active ? 'text-white' : 'text-[#c2410c]'}`} />;
+    case 'bca':
+    case 'mca':
+      return <CodeIcon className={`h-4 w-4 shrink-0 ${active ? 'text-white' : 'text-[#0369a1]'}`} />;
+    case 'mha':
+    case 'medical':
+      return <StethoscopeIcon className={`h-4 w-4 shrink-0 ${active ? 'text-white' : 'text-[#15803d]'}`} />;
+    case 'science':
+    case 'bsc':
+    case 'msc':
+      return <FlaskIcon className={`h-4 w-4 shrink-0 ${active ? 'text-white' : 'text-[#0369a1]'}`} />;
+    case 'law':
+      return <ScaleIcon className={`h-4 w-4 shrink-0 ${tone}`} />;
+    default:
+      return <GraduationCapIcon className={`h-4 w-4 shrink-0 ${tone}`} />;
   }
-  if (slug.includes('mba') || slug.includes('bba') || slug.includes('management')) {
-    return <BriefcaseIcon className="h-4 w-4 text-[#f35514]" />;
-  }
-  if (slug.includes('medical') || slug.includes('pharmacy') || slug.includes('nursing')) {
-    return <StethoscopeIcon className="h-4 w-4 text-[#15803d]" />;
-  }
-  if (slug.includes('bca') || slug.includes('mca')) {
-    return <CodeIcon className="h-4 w-4 text-[#0369a1]" />;
-  }
-  if (slug.includes('bsc') || slug.includes('msc') || slug.includes('science')) {
-    return <FlaskIcon className="h-4 w-4 text-[#0369a1]" />;
-  }
-  if (slug.includes('law')) {
-    return <ScaleIcon className="h-4 w-4 text-[#475569]" />;
-  }
-  if (slug.includes('government') || slug.includes('autonomous') || slug.includes('universities')) {
-    return <LandmarkIcon className="h-4 w-4 text-[#15803d]" />;
-  }
-  return <BuildingIcon className="h-4 w-4 text-[#475569]" />;
 }
 
+const FEATURED_BOARDS = [
+  {
+    id: 'cbse',
+    name: 'CBSE',
+    subtitle: 'National · Class 10 & 12',
+    meta: 'NCERT syllabus, SQPs & 2027 schedule',
+    href: '/cbse-board/',
+  },
+  {
+    id: 'odisha-chse',
+    name: 'CHSE Odisha',
+    subtitle: 'State · Plus Two (+2)',
+    meta: 'Admit cards, syllabus & SAMS admission',
+    href: '/chse-board/',
+  },
+  {
+    id: 'cisce',
+    name: 'CISCE (ICSE / ISC)',
+    subtitle: 'National · Class 10 & 12',
+    meta: 'ICSE & ISC regulations and passing norms',
+    href: '/boards/icse/',
+  },
+  {
+    id: 'nios',
+    name: 'NIOS',
+    subtitle: 'National · Open Schooling',
+    meta: 'Secondary, Sr. Secondary & On-Demand exams',
+    href: '/boards/nios/',
+  },
+] as const;
+
+const HOME_FAQS: FaqItem[] = [
+  {
+    question: 'Do I need to create an account or verify a phone number to use calculators or compare colleges?',
+    answer:
+      'No. All calculators, rank and percentile estimators, college shortlisting, and side-by-side comparison tools run locally in your browser without login, OTP verification, or spam calls.',
+  },
+  {
+    question: 'How are college fees, rankings, exams, and board details verified?',
+    answer:
+      'Every profile links directly to official sources such as NTA, JoSAA, NEET counselling authorities, CBSE, CHSE Odisha, state board websites, NSP, OSSP, and institutional portals. Read our Editorial Policy & Data Sources page for verification rules.',
+  },
+  {
+    question: 'Which areas of Indian education does this platform currently cover?',
+    answer:
+      'The platform covers 14 national and state entrance exams, 25 dedicated school board profiles within our All-India boards directory (5 national/international bodies, 28 states, and 8 UTs), NSP central scholarships, and verified college directories currently focused on Odisha campuses.',
+  },
+  {
+    question: 'Are college rankings or featured placements sponsored?',
+    answer:
+      'No. We do not sell sponsored rankings, lead-generation slots, or paid placements. NIRF 2025 ranks, fees, and median or average package figures are published strictly from verified institutional disclosures.',
+  },
+  {
+    question: 'How do Save and Compare work without signing in?',
+    answer:
+      'Shortlisted colleges and comparison selections are stored privately in your own browser storage. You can save and compare up to three campuses side by side immediately without sharing your email or phone number.',
+  },
+];
+
 export default async function HomePage() {
-  const [colleges, unifiedPages, cbsePages, boardPillars, examHubs, interactiveTools, comparisonPages, rankedSlugsMap, allNews] =
-    await Promise.all([
-      getCompactColleges(),
-      getUnifiedFlatPages(),
-      getUnifiedCbsePages(),
-      getUnifiedBoardPillars(),
-      getEntranceExamHubs(),
-      getInteractiveTools(),
-      getComparisonPages(),
-      getRankedSlugsByCourseMap(),
-      getAllNews(),
-    ]);
-  const latestNews = allNews.slice(0, 4);
+  const [
+    colleges,
+    unifiedPages,
+    exams,
+    examHubs,
+    interactiveTools,
+    comparisonPages,
+    rankedSlugsMap,
+    allNews,
+    nspData,
+    osspData,
+  ] = await Promise.all([
+    getCompactColleges(),
+    getUnifiedFlatPages(),
+    getAllExams(),
+    getEntranceExamHubs(),
+    getInteractiveTools(),
+    getComparisonPages(),
+    getRankedSlugsByCourseMap(),
+    getAllNews(),
+    getNspDataset(),
+    getOdishaScholarshipDataset(),
+  ]);
+
+  const { currentYear, academicSession } = getSeoYear();
+  const latestNews = allNews.slice(0, 5);
 
   const courseNavItems = buildCourseNavItems(colleges, {
     activeKey: 'all',
     rankedSlugsByCourse: rankedSlugsMap,
   });
 
-  const { currentYear, academicSession } = getSeoYear();
-  const featuredColleges = colleges.filter((c) => c.isFlagship).slice(0, 12);
-  const streamHubs = HUB_DEFINITIONS.filter((h) => h.kind === 'stream' || h.kind === 'institution' || h.kind === 'ownership');
+  // Pass only fields rendered by CollegeCard to keep inline RSC payload lean
+  const featuredColleges: CollegeCardCollege[] = colleges
+    .filter((c) => c.isFlagship)
+    .slice(0, 12)
+    .map((c) => ({
+      slug: c.slug,
+      name: c.name,
+      shortName: c.shortName,
+      logoUrl: c.logoUrl,
+      ownership: c.ownership,
+      nirfSummary: c.nirfSummary,
+      naacGrade: c.naacGrade,
+      courses: c.courses,
+      exams: c.exams,
+      courseFees: c.courseFees,
+      feeSummary: c.feeSummary,
+      cardPackage: c.cardPackage,
+      placementSummary: c.cardPackage ? null : c.placementSummary,
+      cityName: c.cityName,
+      stateName: c.stateName,
+    }));
+
+  const examShowcaseItems = exams.map((e) => ({
+    slug: e.slug,
+    shortName: e.shortName,
+    category: e.category,
+    conductingBody: e.conductingBody,
+    level: e.level,
+    status: e.status,
+    nextKeyDate: e.nextKeyDate,
+  }));
+
+  const streamHubs = HUB_DEFINITIONS.filter(
+    (h) => h.kind === 'stream' || h.kind === 'institution' || h.kind === 'ownership',
+  );
   const cityHubs = unifiedPages.filter((p) => p.kind === 'city-hub' || p.hubDefinition?.kind === 'city');
   const pillarGuides = unifiedPages.filter((p) => p.kind === 'pillar-guide');
   const topLists = unifiedPages.filter((p) => p.kind === 'top-list');
   const courseWisePages = unifiedPages
     .filter((p) => p.kind === 'course-wise' && p.slug !== 'top-diploma-colleges-in-odisha')
     .slice(0, 10);
-
-  const pillarGuideCards = [
-    ...pillarGuides.map((g) => ({
-      slug: g.slug,
-      href: `/${g.slug}/`,
-      badgeLabel: g.badgeLabel,
-      h1: g.h1,
-    })),
-    {
-      slug: 'national-scholarship-portal',
-      href: '/national-scholarship-portal/',
-      badgeLabel: 'Central Scholarship Guide',
-      h1: `National Scholarship Portal (${currentYear}): 14-Digit OTR, CSSS & PFMS`,
-    },
-  ].slice(0, 6);
-
   const longtailAndFocused = unifiedPages.filter(
     (p) => p.kind === 'longtail-directory' || p.kind === 'keyword-directory',
   );
-  const cbseMainAndFunnels = cbsePages.filter((c) => c.kind === 'cbse-pillar' || c.kind === 'cbse-funnel');
-  const cbseSubjects = cbsePages.filter((c) => c.kind === 'cbse-subject');
+
+  const featuredTools = [
+    {
+      href: '/tools/board-percentage-calculator/',
+      title: 'All-India Board % Calculator',
+      tag: 'CBSE · ICSE · State Boards',
+      featured: true,
+    },
+    {
+      href: '/tools/marks-percentile-estimator/',
+      title: 'JEE & NEET Marks-to-Percentile',
+      tag: 'Interactive Estimator',
+      featured: false,
+    },
+    ...interactiveTools.map((tool) => ({
+      href: tool.fullSlug,
+      title: smartTitle(tool.primaryKeyword),
+      tag: 'Calculator / Predictor',
+      featured: false,
+    })),
+  ];
+
+  const examItemListSchema = buildSimpleItemListSchema(
+    'All-India & State Entrance Exams (2027 Cycle)',
+    `${SITE_URL}/exams/`,
+    exams.map((e) => ({
+      name: e.name,
+      url: `${SITE_URL}/exams/${e.slug}/`,
+    })),
+  );
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <JsonLd
         schemas={[
           buildWebsiteSchema(SITE_URL, SITE_NAME),
           buildOrganizationSchema(SITE_URL, SITE_NAME, `${SITE_URL}/images/brand-logo.png`),
+          examItemListSchema,
+          buildFaqSchema(HOME_FAQS),
         ]}
       />
 
-      {/* Hero Section */}
-      <section className="rounded-2xl border border-slate-200/80 bg-gradient-to-br from-white via-orange-50/40 to-slate-50 p-4 text-[#0f172a] shadow-[0_2px_10px_rgba(15,23,42,0.04)] sm:p-6">
+      {/* Band 1: Pan-India SaaS Hero */}
+      <section className="rounded-2xl border border-slate-200/90 bg-gradient-to-br from-white via-orange-50/35 to-slate-50 p-4 text-[#0f172a] shadow-[0_2px_10px_rgba(15,23,42,0.04)] sm:p-6">
         <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-8">
-            <div className="chip-scroll mb-3 text-xs font-semibold">
-              <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#f0fdf4] px-2.5 py-0.5 text-[#15803d]">
+          <div className="space-y-3.5 lg:col-span-8">
+            <div className="chip-scroll text-xs font-semibold">
+              <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#bbf7d0] bg-[#f0fdf4] px-2.5 py-0.5 text-[#15803d]">
                 <CheckCircleIcon className="h-3.5 w-3.5" />
                 <span>
-                  <span className="num-mono">{colleges.length}</span> Verified Institutions
+                  <span className="num-mono">{colleges.length}</span> Verified Colleges
                 </span>
               </span>
-              <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#ffcab8] bg-[#fff3ee] px-2.5 py-0.5 text-[#f35514]">
+              <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#ffcab8] bg-[#fff3ee] px-2.5 py-0.5 text-[#c2410c]">
                 <ShieldCheckIcon className="h-3.5 w-3.5" />
                 <span>
                   Session <span className="num-mono">{academicSession}</span>
                 </span>
               </span>
+              <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#bae6fd] bg-[#f0f9ff] px-2.5 py-0.5 text-[#0369a1]">
+                <span>Ad-Free · No Login</span>
+              </span>
             </div>
 
-            <h1 className="text-2xl font-semibold tracking-[-0.6px] text-[#0f172a] sm:text-[32px] sm:leading-[1.15]">
-              Top Colleges, Exams &amp; Boards in India <span className="num-mono">{academicSession}</span>: Fees, Cutoffs &amp; Alerts
-            </h1>
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#475569]">
-              Explore verified colleges, national and state entrance exams, CBSE &amp; state board updates, scholarships,
-              and calculators across JEE Main, NEET-UG, CUET, GATE, CLAT, JoSAA, and OJEE.
-            </p>
+            <div>
+              <h1 className="text-2xl font-semibold tracking-[-0.6px] text-[#0f172a] sm:text-[32px] sm:leading-[1.16]">
+                Top Colleges, Exams &amp; Boards in India <span className="num-mono">{academicSession}</span>: Fees, Cutoffs &amp; Alerts
+              </h1>
+              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#475569]">
+                Official fees, cutoffs, exam schedules, CBSE &amp; {DEDICATED_BOARD_PROFILES.length} school board hubs,
+                scholarships, and instant calculators — zero OTP walls or spam calls.
+              </p>
+            </div>
 
-            <div className="mt-4 flex flex-col gap-2.5 md:flex-row md:flex-wrap md:items-center md:gap-2">
-              <Link prefetch={false}
+            <HomeHeroSearch />
+
+            <div className="flex flex-col gap-2.5 md:flex-row md:flex-wrap md:items-center md:gap-2">
+              <Link
+                prefetch={false}
                 href="/colleges/"
-                className="inline-flex w-full shrink-0 items-center justify-center gap-1.5 rounded-lg bg-[#f35514] px-4 py-2.5 text-xs font-semibold text-white shadow-xs transition hover:bg-[#9a3412] md:w-auto md:py-2"
+                className="inline-flex w-full shrink-0 items-center justify-center gap-1.5 rounded-lg bg-[#c2410c] px-4 py-2.5 text-xs font-semibold text-white shadow-xs transition hover:bg-[#9a3412] md:w-auto md:py-2"
               >
-                <span>Explore All Colleges &rarr;</span>
+                <span>Explore All Colleges</span>
+                <ArrowRightIcon className="h-3.5 w-3.5" />
               </Link>
 
-              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:contents">
-                <Link prefetch={false}
-                  href="/exams/"
-                  className="inline-flex min-h-[38px] shrink-0 items-center justify-center gap-1.5 rounded-lg border border-slate-200/80 bg-white/90 px-3 py-1.5 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-orange-50/50 hover:text-orange-600 md:min-h-0"
+              <div className="chip-scroll flex-1 pb-0.5 md:flex-none">
+                <Link
+                  prefetch={false}
+                  href="/exams/jee-main-2027/"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#c2410c]"
                 >
-                  <BookOpenIcon className="h-3.5 w-3.5 shrink-0 text-[#f35514]" />
-                  <span className="truncate">All-India Exams</span>
+                  <span>JEE Main</span>
                 </Link>
-                <Link prefetch={false}
+                <Link
+                  prefetch={false}
+                  href="/exams/neet-ug-2027/"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#c2410c]"
+                >
+                  <span>NEET UG</span>
+                </Link>
+                <Link
+                  prefetch={false}
+                  href="/exams/cuet-ug-2027/"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#c2410c]"
+                >
+                  <span>CUET UG</span>
+                </Link>
+                <Link
+                  prefetch={false}
                   href="/cbse-board/"
-                  className="inline-flex min-h-[38px] shrink-0 items-center justify-center gap-1.5 rounded-lg border border-slate-200/80 bg-white/90 px-3 py-1.5 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-orange-50/50 hover:text-orange-600 md:min-h-0"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#c2410c]"
                 >
-                  <AwardIcon className="h-3.5 w-3.5 shrink-0 text-[#f35514]" />
-                  <span className="truncate">{`CBSE Board ${currentYear + 1}`}</span>
+                  <span>{`CBSE Board ${currentYear + 1}`}</span>
                 </Link>
-                <Link prefetch={false}
-                  href="/tools/marks-percentile-estimator/"
-                  className="inline-flex min-h-[38px] shrink-0 items-center justify-center gap-1.5 rounded-lg border border-slate-200/80 bg-white/90 px-3 py-1.5 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-orange-50/50 hover:text-orange-600 md:min-h-0"
+                <Link
+                  prefetch={false}
+                  href="/boards/"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#c2410c]"
                 >
-                  <CalculatorIcon className="h-3.5 w-3.5 shrink-0 text-[#0369a1]" />
-                  <span className="truncate">Percentile Estimator</span>
+                  <span>All Boards</span>
                 </Link>
-                <Link prefetch={false}
-                  href="/top-10-colleges-in-odisha/"
-                  className="inline-flex min-h-[38px] shrink-0 items-center justify-center gap-1.5 rounded-lg border border-slate-200/80 bg-white/90 px-3 py-1.5 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-orange-50/50 hover:text-orange-600 md:min-h-0"
+                <Link
+                  prefetch={false}
+                  href="/national-scholarship-portal/"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#c2410c]"
                 >
-                  <TrophyIcon className="h-3.5 w-3.5 shrink-0 text-[#f35514]" />
-                  <span className="truncate">{`Top 10 Colleges ${currentYear}`}</span>
-                </Link>
-                <Link prefetch={false}
-                  href="/compare/"
-                  className="inline-flex min-h-[38px] shrink-0 items-center justify-center gap-1.5 rounded-lg border border-slate-200/80 bg-white/90 px-3 py-1.5 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-orange-50/50 hover:text-orange-600 md:min-h-0"
-                >
-                  <ScaleIcon className="h-3.5 w-3.5 shrink-0 text-[#475569]" />
-                  <span className="truncate">Compare Colleges</span>
-                </Link>
-                <Link prefetch={false}
-                  href="/top-diploma-colleges-in-odisha/"
-                  className="inline-flex min-h-[38px] shrink-0 items-center justify-center gap-1.5 rounded-lg border border-slate-200/80 bg-white/90 px-3 py-1.5 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-orange-50/50 hover:text-orange-600 md:min-h-0"
-                >
-                  <CpuIcon className="h-3.5 w-3.5 shrink-0 text-[#475569]" />
-                  <span className="truncate">Diploma &amp; Polytechnic</span>
-                </Link>
-                <Link prefetch={false}
-                  href="/news/"
-                  className="col-span-2 inline-flex min-h-[38px] shrink-0 items-center justify-center gap-1.5 rounded-lg border border-slate-200/80 bg-white/90 px-3 py-1.5 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-orange-50/50 hover:text-orange-600 sm:col-span-1 md:min-h-0"
-                >
-                  <FileCheckIcon className="h-3.5 w-3.5 shrink-0 text-[#15803d]" />
-                  <span className="truncate">Latest News &amp; Alerts</span>
+                  <span>Scholarships</span>
                 </Link>
               </div>
             </div>
           </div>
 
-          <div className="rounded-xl border border-slate-200/80 bg-white/90 p-4 shadow-[0_1px_4px_rgba(15,23,42,0.03)] sm:p-5 lg:col-span-4">
+          <aside
+            aria-label="Live verified index snapshot"
+            className="rounded-xl border border-slate-200/90 bg-white/95 p-4 shadow-[0_1px_4px_rgba(15,23,42,0.03)] sm:p-5 lg:col-span-4"
+          >
             <div className="flex items-center justify-between border-b border-slate-100 pb-2.5 text-[11px] font-semibold uppercase tracking-[0.3px] text-[#475569]">
               <span>Live Verified Index</span>
-              <span className="num-mono rounded-full bg-orange-50 px-2 py-0.5 text-[#f35514]">{academicSession}</span>
+              <span className="num-mono rounded-full border border-[#ffcab8] bg-[#fff3ee] px-2 py-0.5 text-[#c2410c]">
+                {academicSession}
+              </span>
             </div>
 
             <div className="mt-2 grid grid-cols-1 gap-1 sm:grid-cols-2 lg:grid-cols-1">
-              <div className="group flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 transition hover:bg-orange-50/60 hover:text-orange-600">
-                <span className="inline-flex min-w-0 items-center gap-2 text-xs font-medium text-[#475569] group-hover:text-orange-600">
-                  <CompassIcon className="h-3.5 w-3.5 shrink-0 text-[#f35514]" />
+              <div className="flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 transition hover:bg-[#fff3ee]/70">
+                <span className="inline-flex min-w-0 items-center gap-2 text-xs font-medium text-[#475569]">
+                  <CompassIcon className="h-3.5 w-3.5 shrink-0 text-[#c2410c]" />
                   <span className="truncate">Counselling Portals</span>
                 </span>
-                <span className="flex shrink-0 items-center gap-1 text-xs font-semibold text-[#0f172a]">
-                  <Link prefetch={false} href="/exams/jee-main-2027/" className="text-[#f35514] hover:text-orange-600 hover:underline">
+                <span className="flex shrink-0 items-center gap-1 text-xs font-semibold">
+                  <Link prefetch={false} href="/exams/jee-main-2027/" className="text-[#c2410c] hover:underline">
                     JEE
                   </Link>
-                  <span className="text-slate-300">·</span>
-                  <Link prefetch={false} href="/exams/neet-ug-2027/" className="text-[#f35514] hover:text-orange-600 hover:underline">
+                  <span className="text-[#64748b]">·</span>
+                  <Link prefetch={false} href="/exams/neet-ug-2027/" className="text-[#c2410c] hover:underline">
                     NEET
                   </Link>
-                  <span className="text-slate-300">·</span>
-                  <Link prefetch={false} href="/exams/cuet-ug-2027/" className="text-[#f35514] hover:text-orange-600 hover:underline">
+                  <span className="text-[#64748b]">·</span>
+                  <Link prefetch={false} href="/exams/cuet-ug-2027/" className="text-[#c2410c] hover:underline">
                     CUET
                   </Link>
                 </span>
               </div>
 
-              <Link prefetch={false}
+              <Link
+                prefetch={false}
                 href="/top-10-colleges-in-odisha/"
-                className="group flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 transition hover:bg-orange-50/60 hover:text-orange-600"
+                className="flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 transition hover:bg-[#f0fdf4]"
               >
-                <span className="inline-flex min-w-0 items-center gap-2 text-xs font-medium text-[#475569] group-hover:text-orange-600">
+                <span className="inline-flex min-w-0 items-center gap-2 text-xs font-medium text-[#475569]">
                   <LandmarkIcon className="h-3.5 w-3.5 shrink-0 text-[#15803d]" />
                   <span className="truncate">NIRF 2025 Ranked Colleges</span>
                 </span>
-                <span className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-[#15803d] group-hover:text-orange-600">
+                <span className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-[#15803d]">
                   <span>Top List</span>
                   <ArrowRightIcon className="h-3 w-3" />
                 </span>
               </Link>
 
-              <div className="group flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 transition hover:bg-orange-50/60 hover:text-orange-600">
-                <span className="inline-flex min-w-0 items-center gap-2 text-xs font-medium text-[#475569] group-hover:text-orange-600">
+              <div className="flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 transition hover:bg-[#f0f9ff]">
+                <span className="inline-flex min-w-0 items-center gap-2 text-xs font-medium text-[#475569]">
                   <BookOpenIcon className="h-3.5 w-3.5 shrink-0 text-[#0369a1]" />
                   <span className="truncate">Board Hubs</span>
                 </span>
                 <span className="flex shrink-0 items-center gap-1 text-xs font-semibold">
-                  <Link prefetch={false} href="/cbse-board/" className="text-[#f35514] hover:text-orange-600 hover:underline">
+                  <Link prefetch={false} href="/cbse-board/" className="text-[#c2410c] hover:underline">
                     CBSE
                   </Link>
-                  <span className="text-slate-300">&amp;</span>
-                  <Link prefetch={false} href="/chse-board/" className="text-[#f35514] hover:text-orange-600 hover:underline">
+                  <span className="text-[#64748b]">&amp;</span>
+                  <Link prefetch={false} href="/chse-board/" className="text-[#c2410c] hover:underline">
                     CHSE
                   </Link>
                 </span>
               </div>
 
-              <div className="group flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 transition hover:bg-orange-50/60 hover:text-orange-600">
-                <span className="inline-flex min-w-0 items-center gap-2 text-xs font-medium text-[#475569] group-hover:text-orange-600">
-                  <AwardIcon className="h-3.5 w-3.5 shrink-0 text-[#f35514]" />
+              <div className="flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 transition hover:bg-[#fff3ee]/70">
+                <span className="inline-flex min-w-0 items-center gap-2 text-xs font-medium text-[#475569]">
+                  <AwardIcon className="h-3.5 w-3.5 shrink-0 text-[#c2410c]" />
                   <span className="truncate">Scholarships</span>
                 </span>
                 <span className="flex shrink-0 items-center gap-1 text-xs font-semibold">
-                  <Link prefetch={false} href="/national-scholarship-portal/" className="text-[#f35514] hover:text-orange-600 hover:underline">
+                  <Link prefetch={false} href="/national-scholarship-portal/" className="text-[#c2410c] hover:underline">
                     NSP
                   </Link>
-                  <span className="text-slate-300">+</span>
-                  <Link prefetch={false} href="/ossp-odisha-scholarship-portal/" className="text-[#f35514] hover:text-orange-600 hover:underline">
+                  <span className="text-[#64748b]">+</span>
+                  <Link prefetch={false} href="/ossp-odisha-scholarship-portal/" className="text-[#c2410c] hover:underline">
                     OSSP
                   </Link>
                 </span>
               </div>
+
+              <Link
+                prefetch={false}
+                href="/exams/"
+                className="flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 transition hover:bg-slate-50"
+              >
+                <span className="inline-flex min-w-0 items-center gap-2 text-xs font-medium text-[#475569]">
+                  <FileCheckIcon className="h-3.5 w-3.5 shrink-0 text-[#0369a1]" />
+                  <span className="truncate">Entrance Exam Hubs</span>
+                </span>
+                <span className="num-mono inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-[#0369a1]">
+                  <span>{exams.length} Exams</span>
+                  <ArrowRightIcon className="h-3 w-3" />
+                </span>
+              </Link>
             </div>
-          </div>
+          </aside>
         </div>
       </section>
 
-      {/* Course & Stream Quick Pills */}
-      <CourseNavChips items={courseNavItems} ariaLabel="Browse colleges by stream or course" />
+      {/* Band 2: Explore by Goal / Stream (Compact Icon Tile Strip) */}
+      <nav aria-label="Explore by goal or stream">
+        <div
+          data-hscroll="true"
+          className="flex flex-nowrap gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible"
+        >
+          {courseNavItems.map((item) => (
+            <Link
+              key={item.key}
+              prefetch={false}
+              href={item.href}
+              aria-current={item.isActive ? 'page' : undefined}
+              className={`inline-flex shrink-0 items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
+                item.isActive
+                  ? 'bg-[#0f172a] text-white shadow-xs'
+                  : 'border border-[#e2e8f0] bg-white text-[#1e293b] shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#c2410c]'
+              }`}
+            >
+              {renderGoalIcon(item.key, item.isActive)}
+              <span>{item.label}</span>
+              <span
+                className={`num-mono rounded-full px-1.5 py-0.5 text-[10px] leading-none ${
+                  item.isActive ? 'bg-white/20 text-white' : 'bg-[#f1f5f9] text-[#475569]'
+                }`}
+              >
+                {item.count}
+              </span>
+            </Link>
+          ))}
+        </div>
+      </nav>
 
-      {/* Latest News & Exam Alerts Strip */}
-      <LatestNewsStrip
-        posts={latestNews}
-        heading="Latest News & Exam Alerts"
-        subheading="Verified CBSE 2027, board exams, entrance exams & scholarship updates"
-      />
+      {/* Band 3: All-India & State Entrance Exams Hub (All 14 Verified Exams) */}
+      <HomeExamsShowcase exams={examShowcaseItems} />
 
-      {/* Featured Verified Colleges — Horizontal Scroll Showcase */}
+      {/* Band 4: Featured Verified Colleges (Single Clean Carousel) */}
       <HorizontalCarousel
         ariaLabel="Featured verified colleges"
         title={
@@ -327,7 +511,7 @@ export default async function HomePage() {
             Featured Verified Colleges (<span className="num-mono">{academicSession}</span>)
           </>
         }
-        subtitle="Swipe flagship NIRF-ranked, INI, government & top private campuses"
+        subtitle="No login needed to Save or Compare locally — flagship NIRF-ranked, INI, government & top private campuses"
         icon={<AwardIcon className="h-4 w-4" />}
         iconTone="brand"
         actionHref="/colleges/"
@@ -341,394 +525,494 @@ export default async function HomePage() {
         ))}
       </HorizontalCarousel>
 
-      {/* Compact Streams, Courses & Cities Discovery Card */}
-      <section aria-label="Discover colleges by stream, course, and city" className="card-editorial space-y-5 p-4 sm:p-5">
-        <HorizontalCarousel
-          embedded
-          ariaLabel="Browse by stream and institution category"
-          title="Browse Colleges by Stream & Category"
-          icon={<CompassIcon className="h-4 w-4" />}
-          iconTone="brand"
-          actionHref="/colleges/"
-          actionLabel="All India Directory"
-          scrollStep={280}
-        >
-          {streamHubs.map((hub) => (
-            <div key={hub.slug} className="flex w-[215px] shrink-0 snap-start sm:w-[235px]">
-              <Link prefetch={false}
-                href={`/${hub.slug}/`}
-                className="card-editorial-hover flex h-full w-full items-start gap-2.5 p-3"
-              >
-                <div className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#e2e8f0] bg-[#f8fafc]">
-                  {renderStreamIcon(hub.slug)}
-                </div>
-                <div className="min-w-0 flex-1">
-                  <div className="truncate text-xs font-semibold text-[#0f172a] sm:text-[13px]">{hub.label}</div>
-                  <div className="mt-0.5 truncate text-[11px] text-[#475569]">
-                    {hub.defaultExams.slice(0, 3).join(', ')}
-                  </div>
-                </div>
-              </Link>
-            </div>
-          ))}
-        </HorizontalCarousel>
+      {/* Band 5: Latest News & Exam Alerts */}
+      <LatestNewsStrip
+        posts={latestNews}
+        heading="Latest News & Exam Alerts"
+        subheading={`Verified CBSE ${currentYear + 1}, board exams, entrance exams & scholarship updates`}
+      />
 
-        <div className="border-t border-[#f1f5f9] pt-4">
-          <HorizontalCarousel
-            embedded
-            ariaLabel="Course-wise directories"
-            title="Course-Wise College Directories"
-            icon={<LayersIcon className="h-4 w-4" />}
-            iconTone="sky"
-            scrollStep={260}
-          >
-            {courseWisePages.map((cw) => (
-              <div key={cw.slug} className="flex w-[185px] shrink-0 snap-start sm:w-[200px]">
-                <Link prefetch={false}
-                  href={`/${cw.slug}/`}
-                  className="card-editorial-hover flex h-full w-full flex-col justify-between p-3"
-                >
-                  <div className="flex items-center gap-2">
-                    <GraduationCapIcon className="h-4 w-4 shrink-0 text-[#f35514]" />
-                    <span className="truncate text-xs font-semibold text-[#0f172a] sm:text-[13px]">
-                      {cw.slug === 'polytechnic-colleges-in-odisha'
-                        ? 'Polytechnic & Diploma'
-                        : cw.label.replace(' Colleges in Odisha', '')}
-                    </span>
-                  </div>
-                  <div className="num-mono mt-2 inline-flex items-center justify-between text-[11px] font-semibold text-[#f35514]">
-                    <span>{cw.rankedRefs.length} colleges</span>
-                    <ChevronRightIcon className="h-3.5 w-3.5" />
-                  </div>
-                </Link>
-              </div>
-            ))}
-          </HorizontalCarousel>
-        </div>
-
-        <div className="space-y-3 border-t border-[#f1f5f9] pt-4">
-          <div className="flex items-center gap-2.5">
-            <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[#bbf7d0] bg-[#f0fdf4] text-[#15803d]">
-              <MapPinIcon className="h-3.5 w-3.5" />
-            </span>
-            <h2 className="text-sm font-semibold text-[#0f172a] sm:text-base">Major Education Hubs</h2>
-          </div>
-
-          <div
-            data-hscroll="true"
-            className="flex flex-nowrap gap-2.5 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:grid lg:grid-cols-7 lg:overflow-visible"
-          >
-            {cityHubs.map((hub) => (
-              <div key={hub.slug} className="flex min-w-[125px] shrink-0 lg:min-w-0">
-                <Link prefetch={false}
-                  href={`/${hub.slug}/`}
-                  className="card-editorial-hover flex h-full w-full items-center justify-between gap-2 px-3 py-2.5"
-                >
-                  <span className="flex min-w-0 items-center gap-1.5">
-                    <MapPinIcon className="h-3.5 w-3.5 shrink-0 text-[#f35514]" />
-                    <span className="truncate text-xs font-semibold text-[#0f172a]">
-                      {hub.label.replace('Colleges in ', '')}
-                    </span>
-                  </span>
-                  <ChevronRightIcon className="h-3.5 w-3.5 shrink-0 text-[#94a3b8]" />
-                </Link>
-              </div>
-            ))}
-          </div>
-
-          <div className="flex items-center gap-2 pt-0.5">
-            <span className="inline-flex shrink-0 items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.3px] text-[#475569]">
-              <FilterIcon className="h-3 w-3 text-[#f35514]" />
-              <span>Focused Lists:</span>
-            </span>
-            <div className="chip-scroll flex-1 pb-0.5">
-              {longtailAndFocused.map((item) => (
-                <span key={item.slug} className="inline-flex shrink-0">
-                  <Link prefetch={false}
-                    href={`/${item.slug}/`}
-                    className="shrink-0 rounded-full border border-[#e2e8f0] bg-[#f8fafc] px-3 py-1 text-xs font-medium text-[#1e293b] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#f35514]"
-                  >
-                    {item.label}
-                  </Link>
-                  {' '}
+      {/* Band 6: Free Interactive Tools & College Battles (2-Col SaaS Utility Band) */}
+      <section aria-label="Free calculators and head-to-head college comparisons" className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+        <div className="card-editorial flex flex-col justify-between p-4 sm:p-5 lg:col-span-7">
+          <div>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2.5">
+                <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#bae6fd] bg-[#f0f9ff] text-[#0369a1]">
+                  <CalculatorIcon className="h-4 w-4" />
                 </span>
+                <div>
+                  <h2 className="text-base font-semibold tracking-[-0.2px] text-[#0f172a] sm:text-lg">
+                    Free Calculators &amp; Predictors
+                  </h2>
+                  <p className="text-xs text-[#475569]">Instant browser tools — no OTP or signup wall</p>
+                </div>
+              </div>
+              <span className="rounded-full border border-[#bbf7d0] bg-[#f0fdf4] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.3px] text-[#15803d]">
+                {featuredTools.length} Free Tools
+              </span>
+            </div>
+
+            <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
+              {featuredTools.map((tool) => (
+                <Link
+                  key={tool.href}
+                  prefetch={false}
+                  href={tool.href}
+                  className={`group flex items-center justify-between gap-2 rounded-xl border p-3 transition ${
+                    tool.featured
+                      ? 'border-[#ffcab8] bg-[#fff3ee]/60 hover:border-[#c2410c] sm:col-span-2'
+                      : 'border-[#e2e8f0] bg-[#f8fafc] hover:border-[#ffcab8] hover:bg-white'
+                  }`}
+                >
+                  <div className="min-w-0">
+                    <div
+                      className={`truncate text-xs font-semibold sm:text-[13px] ${
+                        tool.featured ? 'text-[#9a3412]' : 'text-[#0f172a] group-hover:text-[#c2410c]'
+                      }`}
+                    >
+                      {tool.title}
+                    </div>
+                    <div className="mt-0.5 truncate text-[11px] text-[#475569]">{tool.tag}</div>
+                  </div>
+                  <ArrowRightIcon className="h-3.5 w-3.5 shrink-0 text-[#c2410c]" />
+                </Link>
               ))}
             </div>
           </div>
         </div>
-      </section>
 
-      {/* Pillar Guides, Top Rankings & Head-to-Head Comparisons */}
-      <HorizontalCarousel
-        ariaLabel="Counselling and scholarship pillar guides"
-        title={
-          <>
-            Counselling, Cutoff &amp; Scholarship Pillar Guides (<span className="num-mono">{currentYear}</span>)
-          </>
-        }
-        icon={<FileCheckIcon className="h-4 w-4" />}
-        iconTone="brand"
-        scrollStep={310}
-      >
-        {pillarGuideCards.map((guide) => (
-          <div key={guide.slug} className="flex w-[275px] shrink-0 snap-start sm:w-[295px]">
-            <Link prefetch={false}
-              href={guide.href}
-              className="card-editorial-hover flex h-full w-full flex-col justify-between p-3.5"
-            >
-              <div>
-                <div className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.3px] text-[#f35514]">
-                  <FileCheckIcon className="h-3 w-3" />
-                  <span>{guide.badgeLabel}</span>
-                </div>
-                <div className="mt-1 line-clamp-2 text-xs font-semibold leading-snug text-[#0f172a] sm:text-sm">
-                  {guide.h1}
+        <div className="card-editorial flex flex-col justify-between p-4 sm:p-5 lg:col-span-5">
+          <div>
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2.5">
+                <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#ffcab8] bg-[#fff3ee] text-[#c2410c]">
+                  <ScaleIcon className="h-4 w-4" />
+                </span>
+                <div>
+                  <h2 className="text-base font-semibold tracking-[-0.2px] text-[#0f172a] sm:text-lg">
+                    College Battles
+                  </h2>
+                  <p className="text-xs text-[#475569]">Side-by-side fees &amp; placements</p>
                 </div>
               </div>
-              <div className="mt-2.5 inline-flex items-center gap-1 border-t border-dashed border-[#f1f5f9] pt-2 text-xs font-semibold text-[#f35514]">
-                <span>Read Guide</span>
+              <Link
+                prefetch={false}
+                href="/compare/"
+                className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-[#c2410c] hover:underline"
+              >
+                <span>Compare Tool</span>
                 <ArrowRightIcon className="h-3.5 w-3.5" />
-              </div>
-            </Link>
-          </div>
-        ))}
-      </HorizontalCarousel>
+              </Link>
+            </div>
 
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-        <section aria-label="Top college pillar rankings" className="card-editorial p-4 sm:p-5">
-          <HorizontalCarousel
-            embedded
-            ariaLabel="Top college lists and specialized rankings"
-            title="Top College Lists & Rankings"
-            icon={<TrophyIcon className="h-4 w-4" />}
-            iconTone="brand"
-            scrollStep={260}
-          >
-            {topLists.map((list) => (
-              <div key={list.slug} className="flex w-[235px] shrink-0 snap-start">
-                <Link prefetch={false}
-                  href={`/${list.slug}/`}
-                  className="card-editorial-hover flex h-full w-full items-center justify-between gap-2 bg-[#f8fafc] px-3 py-2.5 text-xs font-semibold text-[#0f172a] hover:bg-white hover:text-[#f35514]"
-                >
-                  <span className="flex min-w-0 items-center gap-2">
-                    <TrophyIcon className="h-3.5 w-3.5 shrink-0 text-[#f35514]" />
-                    <span className="truncate">{list.label}</span>
-                  </span>
-                  <ChevronRightIcon className="h-3.5 w-3.5 shrink-0 text-[#94a3b8]" />
-                </Link>
-              </div>
-            ))}
-          </HorizontalCarousel>
-        </section>
-
-        <section aria-label="Head-to-head college comparisons" className="card-editorial p-4 sm:p-5">
-          <HorizontalCarousel
-            embedded
-            ariaLabel="Head-to-head college comparison strips"
-            title="Head-to-Head Comparisons"
-            icon={<ScaleIcon className="h-4 w-4" />}
-            iconTone="sky"
-            actionHref="/compare/"
-            actionLabel="Compare Colleges"
-            scrollStep={260}
-          >
-            {comparisonPages.map((cmp) => (
-              <div key={cmp.slug} className="flex w-[235px] shrink-0 snap-start">
-                <Link prefetch={false}
+            <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+              {comparisonPages.map((cmp) => (
+                <Link
+                  key={cmp.slug}
+                  prefetch={false}
                   href={cmp.fullSlug}
-                  className="card-editorial-hover flex h-full w-full flex-col justify-between bg-[#f8fafc] p-3 hover:bg-white"
+                  className="group rounded-xl border border-[#e2e8f0] bg-[#f8fafc] p-3 transition hover:border-[#ffcab8] hover:bg-white"
                 >
-                  <div className="flex items-center gap-1.5 text-xs font-semibold text-[#f35514]">
-                    <ScaleIcon className="h-3.5 w-3.5 shrink-0" />
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-[#0f172a] group-hover:text-[#c2410c]">
                     <span className="truncate">{smartTitle(cmp.primaryKeyword)}</span>
                   </div>
                   <div className="mt-1 truncate text-[11px] text-[#475569]">
                     {cmp.comparisonAxes.slice(0, 2).join(' · ')}
                   </div>
                 </Link>
-              </div>
-            ))}
-          </HorizontalCarousel>
-        </section>
-      </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
 
-      {/* Boards, Entrance Exams & Student Calculators */}
-      <div className="card-editorial space-y-5 p-4 sm:p-5">
-        <HorizontalCarousel
-          embedded
-          ariaLabel="CBSE and state board guides"
-          title={
-            <>
-              CBSE &amp; State Board Guides (<span className="num-mono">{academicSession}</span>)
-            </>
-          }
-          icon={<BookOpenIcon className="h-4 w-4" />}
-          iconTone="green"
-          actionHref="/boards/"
-          actionLabel="All Boards"
-          scrollStep={260}
-        >
-          {cbseMainAndFunnels.map((item) => (
-            <div key={item.slug} className="flex w-[230px] shrink-0 snap-start">
-              <Link prefetch={false}
-                href={`/${item.slug}/`}
-                className="card-editorial-hover flex h-full w-full flex-col justify-between p-3"
-              >
-                <div className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.3px] text-[#f35514]">
-                  <BookOpenIcon className="h-3 w-3" />
-                  <span>{item.classLevel}</span>
-                </div>
-                <div className="mt-1 line-clamp-2 text-xs font-semibold text-[#0f172a]">{item.label}</div>
-              </Link>
+      {/* Band 7: School Boards Hub (Featured Logos + All 25 Dedicated Profiles) */}
+      <section aria-labelledby="home-boards-heading" className="card-editorial space-y-4 p-4 sm:p-5">
+        <div className="flex flex-wrap items-end justify-between gap-2">
+          <div className="flex items-center gap-2.5">
+            <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#bbf7d0] bg-[#f0fdf4] text-[#15803d]">
+              <BookOpenIcon className="h-4 w-4" />
+            </span>
+            <div>
+              <h2 id="home-boards-heading" className="text-base font-semibold tracking-[-0.2px] text-[#0f172a] sm:text-lg">
+                School Boards Hub ({academicSession})
+              </h2>
+              <p className="text-xs text-[#475569]">
+                5 national &amp; international bodies, 28 states &amp; 8 UTs — {DEDICATED_BOARD_PROFILES.length} dedicated board guides
+              </p>
             </div>
-          ))}
-          {boardPillars.map((bp) => (
-            <div key={bp.slug} className="flex w-[230px] shrink-0 snap-start">
-              <Link prefetch={false}
-                href={`/${bp.slug}/`}
-                className="card-editorial-hover flex h-full w-full flex-col justify-between p-3"
-              >
-                <div className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.3px] text-[#15803d]">
-                  <GraduationCapIcon className="h-3 w-3" />
-                  <span>{bp.boardLevel}</span>
+          </div>
+          <Link
+            prefetch={false}
+            href="/boards/"
+            className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-[#c2410c] hover:underline sm:text-[13px]"
+          >
+            <span>Explore All Boards</span>
+            <ArrowRightIcon className="h-3.5 w-3.5" />
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {FEATURED_BOARDS.map((board) => (
+            <Link
+              key={board.id}
+              prefetch={false}
+              href={board.href}
+              className="group flex items-start gap-3 rounded-xl border border-[#e2e8f0] bg-[#f8fafc] p-3.5 transition hover:border-[#ffcab8] hover:bg-white"
+            >
+              <BoardLogo id={board.id} name={board.name} size="md" />
+              <div className="min-w-0 flex-1">
+                <div className="truncate text-sm font-semibold text-[#0f172a] group-hover:text-[#c2410c]">
+                  {board.name}
                 </div>
-                <div className="mt-1 line-clamp-2 text-xs font-semibold text-[#0f172a]">{bp.label}</div>
-              </Link>
-            </div>
+                <div className="mt-0.5 truncate text-[11px] font-medium text-[#15803d]">{board.subtitle}</div>
+                <div className="mt-1 line-clamp-1 text-[11px] text-[#475569]">{board.meta}</div>
+              </div>
+            </Link>
           ))}
-        </HorizontalCarousel>
+        </div>
 
         <div className="flex flex-wrap items-center gap-2 border-t border-[#f1f5f9] pt-3">
-          <Link prefetch={false}
-            href="/cbse-board/"
-            className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-[#f35514] hover:underline"
-          >
-            <span>CBSE Hub</span>
-            <ChevronRightIcon className="h-3 w-3" />
+          <span className="text-[11px] font-semibold uppercase tracking-[0.3px] text-[#475569]">Quick Portals:</span>
+          <Link prefetch={false} href="/cbse-class-10/" className="rounded-full border border-[#e2e8f0] bg-white px-2.5 py-1 text-xs font-medium text-[#1e293b] hover:border-[#ffcab8] hover:text-[#c2410c]">
+            CBSE Class 10
           </Link>
-          {' '}
-          <Link prefetch={false}
-            href="/chse-board/"
-            className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-[#15803d] hover:underline"
-          >
-            <span>CHSE Odisha Hub</span>
-            <ChevronRightIcon className="h-3 w-3" />
+          <Link prefetch={false} href="/cbse-class-12/" className="rounded-full border border-[#e2e8f0] bg-white px-2.5 py-1 text-xs font-medium text-[#1e293b] hover:border-[#ffcab8] hover:text-[#c2410c]">
+            CBSE Class 12
           </Link>
-          {' '}
-          <div className="chip-scroll min-w-0 flex-1 pb-0.5">
-            {cbseSubjects.map((sub) => (
-              <span key={sub.slug} className="inline-flex shrink-0">
-                <Link prefetch={false}
-                  href={`/${sub.slug}/`}
-                  className="shrink-0 rounded-full border border-[#e2e8f0] bg-[#f8fafc] px-3 py-1 text-xs font-medium text-[#1e293b] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#f35514]"
+          <Link prefetch={false} href="/bse-odisha-10th/" className="rounded-full border border-[#e2e8f0] bg-white px-2.5 py-1 text-xs font-medium text-[#1e293b] hover:border-[#ffcab8] hover:text-[#c2410c]">
+            BSE Odisha 10th
+          </Link>
+          <Link prefetch={false} href="/chse-odisha-plus-2/" className="rounded-full border border-[#e2e8f0] bg-white px-2.5 py-1 text-xs font-medium text-[#1e293b] hover:border-[#ffcab8] hover:text-[#c2410c]">
+            CHSE Odisha +2
+          </Link>
+        </div>
+
+        <div className="border-t border-[#f1f5f9] pt-3">
+          <div className="mb-2 text-[11px] font-semibold uppercase tracking-[0.3px] text-[#475569]">
+            All {DEDICATED_BOARD_PROFILES.length} Dedicated Board Profiles
+          </div>
+          <div className="flex flex-wrap gap-1.5">
+            {DEDICATED_BOARD_PROFILES.map((bp) => (
+              <Fragment key={bp.slug}>
+                <Link
+                  prefetch={false}
+                  href={`/boards/${bp.slug}/`}
+                  className="rounded-full border border-[#e2e8f0] bg-[#f8fafc] px-2.5 py-1 text-xs font-medium text-[#1e293b] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#c2410c]"
                 >
-                  {sub.label}
+                  {bp.shortName} · {bp.jurisdiction}
                 </Link>
                 {' '}
-              </span>
+              </Fragment>
             ))}
           </div>
         </div>
+      </section>
 
-        <div className="border-t border-[#f1f5f9] pt-4">
-          <HorizontalCarousel
-            embedded
-            ariaLabel="Entrance exam hubs and interactive tools"
-            title={
-              <>
-                Entrance Exam Hubs &amp; Interactive Calculators (<span className="num-mono">{currentYear}</span>)
-              </>
-            }
-            icon={<CalculatorIcon className="h-4 w-4" />}
-            iconTone="slate"
-            scrollStep={260}
+      {/* Band 8: Scholarships & Honestly Labeled Regional Directories */}
+      <section aria-label="Scholarship portals" className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <Link
+          prefetch={false}
+          href="/national-scholarship-portal/"
+          className="card-editorial-hover flex h-full items-start gap-3.5 p-4"
+        >
+          <ScholarshipLogo id="nsp" name="National Scholarship Portal" size="md" />
+          <div className="min-w-0 flex-1">
+            <div className="text-[11px] font-semibold uppercase tracking-[0.3px] text-[#0369a1]">
+              Central Government · {nspData.schemes.length} Schemes
+            </div>
+            <div className="mt-0.5 text-sm font-semibold text-[#0f172a] sm:text-[15px]">
+              National Scholarship Portal (NSP): OTR, CSSS &amp; PFMS ({currentYear})
+            </div>
+            <p className="mt-1 line-clamp-2 text-xs text-[#475569]">
+              Verified guide for 14-digit OTR, PM-USP CSSS, AICTE Pragati/Saksham, NMMS, UGC Ishan Uday &amp; FaceAuth.
+            </p>
+            <div className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[#c2410c]">
+              <span>Open NSP Guide</span>
+              <ArrowRightIcon className="h-3.5 w-3.5" />
+            </div>
+          </div>
+        </Link>
+
+        <Link
+          prefetch={false}
+          href="/ossp-odisha-scholarship-portal/"
+          className="card-editorial-hover flex h-full items-start gap-3.5 p-4"
+        >
+          <ScholarshipLogo id="ossp" name="Odisha State Scholarship Portal" size="md" />
+          <div className="min-w-0 flex-1">
+            <div className="text-[11px] font-semibold uppercase tracking-[0.3px] text-[#15803d]">
+              Odisha State Portal · {osspData.schemes.length} Schemes
+            </div>
+            <div className="mt-0.5 text-sm font-semibold text-[#0f172a] sm:text-[15px]">
+              OSSP Odisha: e-Medhabruti, Post-Matric &amp; Status ({currentYear})
+            </div>
+            <p className="mt-1 line-clamp-2 text-xs text-[#475569]">
+              Eligibility finder for e-Medhabruti, Gopabandhu GSSY, Nirman Shramik, Green Passage &amp; Krishi Vidya Nidhi.
+            </p>
+            <div className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[#c2410c]">
+              <span>Open OSSP Guide</span>
+              <ArrowRightIcon className="h-3.5 w-3.5" />
+            </div>
+          </div>
+        </Link>
+      </section>
+
+      <section aria-labelledby="home-regional-heading" className="card-editorial space-y-5 p-4 sm:p-5">
+        <div className="flex flex-wrap items-end justify-between gap-2">
+          <div className="flex items-center gap-2.5">
+            <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#ffcab8] bg-[#fff3ee] text-[#c2410c]">
+              <MapPinIcon className="h-4 w-4" />
+            </span>
+            <div>
+              <h2 id="home-regional-heading" className="text-base font-semibold tracking-[-0.2px] text-[#0f172a] sm:text-lg">
+                Odisha State &amp; City Directories
+              </h2>
+              <p className="text-xs text-[#475569]">
+                Our verified college directory currently specializes in Odisha campuses — clearly labeled while pan-India coverage expands
+              </p>
+            </div>
+          </div>
+          <Link
+            prefetch={false}
+            href="/colleges/odisha/"
+            className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-[#c2410c] hover:underline"
           >
-            {examHubs.map((exam) => (
-              <div key={exam.slug} className="flex w-[230px] shrink-0 snap-start">
-                <Link prefetch={false}
-                  href={exam.fullSlug}
-                  className="card-editorial-hover flex h-full w-full flex-col justify-between p-3"
-                >
-                  <div className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.3px] text-[#f35514]">
-                    <FileCheckIcon className="h-3 w-3" />
-                    <span>Exam Hub</span>
-                  </div>
-                  <div className="mt-1 line-clamp-2 text-xs font-semibold text-[#0f172a]">
-                    {smartTitle(exam.primaryKeyword)}
-                  </div>
-                </Link>
-              </div>
-            ))}
-            {interactiveTools.map((tool) => (
-              <div key={tool.slug} className="flex w-[230px] shrink-0 snap-start">
-                <Link prefetch={false}
-                  href={tool.fullSlug}
-                  className="card-editorial-hover flex h-full w-full flex-col justify-between bg-[#f8fafc] p-3 hover:bg-white"
-                >
-                  <div className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.3px] text-[#0369a1]">
-                    <CalculatorIcon className="h-3 w-3" />
-                    <span>Calculator / Predictor</span>
-                  </div>
-                  <div className="mt-1 line-clamp-2 text-xs font-semibold text-[#0f172a]">
-                    {smartTitle(tool.primaryKeyword)}
-                  </div>
-                </Link>
-              </div>
-            ))}
-          </HorizontalCarousel>
+            <span>Odisha Hub</span>
+            <ArrowRightIcon className="h-3.5 w-3.5" />
+          </Link>
         </div>
-      </div>
 
-      {/* National & State Scholarship Portals */}
-      <section aria-label="National and State Scholarship Portals">
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <Link prefetch={false}
-            href="/national-scholarship-portal/"
-            className="card-editorial-hover flex h-full items-start gap-3.5 p-4"
-          >
-            <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#bae6fd] bg-[#f0f9ff] text-[#0369a1]">
-              <ShieldCheckIcon className="h-5 w-5" />
-            </span>
-            <div className="min-w-0 flex-1">
-              <div className="text-[11px] font-semibold uppercase tracking-[0.3px] text-[#0369a1]">
-                Central Government Portal
-              </div>
-              <div className="mt-0.5 text-sm font-semibold text-[#0f172a] sm:text-[15px]">
-                National Scholarship Portal (NSP): OTR, CSSS &amp; PFMS ({currentYear})
-              </div>
-              <p className="mt-1 line-clamp-2 text-xs text-[#475569]">
-                Complete guide for 14-digit OTR, PM-USP CSSS, AICTE Pragati/Saksham, NMMS, UGC Ishan Uday &amp; FaceAuth.
-              </p>
-              <div className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[#f35514]">
-                <span>Open NSP Guide</span>
-                <ArrowRightIcon className="h-3.5 w-3.5" />
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+          <div className="space-y-4">
+            <div>
+              <h3 className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.3px] text-[#475569]">
+                <MapPinIcon className="h-3.5 w-3.5 text-[#c2410c]" />
+                <span>Major Odisha Education Cities</span>
+              </h3>
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                {cityHubs.map((hub) => (
+                  <Fragment key={hub.slug}>
+                    <Link
+                      prefetch={false}
+                      href={`/${hub.slug}/`}
+                      className="flex items-center justify-between gap-2 rounded-lg border border-[#e2e8f0] bg-[#f8fafc] px-3 py-2 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-white hover:text-[#c2410c]"
+                    >
+                      <span className="truncate">{hub.label.replace('Colleges in ', '')}</span>
+                      <ChevronRightIcon className="h-3.5 w-3.5 shrink-0 text-[#64748b]" />
+                    </Link>
+                    {' '}
+                  </Fragment>
+                ))}
               </div>
             </div>
-          </Link>
 
-          <Link prefetch={false}
-            href="/ossp-odisha-scholarship-portal/"
-            className="card-editorial-hover flex h-full items-start gap-3.5 p-4"
-          >
-            <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#bbf7d0] bg-[#f0fdf4] text-[#15803d]">
-              <LandmarkIcon className="h-5 w-5" />
-            </span>
-            <div className="min-w-0 flex-1">
-              <div className="text-[11px] font-semibold uppercase tracking-[0.3px] text-[#15803d]">
-                State Scholarship Portal
-              </div>
-              <div className="mt-0.5 text-sm font-semibold text-[#0f172a] sm:text-[15px]">
-                OSSP Odisha: e-Medhabruti, Post-Matric &amp; Status ({currentYear})
-              </div>
-              <p className="mt-1 line-clamp-2 text-xs text-[#475569]">
-                Eligibility finder for e-Medhabruti, Gopabandhu GSSY, Nirman Shramik, Green Passage &amp; Krishi Vidya Nidhi.
-              </p>
-              <div className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[#f35514]">
-                <span>Open OSSP Guide</span>
-                <ArrowRightIcon className="h-3.5 w-3.5" />
+            <div>
+              <h3 className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.3px] text-[#475569]">
+                <LayersIcon className="h-3.5 w-3.5 text-[#0369a1]" />
+                <span>Course-Wise Directories (Odisha)</span>
+              </h3>
+              <div className="flex flex-wrap gap-1.5">
+                {courseWisePages.map((cw) => (
+                  <Fragment key={cw.slug}>
+                    <Link
+                      prefetch={false}
+                      href={`/${cw.slug}/`}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[#e2e8f0] bg-white px-3 py-1 text-xs font-medium text-[#1e293b] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#c2410c]"
+                    >
+                      <span>
+                        {cw.slug === 'polytechnic-colleges-in-odisha'
+                          ? 'Polytechnic & Diploma'
+                          : cw.label.replace(' Colleges in Odisha', '')}
+                      </span>
+                      <span className="num-mono text-[10px] text-[#64748b]">{cw.rankedRefs.length}</span>
+                    </Link>
+                    {' '}
+                  </Fragment>
+                ))}
               </div>
             </div>
+
+            <div>
+              <h3 className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.3px] text-[#475569]">
+                <CompassIcon className="h-3.5 w-3.5 text-[#15803d]" />
+                <span>Stream &amp; Ownership Hubs</span>
+              </h3>
+              <div className="flex flex-wrap gap-1.5">
+                {streamHubs.map((hub) => (
+                  <Fragment key={hub.slug}>
+                    <Link
+                      prefetch={false}
+                      href={`/${hub.slug}/`}
+                      className="rounded-full border border-[#e2e8f0] bg-[#f8fafc] px-3 py-1 text-xs font-medium text-[#1e293b] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#c2410c]"
+                    >
+                      {hub.label}
+                    </Link>
+                    {' '}
+                  </Fragment>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="space-y-4">
+            <div>
+              <h3 className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.3px] text-[#475569]">
+                <TrophyIcon className="h-3.5 w-3.5 text-[#c2410c]" />
+                <span>Top College Lists &amp; Rankings (Odisha)</span>
+              </h3>
+              <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+                {topLists.map((list) => (
+                  <Fragment key={list.slug}>
+                    <Link
+                      prefetch={false}
+                      href={`/${list.slug}/`}
+                      className="flex items-center justify-between gap-2 rounded-lg border border-[#e2e8f0] bg-[#f8fafc] px-3 py-2 text-xs font-medium text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-white hover:text-[#c2410c]"
+                    >
+                      <span className="truncate">{list.label}</span>
+                      <ChevronRightIcon className="h-3.5 w-3.5 shrink-0 text-[#64748b]" />
+                    </Link>
+                    {' '}
+                  </Fragment>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <h3 className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.3px] text-[#475569]">
+                <FileCheckIcon className="h-3.5 w-3.5 text-[#c2410c]" />
+                <span>Counselling Guides &amp; State Exam Hubs</span>
+              </h3>
+              <div className="flex flex-wrap gap-1.5">
+                {pillarGuides.map((g) => (
+                  <Fragment key={g.slug}>
+                    <Link
+                      prefetch={false}
+                      href={`/${g.slug}/`}
+                      className="rounded-full border border-[#ffcab8] bg-[#fff3ee]/70 px-3 py-1 text-xs font-medium text-[#9a3412] transition hover:bg-[#fff3ee]"
+                    >
+                      {g.label}
+                    </Link>
+                    {' '}
+                  </Fragment>
+                ))}
+                {examHubs.map((hub) => (
+                  <Fragment key={hub.slug}>
+                    <Link
+                      prefetch={false}
+                      href={hub.fullSlug}
+                      className="rounded-full border border-[#e2e8f0] bg-white px-3 py-1 text-xs font-medium text-[#1e293b] transition hover:border-[#ffcab8] hover:text-[#c2410c]"
+                    >
+                      {smartTitle(hub.primaryKeyword)}
+                    </Link>
+                    {' '}
+                  </Fragment>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="border-t border-[#f1f5f9] pt-3">
+          <div className="mb-2 text-[11px] font-semibold uppercase tracking-[0.3px] text-[#475569]">
+            Focused Admission Lists
+          </div>
+          <div className="flex flex-wrap gap-1.5">
+            {longtailAndFocused.map((item) => (
+              <Fragment key={item.slug}>
+                <Link
+                  prefetch={false}
+                  href={`/${item.slug}/`}
+                  className="rounded-full border border-[#e2e8f0] bg-[#f8fafc] px-2.5 py-1 text-xs font-medium text-[#1e293b] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#c2410c]"
+                >
+                  {item.label}
+                </Link>
+                {' '}
+              </Fragment>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Band 9: Trust Strip + Visible 5-Q FAQ */}
+      <section aria-labelledby="home-trust-heading" className="card-editorial p-4 sm:p-5">
+        <div className="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <h2 id="home-trust-heading" className="text-base font-semibold tracking-[-0.2px] text-[#0f172a] sm:text-lg">
+              Why Students Use {SITE_NAME}
+            </h2>
+            <p className="mt-0.5 text-xs text-[#475569]">
+              Built for clear, fast research — without lead-generation popups or clutter
+            </p>
+          </div>
+          <Link
+            prefetch={false}
+            href="/editorial-policy-and-data-sources/"
+            className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-[#c2410c] hover:underline"
+          >
+            <span>Editorial Policy &amp; Sources</span>
+            <ArrowRightIcon className="h-3.5 w-3.5" />
           </Link>
+        </div>
+
+        <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="rounded-xl border border-[#e2e8f0] bg-[#f8fafc] p-3.5">
+            <div className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#bbf7d0] bg-[#f0fdf4] text-[#15803d]">
+              <CheckCircleIcon className="h-4 w-4" />
+            </div>
+            <h3 className="mt-2.5 text-sm font-semibold text-[#0f172a]">Verified Official Portals</h3>
+            <p className="mt-1 text-xs leading-relaxed text-[#475569]">
+              Direct links to NTA, JoSAA, CBSE, CHSE, state boards, NSP, OSSP, and official college websites.
+            </p>
+          </div>
+
+          <div className="rounded-xl border border-[#e2e8f0] bg-[#f8fafc] p-3.5">
+            <div className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#bae6fd] bg-[#f0f9ff] text-[#0369a1]">
+              <ShieldCheckIcon className="h-4 w-4" />
+            </div>
+            <h3 className="mt-2.5 text-sm font-semibold text-[#0f172a]">No Login / No Spam Calls</h3>
+            <p className="mt-1 text-xs leading-relaxed text-[#475569]">
+              Run calculators, save colleges, and compare options locally with zero OTP walls or phone prompts.
+            </p>
+          </div>
+
+          <div className="rounded-xl border border-[#e2e8f0] bg-[#f8fafc] p-3.5">
+            <div className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#ffcab8] bg-[#fff3ee] text-[#c2410c]">
+              <ScaleIcon className="h-4 w-4" />
+            </div>
+            <h3 className="mt-2.5 text-sm font-semibold text-[#0f172a]">Zero Sponsored Rankings</h3>
+            <p className="mt-1 text-xs leading-relaxed text-[#475569]">
+              NIRF 2025 rankings, fees, and placement metrics appear straight from verified disclosures.
+            </p>
+          </div>
+
+          <div className="rounded-xl border border-[#e2e8f0] bg-[#f8fafc] p-3.5">
+            <div className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#e2e8f0] bg-white text-[#475569]">
+              <BuildingIcon className="h-4 w-4" />
+            </div>
+            <h3 className="mt-2.5 text-sm font-semibold text-[#0f172a]">Fast Static Platform</h3>
+            <p className="mt-1 text-xs leading-relaxed text-[#475569]">
+              Clean static pages engineered for mobile speed with zero display ads or auto-playing widgets.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="home-faq-heading" className="card-editorial p-4 sm:p-5">
+        <h2 id="home-faq-heading" className="text-base font-semibold tracking-[-0.2px] text-[#0f172a] sm:text-lg">
+          Frequently Asked Questions
+        </h2>
+        <div className="mt-3 divide-y divide-[#f1f5f9]">
+          {HOME_FAQS.map((faq) => (
+            <details key={faq.question} className="group py-3 first:pt-1 last:pb-0">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-semibold text-[#0f172a] hover:text-[#c2410c] [&::-webkit-details-marker]:hidden">
+                <span>{faq.question}</span>
+                <ChevronDownIcon className="h-4 w-4 shrink-0 text-[#475569] transition group-open:rotate-180" />
+              </summary>
+              <p className="mt-2 text-xs leading-relaxed text-[#475569] sm:text-[13px]">{faq.answer}</p>
+            </details>
+          ))}
         </div>
       </section>
     </div>

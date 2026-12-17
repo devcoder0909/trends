@@ -15,6 +15,7 @@ import { JsonLd } from './JsonLd';
 import { Breadcrumbs } from './Breadcrumbs';
 import { DirectoryClient } from './DirectoryClient';
 import { ScholarshipFinderClient } from './ScholarshipFinderClient';
+import { ScholarshipLogo } from './ScholarshipLogo';
 
 interface ScholarshipPortalViewProps {
   page: UnifiedFlatPage;
@@ -124,19 +125,25 @@ export function ScholarshipPortalView({
       <Breadcrumbs items={breadcrumbs} />
 
       <section className="card-editorial p-6 sm:p-8">
-        <div className="mb-3 flex flex-wrap gap-2 text-xs font-medium">
-          <span className="rounded-full bg-[#f0fdf4] px-2.5 py-1 text-[#15803d]">
-            Official Portal Hub
-          </span>
-          <span className="num-mono rounded-full bg-[#f1f5f9] px-3 py-1 text-[#0f172a]">
-            {dataset.schemes.length} State Schemes Mapped
-          </span>
-          <span className="num-mono rounded-full bg-[#f1f5f9] px-3 py-1 text-[#475569]">
-            Session {academicSession} · Updated {lastUpdatedDisplay}
-          </span>
-        </div>
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+          <div className="min-w-0 flex-1">
+            <div className="mb-3 flex flex-wrap gap-2 text-xs font-medium">
+              <span className="rounded-full bg-[#f0fdf4] px-2.5 py-1 text-[#15803d]">
+                Official Portal Hub
+              </span>
+              <span className="num-mono rounded-full bg-[#f1f5f9] px-3 py-1 text-[#0f172a]">
+                {dataset.schemes.length} State Schemes Mapped
+              </span>
+              <span className="num-mono rounded-full bg-[#f1f5f9] px-3 py-1 text-[#475569]">
+                Session {academicSession} · Updated {lastUpdatedDisplay}
+              </span>
+            </div>
 
-        <h1 className="text-2xl font-semibold tracking-[-0.6px] text-[#0f172a] sm:text-3xl">{page.h1}</h1>
+            <h1 className="text-2xl font-semibold tracking-[-0.6px] text-[#0f172a] sm:text-3xl">{page.h1}</h1>
+          </div>
+
+          <ScholarshipLogo id="ossp" name="OSSP Odisha Scholarship Portal" size="lg" priority />
+        </div>
         <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-[#475569] sm:text-base">{page.description}</p>
 
         <div className="mt-4 flex flex-wrap items-center gap-3">
@@ -298,13 +305,18 @@ export function ScholarshipPortalView({
               className="card-editorial flex flex-col justify-between p-5 scroll-mt-24"
             >
               <div>
-                <div className="flex flex-wrap items-start justify-between gap-2">
-                  <h3 className="text-base font-semibold text-[#0f172a]">{s.name}</h3>
-                  <span className="num-mono rounded-full bg-[#f0fdf4] px-2.5 py-0.5 text-xs font-semibold text-[#15803d]">
-                    {s.benefitAmount}
-                  </span>
+                <div className="flex items-start gap-3">
+                  <ScholarshipLogo id={s.id} name={s.name} size="md" />
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <h3 className="text-base font-semibold text-[#0f172a]">{s.name}</h3>
+                      <span className="num-mono rounded-full bg-[#f0fdf4] px-2.5 py-0.5 text-xs font-semibold text-[#15803d]">
+                        {s.benefitAmount}
+                      </span>
+                    </div>
+                    <div className="mt-1 text-xs font-medium text-[#ff5522]">{s.department}</div>
+                  </div>
                 </div>
-                <div className="mt-1 text-xs font-medium text-[#ff5522]">{s.department}</div>
                 <dl className="mt-3 space-y-1.5 text-xs text-[#475569]">
                   <div>
                     <dt className="inline font-semibold text-[#0f172a]">Domicile / Group: </dt>
