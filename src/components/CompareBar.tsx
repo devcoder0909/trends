@@ -66,14 +66,15 @@ export function CompareBar() {
                 {compareItems.map((c) => (
                   <span
                     key={c.slug}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-[#ffcab8] bg-[#fff3ee] px-3 py-1 text-xs font-semibold text-[#f35514]"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#ffcab8] bg-[#fff3ee] py-0.5 pl-1 pr-2.5 text-xs font-semibold text-[#9a3412]"
                   >
+                    <CollegeLogo name={c.name} shortName={c.shortName} logoUrl={c.logoUrl} ownership={c.ownership} size="xs" className="!h-5 !w-5 rounded-full border-slate-200/80" />
                     <span>{c.shortName}</span>
                     <button
                       type="button"
                       onClick={() => toggleCompare(c.slug)}
                       aria-label={`Remove ${c.shortName} from compare`}
-                      className="text-[#f35514] hover:text-[#0f172a]"
+                      className="text-[#c2410c] hover:text-[#0f172a]"
                     >
                       <XIcon className="h-3 w-3" />
                     </button>

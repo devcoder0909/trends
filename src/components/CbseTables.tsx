@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { ExamLogo } from './ExamLogo';
 import {
   CBSE_2026_27_SQP_CLASS10,
   CBSE_2026_27_SQP_CLASS12,
@@ -343,30 +344,37 @@ export function CbseAfter12thStrip({ year }: { year: number }) {
             Connect your CBSE board scores directly to verified Odisha entrance cutoffs and college fee directories.
           </p>
         </div>
-        <Link href="/colleges-odisha/" className="text-xs font-semibold text-[#f35514] hover:underline">
+        <Link href="/colleges-odisha/" className="text-xs font-semibold text-[#c2410c] hover:underline">
           Explore All Odisha Colleges &rarr;
         </Link>
       </div>
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {CBSE_AFTER_12TH_FUNNEL.map((item) => (
-          <Link
-            key={item.href}
-            href={item.href}
-            className="card-editorial-hover flex items-center justify-between gap-3 p-4"
-          >
-            <div className="min-w-0">
-              <div className="text-[11px] font-semibold uppercase tracking-wide text-[#f35514]">
-                {item.tag}
+        {CBSE_AFTER_12TH_FUNNEL.map((item) => {
+          const examSlugMatch = item.href.match(/^\/exams\/([^/]+)\//);
+          const examSlug = examSlugMatch?.[1];
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="card-editorial-hover flex items-center justify-between gap-3 p-4"
+            >
+              <div className="flex min-w-0 items-center gap-3">
+                {examSlug && <ExamLogo slug={examSlug} name={item.label} size="sm" />}
+                <div className="min-w-0">
+                  <div className="text-[11px] font-semibold uppercase tracking-wide text-[#c2410c]">
+                    {item.tag}
+                  </div>
+                  <div className="mt-0.5 text-sm font-semibold text-[#0f172a]">{item.label}</div>
+                  <div className="mt-0.5 truncate text-xs text-[#475569]">{item.detail}</div>
+                </div>
               </div>
-              <div className="mt-0.5 text-sm font-semibold text-[#0f172a]">{item.label}</div>
-              <div className="mt-0.5 truncate text-xs text-[#475569]">{item.detail}</div>
-            </div>
-            <span aria-hidden="true" className="shrink-0 font-semibold text-[#f35514]">
-              &rarr;
-            </span>
-          </Link>
-        ))}
+              <span aria-hidden="true" className="shrink-0 font-semibold text-[#c2410c]">
+                &rarr;
+              </span>
+            </Link>
+          );
+        })}
       </div>
     </section>
   );

@@ -4,7 +4,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useDirectory } from './DirectoryProvider';
-import { getCollegeMonogram } from './CollegeLogo';
+import { SearchResultLogo } from './SearchResultLogo';
 import {
   groupSearchResults,
   runSmartSearch,
@@ -623,35 +623,7 @@ const SEARCH_TYPE_LABEL: Record<SearchItemType, string> = {
 };
 
 function SearchCollegeLogo({ item }: { item: SearchIndexItem }) {
-  const [failed, setFailed] = useState(false);
-  const label = item.sn || item.t;
-  const monogram = getCollegeMonogram(label);
-  const isGovt = item.ow === 'Government' || item.ow === 'Government-Aided';
-
-  return (
-    <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#e2e8f0] bg-white">
-      {item.lg && !failed ? (
-        /* eslint-disable-next-line @next/next/no-img-element */
-        <img
-          src={item.lg}
-          alt={`${label} official logo`}
-          width={32}
-          height={32}
-          loading="lazy"
-          decoding="async"
-          onError={() => setFailed(true)}
-          className="h-full w-full object-contain p-0.5"
-        />
-      ) : (
-        <span
-          aria-hidden="true"
-          className={`num-mono text-[10px] font-semibold tracking-tight ${isGovt ? 'text-[#f35514]' : 'text-[#334155]'}`}
-        >
-          {monogram}
-        </span>
-      )}
-    </span>
-  );
+  return <SearchResultLogo item={item} size="sm" />;
 }
 
 let cachedSearchIndex: SearchIndexItem[] | null = null;
@@ -1226,7 +1198,7 @@ export function SiteHeader({ siteName }: SiteHeaderProps) {
                           }`}
                         >
                           <div className="flex min-w-0 flex-1 items-center gap-2.5">
-                            {isCollege && <SearchCollegeLogo item={item} />}
+                            <SearchCollegeLogo item={item} />
                             <div className="min-w-0 flex-1">
                               <div className="flex items-center gap-1.5">
                                 <span className="truncate text-[13px] font-semibold text-[#0f172a]">
@@ -1509,7 +1481,7 @@ export function SiteHeader({ siteName }: SiteHeaderProps) {
                         }`}
                       >
                         <div className="flex min-w-0 flex-1 items-center gap-2.5">
-                          {isCollege && <SearchCollegeLogo item={item} />}
+                          <SearchCollegeLogo item={item} />
                           <div className="min-w-0 flex-1">
                             <div className="flex items-center gap-1.5">
                               <span className="truncate text-[13px] font-semibold text-[#0f172a]">

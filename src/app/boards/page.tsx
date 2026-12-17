@@ -16,6 +16,7 @@ import {
   type FaqItem,
 } from '@/lib/schema/jsonld';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
+import { BoardLogo } from '@/components/BoardLogo';
 import { JsonLd } from '@/components/JsonLd';
 import { IndiaBoardsDirectory } from '@/components/IndiaBoardsDirectory';
 
@@ -218,27 +219,39 @@ export default async function BoardsHubPage() {
               Syllabus, previous-year papers, admit card updates, 600-mark percentage calculators, and SAMS +2/+3 admission guides.
             </p>
           </div>
-          <Link prefetch={false} href="/boards/odisha/" className="text-xs font-semibold text-[#f35514] hover:underline">
+          <Link prefetch={false} href="/boards/odisha/" className="text-xs font-semibold text-[#c2410c] hover:underline">
             Odisha Board Overview &rarr;
           </Link>
         </div>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {odishaBoardPillars.map((bp) => (
-            <Link
-              prefetch={false}
-              key={bp.slug}
-              href={`/${bp.slug}/`}
-              className="card-editorial-hover flex flex-col justify-between p-4"
-            >
-              <div>
-                <div className="text-[11px] font-medium uppercase tracking-wide text-[#15803d]">{bp.boardLevel}</div>
-                <div className="mt-1 text-sm font-semibold text-[#0f172a]">{bp.label}</div>
-                <p className="mt-1 line-clamp-2 text-xs text-[#475569]">{bp.description}</p>
-              </div>
-              <div className="mt-2.5 text-xs font-semibold text-[#f35514]">Open Guide &rarr;</div>
-            </Link>
-          ))}
+          {odishaBoardPillars.map((bp) => {
+            const isBse = bp.slug.includes('bse-odisha') || bp.slug.includes('plus-2-admission');
+            return (
+              <Link
+                prefetch={false}
+                key={bp.slug}
+                href={`/${bp.slug}/`}
+                className="card-editorial-hover flex flex-col justify-between p-4"
+              >
+                <div>
+                  <div className="flex items-start gap-2.5">
+                    <BoardLogo
+                      id={isBse ? 'odisha-bse' : 'odisha-chse'}
+                      name={isBse ? 'BSE Odisha' : 'CHSE Odisha'}
+                      size="sm"
+                    />
+                    <div className="min-w-0">
+                      <div className="text-[11px] font-medium uppercase tracking-wide text-[#15803d]">{bp.boardLevel}</div>
+                      <div className="mt-0.5 text-sm font-semibold text-[#0f172a]">{bp.label}</div>
+                    </div>
+                  </div>
+                  <p className="mt-2 line-clamp-2 text-xs text-[#475569]">{bp.description}</p>
+                </div>
+                <div className="mt-2.5 text-xs font-semibold text-[#c2410c]">Open Guide &rarr;</div>
+              </Link>
+            );
+          })}
         </div>
       </section>
 

@@ -32,6 +32,8 @@ import { CollegeCard, type CollegeCardCollege } from '@/components/CollegeCard';
 import { HorizontalCarousel } from '@/components/HorizontalCarousel';
 import { LatestNewsStrip } from '@/components/LatestNewsStrip';
 import { BoardLogo } from '@/components/BoardLogo';
+import { CollegeLogo } from '@/components/CollegeLogo';
+import { ExamLogo } from '@/components/ExamLogo';
 import { ScholarshipLogo } from '@/components/ScholarshipLogo';
 import {
   ArrowRightIcon,
@@ -55,7 +57,9 @@ import {
   ScaleIcon,
   ShieldCheckIcon,
   StethoscopeIcon,
+  TrendingUpIcon,
   TrophyIcon,
+  WalletIcon,
 } from '@/components/Icons';
 
 export function generateMetadata(): Metadata {
@@ -99,6 +103,55 @@ function renderGoalIcon(key: string, active: boolean) {
     default:
       return <GraduationCapIcon className={`h-4 w-4 shrink-0 ${tone}`} />;
   }
+}
+
+function renderToolIcon(href: string) {
+  if (href.includes('board-percentage')) {
+    return {
+      icon: <AwardIcon className="h-4 w-4" />,
+      box: 'border-[#ffcab8] bg-[#fff3ee] text-[#c2410c]',
+    };
+  }
+  if (href.includes('percentile')) {
+    return {
+      icon: <TrendingUpIcon className="h-4 w-4" />,
+      box: 'border-[#bae6fd] bg-[#f0f9ff] text-[#0369a1]',
+    };
+  }
+  if (href.includes('neet')) {
+    return {
+      icon: <StethoscopeIcon className="h-4 w-4" />,
+      box: 'border-[#bbf7d0] bg-[#f0fdf4] text-[#15803d]',
+    };
+  }
+  if (href.includes('ojee-rank') || href.includes('rank')) {
+    return {
+      icon: <CompassIcon className="h-4 w-4" />,
+      box: 'border-[#ffcab8] bg-[#fff3ee] text-[#c2410c]',
+    };
+  }
+  if (href.includes('fee') || href.includes('scholarship') || href.includes('roi')) {
+    return {
+      icon: <WalletIcon className="h-4 w-4" />,
+      box: 'border-[#bbf7d0] bg-[#f0fdf4] text-[#15803d]',
+    };
+  }
+  if (href.includes('sams') || href.includes('plus-3') || href.includes('cutoff')) {
+    return {
+      icon: <GraduationCapIcon className="h-4 w-4" />,
+      box: 'border-[#bae6fd] bg-[#f0f9ff] text-[#0369a1]',
+    };
+  }
+  if (href.includes('compare') || href.includes('choice')) {
+    return {
+      icon: <ScaleIcon className="h-4 w-4" />,
+      box: 'border-[#fde68a] bg-[#fffbeb] text-[#b45309]',
+    };
+  }
+  return {
+    icon: <CalculatorIcon className="h-4 w-4" />,
+    box: 'border-[#e2e8f0] bg-white text-[#475569]',
+  };
 }
 
 const FEATURED_BOARDS = [
@@ -215,6 +268,8 @@ export default async function HomePage() {
       stateName: c.stateName,
     }));
 
+  const collegeBySlug = new Map(colleges.map((c) => [c.slug, c]));
+
   const examShowcaseItems = exams.map((e) => ({
     slug: e.slug,
     shortName: e.shortName,
@@ -327,29 +382,33 @@ export default async function HomePage() {
                 <Link
                   prefetch={false}
                   href="/exams/jee-main-2027/"
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#c2410c]"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#c2410c]"
                 >
+                  <ExamLogo slug="jee-main-2027" name="JEE Main" size="xs" className="!h-5 !w-5 border-0 bg-transparent" />
                   <span>JEE Main</span>
                 </Link>
                 <Link
                   prefetch={false}
                   href="/exams/neet-ug-2027/"
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#c2410c]"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#c2410c]"
                 >
+                  <ExamLogo slug="neet-ug-2027" name="NEET UG" size="xs" className="!h-5 !w-5 border-0 bg-transparent" />
                   <span>NEET UG</span>
                 </Link>
                 <Link
                   prefetch={false}
                   href="/exams/cuet-ug-2027/"
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#c2410c]"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#c2410c]"
                 >
+                  <ExamLogo slug="cuet-ug-2027" name="CUET UG" size="xs" className="!h-5 !w-5 border-0 bg-transparent" />
                   <span>CUET UG</span>
                 </Link>
                 <Link
                   prefetch={false}
                   href="/cbse-board/"
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#c2410c]"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#c2410c]"
                 >
+                  <BoardLogo id="cbse" name="CBSE" size="xs" className="!h-5 !w-5 border-0 bg-transparent" />
                   <span>{`CBSE Board ${currentYear + 1}`}</span>
                 </Link>
                 <Link
@@ -362,8 +421,9 @@ export default async function HomePage() {
                 <Link
                   prefetch={false}
                   href="/national-scholarship-portal/"
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#c2410c]"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#c2410c]"
                 >
+                  <ScholarshipLogo id="nsp" name="NSP" size="xs" className="!h-5 !w-5 border-0 bg-transparent" />
                   <span>Scholarships</span>
                 </Link>
               </div>
@@ -553,31 +613,46 @@ export default async function HomePage() {
               </span>
             </div>
 
-            <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
-              {featuredTools.map((tool) => (
-                <Link
-                  key={tool.href}
-                  prefetch={false}
-                  href={tool.href}
-                  className={`group flex items-center justify-between gap-2 rounded-xl border p-3 transition ${
-                    tool.featured
-                      ? 'border-[#ffcab8] bg-[#fff3ee]/60 hover:border-[#c2410c] sm:col-span-2'
-                      : 'border-[#e2e8f0] bg-[#f8fafc] hover:border-[#ffcab8] hover:bg-white'
-                  }`}
-                >
-                  <div className="min-w-0">
-                    <div
-                      className={`truncate text-xs font-semibold sm:text-[13px] ${
-                        tool.featured ? 'text-[#9a3412]' : 'text-[#0f172a] group-hover:text-[#c2410c]'
-                      }`}
+            <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              {featuredTools.map((tool) => {
+                const visual = renderToolIcon(tool.href);
+                return (
+                  <Link
+                    key={tool.href}
+                    prefetch={false}
+                    href={tool.href}
+                    className={`group flex items-center gap-3 rounded-xl border p-3.5 transition ${
+                      tool.featured
+                        ? 'border-[#ffcab8] bg-gradient-to-r from-[#fff3ee]/90 via-white to-[#fff3ee]/40 hover:border-[#c2410c] sm:col-span-2'
+                        : 'border-[#e2e8f0] bg-[#f8fafc] hover:border-[#ffcab8] hover:bg-white hover:shadow-[0_2px_8px_rgba(15,23,42,0.05)]'
+                    }`}
+                  >
+                    <span
+                      className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border transition group-hover:scale-105 ${visual.box}`}
                     >
-                      {tool.title}
+                      {visual.icon}
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center gap-1.5">
+                        <span
+                          className={`truncate text-xs font-semibold sm:text-[13px] ${
+                            tool.featured ? 'text-[#9a3412]' : 'text-[#0f172a] group-hover:text-[#c2410c]'
+                          }`}
+                        >
+                          {tool.title}
+                        </span>
+                        {tool.featured && (
+                          <span className="shrink-0 rounded-full border border-[#ffcab8] bg-white px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-[#c2410c]">
+                            All-India
+                          </span>
+                        )}
+                      </div>
+                      <div className="mt-0.5 truncate text-[11px] text-[#475569]">{tool.tag}</div>
                     </div>
-                    <div className="mt-0.5 truncate text-[11px] text-[#475569]">{tool.tag}</div>
-                  </div>
-                  <ArrowRightIcon className="h-3.5 w-3.5 shrink-0 text-[#c2410c]" />
-                </Link>
-              ))}
+                    <ArrowRightIcon className="h-3.5 w-3.5 shrink-0 text-[#c2410c] transition-transform group-hover:translate-x-0.5" />
+                  </Link>
+                );
+              })}
             </div>
           </div>
         </div>
@@ -593,35 +668,65 @@ export default async function HomePage() {
                   <h2 className="text-base font-semibold tracking-[-0.2px] text-[#0f172a] sm:text-lg">
                     College Battles
                   </h2>
-                  <p className="text-xs text-[#475569]">Side-by-side fees &amp; placements</p>
+                  <p className="text-xs text-[#475569]">Side-by-side fees, ranks &amp; placements</p>
                 </div>
               </div>
               <Link
                 prefetch={false}
                 href="/compare/"
-                className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-[#c2410c] hover:underline"
+                className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-[#ffcab8] bg-[#fff3ee] px-2.5 py-1 text-xs font-semibold text-[#c2410c] transition hover:bg-[#ffe8de]"
               >
-                <span>Compare Tool</span>
+                <span>View All</span>
                 <ArrowRightIcon className="h-3.5 w-3.5" />
               </Link>
             </div>
 
-            <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
-              {comparisonPages.map((cmp) => (
-                <Link
-                  key={cmp.slug}
-                  prefetch={false}
-                  href={cmp.fullSlug}
-                  className="group rounded-xl border border-[#e2e8f0] bg-[#f8fafc] p-3 transition hover:border-[#ffcab8] hover:bg-white"
-                >
-                  <div className="flex items-center gap-1.5 text-xs font-semibold text-[#0f172a] group-hover:text-[#c2410c]">
-                    <span className="truncate">{smartTitle(cmp.primaryKeyword)}</span>
-                  </div>
-                  <div className="mt-1 truncate text-[11px] text-[#475569]">
-                    {cmp.comparisonAxes.slice(0, 2).join(' · ')}
-                  </div>
-                </Link>
-              ))}
+            <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+              {comparisonPages.map((cmp) => {
+                const colA = collegeBySlug.get(cmp.collegeSlugs[0]);
+                const colB = collegeBySlug.get(cmp.collegeSlugs[1]);
+                return (
+                  <Link
+                    key={cmp.slug}
+                    prefetch={false}
+                    href={cmp.fullSlug}
+                    className="group flex flex-col justify-between rounded-xl border border-[#e2e8f0] bg-[#f8fafc] p-3 transition hover:border-[#ffcab8] hover:bg-white hover:shadow-[0_2px_8px_rgba(15,23,42,0.05)]"
+                  >
+                    <div className="mb-2 flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-1.5">
+                        {colA && (
+                          <CollegeLogo
+                            name={colA.name}
+                            shortName={colA.shortName}
+                            logoUrl={colA.logoUrl}
+                            ownership={colA.ownership}
+                            size="xs"
+                          />
+                        )}
+                        <span className="rounded-full border border-[#ffcab8] bg-[#fff3ee] px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-[#c2410c]">
+                          vs
+                        </span>
+                        {colB && (
+                          <CollegeLogo
+                            name={colB.name}
+                            shortName={colB.shortName}
+                            logoUrl={colB.logoUrl}
+                            ownership={colB.ownership}
+                            size="xs"
+                          />
+                        )}
+                      </div>
+                      <ArrowRightIcon className="h-3.5 w-3.5 shrink-0 text-[#c2410c] transition-transform group-hover:translate-x-0.5" />
+                    </div>
+                    <div className="truncate text-xs font-semibold text-[#0f172a] group-hover:text-[#c2410c]">
+                      {smartTitle(cmp.primaryKeyword)}
+                    </div>
+                    <div className="mt-0.5 truncate text-[11px] text-[#475569]">
+                      {cmp.comparisonAxes.slice(0, 2).join(' · ')}
+                    </div>
+                  </Link>
+                );
+              })}
             </div>
           </div>
         </div>
@@ -699,9 +804,10 @@ export default async function HomePage() {
                 <Link
                   prefetch={false}
                   href={`/boards/${bp.slug}/`}
-                  className="rounded-full border border-[#e2e8f0] bg-[#f8fafc] px-2.5 py-1 text-xs font-medium text-[#1e293b] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#c2410c]"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#e2e8f0] bg-[#f8fafc] py-1 pl-1.5 pr-2.5 text-xs font-medium text-[#1e293b] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#c2410c]"
                 >
-                  {bp.shortName} · {bp.jurisdiction}
+                  <BoardLogo id={bp.slug} name={bp.shortName} size="xs" className="!h-5 !w-5 rounded-full border-slate-200/80" />
+                  <span>{bp.shortName} · {bp.jurisdiction}</span>
                 </Link>
                 {' '}
               </Fragment>
@@ -897,18 +1003,25 @@ export default async function HomePage() {
                     {' '}
                   </Fragment>
                 ))}
-                {examHubs.map((hub) => (
-                  <Fragment key={hub.slug}>
-                    <Link
-                      prefetch={false}
-                      href={hub.fullSlug}
-                      className="rounded-full border border-[#e2e8f0] bg-white px-3 py-1 text-xs font-medium text-[#1e293b] transition hover:border-[#ffcab8] hover:text-[#c2410c]"
-                    >
-                      {smartTitle(hub.primaryKeyword)}
-                    </Link>
-                    {' '}
-                  </Fragment>
-                ))}
+                {examHubs.map((hub) => {
+                  const examSlugMatch = hub.fullSlug.match(/^\/exams\/([^/]+)\//);
+                  const examSlug = examSlugMatch?.[1];
+                  return (
+                    <Fragment key={hub.slug}>
+                      <Link
+                        prefetch={false}
+                        href={hub.fullSlug}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-[#e2e8f0] bg-white py-1 pl-1.5 pr-2.5 text-xs font-medium text-[#1e293b] transition hover:border-[#ffcab8] hover:text-[#c2410c]"
+                      >
+                        {examSlug && (
+                          <ExamLogo slug={examSlug} name={smartTitle(hub.primaryKeyword)} size="xs" className="!h-5 !w-5 rounded-full border-slate-200/80" />
+                        )}
+                        <span>{smartTitle(hub.primaryKeyword)}</span>
+                      </Link>
+                      {' '}
+                    </Fragment>
+                  );
+                })}
               </div>
             </div>
           </div>

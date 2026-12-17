@@ -22,6 +22,7 @@ const STATUS_BADGE_CLASS: Record<ExamStatus, string> = {
 };
 
 const LEVEL_TABS: ExamLevelFilter[] = ['All', 'National', 'State'];
+const MAX_VISIBLE_EXAMS = 6;
 
 export function HomeExamsShowcase({ exams }: { exams: HomeExamCardItem[] }) {
   const [filter, setFilter] = useState<ExamLevelFilter>('All');
@@ -36,16 +37,19 @@ export function HomeExamsShowcase({ exams }: { exams: HomeExamCardItem[] }) {
     return { All: exams.length, National: national, State: state };
   }, [exams]);
 
-  const visibleExams = useMemo(() => {
+  const filteredExams = useMemo(() => {
     if (filter === 'All') return exams;
     return exams.filter((e) => e.level === filter);
   }, [exams, filter]);
+
+  const visibleExams = filteredExams.slice(0, MAX_VISIBLE_EXAMS);
+  const remainingCount = filteredExams.length - visibleExams.length;
 
   return (
     <section aria-labelledby="home-exams-heading" className="space-y-3.5">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2.5">
             <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#ffcab8] bg-[#fff3ee] text-[#c2410c]">
               <FileCheckIcon className="h-4 w-4" />
             </span>
@@ -57,7 +61,7 @@ export function HomeExamsShowcase({ exams }: { exams: HomeExamCardItem[] }) {
             </h2>
           </div>
           <p className="mt-1 text-xs text-[#475569] sm:text-sm">
-            Verified conducting bodies, live registration status, and next key dates across {exams.length} exams
+            Top upcoming exams with verified logos, live registration status &amp; key dates
           </p>
         </div>
 
@@ -97,26 +101,26 @@ export function HomeExamsShowcase({ exams }: { exams: HomeExamCardItem[] }) {
           <Link
             prefetch={false}
             href="/exams/"
-            className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-[#c2410c] hover:underline sm:text-[13px]"
+            className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-[#ffcab8] bg-[#fff3ee] px-3 py-1.5 text-xs font-semibold text-[#c2410c] transition hover:bg-[#ffe8de]"
           >
-            <span>All {exams.length} Exams</span>
+            <span>View All {exams.length} Exams</span>
             <ArrowRightIcon className="h-3.5 w-3.5" />
           </Link>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {visibleExams.map((exam) => (
           <Link
             key={exam.slug}
             prefetch={false}
             href={`/exams/${exam.slug}/`}
-            className="card-editorial-hover group flex h-full flex-col justify-between p-3.5"
+            className="card-editorial-hover group flex h-full flex-col justify-between p-4"
           >
             <div>
               <div className="flex items-start justify-between gap-2.5">
                 <div className="flex min-w-0 items-center gap-2.5">
-                  <ExamLogo slug={exam.slug} name={exam.shortName} size="sm" />
+                  <ExamLogo slug={exam.slug} name={exam.shortName} size="md" />
                   <div className="min-w-0">
                     <h3 className="truncate text-sm font-semibold text-[#0f172a] group-hover:text-[#c2410c]">
                       {exam.shortName}
@@ -138,39 +142,33 @@ export function HomeExamsShowcase({ exams }: { exams: HomeExamCardItem[] }) {
               </p>
             </div>
 
-            <div className="mt-2.5 flex items-center justify-between gap-2 border-t border-dashed border-[#e2e8f0] pt-2 text-[11px]">
+            <div className="mt-3 flex items-center justify-between gap-2 border-t border-dashed border-[#e2e8f0] pt-2.5 text-[11px]">
               <span className="num-mono min-w-0 truncate font-medium text-[#1e293b]">
                 {exam.nextKeyDate}
               </span>
-              <ArrowRightIcon className="h-3.5 w-3.5 shrink-0 text-[#c2410c]" />
+              <span className="inline-flex shrink-0 items-center gap-1 font-semibold text-[#c2410c]">
+                <span>Exam Hub</span>
+                <ArrowRightIcon className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
+              </span>
             </div>
           </Link>
         ))}
+      </div>
 
-        {filter === 'All' && (
+      {remainingCount > 0 && (
+        <div className="flex justify-center pt-0.5">
           <Link
             prefetch={false}
             href="/exams/"
-            className="card-editorial-hover flex h-full flex-col justify-between bg-[#f8fafc] p-4 sm:col-span-2 lg:col-span-1 xl:col-span-2"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#e2e8f0] bg-white px-4 py-2 text-xs font-semibold text-[#0f172a] shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#c2410c]"
           >
-            <div>
-              <span className="inline-flex rounded-full border border-[#ffcab8] bg-[#fff3ee] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.3px] text-[#c2410c]">
-                Full Exam Calendar
-              </span>
-              <div className="mt-2 text-sm font-semibold text-[#0f172a] sm:text-[15px]">
-                Compare Dates, Syllabus, Cutoffs &amp; Accepting Colleges
-              </div>
-              <p className="mt-1 text-xs leading-relaxed text-[#475569]">
-                Every exam hub includes dedicated dates, syllabus, cutoff benchmarks, accepting colleges, and official portal links — free without login.
-              </p>
-            </div>
-            <div className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[#c2410c]">
-              <span>Explore All {exams.length} Entrance Exams</span>
-              <ArrowRightIcon className="h-3.5 w-3.5" />
-            </div>
+            <span>
+              View {remainingCount} More {filter === 'All' ? 'Entrance' : filter} Exams
+            </span>
+            <ArrowRightIcon className="h-3.5 w-3.5" />
           </Link>
-        )}
-      </div>
+        </div>
+      )}
     </section>
   );
 }

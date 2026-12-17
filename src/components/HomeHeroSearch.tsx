@@ -9,14 +9,21 @@ import {
   type SearchIndexItem,
 } from '@/lib/search/smart-search';
 import { ArrowRightIcon, SearchIcon, XIcon } from './Icons';
+import { SearchResultLogo } from './SearchResultLogo';
 
-const QUICK_SUGGESTIONS: Array<{ label: string; meta: string; href: string }> = [
-  { label: 'JEE Main 2027', meta: 'Exam · NTA', href: '/exams/jee-main-2027/' },
-  { label: 'NEET UG 2027', meta: 'Exam · NTA', href: '/exams/neet-ug-2027/' },
-  { label: 'CBSE Board Hub', meta: 'Board · Class 10 & 12', href: '/cbse-board/' },
-  { label: 'Board % Calculator', meta: 'Tool · No OTP', href: '/tools/board-percentage-calculator/' },
-  { label: 'NIT Rourkela', meta: 'College · INI', href: '/colleges/nit-rourkela/' },
-  { label: 'AIIMS Bhubaneswar', meta: 'College · INI', href: '/colleges/aiims-bhubaneswar/' },
+const QUICK_SUGGESTIONS: Array<{
+  label: string;
+  meta: string;
+  href: string;
+  k: 'exam' | 'board' | 'tool' | 'college';
+  lg?: string;
+}> = [
+  { label: 'JEE Main 2027', meta: 'Exam · NTA', href: '/exams/jee-main-2027/', k: 'exam' },
+  { label: 'NEET UG 2027', meta: 'Exam · NTA', href: '/exams/neet-ug-2027/', k: 'exam' },
+  { label: 'CBSE Board Hub', meta: 'Board · Class 10 & 12', href: '/cbse-board/', k: 'board' },
+  { label: 'Board % Calculator', meta: 'Tool · No OTP', href: '/tools/board-percentage-calculator/', k: 'tool' },
+  { label: 'NIT Rourkela', meta: 'College · INI', href: '/colleges/nit-rourkela/', k: 'college', lg: '/images/colleges/nit-rourkela.webp' },
+  { label: 'AIIMS Bhubaneswar', meta: 'College · INI', href: '/colleges/aiims-bhubaneswar/', k: 'college', lg: '/images/colleges/aiims-bhubaneswar.webp' },
 ];
 
 let cachedHeroSearchIndex: SearchIndexItem[] | null = null;
@@ -246,9 +253,12 @@ export function HomeHeroSearch() {
                           isActive ? 'bg-[#fff3ee] text-[#9a3412]' : 'text-[#0f172a] hover:bg-slate-50'
                         }`}
                       >
-                        <div className="min-w-0 flex-1">
-                          <div className="truncate font-semibold">{entry.t}</div>
-                          {entry.s && <div className="truncate text-[11px] text-[#64748b]">{entry.s}</div>}
+                        <div className="flex min-w-0 flex-1 items-center gap-2.5">
+                          <SearchResultLogo item={entry} size="sm" />
+                          <div className="min-w-0 flex-1">
+                            <div className="truncate font-semibold">{entry.t}</div>
+                            {entry.s && <div className="truncate text-[11px] text-[#64748b]">{entry.s}</div>}
+                          </div>
                         </div>
                         <ArrowRightIcon className="h-3.5 w-3.5 shrink-0 text-[#64748b]" />
                       </Link>
@@ -279,7 +289,10 @@ export function HomeHeroSearch() {
                       onClick={() => setOpen(false)}
                       className="flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-xs transition hover:bg-[#fff3ee]"
                     >
-                      <span className="min-w-0 truncate font-semibold text-[#0f172a]">{s.label}</span>
+                      <span className="flex min-w-0 items-center gap-2">
+                        <SearchResultLogo item={{ k: s.k, u: s.href, t: s.label, lg: s.lg }} size="xs" />
+                        <span className="min-w-0 truncate font-semibold text-[#0f172a]">{s.label}</span>
+                      </span>
                       <span className="shrink-0 text-[11px] text-[#64748b]">{s.meta}</span>
                     </Link>
                   ))}
