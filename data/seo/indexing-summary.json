@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T05:33:36.105Z",
+  "generatedAt": "2026-12-17T05:47:06.074Z",
   "siteUrl": "https://trendingrightnow.online",
   "totals": {
     "discoveredHtml": 401,
@@ -10,10 +10,10 @@
     "noindex": 57,
     "canonicalMismatch": 0,
     "h1Issues": 0,
-    "pendingQueue": 344,
-    "gscPass": 0,
-    "gscNonPass": 0,
-    "uninspected": 344,
+    "pendingQueue": 343,
+    "gscPass": 1,
+    "gscNonPass": 24,
+    "uninspected": 319,
     "failedRetries": 0
   },
   "sitemaps": [
@@ -28,10 +28,56 @@
   "missingFromSitemapUrls": [],
   "orphanUrls": [],
   "gsc": {
-    "status": "not_configured",
-    "property": null,
-    "lastSyncAt": null,
-    "sitemapsSubmitted": [],
-    "note": "Run \"npm run seo:gsc-sync\" with GSC_SERVICE_ACCOUNT_KEY_JSON (or GOOGLE_INDEXING_KEY_JSON) to sync sitemaps and inspect URLs."
+    "status": "connected",
+    "property": "sc-domain:trendingrightnow.online",
+    "lastSyncAt": "2026-12-17T05:47:06.072Z",
+    "sitemapsSubmitted": [
+      {
+        "url": "https://trendingrightnow.online/sitemap.xml",
+        "status": "submitted",
+        "httpStatus": 204,
+        "at": "2026-12-17T05:44:20.710Z"
+      },
+      {
+        "url": "https://trendingrightnow.online/sitemap-lists.xml",
+        "status": "submitted",
+        "httpStatus": 204,
+        "at": "2026-12-17T05:44:21.041Z"
+      },
+      {
+        "url": "https://trendingrightnow.online/sitemap-news.xml",
+        "status": "submitted",
+        "httpStatus": 204,
+        "at": "2026-12-17T05:44:21.158Z"
+      },
+      {
+        "url": "https://trendingrightnow.online/sitemap-colleges.xml",
+        "status": "submitted",
+        "httpStatus": 204,
+        "at": "2026-12-17T05:44:21.337Z"
+      },
+      {
+        "url": "https://trendingrightnow.online/sitemap-compare.xml",
+        "status": "submitted",
+        "httpStatus": 204,
+        "at": "2026-12-17T05:44:21.437Z"
+      },
+      {
+        "url": "https://trendingrightnow.online/sitemap-exams-tools.xml",
+        "status": "submitted",
+        "httpStatus": 204,
+        "at": "2026-12-17T05:44:21.805Z"
+      },
+      {
+        "url": "https://trendingrightnow.online/sitemap-boards.xml",
+        "status": "submitted",
+        "httpStatus": 204,
+        "at": "2026-12-17T05:44:21.967Z"
+      }
+    ],
+    "inspectedThisRun": 25,
+    "inspectionErrorsThisRun": 0,
+    "abortedEarly": false,
+    "note": "Sitemaps submitted via Search Console Sitemaps API and status checked via URL Inspection API. Sitemap submission guides crawling and does not guarantee immediate indexing."
   }
 }
