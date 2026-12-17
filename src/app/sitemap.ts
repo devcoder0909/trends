@@ -104,6 +104,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.85,
     },
     {
+      url: buildCanonical('/tools/board-percentage-calculator/'),
+      lastModified: latestCollegeDate,
+      changeFrequency: 'weekly',
+      priority: 0.85,
+    },
+    {
       url: buildCanonical('/about/'),
       lastModified: '2026-12-14',
       changeFrequency: 'monthly',

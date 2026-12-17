@@ -1,0 +1,48 @@
+{
+  "slug": "nimcet-2027",
+  "name": "NIMCET 2027 (NIT MCA Common Entrance Test)",
+  "shortName": "NIMCET 2027",
+  "category": "CUET & UG",
+  "conductingBody": "Participating National Institutes of Technology (NITs)",
+  "officialUrl": "https://nimcet.admissions.nic.in",
+  "level": "National",
+  "status": "Upcoming",
+  "nextKeyDate": "Expected Reg: Mar 2027 · Exam: Jun 2027",
+  "lastUpdated": "2026-12-17",
+  "seoTitle": "NIMCET 2027: Dates, Syllabus, Pattern & NIT MCA Seats",
+  "seoDescription": "NIMCET 2027 guide (nimcet.admissions.nic.in): expected March registration, June CBT exam, 1000-mark weighted pattern, Maths syllabus & participating NITs.",
+  "quickAnswer": "NIMCET 2027 is the national entrance test for admission to Master of Computer Applications (MCA) across participating NITs (including NIT Rourkela, Trichy, Surathkal, Warangal, and Allahabad) and select IIITs. Registration is expected in March 2027 with the CBT exam in June 2027.",
+  "highlights": [
+    { "label": "Conducting Body", "value": "Rotational Organizing NIT (nimcet.admissions.nic.in)" },
+    { "label": "Program Offered", "value": "Master of Computer Applications (MCA)" },
+    { "label": "Mode & Duration", "value": "CBT · 120 Minutes (3-Part Timed Format)" },
+    { "label": "Questions & Total Marks", "value": "120 MCQs · 1,000 Weighted Marks" },
+    { "label": "Major Odisha Host", "value": "NIT Rourkela (via NIMCET counselling)" }
+  ],
+  "timeline": [
+    { "event": "Information Brochure & Registration", "date": "Expected March 2027", "startDate": "2027-03-18", "status": "upcoming" },
+    { "event": "Admit Card Release", "date": "Expected May 2027", "startDate": "2027-05-28", "status": "upcoming" },
+    { "event": "NIMCET 2027 CBT Examination", "date": "Expected Early June 2027", "startDate": "2027-06-08", "status": "upcoming" }
+  ],
+  "pattern": [
+    { "section": "Mathematics (Part I)", "questions": "50 MCQs", "marks": "600 (12 / -3)", "notes": "70 minutes · Highest scoring leverage" },
+    { "section": "Analytical Ability & Logical Reasoning (Part II)", "questions": "40 MCQs", "marks": "240 (6 / -1.5)", "notes": "30 minutes" },
+    { "section": "Computer Awareness & General English (Part III)", "questions": "20 + 10 MCQs", "marks": "120 + 40", "notes": "20 minutes" }
+  ],
+  "syllabusOverview": [
+    { "subject": "Mathematics", "topics": "Set Theory, Probability, Algebra, Coordinate Geometry, Calculus, Vectors, Trigonometry", "weightage": "60% (600 / 1,000)" },
+    { "subject": "Logical Reasoning", "topics": "Puzzles, Analytical Deduction, Data Sufficiency & Pattern Sequences", "weightage": "24% (240 / 1,000)" },
+    { "subject": "Computer Awareness & English", "topics": "Data Representation, Binary Arithmetic, Boolean Algebra, Comprehension", "weightage": "16% (160 / 1,000)" }
+  ],
+  "cutoffNotes": [
+    { "category": "NIT Trichy / Surathkal / Warangal (Ref.)", "benchmark": "Top ~50–250 AIR", "notes": "Verify category-wise seat allotment rounds on nimcet.admissions.nic.in" }
+  ],
+  "faqs": [
+    { "question": "Which subject carries the highest weightage in NIMCET 2027?", "answer": "Mathematics accounts for 600 out of 1,000 total marks (60% of the score), with +12 for each correct answer and -3 for each wrong answer." },
+    { "question": "Does NIT Rourkela participate in NIMCET?", "answer": "Check the participating institute matrix in the annual brochure on nimcet.admissions.nic.in for updated NIT and IIIT MCA seat allocations." }
+  ],
+  "collegeFilterKey": "NIMCET",
+  "newsTags": ["NIMCET", "MCA", "NIT"],
+  "relatedDirectoryHref": "/mca-colleges-odisha/",
+  "relatedDirectoryLabel": "Explore MCA Colleges Directory"
+}

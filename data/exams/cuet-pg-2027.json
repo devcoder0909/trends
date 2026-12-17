@@ -1,0 +1,48 @@
+{
+  "slug": "cuet-pg-2027",
+  "name": "CUET PG 2027 (Common University Entrance Test PG)",
+  "shortName": "CUET PG 2027",
+  "category": "CUET & UG",
+  "conductingBody": "National Testing Agency (NTA)",
+  "officialUrl": "https://exams.nta.nic.in/cuet-pg",
+  "level": "National",
+  "status": "Upcoming",
+  "nextKeyDate": "Exam Dates: March 2–31, 2027 (NTA)",
+  "lastUpdated": "2026-12-17",
+  "seoTitle": "CUET PG 2027: March Exam Dates, Syllabus & NTA Portal",
+  "seoDescription": "CUET PG 2027 hub by NTA: confirmed March 2-31, 2027 exam window, 75-MCQ domain pattern, syllabus codes, and official exams.nta.nic.in/cuet-pg portal.",
+  "quickAnswer": "CUET PG 2027 is conducted by NTA across scheduled dates in March 2027 (Mar 2–5, 8–9, 12, 24–25, and 29–31, 2027) for admission to MA, M.Sc, M.Com, MBA, MCA, LLB, and PG programs at Central, State, and participating universities.",
+  "highlights": [
+    { "label": "Conducting Body", "value": "National Testing Agency (NTA)" },
+    { "label": "Exam Dates (Scheduled)", "value": "Mar 2–5, 8–9, 12, 24–25 & 29–31, 2027" },
+    { "label": "Mode & Duration", "value": "CBT Mode · 90 Minutes per Paper" },
+    { "label": "Total Questions & Marks", "value": "75 Domain-Specific MCQs · 300 Marks" },
+    { "label": "Marking Scheme", "value": "+4 Correct, -1 Incorrect" },
+    { "label": "Official Portal", "value": "exams.nta.nic.in/cuet-pg" }
+  ],
+  "timeline": [
+    { "event": "Advance Document Advisory (NTA)", "date": "Issued — Dec 2026", "startDate": "2026-12-01", "status": "completed" },
+    { "event": "Online Application Form", "date": "Expected Dec 2026 – Jan 2027", "startDate": "2026-12-26", "status": "upcoming" },
+    { "event": "CUET PG 2027 CBT Exams", "date": "Mar 2–5, 8–9, 12, 24–25 & 29–31, 2027", "startDate": "2027-03-02", "status": "upcoming" },
+    { "event": "Results & University Counselling", "date": "Expected April – May 2027", "startDate": "2027-04-20", "status": "upcoming" }
+  ],
+  "pattern": [
+    { "section": "Domain-Specific Questions (per paper code)", "questions": "75 MCQs", "marks": "300", "notes": "90 minutes · No separate general Part A section" }
+  ],
+  "syllabusOverview": [
+    { "subject": "Science (SCQP)", "topics": "Physics, Chemistry, Mathematics, Life Sciences, Computer Science & IT", "weightage": "300 Marks / Paper" },
+    { "subject": "Common / Management / Law (COQP)", "topics": "MBA, LLB, General Management, Data Science & Applied Computing", "weightage": "300 Marks / Paper" },
+    { "subject": "Humanities & Commerce (HUQP/COQP)", "topics": "Economics, History, Political Science, Sociology, M.Com", "weightage": "300 Marks / Paper" }
+  ],
+  "cutoffNotes": [
+    { "category": "Top Central Univ. (DU / JNU / BHU Ref.)", "benchmark": "Score- & paper-dependent", "notes": "Separate institutional counselling portals release final merit lists" }
+  ],
+  "faqs": [
+    { "question": "When is CUET PG 2027 scheduled?", "answer": "NTA has scheduled CUET PG 2027 across March 2–5, 8–9, 12, 24–25, and 29–31, 2027 in Computer-Based Test (CBT) mode." },
+    { "question": "How many questions are asked in each CUET PG paper?", "answer": "Each subject paper consists of 75 domain-specific MCQs carrying 300 marks total (+4 for correct, -1 for wrong) in 90 minutes." }
+  ],
+  "collegeFilterKey": "CUET",
+  "newsTags": ["CUET", "CUET PG", "NTA"],
+  "relatedDirectoryHref": "/universities-odisha/",
+  "relatedDirectoryLabel": "Explore Participating Universities"
+}

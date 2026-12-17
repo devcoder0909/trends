@@ -32,7 +32,6 @@ const SILO_GROUPS: SiloGroupConfig[] = [
     spokes: [
       'engineering-colleges-odisha',
       'btech-colleges-odisha',
-      'btech-colleges-bhubaneswar',
       'private-engineering-colleges-odisha',
       'government-engineering-colleges-odisha',
       'ojee-engineering-colleges-odisha',
@@ -43,10 +42,6 @@ const SILO_GROUPS: SiloGroupConfig[] = [
       'top-diploma-colleges-in-odisha',
       'top-diploma-colleges-in-bhubaneswar',
       'barch-colleges-in-odisha',
-      'engineering-colleges-cuttack',
-      'engineering-colleges-rourkela',
-      'engineering-colleges-sambalpur',
-      'engineering-colleges-berhampur',
       'odisha-btech-cutoff-jee-main',
       'ojee-counselling-odisha',
     ],
@@ -64,7 +59,6 @@ const SILO_GROUPS: SiloGroupConfig[] = [
     parent: { slug: 'mba-colleges-odisha', name: 'MBA & Management Odisha' },
     spokes: [
       'mba-colleges-odisha',
-      'mba-colleges-bhubaneswar',
       'mba-colleges-odisha-low-fees',
       'ojee-mba-colleges-odisha',
       'top-bba-colleges-in-odisha',
@@ -104,9 +98,7 @@ const SILO_GROUPS: SiloGroupConfig[] = [
     parent: { slug: 'mca-colleges-odisha', name: 'MCA & BCA Colleges Odisha' },
     spokes: [
       'mca-colleges-odisha',
-      'mca-colleges-bhubaneswar',
       'bca-colleges-odisha',
-      'bca-colleges-bhubaneswar',
     ],
     clusterTerms: [
       'ojee mca rank cutoff',
@@ -172,11 +164,11 @@ const SILO_GROUPS: SiloGroupConfig[] = [
 ];
 
 const CITY_SUB_SPOKES: Record<string, string[]> = {
-  'colleges-bhubaneswar': ['btech-colleges-bhubaneswar', 'mba-colleges-bhubaneswar', 'mca-colleges-bhubaneswar', 'bca-colleges-bhubaneswar'],
-  'colleges-cuttack': ['engineering-colleges-cuttack', 'law-colleges-in-odisha', 'medical-colleges-odisha'],
-  'colleges-rourkela': ['engineering-colleges-rourkela', 'government-engineering-colleges-odisha'],
-  'colleges-sambalpur': ['engineering-colleges-sambalpur', 'mba-colleges-odisha', 'medical-colleges-odisha'],
-  'colleges-berhampur': ['engineering-colleges-berhampur', 'medical-colleges-odisha', 'universities-odisha'],
+  'colleges-bhubaneswar': ['btech/bhubaneswar', 'mba/bhubaneswar', 'mca/bhubaneswar', 'bca/bhubaneswar'],
+  'colleges-cuttack': ['engineering/cuttack', 'law-colleges-in-odisha', 'medical-colleges-odisha'],
+  'colleges-rourkela': ['engineering/rourkela', 'government-engineering-colleges-odisha'],
+  'colleges-sambalpur': ['engineering/sambalpur', 'mba-colleges-odisha', 'medical-colleges-odisha'],
+  'colleges-berhampur': ['engineering/berhampur', 'medical-colleges-odisha', 'universities-odisha'],
 };
 
 function findSiloGroup(slug: string): SiloGroupConfig {

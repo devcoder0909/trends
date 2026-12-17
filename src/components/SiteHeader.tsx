@@ -58,7 +58,7 @@ const MEGA_MENU: MegaMenuCategory[] = [
         label: 'Top Ranked Colleges',
         links: [
           { label: 'Top MBA Colleges in Odisha', href: '/mba-colleges-odisha/' },
-          { label: 'Top MBA Colleges in Bhubaneswar', href: '/mba-colleges-bhubaneswar/' },
+          { label: 'Top MBA Colleges in Bhubaneswar', href: '/mba/bhubaneswar/' },
           { label: 'Low-Fee MBA Colleges in Odisha', href: '/mba-colleges-odisha-low-fees/' },
           { label: 'Top BBA Colleges in Odisha', href: '/top-bba-colleges-in-odisha/' },
         ],
@@ -82,7 +82,7 @@ const MEGA_MENU: MegaMenuCategory[] = [
         featuredTitle: 'Quick Comparisons',
         featuredLinks: [
           { label: 'KIIT vs SOA University', href: '/compare/kiit-vs-soa-university/' },
-          { label: 'Bhubaneswar Management Feed', href: '/mba-colleges-bhubaneswar/' },
+          { label: 'Bhubaneswar Management Feed', href: '/mba/bhubaneswar/' },
         ],
       },
       {
@@ -113,7 +113,7 @@ const MEGA_MENU: MegaMenuCategory[] = [
         links: [
           { label: 'Top Engineering Colleges in Odisha', href: '/engineering-colleges-odisha/' },
           { label: 'Top B.Tech Colleges in Odisha', href: '/btech-colleges-odisha/' },
-          { label: 'Top B.Tech Colleges in Bhubaneswar', href: '/btech-colleges-bhubaneswar/' },
+          { label: 'Top B.Tech Colleges in Bhubaneswar', href: '/btech/bhubaneswar/' },
           { label: 'Top M.Tech Colleges in Odisha', href: '/top-mtech-colleges-in-odisha/' },
           { label: 'Top Diploma Colleges in Odisha', href: '/top-diploma-colleges-in-odisha/' },
           { label: 'Best Diploma Colleges in Bhubaneswar', href: '/top-diploma-colleges-in-bhubaneswar/' },
@@ -209,9 +209,9 @@ const MEGA_MENU: MegaMenuCategory[] = [
         label: 'Computer & IT Directories',
         links: [
           { label: 'Top MCA Colleges in Odisha', href: '/mca-colleges-odisha/' },
-          { label: 'Top MCA Colleges in Bhubaneswar', href: '/mca-colleges-bhubaneswar/' },
+          { label: 'Top MCA Colleges in Bhubaneswar', href: '/mca/bhubaneswar/' },
           { label: 'Top BCA Colleges in Odisha', href: '/bca-colleges-odisha/' },
-          { label: 'Top BCA Colleges in Bhubaneswar', href: '/bca-colleges-bhubaneswar/' },
+          { label: 'Top BCA Colleges in Bhubaneswar', href: '/bca/bhubaneswar/' },
         ],
         featuredTitle: 'Featured IT Campuses',
         featuredLinks: [

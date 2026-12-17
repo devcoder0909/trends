@@ -199,8 +199,8 @@ test('sitemap.xml excludes draft/404 pages and covers all 68 researched keyword 
 
   // Hierarchical silo breadcrumbs (>=3 levels) + Article keywords check on spoke hubs
   for (const spokePath of [
-    '/btech-colleges-bhubaneswar/',
-    '/mba-colleges-bhubaneswar/',
+    '/btech-colleges-odisha-low-fees/',
+    '/mba-colleges-odisha-low-fees/',
     '/dental-colleges-in-odisha/',
     '/top-10-engineering-colleges-in-odisha/',
   ]) {

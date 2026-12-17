@@ -1,0 +1,51 @@
+{
+  "slug": "cat-2027",
+  "name": "CAT 2027 (Common Admission Test)",
+  "shortName": "CAT 2027",
+  "category": "Management",
+  "conductingBody": "Indian Institutes of Management (IIMs)",
+  "officialUrl": "https://iimcat.ac.in",
+  "level": "National",
+  "status": "Upcoming",
+  "nextKeyDate": "Expected Reg: Aug 2027 · Exam: Nov 28, 2027",
+  "lastUpdated": "2026-12-17",
+  "seoTitle": "CAT 2027: Expected Dates, Pattern, Cutoff & IIM Guide",
+  "seoDescription": "CAT 2027 guide by IIMs (iimcat.ac.in): tentative August registration, November 28 exam date, VARC/DILR/QA pattern, sectional timing, and top B-schools.",
+  "quickAnswer": "CAT 2027 is India's premier national MBA entrance exam conducted by the IIMs for admission to 21 IIMs and top B-schools (including IIM Sambalpur, FMS, MDI, SPJIMR, and IIT DoMS). Registration typically opens in early August with the exam on the last Sunday of November (tentatively Nov 28, 2027).",
+  "highlights": [
+    { "label": "Conducting Body", "value": "Indian Institutes of Management (rotational IIM host)" },
+    { "label": "Official Website", "value": "iimcat.ac.in" },
+    { "label": "Exam Mode & Duration", "value": "CBT · 120 Minutes (40 min per section)" },
+    { "label": "Sections", "value": "VARC, DILR & Quantitative Aptitude (QA)" },
+    { "label": "Marking Scheme", "value": "+3 Correct, -1 MCQ Wrong, 0 TITA Wrong" },
+    { "label": "Score Validity", "value": "1 Year (until Dec 31 of the next year)" }
+  ],
+  "timeline": [
+    { "event": "Official Notification Release", "date": "Expected Late July 2027", "startDate": "2027-07-28", "status": "upcoming" },
+    { "event": "Online Registration Window", "date": "Expected Aug – Sep 2027", "startDate": "2027-08-03", "status": "upcoming" },
+    { "event": "Admit Card Download", "date": "Expected Early Nov 2027", "startDate": "2027-11-04", "status": "upcoming" },
+    { "event": "CAT 2027 Exam (3 Slots)", "date": "Expected Nov 28, 2027 (last Sunday)", "startDate": "2027-11-28", "status": "upcoming" }
+  ],
+  "pattern": [
+    { "section": "VARC (Verbal Ability & RC)", "questions": "24 (approx.)", "marks": "72", "notes": "40 minutes sectional lock" },
+    { "section": "DILR (Data Interpretation & LR)", "questions": "20–22 (approx.)", "marks": "60–66", "notes": "40 minutes sectional lock" },
+    { "section": "QA (Quantitative Aptitude)", "questions": "22 (approx.)", "marks": "66", "notes": "40 minutes sectional lock" }
+  ],
+  "syllabusOverview": [
+    { "subject": "VARC", "topics": "Reading Comprehension passages, Para-jumbles, Para-summary, Odd-one-out", "weightage": "~35%" },
+    { "subject": "DILR", "topics": "Caselets, Seating/Scheduling Puzzles, Graphs, Charts, Set Theory & Tournaments", "weightage": "~32%" },
+    { "subject": "Quantitative Aptitude", "topics": "Arithmetic, Algebra, Geometry, Mensuration, Number Systems, Modern Maths", "weightage": "~33%" }
+  ],
+  "cutoffNotes": [
+    { "category": "IIM Sambalpur / CAP IIMs (General Ref.)", "benchmark": "~92–95+ Percentile", "notes": "Shortlists combine CAT score, academics, work-ex & diversity" },
+    { "category": "Older IIMs (A/B/C/L/K/I Ref.)", "benchmark": "~98–99.7+ Percentile", "notes": "Sectional cutoffs apply individually in VARC, DILR & QA" }
+  ],
+  "faqs": [
+    { "question": "When is CAT 2027 expected to take place?", "answer": "Following the established IIM calendar, CAT 2027 notification releases in late July, registration runs August–September, and the exam is expected on Sunday, November 28, 2027." },
+    { "question": "Is there negative marking on TITA questions in CAT?", "answer": "No. Type-In-The-Answer (non-MCQ) questions carry zero negative marking, whereas incorrect MCQs deduct 1 mark." }
+  ],
+  "collegeFilterKey": "CAT",
+  "newsTags": ["CAT", "MBA", "IIM"],
+  "relatedDirectoryHref": "/mba-colleges-odisha/",
+  "relatedDirectoryLabel": "Explore MBA Colleges Accepting CAT"
+}

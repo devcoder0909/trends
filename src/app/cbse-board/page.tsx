@@ -135,6 +135,18 @@ export default async function CbseBoardHubPage() {
       title: 'CBSE Bhubaneswar Region & Courses After 12th in Odisha',
       desc: 'RO address, Odia (013), SAMS +2/+3 normalization & Odisha pathways.',
     },
+    {
+      href: '/chse-board/',
+      tag: 'State Comparison',
+      title: 'CHSE Odisha +2 Board Hub & CBSE Comparison',
+      desc: 'Compare CBSE vs CHSE +2 exam dates, 600-mark system, SAMS & OSSP.',
+    },
+    {
+      href: '/tools/board-percentage-calculator/',
+      tag: 'Multi-Board Tool',
+      title: 'All-India Board Percentage Calculator (CBSE / ICSE / CHSE)',
+      desc: 'Compare CBSE Best-of-5, ICSE, CHSE 600-mark & state board percentages.',
+    },
   ];
 
   const schemas = [
@@ -154,11 +166,15 @@ export default async function CbseBoardHubPage() {
       keywords: [
         'cbse board exams 2027',
         'cbse date sheet 2027',
+        'cbse class 10 date sheet 2027',
+        'cbse class 12 date sheet 2027',
         'cbse class 10 phase 1 phase 2',
         'cbse practical exam 2027',
         'cbse sample paper 2026-27',
         'cbse exam pattern 50 20 30',
         'cbse admit card 75 attendance',
+        'cbseresults nic in',
+        'digilocker cbse result',
         'cbse bhubaneswar region',
       ],
       aboutName: `Central Board of Secondary Education (CBSE) Board Exams ${admissionYear}`,

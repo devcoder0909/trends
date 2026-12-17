@@ -1,0 +1,55 @@
+{
+  "slug": "ojee-2027",
+  "name": "OJEE 2027 (Odisha Joint Entrance Examination)",
+  "shortName": "OJEE 2027",
+  "category": "Engineering",
+  "conductingBody": "Odisha Joint Entrance Examination Board (OJEEB)",
+  "officialUrl": "https://ojee.nic.in",
+  "level": "State",
+  "status": "Upcoming",
+  "nextKeyDate": "Expected Reg: Jan 2027 · Exam: May 2027",
+  "lastUpdated": "2026-12-17",
+  "seoTitle": "OJEE 2027: Dates, Registration, Pattern & Counselling",
+  "seoDescription": "OJEE 2027 guide by OJEEB (ojee.nic.in): expected January registration, May CBT exam, courses covered (B.Tech LE, MBA, MCA, B.Pharm), and counselling.",
+  "quickAnswer": "OJEE 2027 is conducted by the Odisha Joint Entrance Examination Board (OJEEB) at ojee.nic.in for B.Tech Lateral Entry, MBA, MCA, B.Pharm, M.Pharm, M.Tech, and Integrated MBA admissions in Odisha. Regular B.Tech seats use JEE Main ranks via OJEE counselling.",
+  "highlights": [
+    { "label": "Conducting Body", "value": "Odisha Joint Entrance Examination Board (OJEEB)" },
+    { "label": "Official Portal", "value": "ojee.nic.in" },
+    { "label": "Mode of Exam", "value": "Computer-Based Test (CBT)" },
+    { "label": "Courses via OJEE Test", "value": "B.Tech LE, MBA, MCA, B.Pharm, M.Pharm, M.Tech, M.Arch, Int. MBA" },
+    { "label": "Counselling Only (No Test)", "value": "1st-year B.Tech (via JEE Main) & MBBS/BDS (via NEET UG)" },
+    { "label": "Marking Scheme", "value": "+4 Correct, -1 Incorrect (MCQ)" }
+  ],
+  "timeline": [
+    { "event": "Online Registration Start", "date": "Expected January 2027", "startDate": "2027-01-25", "status": "upcoming" },
+    { "event": "Registration Last Date", "date": "Expected March 2027", "startDate": "2027-03-20", "status": "upcoming" },
+    { "event": "Admit Card Download", "date": "Expected April 2027", "startDate": "2027-04-25", "status": "upcoming" },
+    { "event": "OJEE 2027 CBT Examination", "date": "Expected May 2027", "startDate": "2027-05-06", "status": "upcoming" },
+    { "event": "Web Counselling & Seat Allotment", "date": "Expected June – August 2027", "startDate": "2027-06-20", "status": "upcoming" }
+  ],
+  "pattern": [
+    { "section": "MBA (Quantitative, Verbal, LR, GK)", "questions": "120 MCQs", "marks": "480", "notes": "2 Hours CBT · +4 / -1" },
+    { "section": "MCA (Mathematics & Computer Awareness)", "questions": "120 MCQs", "marks": "480", "notes": "2 Hours CBT · +4 / -1" },
+    { "section": "B.Tech Lateral Entry (Diploma)", "questions": "120 MCQs", "marks": "480", "notes": "Engg. Maths, Mechanics & Basic Electrical/Electronics" },
+    { "section": "B.Pharm (PCB / PCM)", "questions": "120 MCQs", "marks": "480", "notes": "2 Hours CBT" }
+  ],
+  "syllabusOverview": [
+    { "subject": "MBA / Int. MBA", "topics": "Verbal Reasoning, Analytical & Logical Reasoning, Quantitative Techniques, General Awareness", "weightage": "480 Marks" },
+    { "subject": "MCA", "topics": "Algebra, Calculus, Coordinate Geometry, Probability, Computer Basics & Logic", "weightage": "480 Marks" },
+    { "subject": "B.Tech Lateral Entry", "topics": "Engineering Mathematics, Engineering Mechanics, Basic Electrical & Electronics", "weightage": "480 Marks" }
+  ],
+  "cutoffNotes": [
+    { "category": "OUTR Bhubaneswar B.Tech CSE (2025 JEE Ref.)", "benchmark": "AIR 62,996 (HS Gen)", "notes": "Allotted through OJEE web counselling using JEE Main CRL" },
+    { "category": "VSSUT Burla B.Tech CSE (2025 JEE Ref.)", "benchmark": "AIR 1,01,389 (HS Gen)", "notes": "State government regular seat under Home State quota" },
+    { "category": "TFW Quota (Tuition Fee Waiver)", "benchmark": "5% supernumerary seats", "notes": "Annual family income threshold applies per OJEE brochure" }
+  ],
+  "faqs": [
+    { "question": "Is OJEE required for regular 1st-year B.Tech admission in Odisha?", "answer": "No. Regular 1st-year B.Tech admission in Odisha uses JEE Main ranks through OJEE counselling on ojee.nic.in. The OJEE exam itself covers B.Tech Lateral Entry, MBA, MCA, B.Pharm, and PG courses." },
+    { "question": "What is the official website for OJEE 2027?", "answer": "All official registration, admit cards, rank cards, and web counselling schedules are published solely at ojee.nic.in." },
+    { "question": "When is OJEE 2027 expected to be conducted?", "answer": "OJEE 2027 registration typically opens in January 2027 with the CBT examination expected in May 2027. Check ojee.nic.in for the confirmed schedule." }
+  ],
+  "collegeFilterKey": "OJEE",
+  "newsTags": ["OJEE", "Odisha", "Counselling"],
+  "relatedDirectoryHref": "/ojee-counselling-odisha/",
+  "relatedDirectoryLabel": "Open Complete OJEE Counselling Guide"
+}

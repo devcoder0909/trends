@@ -195,6 +195,14 @@ export async function GET() {
     r: true,
   });
   push({
+    t: 'All-India Board Percentage Calculator (Class 10 & 12)',
+    u: '/tools/board-percentage-calculator/',
+    k: 'tool',
+    s: 'CBSE Best-of-5, ICSE, CHSE/BSE, UPMSP, MSBSHSE & more',
+    q: 'board percentage calculator cbse best of 5 icse isc chse bse upmsp msbshse bseb kseab tn dge cgpa',
+    r: true,
+  });
+  push({
     t: 'Compare Colleges Side-by-Side',
     u: '/compare/',
     k: 'compare',

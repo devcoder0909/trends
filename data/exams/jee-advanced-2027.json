@@ -1,0 +1,53 @@
+{
+  "slug": "jee-advanced-2027",
+  "name": "JEE Advanced 2027 (IIT Delhi)",
+  "shortName": "JEE Advanced 2027",
+  "category": "Engineering",
+  "conductingBody": "Indian Institute of Technology (IIT) Delhi",
+  "officialUrl": "https://jeeadv.ac.in",
+  "level": "National",
+  "status": "Upcoming",
+  "nextKeyDate": "Exam Date: May 23, 2027 (Sunday)",
+  "lastUpdated": "2026-12-17",
+  "seoTitle": "JEE Advanced 2027: Date (May 23), IIT Delhi & Pattern",
+  "seoDescription": "JEE Advanced 2027 by IIT Delhi: confirmed May 23, 2027 exam date, eligibility, two-paper pattern, JoSAA IIT counselling, and official jeeadv.ac.in portal.",
+  "quickAnswer": "JEE Advanced 2027 is conducted by IIT Delhi on Sunday, May 23, 2027 for admission to B.Tech, BS, and Integrated M.Tech programs across all 23 IITs. Only top qualified candidates from JEE Main 2027 (plus eligible foreign/OCI/PIO categories) can register at jeeadv.ac.in.",
+  "highlights": [
+    { "label": "Organising Institute", "value": "Indian Institute of Technology (IIT) Delhi" },
+    { "label": "Exam Date", "value": "May 23, 2027 (Sunday — Paper 1 & Paper 2)" },
+    { "label": "Mode of Exam", "value": "Computer-Based Test (CBT), Two Compulsory Papers" },
+    { "label": "Eligibility", "value": "Top 2.5 lakh JEE Main 2027 qualifiers (max 2 attempts in 2 consecutive years)" },
+    { "label": "Class 12 Rule (JoSAA)", "value": "75% aggregate (65% SC/ST) or Top 20 percentile of board" },
+    { "label": "Official Portal", "value": "jeeadv.ac.in" }
+  ],
+  "timeline": [
+    { "event": "Exam Date Announced (IIT Delhi)", "date": "Confirmed — May 23, 2027", "startDate": "2026-12-01", "status": "completed" },
+    { "event": "JEE Advanced 2027 Online Registration", "date": "Expected April 2027 (after JEE Main S2)", "startDate": "2027-04-23", "status": "upcoming" },
+    { "event": "Admit Card Download", "date": "Expected May 2027", "startDate": "2027-05-14", "status": "upcoming" },
+    { "event": "JEE Advanced 2027 Exam (Paper 1 & 2)", "date": "May 23, 2027 (Sunday)", "startDate": "2027-05-23", "status": "upcoming" },
+    { "event": "Results & JoSAA IIT Counselling", "date": "Expected June 2027", "startDate": "2027-06-08", "status": "upcoming" }
+  ],
+  "pattern": [
+    { "section": "Paper 1 (Physics, Chemistry, Maths)", "questions": "Variable (MCQ, Multi-correct, Numerical, Match)", "marks": "Variable (typically 180)", "notes": "3 Hours CBT — compulsory for all candidates" },
+    { "section": "Paper 2 (Physics, Chemistry, Maths)", "questions": "Variable (MCQ, Multi-correct, Numerical, Match)", "marks": "Variable (typically 180)", "notes": "3 Hours CBT — compulsory for all candidates" }
+  ],
+  "syllabusOverview": [
+    { "subject": "Physics", "topics": "Mechanics, Thermal Physics, Electricity & Magnetism, Optics, Modern Physics, Experimental Skills", "weightage": "33.3% (Both Papers)" },
+    { "subject": "Chemistry", "topics": "Physical, Inorganic, Organic Chemistry & Qualitative Analysis", "weightage": "33.3% (Both Papers)" },
+    { "subject": "Mathematics", "topics": "Algebra, Matrices, Trigonometry, Analytical Geometry, Differential & Integral Calculus, Vectors", "weightage": "33.3% (Both Papers)" }
+  ],
+  "cutoffNotes": [
+    { "category": "IIT Bhubaneswar CSE (2025 JoSAA Ref.)", "benchmark": "AIR 3,685 (General)", "notes": "Last regular round All India Gender-Neutral closing rank" },
+    { "category": "IIT Bhubaneswar Electrical (2025 Ref.)", "benchmark": "AIR 7,661 (General)", "notes": "Check exact category-wise round ranks on josaa.admissions.nic.in" },
+    { "category": "IIT Bhubaneswar Mechanical (2025 Ref.)", "benchmark": "AIR 10,233 (General)", "notes": "Includes 5-year dual degree variants in separate JoSAA rows" }
+  ],
+  "faqs": [
+    { "question": "Which IIT is conducting JEE Advanced 2027?", "answer": "Indian Institute of Technology (IIT) Delhi is the organising institute for JEE Advanced 2027, with official notices published at jeeadv.ac.in." },
+    { "question": "What is the confirmed date for JEE Advanced 2027?", "answer": "JEE Advanced 2027 is scheduled on Sunday, May 23, 2027 across Paper 1 and Paper 2 (both compulsory)." },
+    { "question": "Are both Paper 1 and Paper 2 mandatory in JEE Advanced?", "answer": "Yes. Candidates must appear in both Paper 1 and Paper 2 on the same exam day to be eligible for an All India Rank (AIR)." }
+  ],
+  "collegeFilterKey": "JEE Advanced",
+  "newsTags": ["JEE Advanced", "IIT", "Engineering"],
+  "relatedDirectoryHref": "/colleges/iit-bhubaneswar/cutoff/",
+  "relatedDirectoryLabel": "View IIT Bhubaneswar Verified Cutoffs"
+}

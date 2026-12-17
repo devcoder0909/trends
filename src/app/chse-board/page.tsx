@@ -16,19 +16,19 @@ import { JsonLd } from '@/components/JsonLd';
 import { LatestNewsStrip } from '@/components/LatestNewsStrip';
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { currentYear, academicSession } = getSeoYear();
+  const { admissionYear, academicSession } = getSeoYear();
   return buildNextMetadata({
     titleCandidates: [
-      `CHSE Odisha +2 & BSE 10th Board ${academicSession}: Guide`,
-      `CHSE +2 & BSE Odisha 10th Hub ${currentYear}: Syllabus`,
+      `CHSE Odisha +2 ${admissionYear}: Admit Card, Dates & Syllabus`,
+      `CHSE Odisha +2 & BSE 10th ${academicSession}: Official Guide`,
     ],
-    description: `Dedicated CHSE Odisha +2 & BSE 10th HSC ${academicSession} hub: 600-mark pattern, 4th optional rule, passing marks, admit card alerts & SAMS +2/+3 links.`,
+    description: `CHSE Odisha +2 & BSE 10th ${admissionYear}: Dec 16 admit card, Feb 16–Mar 31 exam dates, 600-mark pattern, 4th optional rule, CHSE vs CBSE & SAMS guide.`,
     pathname: '/chse-board/',
     type: 'article',
     image: '/images/news/chse-odisha-admit-card-2027.jpg',
     imageWidth: 1200,
     imageHeight: 675,
-    imageAlt: 'CHSE Odisha Plus Two (+2) Board Hub and Admit Card 2027 updates',
+    imageAlt: `CHSE Odisha Plus Two (+2) Board Hub and Admit Card ${admissionYear} updates`,
   });
 }
 
@@ -51,8 +51,20 @@ export default async function ChseBoardHubPage() {
 
   const faqs: FaqItem[] = [
     {
+      question: `When are the CHSE Odisha +2 Board Exams ${currentYear + 1} held?`,
+      answer: 'For the 2026–27 session, CHSE Odisha +2 internal assessments run Dec 22, 2026 – Jan 3, 2027, practical exams run Jan 4 – Jan 16, 2027, and theory papers run Feb 16 – Mar 31, 2027 (10:00 AM – 1:00 PM).',
+    },
+    {
+      question: `How do students get the CHSE Odisha +2 Admit Card ${currentYear + 1}?`,
+      answer: 'CHSE Odisha released 2027 admit cards on December 16, 2026 through the SAMS e-Space portal (samsodisha.gov.in). Schools download, verify, sign, and distribute the hall tickets; both Principal and candidate signatures are mandatory.',
+    },
+    {
+      question: 'How do I report an error on my CHSE Odisha admit card?',
+      answer: 'Notify your school or junior college Principal immediately. CHSE instructs institutions to send correction requests by email only to the Controller of Examinations at coechseodisha@gmail.com.',
+    },
+    {
       question: `Where are official CHSE +2 and BSE Odisha 10th notifications and results published (${academicSession})?`,
-      answer: 'CHSE +2 syllabi and time tables appear on chseodisha.nic.in, BSE Odisha HSC Class 10 updates appear on www.bseodisha.ac.in, annual results are hosted on orissaresults.nic.in, and +2/+3 college admissions run on samsodisha.gov.in.',
+      answer: 'CHSE +2 syllabi and time tables appear on chseodisha.nic.in, BSE Odisha HSC Class 10 updates appear on www.bseodisha.ac.in, annual results are hosted on orissaresults.nic.in and DigiLocker, and +2/+3 college admissions run on samsodisha.gov.in.',
     },
     {
       question: 'How does the CHSE Odisha +2 4th Optional subject substitution rule work?',
@@ -65,6 +77,10 @@ export default async function ChseBoardHubPage() {
     {
       question: 'What marks are needed for First Division in CHSE +2 and BSE Odisha 10th?',
       answer: 'In both CHSE Odisha +2 (600 marks) and BSE Odisha Class 10 (600 marks), scoring 360+ (60% and above) earns 1st Division, 270–359 (45%+) earns 2nd Division, and 198–269 (33%+) earns 3rd Division.',
+    },
+    {
+      question: 'CHSE Odisha vs CBSE: Which board is better for JEE Main and NEET UG?',
+      answer: 'CBSE uses NCERT directly with a 50% competency-based paper pattern closely aligned with JEE Main, NEET UG, and CUET. CHSE Odisha covers similar core science concepts with a 600-mark system, state syllabus, and strong alignment with SAMS +3 degree admissions and Odisha state scholarship programs.',
     },
   ];
 
@@ -125,15 +141,21 @@ export default async function ChseBoardHubPage() {
         <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-[#475569] sm:text-base">{description}</p>
 
         <div className="mt-4 flex flex-wrap gap-2">
+          <a href="#chse-schedule-2027" className="rounded-full bg-[#fff3ee] px-3.5 py-1.5 text-xs font-semibold text-[#f35514] hover:bg-[#ffe4d9]">
+            2027 Exam Schedule
+          </a>
           <a href="#bse-vs-chse" className="rounded-full bg-[#f1f5f9] px-3.5 py-1.5 text-xs font-medium text-[#15803d] hover:bg-[#e2e8f0]">
             CHSE +2 vs BSE 10th
+          </a>
+          <a href="#chse-vs-cbse" className="rounded-full bg-[#f1f5f9] px-3.5 py-1.5 text-xs font-medium text-[#0f172a] hover:bg-[#e2e8f0]">
+            CHSE vs CBSE
           </a>
           <a href="#odisha-board-guides" className="rounded-full bg-[#f1f5f9] px-3.5 py-1.5 text-xs font-medium text-[#0f172a] hover:bg-[#e2e8f0]">
             All CHSE &amp; BSE Guides
           </a>
-          <a href="#sams-pathways" className="rounded-full bg-[#f1f5f9] px-3.5 py-1.5 text-xs font-medium text-[#0f172a] hover:bg-[#e2e8f0]">
-            SAMS +2 / +3 &amp; OSSP Links
-          </a>
+          <Link prefetch={false} href="/tools/board-percentage-calculator/" className="rounded-full border border-[#e2e8f0] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#0f172a] hover:border-[#ffcab8] hover:text-[#f35514]">
+            600-Mark % Calculator &rarr;
+          </Link>
         </div>
       </section>
 
@@ -142,6 +164,99 @@ export default async function ChseBoardHubPage() {
         heading="Latest CHSE & Odisha Board News"
         compact
       />
+
+      <section id="chse-schedule-2027" aria-label="CHSE Odisha Plus Two 2027 Official Exam Schedule" className="space-y-3 scroll-mt-24">
+        <h2 className="text-xl font-semibold tracking-[-0.4px] text-[#0f172a]">
+          CHSE Odisha +2 Exam Schedule (<span className="num-mono">{currentYear + 1}</span>) &amp; Stream-Wise Marks
+        </h2>
+        <div data-hscroll="true" className="card-editorial overflow-x-auto overflow-hidden">
+          <table className="w-full border-collapse text-left text-sm">
+            <thead className="bg-[#f8fafc] text-xs font-medium uppercase tracking-wide text-[#475569]">
+              <tr className="border-b border-[#e2e8f0]">
+                <th className="p-3.5">Event</th>
+                <th className="p-3.5">Schedule</th>
+                <th className="p-3.5">Official Portal / Note</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#e2e8f0]">
+              <tr className="hover:bg-[#f8fafc]">
+                <td className="p-3.5 font-semibold text-[#0f172a]">Admit Card &amp; CNR Release</td>
+                <td className="num-mono p-3.5 text-[#15803d] font-semibold">Dec 16, 2026 (Released)</td>
+                <td className="p-3.5 text-[#475569]">SAMS e-Space (schools download); corrections: <code>coechseodisha@gmail.com</code></td>
+              </tr>
+              <tr className="hover:bg-[#f8fafc]">
+                <td className="p-3.5 font-semibold text-[#0f172a]">Internal Assessments</td>
+                <td className="num-mono p-3.5 text-[#475569]">Dec 22, 2026 – Jan 3, 2027</td>
+                <td className="p-3.5 text-[#475569]">Conducted at respective Higher Secondary Schools / Junior Colleges</td>
+              </tr>
+              <tr className="hover:bg-[#f8fafc]">
+                <td className="p-3.5 font-semibold text-[#0f172a]">Practical Examinations</td>
+                <td className="num-mono p-3.5 text-[#475569]">Jan 4 – Jan 16, 2027</td>
+                <td className="p-3.5 text-[#475569]">30-mark practical evaluation for Science &amp; lab subjects</td>
+              </tr>
+              <tr className="hover:bg-[#f8fafc]">
+                <td className="p-3.5 font-semibold text-[#0f172a]">Annual Theory Exams (+2)</td>
+                <td className="num-mono p-3.5 font-semibold text-[#f35514]">Feb 16 – Mar 31, 2027</td>
+                <td className="p-3.5 text-[#475569]">10:00 AM – 1:00 PM · Science, Arts, Commerce &amp; Vocational</td>
+              </tr>
+              <tr className="hover:bg-[#f8fafc]">
+                <td className="p-3.5 font-semibold text-[#0f172a]">Marks Breakdown (All Streams)</td>
+                <td className="num-mono p-3.5 text-[#475569]">600 Total (6 × 100)</td>
+                <td className="p-3.5 text-[#475569]">2 Compulsory Languages + 3 Core Electives + 1 Fourth Optional</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="chse-vs-cbse" aria-label="CHSE Odisha Plus Two vs CBSE Class 12 Comparison" className="space-y-3 scroll-mt-24">
+        <div className="flex flex-wrap items-end justify-between gap-2">
+          <h2 className="text-xl font-semibold tracking-[-0.4px] text-[#0f172a]">
+            CHSE Odisha +2 vs CBSE Class 12: Quick Comparison
+          </h2>
+          <Link prefetch={false} href="/cbse-board/" className="text-xs font-semibold text-[#f35514] hover:underline">
+            Open Full CBSE 2027 Hub &rarr;
+          </Link>
+        </div>
+        <div data-hscroll="true" className="card-editorial overflow-x-auto overflow-hidden">
+          <table className="w-full border-collapse text-left text-sm">
+            <thead className="bg-[#f8fafc] text-xs font-medium uppercase tracking-wide text-[#475569]">
+              <tr className="border-b border-[#e2e8f0]">
+                <th className="p-3.5">Comparison Factor</th>
+                <th className="p-3.5">CHSE Odisha (+2)</th>
+                <th className="p-3.5">CBSE (Class 12)</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#e2e8f0]">
+              <tr className="hover:bg-[#f8fafc]">
+                <td className="p-3.5 font-semibold text-[#0f172a]">Jurisdiction</td>
+                <td className="p-3.5 text-[#475569]">Odisha State Board (chseodisha.nic.in)</td>
+                <td className="p-3.5 text-[#475569]">National Board across India (cbse.gov.in)</td>
+              </tr>
+              <tr className="hover:bg-[#f8fafc]">
+                <td className="p-3.5 font-semibold text-[#0f172a]">2027 Theory Window</td>
+                <td className="num-mono p-3.5 text-[#475569]">Feb 16 – Mar 31, 2027 (10 AM – 1 PM)</td>
+                <td className="num-mono p-3.5 text-[#475569]">Feb 16 – Apr 9, 2027 (10:30 AM – 1:30 PM)</td>
+              </tr>
+              <tr className="hover:bg-[#f8fafc]">
+                <td className="p-3.5 font-semibold text-[#0f172a]">Total Marks &amp; Split</td>
+                <td className="p-3.5 text-[#475569]">600 marks; 70+30 (lab) / 80+20 (non-lab)</td>
+                <td className="p-3.5 text-[#475569]">500 Best-of-5; 70+30 (PCB/PCM) / 80+20</td>
+              </tr>
+              <tr className="hover:bg-[#f8fafc]">
+                <td className="p-3.5 font-semibold text-[#0f172a]">Question Pattern</td>
+                <td className="p-3.5 text-[#475569]">Objective + Short + Long Descriptive</td>
+                <td className="p-3.5 text-[#475569]">50% Competency-Based, 20% MCQ, 30% Descriptive</td>
+              </tr>
+              <tr className="hover:bg-[#f8fafc]">
+                <td className="p-3.5 font-semibold text-[#0f172a]">Best Aligned For</td>
+                <td className="p-3.5 text-[#475569]">SAMS +3 Degree Merit, OJEE, OSSP Scholarships</td>
+                <td className="p-3.5 text-[#475569]">JEE Main, NEET UG, CUET UG (direct NCERT)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
       <section id="bse-vs-chse" aria-label="CHSE Odisha +2 vs BSE Odisha 10th Rules" className="space-y-3 scroll-mt-24">
         <h2 className="text-xl font-semibold tracking-[-0.4px] text-[#0f172a]">

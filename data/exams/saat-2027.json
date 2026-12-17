@@ -1,0 +1,44 @@
+{
+  "slug": "saat-2027",
+  "name": "SAAT 2027 (SOA University Admission Test)",
+  "shortName": "SAAT 2027",
+  "category": "Engineering",
+  "conductingBody": "Siksha 'O' Anusandhan (SOA) Deemed University, Bhubaneswar",
+  "officialUrl": "https://admission.soa.ac.in",
+  "level": "National",
+  "status": "Registration Open",
+  "nextKeyDate": "Round 1 Online Form Open (since Dec 4, 2026)",
+  "lastUpdated": "2026-12-17",
+  "seoTitle": "SAAT 2027: Registration Open, Official Portal & Pattern",
+  "seoDescription": "SAAT 2027 Round 1 registration is open at admission.soa.ac.in for SOA ITER B.Tech, B.Pharm, Nursing, MBA, MCA & Law. Check pattern, dates & official fees.",
+  "quickAnswer": "SAAT 2027 Round 1 online registration opened on December 4, 2026 at admission.soa.ac.in for admission to Siksha 'O' Anusandhan (SOA University) programs including B.Tech at ITER, B.Pharm, B.Sc Nursing, Agriculture, Law, BBA, BCA, MBA, and MCA. MBBS/BDS use NEET UG.",
+  "highlights": [
+    { "label": "Conducting Body", "value": "Siksha 'O' Anusandhan (SOA) University, Bhubaneswar" },
+    { "label": "Official Portal", "value": "admission.soa.ac.in" },
+    { "label": "Registration Status", "value": "Round 1 Open (since Dec 4, 2026)" },
+    { "label": "Courses Covered", "value": "B.Tech (ITER), B.Pharm, Nursing, Agriculture, MBA, MCA, Law" },
+    { "label": "Medical / Dental Note", "value": "IMS & SUM MBBS/BDS seats use MCC NEET UG counselling" }
+  ],
+  "timeline": [
+    { "event": "Round 1 Application Form Opened", "date": "December 4, 2026", "startDate": "2026-12-04", "status": "completed" },
+    { "event": "Phase 1 Online Exam (Tentative)", "date": "Expected April – May 2027", "startDate": "2027-05-05", "status": "upcoming" }
+  ],
+  "pattern": [
+    { "section": "B.Tech (Physics, Chemistry, Mathematics)", "questions": "120 MCQs (typical)", "marks": "480", "notes": "Verify current round format on admission.soa.ac.in" }
+  ],
+  "syllabusOverview": [
+    { "subject": "B.Tech (ITER)", "topics": "Physics, Chemistry & Mathematics (Class 11–12 core)", "weightage": "Equal weightage across PCM" },
+    { "subject": "Management / Computer Applications", "topics": "Quantitative Aptitude, Logical Reasoning, Verbal Ability", "weightage": "Program-specific paper" }
+  ],
+  "cutoffNotes": [
+    { "category": "JEE Main / CAT / XAT / MAT Candidates", "benchmark": "Alternate merit accepted", "notes": "Eligible candidates can apply with national exam scores on SOA portal" }
+  ],
+  "faqs": [
+    { "question": "Where can I apply for SAAT 2027?", "answer": "Submit the SAAT 2027 Round 1 application online at admission.soa.ac.in (opened December 4, 2026)." },
+    { "question": "Does SAAT cover MBBS admission at IMS & SUM Hospital?", "answer": "No. MBBS and BDS seats at IMS & SUM Hospital are allotted strictly through NEET UG counselling conducted by MCC." }
+  ],
+  "collegeFilterKey": "SAAT",
+  "newsTags": ["SAAT", "SOA", "ITER"],
+  "relatedDirectoryHref": "/colleges/soa-university-bhubaneswar/",
+  "relatedDirectoryLabel": "View SOA University (ITER) Profile"
+}

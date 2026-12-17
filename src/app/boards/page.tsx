@@ -142,6 +142,7 @@ export default async function BoardsHubPage() {
     { label: 'CBSE Practicals & Admit Card', href: '/cbse-practical-exam-admit-card/', sub: 'SOP & 75% attendance' },
     { label: 'CBSE Two-Phase Class 10 Guide', href: '/cbse-class-10-two-phase-exam/', sub: 'Phase 1 vs Phase 2 rules' },
     { label: 'CBSE Best-of-5 Calculator', href: '/cbse-10th-12th-percentage-calculator/', sub: 'Instant % & CGPA tool' },
+    { label: 'All-India Board % Calculator', href: '/tools/board-percentage-calculator/', sub: 'CBSE, ICSE, Odisha & State Boards' },
     { label: 'CHSE +2 Admit Card 2027', href: '/news/chse-odisha-admit-card-2027-released/', sub: 'Latest board update' },
     { label: 'BSE & CHSE 600-Mark Calculator', href: '/bse-chse-odisha-percentage-calculator/', sub: 'Odisha % & division tool' },
     { label: 'All-India Entrance Exams Hub', href: '/exams/', sub: 'JEE, NEET, CUET, GATE, CLAT' },

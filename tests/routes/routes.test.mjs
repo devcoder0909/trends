@@ -798,3 +798,41 @@ test('All-India Boards Hub covers 5 national/intl bodies, 28 states, 8 UTs, 12 d
   assert.equal(health.totals.missingFromSitemap, 0, `Missing from sitemap: ${JSON.stringify(health.missingFromSitemap)}`);
   assert.equal(health.totals.redirectLoops, 0, `Redirect loops: ${JSON.stringify(health.redirects.loops)}`);
 });
+
+test('Ranking expansion: 8 consolidated redirects, 5 unlocked cutoff pages, 25 board profiles, 14 exams, calculator & news', async () => {
+  const redirects = await fs.readFile(path.resolve('out/_redirects'), 'utf8');
+  for (const [oldSlug, target] of [
+    ['btech-colleges-bhubaneswar', '/btech/bhubaneswar/'],
+    ['mba-colleges-bhubaneswar', '/mba/bhubaneswar/'],
+    ['bca-colleges-bhubaneswar', '/bca/bhubaneswar/'],
+    ['mca-colleges-bhubaneswar', '/mca/bhubaneswar/'],
+    ['engineering-colleges-cuttack', '/engineering/cuttack/'],
+    ['engineering-colleges-rourkela', '/engineering/rourkela/'],
+    ['engineering-colleges-sambalpur', '/engineering/sambalpur/'],
+    ['engineering-colleges-berhampur', '/engineering/berhampur/'],
+  ]) {
+    assert.equal(redirects.includes(`/${oldSlug}/ ${target} 301`), true, `Missing 301 for /${oldSlug}/`);
+    await assert.rejects(() => fs.stat(path.resolve('out', oldSlug, 'index.html')), `Consolidated slug /${oldSlug}/ must not emit HTML`);
+  }
+
+  for (const slug of ['nit-rourkela', 'iit-bhubaneswar', 'outr-bhubaneswar', 'vssut-burla-sambalpur']) {
+    const html = await fs.readFile(path.resolve('out/colleges', slug, 'cutoff/index.html'), 'utf8');
+    assert.match(html, /<meta\s+name="robots"\s+content="[^"]*index,\s*follow/i, `${slug}/cutoff/ must now be indexable`);
+    assert.equal(html.includes('Un-Gated Official Reference Table'), true, `${slug}/cutoff/ missing verified cutoff table`);
+  }
+
+  for (const slug of ['assam', 'telangana', 'andhra-pradesh', 'rajasthan', 'gujarat', 'madhya-pradesh', 'punjab', 'haryana', 'jharkhand', 'chhattisgarh', 'jammu-kashmir', 'uttarakhand', 'himachal-pradesh']) {
+    assert.equal((await fs.stat(path.resolve('out/boards', slug, 'index.html'))).isFile(), true, `Missing /boards/${slug}/`);
+  }
+
+  for (const examSlug of ['jee-advanced-2027', 'ojee-2027', 'cuet-pg-2027', 'cat-2027', 'bitsat-2027', 'kiitee-2027', 'saat-2027', 'nimcet-2027']) {
+    assert.equal((await fs.stat(path.resolve('out/exams', examSlug, 'index.html'))).isFile(), true, `Missing /exams/${examSlug}/`);
+  }
+
+  const calcHtml = await fs.readFile(path.resolve('out/tools/board-percentage-calculator/index.html'), 'utf8');
+  assert.equal(calcHtml.includes('All-India Board Percentage Calculator'), true);
+  assert.equal(calcHtml.includes('"@type":"WebApplication"'), true);
+
+  assert.equal((await fs.stat(path.resolve('out/news/jee-advanced-2027-exam-date-iit-delhi/index.html'))).isFile(), true);
+  assert.equal((await fs.stat(path.resolve('out/news/kiitee-saat-2027-registration-open/index.html'))).isFile(), true);
+});

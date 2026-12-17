@@ -2,6 +2,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { FLAGSHIP_SLUGS, getCollegeBySlug, getMasterCollegeBySlug } from '@/lib/data/colleges';
+import type { CollegeRecord } from '@/lib/data/types';
 import { getCollegeSubPageMetadata } from '@/lib/seo/college-meta';
 import { buildCanonical } from '@/lib/seo/meta';
 import { getSeoYear } from '@/lib/seo/year';
@@ -26,6 +27,18 @@ export async function generateMetadata({
   return getCollegeSubPageMetadata(college, 'cutoff', master);
 }
 
+interface CollegeCutoffEntry {
+  program: string;
+  exam: string;
+  quota: string;
+  category: string;
+  round: string;
+  year: number;
+  openingRank?: number | string | null;
+  closingRank: number | string;
+  sourceUrl?: string | null;
+}
+
 export default async function CollegeCutoffPage({
   params,
 }: {
@@ -39,6 +52,10 @@ export default async function CollegeCutoffPage({
   const focusName = college.shortName || college.name;
   const exams = college.admission.acceptedExams.value ?? [];
   const canonical = buildCanonical(`/colleges/${college.slug}/cutoff/`);
+  const cutoffRows =
+    (college as CollegeRecord & { cutoffs?: CollegeCutoffEntry[] }).cutoffs?.filter(
+      (r) => r && r.closingRank !== null && r.closingRank !== undefined && String(r.closingRank).trim() !== '',
+    ) ?? [];
 
   const isMedical =
     college.categorySlugs.includes('medical') || exams.some((exam) => /neet/i.test(exam));
@@ -105,6 +122,72 @@ export default async function CollegeCutoffPage({
           </div>
         </div>
       </section>
+
+      {cutoffRows.length > 0 && (
+        <section aria-label={`${focusName} verified closing ranks`} className="space-y-3">
+          <div className="flex flex-wrap items-end justify-between gap-2">
+            <div>
+              <h2 className="text-xl font-semibold tracking-[-0.4px] text-[#0f172a]">
+                {focusName} Closing Ranks (Un-Gated Official Reference Table)
+              </h2>
+              <p className="mt-1 text-xs text-[#475569]">
+                Zero login or phone number required. Final regular round closing ranks from published JoSAA, MCC, and OJEE counselling disclosures.
+              </p>
+            </div>
+            <span className="num-mono rounded-full bg-[#f0fdf4] px-2.5 py-1 text-xs font-semibold text-[#15803d]">
+              {cutoffRows.length} Verified Rows
+            </span>
+          </div>
+          <div className="table-shell" data-hscroll="true">
+            <table className="data-table">
+              <thead>
+                <tr>
+                  <th>Program / Branch</th>
+                  <th>Exam</th>
+                  <th>Quota</th>
+                  <th>Category</th>
+                  <th>Round</th>
+                  <th>Year</th>
+                  <th>Closing Rank</th>
+                </tr>
+              </thead>
+              <tbody>
+                {cutoffRows.map((row, idx) => (
+                  <tr key={`${row.program}-${row.quota}-${row.category}-${row.round}-${idx}`}>
+                    <td className="font-semibold text-[#0f172a]">{row.program}</td>
+                    <td className="text-[#475569]">{row.exam}</td>
+                    <td className="text-[#475569]">{row.quota}</td>
+                    <td className="text-[#475569]">{row.category}</td>
+                    <td className="text-[#475569]">{row.round}</td>
+                    <td className="num-mono text-[#475569]">{row.year}</td>
+                    <td className="num-mono font-semibold text-[#f35514]">
+                      {typeof row.closingRank === 'number'
+                        ? row.closingRank.toLocaleString('en-IN')
+                        : row.closingRank}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="text-xs text-[#64748b]">
+            Source:{' '}
+            {cutoffRows[0]?.sourceUrl ? (
+              <a
+                href={cutoffRows[0].sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-[#f35514] hover:underline"
+              >
+                {new URL(cutoffRows[0].sourceUrl).hostname} ↗
+              </a>
+            ) : (
+              'Official counselling authority releases'
+            )}
+            . Note: Exact ranks shift each year based on seat matrix, category reservation, and special/spot rounds.
+          </p>
+        </section>
+      )}
 
       <section className="card-editorial space-y-3 p-6">
         <h2 className="text-lg font-medium tracking-[-0.01em] text-[#0f172a]">Admission &amp; Cutoff Pathways (<span className="num-mono">{admissionYear}</span>)</h2>

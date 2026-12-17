@@ -1,0 +1,480 @@
+import type { DedicatedBoardProfile } from './india-boards';
+
+export const EXTRA_BOARD_PROFILES: DedicatedBoardProfile[] = [
+  {
+    slug: 'assam',
+    shortName: 'ASSEB (SEBA/AHSEC)',
+    fullName: 'Assam State School Education Board (Div-I & Div-II)',
+    jurisdiction: 'Assam',
+    category: 'State',
+    classesLabel: 'Class 10 (HSLC) & Class 12 (HS)',
+    officialUrl: 'https://ahsec.assam.gov.in/',
+    officialDomain: 'ahsec.assam.gov.in',
+    secondaryUrl: 'https://site.sebaonline.org/',
+    secondaryDomain: 'site.sebaonline.org',
+    secondaryLabel: 'ASSEB Div-I (HSLC / SEBA)',
+    metaTitleCandidates: [
+      'Assam Board ASSEB 2026-27: HSLC & HS (SEBA & AHSEC)',
+      'ASSEB Assam 2026-27: Class 10 & 12 Official Portals',
+    ],
+    metaDescription:
+      'Assam State School Education Board (ASSEB) 2026-27 guide: merged SEBA (Div-I HSLC Class 10) and AHSEC (Div-II HS Class 12) portals and passing rules.',
+    h1: 'Assam Board ASSEB (2026-27): HSLC (SEBA) & HS (AHSEC) Guide',
+    overview:
+      'Assam merged the Board of Secondary Education, Assam (SEBA) and the Assam Higher Secondary Education Council (AHSEC) into the unified Assam State School Education Board (ASSEB). Division-I administers Class 10 HSLC while Division-II oversees Class 12 Higher Secondary examinations.',
+    examSystem: [
+      { label: 'Unified Authority', value: 'ASSEB (Assam State School Education Board)' },
+      { label: 'Division-I (Class 10)', value: 'HSLC — site.sebaonline.org (formerly SEBA)' },
+      { label: 'Division-II (Class 12)', value: 'HS — ahsec.assam.gov.in (formerly AHSEC)' },
+      { label: 'Result Verification', value: 'Official ASSEB notices & DigiLocker' },
+    ],
+    passingCriteria: 'Minimum 30% in each core subject (verify subject-wise theory and practical thresholds in official ASSEB circulars).',
+    gradingSystem: 'Star marks (≥75%), 1st Division (≥60%), 2nd Division (≥45%), 3rd Division (≥30%).',
+    keyResources: [
+      { label: 'ASSEB Div-II Portal (HS)', href: 'https://ahsec.assam.gov.in/', external: true },
+      { label: 'ASSEB Div-I Portal (HSLC)', href: 'https://site.sebaonline.org/', external: true },
+      { label: 'All-India Boards Hub', href: '/boards/' },
+      { label: 'Board Percentage Calculator', href: '/tools/board-percentage-calculator/' },
+    ],
+    faqs: [
+      { question: 'What happened to SEBA and AHSEC in Assam?', answer: 'SEBA and AHSEC were merged into the unified Assam State School Education Board (ASSEB) as Division-I (HSLC Class 10) and Division-II (HS Class 12).' },
+      { question: 'Where are official Assam HSLC and HS notices published?', answer: 'Students should check site.sebaonline.org for HSLC notices and ahsec.assam.gov.in for Higher Secondary circulars.' },
+    ],
+  },
+  {
+    slug: 'telangana',
+    shortName: 'BSE TG & TGBIE',
+    fullName: 'BSE Telangana (SSC) & TGBIE (Intermediate)',
+    jurisdiction: 'Telangana',
+    category: 'State',
+    classesLabel: 'Class 10 (SSC) & Class 12 (Inter)',
+    officialUrl: 'https://tgbie.cgg.gov.in/',
+    officialDomain: 'tgbie.cgg.gov.in',
+    secondaryUrl: 'https://bse.telangana.gov.in/',
+    secondaryDomain: 'bse.telangana.gov.in',
+    secondaryLabel: 'BSE Telangana (SSC)',
+    metaTitleCandidates: [
+      'Telangana Board 2026-27: SSC & TGBIE Inter Guide',
+      'TGBIE & BSE Telangana 2026-27: Official Portals',
+    ],
+    metaDescription:
+      'Telangana State Board 2026-27 guide: BSE Telangana SSC (Class 10) and TGBIE (formerly TSBIE) Intermediate 1st/2nd Year official portals and grading.',
+    h1: 'Telangana Boards (2026-27): BSE SSC (10th) & TGBIE Inter (12th)',
+    overview:
+      'In Telangana, Class 10 SSC public examinations are conducted by the Board of Secondary Education, Telangana (bse.telangana.gov.in), while Class 11–12 Intermediate examinations are conducted by the Telangana Board of Intermediate Education (TGBIE, renamed from TSBIE, at tgbie.cgg.gov.in).',
+    examSystem: [
+      { label: 'Class 10 Board', value: 'BSE Telangana — bse.telangana.gov.in' },
+      { label: 'Class 11–12 Board', value: 'TGBIE (formerly TSBIE) — tgbie.cgg.gov.in' },
+      { label: 'Inter Total Marks', value: '1,000 marks combined (1st + 2nd Year)' },
+      { label: 'Entrance Link', value: 'TG EAPCET, JEE Main, NEET UG & CUET UG' },
+    ],
+    passingCriteria: 'Minimum 35% per subject (separate minimum thresholds for theory and practical papers where applicable).',
+    gradingSystem: 'SSC uses GPA grades (A1 to E); Intermediate publishes marks and Grade A (≥75%), B (60–74%), C (50–59%), D (35–49%).',
+    keyResources: [
+      { label: 'Official TGBIE Portal (Inter)', href: 'https://tgbie.cgg.gov.in/', external: true },
+      { label: 'Official BSE Telangana Portal', href: 'https://bse.telangana.gov.in/', external: true },
+      { label: 'All-India Boards Hub', href: '/boards/' },
+      { label: 'JEE Main 2027 Hub', href: '/exams/jee-main-2027/' },
+    ],
+    faqs: [
+      { question: 'Was TSBIE renamed to TGBIE?', answer: 'Yes. The Telangana State Board of Intermediate Education (TSBIE) is now officially known as the Telangana Board of Intermediate Education (TGBIE) at tgbie.cgg.gov.in.' },
+      { question: 'What is the passing score in Telangana SSC and Inter exams?', answer: 'Candidates generally need at least 35% marks per subject in SSC and Intermediate examinations.' },
+    ],
+  },
+  {
+    slug: 'andhra-pradesh',
+    shortName: 'BSEAP & BIEAP',
+    fullName: 'BSE Andhra Pradesh (SSC) & BIEAP (Intermediate)',
+    jurisdiction: 'Andhra Pradesh',
+    category: 'State',
+    classesLabel: 'Class 10 (SSC) & Class 12 (Inter)',
+    officialUrl: 'https://bie.ap.gov.in/',
+    officialDomain: 'bie.ap.gov.in',
+    secondaryUrl: 'https://bse.ap.gov.in/',
+    secondaryDomain: 'bse.ap.gov.in',
+    secondaryLabel: 'BSEAP (SSC Class 10)',
+    metaTitleCandidates: [
+      'AP Board 2026-27: BSEAP SSC & BIEAP Inter Guide',
+      'Andhra Pradesh Board 2026-27: Portals & Marks',
+    ],
+    metaDescription:
+      'Andhra Pradesh Board 2026-27 guide: BSEAP Class 10 SSC and BIEAP Class 11-12 Intermediate official websites, grading system, passing rule, and exams.',
+    h1: 'Andhra Pradesh Boards (2026-27): BSEAP SSC & BIEAP Intermediate',
+    overview:
+      'Andhra Pradesh separates secondary and senior secondary governance between the Board of Secondary Education, Andhra Pradesh (BSEAP) for Class 10 SSC and the Board of Intermediate Education, Andhra Pradesh (BIEAP) for Class 11–12 Intermediate examinations.',
+    examSystem: [
+      { label: 'Class 10 Authority', value: 'BSEAP — bse.ap.gov.in' },
+      { label: 'Class 11–12 Authority', value: 'BIEAP — bie.ap.gov.in' },
+      { label: 'Inter Structure', value: '1st Year + 2nd Year (1,000 marks combined)' },
+      { label: 'Popular Pathways', value: 'AP EAPCET, JEE Main, NEET UG & CUET UG' },
+    ],
+    passingCriteria: 'Minimum 35% per subject across regular SSC and Intermediate examinations (category relaxations apply as notified by the board).',
+    gradingSystem: 'Marks and grades (A1 to E / Grade A–D) published alongside official memos and DigiLocker records.',
+    keyResources: [
+      { label: 'Official BIEAP Portal', href: 'https://bie.ap.gov.in/', external: true },
+      { label: 'Official BSEAP Portal', href: 'https://bse.ap.gov.in/', external: true },
+      { label: 'All-India Boards Hub', href: '/boards/' },
+      { label: 'NEET UG 2027 Hub', href: '/exams/neet-ug-2027/' },
+    ],
+    faqs: [
+      { question: 'Which website releases AP SSC and Inter updates?', answer: 'Class 10 SSC notifications are hosted at bse.ap.gov.in while Class 11–12 Intermediate updates appear at bie.ap.gov.in.' },
+      { question: 'Are AP Intermediate marks counted toward AP EAPCET?', answer: 'Check the latest APSCHE AP EAPCET information bulletin each year for confirmed Intermediate weightage rules.' },
+    ],
+  },
+  {
+    slug: 'rajasthan',
+    shortName: 'RBSE',
+    fullName: 'Board of Secondary Education, Rajasthan (Ajmer)',
+    jurisdiction: 'Rajasthan',
+    category: 'State',
+    classesLabel: 'Class 10 & Class 12',
+    officialUrl: 'https://rajeduboard.rajasthan.gov.in/',
+    officialDomain: 'rajeduboard.rajasthan.gov.in',
+    metaTitleCandidates: [
+      'RBSE Rajasthan Board 2026-27: Class 10 & 12 Guide',
+      'Rajasthan Board RBSE 2026-27: Syllabus & Portal',
+    ],
+    metaDescription:
+      'Rajasthan Board (RBSE / BSER Ajmer) 2026-27 guide: Class 10 & 12 NCERT-aligned syllabus, 33% passing rule, division norms, and rajeduboard portal.',
+    h1: 'Rajasthan Board RBSE (2026-27): Class 10 & Class 12 Guide',
+    overview:
+      'The Board of Secondary Education, Rajasthan (RBSE / BSER), headquartered in Ajmer, conducts Class 10 Secondary and Class 12 Senior Secondary (Science, Commerce, and Arts) board examinations using an NCERT-aligned textbook framework across Rajasthan.',
+    examSystem: [
+      { label: 'Conducting Body', value: 'Board of Secondary Education, Rajasthan (Ajmer)' },
+      { label: 'Curriculum Base', value: 'NCERT-aligned curriculum & textbooks' },
+      { label: 'Theory / Sessional Split', value: '80 + 20 (non-lab) | 56 + 14 + 30 (lab subjects)' },
+      { label: 'Official Website', value: 'rajeduboard.rajasthan.gov.in' },
+    ],
+    passingCriteria: 'Minimum 33% overall per subject (including separate theory & practical minimums where applicable).',
+    gradingSystem: '1st Division (≥60%), 2nd Division (45–59.9%), 3rd Division (33–44.9%).',
+    keyResources: [
+      { label: 'Official RBSE Portal', href: 'https://rajeduboard.rajasthan.gov.in/', external: true },
+      { label: 'All-India Boards Hub', href: '/boards/' },
+      { label: 'Board Percentage Calculator', href: '/tools/board-percentage-calculator/' },
+      { label: 'JEE Main 2027 Hub', href: '/exams/jee-main-2027/' },
+    ],
+    faqs: [
+      { question: 'Does RBSE use NCERT textbooks?', answer: 'Yes. RBSE prescribes NCERT-based textbooks for core Class 10 and Class 12 subjects.' },
+      { question: 'What is the passing percentage for RBSE Class 10 and 12?', answer: 'Students must score at least 33% aggregate in each subject to pass the RBSE board examination.' },
+    ],
+  },
+  {
+    slug: 'gujarat',
+    shortName: 'GSEB',
+    fullName: 'Gujarat Secondary and Higher Secondary Education Board',
+    jurisdiction: 'Gujarat',
+    category: 'State',
+    classesLabel: 'Class 10 (SSC) & Class 12 (HSC)',
+    officialUrl: 'https://www.gseb.org/',
+    officialDomain: 'gseb.org',
+    metaTitleCandidates: [
+      'GSEB Gujarat Board 2026-27: SSC & HSC Exam Guide',
+      'Gujarat Board GSEB 2026-27: Official Site & Grades',
+    ],
+    metaDescription:
+      'Gujarat Board (GSEB) 2026-27 guide: SSC Class 10 & HSC Class 12 exam pattern, 33% passing criteria, percentile/grade system, and gseb.org portal.',
+    h1: 'Gujarat Board GSEB (2026-27): SSC (10th) & HSC (12th) Guide',
+    overview:
+      'The Gujarat Secondary and Higher Secondary Education Board (GSEB / GSHSEB, Gandhinagar) conducts SSC (Class 10) and HSC (Class 12 Science & General streams) public examinations across Gujarat and participating schools in Dadra & Nagar Haveli and Daman & Diu.',
+    examSystem: [
+      { label: 'Conducting Body', value: 'GSEB / GSHSEB (Gandhinagar)' },
+      { label: 'Streams Covered', value: 'SSC (10th), HSC Science & HSC General (12th)' },
+      { label: 'Result Portal', value: 'gseb.org' },
+      { label: 'Key State Entrance', value: 'GUJCET, JEE Main, NEET UG & CUET UG' },
+    ],
+    passingCriteria: 'Minimum 33% marks (Grade D) in each subject to qualify for passing status.',
+    gradingSystem: 'Grades A1 (91–100), A2 (81–90), B1 (71–80), B2 (61–70), C1 (51–60), C2 (41–50), D (33–40), E1/E2 (Needs Improvement).',
+    keyResources: [
+      { label: 'Official GSEB Website', href: 'https://www.gseb.org/', external: true },
+      { label: 'All-India Boards Hub', href: '/boards/' },
+      { label: 'Board Percentage Calculator', href: '/tools/board-percentage-calculator/' },
+      { label: 'NEET UG 2027 Hub', href: '/exams/neet-ug-2027/' },
+    ],
+    faqs: [
+      { question: 'What is the passing grade in GSEB SSC and HSC?', answer: 'Students must obtain at least Grade D (33% marks) in each subject to pass the Gujarat Board exams.' },
+      { question: 'Does GSEB also cover schools in Daman and Diu?', answer: 'Some schools in Dadra and Nagar Haveli and Daman and Diu follow the Gujarat Board (GSEB) alongside CBSE-affiliated schools.' },
+    ],
+  },
+  {
+    slug: 'madhya-pradesh',
+    shortName: 'MPBSE',
+    fullName: 'Board of Secondary Education, Madhya Pradesh',
+    jurisdiction: 'Madhya Pradesh',
+    category: 'State',
+    classesLabel: 'Class 10 & Class 12',
+    officialUrl: 'https://mpbse.nic.in/',
+    officialDomain: 'mpbse.nic.in',
+    metaTitleCandidates: [
+      'MP Board MPBSE 2026-27: Class 10 & 12 Exam Guide',
+      'MPBSE Madhya Pradesh 2026-27: Portal & Pattern',
+    ],
+    metaDescription:
+      'MP Board (MPBSE) 2026-27 guide: Class 10 High School & Class 12 Higher Secondary exam structure, NCERT syllabus, 33% passing rule, and mpbse.nic.in.',
+    h1: 'MP Board MPBSE (2026-27): Class 10 & Class 12 Guide',
+    overview:
+      'The Board of Secondary Education, Madhya Pradesh (MPBSE, Bhopal) governs Class 10 (High School Certificate) and Class 12 (Higher Secondary Certificate) examinations across Madhya Pradesh, aligned closely with NCERT textbooks.',
+    examSystem: [
+      { label: 'Conducting Body', value: 'MPBSE (Bhopal)' },
+      { label: 'Exams Conducted', value: 'Class 10 HSC & Class 12 HSSC' },
+      { label: 'Result Portals', value: 'mpbse.nic.in & mpresults.nic.in' },
+      { label: 'Syllabus Base', value: 'NCERT-aligned curriculum' },
+    ],
+    passingCriteria: 'Minimum 33% marks per subject across Class 10 and Class 12 examinations.',
+    gradingSystem: '1st Division (≥60%), 2nd Division (45–59.9%), 3rd Division (33–44.9%).',
+    keyResources: [
+      { label: 'Official MPBSE Portal', href: 'https://mpbse.nic.in/', external: true },
+      { label: 'All-India Boards Hub', href: '/boards/' },
+      { label: 'Board Percentage Calculator', href: '/tools/board-percentage-calculator/' },
+      { label: 'All-India Exams Directory', href: '/exams/' },
+    ],
+    faqs: [
+      { question: 'Where do MP Board students download official time tables?', answer: 'Time tables, blueprints, and model papers are released officially at mpbse.nic.in.' },
+      { question: 'What is the minimum pass mark in MPBSE?', answer: 'Students must score at least 33% in each subject to pass MP Board Class 10 and Class 12.' },
+    ],
+  },
+  {
+    slug: 'punjab',
+    shortName: 'PSEB',
+    fullName: 'Punjab School Education Board (Mohali)',
+    jurisdiction: 'Punjab',
+    category: 'State',
+    classesLabel: 'Class 10 & Class 12',
+    officialUrl: 'https://www.pseb.ac.in/',
+    officialDomain: 'pseb.ac.in',
+    metaTitleCandidates: [
+      'PSEB Punjab Board 2026-27: Class 10 & 12 Guide',
+      'Punjab Board PSEB 2026-27: Official Site & Rules',
+    ],
+    metaDescription:
+      'Punjab School Education Board (PSEB) 2026-27 guide: Class 10 Matric & Class 12 Senior Secondary syllabus, passing rule, grading, and pseb.ac.in portal.',
+    h1: 'Punjab Board PSEB (2026-27): Class 10 & Class 12 Guide',
+    overview:
+      'The Punjab School Education Board (PSEB, Mohali) conducts Matriculation (Class 10) and Senior Secondary (Class 12) examinations along with open schooling streams across Punjab.',
+    examSystem: [
+      { label: 'Conducting Body', value: 'PSEB (SAS Nagar, Mohali)' },
+      { label: 'Exams Conducted', value: 'Matric (Class 10) & Senior Secondary (Class 12)' },
+      { label: 'Official Website', value: 'pseb.ac.in' },
+    ],
+    passingCriteria: 'Minimum 33% in aggregate in each subject (verify separate theory & practical minimums per current PSEB rules).',
+    gradingSystem: 'Grades A+ to D alongside exact numeric marks and division classification.',
+    keyResources: [
+      { label: 'Official PSEB Website', href: 'https://www.pseb.ac.in/', external: true },
+      { label: 'All-India Boards Hub', href: '/boards/' },
+      { label: 'All-India Exams Directory', href: '/exams/' },
+    ],
+    faqs: [
+      { question: 'Where can students check official PSEB date sheets and syllabus?', answer: 'All date sheets, model test papers, and syllabus PDFs are posted directly on pseb.ac.in.' },
+      { question: 'What is the passing requirement in PSEB?', answer: 'Candidates generally require 33% marks per subject with applicable theory/practical minimums.' },
+    ],
+  },
+  {
+    slug: 'haryana',
+    shortName: 'BSEH',
+    fullName: 'Board of School Education Haryana (Bhiwani)',
+    jurisdiction: 'Haryana',
+    category: 'State',
+    classesLabel: 'Class 10 & Class 12',
+    officialUrl: 'https://www.bseh.org.in/',
+    officialDomain: 'bseh.org.in',
+    metaTitleCandidates: [
+      'HBSE / BSEH Haryana Board 2026-27: Class 10 & 12',
+      'Haryana Board BSEH 2026-27: Official Site & Rules',
+    ],
+    metaDescription:
+      'Haryana Board (BSEH / HBSE Bhiwani) 2026-27 guide: Class 10 & 12 exam pattern, passing criteria, open schooling, syllabus, and official bseh.org.in.',
+    h1: 'Haryana Board BSEH (2026-27): Class 10 & Class 12 Guide',
+    overview:
+      'The Board of School Education Haryana (BSEH / HBSE), headquartered in Bhiwani, administers Secondary (Class 10), Senior Secondary (Class 12), and Haryana Open School (HOS) examinations.',
+    examSystem: [
+      { label: 'Conducting Body', value: 'BSEH / HBSE (Bhiwani)' },
+      { label: 'Exams Conducted', value: 'Secondary (10th), Senior Secondary (12th) & HOS' },
+      { label: 'Official Website', value: 'bseh.org.in' },
+    ],
+    passingCriteria: 'Minimum 33% marks per subject in theory and aggregate components.',
+    gradingSystem: 'Relative/absolute grade scale and overall percentage printed on official DMC.',
+    keyResources: [
+      { label: 'Official BSEH Portal', href: 'https://www.bseh.org.in/', external: true },
+      { label: 'All-India Boards Hub', href: '/boards/' },
+      { label: 'All-India Exams Directory', href: '/exams/' },
+    ],
+    faqs: [
+      { question: 'Is HBSE the same as BSEH?', answer: 'Yes. Both abbreviations refer to the Board of School Education Haryana (Bhiwani), hosted officially at bseh.org.in.' },
+      { question: 'Does BSEH run an open schooling track?', answer: 'Yes. Haryana Open School (HOS) operates under BSEH for Secondary and Senior Secondary learners.' },
+    ],
+  },
+  {
+    slug: 'jharkhand',
+    shortName: 'JAC',
+    fullName: 'Jharkhand Academic Council (Ranchi)',
+    jurisdiction: 'Jharkhand',
+    category: 'State',
+    classesLabel: 'Class 10 & Class 12',
+    officialUrl: 'https://jac.jharkhand.gov.in/',
+    officialDomain: 'jac.jharkhand.gov.in',
+    metaTitleCandidates: [
+      'JAC Jharkhand Board 2026-27: Class 10 & 12 Guide',
+      'Jharkhand Board JAC 2026-27: Portal & Exam Rules',
+    ],
+    metaDescription:
+      'Jharkhand Academic Council (JAC) 2026-27 guide: Class 10 Matric & Class 12 Inter exam pattern, 33% passing rule, results & jac.jharkhand.gov.in portal.',
+    h1: 'Jharkhand Board JAC (2026-27): Class 10 & Class 12 Guide',
+    overview:
+      'The Jharkhand Academic Council (JAC, Ranchi) conducts Secondary (Class 10 Matric) and Intermediate (Class 12 Science, Commerce & Arts) board examinations alongside vocational streams across Jharkhand.',
+    examSystem: [
+      { label: 'Conducting Body', value: 'Jharkhand Academic Council (Ranchi)' },
+      { label: 'Exams Conducted', value: 'Matric (10th) & Intermediate (12th)' },
+      { label: 'Official Portal', value: 'jac.jharkhand.gov.in (Results: jacresults.com)' },
+    ],
+    passingCriteria: 'Minimum 33% per subject (separate theory and practical thresholds where applicable).',
+    gradingSystem: '1st Division (≥60%), 2nd Division (45–59.9%), 3rd Division (33–44.9%).',
+    keyResources: [
+      { label: 'Official JAC Portal', href: 'https://jac.jharkhand.gov.in/', external: true },
+      { label: 'All-India Boards Hub', href: '/boards/' },
+      { label: 'Board Percentage Calculator', href: '/tools/board-percentage-calculator/' },
+    ],
+    faqs: [
+      { question: 'Where are official JAC 10th and 12th circulars issued?', answer: 'Download official notices, admit card notifications, and timetables solely from jac.jharkhand.gov.in.' },
+      { question: 'What is the passing score in JAC board exams?', answer: 'Students need at least 33% marks in each subject to pass.' },
+    ],
+  },
+  {
+    slug: 'chhattisgarh',
+    shortName: 'CGBSE',
+    fullName: 'Chhattisgarh Board of Secondary Education (Raipur)',
+    jurisdiction: 'Chhattisgarh',
+    category: 'State',
+    classesLabel: 'Class 10 & Class 12',
+    officialUrl: 'https://cgbse.nic.in/',
+    officialDomain: 'cgbse.nic.in',
+    metaTitleCandidates: [
+      'CGBSE Chhattisgarh Board 2026-27: 10th & 12th Guide',
+      'CG Board CGBSE 2026-27: Syllabus, Rules & Portal',
+    ],
+    metaDescription:
+      'Chhattisgarh Board (CGBSE) 2026-27 guide: Class 10 & 12 exam schedule, passing marks, division criteria, syllabus, and official cgbse.nic.in portal.',
+    h1: 'Chhattisgarh Board CGBSE (2026-27): Class 10 & Class 12 Guide',
+    overview:
+      'The Chhattisgarh Board of Secondary Education (CGBSE, Raipur) administers High School (Class 10) and Higher Secondary (Class 12) examinations across Chhattisgarh.',
+    examSystem: [
+      { label: 'Conducting Body', value: 'CGBSE (Raipur)' },
+      { label: 'Exams Conducted', value: 'High School (10th) & Higher Secondary (12th)' },
+      { label: 'Official Website', value: 'cgbse.nic.in' },
+    ],
+    passingCriteria: 'Minimum 33% marks per subject across Class 10 and Class 12 exams.',
+    gradingSystem: '1st Division (≥60%), 2nd Division (45–59.9%), 3rd Division (33–44.9%).',
+    keyResources: [
+      { label: 'Official CGBSE Portal', href: 'https://cgbse.nic.in/', external: true },
+      { label: 'All-India Boards Hub', href: '/boards/' },
+      { label: 'All-India Exams Directory', href: '/exams/' },
+    ],
+    faqs: [
+      { question: 'Where can students find official CGBSE syllabus and results?', answer: 'Syllabus PDFs, blueprints, date sheets, and official result links are published at cgbse.nic.in.' },
+      { question: 'What is the CGBSE passing percentage?', answer: 'Students must obtain a minimum of 33% in each subject to pass.' },
+    ],
+  },
+  {
+    slug: 'jammu-kashmir',
+    shortName: 'JKBOSE',
+    fullName: 'Jammu and Kashmir Board of School Education',
+    jurisdiction: 'Jammu and Kashmir',
+    category: 'State',
+    classesLabel: 'Class 10 & Class 12',
+    officialUrl: 'https://jkbose.jk.gov.in/',
+    officialDomain: 'jkbose.jk.gov.in',
+    metaTitleCandidates: [
+      'JKBOSE 2026-27: J&K Class 10 & 12 Official Guide',
+      'JKBOSE Jammu & Kashmir 2026-27: Portal & Rules',
+    ],
+    metaDescription:
+      'JKBOSE 2026-27 guide for Jammu, Kashmir & Ladakh: Class 10 & 12 annual regular exam pattern, passing criteria, syllabus & jkbose.jk.gov.in portal.',
+    h1: 'JKBOSE (2026-27): Jammu & Kashmir Class 10 & Class 12 Guide',
+    overview:
+      'The Jammu and Kashmir Board of School Education (JKBOSE) conducts Class 10 (SSE) and Class 12 (HSP-II) board examinations across soft-zone and hard-zone areas of Jammu & Kashmir and affiliated schools in Ladakh.',
+    examSystem: [
+      { label: 'Conducting Body', value: 'JKBOSE (Jammu / Srinagar)' },
+      { label: 'Zone System', value: 'Soft-Zone & Hard-Zone academic examination calendars' },
+      { label: 'Official Website', value: 'jkbose.jk.gov.in' },
+    ],
+    passingCriteria: 'Minimum 33% in each subject (minimum aggregate thresholds vary slightly for optional subjects; confirm in latest JKBOSE brochure).',
+    gradingSystem: 'Grades and percentage divisions published on official marks cards and DigiLocker.',
+    keyResources: [
+      { label: 'Official JKBOSE Portal', href: 'https://jkbose.jk.gov.in/', external: true },
+      { label: 'All-India Boards Hub', href: '/boards/' },
+      { label: 'All-India Exams Directory', href: '/exams/' },
+    ],
+    faqs: [
+      { question: 'Does JKBOSE conduct exams for Ladakh as well?', answer: 'Yes. Many government and affiliated schools in Ladakh follow JKBOSE alongside CBSE-affiliated institutions.' },
+      { question: 'What is the official JKBOSE portal?', answer: 'Official date sheets, results, and syllabus PDFs are hosted solely at jkbose.jk.gov.in.' },
+    ],
+  },
+  {
+    slug: 'uttarakhand',
+    shortName: 'UBSE',
+    fullName: 'Uttarakhand Board of School Education (Ramnagar)',
+    jurisdiction: 'Uttarakhand',
+    category: 'State',
+    classesLabel: 'Class 10 & Class 12',
+    officialUrl: 'https://ubse.uk.gov.in/',
+    officialDomain: 'ubse.uk.gov.in',
+    metaTitleCandidates: [
+      'UBSE Uttarakhand Board 2026-27: 10th & 12th Guide',
+      'UK Board UBSE 2026-27: Official Site & Passing',
+    ],
+    metaDescription:
+      'Uttarakhand Board (UBSE Ramnagar) 2026-27 guide: Class 10 & 12 syllabus, 33% passing criteria, exam pattern, results, and official ubse.uk.gov.in.',
+    h1: 'Uttarakhand Board UBSE (2026-27): Class 10 & Class 12 Guide',
+    overview:
+      'The Uttarakhand Board of School Education (UBSE, Ramnagar) conducts Class 10 High School and Class 12 Intermediate examinations for state-affiliated schools across Uttarakhand.',
+    examSystem: [
+      { label: 'Conducting Body', value: 'UBSE (Ramnagar, Nainital)' },
+      { label: 'Exams Conducted', value: 'High School (Class 10) & Intermediate (Class 12)' },
+      { label: 'Official Website', value: 'ubse.uk.gov.in' },
+    ],
+    passingCriteria: 'Minimum 33% marks per subject (theory and practical rules apply per UBSE notification).',
+    gradingSystem: '1st Division (≥60%), 2nd Division (45–59.9%), 3rd Division (33–44.9%).',
+    keyResources: [
+      { label: 'Official UBSE Portal', href: 'https://ubse.uk.gov.in/', external: true },
+      { label: 'All-India Boards Hub', href: '/boards/' },
+      { label: 'All-India Exams Directory', href: '/exams/' },
+    ],
+    faqs: [
+      { question: 'Where can students check official UK Board timetables?', answer: 'Time tables, model papers, and exam results are published officially on ubse.uk.gov.in.' },
+      { question: 'What is the minimum pass mark in UBSE exams?', answer: 'Students need at least 33% marks in each subject.' },
+    ],
+  },
+  {
+    slug: 'himachal-pradesh',
+    shortName: 'HPBOSE',
+    fullName: 'Himachal Pradesh Board of School Education',
+    jurisdiction: 'Himachal Pradesh',
+    category: 'State',
+    classesLabel: 'Class 10 & Class 12',
+    officialUrl: 'https://www.hpbose.org/',
+    officialDomain: 'hpbose.org',
+    metaTitleCandidates: [
+      'HPBOSE Himachal Board 2026-27: 10th & 12th Guide',
+      'HP Board HPBOSE 2026-27: Official Site & Rules',
+    ],
+    metaDescription:
+      'Himachal Pradesh Board (HPBOSE Dharamshala) 2026-27 guide: Class 10 & 12 syllabus, passing marks, SOS open school & official hpbose.org portal.',
+    h1: 'Himachal Pradesh Board HPBOSE (2026-27): Class 10 & Class 12 Guide',
+    overview:
+      'The Himachal Pradesh Board of School Education (HPBOSE, Dharamshala) conducts Matric (Class 10), Plus Two (Class 12), and State Open School (HP SOS) examinations across Himachal Pradesh.',
+    examSystem: [
+      { label: 'Conducting Body', value: 'HPBOSE (Dharamshala)' },
+      { label: 'Exams Conducted', value: 'Matric (10th), +2 (12th) & HP SOS' },
+      { label: 'Official Website', value: 'hpbose.org' },
+    ],
+    passingCriteria: 'Minimum 33% per subject (separate minimum thresholds for theory and practical/internal assessment apply).',
+    gradingSystem: 'Numeric marks with division classification and official DigiLocker marksheets.',
+    keyResources: [
+      { label: 'Official HPBOSE Portal', href: 'https://www.hpbose.org/', external: true },
+      { label: 'All-India Boards Hub', href: '/boards/' },
+      { label: 'All-India Exams Directory', href: '/exams/' },
+    ],
+    faqs: [
+      { question: 'Where are HPBOSE model papers and date sheets available?', answer: 'Official model question papers, syllabi, and date sheets are posted directly at hpbose.org.' },
+      { question: 'What is the passing criterion for HPBOSE exams?', answer: 'Candidates must score at least 33% in each subject meeting applicable theory and practical minimums.' },
+    ],
+  },
+];

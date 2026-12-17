@@ -1,3 +1,5 @@
+import { EXTRA_BOARD_PROFILES } from './india-boards-extra';
+
 export type BoardCategory = 'national' | 'international' | 'state' | 'ut';
 export type IndiaRegion =
   | 'National'
@@ -172,6 +174,7 @@ export const STATE_BOARDS_DIRECTORY: IndiaBoardJurisdiction[] = [
     classes: ['10', '12'],
     aliases: ['ap', 'andhra pradesh', 'bseap', 'bieap', 'ap ssc', 'ap inter'],
     summary: 'Class 10 SSC conducted by BSEAP and Class 11–12 Intermediate conducted by BIEAP.',
+    detailHref: '/boards/andhra-pradesh/',
     boards: [
       { name: 'Board of Secondary Education, Andhra Pradesh', shortName: 'BSEAP', level: 'Class 10 (SSC)', officialUrl: 'https://bse.ap.gov.in/', officialDomain: 'bse.ap.gov.in' },
       { name: 'Board of Intermediate Education, Andhra Pradesh', shortName: 'BIEAP', level: 'Class 12 (Inter)', officialUrl: 'https://bie.ap.gov.in/', officialDomain: 'bie.ap.gov.in' },
@@ -198,6 +201,7 @@ export const STATE_BOARDS_DIRECTORY: IndiaBoardJurisdiction[] = [
     classes: ['10', '12'],
     aliases: ['assam', 'asseb', 'seba', 'ahsec', 'hslc', 'assam hs'],
     summary: 'SEBA and AHSEC were merged into the Assam State School Education Board (ASSEB), operating as Division-I (HSLC Class 10) and Division-II (HS Class 12).',
+    detailHref: '/boards/assam/',
     boards: [
       { name: 'ASSEB Division-I (formerly SEBA)', shortName: 'ASSEB Div-I (SEBA)', level: 'Class 10 (HSLC)', officialUrl: 'https://site.sebaonline.org/', officialDomain: 'site.sebaonline.org' },
       { name: 'ASSEB Division-II (formerly AHSEC)', shortName: 'ASSEB Div-II (AHSEC)', level: 'Class 12 (HS)', officialUrl: 'https://ahsec.assam.gov.in/', officialDomain: 'ahsec.assam.gov.in' },
@@ -224,6 +228,7 @@ export const STATE_BOARDS_DIRECTORY: IndiaBoardJurisdiction[] = [
     classes: ['10', '12'],
     aliases: ['chhattisgarh', 'cg', 'cgbse', 'cg board'],
     summary: 'Chhattisgarh Board of Secondary Education conducts Class 10 and Class 12 examinations.',
+    detailHref: '/boards/chhattisgarh/',
     boards: [
       { name: 'Chhattisgarh Board of Secondary Education', shortName: 'CGBSE', level: 'Class 10 & 12', officialUrl: 'https://cgbse.nic.in/', officialDomain: 'cgbse.nic.in' },
     ],
@@ -248,6 +253,7 @@ export const STATE_BOARDS_DIRECTORY: IndiaBoardJurisdiction[] = [
     classes: ['10', '12'],
     aliases: ['gujarat', 'gseb', 'gshseb', 'gujarat board'],
     summary: 'Gujarat Secondary and Higher Secondary Education Board conducts SSC (Class 10) and HSC (Class 12).',
+    detailHref: '/boards/gujarat/',
     boards: [
       { name: 'Gujarat Secondary and Higher Secondary Education Board', shortName: 'GSEB', level: 'Class 10 & 12', officialUrl: 'https://www.gseb.org/', officialDomain: 'gseb.org' },
     ],
@@ -260,6 +266,7 @@ export const STATE_BOARDS_DIRECTORY: IndiaBoardJurisdiction[] = [
     classes: ['10', '12'],
     aliases: ['haryana', 'bseh', 'hbse', 'haryana board'],
     summary: 'Board of School Education Haryana (Bhiwani) conducts Class 10 and Class 12 examinations.',
+    detailHref: '/boards/haryana/',
     boards: [
       { name: 'Board of School Education Haryana', shortName: 'BSEH', level: 'Class 10 & 12', officialUrl: 'https://www.bseh.org.in/', officialDomain: 'bseh.org.in' },
     ],
@@ -272,6 +279,7 @@ export const STATE_BOARDS_DIRECTORY: IndiaBoardJurisdiction[] = [
     classes: ['10', '12'],
     aliases: ['himachal pradesh', 'hp', 'hpbose', 'hp board'],
     summary: 'Himachal Pradesh Board of School Education (Dharamshala) administers Class 10 and Class 12 exams.',
+    detailHref: '/boards/himachal-pradesh/',
     boards: [
       { name: 'Himachal Pradesh Board of School Education', shortName: 'HPBOSE', level: 'Class 10 & 12', officialUrl: 'https://www.hpbose.org/', officialDomain: 'hpbose.org' },
     ],
@@ -284,6 +292,7 @@ export const STATE_BOARDS_DIRECTORY: IndiaBoardJurisdiction[] = [
     classes: ['10', '12'],
     aliases: ['jharkhand', 'jac', 'jharkhand board'],
     summary: 'Jharkhand Academic Council conducts Secondary (Class 10) and Intermediate (Class 12) exams.',
+    detailHref: '/boards/jharkhand/',
     boards: [
       { name: 'Jharkhand Academic Council', shortName: 'JAC', level: 'Class 10 & 12', officialUrl: 'https://jac.jharkhand.gov.in/', officialDomain: 'jac.jharkhand.gov.in' },
     ],
@@ -323,6 +332,7 @@ export const STATE_BOARDS_DIRECTORY: IndiaBoardJurisdiction[] = [
     classes: ['10', '12'],
     aliases: ['madhya pradesh', 'mp', 'mpbse', 'mp board'],
     summary: 'Board of Secondary Education, Madhya Pradesh administers High School (Class 10) and Higher Secondary (Class 12).',
+    detailHref: '/boards/madhya-pradesh/',
     boards: [
       { name: 'Board of Secondary Education, Madhya Pradesh', shortName: 'MPBSE', level: 'Class 10 & 12', officialUrl: 'https://mpbse.nic.in/', officialDomain: 'mpbse.nic.in' },
     ],
@@ -411,6 +421,7 @@ export const STATE_BOARDS_DIRECTORY: IndiaBoardJurisdiction[] = [
     classes: ['10', '12'],
     aliases: ['punjab', 'pseb', 'punjab board'],
     summary: 'Punjab School Education Board (Mohali) administers Class 10 and Class 12 exams.',
+    detailHref: '/boards/punjab/',
     boards: [
       { name: 'Punjab School Education Board', shortName: 'PSEB', level: 'Class 10 & 12', officialUrl: 'https://www.pseb.ac.in/', officialDomain: 'pseb.ac.in' },
     ],
@@ -423,6 +434,7 @@ export const STATE_BOARDS_DIRECTORY: IndiaBoardJurisdiction[] = [
     classes: ['10', '12'],
     aliases: ['rajasthan', 'rbse', 'bser', 'rajasthan board'],
     summary: 'Board of Secondary Education, Rajasthan (Ajmer) conducts Class 10 and Class 12 examinations.',
+    detailHref: '/boards/rajasthan/',
     boards: [
       { name: 'Board of Secondary Education, Rajasthan', shortName: 'RBSE', level: 'Class 10 & 12', officialUrl: 'https://rajeduboard.rajasthan.gov.in/', officialDomain: 'rajeduboard.rajasthan.gov.in' },
     ],
@@ -461,6 +473,7 @@ export const STATE_BOARDS_DIRECTORY: IndiaBoardJurisdiction[] = [
     classes: ['10', '12'],
     aliases: ['telangana', 'ts', 'tg', 'bse telangana', 'tgbie', 'tsbie', 'ts ssc', 'ts inter'],
     summary: 'BSE Telangana conducts SSC (Class 10), while TGBIE (renamed from TSBIE) conducts Intermediate (Class 11–12).',
+    detailHref: '/boards/telangana/',
     boards: [
       { name: 'Board of Secondary Education, Telangana', shortName: 'BSE Telangana', level: 'Class 10 (SSC)', officialUrl: 'https://bse.telangana.gov.in/', officialDomain: 'bse.telangana.gov.in' },
       { name: 'Telangana Board of Intermediate Education', shortName: 'TGBIE (ex-TSBIE)', level: 'Class 12 (Inter)', officialUrl: 'https://tgbie.cgg.gov.in/', officialDomain: 'tgbie.cgg.gov.in' },
@@ -499,6 +512,7 @@ export const STATE_BOARDS_DIRECTORY: IndiaBoardJurisdiction[] = [
     classes: ['10', '12'],
     aliases: ['uttarakhand', 'uk', 'ubse', 'uk board'],
     summary: 'Uttarakhand Board of School Education (Ramnagar) conducts Class 10 and Class 12 examinations.',
+    detailHref: '/boards/uttarakhand/',
     boards: [
       { name: 'Uttarakhand Board of School Education', shortName: 'UBSE', level: 'Class 10 & 12', officialUrl: 'https://ubse.uk.gov.in/', officialDomain: 'ubse.uk.gov.in' },
     ],
@@ -581,6 +595,7 @@ export const UT_BOARDS_DIRECTORY: IndiaBoardJurisdiction[] = [
     classes: ['10', '12'],
     aliases: ['jammu', 'kashmir', 'j&k', 'jkbose'],
     summary: 'Jammu and Kashmir Board of School Education (JKBOSE) conducts Class 10 and 12 exams alongside CBSE-affiliated schools.',
+    detailHref: '/boards/jammu-kashmir/',
     boards: [
       { name: 'Jammu and Kashmir Board of School Education', shortName: 'JKBOSE', level: 'Class 10 & 12', officialUrl: 'https://jkbose.jk.gov.in/', officialDomain: 'jkbose.jk.gov.in' },
     ],
@@ -633,7 +648,7 @@ export const ALL_INDIA_BOARDS: IndiaBoardJurisdiction[] = [
 ];
 
 /** 12 Rich, Genuinely Useful Dedicated Board Profile Pages (/boards/[slug]/) — Zero Thin Doorway Pages */
-export const DEDICATED_BOARD_PROFILES: DedicatedBoardProfile[] = [
+const BASE_DEDICATED_BOARD_PROFILES: DedicatedBoardProfile[] = [
   {
     slug: 'cbse',
     shortName: 'CBSE',
@@ -1120,6 +1135,11 @@ export const DEDICATED_BOARD_PROFILES: DedicatedBoardProfile[] = [
       { question: 'What grade is required to pass Kerala SSLC for Plus One admission?', answer: 'Students must achieve at least a D+ grade (30–39%) in every subject to qualify for regular higher secondary admission.' },
     ],
   },
+];
+
+export const DEDICATED_BOARD_PROFILES: DedicatedBoardProfile[] = [
+  ...BASE_DEDICATED_BOARD_PROFILES,
+  ...EXTRA_BOARD_PROFILES,
 ];
 
 export function getDedicatedBoardBySlug(slug: string): DedicatedBoardProfile | undefined {

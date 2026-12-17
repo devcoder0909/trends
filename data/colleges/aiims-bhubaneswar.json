@@ -592,5 +592,17 @@
   "lastVerified": "2026-12-15",
   "lastSubstantiveUpdate": "2026-12-14",
   "published": true,
-  "indexable": true
+  "indexable": true,
+  "cutoffs": [
+    {
+      "program": "MBBS",
+      "exam": "NEET UG (MCC)",
+      "quota": "Open Seat Quota (AIQ)",
+      "category": "General (UR)",
+      "round": "Final Round (2025 ref.)",
+      "year": 2025,
+      "closingRank": 785,
+      "sourceUrl": "https://mcc.nic.in"
+    }
+  ]
 }

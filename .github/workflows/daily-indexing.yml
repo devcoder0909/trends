@@ -70,7 +70,7 @@ jobs:
           GSC_SITE_URL: ${{ vars.GSC_SITE_URL }}
         run: |
           if [ -n "$GSC_SERVICE_ACCOUNT_KEY_JSON" ] || [ -n "$GOOGLE_INDEXING_KEY_JSON" ]; then
-            node scripts/seo/gsc-sync.mjs --inspect-limit=25
+            node scripts/seo/gsc-sync.mjs --inspect-limit=100
             echo "status=executed" >> "$GITHUB_OUTPUT"
           else
             echo "No GSC_SERVICE_ACCOUNT_KEY_JSON or GOOGLE_INDEXING_KEY_JSON secret configured; skipping live GSC API calls."

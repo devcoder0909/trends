@@ -1,0 +1,50 @@
+{
+  "slug": "kiitee-2027",
+  "name": "KIITEE 2027 (KIIT Entrance Examination)",
+  "shortName": "KIITEE 2027",
+  "category": "Engineering",
+  "conductingBody": "Kalinga Institute of Industrial Technology (KIIT), Bhubaneswar",
+  "officialUrl": "https://kiitee.kiit.ac.in",
+  "level": "National",
+  "status": "Registration Open",
+  "nextKeyDate": "Phase 1 Reg Open till Apr 8 · Exam Apr 16–20, 2027",
+  "lastUpdated": "2026-12-17",
+  "seoTitle": "KIITEE 2027: Registration Open, Dates & Free Application",
+  "seoDescription": "KIITEE 2027 registration open at kiitee.kiit.ac.in with ₹0 application fee. Check Phase 1 (Apr 16-20) & Phase 2 (Jun 4-6) dates, pattern & KIIT programs.",
+  "quickAnswer": "KIITEE 2027 registration is open online at kiitee.kiit.ac.in with zero application or examination fee. Phase 1 runs April 16–20, 2027 (last date to apply Apr 8) and Phase 2 runs June 4–6, 2027 (last date May 30) for B.Tech, Law, BBA, BCA, MCA, M.Sc, and PG programs.",
+  "highlights": [
+    { "label": "Conducting Body", "value": "KIIT Deemed-to-be University, Bhubaneswar" },
+    { "label": "Application Fee", "value": "₹0 (Free application & exam)" },
+    { "label": "Phase 1 Dates", "value": "Apr 16–20, 2027 (Apply by Apr 8, 2027)" },
+    { "label": "Phase 2 Dates", "value": "Jun 4–6, 2027 (Apply by May 30, 2027)" },
+    { "label": "Marking Scheme", "value": "+4 Correct, -1 Incorrect (120 MCQs for B.Tech)" },
+    { "label": "Official Portal", "value": "kiitee.kiit.ac.in" }
+  ],
+  "timeline": [
+    { "event": "KIITEE 2027 Online Registration Opened", "date": "Nov 10, 2026", "startDate": "2026-11-10", "status": "completed" },
+    { "event": "Phase 1 Registration Last Date", "date": "April 8, 2027", "startDate": "2027-04-08", "status": "active" },
+    { "event": "Phase 1 Exam Window", "date": "April 16 – April 20, 2027", "startDate": "2027-04-16", "status": "upcoming" },
+    { "event": "Phase 2 Registration Last Date", "date": "May 30, 2027", "startDate": "2027-05-30", "status": "upcoming" },
+    { "event": "Phase 2 Exam Window", "date": "June 4 – June 6, 2027", "startDate": "2027-06-04", "status": "upcoming" }
+  ],
+  "pattern": [
+    { "section": "Physics (B.Tech)", "questions": "40 MCQs", "marks": "160", "notes": "150 Minutes total CBT · +4 / -1" },
+    { "section": "Chemistry (B.Tech)", "questions": "40 MCQs", "marks": "160", "notes": "Class 11–12 NCERT foundation" },
+    { "section": "Mathematics (B.Tech)", "questions": "40 MCQs", "marks": "160", "notes": "Highest competition for CSE seats" }
+  ],
+  "syllabusOverview": [
+    { "subject": "B.Tech PCM", "topics": "NCERT Class 11 & 12 Physics, Chemistry, and Mathematics chapters", "weightage": "480 Marks" },
+    { "subject": "BBA / BCA / Law", "topics": "Quantitative Aptitude, Analytical Reasoning, English & General Knowledge", "weightage": "Varies by program" }
+  ],
+  "cutoffNotes": [
+    { "category": "Scholarships (Top 1,000 Rankers)", "benchmark": "Tuition fee waivers offered", "notes": "Exact branch counselling ranks published post-phase result" }
+  ],
+  "faqs": [
+    { "question": "Is there any application fee for KIITEE 2027?", "answer": "No. KIIT University charges zero application or examination fee for KIITEE 2027 at kiitee.kiit.ac.in." },
+    { "question": "When is KIITEE 2027 Phase 1 conducted?", "answer": "Phase 1 applications close April 8, 2027 and exams are scheduled from April 16 to April 20, 2027." }
+  ],
+  "collegeFilterKey": "KIITEE",
+  "newsTags": ["KIITEE", "KIIT", "Engineering"],
+  "relatedDirectoryHref": "/colleges/kiit-bhubaneswar/",
+  "relatedDirectoryLabel": "View KIIT Bhubaneswar Profile & Fees"
+}

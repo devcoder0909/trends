@@ -333,5 +333,37 @@
   "lastVerified": "2026-12-15",
   "lastSubstantiveUpdate": "2026-12-14",
   "published": true,
-  "indexable": true
+  "indexable": true,
+  "cutoffs": [
+    {
+      "program": "MBBS",
+      "exam": "NEET UG (MCC)",
+      "quota": "15% All India Quota (AIQ)",
+      "category": "General (UR)",
+      "round": "Round 1 (2025)",
+      "year": 2025,
+      "closingRank": 7154,
+      "sourceUrl": "https://mcc.nic.in"
+    },
+    {
+      "program": "MBBS",
+      "exam": "NEET UG (MCC)",
+      "quota": "15% All India Quota (AIQ)",
+      "category": "General (UR)",
+      "round": "Round 2 (2025)",
+      "year": 2025,
+      "closingRank": 13361,
+      "sourceUrl": "https://mcc.nic.in"
+    },
+    {
+      "program": "MBBS",
+      "exam": "NEET UG (MCC)",
+      "quota": "15% All India Quota (AIQ)",
+      "category": "General (UR)",
+      "round": "Round 3 (2025)",
+      "year": 2025,
+      "closingRank": 14298,
+      "sourceUrl": "https://mcc.nic.in"
+    }
+  ]
 }

@@ -1,0 +1,50 @@
+{
+  "slug": "bitsat-2027",
+  "name": "BITSAT 2027 (BITS Admission Test)",
+  "shortName": "BITSAT 2027",
+  "category": "Engineering",
+  "conductingBody": "Birla Institute of Technology and Science (BITS), Pilani",
+  "officialUrl": "https://admissions.bits-pilani.ac.in",
+  "level": "National",
+  "status": "Upcoming",
+  "nextKeyDate": "Expected S1: Apr 2027 · S2: May 2027",
+  "lastUpdated": "2026-12-17",
+  "seoTitle": "BITSAT 2027: Dates, Syllabus, Pattern & BITS Campuses",
+  "seoDescription": "BITSAT 2027 guide (admissions.bits-pilani.ac.in): Session 1 & 2 tentative schedule, 130-question 390-mark pattern, bonus questions, and BITS eligibility.",
+  "quickAnswer": "BITSAT 2027 is BITS Pilani's online CBT entrance exam for B.E., B.Pharm, and M.Sc programs at Pilani, Goa, and Hyderabad campuses. It features 130 questions (390 marks) across Physics, Chemistry, Maths/Biology, English, and Logical Reasoning, plus 12 bonus questions.",
+  "highlights": [
+    { "label": "Conducting Body", "value": "BITS Pilani (Pilani, K.K. Birla Goa & Hyderabad campuses)" },
+    { "label": "Official Portal", "value": "admissions.bits-pilani.ac.in" },
+    { "label": "Mode & Duration", "value": "CBT · 3 Hours (180 Minutes)" },
+    { "label": "Questions & Total Marks", "value": "130 MCQs (390 Marks) + 12 Optional Bonus Questions" },
+    { "label": "Marking Scheme", "value": "+3 Correct, -1 Incorrect" },
+    { "label": "Board Eligibility", "value": "75% PCM/PCB aggregate with min. 60% in each subject" }
+  ],
+  "timeline": [
+    { "event": "Registration Window Opens", "date": "Expected Dec 2026 – Mar 2027", "startDate": "2027-01-10", "status": "upcoming" },
+    { "event": "BITSAT 2027 Session 1 Exam", "date": "Expected Mid-April 2027", "startDate": "2027-04-16", "status": "upcoming" },
+    { "event": "BITSAT 2027 Session 2 Exam", "date": "Expected Late May 2027", "startDate": "2027-05-24", "status": "upcoming" }
+  ],
+  "pattern": [
+    { "section": "Physics", "questions": "30", "marks": "90", "notes": "NCERT + speed/accuracy problems" },
+    { "section": "Chemistry", "questions": "30", "marks": "90", "notes": "Physical, Organic & Inorganic" },
+    { "section": "English Proficiency & Logical Reasoning", "questions": "10 + 20", "marks": "90", "notes": "Unique scoring advantage vs JEE Main" },
+    { "section": "Mathematics (or Biology for B.Pharm)", "questions": "40", "marks": "120", "notes": "Highest weightage section" }
+  ],
+  "syllabusOverview": [
+    { "subject": "Mathematics / Biology", "topics": "Calculus, Coordinate Geometry, Algebra, Vectors, Probability (40 Qs)", "weightage": "120 Marks" },
+    { "subject": "Physics & Chemistry", "topics": "Class 11–12 NCERT syllabus (30 Qs each)", "weightage": "180 Marks" },
+    { "subject": "English & LR", "topics": "Grammar, Vocabulary, Comprehension, Analogies & Pattern Recognition", "weightage": "90 Marks" }
+  ],
+  "cutoffNotes": [
+    { "category": "BITS Pilani / Goa / Hyd CSE (Ref.)", "benchmark": "~295–330 / 390", "notes": "Shifts annually by difficulty, seat intake & bonus attempts" }
+  ],
+  "faqs": [
+    { "question": "Does BITS Pilani accept JEE Main ranks?", "answer": "No. Admission to BITS Pilani, Goa, and Hyderabad campuses is exclusively through BITSAT scores (or direct board-topper admission norms)." },
+    { "question": "How do the 12 bonus questions work in BITSAT?", "answer": "If you finish all 130 questions before time runs out, you can unlock 12 extra bonus questions (3 each from PCM/B and LR), though you cannot return to the original 130 questions." }
+  ],
+  "collegeFilterKey": "JEE",
+  "newsTags": ["BITSAT", "Engineering", "BITS"],
+  "relatedDirectoryHref": "/engineering/",
+  "relatedDirectoryLabel": "Compare Engineering Colleges"
+}

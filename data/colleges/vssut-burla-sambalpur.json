@@ -569,5 +569,67 @@
   "lastVerified": "2026-12-15",
   "lastSubstantiveUpdate": "2026-12-14",
   "published": true,
-  "indexable": true
+  "indexable": true,
+  "cutoffs": [
+    {
+      "program": "B.Tech CSE",
+      "exam": "JEE Main (OJEE)",
+      "quota": "Home State (Odisha)",
+      "category": "General",
+      "round": "Final Round (2025 ref.)",
+      "year": 2025,
+      "closingRank": 101389,
+      "sourceUrl": "https://ojee.nic.in"
+    },
+    {
+      "program": "B.Tech ETC / ECE",
+      "exam": "JEE Main (OJEE)",
+      "quota": "Home State (Odisha)",
+      "category": "General",
+      "round": "Final Round (2025 ref.)",
+      "year": 2025,
+      "closingRank": 158207,
+      "sourceUrl": "https://ojee.nic.in"
+    },
+    {
+      "program": "B.Tech EEE",
+      "exam": "JEE Main (OJEE)",
+      "quota": "Home State (Odisha)",
+      "category": "General",
+      "round": "Final Round (2025 ref.)",
+      "year": 2025,
+      "closingRank": 174715,
+      "sourceUrl": "https://ojee.nic.in"
+    },
+    {
+      "program": "B.Tech Electrical Engineering",
+      "exam": "JEE Main (OJEE)",
+      "quota": "Home State (Odisha)",
+      "category": "General",
+      "round": "Final Round (2025 ref.)",
+      "year": 2025,
+      "closingRank": 206785,
+      "sourceUrl": "https://ojee.nic.in"
+    },
+    {
+      "program": "B.Tech Mechanical Engineering",
+      "exam": "JEE Main (OJEE)",
+      "quota": "Home State (Odisha)",
+      "category": "General",
+      "round": "Final Round (2025 ref.)",
+      "year": 2025,
+      "closingRank": 231590,
+      "sourceUrl": "https://ojee.nic.in"
+    },
+    {
+      "program": "B.Tech Civil Engineering",
+      "exam": "JEE Main (OJEE)",
+      "quota": "Home State (Odisha)",
+      "category": "General",
+      "round": "Final Round (2025 ref.)",
+      "year": 2025,
+      "closingRank": 338290,
+      "sourceUrl": "https://ojee.nic.in"
+    }
+  ]
 }
