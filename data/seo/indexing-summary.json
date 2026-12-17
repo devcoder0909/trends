@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T06:40:44.305Z",
+  "generatedAt": "2026-12-17T08:22:22.273Z",
   "siteUrl": "https://trendingrightnow.online",
   "totals": {
     "discoveredHtml": 449,
@@ -12,8 +12,8 @@
     "h1Issues": 0,
     "pendingQueue": 396,
     "gscPass": 1,
-    "gscNonPass": 123,
-    "uninspected": 272,
+    "gscNonPass": 223,
+    "uninspected": 172,
     "failedRetries": 0
   },
   "sitemaps": [
@@ -30,49 +30,49 @@
   "gsc": {
     "status": "connected",
     "property": "sc-domain:trendingrightnow.online",
-    "lastSyncAt": "2026-12-17T06:40:44.302Z",
+    "lastSyncAt": "2026-12-17T08:22:22.270Z",
     "sitemapsSubmitted": [
       {
         "url": "https://trendingrightnow.online/sitemap.xml",
         "status": "submitted",
         "httpStatus": 204,
-        "at": "2026-12-17T06:29:37.595Z"
+        "at": "2026-12-17T08:11:35.705Z"
       },
       {
         "url": "https://trendingrightnow.online/sitemap-lists.xml",
         "status": "submitted",
         "httpStatus": 204,
-        "at": "2026-12-17T06:29:37.701Z"
+        "at": "2026-12-17T08:11:36.521Z"
       },
       {
         "url": "https://trendingrightnow.online/sitemap-news.xml",
         "status": "submitted",
         "httpStatus": 204,
-        "at": "2026-12-17T06:29:37.813Z"
+        "at": "2026-12-17T08:11:36.690Z"
       },
       {
         "url": "https://trendingrightnow.online/sitemap-colleges.xml",
         "status": "submitted",
         "httpStatus": 204,
-        "at": "2026-12-17T06:29:37.903Z"
+        "at": "2026-12-17T08:11:36.764Z"
       },
       {
         "url": "https://trendingrightnow.online/sitemap-compare.xml",
         "status": "submitted",
         "httpStatus": 204,
-        "at": "2026-12-17T06:29:37.980Z"
+        "at": "2026-12-17T08:11:37.000Z"
       },
       {
         "url": "https://trendingrightnow.online/sitemap-exams-tools.xml",
         "status": "submitted",
         "httpStatus": 204,
-        "at": "2026-12-17T06:29:38.060Z"
+        "at": "2026-12-17T08:11:37.104Z"
       },
       {
         "url": "https://trendingrightnow.online/sitemap-boards.xml",
         "status": "submitted",
         "httpStatus": 204,
-        "at": "2026-12-17T06:29:38.148Z"
+        "at": "2026-12-17T08:11:37.258Z"
       }
     ],
     "inspectedThisRun": 100,
