@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T08:51:43.065Z",
+  "generatedAt": "2026-12-19T08:35:50.825Z",
   "siteUrl": "https://trendingrightnow.online",
   "totals": {
     "discoveredHtml": 449,
@@ -30,49 +30,49 @@
   "gsc": {
     "status": "connected",
     "property": "sc-domain:trendingrightnow.online",
-    "lastSyncAt": "2026-12-18T08:51:43.061Z",
+    "lastSyncAt": "2026-12-19T08:35:50.822Z",
     "sitemapsSubmitted": [
       {
         "url": "https://trendingrightnow.online/sitemap.xml",
         "status": "submitted",
         "httpStatus": 204,
-        "at": "2026-12-18T08:40:46.100Z"
+        "at": "2026-12-19T08:24:53.463Z"
       },
       {
         "url": "https://trendingrightnow.online/sitemap-lists.xml",
         "status": "submitted",
         "httpStatus": 204,
-        "at": "2026-12-18T08:40:46.315Z"
+        "at": "2026-12-19T08:24:53.794Z"
       },
       {
         "url": "https://trendingrightnow.online/sitemap-news.xml",
         "status": "submitted",
         "httpStatus": 204,
-        "at": "2026-12-18T08:40:46.499Z"
+        "at": "2026-12-19T08:24:53.868Z"
       },
       {
         "url": "https://trendingrightnow.online/sitemap-colleges.xml",
         "status": "submitted",
         "httpStatus": 204,
-        "at": "2026-12-18T08:40:46.689Z"
+        "at": "2026-12-19T08:24:53.939Z"
       },
       {
         "url": "https://trendingrightnow.online/sitemap-compare.xml",
         "status": "submitted",
         "httpStatus": 204,
-        "at": "2026-12-18T08:40:47.007Z"
+        "at": "2026-12-19T08:24:54.016Z"
       },
       {
         "url": "https://trendingrightnow.online/sitemap-exams-tools.xml",
         "status": "submitted",
         "httpStatus": 204,
-        "at": "2026-12-18T08:40:47.130Z"
+        "at": "2026-12-19T08:24:54.334Z"
       },
       {
         "url": "https://trendingrightnow.online/sitemap-boards.xml",
         "status": "submitted",
         "httpStatus": 204,
-        "at": "2026-12-18T08:40:47.353Z"
+        "at": "2026-12-19T08:24:54.407Z"
       }
     ],
     "inspectedThisRun": 100,
