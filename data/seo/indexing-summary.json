@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T08:50:34.395Z",
+  "generatedAt": "2026-12-21T09:40:45.627Z",
   "siteUrl": "https://trendingrightnow.online",
   "totals": {
     "discoveredHtml": 449,
@@ -14,7 +14,7 @@
     "gscPass": 1,
     "gscNonPass": 395,
     "uninspected": 0,
-    "failedRetries": 0
+    "failedRetries": 1
   },
   "sitemaps": [
     "sitemap.xml",
@@ -28,55 +28,55 @@
   "missingFromSitemapUrls": [],
   "orphanUrls": [],
   "gsc": {
-    "status": "connected",
+    "status": "partial_error",
     "property": "sc-domain:trendingrightnow.online",
-    "lastSyncAt": "2026-12-20T08:50:34.392Z",
+    "lastSyncAt": "2026-12-21T09:40:45.623Z",
     "sitemapsSubmitted": [
       {
         "url": "https://trendingrightnow.online/sitemap.xml",
         "status": "submitted",
         "httpStatus": 204,
-        "at": "2026-12-20T08:39:35.883Z"
+        "at": "2026-12-21T09:29:40.647Z"
       },
       {
         "url": "https://trendingrightnow.online/sitemap-lists.xml",
         "status": "submitted",
         "httpStatus": 204,
-        "at": "2026-12-20T08:39:36.096Z"
+        "at": "2026-12-21T09:29:40.760Z"
       },
       {
         "url": "https://trendingrightnow.online/sitemap-news.xml",
         "status": "submitted",
         "httpStatus": 204,
-        "at": "2026-12-20T08:39:36.221Z"
+        "at": "2026-12-21T09:29:40.832Z"
       },
       {
         "url": "https://trendingrightnow.online/sitemap-colleges.xml",
         "status": "submitted",
         "httpStatus": 204,
-        "at": "2026-12-20T08:39:36.336Z"
+        "at": "2026-12-21T09:29:40.940Z"
       },
       {
         "url": "https://trendingrightnow.online/sitemap-compare.xml",
         "status": "submitted",
         "httpStatus": 204,
-        "at": "2026-12-20T08:39:36.442Z"
+        "at": "2026-12-21T09:29:41.037Z"
       },
       {
         "url": "https://trendingrightnow.online/sitemap-exams-tools.xml",
         "status": "submitted",
         "httpStatus": 204,
-        "at": "2026-12-20T08:39:36.785Z"
+        "at": "2026-12-21T09:29:41.118Z"
       },
       {
         "url": "https://trendingrightnow.online/sitemap-boards.xml",
         "status": "submitted",
         "httpStatus": 204,
-        "at": "2026-12-20T08:39:36.893Z"
+        "at": "2026-12-21T09:29:41.208Z"
       }
     ],
-    "inspectedThisRun": 100,
-    "inspectionErrorsThisRun": 0,
+    "inspectedThisRun": 99,
+    "inspectionErrorsThisRun": 1,
     "abortedEarly": false,
     "note": "Sitemaps submitted via Search Console Sitemaps API and status checked via URL Inspection API. Sitemap submission guides crawling and does not guarantee immediate indexing."
   }
