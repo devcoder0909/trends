@@ -19,6 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
       'Important notice on verifying official OJEE, SAMS, JoSAA, NEET & CBSE notifications before final admission decisions.',
     descriptionExtension: 'Confirm official notices first.',
     pathname: '/disclaimer/',
+    noindex: true,
     type: 'article',
   });
 }

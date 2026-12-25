@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { getRankingDirectoryPayload } from '@/lib/data/course-rankings';
+import { getRankingDirectoryPayload, slimRankingPayloadForPage } from '@/lib/data/course-rankings';
 import { slugifyCityName } from '@/lib/data/course-nav';
 import { getPresetForSlug } from '@/lib/data/stream-taxonomy';
 import { buildCanonical, buildNextMetadata } from '@/lib/seo/meta';
@@ -34,6 +34,8 @@ export default async function OdishaCollegesStateHubPage() {
   const { currentYear, academicSession, lastUpdatedDisplay } = getSeoYear();
   const canonical = buildCanonical('/colleges/odisha/');
   const courseRankingsMap = Object.fromEntries(courseTabs.map((t) => [t.slugKey, t]));
+  const preset = getPresetForSlug('colleges-odisha');
+  const scopedPayload = slimRankingPayloadForPage(colleges, courseRankingsMap, preset);
 
   const cityHubSlugs = new Set(['bhubaneswar', 'cuttack', 'rourkela', 'sambalpur', 'berhampur', 'balasore', 'puri']);
   const cityCounts = new Map<string, { name: string; count: number; href: string }>();
@@ -89,12 +91,13 @@ export default async function OdishaCollegesStateHubPage() {
       <JsonLd schemas={schemas} />
 
       <CollegeDirectory
-        colleges={colleges}
-        courseRankings={courseRankingsMap}
-        initialFilters={getPresetForSlug('colleges-odisha')}
+        colleges={scopedPayload.colleges}
+        courseRankings={scopedPayload.courseRankings}
+        totalDirectoryCount={scopedPayload.totalDirectoryCount}
+        initialFilters={preset}
         initialH1={`Top Colleges in Odisha (${academicSession}): Fees, Courses & Admissions`}
         initialSubtitle={`Compare all ${colleges.length} verified colleges across Odisha using cascading Stream, Degree, Branch, City, Ownership, and Exam filters.`}
-        articleSlot={<CategorySeoArticle article={resolveCategorySeoArticle('colleges-odisha')} />}
+        articleSlot={<CategorySeoArticle article={resolveCategorySeoArticle('odisha-state-overview')} />}
         quickFactsSlot={
           <QuickFactsTable
             sessionLabel={academicSession}

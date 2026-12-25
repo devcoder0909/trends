@@ -36,10 +36,10 @@ export async function generateMetadata(): Promise<Metadata> {
   const { admissionYear, academicSession } = getSeoYear();
   return buildNextMetadata({
     titleCandidates: [
-      `CBSE Board Exam ${admissionYear}: Date Sheet, SQP & Result Guide`,
-      `CBSE Board Exam ${admissionYear}: Date Sheet, Syllabus & Result`,
+      `CBSE Class 10 & 12 Exam ${admissionYear}: Date Sheet, SQP & Result`,
+      `CBSE Class 10 & 12 ${admissionYear}: Date Sheet & SQP`,
     ],
-    description: `CBSE Board Exam ${admissionYear} guide: date sheet, ${academicSession} syllabus, sample papers, NCERT & reference books, 50/20/30 pattern, cbseresults.nic.in & DigiLocker.`,
+    description: `Complete CBSE Class 10 & 12 Board Exam ${admissionYear} guide: date sheet, ${academicSession} SQP, 50/20/30 pattern, passing marks, cbseresults.nic.in & DigiLocker.`,
     pathname: '/cbse-board/',
     type: 'article',
     image: '/images/news/cbse-board-exam-2027.jpg',
@@ -166,6 +166,9 @@ export default async function CbseBoardHubPage() {
       siteUrl: SITE_URL,
       keywords: [
         'cbse board exams 2027',
+        'cbse 10 12',
+        'cbse class 10',
+        'cbse class 12',
         'cbse date sheet 2027',
         'cbse class 10 date sheet 2027',
         'cbse class 12 date sheet 2027',
@@ -199,7 +202,7 @@ export default async function CbseBoardHubPage() {
           <div className="min-w-0 flex-1">
             <div className="mb-3 flex flex-wrap items-center gap-2 text-xs font-medium">
               <span className="rounded-full border border-[#ffcab8] bg-[#fff3ee] px-2.5 py-1 font-semibold text-[#f35514]">
-                CBSE Board Hub {admissionYear}
+                CBSE Class 10 &amp; 12 Hub {admissionYear}
               </span>
               <span className="rounded-full border border-[#bbf7d0] bg-[#f0fdf4] px-2.5 py-1 font-semibold text-[#15803d]">
                 Date Sheet Released (Nov 6, 2026)
@@ -264,7 +267,19 @@ export default async function CbseBoardHubPage() {
 
         {/* Quick Action Strip */}
         <div className="mt-4 flex flex-wrap gap-2">
-          <a href="#date-sheet-2027" className="pill-cta-primary min-h-[40px] px-4 text-xs sm:text-[13px]">
+          <Link
+            href="/cbse-class-10/"
+            className="pill-cta-primary min-h-[40px] px-4 text-xs sm:text-[13px]"
+          >
+            CBSE Class 10 Hub
+          </Link>
+          <Link
+            href="/cbse-class-12/"
+            className="pill-cta-primary min-h-[40px] px-4 text-xs sm:text-[13px]"
+          >
+            CBSE Class 12 Hub
+          </Link>
+          <a href="#date-sheet-2027" className="pill-cta-secondary min-h-[40px] px-4 text-xs sm:text-[13px]">
             Class 10 Date Sheet
           </a>
           <a href="#class-12-date-sheet" className="pill-cta-secondary min-h-[40px] px-4 text-xs sm:text-[13px]">

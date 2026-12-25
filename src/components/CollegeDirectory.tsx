@@ -47,6 +47,7 @@ import {
 export interface CollegeDirectoryProps {
   colleges: EnrichedRankingCollege[];
   courseRankings?: Record<string, CourseTabDefinition>;
+  totalDirectoryCount?: number;
   initialFilters?: Partial<FilterState>;
   initialH1?: string;
   initialSubtitle?: string;
@@ -117,8 +118,9 @@ function getCourseMatchTokens(f: FilterState): string[] {
 }
 
 export function CollegeDirectory({
-  colleges,
-  courseRankings = {},
+  colleges: initialColleges,
+  courseRankings: initialCourseRankings = {},
+  totalDirectoryCount,
   initialFilters,
   initialH1,
   initialSubtitle,
@@ -135,6 +137,20 @@ export function CollegeDirectory({
   pageSize = 18,
 }: CollegeDirectoryProps) {
   const { compareSlugs, shortlistedSlugs, toggleCompare, toggleShortlist } = useDirectory();
+
+  const [colleges, setColleges] = useState<EnrichedRankingCollege[]>(initialColleges);
+  const [courseRankings, setCourseRankings] =
+    useState<Record<string, CourseTabDefinition>>(initialCourseRankings);
+  const fullPayloadFetchedRef = useRef(
+    initialColleges.length >= 70 && Object.keys(initialCourseRankings).length >= 10,
+  );
+
+  useEffect(() => {
+    setColleges(initialColleges);
+    setCourseRankings(initialCourseRankings);
+    fullPayloadFetchedRef.current =
+      initialColleges.length >= 70 && Object.keys(initialCourseRankings).length >= 10;
+  }, [initialColleges, initialCourseRankings]);
 
   const initialPreset: FilterState = useMemo(
     () => ({
@@ -159,6 +175,41 @@ export function CollegeDirectory({
   const popoverWrapperRef = useRef<HTMLDivElement>(null);
   const triggerScrollRef = useRef<HTMLDivElement>(null);
   const userToggledViewRef = useRef(false);
+
+  useEffect(() => {
+    if (fullPayloadFetchedRef.current) return;
+    if (!hasInteracted && openPopover === null && !allFiltersOpen && modalCollege === null) return;
+
+    let cancelled = false;
+    fullPayloadFetchedRef.current = true;
+    fetch('/directory-payload.json')
+      .then((res) => (res.ok ? res.json() : null))
+      .then(
+        (
+          payload: {
+            colleges?: EnrichedRankingCollege[];
+            courseRankings?: Record<string, CourseTabDefinition>;
+          } | null,
+        ) => {
+          if (cancelled || !payload) return;
+          if (Array.isArray(payload.colleges) && payload.colleges.length > 0) {
+            setColleges(payload.colleges);
+            setModalCollege((prev) =>
+              prev ? payload.colleges?.find((c) => c.slug === prev.slug) ?? prev : null,
+            );
+          }
+          if (payload.courseRankings) {
+            setCourseRankings(payload.courseRankings);
+          }
+        },
+      )
+      .catch(() => {
+        fullPayloadFetchedRef.current = false;
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [hasInteracted, openPopover, allFiltersOpen, modalCollege]);
 
   // Default to Table View on desktop (>= 768px) and Card View on mobile
   useEffect(() => {
@@ -804,7 +855,7 @@ export function CollegeDirectory({
                 }`}
               >
                 <FilterIcon className="h-3.5 w-3.5" />
-                <span>All Filters ({colleges.length})</span>
+                <span>All Filters ({totalDirectoryCount ?? colleges.length})</span>
               </button>
 
               {triggerPills
@@ -1081,6 +1132,7 @@ export function CollegeDirectory({
                           logoUrl={c.logoUrl}
                           ownership={c.ownership}
                           size="table"
+                          priority={idx === 0}
                         />
                         <div className="min-w-0">
                           <Link prefetch={false}
@@ -1223,6 +1275,7 @@ export function CollegeDirectory({
                             logoUrl={c.logoUrl}
                             ownership={c.ownership}
                             size="lg"
+                            priority={idx === 0}
                           />
                           <span
                             className={`num-mono absolute -left-1.5 -top-1.5 rounded-md px-1.5 py-0.5 text-[10px] font-semibold shadow-xs ${

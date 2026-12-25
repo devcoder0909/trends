@@ -17,15 +17,16 @@
         "bse odisha 10th supplementary exam",
         "bse odisha hsc time table"
       ],
-      "titleTemplate": "BSE Odisha 10th (HSC) {YEAR}: Result, Syllabus & Exam Dates",
-      "metaDescriptionTemplate": "Complete BSE Odisha Class 10 (HSC) {YEAR} guide: 600-mark pattern, passing marks, A1-F grading, division rules, syllabus & SAMS +2 admission steps.",
+      "titleTemplate": "BSE Odisha 10th (HSC) {ADMISSION_YEAR}: Result, Syllabus & Dates",
+      "metaDescriptionTemplate": "Odisha Class 10 (BSE HSC) {ADMISSION_YEAR} guide: 600-mark exam pattern, passing marks, A1-F grading, division rules, syllabus & SAMS +2 admission steps.",
       "officialPortal": "https://www.bseodisha.ac.in",
       "funnelLinks": [
+        "/chse-board/",
+        "/chse-odisha-plus-2/",
         "/bse-odisha-10th-syllabus-question-papers/",
         "/sams-odisha-plus-2-admission/",
         "/bse-chse-odisha-percentage-calculator/",
-        "/courses-after-10th/",
-        "/polytechnic-colleges-in-odisha/"
+        "/courses-after-10th/"
       ]
     },
     {
@@ -39,7 +40,7 @@
         "odisha 10th matric syllabus pdf"
       ],
       "titleTemplate": "BSE Odisha 10th Syllabus & Model Papers {SESSION} - HSC",
-      "metaDescriptionTemplate": "Check BSE Odisha Class 10 (HSC) syllabus, 600-mark objective/subjective split, subject weightage & model question papers for {SESSION} exams.",
+      "metaDescriptionTemplate": "Check BSE Odisha Class 10 (HSC) {SESSION} syllabus, 600-mark objective and subjective split, subject weightage, model papers & OMR preparation guide.",
       "officialPortal": "https://www.bseodisha.ac.in",
       "funnelLinks": [
         "/bse-odisha-10th/",
@@ -63,17 +64,16 @@
         "chse +2 time table science arts commerce",
         "chse odisha +2 division marks"
       ],
-      "titleTemplate": "CHSE Odisha +2 ({YEAR}): Result, Passing Marks & Syllabus",
-      "metaDescriptionTemplate": "Everything for CHSE Odisha Class 12 (+2) {YEAR}: Science, Commerce & Arts pattern, 4th optional rule, passing marks, result & SAMS +3 / OJEE admissions.",
+      "titleTemplate": "CHSE Odisha +2 (12th) {ADMISSION_YEAR}: Admit Card & Result",
+      "metaDescriptionTemplate": "CHSE Odisha Class 12 (+2) {ADMISSION_YEAR} guide: Dec 16 admit card, Feb 16-Mar 31 dates, 4th optional rule, passing marks, result & SAMS +3 admissions.",
       "officialPortal": "https://chseodisha.nic.in",
       "funnelLinks": [
+        "/chse-board/",
+        "/bse-odisha-10th/",
         "/chse-odisha-plus-2-syllabus-question-papers/",
         "/sams-odisha-plus-3-admission/",
-        "/ojee-counselling-odisha/",
-        "/ossp-odisha-scholarship-portal/",
         "/bse-chse-odisha-percentage-calculator/",
-        "/chse-odisha-plus-2-science-courses/",
-        "/chse-odisha-plus-2-commerce-arts-courses/"
+        "/ojee-counselling-odisha/"
       ]
     },
     {
@@ -84,8 +84,8 @@
         "chse odisha previous year question paper",
         "chse +2 science syllabus pdf"
       ],
-      "titleTemplate": "CHSE Odisha +2 Syllabus & Question Papers {SESSION} - All Streams",
-      "metaDescriptionTemplate": "Download CHSE Odisha +2 syllabus and previous year question papers for {SESSION} across Physics, Chemistry, Maths, Biology, Accountancy & Arts.",
+      "titleTemplate": "CHSE +2 (12th) Syllabus & PYQs {SESSION} - Odisha",
+      "metaDescriptionTemplate": "Download CHSE Odisha Class 12 (+2) syllabus and previous year question papers for {SESSION} across Physics, Chemistry, Maths, Biology, Accountancy & Arts.",
       "officialPortal": "https://chseodisha.nic.in",
       "funnelLinks": []
     },
@@ -98,8 +98,8 @@
         "sams +2 cutoff marks odisha",
         "samsodisha gov in +2"
       ],
-      "titleTemplate": "SAMS Odisha +2 Admission {YEAR}: Merit List, Cutoff & Dates",
-      "metaDescriptionTemplate": "Check SAMS Odisha +2 (Higher Secondary) admission {YEAR} schedule, Slide/Freeze/Float rules, CAF apply steps & top junior college cutoffs.",
+      "titleTemplate": "SAMS Odisha +2 Admission {ADMISSION_YEAR}: Merit, Cutoff & Dates",
+      "metaDescriptionTemplate": "Check SAMS Odisha +2 Higher Secondary admission {ADMISSION_YEAR} schedule, Slide/Freeze/Float options, CAF apply steps & junior college merit cutoffs.",
       "officialPortal": "https://samsodisha.gov.in",
       "funnelLinks": []
     },
@@ -111,8 +111,8 @@
         "after chse +2 science options",
         "odisha btech mbbs bsc after +2"
       ],
-      "titleTemplate": "Courses After +2 Science in Odisha {YEAR}: BTech, MBBS & +3",
-      "metaDescriptionTemplate": "Explore top courses after CHSE Odisha +2 Science {YEAR}: BTech (OJEE/JEE), MBBS (NEET), B.Pharm, Nursing, OUAT Agriculture & SAMS +3 B.Sc.",
+      "titleTemplate": "Courses After +2 Science Odisha {ADMISSION_YEAR}: BTech & MBBS",
+      "metaDescriptionTemplate": "Explore top courses after CHSE Odisha 12th (+2) Science {ADMISSION_YEAR}: BTech (OJEE/JEE), MBBS (NEET), B.Pharm, Nursing, OUAT & SAMS +3 B.Sc.",
       "funnelLinks": [
         "/btech-colleges-odisha/",
         "/medical-colleges-odisha/",
@@ -128,8 +128,8 @@
         "after +2 arts best course odisha",
         "after +2 commerce colleges in odisha"
       ],
-      "titleTemplate": "Courses After +2 Commerce & Arts in Odisha {YEAR} - SAMS & BBA",
-      "metaDescriptionTemplate": "Best career paths after CHSE +2 Commerce & Arts {YEAR}: B.Com, BA (+3), BBA, LLB, B.Ed & Hotel Management across top Odisha colleges.",
+      "titleTemplate": "Courses After +2 Commerce & Arts Odisha {ADMISSION_YEAR}",
+      "metaDescriptionTemplate": "Best career paths after CHSE 12th (+2) Commerce & Arts {ADMISSION_YEAR}: B.Com, BA (+3), BBA, LLB, B.Ed & Hotel Management across Odisha colleges.",
       "funnelLinks": [
         "/top-bcom-colleges-in-odisha/",
         "/top-ba-colleges-in-odisha/",
@@ -145,8 +145,8 @@
         "bse odisha 10th percentage calculator",
         "odisha +2 marks percentage"
       ],
-      "titleTemplate": "BSE & CHSE Odisha Percentage Calculator {YEAR} (10th & +2)",
-      "metaDescriptionTemplate": "Calculate your BSE Odisha 10th (600 marks) and CHSE Odisha +2 (600 marks) percentage instantly and check SAMS +2 / +3 cutoff eligibility.",
+      "titleTemplate": "BSE 10th & CHSE 12th Calculator {ADMISSION_YEAR} (Odisha)",
+      "metaDescriptionTemplate": "Calculate your BSE Odisha Class 10 (600 marks) and CHSE Odisha Class 12 (+2) percentage instantly and check SAMS +2/+3 & scholarship eligibility.",
       "funnelLinks": [
         "/sams-odisha-plus-2-admission/",
         "/sams-odisha-plus-3-admission/"

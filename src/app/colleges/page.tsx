@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { getRankingDirectoryPayload } from '@/lib/data/course-rankings';
+import { getRankingDirectoryPayload, slimRankingPayloadForPage } from '@/lib/data/course-rankings';
 import { getPresetForSlug, STREAM_LIST } from '@/lib/data/stream-taxonomy';
 import { buildCanonical, buildNextMetadata } from '@/lib/seo/meta';
 import { resolveCategorySeoArticle } from '@/lib/seo/category-articles';
@@ -33,6 +33,8 @@ export default async function CollegesIndexPage() {
   const { currentYear, academicSession, lastUpdatedDisplay } = getSeoYear();
   const canonical = buildCanonical('/colleges/');
   const courseRankingsMap = Object.fromEntries(courseTabs.map((t) => [t.slugKey, t]));
+  const preset = getPresetForSlug('colleges');
+  const scopedPayload = slimRankingPayloadForPage(colleges, courseRankingsMap, preset);
 
   const breadcrumbs = [
     { name: 'Home', url: buildCanonical('/') },
@@ -73,12 +75,13 @@ export default async function CollegesIndexPage() {
       <JsonLd schemas={schemas} />
 
       <CollegeDirectory
-        colleges={colleges}
-        courseRankings={courseRankingsMap}
-        initialFilters={getPresetForSlug('colleges')}
+        colleges={scopedPayload.colleges}
+        courseRankings={scopedPayload.courseRankings}
+        totalDirectoryCount={scopedPayload.totalDirectoryCount}
+        initialFilters={preset}
         initialH1={`Top Colleges in India (${academicSession})`}
         initialSubtitle={`Filter ${colleges.length} verified government and private colleges by Stream, Degree, Specialization, State, City, and Entrance Exam.`}
-        articleSlot={<CategorySeoArticle article={resolveCategorySeoArticle('all')} />}
+        articleSlot={<CategorySeoArticle article={resolveCategorySeoArticle('india-hub')} />}
         quickFactsSlot={
           <QuickFactsTable
             sessionLabel={academicSession}
@@ -92,6 +95,7 @@ export default async function CollegesIndexPage() {
         currentYear={currentYear}
         academicSession={academicSession}
         lastUpdatedDisplay={lastUpdatedDisplay}
+        pageSize={10}
       />
 
       <section aria-label="Browse by state and stream" className="card-editorial flex flex-wrap items-center justify-between gap-3 p-4">

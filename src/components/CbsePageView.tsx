@@ -270,51 +270,37 @@ export function CbsePageView({ page, allCbsePages, unifiedDirectoryPages }: Cbse
         }
       />
 
-      <section aria-label="Official CBSE framework and sources" className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <div className="card-editorial p-6">
-          <h2 className="text-base font-semibold tracking-[-0.01em] text-[#0f172a]">Official CBSE Academic &amp; Exam Portals</h2>
-          <ul className="mt-3 space-y-2 text-sm">
-            {page.officialSources.map((src) => (
-              <li key={src} className="flex items-center justify-between gap-2 border-b border-[#e2e8f0] pb-2 last:border-0">
-                <a
-                  href={src}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="break-all font-medium text-[#f35514] hover:underline"
-                >
-                  {src} ↗
-                </a>
-                <span className="shrink-0 text-xs text-[#475569]">Official</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="card-editorial p-6">
-          <h2 className="text-base font-semibold tracking-[-0.01em] text-[#0f172a]">Assessment Pattern &amp; Passing Norms</h2>
-          <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-[#475569]">
-            {page.kind === 'cbse-subject' ? (
-              <>
-                <li>
-                  Standard Evaluation Split:{' '}
-                  <strong className="font-semibold text-[#0f172a]">
-                    {isSciencePractical ? '70 Marks Theory + 30 Marks Practical' : '80 Marks Theory + 20 Marks Internal Assessment'}
-                  </strong>
-                  .
+      {page.kind !== 'cbse-subject' && (
+        <section aria-label="Official CBSE framework and sources" className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <div className="card-editorial p-6">
+            <h2 className="text-base font-semibold tracking-[-0.01em] text-[#0f172a]">Official CBSE Academic &amp; Exam Portals</h2>
+            <ul className="mt-3 space-y-2 text-sm">
+              {page.officialSources.map((src) => (
+                <li key={src} className="flex items-center justify-between gap-2 border-b border-[#e2e8f0] pb-2 last:border-0">
+                  <a
+                    href={src}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="break-all font-medium text-[#f35514] hover:underline"
+                  >
+                    {src} ↗
+                  </a>
+                  <span className="shrink-0 text-xs text-[#475569]">Official</span>
                 </li>
-                <li>Passing Criteria: 33% aggregate/subject minimum as per CBSE Board norms (Class 12 requires separate pass in Theory &amp; Practical).</li>
-                <li>Core Textbooks: Follow official NCERT textbooks alongside cbseacademic.nic.in Sample Question Papers (SQP).</li>
-              </>
-            ) : (
-              <>
-                <li>Board Exam Timings: 10:30 AM – 1:30 PM IST (15-min reading time from 10:15 AM).</li>
-                <li>Passing Standard: Minimum 33% marks required across subjects under CBSE examination bye-laws.</li>
-                <li>DigiLocker / Results Portal: Digital marksheets and migration certificates are issued via results.cbse.nic.in &amp; DigiLocker.</li>
-              </>
-            )}
-          </ul>
-        </div>
-      </section>
+              ))}
+            </ul>
+          </div>
+
+          <div className="card-editorial p-6">
+            <h2 className="text-base font-semibold tracking-[-0.01em] text-[#0f172a]">Assessment Pattern &amp; Passing Norms</h2>
+            <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-[#475569]">
+              <li>Board Exam Timings: 10:30 AM – 1:30 PM IST (15-min reading time from 10:15 AM).</li>
+              <li>Passing Standard: Minimum 33% marks required across subjects under CBSE examination bye-laws.</li>
+              <li>DigiLocker / Results Portal: Digital marksheets and migration certificates are issued via results.cbse.nic.in &amp; DigiLocker.</li>
+            </ul>
+          </div>
+        </section>
+      )}
 
       {funnelCards.length > 0 && (
         <section
@@ -400,14 +386,18 @@ export function CbsePageView({ page, allCbsePages, unifiedDirectoryPages }: Cbse
         </section>
       )}
 
-      {/* Comprehensive CBSE Portals, NCERT/Reference Books, PYQs, DigiLocker & Schools Guide */}
-      <CbseDeepGuideSections
-        slug={page.slug}
-        label={page.label}
-        classLevel={page.classLevel}
-        examYear={admissionYear}
-        academicSession={academicSession}
-      />
+      {/* Comprehensive CBSE Encyclopedia on main hub; focused portal strip on CBSE guides */}
+      {!page.slug.startsWith('courses-after-') && (
+        <CbseDeepGuideSections
+          slug={page.slug}
+          label={page.label}
+          classLevel={page.classLevel}
+          examYear={admissionYear}
+          academicSession={academicSession}
+          compact={page.kind === 'cbse-subject'}
+          onlyPortals={page.kind !== 'cbse-subject'}
+        />
+      )}
 
       <section id="faqs" aria-label="Frequently Asked Questions" className="space-y-3 scroll-mt-24">
         <h2 className="text-xl font-semibold tracking-[-0.4px] text-[#0f172a]">

@@ -4,6 +4,7 @@ import type { ComputedCourseNavItem } from '@/lib/data/course-nav';
 import type { CourseTabDefinition, EnrichedRankingCollege } from '@/lib/data/course-rankings';
 import type { ProgrammaticCourseRouteData } from '@/lib/seo/programmatic-taxonomy';
 import { getPresetForSlug } from '@/lib/data/stream-taxonomy';
+import { slimRankingPayloadForPage } from '@/lib/data/course-rankings';
 import { buildCanonical, SITE_NAME } from '@/lib/seo/meta';
 import { resolveCategorySeoArticle } from '@/lib/seo/category-articles';
 import { buildCategoryQuickFactsRows } from '@/lib/data/quick-facts';
@@ -116,6 +117,7 @@ export function ProgrammaticCourseView({
   ];
 
   const preset = getPresetForSlug(data.def.key, data.cityName ?? undefined);
+  const scopedPayload = slimRankingPayloadForPage(allColleges, courseRankings, preset);
   const quickFactRows = buildCategoryQuickFactsRows(data.matchingColleges, courseRankings, {
     slugOrKey: data.def.key,
     defaultExams: data.courseMeta?.commonEntranceExams ?? observedExams,
@@ -126,8 +128,9 @@ export function ProgrammaticCourseView({
       <JsonLd schemas={schemas} />
 
       <CollegeDirectory
-        colleges={allColleges}
-        courseRankings={courseRankings}
+        colleges={scopedPayload.colleges}
+        courseRankings={scopedPayload.courseRankings}
+        totalDirectoryCount={scopedPayload.totalDirectoryCount}
         initialFilters={preset}
         initialH1={data.h1}
         initialSubtitle={data.introParagraph}

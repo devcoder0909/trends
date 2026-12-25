@@ -40,36 +40,52 @@ export function ScholarshipPortalView({
 
   const faqs: FaqItem[] = [
     {
-      question: `What is OSSP (Odisha State Scholarship Portal) and what is the official OSSP portal URL (${academicSession})?`,
-      answer: `OSSP stands for the Odisha State Scholarship Portal (https://scholarship.odisha.gov.in), the single-window Government of Odisha platform where students apply for e-Medhabruti, Post-Matric (SC/ST/OBC/SEBC), Gopabandhu Sikhya Sahayata, Nirman Shramik, Green Passage, Krishi Vidya Nidhi, and Godabarisha Vidyarthi Protsahana scholarships.`,
+      question: `What is OSSP Odisha Scholarship Portal and what is its official website (${academicSession})?`,
+      answer: `OSSP stands for the Odisha State Scholarship Portal (https://scholarship.odisha.gov.in), the single-window Government of Odisha website hosting 18+ schemes across Higher Education, ST & SC Welfare, School & Mass Education, Labour & ESI, and Agriculture departments—including e-Medhabruti, Post-Matric, Pre-Matric, Junior Merit, Pathani Samanta Math Talent, Shahid Madho Singh Haath Kharcha, Nirman Shramik, Green Passage, Krishi Vidya Nidhi, and Godabarisha Laptop DBT.`,
     },
     {
-      question: 'How do I complete OSSP registration, OSSP login, and OSSP scholarship status check?',
-      answer: 'Visit scholarship.odisha.gov.in, click Registration to create an Aadhaar-authenticated OSSP User ID, sign in via Student Login to submit your scheme form, and use Check Status / Track Application with your Aadhaar or Application Number + OTP to track Institute Verification and DBT payment.',
+      question: 'How do I complete OSSP Registration (OTR) and OSSP Student Login?',
+      answer: 'Open scholarship.odisha.gov.in, click Registration to generate a One Time Registration (OTR) User ID using your 12-digit Aadhaar Number and mobile OTP, then sign in via Student Login (not Institute or Officer Login) to fill Fresh or Renewal forms.',
+    },
+    {
+      question: 'How do I check my OSSP Odisha scholarship application and payment status online?',
+      answer: 'Visit scholarship.odisha.gov.in, click "Know Your Status", enter your Aadhaar Number or Application ID, verify with OTP, and track Institute Verification, DWO/Department Approval, Bank Sanction, and DBT Payment stages.',
+    },
+    {
+      question: 'What are the OSSP Odisha scholarship last dates for the 2026–27 session?',
+      answer: 'Per Odisha government notifications, Junior Merit (+2), Pathani Samanta Mathematics Talent Scholarship, and Pre-Matric (Class 9–10 ST/SC/MBC) windows were extended up to January 15, 2027, while Bidesh Sikhyabruti runs up to January 20, 2027. Always confirm department-wise cutoffs under News & Announcements on scholarship.odisha.gov.in.',
+    },
+    {
+      question: 'What is the OSSP Post-Matric Freeship Card and who needs it?',
+      answer: 'SC, ST, OBC, SEBC, and EBC applicants pursuing Post-Matric courses generate a Freeship Card on scholarship.odisha.gov.in during fresh admission/registration so recognized institutes can process fee waivers or tuition reimbursements cleanly.',
     },
     {
       question: 'What is the family income limit and scholarship amount for e-Medhabruti in Odisha?',
-      answer: 'Under updated Higher Education Department guidelines, Odisha domicile students with annual family income up to Rs 8,00,000 and >=60% marks (UG/PG/Technical per active notification) receive Rs 10,000/yr (UG), Rs 15,000/yr (PG), or Rs 20,000/yr (Technical/Professional courses like BTech, MBBS, MBA, MCA).',
+      answer: 'Under Higher Education Department guidelines, Odisha domicile students meeting >=60% marks and active income rules receive Rs 10,000/yr (UG Merit), Rs 15,000/yr (PG Merit), or Rs 20,000/yr (Technical/Professional courses like BTech, MBBS, MBA, MCA, BPharm, and Nursing).',
     },
     {
-      question: 'How do I check my Odisha Scholarship application status online?',
-      answer: 'Go to scholarship.odisha.gov.in, click Check Status / Track Application, enter your Aadhaar Number or Application ID, verify via OTP, and inspect Institute Verification, Department Scrutiny, and DBT Payment stages.',
+      question: 'What is Shahid Madho Singh Haath Kharcha Yojana on OSSP?',
+      answer: 'Administered by the ST & SC Development Welfare Department, Shahid Madho Singh Haath Kharcha Yojana gives a Rs 5,000 one-time retention grant upon fresh admission to Class 9 and Class 11 for eligible ST students (family income <= Rs 2.5 Lakh/yr) and generally runs independently alongside standard Pre/Post-Matric scholarships.',
     },
     {
       question: 'Why does Odisha scholarship DBT payment fail even after approval?',
-      answer: 'Most DBT failures occur because the student bank account is only Aadhaar-KYC linked instead of NPCI-mapped. Ask your bank branch to seed your account on the NPCI DBT mapper and ensure name/DOB match your Aadhaar.',
+      answer: 'Most DBT credit failures occur because the bank account only has Aadhaar KYC instead of active NPCI Direct Benefit Transfer (DBT) mapping. Submit the NPCI Aadhaar Seeding consent form at your bank branch and ensure your name and DOB match Aadhaar identically.',
     },
     {
       question: 'Can a student apply for both e-Medhabruti and Post-Matric Scholarship together?',
-      answer: 'No. Students cannot draw two full state/central maintenance scholarships simultaneously for the same academic program (OJEE TFW tuition waiver is an admission seat category, so check current portal notifications for concurrent rules).',
+      answer: 'No. Students cannot draw two full state or central maintenance/merit scholarships simultaneously for the same academic program (exception: OJEE TFW is an admission seat category, and Shahid Madho Singh Haath Kharcha functions independently for eligible Class 9/11 ST entrants—confirm active portal rules before applying).',
     },
     {
       question: 'What benefits do construction workers’ children get under Nirman Shramik Kalyan Yojana?',
-      answer: 'Wards of registered OB&OCWW construction workers with >=50% attendance receive educational assistance up to Rs 40,000/year in Government technical/professional degrees (BTech, MBBS, MBA, MCA, BCA), plus an extra 20% incentive for girl students.',
+      answer: 'Children of active registered OB&OCWW construction workers with >=50% attendance receive educational assistance up to Rs 40,000/year in Government technical and professional degrees (BTech, MBBS, MBA, MCA, BCA), plus an extra 20% incentive for girl students.',
     },
     {
-      question: 'Who is eligible for Krishi Vidya Nidhi Yojana and Green Passage in Odisha?',
-      answer: 'Krishi Vidya Nidhi supports children of CM-KISAN / KALIA farmer beneficiaries with >=55% marks pursuing technical/professional/diploma/ITI degrees, while Green Passage provides full fee waiver or up to Rs 5L non-govt reimbursement for orphans and vulnerable students (guardian income <= Rs 8L).',
+      question: 'Who is eligible for Krishi Vidya Nidhi Yojana and Green Passage Scheme in Odisha?',
+      answer: 'Krishi Vidya Nidhi supports children of CM-KISAN / KALIA farmer households with >=55% marks in technical/professional/diploma/ITI degrees (up to Rs 1L/yr premier + hostel aid), while Green Passage gives 100% Govt fee waiver or up to Rs 5L non-govt reimbursement to orphan students (guardian income <= Rs 8L).',
+    },
+    {
+      question: 'What is the difference between OSSP (scholarship.odisha.gov.in) and NSP (scholarships.gov.in)?',
+      answer: 'OSSP is Odisha’s State Scholarship Portal for Odisha domicile schemes (e-Medhabruti, Post-Matric SC/ST/OBC, Nirman Shramik, Krishi Vidya Nidhi, Junior Merit), whereas NSP is the Central Government portal for Ministry of Education, AICTE Pragati/Saksham, UGC Ishan Uday, and NMMS schemes.',
     },
   ];
 
@@ -77,8 +93,14 @@ export function ScholarshipPortalView({
     page.primaryKeyword,
     ...page.secondaryKeywords,
     'scholarship odisha gov in',
+    'ossp login',
+    'know your status ossp',
     'odisha scholarship status check',
-    'post matric scholarship odisha',
+    'post matric scholarship freeship card odisha',
+    'ossp scholarship last date 2026-27',
+    'junior merit scholarship odisha',
+    'pathani samanta math talent scholarship',
+    'shahid madho singh haath kharcha yojana',
     'nirman shramik scholarship odisha',
     'green passage scheme odisha',
     'krishi vidya nidhi yojana',
@@ -110,12 +132,14 @@ export function ScholarshipPortalView({
   ];
 
   const tocLinks = [
+    { href: '#deadlines-2027', label: '2026–27 Last Dates' },
+    { href: '#login-status', label: 'Login & Status Check' },
     { href: '#eligibility-finder', label: 'Eligibility Checker' },
-    { href: '#all-schemes', label: 'All 9 OSSP Schemes' },
-    { href: '#departments', label: 'Scheme Deep Dives' },
-    { href: '#apply-status', label: 'Apply & Track Status' },
-    { href: '#documents-npci', label: 'Documents & NPCI DBT' },
-    { href: '#tfw-colleges', label: 'Colleges & TFW ROI' },
+    { href: '#all-schemes', label: `All ${dataset.schemes.length} OSSP Schemes` },
+    { href: '#departments', label: 'Documents & Rules' },
+    { href: '#ossp-vs-nsp', label: 'OSSP vs NSP' },
+    { href: '#documents-npci', label: 'NPCI DBT Checklist' },
+    { href: '#tfw-colleges', label: 'Colleges & TFW' },
     { href: '#faqs', label: 'FAQs' },
   ];
 
@@ -128,14 +152,15 @@ export function ScholarshipPortalView({
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div className="min-w-0 flex-1">
             <div className="mb-3 flex flex-wrap gap-2 text-xs font-medium">
-              <span className="rounded-full bg-[#f0fdf4] px-2.5 py-1 text-[#15803d]">
-                Official Portal Hub
+              <span className="rounded-full bg-[#f0fdf4] px-2.5 py-1 font-semibold text-[#15803d]">
+                Official Odisha State Portal Hub
               </span>
               <span className="num-mono rounded-full bg-[#f1f5f9] px-3 py-1 text-[#0f172a]">
-                {dataset.schemes.length} State Schemes Mapped
+                {dataset.schemes.length} Verified Schemes Mapped
               </span>
-              <span className="num-mono rounded-full bg-[#f1f5f9] px-3 py-1 text-[#475569]">
-                Session {academicSession} · Updated {lastUpdatedDisplay}
+              <span className="num-mono rounded-full bg-[#fff3ee] px-3 py-1 font-semibold text-[#c2410c]">
+                Session {academicSession} · Updated{' '}
+                <time dateTime={lastUpdatedIso}>{lastUpdatedDisplay}</time>
               </span>
             </div>
 
@@ -144,37 +169,46 @@ export function ScholarshipPortalView({
 
           <ScholarshipLogo id="ossp" name="OSSP Odisha Scholarship Portal" size="lg" priority />
         </div>
-        <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-[#475569] sm:text-base">{page.description}</p>
+
+        <div className="mt-4 rounded-xl border border-[#ffcab8] bg-[#fff3ee]/70 p-4">
+          <div className="text-[11px] font-semibold uppercase tracking-[0.4px] text-[#9a3412]">
+            Quick Answer · scholarship.odisha.gov.in ({academicSession})
+          </div>
+          <p className="mt-1 text-sm leading-relaxed text-[#0f172a]">
+            The <strong>Odisha State Scholarship Portal (OSSP)</strong> at{' '}
+            <strong>scholarship.odisha.gov.in</strong> processes all Odisha domicile Fresh &amp; Renewal applications—from Class 9–10 Pre-Matric and +2 Junior Merit/Pathani Samanta (active up to <strong>Jan 15, 2027</strong>) to Post-Matric Freeship Card, e-Medhabruti (Rs 10K–20K/yr), Nirman Shramik, Krishi Vidya Nidhi, and Green Passage via Aadhaar OTR &amp; NPCI DBT.
+          </p>
+        </div>
 
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <a
             href={dataset.officialPortalUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#ff5522] px-5 py-2 text-xs font-medium text-white transition hover:bg-[#e04416]"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#c2410c] px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-[#9a3412]"
           >
             Official Portal: scholarship.odisha.gov.in &rarr;
           </a>
           <Link
             href="/tools/odisha-college-fee-scholarship-roi-calculator/"
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#f1f5f9] px-5 py-2 text-xs font-medium text-[#0f172a] transition hover:bg-[#e2e8f0]"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#f1f5f9] px-4 py-2 text-xs font-semibold text-[#0f172a] transition hover:bg-[#e2e8f0]"
           >
             Calculate Net College Fee &amp; TFW ROI &rarr;
           </Link>
           <Link
             href="/national-scholarship-portal/"
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#f1f5f9] px-5 py-2 text-xs font-medium text-[#ff5522] transition hover:bg-[#e2e8f0]"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#fff3ee] px-4 py-2 text-xs font-semibold text-[#c2410c] transition hover:bg-[#ffe8de]"
           >
             Central Schemes: National Scholarship Portal (NSP) &rarr;
           </Link>
         </div>
 
-        <nav aria-label="Scholarship page sections" className="chip-scroll mt-3.5 pb-0.5">
+        <nav aria-label="Scholarship page sections" data-hscroll="true" className="chip-scroll mt-4 pb-0.5">
           {tocLinks.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="shrink-0 rounded-full bg-[#f1f5f9] px-3.5 py-1.5 text-xs font-medium text-[#0f172a] transition hover:bg-[#fff3ee] hover:text-[#ff5522]"
+              className="shrink-0 rounded-full border border-[#e2e8f0] bg-[#f8fafc] px-3.5 py-1.5 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#c2410c]"
             >
               {item.label}
             </a>
@@ -184,67 +218,137 @@ export function ScholarshipPortalView({
 
       <section aria-label="Odisha Scholarship Portal highlights" className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <div className="card-editorial p-4">
-          <div className="text-[11px] font-medium uppercase tracking-wide text-[#475569]">Official Gateway</div>
+          <div className="text-[11px] font-medium uppercase tracking-wide text-[#475569]">Official Portal &amp; Login</div>
           <div className="mt-1.5 text-sm font-semibold text-[#0f172a]">scholarship.odisha.gov.in (OSSP)</div>
         </div>
         <div className="card-editorial p-4">
-          <div className="text-[11px] font-medium uppercase tracking-wide text-[#475569]">e-Medhabruti Ceiling</div>
-          <div className="num-mono mt-1.5 text-sm font-medium text-[#15803d]">Rs 10K–Rs 20K/yr · Income &lt;= Rs 8L</div>
+          <div className="text-[11px] font-medium uppercase tracking-wide text-[#475569]">e-Medhabruti Awards</div>
+          <div className="num-mono mt-1.5 text-sm font-semibold text-[#15803d]">Rs 10K–Rs 20K/yr (UG / PG / Tech)</div>
         </div>
         <div className="card-editorial p-4">
-          <div className="text-[11px] font-medium uppercase tracking-wide text-[#475569]">Top Technical / Farmer Aid</div>
-          <div className="num-mono mt-1.5 text-sm font-medium text-[#0f172a]">Up to Rs 40K–Rs 1L/yr (NSKY / KVN)</div>
+          <div className="text-[11px] font-medium uppercase tracking-wide text-[#475569]">Top Labour / Farmer / ST Aid</div>
+          <div className="num-mono mt-1.5 text-sm font-semibold text-[#0f172a]">Up to Rs 40K–Rs 1L/yr · Rs 5K ST Grant</div>
         </div>
         <div className="card-editorial p-4">
-          <div className="text-[11px] font-medium uppercase tracking-wide text-[#475569]">DBT Requirement</div>
-          <div className="mt-1.5 text-sm font-semibold text-[#0f172a]">Aadhaar + NPCI Bank Seeding</div>
+          <div className="text-[11px] font-medium uppercase tracking-wide text-[#475569]">Mandatory DBT Check</div>
+          <div className="mt-1.5 text-sm font-semibold text-[#0f172a]">Aadhaar OTR + NPCI Bank Seeding</div>
         </div>
       </section>
 
-      <section aria-label="What is OSSP Odisha Scholarship Portal" className="card-editorial p-6">
+      <section id="deadlines-2027" aria-label="OSSP 2026-27 active deadlines and important dates" className="card-editorial scroll-mt-24 p-6">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <div>
+            <h2 className="text-xl font-semibold tracking-[-0.4px] text-[#0f172a]">
+              OSSP Odisha Scholarship Last Dates &amp; Active Windows (<span className="num-mono">{academicSession}</span>)
+            </h2>
+            <p className="mt-1 text-sm text-[#475569]">
+              Department-wise application deadlines on scholarship.odisha.gov.in. Always confirm extended dates under &ldquo;News &amp; Announcements&rdquo; on the official portal.
+            </p>
+          </div>
+          <span className="rounded-full border border-[#bbf7d0] bg-[#f0fdf4] px-2.5 py-0.5 text-xs font-semibold text-[#15803d]">
+            Fresh &amp; Renewal Active
+          </span>
+        </div>
+
+        <div className="table-shell mt-4" data-hscroll="true">
+          <table className="data-table">
+            <thead>
+              <tr>
+                <th>Scholarship Scheme</th>
+                <th>Administering Department</th>
+                <th>Eligible Classes / Courses</th>
+                <th>2026–27 Window / Deadline</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td className="font-semibold text-[#0f172a]">Junior Merit Scholarship (Fresh &amp; Renewal)</td>
+                <td className="text-[#475569]">School &amp; Mass Education Dept.</td>
+                <td className="text-[#475569]">Class 11–12 (+2 Arts/Sc/Com)</td>
+                <td className="num-mono font-semibold text-[#c2410c]">Extended up to Jan 15, 2027</td>
+              </tr>
+              <tr>
+                <td className="font-semibold text-[#0f172a]">Pathani Samanta Mathematics Talent (PMST)</td>
+                <td className="text-[#475569]">School &amp; Mass Education Dept.</td>
+                <td className="text-[#475569]">Class 11–12 Merit</td>
+                <td className="num-mono font-semibold text-[#c2410c]">Extended up to Jan 15, 2027</td>
+              </tr>
+              <tr>
+                <td className="font-semibold text-[#0f172a]">Pre-Matric Scholarship (SC / ST / OBC / MBC)</td>
+                <td className="text-[#475569]">ST &amp; SC Dev. Welfare Dept.</td>
+                <td className="text-[#475569]">Classes 9 &amp; 10</td>
+                <td className="num-mono font-semibold text-[#c2410c]">Active up to Jan 15, 2027</td>
+              </tr>
+              <tr>
+                <td className="font-semibold text-[#0f172a]">Bidesh Sikhyabruti (Foreign Study)</td>
+                <td className="text-[#475569]">Higher Education Dept.</td>
+                <td className="text-[#475569]">QS-Ranked Foreign PG/PhD</td>
+                <td className="num-mono font-semibold text-[#15803d]">Open up to Jan 20, 2027</td>
+              </tr>
+              <tr>
+                <td className="font-semibold text-[#0f172a]">Post-Matric (SC/ST/OBC/SEBC) + Freeship Card</td>
+                <td className="text-[#475569]">ST &amp; SC Dev. Welfare Dept.</td>
+                <td className="text-[#475569]">+2, +3, Diploma, Technical, PG</td>
+                <td className="text-[#475569]">Rolling / Institute Validation Schedule</td>
+              </tr>
+              <tr>
+                <td className="font-semibold text-[#0f172a]">e-Medhabruti, Nirman Shramik, Krishi Vidya Nidhi &amp; Shahid Madho Singh</td>
+                <td className="text-[#475569]">Higher Ed / Labour / Agri / ST&amp;SC</td>
+                <td className="text-[#475569]">Class 9/11 ST, +3, BTech, MBBS, MBA, ITI</td>
+                <td className="text-[#475569]">Per Dept Circular on OSSP Home</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="login-status" aria-label="OSSP Odisha Login, Freeship Card and Know Your Status Guide" className="card-editorial scroll-mt-24 p-6">
         <h2 className="text-xl font-semibold tracking-[-0.4px] text-[#0f172a]">
-          What is OSSP Odisha (Odisha State Scholarship Portal)? OSSP Portal Guide (<span className="num-mono">{academicSession}</span>)
+          OSSP Login, Freeship Card &amp; Know Your Status Guide (<span className="num-mono">{academicSession}</span>)
         </h2>
         <div className="mt-2.5 space-y-2.5 text-sm leading-relaxed text-[#475569]">
           <p>
-            <strong className="text-[#0f172a]">OSSP</strong> (Odisha State Scholarship Portal) is the centralized Government of Odisha online portal hosted at{' '}
-            <strong className="text-[#0f172a]">scholarship.odisha.gov.in</strong>. Whether students search for <strong className="text-[#0f172a]">OSSP portal</strong>,{' '}
-            <strong className="text-[#0f172a]">OSSP Odisha</strong>, <strong className="text-[#0f172a]">OSSP scholarship portal</strong>, or <strong className="text-[#0f172a]">OSSP scholarship login &amp; status</strong>, all fresh applications, renewals, institute verifications, and Direct Benefit Transfer (DBT) disbursements across 5+ Odisha departments run through this single portal.
-          </p>
-          <p>
-            Through one Aadhaar-verified OSSP Student ID, eligible Odisha students in Class 11–12 (+2), +3 UG (BA, B.Sc, B.Com, BBA, BCA), Postgraduate (MA, M.Sc, M.Com), and Technical/Professional courses (B.Tech, MBBS, MBA, MCA, B.Pharm, Nursing, Diploma, ITI) can apply for the right state scholarship without visiting multiple department websites.
+            <strong className="text-[#0f172a]">OSSP Odisha</strong> (<strong className="text-[#0f172a]">Odisha State Scholarship Portal</strong> at{' '}
+            <strong className="text-[#0f172a]">scholarship.odisha.gov.in</strong>) connects students, schools, degree/+2 colleges, and District Welfare Officers on one unified portal. Whether searching for <strong className="text-[#0f172a]">OSSP login</strong>,{' '}
+            <strong className="text-[#0f172a]">OSSP Student Login</strong>, <strong className="text-[#0f172a]">Know Your Status</strong>, or{' '}
+            <strong className="text-[#0f172a]">Post-Matric Freeship Card</strong>, use the verified portal action table below:
           </p>
         </div>
 
-        <div className="mt-4 table-shell">
+        <div className="mt-4 table-shell" data-hscroll="true">
           <table className="data-table">
             <thead>
               <tr>
                 <th>OSSP Portal Feature</th>
                 <th>Purpose on scholarship.odisha.gov.in</th>
-                <th>Required Input / Credential</th>
+                <th>Required Input / Action</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="font-semibold text-[#0f172a]">OSSP New Registration</td>
-                <td className="text-[#475569]">One-time Aadhaar e-KYC onboarding for fresh OSSP applicants</td>
-                <td className="text-[#475569]">12-digit Aadhaar Number + Aadhaar-linked Mobile OTP</td>
+                <td className="font-semibold text-[#0f172a]">New Registration / Aadhaar OTR</td>
+                <td className="text-[#475569]">Mandatory One Time Registration e-KYC for first-time OSSP applicants</td>
+                <td className="text-[#475569]">12-digit Aadhaar Number + Aadhaar Mobile OTP</td>
               </tr>
               <tr>
-                <td className="font-semibold text-[#0f172a]">OSSP Student Login</td>
-                <td className="text-[#475569]">Apply fresh / renew scheme, edit draft &amp; upload documents</td>
-                <td className="text-[#475569]">OSSP User ID / Aadhaar + Password</td>
+                <td className="font-semibold text-[#0f172a]">OSSP Student Login (Fresh &amp; Renewal)</td>
+                <td className="text-[#475569]">Fill Fresh application or click Renewal; edit saved drafts &amp; upload PDFs</td>
+                <td className="text-[#475569]">OSSP User ID / Aadhaar + Password (do not use Institute Login)</td>
               </tr>
               <tr>
-                <td className="font-semibold text-[#0f172a]">OSSP Status Check (Track Application)</td>
-                <td className="text-[#475569]">Track Institute Verification, Dept Scrutiny &amp; DBT Sanction</td>
-                <td className="text-[#475569]">Application ID or Aadhaar Number + OTP</td>
+                <td className="font-semibold text-[#0f172a]">Post-Matric Freeship Card</td>
+                <td className="text-[#475569]">Generated by eligible SC/ST/OBC/SEBC Post-Matric students during fresh admission</td>
+                <td className="text-[#475569]">Student Login &rarr; Apply Scheme &rarr; Download Freeship Card for College</td>
               </tr>
               <tr>
-                <td className="font-semibold text-[#0f172a]">OSSP Institute / Nodal Verification</td>
-                <td className="text-[#475569]">Mandatory college verification before district/state disbursement</td>
-                <td className="text-[#475569]">Verified Admission Roll / SAMS Barcode + Physical Check</td>
+                <td className="font-semibold text-[#0f172a]">Know Your Status (Track Application)</td>
+                <td className="text-[#475569]">Live tracking across Institute Verification, DWO Scrutiny &amp; DBT Credit</td>
+                <td className="text-[#475569]">Click &ldquo;Know Your Status&rdquo; &rarr; Aadhaar or Application No. + OTP</td>
+              </tr>
+              <tr>
+                <td className="font-semibold text-[#0f172a]">Institute &amp; Nodal Officer Verification</td>
+                <td className="text-[#475569]">College Nodal Officer confirms SAMS admission &amp; attendance before DWO sanction</td>
+                <td className="text-[#475569]">SAMS Barcode / Roll No. + Submitted Application Printout</td>
               </tr>
             </tbody>
           </table>
@@ -256,14 +360,14 @@ export function ScholarshipPortalView({
       <section id="all-schemes" aria-label="All Odisha State Scholarship Portal schemes table" className="space-y-3 scroll-mt-24">
         <div>
           <h2 className="text-xl font-semibold tracking-[-0.4px] text-[#0f172a]">
-            All Odisha State Scholarship Portal Schemes: Eligibility, Income &amp; Amount (<span className="num-mono">{currentYear}</span>)
+            All <span className="num-mono">{dataset.schemes.length}</span> Odisha State Scholarship Portal Schemes: Eligibility &amp; Amount (<span className="num-mono">{currentYear}</span>)
           </h2>
           <p className="mt-1 text-sm text-[#475569]">
-            Compare state higher-education, ST/SC/OBC welfare, construction worker, farmer, and laptop DBT grants hosted on OSSP.
+            Compare school Pre-Matric, +2 Junior Merit &amp; Shahid Madho Singh grants alongside higher-education, labour, farmer, and laptop DBT schemes on OSSP.
           </p>
         </div>
 
-        <div className="table-shell">
+        <div className="table-shell" data-hscroll="true">
           <table className="data-table">
             <thead>
               <tr>
@@ -277,7 +381,7 @@ export function ScholarshipPortalView({
             <tbody>
               {dataset.schemes.map((s) => (
                 <tr key={s.id}>
-                  <td className="font-semibold text-[#ff5522]">
+                  <td className="font-semibold text-[#c2410c]">
                     <a href={`#${s.id}`} className="hover:underline">
                       {s.name}
                     </a>
@@ -314,7 +418,7 @@ export function ScholarshipPortalView({
                         {s.benefitAmount}
                       </span>
                     </div>
-                    <div className="mt-1 text-xs font-medium text-[#ff5522]">{s.department}</div>
+                    <div className="mt-1 text-xs font-medium text-[#c2410c]">{s.department}</div>
                   </div>
                 </div>
                 <dl className="mt-3 space-y-1.5 text-xs text-[#475569]">
@@ -351,17 +455,67 @@ export function ScholarshipPortalView({
         </div>
       </section>
 
+      <section id="ossp-vs-nsp" aria-label="OSSP Odisha vs National Scholarship Portal and KSSY Loan Support" className="card-editorial scroll-mt-24 p-6">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <div>
+            <h2 className="text-xl font-semibold tracking-[-0.4px] text-[#0f172a]">
+              OSSP Odisha vs NSP &amp; Kalinga Sikhya Sathi Loan Interest Subvention
+            </h2>
+            <p className="mt-1 text-sm text-[#475569]">
+              Know when to apply on scholarship.odisha.gov.in vs Central scholarships.gov.in, and how TFW / KSSY education loans interact.
+            </p>
+          </div>
+          <Link href="/national-scholarship-portal/" className="text-xs font-semibold text-[#c2410c] hover:underline">
+            Open Full NSP India Guide &rarr;
+          </Link>
+        </div>
+
+        <div className="table-shell mt-4" data-hscroll="true">
+          <table className="data-table">
+            <thead>
+              <tr>
+                <th>Factor</th>
+                <th>OSSP (scholarship.odisha.gov.in)</th>
+                <th>NSP (scholarships.gov.in)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td className="font-semibold text-[#0f172a]">Authority</td>
+                <td className="text-[#475569]">Government of Odisha (State Departments)</td>
+                <td className="text-[#475569]">Government of India (Central Ministries, AICTE, UGC)</td>
+              </tr>
+              <tr>
+                <td className="font-semibold text-[#0f172a]">Flagship Schemes</td>
+                <td className="text-[#475569]">e-Medhabruti, Post-Matric SC/ST/OBC, Junior Merit, Nirman Shramik, Krishi Vidya Nidhi, Shahid Madho Singh</td>
+                <td className="text-[#475569]">PM-USP Central Sector (CSSS), AICTE Pragati/Saksham/Swanath, NMMS, PM-YASASVI</td>
+              </tr>
+              <tr>
+                <td className="font-semibold text-[#0f172a]">Registration Key</td>
+                <td className="text-[#475569]">Aadhaar Number + Mobile OTP OTR on OSSP</td>
+                <td className="text-[#475569]">14-Digit OTR + UIDAI AadhaarFaceRD FaceAuth</td>
+              </tr>
+              <tr>
+                <td className="font-semibold text-[#0f172a]">Concurrent Rules &amp; Loans</td>
+                <td className="text-[#475569]">Cannot draw 2 full merit/post-matric stipends simultaneously; OJEE 5% TFW seat &amp; Kalinga Sikhya Sathi (1% interest subvention) cover admission/loan relief separately.</td>
+                <td className="text-[#475569]">Tracked centrally via PFMS; choose the higher-value eligible scheme before locking.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
       <section id="apply-status" aria-label="How to register, apply and track application status" className="card-editorial scroll-mt-24 p-6">
         <h2 className="text-xl font-semibold tracking-[-0.4px] text-[#0f172a]">
           How to Register, Apply &amp; Check Application Status on scholarship.odisha.gov.in (<span className="num-mono">{currentYear}</span>)
         </h2>
         <p className="mt-1 text-sm text-[#475569]">
-          Follow this verified 6-step workflow for both fresh applications and annual renewals.
+          Follow this verified 6-step workflow for fresh applications, annual renewals, and Know Your Status verification.
         </p>
         <ol className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2">
           {dataset.applicationSteps.map((step) => (
             <li key={step.step} className="rounded-xl border border-[#f1f5f9] bg-[#f8fafc] p-4">
-              <div className="num-mono text-xs font-semibold uppercase text-[#ff5522]">Step {step.step}</div>
+              <div className="num-mono text-xs font-semibold uppercase text-[#c2410c]">Step {step.step}</div>
               <div className="mt-0.5 text-sm font-semibold text-[#0f172a]">{step.title}</div>
               <p className="mt-1 text-xs leading-relaxed text-[#475569]">{step.detail}</p>
             </li>
@@ -374,7 +528,7 @@ export function ScholarshipPortalView({
           Mandatory Aadhaar + NPCI DBT Bank Seeding Checklist
         </h2>
         <p className="mt-1 text-sm text-[#475569]">
-          Verify these 4 compliance points before submitting your application to prevent DBT rejection.
+          Verify these 4 compliance points before submitting your application to prevent DBT payment failure.
         </p>
         <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-[#475569]">
           {dataset.npciChecklist.map((item) => (
@@ -393,7 +547,7 @@ export function ScholarshipPortalView({
               Explore government universities, engineering, medical, and SAMS +3 autonomous institutions participating in OSSP &amp; TFW.
             </p>
           </div>
-          <Link href="/ojee-counselling-odisha/" className="text-sm font-medium text-[#ff5522] hover:underline">
+          <Link href="/ojee-counselling-odisha/" className="text-sm font-semibold text-[#c2410c] hover:underline">
             OJEE TFW &amp; Counselling Guide &rarr;
           </Link>
         </div>
@@ -402,7 +556,9 @@ export function ScholarshipPortalView({
       </section>
 
       <section id="faqs" aria-label="Frequently Asked Questions" className="space-y-3 scroll-mt-24">
-        <h2 className="text-xl font-semibold tracking-[-0.4px] text-[#0f172a]">Frequently Asked Questions (<span className="num-mono">{currentYear}</span>)</h2>
+        <h2 className="text-xl font-semibold tracking-[-0.4px] text-[#0f172a]">
+          OSSP Odisha Scholarship Frequently Asked Questions (<span className="num-mono">{currentYear}</span>)
+        </h2>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {faqs.map((faq) => (
             <div key={faq.question} className="card-editorial p-5">
@@ -421,7 +577,7 @@ export function ScholarshipPortalView({
               <Link
                 key={rp.slug}
                 href={`/${rp.slug}/`}
-                className="card-editorial-hover flex items-center justify-between px-4 py-3.5 text-sm font-medium text-[#ff5522]"
+                className="card-editorial-hover flex items-center justify-between px-4 py-3.5 text-sm font-semibold text-[#c2410c]"
               >
                 <span>{rp.label}</span>
                 <span>&rarr;</span>

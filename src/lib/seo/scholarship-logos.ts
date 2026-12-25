@@ -28,11 +28,14 @@ export const SCHOLARSHIP_LOGO_URLS: Record<string, string> = {
   'top-class-sc-st': WIKI_SCHOLARSHIP_LOGOS.indiaEmblem,
   'minority-pre-post-mcm': WIKI_SCHOLARSHIP_LOGOS.indiaEmblem,
 
-  // 9 Odisha State Scholarship Portal (OSSP) schemes
+  // 12 Odisha State Scholarship Portal (OSSP) schemes
   'e-medhabruti-ug': WIKI_SCHOLARSHIP_LOGOS.odishaSeal,
   'e-medhabruti-pg': WIKI_SCHOLARSHIP_LOGOS.odishaSeal,
   'e-medhabruti-tech': WIKI_SCHOLARSHIP_LOGOS.odishaSeal,
   'post-matric-sc-st-obc': WIKI_SCHOLARSHIP_LOGOS.odishaSeal,
+  'pre-matric-sc-st-obc': WIKI_SCHOLARSHIP_LOGOS.odishaSeal,
+  'junior-merit-pathani-samanta': WIKI_SCHOLARSHIP_LOGOS.odishaSeal,
+  'shahid-madho-singh-haath-kharcha': WIKI_SCHOLARSHIP_LOGOS.odishaSeal,
   'gopabandhu-sikhya-sahayata': WIKI_SCHOLARSHIP_LOGOS.odishaSeal,
   'nirman-shramik-kalyan': WIKI_SCHOLARSHIP_LOGOS.odishaSeal,
   'green-passage-odisha': WIKI_SCHOLARSHIP_LOGOS.odishaSeal,

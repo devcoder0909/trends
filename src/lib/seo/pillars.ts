@@ -146,8 +146,9 @@ export interface UnifiedFlatPage {
 let cachedDataset: PillarsDataset | null = null;
 
 export function applySeoTokens(template: string): string {
-  const { currentYear, academicSession } = getSeoYear();
+  const { currentYear, academicSession, admissionYear } = getSeoYear();
   return template
+    .replace(/\{ADMISSION_YEAR\}/g, String(admissionYear))
     .replace(/\{YEAR\}/g, String(currentYear))
     .replace(/\{SESSION\}/g, academicSession)
     .replace(/\s+/g, ' ')

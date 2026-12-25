@@ -9,6 +9,12 @@ import {
 } from './colleges';
 import type { CompactCollegeInfo } from '@/components/DirectoryProvider';
 
+import {
+  DEFAULT_FILTER_STATE,
+  filterCollegesByState,
+  type FilterState,
+} from './stream-taxonomy';
+
 const COURSE_RANKINGS_PATH = path.resolve(process.cwd(), 'data/seo/course-rankings.json');
 
 export interface CourseRankEntry {
@@ -170,5 +176,85 @@ export async function getRankingDirectoryPayload() {
   return {
     courseTabs: orderedCourseTabs,
     colleges: enrichedColleges,
+  };
+}
+
+function resolveRankKeyForPreset(f: Partial<FilterState>): string {
+  const d = f.degree?.toLowerCase() || '';
+  if (d === 'b.tech' || d === 'btech') return 'btech';
+  if (d === 'm.tech' || d === 'mtech') return 'mtech';
+  if (d.includes('polytechnic') || d.includes('diploma')) return 'polytechnic';
+  if (d === 'bca') return 'bca';
+  if (d === 'mca') return 'mca';
+  if (d === 'mba' || d === 'pgdm') return 'mba';
+  if (d === 'bba') return 'bba';
+  if (d === 'mha') return 'mha';
+  if (d === 'b.sc') return 'bsc';
+  if (d === 'm.sc') return 'msc';
+  if (f.stream === 'Engineering') return 'engineering';
+  if (f.stream === 'Management') return 'mba';
+  if (f.stream === 'Computer Applications') return 'mca';
+  if (f.stream === 'Science') return 'bsc';
+  return 'all';
+}
+
+/**
+ * Strips heavy modal-only fields and scopes SSR directory payload to the page's initial slice.
+ * Client <CollegeDirectory> lazily loads /directory-payload.json only when the user filters or opens Quick Info.
+ */
+export function slimRankingPayloadForPage(
+  allColleges: EnrichedRankingCollege[],
+  courseRankingsMap: Record<string, CourseTabDefinition>,
+  initialFilters: Partial<FilterState> = {},
+  curatedSlugs?: string[],
+): {
+  colleges: EnrichedRankingCollege[];
+  courseRankings: Record<string, CourseTabDefinition>;
+  totalDirectoryCount: number;
+} {
+  const curatedSet = curatedSlugs && curatedSlugs.length > 0 ? new Set(curatedSlugs) : null;
+  const preset: FilterState = { ...DEFAULT_FILTER_STATE, ...initialFilters };
+  const hasNarrowPreset = Boolean(preset.stream || preset.degree || preset.city || preset.ownership || preset.exam || curatedSet);
+
+  const curatedList = curatedSet ? allColleges.filter((c) => curatedSet.has(c.slug)) : [];
+  const baseList = curatedList.length > 0 ? curatedList : allColleges;
+
+  const matched = hasNarrowPreset
+    ? baseList.filter((c) => filterCollegesByState([c], preset).length > 0)
+    : baseList;
+
+  const targetList =
+    matched.length > 0
+      ? matched
+      : curatedList.length > 0
+        ? curatedList
+        : allColleges;
+  const activeKey = resolveRankKeyForPreset(preset);
+  const activeTab = courseRankingsMap[activeKey] || courseRankingsMap.all;
+
+  const slimmedColleges: EnrichedRankingCollege[] = targetList.map((c) => ({
+    ...c,
+    cutoffSnapshot: null,
+    seatIntakeSnapshot: null,
+    offeredCourses: [],
+    placementsSummary: null,
+  }));
+
+  const scopedRankings: Record<string, CourseTabDefinition> = {};
+  if (activeTab) {
+    const allowedSlugs = new Set(slimmedColleges.map((c) => c.slug));
+    const filteredEntries = Object.fromEntries(
+      Object.entries(activeTab.entries || {}).filter(([slug]) => allowedSlugs.has(slug)),
+    );
+    scopedRankings[activeTab.slugKey] = {
+      ...activeTab,
+      entries: filteredEntries,
+    };
+  }
+
+  return {
+    colleges: slimmedColleges,
+    courseRankings: scopedRankings,
+    totalDirectoryCount: allColleges.length,
   };
 }

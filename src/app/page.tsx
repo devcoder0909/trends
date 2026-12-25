@@ -164,9 +164,9 @@ const FEATURED_BOARDS = [
   },
   {
     id: 'odisha-chse',
-    name: 'CHSE Odisha',
-    subtitle: 'State · Plus Two (+2)',
-    meta: 'Admit cards, syllabus & SAMS admission',
+    name: 'CHSE Odisha & BSE 10th',
+    subtitle: 'State · Class 10 & 12 (+2)',
+    meta: 'BSE 10th HSC, CHSE +2 admit cards & SAMS',
     href: '/chse-board/',
   },
   {

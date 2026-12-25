@@ -15,6 +15,8 @@ interface CbseDeepGuideSectionsProps {
   examYear: number;
   academicSession: string;
   isMainHub?: boolean;
+  compact?: boolean;
+  onlyPortals?: boolean;
 }
 
 export function CbseDeepGuideSections({
@@ -24,10 +26,112 @@ export function CbseDeepGuideSections({
   examYear,
   academicSession,
   isMainHub = false,
+  compact = false,
+  onlyPortals = false,
 }: CbseDeepGuideSectionsProps) {
   const showClass10 = isMainHub || classLevel.includes('10') || classLevel === 'Class 10 & 12';
   const showClass12 = isMainHub || classLevel.includes('12') || classLevel === 'Class 10 & 12';
   const internalLinks = getDeepGuideInternalLinks(slug);
+
+  if (!isMainHub && onlyPortals) {
+    return (
+      <section
+        id="official-cbse-websites"
+        aria-label={`Official CBSE Portals and Resources for ${label}`}
+        className="card-editorial space-y-3 bg-[#f8fafc] p-5 sm:p-6 scroll-mt-36 md:scroll-mt-44"
+      >
+        <h2 className="text-base font-semibold tracking-[-0.2px] text-[#0f172a] sm:text-lg">
+          Official CBSE Portals &amp; Verified Resources (<span className="num-mono">{examYear}</span>)
+        </h2>
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+          {CBSE_OFFICIAL_PORTALS_TABLE.slice(0, 4).map((row) => (
+            <a
+              key={row.portal}
+              href={row.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-lg border border-[#e2e8f0] bg-white p-3 transition hover:border-[#ffcab8]"
+            >
+              <div className="text-xs font-semibold text-[#f35514]">{row.portal} ↗</div>
+              <div className="mt-1 text-[11px] leading-snug text-[#475569]">{row.bestFor}</div>
+            </a>
+          ))}
+        </div>
+        <div className="flex flex-wrap gap-2 pt-1">
+          {internalLinks.slice(0, 5).map((lnk) => (
+            <Link
+              key={lnk.href}
+              href={lnk.href}
+              className="inline-flex min-h-[32px] items-center rounded-full border border-[#e2e8f0] bg-white px-3 py-1 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#f35514]"
+            >
+              {lnk.label} &rarr;
+            </Link>
+          ))}
+        </div>
+      </section>
+    );
+  }
+
+  if (!isMainHub && compact) {
+    const subjectRow =
+      [...CBSE_CLASS_10_SUBJECT_GUIDE, ...CBSE_CLASS_12_SUBJECT_GUIDE].find(
+        (r) =>
+          slug.includes(r.subject.toLowerCase().split(/[\s/(]/)[0]) ||
+          (slug.includes('social-science') && r.subject.includes('Social Science')) ||
+          (slug.includes('computer-science') && r.subject.includes('English') === false && r.code.includes('028')) ||
+          (slug.includes('accountancy') && r.subject.includes('Accountancy')),
+      ) ?? null;
+
+    return (
+      <section
+        aria-label={`${label} Official Books and Mock Strategy`}
+        className="card-editorial space-y-3 bg-[#f8fafc] p-5 sm:p-6"
+      >
+        <h2 className="text-base font-semibold tracking-[-0.2px] text-[#0f172a] sm:text-lg">
+          {label}: NCERT Alignment, Sample Paper &amp; Official Portal Checklist
+        </h2>
+        {subjectRow && (
+          <div className="grid grid-cols-1 gap-3 text-xs text-[#475569] sm:grid-cols-2">
+            <div className="rounded-lg border border-[#e2e8f0] bg-white p-3.5">
+              <div className="font-semibold text-[#0f172a]">Prescribed Books &amp; Question Banks</div>
+              <p className="mt-1 leading-relaxed">{subjectRow.recommendedBooks}</p>
+            </div>
+            <div className="rounded-lg border border-[#e2e8f0] bg-white p-3.5">
+              <div className="font-semibold text-[#0f172a]">Sample Paper (SQP) &amp; PYQ Strategy</div>
+              <p className="mt-1 leading-relaxed">{subjectRow.pyqTip}</p>
+            </div>
+          </div>
+        )}
+        <div className="flex flex-wrap gap-2 pt-1 text-xs">
+          <a
+            href="https://cbseacademic.nic.in"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[32px] items-center rounded-full border border-[#ffcab8] bg-[#fff3ee] px-3 py-1 font-semibold text-[#f35514] hover:underline"
+          >
+            cbseacademic.nic.in SQPs ↗
+          </a>
+          <a
+            href="https://www.cbse.gov.in"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[32px] items-center rounded-full border border-[#e2e8f0] bg-white px-3 py-1 font-semibold text-[#0f172a] hover:border-[#ffcab8] hover:text-[#f35514]"
+          >
+            cbse.gov.in Circulars ↗
+          </a>
+          {internalLinks.slice(0, 4).map((lnk) => (
+            <Link
+              key={lnk.href}
+              href={lnk.href}
+              className="inline-flex min-h-[32px] items-center rounded-full border border-[#e2e8f0] bg-white px-3 py-1 font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:text-[#f35514]"
+            >
+              {lnk.label} &rarr;
+            </Link>
+          ))}
+        </div>
+      </section>
+    );
+  }
 
   return (
     <div className="space-y-7">

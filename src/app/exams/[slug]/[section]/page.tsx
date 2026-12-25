@@ -75,6 +75,7 @@ export async function generateMetadata({
     ],
     description: cfg.desc(exam.shortName, exam.conductingBody, exam.nextKeyDate),
     pathname: `/exams/${exam.slug}/${spoke}/`,
+    noindex: true,
     type: 'article',
   });
 }

@@ -71,9 +71,9 @@ function getPatternNotes(page: UnifiedBoardPillarPage): string[] {
 }
 
 export function ChseBseView({ page, allBoardPillars, unifiedDirectoryPages }: ChseBseViewProps) {
-  const { currentYear, academicSession, lastUpdatedDisplay, lastUpdatedIso } = getSeoYear();
+  const { currentYear, academicSession, admissionYear, lastUpdatedDisplay, lastUpdatedIso } = getSeoYear();
   const canonical = buildCanonical(`/${page.slug}/`);
-  const rich = getBoardPillarRichContent(page.slug, { currentYear, academicSession });
+  const rich = getBoardPillarRichContent(page.slug, { currentYear, academicSession, admissionYear });
 
   const boardByPath = new Map(allBoardPillars.map((p) => [`/${p.slug}/`, p]));
   const dirByPath = new Map(unifiedDirectoryPages.map((p) => [`/${p.slug}/`, p]));

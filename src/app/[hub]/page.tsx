@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getCompactColleges, getPublishedColleges } from '@/lib/data/colleges';
 import { buildCourseNavItems } from '@/lib/data/course-nav';
-import { getRankingDirectoryPayload } from '@/lib/data/course-rankings';
+import { getRankingDirectoryPayload, slimRankingPayloadForPage } from '@/lib/data/course-rankings';
 import { getPresetForSlug } from '@/lib/data/stream-taxonomy';
 import {
   getAllProgrammaticCoursePages,
@@ -487,6 +487,21 @@ export default async function HubDirectoryPage({
     defaultExams: page.defaultExams,
   });
 
+  const scopedDirectoryPayload = rankingConfig
+    ? slimRankingPayloadForPage(
+        rankingPayload.colleges,
+        courseRankingsMap,
+        getPresetForSlug(page.slug, rankingConfig.lockCity),
+      )
+    : slimRankingPayloadForPage(
+        rankingPayload.colleges,
+        courseRankingsMap,
+        page.kind === 'pillar-guide' ? { state: 'Odisha' } : getPresetForSlug(page.slug, page.lockedCity),
+        orderedCompact.length > 0 && orderedCompact.length < rankingPayload.colleges.length
+          ? orderedCompact.map((oc) => oc.slug)
+          : undefined,
+      );
+
   return (
     <div className="space-y-6">
       <JsonLd schemas={schemas} />
@@ -494,8 +509,9 @@ export default async function HubDirectoryPage({
       {rankingConfig ? (
         <>
           <CollegeDirectory
-            colleges={rankingPayload.colleges}
-            courseRankings={courseRankingsMap}
+            colleges={scopedDirectoryPayload.colleges}
+            courseRankings={scopedDirectoryPayload.courseRankings}
+            totalDirectoryCount={scopedDirectoryPayload.totalDirectoryCount}
             initialFilters={getPresetForSlug(page.slug, rankingConfig.lockCity)}
             initialH1={page.h1}
             initialSubtitle={page.description}
@@ -628,12 +644,9 @@ export default async function HubDirectoryPage({
 
           {!isTopRankedList && (
             <CollegeDirectory
-              colleges={
-                page.kind === 'pillar-guide'
-                  ? rankingPayload.colleges.filter((c) => orderedCompact.some((oc) => oc.slug === c.slug))
-                  : rankingPayload.colleges
-              }
-              courseRankings={courseRankingsMap}
+              colleges={scopedDirectoryPayload.colleges}
+              courseRankings={scopedDirectoryPayload.courseRankings}
+              totalDirectoryCount={scopedDirectoryPayload.totalDirectoryCount}
               initialFilters={
                 page.kind === 'pillar-guide'
                   ? { state: 'Odisha' }

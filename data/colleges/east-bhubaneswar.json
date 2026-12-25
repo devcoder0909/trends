@@ -20,13 +20,13 @@
   "pincode": "754001",
   "institutionType": "Private Unaided College",
   "ownership": "Private",
-  "officialWebsite": "http://www.eastodissa.ac.in",
+  "officialWebsite": "https://www.eastodissa.ac.in",
   "officialWebsiteUnavailableReason": null,
   "affiliation": [
     {
       "universityName": "Biju Patnaik University of Technology (BPUT) & SCTE&VT Odisha",
       "affiliationType": "Private Unaided College",
-      "sourceUrl": "http://www.eastodissa.ac.in",
+      "sourceUrl": "https://www.eastodissa.ac.in",
       "sourceOrganization": "EAST Bhubaneswar",
       "sourceType": "official_college",
       "verifiedAt": "2026-12-14",
@@ -37,7 +37,7 @@
     {
       "body": "UGC / AICTE / State Statutory Body",
       "status": "Private Unaided College",
-      "sourceUrl": "http://www.eastodissa.ac.in",
+      "sourceUrl": "https://www.eastodissa.ac.in",
       "sourceOrganization": "EAST Bhubaneswar",
       "sourceType": "official_college",
       "verifiedAt": "2026-12-14",
@@ -73,7 +73,7 @@
       },
       "eligibility": {
         "value": "Admission via JEE Main / OJEE / SAMS Odisha Diploma per institutional & state norms.",
-        "sourceUrl": "http://www.eastodissa.ac.in",
+        "sourceUrl": "https://www.eastodissa.ac.in",
         "sourceOrganization": "EAST Bhubaneswar",
         "sourceType": "official_college",
         "verifiedAt": "2026-12-14",
@@ -127,7 +127,7 @@
       },
       "eligibility": {
         "value": "Admission via JEE Main / OJEE / SAMS Odisha Diploma per institutional & state norms.",
-        "sourceUrl": "http://www.eastodissa.ac.in",
+        "sourceUrl": "https://www.eastodissa.ac.in",
         "sourceOrganization": "EAST Bhubaneswar",
         "sourceType": "official_college",
         "verifiedAt": "2026-12-14",
@@ -166,7 +166,7 @@
       "Library",
       "Laboratories"
     ],
-    "sourceUrl": "http://www.eastodissa.ac.in",
+    "sourceUrl": "https://www.eastodissa.ac.in",
     "sourceOrganization": "EAST Bhubaneswar",
     "sourceType": "official_college",
     "verifiedAt": "2026-12-14",
@@ -176,7 +176,7 @@
   "admission": {
     "admissionAuthority": {
       "value": "OJEE / SAMS Odisha",
-      "sourceUrl": "http://www.eastodissa.ac.in",
+      "sourceUrl": "https://www.eastodissa.ac.in",
       "sourceOrganization": "OJEE / SAMS Odisha",
       "sourceType": "state_authority",
       "verifiedAt": "2026-12-14",
@@ -189,7 +189,7 @@
         "OJEE",
         "SAMS Odisha Diploma"
       ],
-      "sourceUrl": "http://www.eastodissa.ac.in",
+      "sourceUrl": "https://www.eastodissa.ac.in",
       "sourceOrganization": "EAST Bhubaneswar",
       "sourceType": "official_college",
       "verifiedAt": "2026-12-14",
@@ -207,14 +207,14 @@
     },
     "selectionProcess": {
       "value": "Selection via JEE Main, OJEE, SAMS Odisha Diploma.",
-      "sourceUrl": "http://www.eastodissa.ac.in",
+      "sourceUrl": "https://www.eastodissa.ac.in",
       "sourceOrganization": "EAST Bhubaneswar",
       "sourceType": "official_college",
       "verifiedAt": "2026-12-14",
       "academicYear": "2026-27",
       "verificationStatus": "verified"
     },
-    "officialAdmissionUrl": "http://www.eastodissa.ac.in"
+    "officialAdmissionUrl": "https://www.eastodissa.ac.in"
   },
   "fees": {
     "currency": "INR",
@@ -275,7 +275,7 @@
       "sourceName": "EAST Bhubaneswar Official Reference",
       "sourceOrganization": "EAST Bhubaneswar",
       "sourceType": "official_college",
-      "sourceUrl": "http://www.eastodissa.ac.in",
+      "sourceUrl": "https://www.eastodissa.ac.in",
       "verifiedAt": "2026-12-14",
       "academicYear": "2026-27",
       "fieldsCovered": [

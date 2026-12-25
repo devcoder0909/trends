@@ -94,19 +94,19 @@ function toBoardLabel(slug: string): string {
 
 export async function getUnifiedBoardPillars(): Promise<UnifiedBoardPillarPage[]> {
   const ds = await getExpansionDataset();
-  const { currentYear, academicSession } = getSeoYear();
+  const { academicSession, admissionYear } = getSeoYear();
 
   return ds.chseBseBoardPillars.map((p) => {
     const rawTitle = applySeoTokens(p.titleTemplate);
     const compactMap: Record<string, string> = {
-      'board-bse-odisha-10th': `BSE Odisha 10th (HSC) ${currentYear}: Result & Exam Guide`,
+      'board-bse-odisha-10th': `BSE Odisha 10th (HSC) ${admissionYear}: Result & Dates`,
       'board-bse-10th-syllabus-pyq': `BSE Odisha 10th Syllabus & Model Papers ${academicSession}`,
-      'board-chse-odisha-plus2': `CHSE Odisha +2 (${currentYear}): Result & Passing Marks`,
-      'board-chse-syllabus-pyq': `CHSE +2 Syllabus & Question Papers ${academicSession}`,
-      'board-sams-plus2-admission': `SAMS Odisha +2 Admission ${currentYear}: Merit & Dates`,
-      'board-chse-science-after-12th': `Courses After +2 Science Odisha ${currentYear}: BTech & MBBS`,
-      'board-chse-commerce-arts-after-12th': `Courses After +2 Commerce & Arts Odisha ${currentYear}`,
-      'board-bse-chse-calculator': `BSE & CHSE Odisha Percentage Calculator ${currentYear}`,
+      'board-chse-odisha-plus2': `CHSE Odisha +2 (12th) ${admissionYear}: Admit Card & Dates`,
+      'board-chse-syllabus-pyq': `CHSE +2 (12th) Syllabus & PYQs ${academicSession}`,
+      'board-sams-plus2-admission': `SAMS Odisha +2 Admission ${admissionYear}: Merit & Dates`,
+      'board-chse-science-after-12th': `Courses After +2 Science Odisha ${admissionYear}: BTech & MBBS`,
+      'board-chse-commerce-arts-after-12th': `Courses After +2 Commerce & Arts Odisha ${admissionYear}`,
+      'board-bse-chse-calculator': `BSE 10th & CHSE 12th Calculator ${admissionYear} (Odisha)`,
     };
     const candidates = Array.from(
       new Set([rawTitle, compactMap[p.id] || '', ...buildTitleCandidates(p.titleTemplate)].filter(Boolean)),

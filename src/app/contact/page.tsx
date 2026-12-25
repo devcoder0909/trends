@@ -7,6 +7,7 @@ export const metadata: Metadata = buildNextMetadata({
   description:
     'Report official fee updates, exam notices, affiliation changes, or listing corrections to the India College & Exam Hub verification team.',
   pathname: '/contact/',
+  noindex: true,
 });
 
 export default function ContactPage() {

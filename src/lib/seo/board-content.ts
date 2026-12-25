@@ -584,7 +584,7 @@ export function getBoardPillarRichContent(
           `This CBSE Class 12 reference covers syllabus structure, the 75% JoSAA/NIT/IIT aggregate rule, 50% NEET-UG PCB requirement, Compartment (1 subject) and Improvement exam guidelines, DigiLocker marksheet/migration rules, and UG admission pathways.`,
         ],
         patternTable: {
-          heading: `CBSE Class 12 Stream Evaluation Split & Passing Thresholds (${currentYear})`,
+          heading: `CBSE Class 12 Stream Evaluation Split & Passing Thresholds (${examYear})`,
           intro: 'Minimum Theory + Practical pass marks and higher-education eligibility by subject group.',
           columns: ['Stream / Subject Group', 'Paper Split', 'Separate Pass Rule', 'College Admission Impact'],
           rows: [
@@ -596,7 +596,7 @@ export function getBoardPillarRichContent(
           ],
         },
         secondaryTable: {
-          heading: `CBSE Class 12 Percentage Criteria for Major Entrance Portals (${currentYear})`,
+          heading: `CBSE Class 12 Percentage Criteria for Major Entrance Portals (${examYear})`,
           intro: 'Verified minimum board percentage thresholds used across national and Odisha portals.',
           columns: ['Counselling / Exam', 'Required Class 12 Subjects', 'Minimum Board Aggregate'],
           rows: [
@@ -640,10 +640,10 @@ export function getBoardPillarRichContent(
           { label: 'Division Thresholds', value: '1st >=60% · 2nd >=45% · 3rd >=33%' },
           { label: 'Next Admission Portal', value: 'SAMS +2 (samsodisha.gov.in)' },
         ],
-        overviewHeading: `BSE Odisha 10th (HSC Matric) Pattern, A1–F Grading, Division & Result Guide (${currentYear})`,
+        overviewHeading: `BSE Odisha 10th (HSC Matric) Pattern, A1–F Grading, Division & Result Guide (${examYear})`,
         overviewParagraphs: [
-          `The Board of Secondary Education (BSE), Odisha conducts the Class 10 High School Certificate (HSC / Matric) exam across 600 marks (6 compulsory papers of 100 marks each). Queries for bseodisha.ac.in, BSE Odisha 10th result, orissaresults.nic.in matric result, passing marks, A1–F grading scale, supplementary exams, and SAMS +2 merit conversion are consolidated on this page.`,
-          `After HSC results are declared on bseodisha.ac.in and orissaresults.nic.in, passed students apply on samsodisha.gov.in for +2 Higher Secondary admissions across Odisha Junior Colleges, or SAMS Diploma for Polytechnic.`,
+          `The Board of Secondary Education (BSE), Odisha conducts Odisha’s statutory Class 10 High School Certificate (HSC / Matric) exam (frequently searched as CHSE 10th or Odisha 10th Board) across 600 marks (6 compulsory papers of 100 marks each). Queries for bseodisha.ac.in, BSE Odisha 10th result ${examYear}, orissaresults.nic.in matric result, passing marks, A1–F grading scale, supplementary exams, and SAMS +2 merit conversion are consolidated on this page.`,
+          `After HSC results are declared on bseodisha.ac.in and orissaresults.nic.in, passed Class 10 students apply on samsodisha.gov.in for +2 Higher Secondary admissions under CHSE Odisha Junior Colleges or SAMS Diploma for Polytechnic.`,
         ],
         patternTable: {
           heading: `BSE Odisha Class 10 (HSC) 600-Mark Subject Structure (${academicSession})`,
@@ -670,9 +670,9 @@ export function getBoardPillarRichContent(
           ],
         },
         crossBoardLinks: [
-          { href: '/chse-board/', title: 'CHSE +2 & BSE 10th Board Hub', subtitle: 'Complete Odisha State Board portal' },
+          { href: '/chse-board/', title: 'CHSE 10th & 12th (+2) Board Hub', subtitle: 'Complete Odisha State Board portal' },
+          { href: '/chse-odisha-plus-2/', title: 'CHSE Odisha +2 (Class 12) Guide', subtitle: 'Feb 16–Mar 31 dates & 4th optional' },
           { href: '/bse-odisha-10th-syllabus-question-papers/', title: 'BSE 10th Syllabus & Model Papers', subtitle: 'Subject-wise HSC exam blueprint' },
-          { href: '/sams-odisha-plus-2-admission/', title: 'SAMS Odisha +2 Admission Guide', subtitle: 'CAF form, Slide/Freeze/Float & merit' },
         ],
         faqs: [
           {
@@ -761,9 +761,9 @@ export function getBoardPillarRichContent(
           { label: 'Paper Pattern', value: 'Group A–D (70T+30P / 80T+20IA)' },
           { label: 'Admissions & Grants', value: 'SAMS +3 · OJEE · OSSP Portal' },
         ],
-        overviewHeading: `CHSE Odisha +2 Exam Pattern, 4th Optional Rule, Instant Exam & Result Guide (${currentYear})`,
+        overviewHeading: `CHSE Odisha +2 (Class 12) Admit Card, Dates, 4th Optional Rule & Result Guide (${examYear})`,
         overviewParagraphs: [
-          `The Council of Higher Secondary Education (CHSE), Odisha conducts the Annual +2 Examination across Science, Commerce, Arts, and Vocational streams (600 marks: 2 Compulsory Languages + 3 Core Electives + 1 Fourth Optional). Theory papers follow Groups A–D (MCQs, Very Short, Short, and Long Questions) with zero negative marking.`,
+          `The Council of Higher Secondary Education (CHSE), Odisha conducts the Annual +2 (Class 12) Examination across Science, Commerce, Arts, and Vocational streams (600 marks: 2 Compulsory Languages + 3 Core Electives + 1 Fourth Optional), with ${examYear} admit cards released on Dec 16 via SAMS e-Space, practicals on Jan 4–16, and theory exams from Feb 16 to Mar 31. (Note: Odisha Class 10 / HSC is conducted by BSE Odisha.)`,
           `Under CHSE regulations, practical subjects (70 Theory + 30 Practical) and non-practical subjects (80 Theory + 20 Internal Assessment) require separate theory pass marks (~24/70 or ~27/80; 30–33% criteria). A passed 4th Optional substitutes a failed Core Elective, and +2 final-year students failing narrowly in 1 subject can appear in the CHSE Instant Exam.`,
         ],
         patternTable: {
@@ -788,9 +788,9 @@ export function getBoardPillarRichContent(
           ],
         },
         crossBoardLinks: [
-          { href: '/chse-board/', title: 'CHSE +2 & BSE 10th Hub', subtitle: 'Dedicated Odisha State Board portal' },
+          { href: '/chse-board/', title: 'CHSE 10th & 12th (+2) Board Hub', subtitle: 'All Odisha 10th & +2 Board guides' },
+          { href: '/bse-odisha-10th/', title: 'Odisha Class 10 (BSE HSC) Guide', subtitle: '600-mark HSC, A1–F grades & SAMS +2' },
           { href: '/chse-odisha-plus-2-syllabus-question-papers/', title: 'CHSE +2 Syllabus & PYQs', subtitle: 'Science, Commerce & Arts unit guide' },
-          { href: '/ossp-odisha-scholarship-portal/', title: 'OSSP Odisha Scholarships', subtitle: 'e-Medhabruti & Godabarisha Laptop DBT' },
         ],
         faqs: [
           {
@@ -924,6 +924,374 @@ export function getBoardPillarRichContent(
           {
             question: 'Where can students check previous SAMS +2 Higher Secondary cutoffs?',
             answer: 'District-wise and college-wise previous round cutoff percentages are published directly on samsodisha.gov.in under Higher Secondary (+2).',
+          },
+        ],
+      };
+
+    case 'courses-after-10th':
+      return {
+        crossHeading: 'Explore Class 10 & Diploma Pathways',
+        quickFacts: [
+          { label: 'Target Stage', value: 'After Class 10 (CBSE / BSE / ICSE)' },
+          { label: 'Higher Secondary', value: '+2 Science, Commerce & Arts (SAMS / CBSE)' },
+          { label: 'Technical Track', value: '3-Yr SCTE&VT Polytechnic Diploma & ITI' },
+          { label: 'State Grants', value: 'OSSP Post-Matric · Nirman Shramik' },
+        ],
+        overviewHeading: `Best Courses After Class 10 (${academicSession}): +2 Streams vs Polytechnic Diploma vs ITI`,
+        overviewParagraphs: [
+          `Students clearing Class 10 (BSE HSC, CBSE, or ICSE) pick between academic Higher Secondary streams (+2 / Class 11–12 Science PCM/PCB, Commerce, or Humanities) or job-ready 3-year technical Polytechnic Diploma programs approved by AICTE and SCTE&VT Odisha.`,
+          `In Odisha, Junior College +2 admissions run through samsodisha.gov.in while 3-year Diploma seats (Mechanical, Civil, Electrical, CSE, Metallurgy) fill on merit through skill.samsodisha.gov.in—with lateral entry straight into 2nd-year B.Tech via OJEE later.`,
+        ],
+        patternTable: {
+          heading: `Comparing Major Pathways After Class 10 (${academicSession})`,
+          intro: 'Choose based on entrance goals, time-to-degree, and tuition budget.',
+          columns: ['Post-10th Pathway', 'Duration & Eligibility', 'Further Progression & Career Scope'],
+          rows: [
+            ['+2 Science (PCM / PCB)', '2 Yrs · 33%+ Pass (50–60%+ for top Govt HSS)', 'JEE Main (B.Tech), NEET-UG (MBBS/BDS), OUAT, NDA, B.Sc Hons'],
+            ['+2 Commerce', '2 Yrs · SAMS +2 / CBSE Class 11', 'B.Com (Hons), CA Foundation, CS, CMA, BBA, Integrated MBA, CLAT'],
+            ['+2 Arts / Humanities', '2 Yrs · SAMS +2 / CBSE Class 11', 'BA (Hons), 4-Yr ITEP B.Ed, 5-Yr BA LLB (CLAT), Mass Comm, UPSC Prep'],
+            ['3-Yr Polytechnic Diploma', '3 Yrs · Min 35% Aggregate (skill.samsodisha)', 'Junior Engineer roles (PSU/Railways/DRDO) or OJEE B.Tech Lateral Entry'],
+            ['ITI Vocational Trades', '1–2 Yrs · SAMS ITI merit portal', 'Fitter/Electrician/Machinist apprenticeships or Diploma 2nd-Yr Lateral'],
+          ],
+        },
+        secondaryTable: {
+          heading: 'Fees & Post-10th Scholarship Support in Odisha',
+          intro: 'Fee relief available for meritorious and economically eligible Class 10 pass-outs.',
+          columns: ['Route / Institution Type', 'Typical Annual Fee Band', 'Scholarship / Portal'],
+          rows: [
+            ['Govt +2 HSS & Govt Polytechnic', '₹1,500 – ₹6,000 / year', 'OSSP Post-Matric, ST/SC PR&DW Dept, NSP'],
+            ['Private +2 Junior Colleges / Residential', '₹25,000 – ₹1.20L / year', 'Verify SARAS / CHSE code & hostel disclosures'],
+            ['Private SCTE&VT Polytechnics', '₹26,000 – ₹45,000 / year', 'Nirman Shramik Kalyan Yojana & Post-Matric DBT'],
+          ],
+        },
+        crossBoardLinks: [
+          { href: '/sams-odisha-plus-2-admission/', title: 'SAMS Odisha +2 Admission Guide', subtitle: 'CAF steps, Slide/Freeze/Float & merit' },
+          { href: '/polytechnic-colleges-in-odisha/', title: 'Polytechnic Colleges in Odisha', subtitle: 'Govt & private diploma directory' },
+          { href: '/bse-odisha-10th/', title: 'BSE Odisha 10th Guide', subtitle: 'HSC divisions & A1–F grading rules' },
+        ],
+        faqs: [
+          {
+            question: 'Should I join +2 Science or a 3-year Polytechnic Diploma after Class 10?',
+            answer: 'Choose +2 Science if targeting IIT/NIT B.Tech (via JEE Main), MBBS/BDS (NEET-UG), or B.Sc/research degrees. Choose a 3-year Diploma if you prefer hands-on workshop training, early PSU Junior Engineer jobs, or OJEE Lateral Entry into B.Tech 2nd year.',
+          },
+          {
+            question: 'Can a student with CBSE Maths Basic (241) apply for Class 11 Science or Polytechnic?',
+            answer: 'CBSE Maths Basic students qualify cleanly for SCTE&VT 3-year Polytechnic Diploma, +2 Commerce, Humanities, and Biology-track Science (Applied Maths); for Class 11 Core Mathematics (041), verify current CBSE exemption rules with your school.',
+          },
+        ],
+      };
+
+    case 'courses-after-12th-science':
+      return {
+        crossHeading: 'Science Degree & Entrance Hubs',
+        quickFacts: [
+          { label: 'Class 12 Combinations', value: 'PCM (Engg/Tech) · PCB (Med/Bio) · PCMB' },
+          { label: 'National Entrances', value: 'JEE Main/Adv · NEET-UG · CUET · IAT · NEST' },
+          { label: 'Odisha State Portals', value: 'OJEE · DMET NEET · OUAT · SAMS +3' },
+          { label: 'Top Campuses', value: 'IIT BBSR · NIT RKL · AIIMS BBSR · NISER' },
+        ],
+        overviewHeading: `High-ROI Courses After 12th Science PCM & PCB (${academicSession}): Engineering, Medical, Research & Allied Tech`,
+        overviewParagraphs: [
+          `Students passing Class 12 Science (CBSE, CHSE, or ISC) branch into B.Tech/B.E., B.Arch, MBBS/BDS, B.Sc Agriculture, Pharmacy, BCA, or Integrated BS-MS research programs depending on whether their core electives include Mathematics (PCM), Biology (PCB), or both.`,
+          `Admission channels combine national test portals (JoSAA for IIT Bhubaneswar & NIT Rourkela, MCC for AIIMS Bhubaneswar, NEST for NISER Jatni) with state portals (ojee.nic.in for OUTR/VSSUT/B.Pharm/MBA, OUAT Entrance, and degree.samsodisha.gov.in for B.Sc Honours).`,
+        ],
+        patternTable: {
+          heading: `Degree Programs After 12th Science: Stream, Exams & Board Benchmarks (${currentYear})`,
+          intro: 'Core subject requirements and admission portals across Science tracks.',
+          columns: ['Course After 12th Science', 'Required Subjects', 'Entrance Exam & Board Criteria'],
+          rows: [
+            ['B.Tech / B.E. (4 Yrs)', 'Physics, Chemistry, Mathematics (PCM)', 'JEE Main / OJEE / KIITEE (75% JoSAA; 45% PCM OJEE)'],
+            ['MBBS / BDS (5.5 / 5 Yrs)', 'Physics, Chemistry, Biology + English', 'NEET-UG via MCC & DMET (50% PCB Gen; 40% Reserved)'],
+            ['B.Sc Agriculture / BVSc (4 Yrs)', 'PCM / PCB / AgBio', 'OUAT Entrance + ICAR AIEEA (50% Class 12 aggregate)'],
+            ['Integrated M.Sc / BS-MS (5 Yrs)', 'PCM or PCB', 'NEST (NISER), IISER Aptitude Test (IISER Berhampur)'],
+            ['B.Pharm / B.Sc Nursing / BCA', 'PCB (Nursing), PCM/PCB (Pharm), Any/+Maths (BCA)', 'OJEE B.Pharm / State Nursing / SAMS & institutional merit'],
+          ],
+        },
+        secondaryTable: {
+          heading: 'Top Odisha Science Institutes by Track',
+          intro: 'Flagship public and private institutions welcoming 12th Science graduates.',
+          columns: ['Track', 'Premier Odisha Institutes', 'Dedicated Directory'],
+          rows: [
+            ['Engineering & B.Tech', 'IIT Bhubaneswar, NIT Rourkela, OUTR, VSSUT, IIIT, KIIT, SOA', '/btech-colleges-odisha/'],
+            ['Medical & Clinical', 'AIIMS Bhubaneswar, SCB Cuttack, MKCG Berhampur, IMS & SUM, KIMS', '/medical-colleges-odisha/'],
+            ['Pure Science & Honours', 'NISER Bhubaneswar, IISER Berhampur, Ravenshaw Univ, Utkal Univ', '/bsc-colleges-odisha/'],
+          ],
+        },
+        crossBoardLinks: [
+          { href: '/btech-colleges-odisha/', title: 'B.Tech Colleges in Odisha', subtitle: 'Compare JEE Main, OJEE & NIRF ranks' },
+          { href: '/medical-colleges-odisha/', title: 'Medical (MBBS) Colleges Odisha', subtitle: 'AIIMS, GMCs & NEET cutoffs' },
+          { href: '/ojee-counselling-odisha/', title: 'OJEE Counselling Guide', subtitle: 'BTech, BPharm, MBA & TFW waiver' },
+        ],
+        faqs: [
+          {
+            question: 'Which careers have highest salary potential after 12th PCM without JEE Advanced?',
+            answer: 'Computer Science, Electronics, and Data Science B.Tech via JEE Main/OJEE (NIT Rourkela, IIIT Bhubaneswar, OUTR, VSSUT), Integrated M.Sc at NISER/IISER, or quantitative BCA/B.Sc Economics pathways deliver top campus placements.',
+          },
+          {
+            question: 'What medical and bioscience degrees can 12th PCB students pursue besides MBBS?',
+            answer: 'Strong alternatives include BDS, B.Sc Agriculture / BVSc at OUAT, B.Pharm via OJEE, B.Sc Nursing at AIIMS/SCB, BS-MS Biological Sciences via IAT/NEST, and Biotechnology Honours.',
+          },
+        ],
+      };
+
+    case 'courses-after-12th-commerce':
+      return {
+        crossHeading: 'Commerce & Management Directories',
+        quickFacts: [
+          { label: 'Core UG Degrees', value: 'B.Com (Hons) · BBA · BMS · BA Economics' },
+          { label: 'Professional Bodies', value: 'ICAI (CA) · ICSI (CS) · ICMAI (CMA) · ACCA' },
+          { label: 'Top Entrances', value: 'CUET-UG · IPMAT · XAT/CAT (IPM) · CLAT' },
+          { label: 'Odisha Merit Portal', value: 'SAMS +3 (degree.samsodisha.gov.in)' },
+        ],
+        overviewHeading: `Best Courses After 12th Commerce (${academicSession}): B.Com Hons, BBA, CA/CMA, Integrated MBA & Corporate Law`,
+        overviewParagraphs: [
+          `Class 12 Commerce graduates combine strong accounting, taxation, and business analytics fundamentals with high-demand undergraduate degrees like B.Com (Accounting & Finance), BBA, 5-year Integrated MBA (IPM/BBA+MBA), Financial Economics, and 5-year BBA LLB.`,
+          `In Odisha, merit admission to flagship autonomous colleges (Ravenshaw University Cuttack, BJB Autonomous Bhubaneswar, Rama Devi Women’s University, FM Autonomous) operates via SAMS Odisha +3, while private universities (XIM, KIIT, SOA, ASBM) offer BBA and Integrated Law tracks.`,
+        ],
+        patternTable: {
+          heading: `High-Scope Courses After 12th Commerce (${currentYear})`,
+          intro: 'Compare degree duration, entrance tests, and career roles for Commerce students.',
+          columns: ['Course / Credential', 'Duration & Admission Mode', 'Key Career Destinations'],
+          rows: [
+            ['B.Com (Hons) + CA / CMA', '3 Yrs UG + Statutory Exams (ICAI / ICMAI)', 'Audit, Corporate Tax, Financial Reporting & CFO Track'],
+            ['BBA / Integrated MBA (IPM)', '3 Yrs or 5 Yrs · CUET, IPMAT, KIITEE, SAAT, XIM', 'Consulting, Marketing, Fintech, Product & Corporate Strategy'],
+            ['B.A. / B.Sc Economics (Hons)', '3–4 Yrs · CUET-UG & SAMS +3 (Maths recommended)', 'Banking Research, Policy Analysis, M.Sc Quantitative Econ'],
+            ['BBA LLB / BA LLB (5 Yrs)', '5 Yrs · CLAT (NLUO Cuttack), AILET, University tests', 'Corporate Law, M&A Compliance, Insolvency & Legal Practice'],
+            ['CS (Company Secretary) + UG', '3 Yrs · ICSI CSEET + Executive/Professional', 'Board Governance, SEBI Compliance & Listed Company Secretarial'],
+          ],
+        },
+        secondaryTable: {
+          heading: 'Top Commerce, BBA & Corporate Law Options in Odisha',
+          intro: 'Leading autonomous degree colleges and management universities after +2 Commerce.',
+          columns: ['Focus Area', 'Notable Institutions', 'Portal / Hub'],
+          rows: [
+            ['SAMS +3 B.Com (Hons)', 'Ravenshaw Cuttack, BJB Autonomous, RDWU Bhubaneswar, GM University', '/top-bcom-colleges-in-odisha/'],
+            ['BBA & Management', 'XIM University, KIIT School of Management, SOA IBCS, ASBM, CET/RCM', '/top-bba-colleges-in-odisha/'],
+            ['5-Year Integrated Law', 'NLUO Cuttack (via CLAT), SOA National Inst. of Law, KIIT School of Law', '/law-colleges-in-odisha/'],
+          ],
+        },
+        crossBoardLinks: [
+          { href: '/top-bcom-colleges-in-odisha/', title: 'B.Com Colleges in Odisha', subtitle: 'Ravenshaw, BJB & SAMS +3 cutoffs' },
+          { href: '/top-bba-colleges-in-odisha/', title: 'BBA Colleges in Odisha', subtitle: 'Fees, placements & campus comparisons' },
+          { href: '/sams-odisha-plus-3-admission/', title: 'SAMS Odisha +3 Guide', subtitle: 'Degree CAF, weightage & seat matrix' },
+        ],
+        faqs: [
+          {
+            question: 'Can 12th Commerce students without Mathematics pursue B.Com (Hons) or BBA?',
+            answer: 'Yes. Standard B.Com (Hons), CA/CS, BBA, and 5-year BBA LLB accept Commerce students without Core Mathematics; only B.Sc Economics/Statistics Hons at select central universities mandate Class 12 Mathematics.',
+          },
+          {
+            question: 'How do Odisha students apply for B.Com (Hons) at Ravenshaw or BJB Autonomous?',
+            answer: 'Fill the online Common Application Form (CAF) on degree.samsodisha.gov.in after Class 12 / CHSE +2 results; seat allotment is strictly merit-based on Class 12 aggregate percentage.',
+          },
+        ],
+      };
+
+    case 'courses-after-12th-arts':
+      return {
+        crossHeading: 'Arts, Law & Degree Directories',
+        quickFacts: [
+          { label: 'Core BA Hons Subjects', value: 'Pol. Science · History · Economics · English' },
+          { label: 'Professional & Legal', value: '5-Yr BA LLB (CLAT) · 4-Yr ITEP B.Ed · BJMC' },
+          { label: 'Major Entrances', value: 'CUET-UG · CLAT · NCET / RIE CEE · NCHM JEE' },
+          { label: 'Odisha Merit Portal', value: 'SAMS Odisha +3 (degree.samsodisha.gov.in)' },
+        ],
+        overviewHeading: `Best Courses After 12th Arts & Humanities (${academicSession}): BA Hons, BA LLB Law, ITEP B.Ed, Design & Civil Services`,
+        overviewParagraphs: [
+          `Arts and Humanities graduates enjoy unmatched flexibility across Political Science, Public Policy, English Literature, Journalism & Mass Communication, Hospitality (IHM Bhubaneswar via NCHM JEE), 5-year BA LLB (NLUO Cuttack via CLAT), and NCERT’s 4-year Integrated Teacher Education (ITEP / RIE Bhubaneswar).`,
+          `Under NEP 2020 4-year undergraduate Honours structures rolling out via SAMS Odisha +3 and central universities (CUET-UG), BA Honours builds an ideal academic launchpad for UPSC Civil Services, Odisha Administrative Service (OAS via OPSC), judicial services, and academic research.`,
+        ],
+        patternTable: {
+          heading: `Career-Focused Courses After 12th Arts (${currentYear})`,
+          intro: 'Academic degree and professional entrance options open to Humanities pass-outs.',
+          columns: ['Degree / Pathway', 'Duration & Entrance Mode', 'Major Career Roles'],
+          rows: [
+            ['BA (Hons) Pol. Science / History / Econ', '3–4 Yrs · SAMS +3 Merit / CUET-UG', 'UPSC/OPSC Civil Services, Public Policy, Think-Tanks & Teaching'],
+            ['5-Yr BA LLB (Integrated Law)', '5 Yrs · CLAT / AILET / University Entrance', 'Litigation, Judicial Service (OJS), Corporate Legal & Policy'],
+            ['4-Yr Integrated B.A. B.Ed (ITEP)', '4 Yrs · NCET (NTA) / RIE CEE Bhubaneswar', 'Central Govt (KVS/NVS) & State PGT/TGT Teaching Cadres'],
+            ['B.Sc Hospitality & Hotel Admin', '3 Yrs · NCHM JEE (IHM Bhubaneswar)', 'Luxury Hotel Chains, Aviation Hospitality & Tourism Management'],
+            ['BJMC / Mass Comm & Design (B.Des)', '3–4 Yrs · CUET / NID / NIFT / Institutional Test', 'Digital Media, Editorial Journalism, UX/Product Design & PR'],
+          ],
+        },
+        secondaryTable: {
+          heading: 'Premier Odisha Humanities, Legal & Teaching Hubs',
+          intro: 'Verified autonomous degree, central law, and teaching institutions across Odisha.',
+          columns: ['Discipline', 'Top Odisha Campuses', 'Relevant Directory'],
+          rows: [
+            ['BA (Hons) Honours Seats', 'Ravenshaw Cuttack, BJB Autonomous, RDWU, Gangadhar Meher Univ', '/top-ba-colleges-in-odisha/'],
+            ['Law & Teaching (B.Ed)', 'NLUO Cuttack, Madhusudan Law Univ, RIE Bhubaneswar (NCERT)', '/law-colleges-in-odisha/'],
+            ['Hotel & Tourism Mgmt', 'IHM Bhubaneswar, IITTM Bhubaneswar, CV Raman Global', '/hotel-management-colleges-in-odisha/'],
+          ],
+        },
+        crossBoardLinks: [
+          { href: '/top-ba-colleges-in-odisha/', title: 'BA Colleges in Odisha', subtitle: 'Autonomous +3 Humanities cutoffs' },
+          { href: '/law-colleges-in-odisha/', title: 'Law Colleges in Odisha', subtitle: 'CLAT, NLUO Cuttack & 5-yr BA LLB' },
+          { href: '/bed-colleges-in-odisha/', title: 'B.Ed & Teaching Colleges', subtitle: 'RIE Bhubaneswar & state B.Ed routes' },
+        ],
+        faqs: [
+          {
+            question: 'Which careers after 12th Arts pay best and offer strong stability?',
+            answer: 'High-trajectory choices include 5-year BA LLB (from NLUs like NLUO Cuttack into corporate law/judiciary), BA (Hons) Economics or Psychology, Hospitality at IHM Bhubaneswar, 4-year Integrated B.Ed, and civil services (UPSC/OPSC OAS).',
+          },
+          {
+            question: 'Can 12th Arts students study BCA or Journalism?',
+            answer: 'Yes. Journalism (BJMC) is open to every Class 12 stream, and many Indian universities admit Arts/Commerce graduates into BCA (sometimes requiring a bridge Maths module).',
+          },
+        ],
+      };
+
+    case 'bse-chse-odisha-percentage-calculator':
+      return {
+        crossHeading: 'Odisha Board & Admission Checkers',
+        quickFacts: [
+          { label: 'Evaluation Denominator', value: '600 Marks (BSE 10th & CHSE +2)' },
+          { label: 'Division Tiers', value: '1st >=360 (60%) · 2nd >=270 · 3rd >=198' },
+          { label: 'CHSE Pass Rule', value: '4th Optional replaces 1 failed elective' },
+          { label: 'Admission Mapping', value: 'SAMS +2 / +3 · OJEE 45% · NEET 50%' },
+        ],
+        overviewHeading: `How BSE Odisha 10th & CHSE +2 Percentage, Grades & Division Formulas Work (${academicSession})`,
+        overviewParagraphs: [
+          `Both BSE Odisha HSC (Class 10) and CHSE Odisha +2 (Class 12) evaluate students on a 600-mark scale, awarding statutory 1st Division (360+ marks / 60%+), 2nd Division (270–359 / 45%+), and 3rd Division (198–269 / 33%+). On the CHSE +2 marksheet, a passed 4th Optional subject automatically replaces an unpassed Core Elective inside the 600-mark total.`,
+          `When applying beyond Odisha state portals—such as CBSE/CUET-UG (Best-of-5 / 500 marks), JoSAA NIT/IIT counselling (PCM + Language + 5th Subject >= 75%), or NEET-UG (PCB >= 50% aggregate)—students must verify specific subject-group aggregates separately from overall 600-mark division percentage.`,
+        ],
+        patternTable: {
+          heading: 'Official Odisha 600-Mark Division & Grade Conversion Reference',
+          intro: 'Quick lookup across BSE HSC grades and CHSE +2 aggregate benchmarks.',
+          columns: ['600-Mark Score Range', 'Percentage Band', 'Odisha Division / BSE HSC Grade'],
+          rows: [
+            ['540 – 600 Marks', '90.00% – 100.00%', '1st Division · BSE Grade A1'],
+            ['480 – 539 Marks', '80.00% – 89.83%', '1st Division · BSE Grade A2'],
+            ['360 – 479 Marks', '60.00% – 79.83%', '1st Division (B1/B2) · e-Medhabruti >=60% Eligible'],
+            ['270 – 359 Marks', '45.00% – 59.83%', '2nd Division (C/D) · OJEE 45% PCM Eligible'],
+            ['198 – 269 Marks', '33.00% – 44.83%', '3rd Division (E) · Reserved NEET 40% PCB Eligible'],
+          ],
+        },
+        secondaryTable: {
+          heading: 'Subject-Aggregate Formulas for Major Counselling Portals',
+          intro: 'Avoid CAF calculation errors by applying each authority’s exact rule.',
+          columns: ['Portal / Scholarship', 'Calculation Method', 'Critical Threshold'],
+          rows: [
+            ['SAMS Odisha +2 / +3 CAF', 'Total marks secured ÷ 600 × 100 (+ weightage)', 'College & Hons stream-specific merit cutoffs'],
+            ['JoSAA (NIT / IIT / IIIT)', '(Phy + Chem + Maths + Language + 5th Sub) ÷ 500', '75% Gen/EWS/OBC or 65% SC/ST (or Top 20%ile)'],
+            ['NEET-UG MBBS / BDS', '(Phy + Chem + Bio theory+practical) ÷ 300', '50% PCB General; 40% SC/ST/OBC; 45% PwD'],
+            ['OSSP e-Medhabruti UG/Tech', 'Last qualifying exam % (600-mark scale)', 'Minimum 55%–60% qualifying marks + income <= ₹8L'],
+          ],
+        },
+        crossBoardLinks: [
+          { href: '/bse-odisha-10th/', title: 'BSE Odisha 10th HSC Guide', subtitle: 'Grading table & SAMS +2 linkage' },
+          { href: '/chse-odisha-plus-2/', title: 'CHSE Odisha +2 Guide', subtitle: '4th Optional rule & Instant exam' },
+          { href: '/sams-odisha-plus-3-admission/', title: 'SAMS +3 Degree Admissions', subtitle: 'B.Sc, B.Com & BA Honours portals' },
+        ],
+        faqs: [
+          {
+            question: 'Does CHSE Odisha include the 4th Optional subject in total 600 marks?',
+            answer: 'Yes. CHSE counts 2 Languages (200 marks) + 3 Electives (300 marks) + 1 Fourth Optional (or best 3 electives + 4th optional) on a 600-mark scale, allowing a passed 4th Optional to replace one failed elective.',
+          },
+          {
+            question: 'How does SAMS Odisha normalize CBSE/ICSE 500-mark scores alongside BSE 600-mark scores?',
+            answer: 'The SAMS portal automatically computes the candidate percentage from out-of-500 (CBSE/ICSE) and scales it comparably against out-of-600 BSE percentages plus verified NCC/NSS/Sports weightage.',
+          },
+        ],
+      };
+
+    case 'chse-odisha-plus-2-science-courses':
+      return {
+        crossHeading: 'CHSE Science & Entrance Directories',
+        quickFacts: [
+          { label: 'Core Electives', value: 'Physics · Chemistry · Maths (PCM) / Biology (PCB)' },
+          { label: 'Fourth Optional Choices', value: 'IT · Electronics · Biotechnology · Geology' },
+          { label: 'Key State Tests', value: 'OJEE · OUAT Entrance · DMET NEET-UG' },
+          { label: 'Flagship Targets', value: 'NIT Rourkela · OUTR · SCB · AIIMS · NISER' },
+        ],
+        overviewHeading: `CHSE +2 Science Electives & Career Scope (${academicSession}): PCM vs PCB Engineering, Medical & OUAT Routes`,
+        overviewParagraphs: [
+          `Under CHSE Odisha +2 Science, students take Compulsory English + MIL/Alternative English (200 marks) alongside Physics and Chemistry (70 Theory + 30 Practical each) plus Mathematics (80+20) and/or Biology (Botany 35 + Zoology 35 + 30 Practical).`,
+          `Pairing IT, Electronics, Statistics, or Biology as the 4th Optional protects your 600-mark aggregate while keeping doors open to B.Tech (JEE Main/OJEE), MBBS/BDS (NEET-UG 85% Odisha quota), B.Sc Agriculture (OUAT), and SAMS +3 Honours seats.`,
+        ],
+        patternTable: {
+          heading: `CHSE +2 Science Combination Mapping to Degree Admissions (${examYear})`,
+          intro: 'Match your CHSE Class 11–12 elective group to statutory UG portals.',
+          columns: ['CHSE +2 Group', '4th Optional Pairings', 'Eligible College Entrances & Portals'],
+          rows: [
+            ['PCM (Phy, Chem, Maths)', 'Biology / IT / Electronics / Stats', 'JEE Main (JoSAA), OJEE B.Tech, B.Arch (NATA), NDA, BCA'],
+            ['PCB (Phy, Chem, Biology)', 'Maths / Biotechnology / IT / Sanskrit', 'NEET-UG (AIIMS, SCB, MKCG, VIMSAR), OUAT, B.Sc Nursing'],
+            ['PCMB (All 4 Core Science)', 'English + MIL + P + C + M + Bio', 'Unlocks EVERY Engineering, Medical, OUAT, IISER & SAMS B.Sc seat'],
+          ],
+        },
+        secondaryTable: {
+          heading: 'Odisha State Entrance & Merit Cutoff Targets After +2 Science',
+          intro: 'Key minimum board marks needed across major Odisha science portals.',
+          columns: ['Counselling Authority', 'Board Marks Criterion', 'Top Admitting Colleges'],
+          rows: [
+            ['OJEE (ojee.nic.in)', '45% PCM (40% SC/ST) in +2 Science', 'OUTR Bhubaneswar, VSSUT Burla, IGIT Sarang, PMEC Berhampur'],
+            ['DMET / OJEE MBBS (85% Quota)', '50% PCB Gen (40% Reserved) + NEET Rank', 'SCB Cuttack, MKCG Berhampur, VIMSAR, Govt Medical Colleges'],
+            ['OUAT Entrance', '50% Aggregate in +2 Science (PCM/PCB)', 'OUAT Bhubaneswar (College of Agriculture, Veterinary, Forestry)'],
+          ],
+        },
+        crossBoardLinks: [
+          { href: '/btech-colleges-odisha/', title: 'B.Tech Colleges in Odisha', subtitle: 'OUTR, VSSUT, NITR & private rankings' },
+          { href: '/odisha-neet-ug-counselling/', title: 'Odisha NEET-UG 85% Counselling', subtitle: 'MBBS seat matrix & DMET rules' },
+          { href: '/agriculture-colleges-in-odisha/', title: 'Agriculture Colleges (OUAT)', subtitle: 'B.Sc Agriculture & allied seats' },
+        ],
+        faqs: [
+          {
+            question: 'Is +2 Science CHSE syllabus enough to crack OJEE and OUAT without extra books?',
+            answer: 'Yes. CHSE +2 Physics, Chemistry, Mathematics, and Biology units mirror NCERT fundamentals directly tested in OUAT Entrance and OJEE; supplementing with timed NCERT Exemplar MCQs maximizes rank.',
+          },
+          {
+            question: 'Does failing in Maths/Physics fail a student who passed the 4th Optional in CHSE Science?',
+            answer: 'Passing the 4th Optional grants a pass certificate under CHSE rules by substituting 1 failed elective, but professional entrances (JoSAA/OJEE/NEET) explicitly require passing marks in Physics, Chemistry, and Maths/Biology.',
+          },
+        ],
+      };
+
+    case 'chse-odisha-plus-2-commerce-arts-courses':
+      return {
+        crossHeading: 'SAMS +3 Commerce, Arts & Law Hubs',
+        quickFacts: [
+          { label: 'Evaluation Scheme', value: '80 Theory + 20 Project / Internal' },
+          { label: 'Primary Admission Portal', value: 'degree.samsodisha.gov.in (+3 Hons)' },
+          { label: 'Commerce Electives', value: 'Accountancy · BSM · Costing · BMS' },
+          { label: 'Arts Electives', value: 'History · Pol. Sci · Econ · Education · Logic' },
+        ],
+        overviewHeading: `CHSE Odisha +2 Commerce & Arts Courses (${academicSession}): SAMS +3 Cutoffs, B.Com, BA Hons, BBA & Law`,
+        overviewParagraphs: [
+          `CHSE Odisha +2 Commerce and Arts follow the 80 Theory + 20 Internal/Project model per 100-mark paper (600 marks total including Compulsory Languages). Because fewer lab constraints apply, consistent answers in Groups A–D frequently yield 75%–90%+ board aggregates.`,
+          `Strong 1st Division (+2 percentage >= 60%–85%+) unlocks premier Honours seats through SAMS Odisha +3 at Ravenshaw University (Cuttack), BJB Autonomous College (Bhubaneswar), Rama Devi Women’s University, FM Autonomous (Balasore), and GM University (Sambalpur), plus eligibility for OSSP e-Medhabruti UG grants.`,
+        ],
+        patternTable: {
+          heading: `CHSE +2 Commerce & Arts Structure to +3 Honours Mapping (${examYear})`,
+          intro: 'Subject combinations and higher-education destinations across Odisha campuses.',
+          columns: ['CHSE +2 Stream', 'Key Elective Subjects (80T + 20IA)', 'Target +3 / Professional Courses'],
+          rows: [
+            ['CHSE +2 Commerce', 'Accountancy, Business Studies & Mgmt, Business Maths/Stat, Costing', 'B.Com (Hons), BBA, CA, CS, CMA, Integrated MBA, BBA LLB'],
+            ['CHSE +2 Arts (Humanities)', 'Political Science, History, Economics, Education, Odia/Eng, Sociology', 'BA (Hons), 4-Yr ITEP B.Ed, 5-Yr BA LLB (CLAT), Mass Comm'],
+            ['Vocational Stream (+2)', 'Accounting/Auditing, Office Mgmt, Banking, IT Applications', 'B.Com, BBA, BCA & SAMS skill-linked degree tracks'],
+          ],
+        },
+        secondaryTable: {
+          heading: 'SAMS Odisha +3 & Career Pathways After +2 Commerce / Arts',
+          intro: 'Top autonomous universities and professional portals for CHSE pass-outs.',
+          columns: ['Target Degree / Career', 'Premier Odisha Institutions', 'Directory Link'],
+          rows: [
+            ['B.Com (Hons) & Accounting', 'Ravenshaw Cuttack, BJB Autonomous, RDWU, Khalikote Univ', '/top-bcom-colleges-in-odisha/'],
+            ['BA (Hons) & Civil Prep', 'Utkal Univ Affiliated Govt Colleges, GM Univ, BJB, Ravenshaw', '/top-ba-colleges-in-odisha/'],
+            ['Management & Law', 'XIM Univ, KIIT, NLUO Cuttack (CLAT), Madhusudan Law Univ', '/law-colleges-in-odisha/'],
+          ],
+        },
+        crossBoardLinks: [
+          { href: '/sams-odisha-plus-3-admission/', title: 'SAMS Odisha +3 Admission Guide', subtitle: 'Cutoff trends & CAF allotment flow' },
+          { href: '/top-bcom-colleges-in-odisha/', title: 'Top B.Com Colleges Odisha', subtitle: 'Honours cutoffs & Govt autonomous colleges' },
+          { href: '/top-ba-colleges-in-odisha/', title: 'Top BA Colleges Odisha', subtitle: 'Humanities departments & SAMS seats' },
+        ],
+        faqs: [
+          {
+            question: 'What +2 percentage is safe for B.Com or BA Honours at BJB Autonomous and Ravenshaw?',
+            answer: 'General-category General/Honours cutoffs for flagship B.Com, English, Economics, and Political Science seats at Ravenshaw University and BJB Autonomous typically fall in the 78%–90%+ range depending on annual CHSE/CBSE applicant density.',
+          },
+          {
+            question: 'Can CHSE +2 Arts and Commerce students apply for OSSP e-Medhabruti scholarship?',
+            answer: 'Yes. Odisha domicile +2 Arts/Commerce graduates entering full-time UG (+3 BA/B.Com/BBA/BCA/LLB) with qualifying board marks and family income <= ₹8 Lakh qualify for e-Medhabruti UG grants on scholarship.odisha.gov.in.',
           },
         ],
       };

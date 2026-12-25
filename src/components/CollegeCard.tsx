@@ -44,10 +44,12 @@ export function CollegeCard({
   college,
   priorityCourses,
   priorityExams,
+  priorityLogo = false,
 }: {
   college: CollegeCardCollege;
   priorityCourses?: string[];
   priorityExams?: string[];
+  priorityLogo?: boolean;
 }) {
   const { shortlistedSlugs, compareSlugs, toggleShortlist, toggleCompare } = useDirectory();
   const isSaved = shortlistedSlugs.includes(college.slug);
@@ -137,6 +139,7 @@ export function CollegeCard({
           logoUrl={college.logoUrl}
           ownership={college.ownership}
           size="md"
+          priority={priorityLogo}
         />
         <div className="min-w-0 flex-1">
           <h3 className="line-clamp-2 min-h-[2.6rem] text-[14px] font-semibold leading-[1.3] text-[#0f172a] sm:text-[15px]">

@@ -228,57 +228,44 @@ export function buildDeepPageFaqs(
   examYear: number,
   academicSession: string,
 ): FaqItem[] {
+  const isAfterCourses = slug.startsWith('courses-after-');
+  if (isAfterCourses || existingFaqs.length >= 4) {
+    return existingFaqs.slice(0, 8);
+  }
+
   const isClass10 = slug.includes('10');
   const isClass12 = slug.includes('12');
 
-  const pool: FaqItem[] = [
-    {
-      question: `Which official CBSE websites should I check for ${examYear} syllabus, date sheets, and results?`,
-      answer: `Check cbse.gov.in (main website for circulars & date sheets), cbseacademic.nic.in (${academicSession} syllabus, SQPs & Marking Schemes), cbseresults.nic.in / results.cbse.nic.in (scorecards), and digilocker.gov.in (digital marksheets).`,
-    },
-    {
-      question: `How can students download the DigiLocker CBSE result marksheet and migration certificate in ${examYear}?`,
-      answer: `Activate your DigiLocker account at digilocker.gov.in with your school-issued 6-digit Security PIN or registered mobile number, pick Central Board of Secondary Education, enter your Roll Number and Year ${examYear}, and download the digitally signed PDF marksheet.`,
-    },
-    {
-      question: isClass10
-        ? `How many previous year question papers and sample papers should Class 10 students solve for ${examYear}?`
-        : isClass12
-          ? `Which reference books pair best with NCERT books Class 12 for ${examYear} board exams?`
-          : `How do Oswaal, Educart, and SL Arora complement NCERT books for CBSE ${examYear}?`,
-      answer: isClass10
-        ? `First finish NCERT textbooks and NCERT solutions for Class 10 Maths/Science, then solve the official ${academicSession} SQP on cbseacademic.nic.in plus at least 5 years of 10th CBSE previous year question papers (including 10th CBSE Maths question paper sets) under 3-hour exam timing.`
-        : isClass12
-          ? `Prioritize NCERT Physics, Chemistry, and Biology textbooks plus self-made Solutions Class 12 notes and Biology Class 12 notes. Pair NCERT with SL Arora Physics Class 12 for extra numericals and official ${academicSession} SQPs for 50% competency practice.`
-          : `NCERT textbooks remain the primary board exam source. Students add Oswaal books for Class 10 / Educart Class 10 question banks and SL Arora Physics Class 12 strictly for additional competency-based drills and timed mock tests.`,
-    },
-    {
-      question: 'When is the CBSE board result date expected for Class 10 and Class 12 in 2027?',
-      answer: 'Class 10 Phase 1 results are expected in April 2027, Class 12 results in May 2027, and Class 10 Phase 2 consolidated results in June 2027 on cbseresults.nic.in and DigiLocker.',
-    },
-    {
-      question: 'How do I search verified CBSE schools near me for Class 9–12 admissions?',
-      answer: 'Search by state, district, or pin code on the official CBSE SARAS affiliation directory (saras.cbse.gov.in) to confirm valid affiliation status and approved senior secondary streams before applying.',
-    },
-    {
-      question: 'Is 75% attendance compulsory to appear in CBSE Board Exams 2027?',
-      answer: 'Yes. Regular students need at least 75% attendance compiled up to January 1, 2027. Up to 25% condonation is allowed only for documented medical emergencies or authorized sports events routed through the school to the Regional Office.',
-    },
-    {
-      question: 'Does CBSE publish an official percentage or topper list?',
-      answer: 'No. CBSE does not publish an overall percentage, division, or topper list. Schools and admission portals compute Best-of-5 (English + highest 4 subjects), while JoSAA checks PCM + Language + 5th subject and NEET-UG checks PCB aggregate.',
-    },
-  ];
+  const contextualBonus: FaqItem[] = isClass10
+    ? [
+        {
+          question: `Where are CBSE Class 10 ${academicSession} official Sample Papers (SQP) and Marking Schemes released?`,
+          answer: `CBSE publishes free subject-wise Class 10 Sample Question Papers (SQP) and stepwise Marking Schemes on cbseacademic.nic.in under the Question Bank & SQP menu.`,
+        },
+      ]
+    : isClass12
+      ? [
+          {
+            question: `How do I download the DigiLocker CBSE Class 12 marksheet and migration certificate in ${examYear}?`,
+            answer: `Activate your DigiLocker account at digilocker.gov.in using your school-issued 6-digit Security PIN or registered mobile number, pick Central Board of Secondary Education, enter your Roll Number and ${examYear}, and download the signed PDF documents for JoSAA, NEET, or CUET.`,
+          },
+        ]
+      : [
+          {
+            question: `Which official CBSE websites handle ${examYear} circulars, syllabus, and results?`,
+            answer: `Check cbse.gov.in for circulars and date sheets, cbseacademic.nic.in for ${academicSession} syllabus and SQPs, and cbseresults.nic.in plus DigiLocker for digital scorecards.`,
+          },
+        ];
 
   const merged: FaqItem[] = [];
   const seen = new Set<string>();
-  for (const item of [...existingFaqs, ...pool]) {
+  for (const item of [...existingFaqs, ...contextualBonus]) {
     const key = item.question.toLowerCase();
     if (!seen.has(key)) {
       seen.add(key);
       merged.push(item);
     }
-    if (merged.length >= 9) break;
+    if (merged.length >= 8) break;
   }
   return merged;
 }

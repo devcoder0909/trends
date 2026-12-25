@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
-import { getPublishedColleges, isFlagshipCollege } from '@/lib/data/colleges';
+import { getMasterCollegesMap, getPublishedColleges, isFlagshipCollege } from '@/lib/data/colleges';
+import { collegeSubPageHasData } from '@/lib/seo/seo-core';
 import { getAllProgrammaticCoursePages } from '@/lib/seo/programmatic-taxonomy';
 import { getUnifiedCbsePages } from '@/lib/seo/cbse';
 import {
@@ -9,16 +10,17 @@ import {
 } from '@/lib/seo/expansion';
 import { getComparisonPages, getUnifiedFlatPages } from '@/lib/seo/pillars';
 import { getAllNews } from '@/lib/news';
-import { EXAM_SPOKE_SECTIONS, getAllExams } from '@/lib/exams';
+import { getAllExams } from '@/lib/exams';
 import { DEDICATED_BOARD_PROFILES } from '@/lib/seo/india-boards';
 import { buildCanonical } from '@/lib/seo/meta';
 
 export const dynamic = 'force-static';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [colleges, unifiedPages, programmaticCourses, cbsePages, boardPillars, examHubs, interactiveTools, comparisonPages, newsPosts, nationalExams] =
+  const [colleges, masterMap, unifiedPages, programmaticCourses, cbsePages, boardPillars, examHubs, interactiveTools, comparisonPages, newsPosts, nationalExams] =
     await Promise.all([
       getPublishedColleges(),
+      getMasterCollegesMap(),
       getUnifiedFlatPages(),
       getAllProgrammaticCoursePages(),
       getUnifiedCbsePages(),
@@ -116,28 +118,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.4,
     },
     {
-      url: buildCanonical('/contact/'),
-      lastModified: '2026-12-14',
-      changeFrequency: 'monthly',
-      priority: 0.4,
-    },
-    {
       url: buildCanonical('/editorial-policy-and-data-sources/'),
       lastModified: '2026-12-14',
       changeFrequency: 'monthly',
       priority: 0.5,
-    },
-    {
-      url: buildCanonical('/privacy-policy/'),
-      lastModified: '2026-12-14',
-      changeFrequency: 'monthly',
-      priority: 0.4,
-    },
-    {
-      url: buildCanonical('/disclaimer/'),
-      lastModified: '2026-12-14',
-      changeFrequency: 'monthly',
-      priority: 0.4,
     },
   ];
 
@@ -187,14 +171,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'daily',
       priority: 0.9,
     });
-    for (const section of EXAM_SPOKE_SECTIONS) {
-      entries.push({
-        url: buildCanonical(`/exams/${exam.slug}/${section}/`),
-        lastModified: exam.lastUpdated,
-        changeFrequency: 'weekly',
-        priority: 0.8,
-      });
-    }
   }
 
   for (const exam of examHubs) {
@@ -250,15 +226,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     });
 
-    if (isFlagshipCollege(col.slug)) {
-      for (const tab of ['fees', 'cutoff', 'placements', 'courses'] as const) {
-        entries.push({
-          url: buildCanonical(`/colleges/${col.slug}/${tab}/`),
-          lastModified: col.lastSubstantiveUpdate,
-          changeFrequency: 'monthly',
-          priority: 0.7,
-        });
-      }
+    if (
+      isFlagshipCollege(col.slug) &&
+      collegeSubPageHasData(col, masterMap.get(col.slug), 'cutoff')
+    ) {
+      entries.push({
+        url: buildCanonical(`/colleges/${col.slug}/cutoff/`),
+        lastModified: col.lastSubstantiveUpdate,
+        changeFrequency: 'monthly',
+        priority: 0.7,
+      });
     }
   }
 

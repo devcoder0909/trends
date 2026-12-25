@@ -30,6 +30,9 @@ export function CategorySeoArticle({ article }: CategorySeoArticleProps) {
       aria-label={article.title}
       className="mt-3 space-y-3 border-t border-slate-100 pt-3 text-xs leading-relaxed text-[#475569] sm:text-sm"
     >
+      <h2 className="text-base font-semibold tracking-tight text-[#0f172a] sm:text-lg">
+        {article.title}
+      </h2>
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         {article.sections.map((section) => (
           <section key={section.heading} className="space-y-2">

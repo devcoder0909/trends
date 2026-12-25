@@ -396,10 +396,30 @@ test('AEO/GEO Quick Facts tables, comparison verdict summaries, llms.txt, and AI
   }
 
   const llmsTxt = await fs.readFile(path.resolve('out/llms.txt'), 'utf8');
+  const publicLlmsTxt = await fs.readFile(path.resolve('public/llms.txt'), 'utf8');
+  assert.equal(llmsTxt, publicLlmsTxt, 'out/llms.txt and public/llms.txt must stay identically synced');
   assert.equal(llmsTxt.includes('https://trendingrightnow.online/'), true);
   assert.equal(llmsTxt.includes('/ojee-counselling-odisha/'), true);
   assert.equal(llmsTxt.includes('/cbse-board/'), true);
   assert.equal(llmsTxt.includes('/chse-board/'), true);
+  assert.equal(llmsTxt.includes('/bse-odisha-10th/'), true);
+  assert.equal(llmsTxt.includes('/chse-odisha-plus-2/'), true);
+  assert.equal(llmsTxt.includes('/cbse-class-10/'), true);
+  assert.equal(llmsTxt.includes('/cbse-class-12/'), true);
+  assert.equal(llmsTxt.includes('/boards/odisha/'), true);
+
+  // Verify 100% of URLs in every child sitemap appear in out/llms.txt
+  const sitemapFiles = (await fs.readdir(path.resolve('out'))).filter(
+    (name) => /^sitemap.*\.xml$/i.test(name) && name !== 'sitemap.xml',
+  );
+  assert.equal(sitemapFiles.length > 0, true, 'Expected section sitemap XML files');
+  for (const smFile of sitemapFiles) {
+    const smXml = await fs.readFile(path.resolve('out', smFile), 'utf8');
+    const locs = Array.from(smXml.matchAll(/<loc>([^<]+)<\/loc>/gi)).map((m) => m[1].trim());
+    for (const loc of locs) {
+      assert.equal(llmsTxt.includes(`(${loc})`), true, `llms.txt missing sitemap URL from ${smFile}: ${loc}`);
+    }
+  }
 
   const robotsTxt = await fs.readFile(path.resolve('out/robots.txt'), 'utf8');
   assert.equal(robotsTxt.includes('User-agent: Googlebot'), true);
@@ -431,7 +451,18 @@ test('AEO/GEO Quick Facts tables, comparison verdict summaries, llms.txt, and AI
 
 test('CBSE Board Exams 2027 hub and child pages render SSR tables, micro-FAQs, funnel strip, and valid links', async () => {
   const cbseHub = await fs.readFile(path.resolve('out/cbse-board/index.html'), 'utf8');
+  assert.equal(cbseHub.includes('CBSE Class 10 &amp; 12 Exam 2027'), true, '/cbse-board/ title must target Class 10 & 12');
   assert.equal(cbseHub.includes('CBSE Board Exams 2027: Date Sheet (Released)'), true);
+  assert.equal(cbseHub.includes('href="/cbse-class-10/"'), true, '/cbse-board/ must link directly to /cbse-class-10/');
+  assert.equal(cbseHub.includes('href="/cbse-class-12/"'), true, '/cbse-board/ must link directly to /cbse-class-12/');
+
+  const chseHubCheck = await fs.readFile(path.resolve('out/chse-board/index.html'), 'utf8');
+  assert.equal(chseHubCheck.includes('CHSE Odisha 10th &amp; 12th (+2) 2027'), true, '/chse-board/ title must target 10th & 12th');
+  assert.equal(chseHubCheck.includes('href="/bse-odisha-10th/"'), true, '/chse-board/ must link directly to /bse-odisha-10th/');
+  assert.equal(chseHubCheck.includes('href="/chse-odisha-plus-2/"'), true, '/chse-board/ must link directly to /chse-odisha-plus-2/');
+
+  const phyHtml = await fs.readFile(path.resolve('out/cbse-class-12-physics-syllabus-sample-paper/index.html'), 'utf8');
+  assert.equal(phyHtml.includes('See verified fees and courses'), false, 'CBSE subject page must not fall back to generic college description');
   assert.equal(cbseHub.includes('<time dateTime="') || cbseHub.includes('<time datetime="'), true, 'Missing <time> trust stamp');
   assert.equal(cbseHub.includes('Editorial Desk'), true);
   assert.equal(cbseHub.includes('aria-label="CBSE hub section jump navigation"'), true);
@@ -604,7 +635,9 @@ test('All-India /exams directory, 6 exam hubs, 24 spokes, estimator tool, and ex
     for (const sp of spokes) {
       const spokePath = path.resolve('out/exams', slug, sp, 'index.html');
       assert.equal((await fs.stat(spokePath)).isFile(), true, `Missing spoke /exams/${slug}/${sp}/`);
-      assert.equal(sitemapExams.includes(`/exams/${slug}/${sp}/`), true, `Spoke missing from sitemap: ${slug}/${sp}`);
+      const spHtml = await fs.readFile(spokePath, 'utf8');
+      assert.match(spHtml, /<meta\s+name="robots"\s+content="[^"]*noindex/i, `Consolidated spoke must be noindex: ${slug}/${sp}`);
+      assert.equal(sitemapExams.includes(`/exams/${slug}/${sp}/`), false, `Noindexed spoke must not clutter sitemap: ${slug}/${sp}`);
     }
   }
 

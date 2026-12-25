@@ -64,10 +64,12 @@ test('built Next.js HTML pages satisfy 30-60 title, 140-155 desc, canonical, H1,
     );
     assert.equal(html.includes('odisha.collegesdirectory.in'), false, `${rel}: stale domain leaked into HTML`);
     const isCollegeSubPage = /^\/colleges\/[^/]+\/(fees|cutoff|placements|courses)\/$/.test(rel);
+    const isExamSpokePage = /^\/exams\/[^/]+\/(dates|syllabus|cutoff|accepting-colleges)\/$/.test(rel);
+    const isUtilityNoindexPage = ['/contact/', '/privacy-policy/', '/disclaimer/'].includes(rel);
     const isAdminPage = rel.startsWith('/admin/');
     if (isAdminPage) {
       assert.match(robots || '', /noindex/i, `${rel}: admin utility page must be noindex`);
-    } else if (isCollegeSubPage) {
+    } else if (isCollegeSubPage || isExamSpokePage || isUtilityNoindexPage) {
       assert.match(robots || '', /^(index|noindex),\s*follow/i, `${rel}: invalid robots directive`);
     } else {
       assert.match(robots || '', /index,\s*follow/i, `${rel} must be indexable`);
@@ -176,7 +178,11 @@ test('sitemap.xml excludes draft/404 pages and covers all 68 researched keyword 
     assert.ok(locs.has(t.fullSlug), `Tool URL "${t.fullSlug}" missing from sitemap.xml`);
   }
   for (const tr of expansion.trustPages) {
-    assert.ok(locs.has(tr.fullSlug), `Trust URL "${tr.fullSlug}" missing from sitemap.xml`);
+    const trHtml = await fs.readFile(path.join(outDir, tr.slug, 'index.html'), 'utf8');
+    const trRobots = trHtml.match(/<meta\s+name="robots"\s+content="([^"]*)"/i)?.[1] || '';
+    if (!/noindex/i.test(trRobots)) {
+      assert.ok(locs.has(tr.fullSlug), `Trust URL "${tr.fullSlug}" missing from sitemap.xml`);
+    }
   }
 
   // Zero-orphan check: every non-root URL in sitemap.xml must have >= 1 <main> inlink across out/

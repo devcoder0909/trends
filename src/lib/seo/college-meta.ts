@@ -62,7 +62,6 @@ export function getCollegeSubPageMetadata(
   const short = (college.shortName || college.name).trim();
   const degrees = college.courses.map((c) => c.degree).slice(0, 2).join(', ') || 'Courses';
   const exams = college.admission.acceptedExams.value?.slice(0, 2).join(' & ') || 'Entrance';
-  const hasData = collegeSubPageHasData(college, master, tab);
 
   if (tab === 'fees') {
     return buildNextMetadata({
@@ -73,12 +72,13 @@ export function getCollegeSubPageMetadata(
       ],
       description: `Review ${college.name} total course fees for ${academicSession} across ${degrees}. Official scholarship and fee circular references are linked on this page.`,
       pathname: `/colleges/${college.slug}/fees/`,
-      noindex: !hasData,
+      noindex: true,
       type: 'website',
     });
   }
 
   if (tab === 'cutoff') {
+    const hasCutoffData = collegeSubPageHasData(college, master, 'cutoff');
     return buildNextMetadata({
       titleCandidates: [
         `${short} Counseling & Cutoff Guide ${admissionYear}`,
@@ -87,7 +87,7 @@ export function getCollegeSubPageMetadata(
       ],
       description: `View ${college.name} admission routes via ${exams} for ${admissionYear}. Official state and central counseling authorities publish final closing ranks.`,
       pathname: `/colleges/${college.slug}/cutoff/`,
-      noindex: !hasData,
+      noindex: !hasCutoffData,
       type: 'website',
     });
   }
@@ -101,7 +101,7 @@ export function getCollegeSubPageMetadata(
       ],
       description: `${short} ${currentYear} placement report: verified salary packages, top recruiters, NIRF career outcomes, and official campus disclosure links.`,
       pathname: `/colleges/${college.slug}/placements/`,
-      noindex: !hasData,
+      noindex: true,
       type: 'website',
     });
   }
@@ -114,7 +114,7 @@ export function getCollegeSubPageMetadata(
     ],
     description: `Browse verified programs offered at ${college.name} for ${academicSession} across ${degrees}. Includes duration, entrance exams, and eligibility norms.`,
     pathname: `/colleges/${college.slug}/courses/`,
-    noindex: !hasData,
+    noindex: true,
     type: 'website',
   });
 }

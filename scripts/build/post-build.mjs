@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { generateSectionSitemaps } from './generate-sitemaps.mjs';
+import { generateLlmsFiles } from './generate-llms.mjs';
 
 async function walkHtml(dir) {
   const entries = await fs.readdir(dir, { withFileTypes: true });
@@ -114,11 +115,15 @@ async function main() {
   }
 
   const { totalUrls, sections } = await generateSectionSitemaps(outDir, htmlFiles);
+  const llmsResult = await generateLlmsFiles(outDir, htmlFiles);
 
   const robotsTxt = await fs.readFile(path.join(outDir, 'robots.txt'), 'utf8');
   if (!robotsTxt.includes('Sitemap:')) {
     errors.push('out/robots.txt missing Sitemap directive.');
   }
+  console.log(
+    `[llms] Synced out/llms.txt & public/llms.txt (${llmsResult.totalUrls} canonical URLs, ${llmsResult.sitemapUrls} sitemap URLs, ${llmsResult.feedCount} feeds).`,
+  );
 
   const reportDir = path.resolve('reports');
   await fs.mkdir(reportDir, { recursive: true });

@@ -8,8 +8,8 @@ const TOKEN_URL = 'https://oauth2.googleapis.com/token';
 const GSC_SCOPE = 'https://www.googleapis.com/auth/webmasters';
 const WEBMASTERS_BASE = 'https://www.googleapis.com/webmasters/v3';
 const INSPECT_URL = 'https://searchconsole.googleapis.com/v1/urlInspection/index:inspect';
-const DEFAULT_INSPECT_LIMIT = 25;
-const INSPECT_DELAY_MS = 300;
+const DEFAULT_INSPECT_LIMIT = 100;
+const INSPECT_DELAY_MS = 250;
 
 function base64Url(input) {
   return Buffer.from(input)
@@ -109,6 +109,30 @@ async function submitSitemap(siteUrl, feedPath, accessToken) {
   return { ok: false, status: res.status, body: await res.text() };
 }
 
+async function fetchSitemapsReport(siteUrl, accessToken) {
+  const endpoint = `${WEBMASTERS_BASE}/sites/${encodeURIComponent(siteUrl)}/sitemaps`;
+  const res = await fetch(endpoint, {
+    headers: { Authorization: `Bearer ${accessToken}` },
+  });
+  if (!res.ok) return null;
+  try {
+    const data = await res.json();
+    const list = Array.isArray(data.sitemap) ? data.sitemap : [];
+    return list.map((s) => ({
+      path: s.path || null,
+      lastSubmitted: s.lastSubmitted || null,
+      lastDownloaded: s.lastDownloaded || null,
+      isPending: Boolean(s.isPending),
+      isSitemapsIndex: Boolean(s.isSitemapsIndex),
+      errors: Number(s.errors || 0),
+      warnings: Number(s.warnings || 0),
+      contents: Array.isArray(s.contents) ? s.contents : [],
+    }));
+  } catch {
+    return null;
+  }
+}
+
 async function inspectUrl(siteUrl, inspectionUrl, accessToken) {
   const res = await fetch(INSPECT_URL, {
     method: 'POST',
@@ -136,6 +160,12 @@ async function inspectUrl(siteUrl, inspectionUrl, accessToken) {
       coverageState: idx.coverageState || null,
       indexingState: idx.indexingState || null,
       lastCrawlTime: idx.lastCrawlTime || null,
+      robotsTxtState: idx.robotsTxtState || null,
+      pageFetchState: idx.pageFetchState || null,
+      googleCanonical: idx.googleCanonical || null,
+      userCanonical: idx.userCanonical || null,
+      crawledAs: idx.crawledAs || null,
+      referringUrlsCount: Array.isArray(idx.referringUrls) ? idx.referringUrls.length : 0,
     };
   } catch {
     return { ok: false, status: res.status, body: 'Invalid JSON response from URL Inspection API' };
@@ -233,10 +263,16 @@ async function main() {
       item.gscCoverageState = res.coverageState;
       item.gscIndexingState = res.indexingState;
       item.gscLastCrawlTime = res.lastCrawlTime;
+      item.gscRobotsTxtState = res.robotsTxtState;
+      item.gscPageFetchState = res.pageFetchState;
+      item.gscGoogleCanonical = res.googleCanonical;
+      item.gscUserCanonical = res.userCanonical;
+      item.gscCrawledAs = res.crawledAs;
+      item.gscReferringUrlsCount = res.referringUrlsCount;
       item.inspectedHash = item.contentHash || null;
       item.lastInspectedAt = new Date().toISOString();
       item.lastError = null;
-      console.log(`  [Inspect ${res.verdict}] ${item.url} (${res.coverageState || 'n/a'})`);
+      console.log(`  [Inspect ${res.verdict}] ${item.url} (${res.coverageState || 'n/a'} | fetch=${res.pageFetchState || 'n/a'})`);
     } else {
       inspectFail++;
       item.retryCount = (item.retryCount || 0) + 1;
@@ -258,11 +294,14 @@ async function main() {
         ? 'partial_error'
         : 'error';
 
+  const liveSitemapsReport = await fetchSitemapsReport(property, accessToken);
+
   queueDoc.gsc = {
     status,
     property,
     lastSyncAt: new Date().toISOString(),
     sitemapsSubmitted,
+    liveSitemapsReport,
     inspectedThisRun: inspectOk,
     inspectionErrorsThisRun: inspectFail,
     abortedEarly,

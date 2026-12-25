@@ -20,10 +20,10 @@ export async function generateMetadata(): Promise<Metadata> {
   const { admissionYear, academicSession } = getSeoYear();
   return buildNextMetadata({
     titleCandidates: [
-      `CHSE Odisha +2 ${admissionYear}: Admit Card, Dates & Syllabus`,
-      `CHSE Odisha +2 & BSE 10th ${academicSession}: Official Guide`,
+      `CHSE Odisha 10th & 12th (+2) ${admissionYear}: Admit Card & Dates`,
+      `CHSE 10th & 12th Odisha ${admissionYear}: Result, Dates & SAMS`,
     ],
-    description: `CHSE Odisha +2 & BSE 10th ${admissionYear}: Dec 16 admit card, Feb 16–Mar 31 exam dates, 600-mark pattern, 4th optional rule, CHSE vs CBSE & SAMS guide.`,
+    description: `CHSE Odisha Class 10 (BSE HSC) & Class 12 (+2) ${admissionYear}: Dec 16 admit card, Feb 16–Mar 31 dates, 600-mark pattern, 4th optional & SAMS +2/+3 admission guide.`,
     pathname: '/chse-board/',
     type: 'article',
     image: '/images/news/chse-odisha-admit-card-2027.jpg',
@@ -46,9 +46,9 @@ export default async function ChseBoardHubPage() {
     { name: 'CHSE Odisha Board', url: canonical },
   ];
 
-  const h1 = `CHSE Odisha +2 & BSE Odisha 10th Board Hub (${academicSession}): Result, Syllabus & SAMS Guide`;
+  const h1 = `CHSE Odisha 12th (+2) & BSE 10th Board Hub (${academicSession}): Admit Card, Result & SAMS`;
   const description =
-    `Official Odisha State Board education hub covering CHSE Odisha +2 (chseodisha.nic.in) and BSE Odisha Class 10 (HSC Matric — bseodisha.ac.in): 600-mark exam schemes, A1–F grades, 4th Optional substitution, Instant exam rules, SAMS +2/+3 cutoffs, and 600-mark percentage calculator.`;
+    `Official Odisha State Board education hub for Class 10 & Class 12: CHSE Odisha +2 / Class 12 (chseodisha.nic.in) and BSE Odisha Class 10 / HSC Matric (often searched as CHSE 10th — bseodisha.ac.in). Covers Dec 16 admit card release, Feb 16–Mar 31 theory dates, 600-mark exam schemes, A1–F grades, 4th Optional substitution, Instant exam rules, SAMS +2/+3 cutoffs, and 600-mark percentage calculator.`;
 
   const faqs: FaqItem[] = [
     {

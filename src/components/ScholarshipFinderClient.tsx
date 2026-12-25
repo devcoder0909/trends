@@ -14,6 +14,7 @@ const LEVELS = [
   'Technical / Professional (BTech/MBBS/MBA/MCA/BPharm/Nursing)',
   'PG (MA/MSc/MCom)',
   'Class 11–12 (+2)',
+  'Class 9–10',
   'Diploma / ITI',
 ] as const;
 
@@ -68,7 +69,7 @@ export function ScholarshipFinderClient({ schemes }: ScholarshipFinderClientProp
         </div>
         <Link
           href="/tools/odisha-college-fee-scholarship-roi-calculator/"
-          className="rounded-lg bg-[#ff5522] px-4 py-2 text-xs font-medium text-white transition hover:bg-[#e04416]"
+          className="rounded-lg bg-[#c2410c] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#9a3412]"
         >
           Open Net Fee &amp; ROI Calculator &rarr;
         </Link>
@@ -80,7 +81,7 @@ export function ScholarshipFinderClient({ schemes }: ScholarshipFinderClientProp
           <select
             value={selectedLevel}
             onChange={(e) => setSelectedLevel(e.target.value)}
-            className="rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-sm font-normal text-[#0f172a] focus:border-[#ff5522] focus:outline-none"
+            className="rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-sm font-normal text-[#0f172a] focus:border-[#c2410c] focus:outline-none"
           >
             {LEVELS.map((lvl) => (
               <option key={lvl} value={lvl}>
@@ -95,7 +96,7 @@ export function ScholarshipFinderClient({ schemes }: ScholarshipFinderClientProp
           <select
             value={selectedCategory}
             onChange={(e) => setSelectedCategory(e.target.value)}
-            className="rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-sm font-normal text-[#0f172a] focus:border-[#ff5522] focus:outline-none"
+            className="rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-sm font-normal text-[#0f172a] focus:border-[#c2410c] focus:outline-none"
           >
             {CATEGORIES.map((cat) => (
               <option key={cat} value={cat}>
@@ -110,7 +111,7 @@ export function ScholarshipFinderClient({ schemes }: ScholarshipFinderClientProp
           <select
             value={incomeBandRupees}
             onChange={(e) => setIncomeBandRupees(Number(e.target.value))}
-            className="rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-sm font-normal text-[#0f172a] focus:border-[#ff5522] focus:outline-none"
+            className="rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-sm font-normal text-[#0f172a] focus:border-[#c2410c] focus:outline-none"
           >
             {INCOME_BRACKETS.map((b) => (
               <option key={b.label} value={b.maxRupees}>
@@ -166,7 +167,7 @@ export function ScholarshipFinderClient({ schemes }: ScholarshipFinderClientProp
                         {s.benefitAmount}
                       </span>
                     </div>
-                    <div className="mt-1 text-xs font-medium text-[#ff5522]">{s.department}</div>
+                    <div className="mt-1 text-xs font-medium text-[#c2410c]">{s.department}</div>
                   </div>
                 </div>
                 <div className="mt-2 text-xs leading-relaxed text-[#475569]">

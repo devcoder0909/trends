@@ -19,6 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
       'Privacy policy detailing local storage preferences, analytics, and data protection practices.',
     descriptionExtension: 'Shortlist and compare lists stay in browser storage.',
     pathname: '/privacy-policy/',
+    noindex: true,
     type: 'article',
   });
 }

@@ -20,13 +20,13 @@
   "pincode": null,
   "institutionType": "Polytechnic",
   "ownership": "Private",
-  "officialWebsite": "http://www.diploma.biitgroup.org",
+  "officialWebsite": "https://diploma.biitgroup.org",
   "officialWebsiteUnavailableReason": null,
   "affiliation": [
     {
       "universityName": "State Council for Technical Education & Vocational Training (SCTE&VT), Odisha",
       "affiliationType": "Affiliated Polytechnic",
-      "sourceUrl": "http://www.diploma.biitgroup.org",
+      "sourceUrl": "https://diploma.biitgroup.org",
       "sourceOrganization": "Bhubaneswar Polytechnic",
       "sourceType": "official_college",
       "verifiedAt": "2026-12-14",
@@ -37,7 +37,7 @@
     {
       "body": "AICTE / SCTE&VT Odisha",
       "status": "Approved Diploma Institute",
-      "sourceUrl": "http://www.diploma.biitgroup.org",
+      "sourceUrl": "https://diploma.biitgroup.org",
       "sourceOrganization": "Bhubaneswar Polytechnic",
       "sourceType": "official_college",
       "verifiedAt": "2026-12-14",
@@ -96,7 +96,7 @@
   ],
   "facilities": {
     "value": ["Engineering Workshops", "Computer Lab", "Library"],
-    "sourceUrl": "http://www.diploma.biitgroup.org",
+    "sourceUrl": "https://diploma.biitgroup.org",
     "sourceOrganization": "Bhubaneswar Polytechnic",
     "sourceType": "official_college",
     "verifiedAt": "2026-12-14",
@@ -140,7 +140,7 @@
       "academicYear": "2025-26",
       "verificationStatus": "verified"
     },
-    "officialAdmissionUrl": "http://www.diploma.biitgroup.org"
+    "officialAdmissionUrl": "https://diploma.biitgroup.org"
   },
   "fees": {
     "currency": "INR",
@@ -201,7 +201,7 @@
       "sourceName": "Bhubaneswar Polytechnic Official Portal",
       "sourceOrganization": "Bhubaneswar Polytechnic",
       "sourceType": "official_college",
-      "sourceUrl": "http://www.diploma.biitgroup.org",
+      "sourceUrl": "https://diploma.biitgroup.org",
       "verifiedAt": "2026-12-14",
       "academicYear": "2025-26",
       "fieldsCovered": ["identity", "courses"]

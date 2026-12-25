@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15",
+  "generatedAt": "2026-12-25",
   "officialPortalUrl": "https://scholarship.odisha.gov.in",
   "portalName": "Odisha State Scholarship Portal (OSSP)",
   "departments": [
@@ -17,7 +17,7 @@
       "levels": ["UG (+3 BA/BSc/BCom/BBA/BCA)"],
       "eligibleCategories": ["General", "SC / ST", "OBC / SEBC / EBC"],
       "incomeLimitRupees": 800000,
-      "incomeLimitLabel": "Up to Rs 8,00,000 / year (revised ceiling; verify active notification)",
+      "incomeLimitLabel": "Up to Rs 8,00,000 / year (verify active Higher Ed notice)",
       "minMarksPercent": 60,
       "minMarksLabel": "60% or above in +2 / Class 12",
       "benefitAmount": "Rs 10,000 / year",
@@ -95,18 +95,85 @@
       "incomeLimitLabel": "Up to Rs 2,50,000 / year (SC/ST; verify OBC/SEBC slab on OSSP)",
       "minMarksPercent": 0,
       "minMarksLabel": "Promoted / Passed qualifying exam (minimum 50% norm for select OBC/SEBC slabs)",
-      "benefitAmount": "Tuition / Compulsory Fees + Maintenance Allowance (Day Scholar / Hosteller)",
+      "benefitAmount": "Tuition Fees + Maintenance Allowance (+ Freeship Card)",
       "courseDurationRule": "Annual application & renewal across Class 11 through PG/Professional/PhD",
       "domicileRequired": "Permanent resident of Odisha with valid Caste Certificate",
       "exclusions": "Cannot be combined with other full Post-Matric central/state scholarships for the same course.",
       "requiredDocuments": [
         "Aadhaar Card (NPCI DBT-seeded)",
+        "OSSP Freeship Card (for fresh Post-Matric admissions)",
         "Caste Certificate (SC / ST / OBC / SEBC)",
         "Income Certificate (Tahasildar)",
         "Odisha Resident Certificate",
         "Last Qualifying Exam Marksheet",
         "Institution Fee Receipt & Hostel Certificate (if Hosteller)",
         "Bank Account Passbook"
+      ]
+    },
+    {
+      "id": "pre-matric-sc-st-obc",
+      "name": "Pre-Matric Scholarship (Class 9–10 SC / ST / OBC / MBC)",
+      "department": "ST & SC Dev., Minorities & Backward Classes Welfare Dept.",
+      "levels": ["Class 9–10"],
+      "eligibleCategories": ["SC / ST", "OBC / SEBC / EBC"],
+      "incomeLimitRupees": 250000,
+      "incomeLimitLabel": "Up to Rs 2,50,000 / year (parents/guardian)",
+      "minMarksPercent": 0,
+      "minMarksLabel": "Regular full-time student in Class 9 or Class 10 at recognized school",
+      "benefitAmount": "Annual Academic Allowance + Hostel / Day-Scholar Stipend",
+      "courseDurationRule": "Annual fresh & renewal school-level scholarship (active window up to Jan 15, 2027)",
+      "domicileRequired": "Odisha domicile belonging to SC, ST, OBC, or MBC Welfare categories",
+      "exclusions": "Applies to regular school students in Classes 9–10 only; cannot overlap with parallel central pre-matric draws.",
+      "requiredDocuments": [
+        "Student Aadhaar Card (with Mobile OTP)",
+        "Caste Certificate & Income Certificate",
+        "School Bonafide / Enrollment Verification",
+        "Previous Class Pass Marksheet",
+        "NPCI-Seeded Bank Passbook (Student / Joint)"
+      ]
+    },
+    {
+      "id": "junior-merit-pathani-samanta",
+      "name": "Junior Merit (+2) & Pathani Samanta Math Talent (PMST)",
+      "department": "School & Mass Education Department",
+      "levels": ["Class 11–12 (+2)"],
+      "eligibleCategories": ["General", "SC / ST", "OBC / SEBC / EBC"],
+      "incomeLimitRupees": 800000,
+      "incomeLimitLabel": "Merit cutoff / PMST test qualified (check income rule per scheme)",
+      "minMarksPercent": 60,
+      "minMarksLabel": ">=60% in Class 10 for Junior Merit / PMST Odisha Merit List",
+      "benefitAmount": "Annual +2 Merit Scholarship (Fresh & Renewal)",
+      "courseDurationRule": "2-year Higher Secondary (+2) period (extended window up to Jan 15, 2027)",
+      "domicileRequired": "Permanent resident of Odisha enrolled in Higher Secondary (+2) schools/colleges",
+      "exclusions": "Junior Merit & Pathani Samanta Mathematics Talent require Higher Secondary verification via SAMS / school Principal.",
+      "requiredDocuments": [
+        "Aadhaar Card (NPCI DBT-seeded)",
+        "BSE Odisha / CBSE / ICSE Class 10 Marksheet",
+        "PMST Rank / Junior Merit Eligibility Record",
+        "+2 Admission Proof & College ID Card",
+        "Odisha Domicile & Bank Passbook"
+      ]
+    },
+    {
+      "id": "shahid-madho-singh-haath-kharcha",
+      "name": "Shahid Madho Singh Haath Kharcha Yojana (Class 9 & 11 ST)",
+      "department": "ST & SC Dev., Minorities & Backward Classes Welfare Dept.",
+      "levels": ["Class 9–10", "Class 11–12 (+2)"],
+      "eligibleCategories": ["SC / ST"],
+      "incomeLimitRupees": 250000,
+      "incomeLimitLabel": "Family income <= Rs 2,50,000 / year (ST students)",
+      "minMarksPercent": 0,
+      "minMarksLabel": "Fresh admission into Class 9 or Class 11 at recognized govt/aided school",
+      "benefitAmount": "Rs 5,000 One-Time Grant (Class 9 & Class 11)",
+      "courseDurationRule": "Disbursed as one-time pocket/retention assistance on Class 9 & Class 11 entry",
+      "domicileRequired": "ST domicile student of Odisha newly admitted in Class 9 or Class 11",
+      "exclusions": "Targeted ST retention incentive; generally compatible alongside standard Pre-Matric or Post-Matric scholarship support.",
+      "requiredDocuments": [
+        "Student Aadhaar Card",
+        "Scheduled Tribe (ST) Caste Certificate",
+        "Class 8 / Class 10 Promotion Certificate",
+        "Fresh Admission Receipt (Class 9 or Class 11)",
+        "NPCI-Mapped Bank Account Passbook"
       ]
     },
     {
@@ -141,6 +208,7 @@
       "name": "Nirman Shramik Kalyan Yojana (Education Assistance)",
       "department": "Labour & ESI Department (OB&OCWW Board)",
       "levels": [
+        "Class 9–10",
         "Class 11–12 (+2)",
         "UG (+3 BA/BSc/BCom/BBA/BCA)",
         "PG (MA/MSc/MCom)",
@@ -152,7 +220,7 @@
       "incomeLimitLabel": "No general income bar; active OB&OCWW Labour Card required",
       "minMarksPercent": 50,
       "minMarksLabel": "Cleared previous exam with >= 50% attendance",
-      "benefitAmount": "Up to Rs 40,000 / year (Govt Technical/Prof.) + 20% extra incentive for Girl students",
+      "benefitAmount": "Up to Rs 40,000 / year (Govt Technical/Prof.) + 20% extra Girl incentive",
       "courseDurationRule": "Annual educational assistance from Class 6 through Professional/PG levels",
       "domicileRequired": "Ward of registered Building & Construction Worker under OB&OCWW Board, Odisha",
       "exclusions": "Parent's OB&OCWW registration card must be active/renewed with timely cess contribution; up to 2 children per family.",
@@ -180,7 +248,7 @@
       "incomeLimitLabel": "Guardian / surviving parent income <= Rs 8,00,000 / year",
       "minMarksPercent": 0,
       "minMarksLabel": "Admitted to >= 1-year post-Class 12 course (ITI, Diploma, UG, PG)",
-      "benefitAmount": "100% Fee Waiver (Govt) / up to Rs 5,00,000 Reimbursement (Non-Govt) + Hostel/Mess support",
+      "benefitAmount": "100% Fee Waiver (Govt) / up to Rs 5,00,000 Reimbursement (Non-Govt) + Hostel",
       "courseDurationRule": "Full duration of eligible post-12th / technical program",
       "domicileRequired": "Orphan students without biological/adoptive parents or single earning-parent loss / Child Care Institution wards",
       "exclusions": "Requires District Child Protection Officer / District Social Welfare verification on OSSP.",
@@ -207,7 +275,7 @@
       "incomeLimitLabel": "Verified CM-KISAN / KALIA farmer household (Small/Marginal/Landless Agri)",
       "minMarksPercent": 55,
       "minMarksLabel": "55% or above in qualifying examination",
-      "benefitAmount": "Actual Govt Fee / up to Rs 1,00,000/yr Premier + Rs 10k–Rs 12k/yr Hostel Allowance",
+      "benefitAmount": "Actual Govt Fee / up to Rs 1,00,000/yr Premier + Rs 10k–Rs 12k Hostel",
       "courseDurationRule": "Full professional / technical / agriculture / diploma / ITI duration",
       "domicileRequired": "Children of eligible CM-KISAN / KALIA beneficiaries in Odisha",
       "exclusions": "Only covers courses listed in the official Agriculture Dept prospectus (Engineering, Medical, Agriculture, Nursing, Pharmacy, MBA, Diploma, ITI).",
@@ -230,7 +298,7 @@
       "incomeLimitLabel": "Merit-based (Check cutoffs; no income cap on Bhasabruti)",
       "minMarksPercent": 70,
       "minMarksLabel": "CHSE +2 Merit List (Laptop DBT) / >=70% +2 or >=60% +3 Odia (Bhasabruti)",
-      "benefitAmount": "Rs 30,000 Laptop DBT (Godabarisha) · Rs 20k UG / Rs 30k PG (Bhasabruti)",
+      "benefitAmount": "Rs 30,000 Laptop DBT · Rs 20k UG / Rs 30k PG (Bhasabruti)",
       "courseDurationRule": "One-time DBT grant for eligible merit list / Odia language students",
       "domicileRequired": "Odisha board/domicile students meeting merit cutoff",
       "exclusions": "Vyasakabi Fakirmohan Bhasabruti strictly requires Odia Honours in +3 UG or MA Odia in PG.",
@@ -245,39 +313,39 @@
   "applicationSteps": [
     {
       "step": 1,
-      "title": "New Student Registration on scholarship.odisha.gov.in",
-      "detail": "Visit scholarship.odisha.gov.in -> click Registration -> accept portal terms -> enter your 12-digit Aadhaar Number and verify via Aadhaar-linked mobile OTP."
+      "title": "New Student Registration / OTR on scholarship.odisha.gov.in",
+      "detail": "Visit scholarship.odisha.gov.in -> click Registration -> accept Aadhaar consent -> complete One Time Registration (OTR) using your 12-digit Aadhaar Number and mobile OTP."
     },
     {
       "step": 2,
-      "title": "Generate OSSP User ID & Password",
-      "detail": "Confirm fetched demographic details (Name, DOB, Gender), verify email/mobile, and save the system-generated User ID for fresh login and renewal."
+      "title": "OSSP Student Login & Renewal Setup",
+      "detail": "Sign in under Student Login using your OSSP User ID/Aadhaar and Password (existing beneficiaries click Renewal without creating duplicate accounts)."
     },
     {
       "step": 3,
-      "title": "Select Department & Eligible Scheme",
-      "detail": "Log in as Student -> pick your administrative department (Higher Education for e-Medhabruti/GSSY, ST&SC Welfare for Post-Matric, Labour & ESI for Nirman Shramik, Agriculture for Krishi Vidya Nidhi)."
+      "title": "Select Department, Scheme & Freeship Card (If Post-Matric)",
+      "detail": "Pick your scheme under Higher Education (e-Medhabruti/GSSY/Godabarisha), ST&SC Welfare (Post-Matric/Pre-Matric/Shahid Madho Singh), School & Mass Education (Junior Merit/PMST), Labour (Nirman Shramik), or Agriculture (Krishi Vidya Nidhi)."
     },
     {
       "step": 4,
-      "title": "Fill Academic, Income & Bank Details",
-      "detail": "Enter +2/+3 roll number or SAMS/OJEE barcode, institute name, tuition/fee receipt details, and verify that your bank account is NPCI DBT-mapped with Aadhaar."
+      "title": "Enter Academic, Income & NPCI Bank Seeding Details",
+      "detail": "Fill SAMS/OJEE barcode or roll number, institute details, verified fee receipt, and double-check that your bank account is explicitly NPCI DBT-mapped with Aadhaar."
     },
     {
       "step": 5,
-      "title": "Upload Documents & Submit to Institute Verification",
-      "detail": "Upload legible PDF/JPG scans (Income, Domicile, Caste if applicable, Marksheet, College ID, Bank Passbook), final submit, and submit the printout if requested by your college Nodal Officer."
+      "title": "Upload Documents & Complete Institute Verification",
+      "detail": "Upload clean scans (Income, Domicile, Caste, Marksheet, College ID, Bank Passbook), lock final submission, and submit the signed copy if required by your college Nodal Officer."
     },
     {
       "step": 6,
-      "title": "Track Application Status & DBT Disbursement",
-      "detail": "Go to scholarship.odisha.gov.in -> Click Track Application / Check Status -> enter Application ID or Aadhaar Number + OTP to view Institute Verification, District/Dept Scrutiny, Sanction, and DBT Payment Status."
+      "title": "Check 'Know Your Status' & DBT Payment Tracking",
+      "detail": "Open scholarship.odisha.gov.in -> click 'Know Your Status' -> enter Aadhaar Number or Application ID + OTP to track Institute Verification, District/DWO Scrutiny, Sanction, and DBT credit."
     }
   ],
   "npciChecklist": [
     "Your bank account must NOT merely have Aadhaar KYC linked — it must be explicitly NPCI-mapped for Direct Benefit Transfer (DBT).",
-    "Check status on UIDAI / Bank DBT Mapper or ask your bank branch to submit the NPCI Aadhaar Seeding consent form.",
-    "Always verify that student name spelling and Date of Birth match identically across Aadhaar, +2/+3 marksheet, and bank account.",
-    "Ensure Income Certificate (from e-District Odisha / Tahasildar) is valid for the active financial/academic year."
+    "Check mapping status on the UIDAI Bank Seeding Check / NPCI mapper or submit an Aadhaar DBT Seeding Consent Form at your bank branch.",
+    "Verify that student name spelling and Date of Birth match identically across Aadhaar, BSE/CHSE marksheet, and bank account.",
+    "Ensure your e-District Odisha / Tahasildar Income and Residence certificates are valid and non-expired for the active 2026–27 cycle."
   ]
 }

@@ -2104,6 +2104,390 @@ export const CATEGORY_SEO_ARTICLES: Record<string, CategorySeoArticle> = {
       },
     ],
   },
+
+  'india-hub': {
+    key: 'india-hub',
+    title: 'All-India Verified Colleges Directory (2026-27): NIRF Rankings, Fees & Exams',
+    sections: [
+      {
+        heading: 'How this All-India verified college index organizes statutory institutions',
+        paragraphs: [
+          [
+            'Higher education institutions across India operate under distinct statutory regulators depending on discipline: AICTE for Engineering and Management diplomas/degrees, UGC for Universities and Autonomous Colleges, NMC for MBBS/MD medical campuses, BCI for Law schools, and PCI for Pharmacy colleges.',
+          ],
+          [
+            'Each listed campus connects directly to primary admission counselling portals including ',
+            l('JEE Main 2027 (JoSAA / CSAB)', '/exams/jee-main-2027/'),
+            ', ',
+            l('NEET UG 2027 (MCC)', '/exams/neet-ug-2027/'),
+            ', ',
+            l('CUET UG 2027', '/exams/cuet-ug-2027/'),
+            ', and state counselling hubs such as Odisha OJEE and SAMS.',
+          ],
+        ],
+      },
+      {
+        heading: 'How should families compare Government INIs, State Universities, and Deemed campuses?',
+        paragraphs: [
+          [
+            'Central Institutes of National Importance (IITs, NITs, IIITs, AIIMS, IIMs, IISERs, NISER) offer heavily subsidized public tuition alongside peer-leading median CTC outcomes, while statutory state autonomous colleges provide low-fee UG degrees and top NAAC A+/A++ private/deemed universities supply modern multi-stream specialization infrastructure.',
+          ],
+        ],
+      },
+    ],
+  },
+
+  'odisha-state-overview': {
+    key: 'odisha-state-overview',
+    title: 'Odisha Higher Education & City-Wise College Ecosystem Guide (2026-27)',
+    sections: [
+      {
+        heading: 'Which Odisha education belts anchor central, state, and private admissions?',
+        paragraphs: [
+          [
+            'Odisha’s verified higher-education network spans central INIs and state universities clustered along key industrial and academic corridors: ',
+            l('Bhubaneswar', '/colleges-bhubaneswar/'),
+            ' (IIT Bhubaneswar, AIIMS, IIIT, XIM, OUTR, NISER, KIIT, SOA), ',
+            l('Cuttack', '/colleges-cuttack/'),
+            ' (SCB Medical, Ravenshaw, NLUO, Madhusudan Law), ',
+            l('Rourkela', '/colleges-rourkela/'),
+            ' (NIT Rourkela, IGH/Govt Autonomous), ',
+            l('Sambalpur', '/colleges-sambalpur/'),
+            ' (IIM Sambalpur, VSSUT Burla, VIMSAR), and ',
+            l('Berhampur', '/colleges-berhampur/'),
+            ' (IISER Berhampur, MKCG Medical, PMEC).',
+          ],
+        ],
+      },
+      {
+        heading: 'How do Odisha counselling portals coordinate seats and state scholarships?',
+        paragraphs: [
+          [
+            'Professional B.Tech, MBA, MCA, and B.Pharm seats allocate through ',
+            l('OJEE Counselling', '/ojee-counselling-odisha/'),
+            ' and JoSAA, +3 Degree Honours through ',
+            l('SAMS Odisha +3', '/sams-odisha-plus-3-admission/'),
+            ', and tuition aid via ',
+            l('OSSP e-Medhabruti & Post-Matric', '/ossp-odisha-scholarship-portal/'),
+            '.',
+          ],
+        ],
+      },
+    ],
+  },
+
+  bcom: {
+    key: 'bcom',
+    title: 'B.Com (Hons) & Accounting Colleges in Odisha 2026-27: SAMS +3 Cutoffs & Fees',
+    sections: [
+      {
+        heading: 'Which Odisha colleges top B.Com (Hons) Accounting & Finance cutoffs?',
+        paragraphs: [
+          [
+            'Commerce aspirants seeking Chartered Accountancy (CA), Cost & Management Accountancy (CMA), Banking, or Corporate Finance target public autonomous universities and colleges through SAMS Odisha +3: ',
+            l('Ravenshaw University, Cuttack', '/colleges/ravenshaw-university-cuttack/'),
+            ', ',
+            l('BJB Autonomous College, Bhubaneswar', '/colleges/bjb-autonomous-college-bhubaneswar/'),
+            ', ',
+            l('Rama Devi Women’s University', '/colleges/rama-devi-university/'),
+            ', GM University Sambalpur, and Rajdhani College, alongside deemed universities like XIM and KIIT.',
+          ],
+        ],
+      },
+      {
+        heading: 'What percentage secures B.Com (Hons) under SAMS Odisha +3 & what are the fees?',
+        paragraphs: [
+          [
+            'Government autonomous colleges charge nominal ₹3,000–₹15,000/year tuition for aided B.Com Honours, requiring 80%–92%+ in +2 Commerce/Science/Arts during Round 1 at flagship campuses via ',
+            l('SAMS Odisha +3', '/sams-odisha-plus-3-admission/'),
+            '. Private universities offer specialized Fintech/CA-integrated B.Com tracks with dedicated ',
+            l('OSSP scholarship eligibility', '/ossp-odisha-scholarship-portal/'),
+            '.',
+          ],
+        ],
+      },
+    ],
+  },
+
+  ba: {
+    key: 'ba',
+    title: 'BA (Hons) & Humanities Colleges in Odisha 2026-27: Arts Cutoffs & UPSC/Civil Routes',
+    sections: [
+      {
+        heading: 'Which Arts & Humanities colleges in Odisha lead Honours merit cutoffs?',
+        paragraphs: [
+          [
+            'Odisha’s public autonomous colleges consistently attract 85%–94%+ Class 12 scores in BA Honours Political Science, Economics, History, Psychology, and English Literature. Leaders include ',
+            l('Ravenshaw University', '/colleges/ravenshaw-university-cuttack/'),
+            ', ',
+            l('BJB Autonomous College', '/colleges/bjb-autonomous-college-bhubaneswar/'),
+            ', Shailabala Women’s Autonomous College, FM Autonomous Balasore, and KISS / Utkal affiliating colleges.',
+          ],
+        ],
+      },
+      {
+        heading: 'How do BA graduates transition into UPSC/OPSC, Law, Policy & Economics careers?',
+        paragraphs: [
+          [
+            'Annual public Honours fees stay under ₹5,000–₹18,000/year while giving students dedicated library resources for UPSC Civil Services, OPSC OAS, SSC CGL, CUET-PG, ',
+            l('Law (NLUO / MLU)', '/law-colleges-in-odisha/'),
+            ', and ',
+            l('SAMS Odisha +3', '/sams-odisha-plus-3-admission/'),
+            ' merit admissions.',
+          ],
+        ],
+      },
+    ],
+  },
+
+  womens: {
+    key: 'womens',
+    title: 'Top Women’s Colleges & Universities in Odisha 2026-27: Safety, NAAC & Courses',
+    sections: [
+      {
+        heading: 'Which statutory Women’s universities and autonomous colleges operate in Odisha?',
+        paragraphs: [
+          [
+            'Odisha hosts dedicated women’s higher-education flagships led by ',
+            l('Rama Devi Women’s University, Bhubaneswar', '/colleges/rama-devi-university/'),
+            ' (Odisha’s premier unitary state women’s university), ',
+            l('Shailabala Women’s Autonomous College, Cuttack', '/colleges/shailabala-womens-autonomous-college-cuttack/'),
+            ', alongside residential engineering and general degree opportunities across ',
+            l('Ravenshaw', '/colleges/ravenshaw-university-cuttack/'),
+            ' and co-ed IIT/NIT campuses with dedicated 20% supernumerary female seats in JEE Main JoSAA.',
+          ],
+        ],
+      },
+      {
+        heading: 'What scholarships exclusively support female students in Odisha?',
+        paragraphs: [
+          [
+            'Girl students in Odisha qualify for state ',
+            l('OSSP e-Medhabruti & Sudakshya', '/ossp-odisha-scholarship-portal/'),
+            ' technical grants, plus central ',
+            l('AICTE Pragati Scholarship (₹50,000/yr)', '/national-scholarship-portal/'),
+            ' for B.Tech and Polytechnic Diploma study.',
+          ],
+        ],
+      },
+    ],
+  },
+
+  bed: {
+    key: 'bed',
+    title: 'B.Ed & Teacher Education Colleges in Odisha 2026-27: RIE Bhubaneswar & State B.Ed',
+    sections: [
+      {
+        heading: 'How do RIE Bhubaneswar (NCERT), State B.Ed, and Integrated B.Ed (ITEP) admissions differ?',
+        paragraphs: [
+          [
+            'Aspiring school educators choose between ',
+            l('RIE Bhubaneswar (NCERT)', '/colleges/rie-bhubaneswar/'),
+            ' — one of India’s premier NCERT Regional Institutes of Education offering 4-year Integrated B.Sc B.Ed / B.A. B.Ed and 2-year B.Ed/M.Ed via NCET / CEE — and Odisha state CTE/DIET and autonomous university B.Ed programs.',
+          ],
+        ],
+      },
+      {
+        heading: 'What career scopes follow NCTE-approved B.Ed qualifications in Odisha?',
+        paragraphs: [
+          [
+            'NCTE-recognized degrees qualify candidates immediately for OTET/OSSTET state teacher recruitment, OAVS, Kendriya Vidyalayas (KVS), Navodaya Vidyalayas (NVS), and NCERT PGT/TGT academic positions.',
+          ],
+        ],
+      },
+    ],
+  },
+
+  'govt-degree': {
+    key: 'govt-degree',
+    title: 'Government Degree (+3) Colleges in Odisha 2026-27: SAMS Merit, Low Fees & Autonomous Campuses',
+    sections: [
+      {
+        heading: 'Which public Government Autonomous Degree Colleges lead SAMS Odisha +3 admissions?',
+        paragraphs: [
+          [
+            'Public degree colleges in Odisha charge subsidized ₹3,000–₹15,000/yr fees across BA, B.Com, B.Sc, BBA, and BCA Honours tracks. Premier autonomous names include ',
+            l('BJB Autonomous College', '/colleges/bjb-autonomous-college-bhubaneswar/'),
+            ', ',
+            l('Ravenshaw University', '/colleges/ravenshaw-university-cuttack/'),
+            ', ',
+            l('GM University Sambalpur', '/colleges/gangadhar-meher-university-sambalpur/'),
+            ', Government Autonomous College Rourkela, Khallikote Unitary University Berhampur, and MPC Autonomous Baripada.',
+          ],
+        ],
+      },
+    ],
+  },
+
+  'govt-universities': {
+    key: 'govt-universities',
+    title: 'Top Government & Central Universities in Odisha 2026-27: NIRF Ranks, PhD & PG Seats',
+    sections: [
+      {
+        heading: 'Which public universities in Odisha anchor research, UG/PG, and professional education?',
+        paragraphs: [
+          [
+            'Public universities in Odisha span Central INIs (',
+            l('IIT Bhubaneswar', '/colleges/iit-bhubaneswar/'),
+            ', ',
+            l('NIT Rourkela', '/colleges/nit-rourkela/'),
+            ', ',
+            l('IIM Sambalpur', '/colleges/iim-sambalpur/'),
+            ', ',
+            l('NISER Jatni', '/colleges/niser-bhubaneswar/'),
+            ', IISER Berhampur) and statutory Odisha State Universities including ',
+            l('Utkal University', '/colleges/utkal-university-bhubaneswar/'),
+            ', ',
+            l('OUTR Bhubaneswar', '/colleges/outr-bhubaneswar/'),
+            ', ',
+            l('VSSUT Burla', '/colleges/vssut-burla-sambalpur/'),
+            ', Ravenshaw, and OUAT.',
+          ],
+        ],
+      },
+    ],
+  },
+
+  'pvt-universities': {
+    key: 'pvt-universities',
+    title: 'Top Private & Deemed Universities in Odisha 2026-27: Fees, NAAC A++ & Placements',
+    sections: [
+      {
+        heading: 'Which Odisha Deemed and State Private Universities hold NIRF & NAAC A++ recognition?',
+        paragraphs: [
+          [
+            'Multidisciplinary private/deemed universities in Odisha invest heavily in global accreditations (NAAC A++/A+, ABET, NBA) and national recruitment: ',
+            l('KIIT Bhubaneswar', '/colleges/kiit-bhubaneswar/'),
+            ', ',
+            l('SOA University (ITER / IMS & SUM)', '/colleges/soa-university-bhubaneswar/'),
+            ', ',
+            l('XIM University Bhubaneswar', '/colleges/xim-university-bhubaneswar/'),
+            ', ',
+            l('CV Raman Global University', '/colleges/cv-raman-global/'),
+            ', Silicon University, Centurion (CUTM), GIET University Gunupur, and Sri Sri University.',
+          ],
+        ],
+      },
+    ],
+  },
+
+  'hotel-management': {
+    key: 'hotel-management',
+    title: 'Hotel Management & Hospitality Colleges in Odisha 2026-27: IHM, IITTM & NCHM JEE',
+    sections: [
+      {
+        heading: 'Which Government and University Hospitality Institutes operate in Bhubaneswar & Odisha?',
+        paragraphs: [
+          [
+            'Hospitality and tourism education in Odisha is spearheaded by the central Ministry of Tourism flagship ',
+            l('IHM Bhubaneswar', '/colleges/ihm-bhubaneswar/'),
+            ' (admissions via NCHMCT JEE for B.Sc Hospitality & Hotel Administration) and the Indian Institute of Tourism & Travel Management (IITTM Bhubaneswar) for BBA/MBA Tourism, complemented by SOA and CV Raman Global hospitality departments.',
+          ],
+        ],
+      },
+    ],
+  },
+
+  paramedical: {
+    key: 'paramedical',
+    title: 'Paramedical, BPT & Allied Health Colleges in Odisha 2026-27: DMET Seats & Eligibility',
+    sections: [
+      {
+        heading: 'What allied health & paramedical programs run in Odisha teaching hospitals?',
+        paragraphs: [
+          [
+            'Allied medical professionals train across B.Sc Medical Laboratory Technology (BMLT), Medical Radiology & Imaging (BMRIT), Physiotherapy (BPT), and Optometry at ',
+            l('AIIMS Bhubaneswar', '/colleges/aiims-bhubaneswar/'),
+            ', ',
+            l('SCB Medical College Cuttack', '/colleges/scb-medical-college-cuttack/'),
+            ', MKCG Berhampur, VIMSAR Burla, and SVNIRTAR / DRIEMS campuses via ',
+            l('Odisha Medical & DMET Counselling', '/odisha-neet-ug-counselling/'),
+            '.',
+          ],
+        ],
+      },
+    ],
+  },
+
+  dental: {
+    key: 'dental',
+    title: 'Dental (BDS & MDS) Colleges in Odisha 2026-27: SCB Dental, IDS SOA & KIDS KIIT',
+    sections: [
+      {
+        heading: 'Which DCI-recognized Dental Colleges offer BDS & MDS seats in Odisha?',
+        paragraphs: [
+          [
+            'Odisha dental admissions via NEET-UG and NEET-MDS centre on statutory government flagship ',
+            l('SCB Dental College & Hospital, Cuttack', '/colleges/scb-medical-college-cuttack/'),
+            ' (85% DMET State Quota + 15% AIQ) alongside deemed dental schools Institute of Dental Sciences (SOA) and Kalinga Institute of Dental Sciences (KIIT) allotted via MCC Deemed counselling.',
+          ],
+        ],
+      },
+    ],
+  },
+
+  agriculture: {
+    key: 'agriculture',
+    title: 'Agriculture, Forestry & Veterinary Colleges in Odisha 2026-27: OUAT Bhubaneswar Guide',
+    sections: [
+      {
+        heading: 'How does OUAT Entrance admit students into B.Sc Agriculture, BVSc & Fishery Science?',
+        paragraphs: [
+          [
+            'Agricultural higher education in Odisha is governed by ',
+            l('OUAT Bhubaneswar (Odisha University of Agriculture and Technology)', '/colleges/outr-bhubaneswar/'),
+            ' (alongside Centurion and SOA agricultural faculties). Admissions combine the OUAT Common Entrance Test with +2 Science PCB/PCM weightage for B.Sc (Hons) Agriculture, Horticulture, Forestry, B.Tech Agril. Engg, and B.V.Sc & A.H.',
+          ],
+        ],
+      },
+    ],
+  },
+
+  barch: {
+    key: 'barch',
+    title: 'Architecture (B.Arch & B.Plan) Colleges in Odisha 2026-27: NIT Rourkela, OUTR & PILOO Mody',
+    sections: [
+      {
+        heading: 'Which CoA-approved Architecture schools in Odisha accept JEE Main Paper 2 & NATA?',
+        paragraphs: [
+          [
+            'Council of Architecture (CoA) accredited 5-year B.Arch programs in Odisha operate at ',
+            l('NIT Rourkela', '/colleges/nit-rourkela/'),
+            ' (via JoSAA JEE Main Paper 2A), ',
+            l('OUTR Bhubaneswar', '/colleges/outr-bhubaneswar/'),
+            ', VSSUT Burla, ',
+            l('KIIT School of Architecture & Planning', '/colleges/kiit-bhubaneswar/'),
+            ', and Piloo Mody College of Architecture (PMCA, Cuttack) via OJEE / NATA counselling.',
+          ],
+        ],
+      },
+    ],
+  },
+
+  'best-placements': {
+    key: 'best-placements',
+    title: 'Best Placement & Highest ROI Colleges in Odisha 2026-27: Verified Avg & Highest CTC',
+    sections: [
+      {
+        heading: 'Which Odisha institutes lead NIRF-verified median packages and fee-to-salary ROI?',
+        paragraphs: [
+          [
+            'Evaluating true placement ROI compares 2–4 year total fees against NIRF/audited median CTC rather than headline international outlier offers. Public leaders like ',
+            l('NIT Rourkela', '/colleges/nit-rourkela/'),
+            ', ',
+            l('IIT Bhubaneswar', '/colleges/iit-bhubaneswar/'),
+            ', ',
+            l('IIM Sambalpur', '/colleges/iim-sambalpur/'),
+            ', ',
+            l('OUTR Bhubaneswar', '/colleges/outr-bhubaneswar/'),
+            ', and ',
+            l('VSSUT Burla', '/colleges/vssut-burla-sambalpur/'),
+            ' routinely deliver >150%–300% Year-1 salary ROI, joined in the private sector by XIM Bhubaneswar, KIIT, SOA ITER, IIIT Bhubaneswar, and Silicon University.',
+          ],
+        ],
+      },
+    ],
+  },
 };
 
 function matchesAny(slug: string, terms: string[]): boolean {
@@ -2113,22 +2497,35 @@ function matchesAny(slug: string, terms: string[]): boolean {
 export function resolveArticleKey(slugOrKey: string): string {
   const s = slugOrKey.toLowerCase();
   if (CATEGORY_SEO_ARTICLES[s]) return s;
+  if (s === 'odisha-state-overview') return 'odisha-state-overview';
+  if (s === 'india-hub') return 'india-hub';
   if (matchesAny(s, ['bpharm', 'pharmacy'])) return 'bpharm';
   if (matchesAny(s, ['nursing'])) return 'nursing';
+  if (matchesAny(s, ['dental', 'bds'])) return 'dental';
+  if (matchesAny(s, ['paramedical'])) return 'paramedical';
+  if (matchesAny(s, ['hotel-management', 'hospitality'])) return 'hotel-management';
+  if (matchesAny(s, ['agriculture'])) return 'agriculture';
+  if (matchesAny(s, ['barch', 'architecture'])) return 'barch';
+  if (matchesAny(s, ['best-placement'])) return 'best-placements';
   if (matchesAny(s, ['law'])) return 'law';
-  if (matchesAny(s, ['medical', 'mbbs', 'neet', 'dental', 'paramedical'])) return 'medical';
+  if (matchesAny(s, ['medical', 'mbbs', 'neet'])) return 'medical';
   if (matchesAny(s, ['polytechnic', 'diploma'])) return 'polytechnic';
   if (matchesAny(s, ['mtech'])) return 'mtech';
-  if (matchesAny(s, ['btech', 'engineering', 'barch'])) return s.includes('btech') ? 'btech' : 'engineering';
+  if (matchesAny(s, ['btech', 'engineering'])) return s.includes('btech') ? 'btech' : 'engineering';
   if (matchesAny(s, ['bba'])) return 'bba';
   if (matchesAny(s, ['mba', 'mha'])) return s.includes('management') ? 'management' : 'mba';
   if (matchesAny(s, ['management'])) return 'management';
   if (matchesAny(s, ['mca'])) return 'mca';
   if (matchesAny(s, ['bca'])) return 'bca';
   if (matchesAny(s, ['msc'])) return 'msc';
-  if (matchesAny(s, ['bsc', 'degree-colleges', 'bcom', 'ba-colleges', 'womens-colleges', 'bed-colleges', 'agriculture'])) {
-    return 'bsc';
-  }
+  if (matchesAny(s, ['bcom'])) return 'bcom';
+  if (matchesAny(s, ['ba-colleges'])) return 'ba';
+  if (matchesAny(s, ['womens-colleges'])) return 'womens';
+  if (matchesAny(s, ['bed-colleges'])) return 'bed';
+  if (matchesAny(s, ['government-degree'])) return 'govt-degree';
+  if (matchesAny(s, ['top-government-universities'])) return 'govt-universities';
+  if (matchesAny(s, ['top-private-universities'])) return 'pvt-universities';
+  if (matchesAny(s, ['bsc'])) return 'bsc';
   if (matchesAny(s, ['science'])) return 'science';
   if (matchesAny(s, ['autonomous'])) return 'autonomous';
   if (matchesAny(s, ['universit'])) return 'universities';

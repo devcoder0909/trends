@@ -182,8 +182,8 @@ export async function GET() {
     t: 'OSSP Odisha Scholarship Portal',
     u: '/ossp-odisha-scholarship-portal/',
     k: 'scholarship',
-    s: 'e-Medhabruti, Post-Matric & Nirman Shramik',
-    q: 'ossp scholarship portal odisha e-medhabruti post matric dbt npci',
+    s: 'Login, Status Check, e-Medhabruti, Post-Matric & Last Dates',
+    q: 'ossp scholarship portal odisha login status check know your status freeship card e-medhabruti post matric pre matric junior merit pathani samanta shahid madho singh haath kharcha nirman shramik green passage krishi vidya nidhi godabarisha dbt npci last date',
     r: true,
   });
   push({

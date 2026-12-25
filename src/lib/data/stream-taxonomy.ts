@@ -199,6 +199,9 @@ export function collegeMatchesDegree(c: CompactCollegeInfo, degree: string): boo
   if (d === 'bs-ms') return /bs-ms/.test(hay);
   if (d === 'b.pharm') return c.streams.includes('pharmacy') || /\bb\.?pharm\b/.test(hay);
   if (d === 'b.sc agriculture') return c.streams.includes('agriculture') || /agricult/.test(hay);
+  if (d === 'ba') return /\bb\.?a\b/.test(hay) && !/\bm\.?b\.?a\b/.test(hay);
+  if (d === 'b.com') return /\bb\.?com\b/.test(hay);
+  if (d === 'b.ed') return /\bb\.?ed\b|teacher education/.test(hay);
   return hay.includes(d);
 }
 
@@ -418,7 +421,7 @@ export function getPresetForSlug(slug: string, lockCity?: string): Partial<Filte
     return { ...base, stream: 'Medical', degree: 'B.Sc Nursing' };
   }
   if (s === 'dental-colleges-in-odisha') {
-    return { ...base, stream: 'Medical', degree: 'BDS' };
+    return { ...base };
   }
   if (s === 'bca' || s === 'bca-colleges-odisha' || s === 'bca-colleges-bhubaneswar') {
     return { ...base, stream: 'Computer Applications', degree: 'BCA' };
@@ -443,6 +446,18 @@ export function getPresetForSlug(slug: string, lockCity?: string): Partial<Filte
   }
   if (s === 'agriculture-colleges-in-odisha') {
     return { ...base, stream: 'Arts, Commerce & Agriculture', degree: 'B.Sc Agriculture' };
+  }
+  if (s === 'top-ba-colleges-in-odisha' || s === 'top-bcom-colleges-in-odisha' || s === 'bed-colleges-in-odisha') {
+    return { ...base };
+  }
+  if (s === 'government-degree-colleges-odisha') {
+    return { ...base, ownership: 'Government' };
+  }
+  if (s === 'top-government-universities-in-odisha') {
+    return { ...base, ownership: 'Government' };
+  }
+  if (s === 'top-private-universities-in-odisha') {
+    return { ...base, ownership: 'Private' };
   }
   if (s === 'private-colleges-odisha') {
     return { ...base, ownership: 'Private' };

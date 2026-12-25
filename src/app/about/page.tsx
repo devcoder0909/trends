@@ -51,6 +51,17 @@ export default function AboutPage() {
         </p>
       </section>
 
+      <section className="space-y-2">
+        <h2 className="text-lg font-semibold text-[#0f172a]">Corrections, Academic Cycle &amp; Editorial Governance</h2>
+        <p className="text-sm leading-relaxed text-[#475569]">
+          Academic schedules, exam calendars (JEE Main, NEET-UG, CUET-UG, GATE, CLAT, OJEE), and board examination
+          guidelines (CBSE Date Sheets, CHSE Odisha +2 routines, BSE Odisha HSC grading, CISCE, NIOS, and state
+          boards) are audited regularly against government press releases and official PDF circulars. Institutional
+          officers and students can report fee revisions or affiliation updates through our correction workflow, and
+          only verifiable primary public documentation on statutory domains triggers content revisions.
+        </p>
+      </section>
+
       <div className="flex flex-wrap gap-2.5 pt-1 text-sm font-medium">
         <Link href="/editorial-policy-and-data-sources/" className="rounded-lg bg-[#f35514] px-4 py-2 text-white hover:bg-[#9a3412]">
           Read Editorial Policy &rarr;

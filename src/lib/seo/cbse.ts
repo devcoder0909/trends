@@ -105,7 +105,14 @@ function makeSubjectShortTitle(s: CbseSubjectPage, session: string): string[] {
 function makeSubjectDescription(s: CbseSubjectPage, session: string): string {
   const codes = s.subjectCodes.join(', ');
   const subjectName = smartTitle(s.primaryKeyword.replace(/^cbse class (10|12)\s*/i, ''));
-  return `CBSE ${s.classLevel} ${subjectName} (${session}) official syllabus, subject code ${codes}, marking scheme, sample paper PDFs & preparation guide.`;
+  const compact = `CBSE ${s.classLevel} ${subjectName} (${session}) syllabus, code ${codes}, marking scheme & SQP PDFs.`;
+  const base = `CBSE ${s.classLevel} ${subjectName} (${session}) syllabus, code ${codes}, marking scheme, sample paper PDFs & prep guide.`;
+  const candidate = base.length <= 155 ? base : compact;
+  if (candidate.length >= 140) return candidate;
+  const withOfficial = `${candidate} Includes official cbseacademic.nic.in blueprint.`;
+  if (withOfficial.length <= 155) return withOfficial;
+  const shortOfficial = `${candidate} Check cbseacademic.nic.in guide.`;
+  return shortOfficial.length <= 155 ? shortOfficial : `${candidate} Official NCERT guide.`;
 }
 
 function toHumanLabel(slug: string): string {
@@ -231,12 +238,18 @@ export async function getUnifiedCbsePages(): Promise<UnifiedCbsePage[]> {
   }
 
   for (const f of ds.funnelPages) {
-    const title = applySeoTokens(f.titleTemplate);
+    const title = f.titleTemplate
+      .replaceAll('{YEAR}', String(admissionYear))
+      .replaceAll('{SESSION}', academicSession)
+      .replace(/\s+/g, ' ')
+      .trim();
     const titleCandidates = Array.from(
       new Set([
         title,
         title.replace(/\(Odisha\)\s*/i, '').replace(/Best of 5 Rule/i, 'Best of 5'),
-        ...buildTitleCandidates(f.titleTemplate),
+        ...buildTitleCandidates(
+          f.titleTemplate.replaceAll('{YEAR}', String(admissionYear)).replaceAll('{SESSION}', academicSession),
+        ),
       ]),
     );
 
@@ -251,7 +264,11 @@ export async function getUnifiedCbsePages(): Promise<UnifiedCbsePage[]> {
       classLevel,
       h1: title,
       titleCandidates,
-      description: applySeoTokens(f.metaDescriptionTemplate),
+      description: f.metaDescriptionTemplate
+        .replaceAll('{YEAR}', String(admissionYear))
+        .replaceAll('{SESSION}', academicSession)
+        .replace(/\s+/g, ' ')
+        .trim(),
       primaryKeyword: f.primaryKeyword,
       secondaryKeywords: f.secondaryKeywords,
       keySubjects: [],
