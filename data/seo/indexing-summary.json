@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-12-25T17:50:58.898Z",
+  "generatedAt": "2026-12-25T20:48:10.503Z",
   "siteUrl": "https://trendingrightnow.online",
   "totals": {
     "discoveredHtml": 449,
-    "eligible": 396,
-    "inSitemap": 396,
+    "eligible": 313,
+    "inSitemap": 313,
     "missingFromSitemap": 0,
     "orphans": 0,
-    "noindex": 53,
+    "noindex": 136,
     "canonicalMismatch": 0,
     "h1Issues": 0,
-    "pendingQueue": 396,
+    "pendingQueue": 313,
     "gscPass": 1,
-    "gscNonPass": 395,
+    "gscNonPass": 312,
     "uninspected": 0,
     "failedRetries": 0
   },
@@ -30,49 +30,214 @@
   "gsc": {
     "status": "connected",
     "property": "sc-domain:trendingrightnow.online",
-    "lastSyncAt": "2026-12-25T17:50:58.896Z",
+    "lastSyncAt": "2026-12-25T20:48:10.499Z",
     "sitemapsSubmitted": [
       {
         "url": "https://trendingrightnow.online/sitemap.xml",
         "status": "submitted",
         "httpStatus": 204,
-        "at": "2026-12-25T17:40:07.150Z"
+        "at": "2026-12-25T20:37:30.936Z"
       },
       {
         "url": "https://trendingrightnow.online/sitemap-lists.xml",
         "status": "submitted",
         "httpStatus": 204,
-        "at": "2026-12-25T17:40:07.295Z"
+        "at": "2026-12-25T20:37:31.020Z"
       },
       {
         "url": "https://trendingrightnow.online/sitemap-news.xml",
         "status": "submitted",
         "httpStatus": 204,
-        "at": "2026-12-25T17:40:07.396Z"
+        "at": "2026-12-25T20:37:31.088Z"
       },
       {
         "url": "https://trendingrightnow.online/sitemap-colleges.xml",
         "status": "submitted",
         "httpStatus": 204,
-        "at": "2026-12-25T17:40:07.469Z"
+        "at": "2026-12-25T20:37:31.150Z"
       },
       {
         "url": "https://trendingrightnow.online/sitemap-compare.xml",
         "status": "submitted",
         "httpStatus": 204,
-        "at": "2026-12-25T17:40:07.568Z"
+        "at": "2026-12-25T20:37:31.220Z"
       },
       {
         "url": "https://trendingrightnow.online/sitemap-exams-tools.xml",
         "status": "submitted",
         "httpStatus": 204,
-        "at": "2026-12-25T17:40:07.660Z"
+        "at": "2026-12-25T20:37:31.278Z"
       },
       {
         "url": "https://trendingrightnow.online/sitemap-boards.xml",
         "status": "submitted",
         "httpStatus": 204,
-        "at": "2026-12-25T17:40:07.760Z"
+        "at": "2026-12-25T20:37:31.357Z"
+      }
+    ],
+    "liveSitemapsReport": [
+      {
+        "path": "https://trendingrightnow.online/sitemap-boards.xml",
+        "lastSubmitted": "2026-12-25T20:37:31.318Z",
+        "lastDownloaded": "2026-12-25T20:37:33.257Z",
+        "isPending": false,
+        "isSitemapsIndex": false,
+        "errors": 0,
+        "warnings": 0,
+        "contents": [
+          {
+            "type": "web",
+            "submitted": "61",
+            "indexed": "0"
+          }
+        ]
+      },
+      {
+        "path": "https://trendingrightnow.online/sitemap-exams-tools.xml",
+        "lastSubmitted": "2026-12-25T20:37:31.240Z",
+        "lastDownloaded": "2026-12-25T20:37:31.667Z",
+        "isPending": false,
+        "isSitemapsIndex": false,
+        "errors": 0,
+        "warnings": 0,
+        "contents": [
+          {
+            "type": "web",
+            "submitted": "88",
+            "indexed": "0"
+          }
+        ]
+      },
+      {
+        "path": "https://trendingrightnow.online/sitemap-compare.xml",
+        "lastSubmitted": "2026-12-25T20:37:31.187Z",
+        "lastDownloaded": "2026-12-25T20:37:32.562Z",
+        "isPending": false,
+        "isSitemapsIndex": false,
+        "errors": 0,
+        "warnings": 0,
+        "contents": [
+          {
+            "type": "web",
+            "submitted": "9",
+            "indexed": "0"
+          }
+        ]
+      },
+      {
+        "path": "https://trendingrightnow.online/sitemap-colleges.xml",
+        "lastSubmitted": "2026-12-25T20:37:31.124Z",
+        "lastDownloaded": "2026-12-25T20:37:33.334Z",
+        "isPending": false,
+        "isSitemapsIndex": false,
+        "errors": 0,
+        "warnings": 0,
+        "contents": [
+          {
+            "type": "web",
+            "submitted": "109",
+            "indexed": "0"
+          }
+        ]
+      },
+      {
+        "path": "https://trendingrightnow.online/sitemap-news.xml",
+        "lastSubmitted": "2026-12-25T20:37:31.057Z",
+        "lastDownloaded": "2026-12-25T20:37:32.663Z",
+        "isPending": false,
+        "isSitemapsIndex": false,
+        "errors": 0,
+        "warnings": 0,
+        "contents": [
+          {
+            "type": "web",
+            "submitted": "5",
+            "indexed": "0"
+          },
+          {
+            "type": "image",
+            "submitted": "2",
+            "indexed": "0"
+          }
+        ]
+      },
+      {
+        "path": "https://trendingrightnow.online/sitemap-lists.xml",
+        "lastSubmitted": "2026-12-25T20:37:30.988Z",
+        "lastDownloaded": "2026-12-25T20:37:32.989Z",
+        "isPending": false,
+        "isSitemapsIndex": false,
+        "errors": 0,
+        "warnings": 0,
+        "contents": [
+          {
+            "type": "web",
+            "submitted": "124",
+            "indexed": "0"
+          }
+        ]
+      },
+      {
+        "path": "https://trendingrightnow.online/sitemap.xml",
+        "lastSubmitted": "2026-12-25T20:37:30.903Z",
+        "lastDownloaded": "2026-12-25T20:37:32.821Z",
+        "isPending": false,
+        "isSitemapsIndex": true,
+        "errors": 0,
+        "warnings": 0,
+        "contents": []
+      },
+      {
+        "path": "https://trendingrightnow.online/rss.xml",
+        "lastSubmitted": "2026-12-17T08:22:13.388Z",
+        "lastDownloaded": "2026-12-17T08:22:16.021Z",
+        "isPending": false,
+        "isSitemapsIndex": false,
+        "errors": 0,
+        "warnings": 0,
+        "contents": [
+          {
+            "type": "web",
+            "submitted": "5",
+            "indexed": "0"
+          }
+        ]
+      },
+      {
+        "path": "https://trendingrightnow.online/news-sitemap.xml",
+        "lastSubmitted": "2026-12-17T05:16:03.829Z",
+        "lastDownloaded": "2026-11-28T19:28:20.922Z",
+        "isPending": true,
+        "isSitemapsIndex": false,
+        "errors": 1,
+        "warnings": 0,
+        "contents": [
+          {
+            "type": "web",
+            "submitted": "300",
+            "indexed": "0"
+          },
+          {
+            "type": "image",
+            "submitted": "300",
+            "indexed": "0"
+          },
+          {
+            "type": "news",
+            "submitted": "300",
+            "indexed": "0"
+          }
+        ]
+      },
+      {
+        "path": "https://trendingrightnow.online/sitemap-boards.xm",
+        "lastSubmitted": "2026-12-17T05:15:52.103Z",
+        "lastDownloaded": null,
+        "isPending": true,
+        "isSitemapsIndex": false,
+        "errors": 1,
+        "warnings": 0,
+        "contents": []
       }
     ],
     "inspectedThisRun": 100,
