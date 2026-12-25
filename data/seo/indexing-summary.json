@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T09:34:50.211Z",
+  "generatedAt": "2026-12-25T17:50:58.898Z",
   "siteUrl": "https://trendingrightnow.online",
   "totals": {
     "discoveredHtml": 449,
@@ -30,49 +30,49 @@
   "gsc": {
     "status": "connected",
     "property": "sc-domain:trendingrightnow.online",
-    "lastSyncAt": "2026-12-25T09:34:50.208Z",
+    "lastSyncAt": "2026-12-25T17:50:58.896Z",
     "sitemapsSubmitted": [
       {
         "url": "https://trendingrightnow.online/sitemap.xml",
         "status": "submitted",
         "httpStatus": 204,
-        "at": "2026-12-25T09:23:47.073Z"
+        "at": "2026-12-25T17:40:07.150Z"
       },
       {
         "url": "https://trendingrightnow.online/sitemap-lists.xml",
         "status": "submitted",
         "httpStatus": 204,
-        "at": "2026-12-25T09:23:47.170Z"
+        "at": "2026-12-25T17:40:07.295Z"
       },
       {
         "url": "https://trendingrightnow.online/sitemap-news.xml",
         "status": "submitted",
         "httpStatus": 204,
-        "at": "2026-12-25T09:23:47.241Z"
+        "at": "2026-12-25T17:40:07.396Z"
       },
       {
         "url": "https://trendingrightnow.online/sitemap-colleges.xml",
         "status": "submitted",
         "httpStatus": 204,
-        "at": "2026-12-25T09:23:47.304Z"
+        "at": "2026-12-25T17:40:07.469Z"
       },
       {
         "url": "https://trendingrightnow.online/sitemap-compare.xml",
         "status": "submitted",
         "httpStatus": 204,
-        "at": "2026-12-25T09:23:47.372Z"
+        "at": "2026-12-25T17:40:07.568Z"
       },
       {
         "url": "https://trendingrightnow.online/sitemap-exams-tools.xml",
         "status": "submitted",
         "httpStatus": 204,
-        "at": "2026-12-25T09:23:47.442Z"
+        "at": "2026-12-25T17:40:07.660Z"
       },
       {
         "url": "https://trendingrightnow.online/sitemap-boards.xml",
         "status": "submitted",
         "httpStatus": 204,
-        "at": "2026-12-25T09:23:47.510Z"
+        "at": "2026-12-25T17:40:07.760Z"
       }
     ],
     "inspectedThisRun": 100,
