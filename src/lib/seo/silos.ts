@@ -234,24 +234,70 @@ export function buildHubSiloProfile(
 
   const portalDomain = /medical|mbbs|neet|nursing/i.test(page.slug)
     ? 'mcc.nic.in (15% AIQ) and ojee.nic.in / dmetodisha.in (85% State Quota)'
-    : /sams|\+3|ba-|bcom|bsc|degree|autonomous/i.test(page.slug)
-      ? 'samsodisha.gov.in (SAMS +3 / CPET) and scholarship.odisha.gov.in'
-      : 'ojee.nic.in, josaa.nic.in, and samsodisha.gov.in';
+    : /diploma|polytechnic/i.test(page.slug)
+      ? 'skill.samsodisha.gov.in (SAMS Odisha Diploma / DTE&T under SCTE&VT norms)'
+      : /sams|\+3|ba-|bcom|bsc|degree|autonomous/i.test(page.slug)
+        ? 'samsodisha.gov.in (SAMS +3 / CPET) and scholarship.odisha.gov.in'
+        : 'ojee.nic.in, josaa.nic.in, and samsodisha.gov.in';
 
-  const faqs: FaqItem[] = [
-    {
-      question: `Which top colleges lead ${page.label} in Odisha (${stats.currentYear})?`,
-      answer: `${topNamesPreview} lead the ${stats.collegeCount} verified institutions listed under ${page.label} (${stats.govtCount} Government/Public and ${stats.pvtCount} Private/Deemed). Compare official NIRF 2025 ranks, NAAC grades, and branch-wise tuition fees across these campuses in the comparison table above.`,
-    },
-    {
-      question: `How are seats allotted for ${page.label} in Odisha (${stats.academicSession})?`,
-      answer: `Admissions across ${page.label} run through ${page.defaultExams.join(', ')} merit lists and centralized counselling on ${portalDomain}. Candidates must track official round-wise seat allotment and document verification notices before locking choices.`,
-    },
-    {
-      question: `What tuition fee waivers and scholarships apply to ${page.label}?`,
-      answer: `Government seats keep total fees sharply lower than private deemed institutions, and eligible Odisha students can claim Tuition Fee Waiver (TFW) seats under OJEE alongside e-Medhabruti, Post-Matric, and Central Sector grants on scholarship.odisha.gov.in (OSSP) and scholarships.gov.in (NSP).`,
-    },
-  ];
+  const hasGeoInLabel = /\b(odisha|bhubaneswar|cuttack|rourkela|sambalpur|berhampur|balasore|puri)\b/i.test(
+    page.label,
+  );
+  const scopedLabel = hasGeoInLabel ? page.label : `${page.label} in Odisha`;
+
+  const faqs: FaqItem[] =
+    page.slug === 'top-diploma-colleges-in-bhubaneswar'
+      ? [
+          {
+            question: `Which are the best government and private diploma colleges in Bhubaneswar (${stats.academicSession})?`,
+            answer: `Government Polytechnic, Bhubaneswar (Chandrasekharpur) leads public polytechnic admissions with ~₹17.70K total 3-year fees and campus packages up to ₹4.75 LPA. Leading private and university options in Bhubaneswar include Trident Academy, EAST (Phulnakhara), GITAM (Gangapada), GIET (Baniatangi), GIFT Autonomous, GEC Autonomous, C.V. Raman Global University (CGU), CEB, and Bhubaneswar Polytechnic.`,
+          },
+          {
+            question: `What are the total 3-year fees for diploma engineering in Bhubaneswar (${stats.academicSession})?`,
+            answer: `At Government Polytechnic, Bhubaneswar, verified total diploma fees stand around ₹17.70K as per State Government norms. Across verified private polytechnics in Bhubaneswar, total 3-year tuition ranges from ~₹79.50K (EAST and GITAM Bhubaneswar) to ₹1.20L+ (GIET Baniatangi) and private/university schedules.`,
+          },
+          {
+            question: `How do admissions work for top diploma colleges in Bhubaneswar via SAMS Odisha?`,
+            answer: `There is no separate state entrance exam for 1st-year Diploma admission in Bhubaneswar. Class 10 (BSE HSC / CBSE / ICSE) students with at least 35% aggregate apply online through skill.samsodisha.gov.in (DTE&T Odisha), where seats are allotted by 10th percentage and reservation category. +2 Science and ITI graduates can enter 2nd-year Diploma via SAMS Lateral Entry.`,
+          },
+          {
+            question: 'Which diploma engineering branches are available at Bhubaneswar polytechnics?',
+            answer: 'AICTE-approved and SCTE&VT-affiliated institutes across Bhubaneswar offer 3-year diplomas in Civil Engineering, Mechanical Engineering, Electrical Engineering, Electronics & Telecommunication, and Computer Science & Engineering, plus specialized streams at university polytechnic wings.',
+          },
+          {
+            question: 'Can diploma graduates from Bhubaneswar get lateral entry into B.Tech colleges?',
+            answer: 'Yes. After passing an SCTE&VT-recognized 3-year engineering diploma, students appear in OJEE (B.Tech Lateral Entry) on ojee.nic.in to join 2nd-year (3rd semester) B.Tech directly at OUTR Bhubaneswar, C.V. Raman Global University, GIFT, GEC, Trident, and other state engineering colleges.',
+          },
+        ]
+      : /diploma|polytechnic/i.test(page.slug)
+        ? [
+            {
+              question: `Which colleges lead ${scopedLabel} (${stats.currentYear})?`,
+              answer: `${topNamesPreview} lead the ${stats.collegeCount} verified institutions listed under ${page.label} (${stats.govtCount} Government and ${stats.pvtCount} Private). Compare verified 3-year diploma fees, SAMS Odisha channels, and campus locations in the directory above.`,
+            },
+            {
+              question: `How are diploma and polytechnic seats allotted in Odisha (${stats.academicSession})?`,
+              answer: `Admissions across SCTE&VT-affiliated polytechnics run centrally on ${portalDomain} without a separate entrance test for 1st-year Class 10 entry (minimum 35% aggregate in Class 10). ITI and +2 Science pass-outs apply under 2nd-year Lateral Entry on the same SAMS portal.`,
+            },
+            {
+              question: `What scholarships cover polytechnic students in Odisha (${stats.academicSession})?`,
+              answer: `Government polytechnic fees stay sharply subsidized (₹17.70K at GP Bhubaneswar), and eligible SC/ST/OBC/SEBC, minority, and construction-worker wards studying in Govt or Private polytechnics can apply for Post-Matric and Nirman Shramik scholarships on scholarship.odisha.gov.in (OSSP).`,
+            },
+          ]
+        : [
+            {
+              question: `Which top colleges lead ${scopedLabel} (${stats.currentYear})?`,
+              answer: `${topNamesPreview} lead the ${stats.collegeCount} verified institutions listed under ${page.label} (${stats.govtCount} Government/Public and ${stats.pvtCount} Private/Deemed). Compare official NIRF 2025 ranks, NAAC grades, and branch-wise tuition fees across these campuses in the comparison table above.`,
+            },
+            {
+              question: `How are seats allotted for ${scopedLabel} (${stats.academicSession})?`,
+              answer: `Admissions across ${page.label} run through ${page.defaultExams.join(', ')} merit lists and centralized counselling on ${portalDomain}. Candidates must track official round-wise seat allotment and document verification notices before locking choices.`,
+            },
+            {
+              question: `What tuition fee waivers and scholarships apply to ${page.label}?`,
+              answer: `Government seats keep total fees sharply lower than private deemed institutions, and eligible Odisha students can claim Tuition Fee Waiver (TFW) seats under OJEE alongside e-Medhabruti, Post-Matric, and Central Sector grants on scholarship.odisha.gov.in (OSSP) and scholarships.gov.in (NSP).`,
+            },
+          ];
 
   return {
     siloKey: group.key,

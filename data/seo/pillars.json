@@ -1823,13 +1823,14 @@
         "best diploma colleges in bhubaneswar",
         "top diploma college in bhubaneswar",
         "best polytechnic colleges in bhubaneswar",
-        "govt polytechnic bhubaneswar diploma"
+        "govt polytechnic bhubaneswar diploma",
+        "diploma engineering colleges in bhubaneswar fees"
       ],
       "searchIntent": "Commercial / City Diploma Discovery",
-      "titleTemplate": "Best & Top Diploma Colleges in Bhubaneswar {SESSION}: Fees",
-      "h1Template": "Top & Best Diploma Colleges in Bhubaneswar {SESSION}: Govt, Private & Fees",
-      "metaTemplate": "Compare top and best diploma colleges in Bhubaneswar for {SESSION}: Govt Polytechnic (₹17.7K), Trident, EAST, GITAM, GIET & CV Raman. View SAMS cutoffs.",
-      "editorialNote": null,
+      "titleTemplate": "Top Diploma Colleges in Bhubaneswar {SESSION}: Fees & SAMS",
+      "h1Template": "Top & Best Diploma Colleges in Bhubaneswar ({SESSION}): Govt, Private, Fees & SAMS",
+      "metaTemplate": "Explore top diploma colleges in Bhubaneswar for {SESSION}: Govt Polytechnic (₹17.7K), Trident, EAST, GITAM, GIET, GIFT & CV Raman. Compare fees & SAMS.",
+      "editorialNote": "Verified 2026-27 guide to the top and best diploma colleges in Bhubaneswar: compare 1 Government polytechnic (Government Polytechnic, Bhubaneswar at ~₹17.70K) and 9 private, autonomous, and university polytechnics across Chandrasekharpur, Phulnakhara, Gangapada, Baniatangi, and Gohiria—all admitting via centralized SAMS Odisha Diploma (skill.samsodisha.gov.in) under SCTE&VT norms.",
       "rankedColleges": [
         {
           "rank": 1,

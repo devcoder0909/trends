@@ -513,6 +513,282 @@ export const CATEGORY_SEO_ARTICLES: Record<string, CategorySeoArticle> = {
     ],
   },
 
+  'top-diploma-colleges-in-bhubaneswar': {
+    key: 'top-diploma-colleges-in-bhubaneswar',
+    title: 'Top Diploma Colleges in Bhubaneswar 2026-27: Govt Polytechnic, Private Campuses & SAMS Guide',
+    sections: [
+      {
+        heading: 'Which are the top and best diploma colleges in Bhubaneswar in 2026-27?',
+        paragraphs: [
+          [
+            'The top diploma colleges in Bhubaneswar combine one flagship State Government polytechnic and nine established private, autonomous, and university-wing campuses affiliated with SCTE&VT Odisha under AICTE norms. ',
+            l('Government Polytechnic, Bhubaneswar', '/colleges/government-polytechnic-bhubaneswar/'),
+            ' (Chandrasekharpur) ranks #1 for affordability and placement ROI, while ',
+            l('Trident Academy of Technology', '/colleges/trident-academy/'),
+            ', ',
+            l('EAST Bhubaneswar', '/colleges/east-bhubaneswar/'),
+            ' (Phulnakhara), ',
+            l('GITAM Bhubaneswar', '/colleges/gitam-bhubaneswar/'),
+            ' (Gangapada), ',
+            l('GIET Bhubaneswar', '/colleges/giet-bhubaneswar/'),
+            ' (Baniatangi), ',
+            l('GIFT Autonomous', '/colleges/gift-autonomous/'),
+            ', ',
+            l('GEC Autonomous', '/colleges/gec-autonomous/'),
+            ', and ',
+            l('C.V. Raman Global University (CGU)', '/colleges/cv-raman-global/'),
+            ' anchor private diploma seats across greater Bhubaneswar and Khordha.',
+          ],
+        ],
+        bullets: [
+          [
+            'Best Government Option in Bhubaneswar: ',
+            l('Government Polytechnic, Bhubaneswar (Chandrasekharpur)', '/colleges/government-polytechnic-bhubaneswar/'),
+            ' — State Government institute under DTE&T / SCTE&VT Odisha offering 3-year AICTE-approved diplomas with verified ~₹17.70K total fee and highest reported package up to ₹4.75 LPA.',
+          ],
+          [
+            'Top Private & Autonomous Diploma Campuses in Bhubaneswar: ',
+            l('EAST Bhubaneswar', '/colleges/east-bhubaneswar/'),
+            ' (est. 2001, Diploma ~₹79.50K), ',
+            l('GITAM Bhubaneswar', '/colleges/gitam-bhubaneswar/'),
+            ' (est. 2008, Diploma ~₹79.50K), ',
+            l('GIET Baniatangi', '/colleges/giet-bhubaneswar/'),
+            ' (est. 2009, Diploma ~₹1.20L), alongside ',
+            l('Trident Academy', '/colleges/trident-academy/'),
+            ', ',
+            l('GIFT Autonomous', '/colleges/gift-autonomous/'),
+            ', ',
+            l('GEC Autonomous', '/colleges/gec-autonomous/'),
+            ', ',
+            l('CEB / COEB', '/colleges/ce-bhubaneswar/'),
+            ', and ',
+            l('Bhubaneswar Polytechnic', '/colleges/bhubaneswar-polytechnic/'),
+            '. Compare broader city options on our ',
+            l('Bhubaneswar Colleges Directory', '/colleges-bhubaneswar/'),
+            '.',
+          ],
+        ],
+      },
+      {
+        heading: 'How much do diploma and polytechnic courses cost in Bhubaneswar (Govt vs Private)?',
+        paragraphs: [
+          [
+            'Total 3-year diploma fees in Bhubaneswar range from ~₹17.70K in State Government seats to ₹79.50K–₹1.20L+ across private polytechnics, making the capital far cheaper than an immediate 4-year private B.Tech.',
+          ],
+        ],
+        bullets: [
+          [
+            'Government Seat Fee Benchmark: ',
+            l('Government Polytechnic Bhubaneswar', '/colleges/government-polytechnic-bhubaneswar/'),
+            ' follows Odisha government polytechnic fee norms (~₹17.70K total course tuition), delivering standout return for Mechanical, Electrical, Civil, Electronics, and Computer Science diploma holders.',
+          ],
+          [
+            'Private Bhubaneswar Fee Benchmark & Aid: Private institutes like ',
+            l('EAST Bhubaneswar', '/colleges/east-bhubaneswar/'),
+            ' (~₹79.50K) and ',
+            l('GITAM Bhubaneswar', '/colleges/gitam-bhubaneswar/'),
+            ' (~₹79.50K) keep 3-year diploma costs under ₹1 Lakh, while ',
+            l('GIET Bhubaneswar', '/colleges/giet-bhubaneswar/'),
+            ' lists ~₹1.20L. Eligible families offset tuition via Post-Matric and Nirman Shramik scholarships on ',
+            l('OSSP Odisha Scholarship Portal', '/ossp-odisha-scholarship-portal/'),
+            '.',
+          ],
+        ],
+      },
+      {
+        heading: 'Which Bhubaneswar localities host polytechnic campuses and lateral entry B.Tech pathways?',
+        paragraphs: [
+          [
+            'Bhubaneswar polytechnics sit along three key transit and industrial corridors—Chandrasekharpur–Patia in the north IT zone, Mancheswar–Phulnakhara along NH-16 toward Cuttack, and Gangapada–Gohiria–Baniatangi along the Khordha industrial belt. Most autonomous and university-group campuses let diploma graduates step directly into 2nd-year B.Tech seats inside Bhubaneswar via ',
+            l('OJEE Lateral Entry Counselling', '/ojee-counselling-odisha/'),
+            ' or pursue higher degrees at ',
+            l('OUTR Bhubaneswar', '/colleges/outr-bhubaneswar/'),
+            ' and city B.Tech colleges. Candidates can also browse statewide peers on ',
+            l('Top Diploma Colleges in Odisha', '/top-diploma-colleges-in-odisha/'),
+            '.',
+          ],
+        ],
+      },
+    ],
+  },
+
+  'top-diploma-colleges-in-odisha': {
+    key: 'top-diploma-colleges-in-odisha',
+    title: 'Top Diploma Colleges in Odisha 2026-27: Statewide Govt & Private Polytechnics',
+    sections: [
+      {
+        heading: 'Which government and private polytechnics rank highest across Odisha?',
+        paragraphs: [
+          [
+            'Across Odisha’s 30 districts, SCTE&VT-affiliated diploma engineering programmes cluster around flagship public polytechnics, state-university diploma wings, and private technical campuses anchored to Odisha’s steel, aluminium, power, and IT belts. Explore our dedicated ',
+            l('Top Diploma Colleges in Bhubaneswar', '/top-diploma-colleges-in-bhubaneswar/'),
+            ' directory for capital-city campuses, or review statewide leaders below.',
+          ],
+        ],
+        bullets: [
+          [
+            'Statewide Public Leaders: ',
+            l('Government Polytechnic, Bhubaneswar', '/colleges/government-polytechnic-bhubaneswar/'),
+            ' (Chandrasekharpur, ~₹17.70K fee, ₹4.75 LPA highest package) and ',
+            l('IGIT Sarang', '/colleges/igit-sarang/'),
+            ' (Dhenkanal diploma wing serving Angul–Talcher power and aluminium industries) anchor public polytechnic demand.',
+          ],
+          [
+            'Private & Multi-Campus Odisha Polytechnics: ',
+            l('Centurion University (CUTM)', '/colleges/centurion-university/'),
+            ' (Paralakhemundi & Bhubaneswar), ',
+            l('C.V. Raman Global University', '/colleges/cv-raman-global/'),
+            ', ',
+            l('Trident Academy', '/colleges/trident-academy/'),
+            ', ',
+            l('EAST', '/colleges/east-bhubaneswar/'),
+            ', ',
+            l('GITAM', '/colleges/gitam-bhubaneswar/'),
+            ', and ',
+            l('GIET Bhubaneswar', '/colleges/giet-bhubaneswar/'),
+            ' span core Mechanical, Electrical, Civil, Mining, and CSE branches.',
+          ],
+        ],
+      },
+      {
+        heading: 'How does SAMS Odisha Diploma counselling work across Odisha districts?',
+        paragraphs: [
+          [
+            'DTE&T Odisha runs centralized online admissions for every government and private polytechnic in Odisha via skill.samsodisha.gov.in:',
+          ],
+        ],
+        bullets: [
+          [
+            '1st-Year Entry After Class 10: Minimum 35% aggregate in BSE Odisha HSC, CBSE, or ICSE Class 10 with selection based strictly on Class 10 merit (no separate state test) plus Odisha reservation norms.',
+          ],
+          [
+            'Lateral Entry & B.Tech Upgrade: +2 Science and ITI holders enter Semester 3 of the Diploma via SAMS Lateral Entry, and final-year Diploma graduates appear in ',
+            l('OJEE 2027', '/exams/ojee-2027/'),
+            ' for direct 2nd-year B.Tech seats statewide.',
+          ],
+        ],
+      },
+    ],
+  },
+
+  'btech-colleges-in-bhubaneswar': {
+    key: 'btech-colleges-in-bhubaneswar',
+    title: 'B.Tech Colleges in Bhubaneswar 2026-27: IIT, IIIT, OUTR, KIIT & SOA Guide',
+    sections: [
+      {
+        heading: 'Which are the top B.Tech colleges in Bhubaneswar by NIRF 2025 rank and ownership?',
+        paragraphs: [
+          [
+            'Bhubaneswar concentrates Odisha’s highest density of Institute of National Importance, State Government, Deemed, and Autonomous engineering campuses—spanning Jatni (Argul), Gothapatna, Ghatikia, Patia, and Khandagiri. Unlike other Odisha cities, Bhubaneswar lets JEE Main, JEE Advanced, OJEE, and private entrance aspirants access premier research and IT placement corridors within a single city. Compare all ',
+            l('Bhubaneswar colleges side by side', '/colleges-bhubaneswar/'),
+            ' or check state hubs via ',
+            l('B.Tech Colleges in Odisha', '/btech-colleges-odisha/'),
+            '.',
+          ],
+        ],
+        bullets: [
+          [
+            'Central & State Public Flagships in Bhubaneswar: ',
+            l('IIT Bhubaneswar', '/colleges/iit-bhubaneswar/'),
+            ' (NIRF 2025 Engineering #39 via JEE Advanced), ',
+            l('OUTR Bhubaneswar', '/colleges/outr-bhubaneswar/'),
+            ' (formerly CET Ghatikia — Odisha’s flagship public technical university via JEE Main / OJEE), and ',
+            l('IIIT Bhubaneswar', '/colleges/iiit-bhubaneswar/'),
+            ' (Gothapatna — PPP Tech University via JEE Main / OJEE).',
+          ],
+          [
+            'Deemed & Private Universities in Bhubaneswar: ',
+            l('SOA University (ITER)', '/colleges/soa-university-bhubaneswar/'),
+            ' (NIRF 2025 Engineering #22 via SAAT / JEE Main), ',
+            l('KIIT Bhubaneswar', '/colleges/kiit-bhubaneswar/'),
+            ' (NIRF 2025 Engineering #36 via KIITEE / JEE Main), ',
+            l('C.V. Raman Global University', '/colleges/cv-raman-global/'),
+            ', and ',
+            l('Silicon University', '/colleges/silicon-university-bhubaneswar/'),
+            '.',
+          ],
+        ],
+      },
+      {
+        heading: 'How much do B.Tech fees and placement packages vary across Bhubaneswar?',
+        paragraphs: [
+          [
+            'Bhubaneswar spans subsidized State Government tuition to Deemed University fee bands, making verified ROI comparisons essential before locking JoSAA, OJEE, or private choices:',
+          ],
+        ],
+        bullets: [
+          [
+            'High-ROI Public Tuition: ',
+            l('OUTR Bhubaneswar', '/colleges/outr-bhubaneswar/'),
+            ' offers full-program State Government B.Tech tuition around ₹1.0L–₹1.4L (and ~₹12.8L/4yr self-sustaining/specialised tracks), while ',
+            l('IIT Bhubaneswar', '/colleges/iit-bhubaneswar/'),
+            ' reports verified NIRF median packages backed by central scholarships.',
+          ],
+          [
+            'Deemed & Autonomous Packages: Compare verified B.Tech fees, hostel options, and placement tracks on ',
+            l('KIIT vs SOA University', '/compare/kiit-vs-soa-university/'),
+            ' and ',
+            l('Silicon University vs CV Raman Global', '/compare/silicon-vs-cv-raman-global/'),
+            '.',
+          ],
+        ],
+      },
+    ],
+  },
+
+  'mba-colleges-in-bhubaneswar': {
+    key: 'mba-colleges-in-bhubaneswar',
+    title: 'MBA Colleges in Bhubaneswar 2026-27: XIMB, IMI, KIIT, SOA & OJEE MBA Guide',
+    sections: [
+      {
+        heading: 'Which are the top MBA colleges in Bhubaneswar by NIRF rank and entrance exam?',
+        paragraphs: [
+          [
+            'Bhubaneswar is Odisha’s premier corporate management education hub, hosting NIRF-ranked national business schools alongside OJEE-participating university MBA departments. Students target the capital for corporate guest series, summer internship proximity across Eastern India, and direct ',
+            l('MBA comparisons like XIMB vs IIM Sambalpur', '/compare/ximb-vs-iim-sambalpur/'),
+            ' (compare statewide options on ',
+            l('MBA Colleges in Odisha', '/mba-colleges-odisha/'),
+            ').',
+          ],
+        ],
+        bullets: [
+          [
+            'Tier-1 & National Entrance B-Schools (CAT / XAT / XGMT): ',
+            l('XIM University / XIMB', '/colleges/xim-university-bhubaneswar/'),
+            ' (NIRF 2025 Management #45) and ',
+            l('IMI Bhubaneswar', '/colleges/imi-bhubaneswar/'),
+            ' lead national-exam MBA admissions in Bhubaneswar.',
+          ],
+          [
+            'University & OJEE MBA Campuses in Bhubaneswar: ',
+            l('SOA University (IBCS)', '/colleges/soa-university-bhubaneswar/'),
+            ', ',
+            l('KIIT School of Management', '/colleges/kiit-bhubaneswar/'),
+            ', ',
+            l('Utkal University (Vani Vihar)', '/colleges/utkal-university-bhubaneswar/'),
+            ', ',
+            l('OUTR Bhubaneswar', '/colleges/outr-bhubaneswar/'),
+            ', ',
+            l('Birla Global University', '/colleges/birla-global-university/'),
+            ', RCM, IMIS, and ASBM University accept OJEE / CAT / MAT / XAT scores.',
+          ],
+        ],
+      },
+      {
+        heading: 'What is the MBA fee and ROI spectrum inside Bhubaneswar?',
+        paragraphs: [
+          [
+            'MBA tuition inside Bhubaneswar spans ultra-low state university fees at Utkal University and OUTR up to national private B-school tuition at XIMB, IMI, and KSOM. Always pair verified 2-year total fees with median placement disclosures and check ',
+            l('OSSP e-Medhabruti Technical/PG grants', '/ossp-odisha-scholarship-portal/'),
+            ' plus ',
+            l('National Scholarship Portal', '/national-scholarship-portal/'),
+            ' schemes before finalizing your shortlist.',
+          ],
+        ],
+      },
+    ],
+  },
+
   management: {
     key: 'management',
     title: 'Management Colleges in Odisha 2026-27: MBA, PGDM, BBA & MHA Guide',
@@ -1860,6 +2136,7 @@ export function resolveArticleKey(slugOrKey: string): string {
 }
 
 export function resolveCategorySeoArticle(slugOrKey: string, cityName?: string | null): CategorySeoArticle {
+  const normalizedSlug = slugOrKey.toLowerCase();
   const resolvedKey = resolveArticleKey(slugOrKey);
   const base = CATEGORY_SEO_ARTICLES[resolvedKey] ?? CATEGORY_SEO_ARTICLES.all;
 
@@ -1868,6 +2145,14 @@ export function resolveCategorySeoArticle(slugOrKey: string, cityName?: string |
   }
 
   const citySlug = cityName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  // Dedicated city-scoped articles (e.g. top-diploma-colleges-in-bhubaneswar or btech-colleges-in-bhubaneswar) already focus on the city natively.
+  if (CATEGORY_SEO_ARTICLES[normalizedSlug] && normalizedSlug.includes(citySlug)) {
+    return base;
+  }
+  const citySpecificKey = `${resolvedKey}-colleges-in-${citySlug}`;
+  if (CATEGORY_SEO_ARTICLES[citySpecificKey]) {
+    return CATEGORY_SEO_ARTICLES[citySpecificKey];
+  }
   const hasDedicatedCityHub = ['bhubaneswar', 'cuttack', 'rourkela', 'sambalpur', 'berhampur', 'balasore', 'puri'].includes(
     citySlug,
   );

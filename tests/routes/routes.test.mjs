@@ -409,9 +409,11 @@ test('AEO/GEO Quick Facts tables, comparison verdict summaries, llms.txt, and AI
   assert.equal(robotsTxt.includes('Disallow: /api/'), true);
 
   const diplomaBbsr = await fs.readFile(path.resolve('out/top-diploma-colleges-in-bhubaneswar/index.html'), 'utf8');
-  assert.equal(diplomaBbsr.includes('Best &amp; Top Diploma Colleges in Bhubaneswar'), true);
+  assert.equal(diplomaBbsr.includes('Top Diploma Colleges in Bhubaneswar'), true);
+  assert.equal(diplomaBbsr.includes('Top &amp; Best Diploma Colleges in Bhubaneswar'), true);
   assert.equal(diplomaBbsr.includes('top and best diploma colleges in Bhubaneswar'), true);
-  assert.equal(diplomaBbsr.includes('Government Polytechnic'), true);
+  assert.equal(diplomaBbsr.includes('Government Polytechnic, Bhubaneswar'), true);
+  assert.equal(diplomaBbsr.includes('Bhubaneswar Polytechnic Corridors'), true);
   assert.equal(diplomaBbsr.includes('SAMS Odisha Diploma'), true);
   assert.equal(diplomaBbsr.includes('Quick Facts at a Glance'), true);
   const redirects = await fs.readFile(path.resolve('out/_redirects'), 'utf8');

@@ -90,6 +90,144 @@ const RANKING_HUB_CONFIG: Record<string, RankingHubConfig> = {
 
 export const dynamicParams = false;
 
+function renderDiplomaSection(slug: string, academicSession: string) {
+  if (slug === 'top-diploma-colleges-in-bhubaneswar') {
+    return (
+      <section
+        aria-label="Bhubaneswar diploma corridors, fees and SAMS admission snapshot"
+        className="card-editorial bg-[#f8fafc] p-5 sm:p-6"
+      >
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <div>
+            <h2 className="text-base font-semibold tracking-[-0.2px] text-[#0f172a] sm:text-lg">
+              Bhubaneswar Polytechnic Corridors, Fees &amp; SAMS Admission Snapshot ({academicSession})
+            </h2>
+            <p className="mt-1 text-xs text-[#475569]">
+              Answer-first breakdown of Bhubaneswar government vs private diploma zones under SCTE&amp;VT Odisha and DTE&amp;T SAMS counselling.
+            </p>
+          </div>
+          <Link
+            href="/top-diploma-colleges-in-odisha/"
+            className="text-xs font-semibold text-[#c2410c] hover:underline"
+          >
+            Compare Statewide Odisha Polytechnics &rarr;
+          </Link>
+        </div>
+
+        <div className="table-shell mt-3" data-hscroll="true">
+          <table className="data-table">
+            <thead>
+              <tr>
+                <th>Bhubaneswar Zone / Type</th>
+                <th>Featured Institutes</th>
+                <th>3-Year Fee Benchmark</th>
+                <th>Admission &amp; Eligibility Channel</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td className="font-semibold text-[#0f172a]">Chandrasekharpur (Govt)</td>
+                <td className="text-[#475569]">
+                  <Link href="/colleges/government-polytechnic-bhubaneswar/" className="font-semibold text-[#c2410c] hover:underline">
+                    Government Polytechnic, Bhubaneswar
+                  </Link>
+                </td>
+                <td className="num-mono font-semibold text-[#15803d]">~₹17.70K Total</td>
+                <td className="text-[#475569]">SAMS Odisha Diploma (Class 10 &ge;35% / Lateral ITI/+2)</td>
+              </tr>
+              <tr>
+                <td className="font-semibold text-[#0f172a]">Patia · Phulnakhara · North BBSR (Private)</td>
+                <td className="text-[#475569]">
+                  <Link href="/colleges/trident-academy/" className="font-medium text-[#0f172a] hover:text-[#c2410c] hover:underline">
+                    Trident Academy
+                  </Link>
+                  ,{' '}
+                  <Link href="/colleges/east-bhubaneswar/" className="font-medium text-[#0f172a] hover:text-[#c2410c] hover:underline">
+                    EAST Bhubaneswar
+                  </Link>
+                  ,{' '}
+                  <Link href="/colleges/ce-bhubaneswar/" className="font-medium text-[#0f172a] hover:text-[#c2410c] hover:underline">
+                    CEB / COEB
+                  </Link>
+                </td>
+                <td className="num-mono text-[#0f172a]">₹79.50K+ (EAST verified)</td>
+                <td className="text-[#475569]">SAMS Odisha Diploma · B.Tech Lateral via OJEE</td>
+              </tr>
+              <tr>
+                <td className="font-semibold text-[#0f172a]">Gangapada · Baniatangi · Janla / Khordha Belt</td>
+                <td className="text-[#475569]">
+                  <Link href="/colleges/gitam-bhubaneswar/" className="font-medium text-[#0f172a] hover:text-[#c2410c] hover:underline">
+                    GITAM
+                  </Link>
+                  ,{' '}
+                  <Link href="/colleges/giet-bhubaneswar/" className="font-medium text-[#0f172a] hover:text-[#c2410c] hover:underline">
+                    GIET
+                  </Link>
+                  ,{' '}
+                  <Link href="/colleges/gift-autonomous/" className="font-medium text-[#0f172a] hover:text-[#c2410c] hover:underline">
+                    GIFT
+                  </Link>
+                  ,{' '}
+                  <Link href="/colleges/gec-autonomous/" className="font-medium text-[#0f172a] hover:text-[#c2410c] hover:underline">
+                    GEC
+                  </Link>
+                  ,{' '}
+                  <Link href="/colleges/cv-raman-global/" className="font-medium text-[#0f172a] hover:text-[#c2410c] hover:underline">
+                    CGU
+                  </Link>
+                  ,{' '}
+                  <Link href="/colleges/bhubaneswar-polytechnic/" className="font-medium text-[#0f172a] hover:text-[#c2410c] hover:underline">
+                    Bhubaneswar Polytechnic
+                  </Link>
+                </td>
+                <td className="num-mono text-[#0f172a]">₹79.50K – ₹1.20L (verified)</td>
+                <td className="text-[#475569]">skill.samsodisha.gov.in + OSSP Post-Matric / Nirman Shramik</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    );
+  }
+
+  return (
+    <section aria-label="SAMS Odisha Diploma Admission and Branches Guide" className="card-editorial bg-[#f8fafc] p-5 sm:p-6">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 className="text-base font-semibold tracking-[-0.2px] text-[#0f172a] sm:text-lg">
+          Odisha Statewide Diploma &amp; Polytechnic Admissions ({academicSession}) - SCTE&amp;VT &amp; SAMS Rules
+        </h2>
+        <Link
+          href="/top-diploma-colleges-in-bhubaneswar/"
+          className="text-xs font-semibold text-[#c2410c] hover:underline"
+        >
+          Bhubaneswar City Diploma List &rarr;
+        </Link>
+      </div>
+      <div className="mt-3 grid grid-cols-1 gap-3 text-xs text-[#475569] sm:grid-cols-3">
+        <div className="rounded-lg border border-[#e2e8f0] bg-white p-3.5">
+          <div className="font-semibold text-[#0f172a]">Merit Portal (No Entrance Test)</div>
+          <p className="mt-1 leading-relaxed">
+            Class 10 (HSC/CBSE/ICSE) pass with 35% aggregate enters 1st-year Diploma on{' '}
+            <strong className="text-[#0f172a]">skill.samsodisha.gov.in</strong>; ITI / +2 Science students join 2nd-year Lateral Entry.
+          </p>
+        </div>
+        <div className="rounded-lg border border-[#e2e8f0] bg-white p-3.5">
+          <div className="font-semibold text-[#0f172a]">Core Industrial &amp; Tech Branches</div>
+          <p className="mt-1 leading-relaxed">
+            Civil, Mechanical, Electrical, Electronics &amp; Telecomm., CSE, Mining &amp; Metallurgy aligned to Rourkela, Angul–Sarang, Cuttack &amp; Bhubaneswar belts.
+          </p>
+        </div>
+        <div className="rounded-lg border border-[#e2e8f0] bg-white p-3.5">
+          <div className="font-semibold text-[#0f172a]">Public Flagships &amp; Scholarships</div>
+          <p className="mt-1 leading-relaxed">
+            IGIT Sarang and Government Polytechnic Bhubaneswar lead public ROI (~₹17.70K Govt tuition); OSSP Post-Matric &amp; Nirman Shramik aid covers eligible private seats.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export async function generateStaticParams() {
   const [pages, cbsePages, boardPages, progPages] = await Promise.all([
     getUnifiedFlatPages(),
@@ -394,34 +532,7 @@ export default async function HubDirectoryPage({
               </ul>
             </nav>
           )}
-          {isDiplomaPage && (
-            <section aria-label="SAMS Odisha Diploma Admission and Branches Guide" className="card-editorial bg-[#f8fafc] p-5 sm:p-6">
-              <h2 className="text-base font-semibold tracking-[-0.2px] text-[#0f172a] sm:text-lg">
-                Odisha Diploma &amp; Polytechnic Admissions ({academicSession}) - SCTE&amp;VT &amp; SAMS Rules
-              </h2>
-              <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3 text-xs text-[#475569]">
-                <div className="rounded-lg border border-[#e2e8f0] bg-white p-3.5">
-                  <div className="font-semibold text-[#0f172a]">Eligibility &amp; Merit Channel</div>
-                  <p className="mt-1 leading-relaxed">
-                    Class 10 (HSC) pass with 35% aggregate for 3-year 1st-year Diploma via centralized{' '}
-                    <strong className="text-[#0f172a]">skill.samsodisha.gov.in</strong>; +2 Science / ITI candidates enter 2nd-year Lateral Entry.
-                  </p>
-                </div>
-                <div className="rounded-lg border border-[#e2e8f0] bg-white p-3.5">
-                  <div className="font-semibold text-[#0f172a]">Popular Engineering Branches</div>
-                  <p className="mt-1 leading-relaxed">
-                    Civil, Mechanical, Electrical, Electronics &amp; Telecomm., Computer Science &amp; Engineering, Mining, and Metallurgy under SCTE&amp;VT Odisha.
-                  </p>
-                </div>
-                <div className="rounded-lg border border-[#e2e8f0] bg-white p-3.5">
-                  <div className="font-semibold text-[#0f172a]">Govt vs Private Fee Benchmark</div>
-                  <p className="mt-1 leading-relaxed">
-                    Government Polytechnic Bhubaneswar total fee is <strong className="text-[#15803d]">₹17.70K</strong>, compared to ₹79.5K–₹2.13L at private polytechnic colleges.
-                  </p>
-                </div>
-              </div>
-            </section>
-          )}
+          {isDiplomaPage && renderDiplomaSection(page.slug, academicSession)}
         </>
       ) : (
         <>
@@ -594,6 +705,8 @@ export default async function HubDirectoryPage({
           )}
         </>
       )}
+
+      {!rankingConfig && isDiplomaPage && renderDiplomaSection(page.slug, academicSession)}
 
       <section aria-label="Silo overview" className="card-editorial p-5 sm:p-6">
         <h2 className="text-lg font-medium tracking-[-0.01em] text-[#0f172a]">
