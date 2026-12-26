@@ -270,7 +270,7 @@ export default async function EntranceExamHubPage({
 
       <section className="card-editorial p-6 sm:p-8">
         <div className="mb-3 flex flex-wrap gap-2 text-xs font-medium">
-          <span className="rounded-full border border-[#ffcab8] bg-[#fff3ee] px-2.5 py-1 text-[#ff5522]">
+          <span className="rounded-full border border-[#ffcab8] bg-[#fff3ee] px-2.5 py-1 text-[#c2410c]">
             Odisha Entrance Exam Hub
           </span>
           <span className="num-mono rounded-full bg-[#f0fdf4] px-2.5 py-1 text-[#15803d]">
@@ -292,7 +292,7 @@ export default async function EntranceExamHubPage({
             href={exam.officialPortal}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-lg bg-[#ff5522] px-5 py-2 text-sm font-medium text-white transition hover:bg-[#e04416]"
+            className="inline-flex items-center gap-2 rounded-lg bg-[#c2410c] px-5 py-2 text-sm font-medium text-white transition hover:bg-[#9a3412]"
           >
             <span>Official Exam Portal ({portalHost})</span>
             <span aria-hidden="true">&#8599;</span>
@@ -347,7 +347,7 @@ export default async function EntranceExamHubPage({
                 return (
                   <tr key={college.slug} className="hover:bg-[#f8fafc]">
                     <td className="p-3.5 font-semibold text-[#0f172a]">
-                      <Link href={`/colleges/${college.slug}/`} className="text-[#ff5522] hover:underline">
+                      <Link href={`/colleges/${college.slug}/`} className="text-[#c2410c] hover:underline">
                         {college.name}
                       </Link>
                     </td>
@@ -363,7 +363,7 @@ export default async function EntranceExamHubPage({
                           href={college.officialWebsite}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-[#ff5522] hover:underline"
+                          className="text-[#c2410c] hover:underline"
                         >
                           {getHostname(college.officialWebsite)}
                         </a>
@@ -394,7 +394,7 @@ export default async function EntranceExamHubPage({
                 className="card-editorial-hover flex flex-col justify-between p-5"
               >
                 <div>
-                  <div className="text-sm font-semibold text-[#ff5522]">
+                  <div className="text-sm font-semibold text-[#c2410c]">
                     {applySeoTokens(tool.titleTemplate)}
                   </div>
                   <p className="mt-1.5 text-xs text-[#475569]">
@@ -403,7 +403,7 @@ export default async function EntranceExamHubPage({
                 </div>
                 <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[#475569]">
                   <span>Inputs: {tool.toolInputs.join(' · ')}</span>
-                  <span className="font-medium text-[#ff5522]">Open Tool &rarr;</span>
+                  <span className="font-medium text-[#c2410c]">Open Tool &rarr;</span>
                 </div>
               </Link>
             ))}
@@ -421,7 +421,7 @@ export default async function EntranceExamHubPage({
               <Link
                 key={other.id}
                 href={other.fullSlug}
-                className="card-editorial-hover flex items-center justify-between px-4 py-3.5 text-sm font-semibold text-[#0f172a] hover:text-[#ff5522]"
+                className="card-editorial-hover flex items-center justify-between px-4 py-3.5 text-sm font-semibold text-[#0f172a] hover:text-[#c2410c]"
               >
                 <div>
                   <div>{formatExamLabel(other.slug)}</div>
@@ -429,7 +429,7 @@ export default async function EntranceExamHubPage({
                     {other.acceptingCollegeSlugs.length} Verified Colleges · {getHostname(other.officialPortal)}
                   </div>
                 </div>
-                <span className="text-[#ff5522]">&rarr;</span>
+                <span className="text-[#c2410c]">&rarr;</span>
               </Link>
             ))}
           </div>

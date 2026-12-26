@@ -71,7 +71,7 @@ export function CollegeDetailsModal({
                   </span>
                 )}
                 {college.nirfSummary && (
-                  <span className="num-mono rounded bg-[#fff3ee] px-2 py-0.5 text-[#ff5522]">
+                  <span className="num-mono rounded bg-[#fff3ee] px-2 py-0.5 text-[#c2410c]">
                     {college.nirfSummary}
                   </span>
                 )}
@@ -105,7 +105,7 @@ export function CollegeDetailsModal({
                 {college.admissionChannel || college.exams.join(', ') || 'Official institutional portal'}
               </div>
               {college.cutoffSnapshot && (
-                <div className="mt-1.5 text-xs text-[#ff5522]">
+                <div className="mt-1.5 text-xs text-[#c2410c]">
                   <strong className="font-semibold">Cutoff Snapshot:</strong> {college.cutoffSnapshot}
                 </div>
               )}
@@ -168,7 +168,7 @@ export function CollegeDetailsModal({
             <div className="flex flex-wrap gap-2">
               <Link
                 href={`/colleges/${college.slug}/`}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#ff5522] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#e04416]"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#c2410c] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#9a3412]"
               >
                 <span>View College</span>
                 <ArrowRightIcon className="h-3.5 w-3.5" />
@@ -193,7 +193,7 @@ export function CollegeDetailsModal({
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`Visit official website of ${college.shortName}`}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:text-[#ff5522]"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:text-[#c2410c]"
               >
                 <span>Visit</span>
                 <ExternalLinkIcon className="h-3.5 w-3.5" />

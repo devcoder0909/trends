@@ -34,6 +34,10 @@ import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { CategorySeoArticle } from '@/components/CategorySeoArticle';
 import { CollegeDirectory } from '@/components/CollegeDirectory';
 import { QuickFactsTable } from '@/components/QuickFactsTable';
+import {
+  OdishaBtechComparisonMatrix,
+  OdishaDiplomaComparisonMatrix,
+} from '@/components/EngineeringDiplomaMatrices';
 import { CollapsibleSeoIntro } from '@/components/CollapsibleSeoIntro';
 import { CbsePageView } from '@/components/CbsePageView';
 import { ChseBseView } from '@/components/ChseBseView';
@@ -466,6 +470,15 @@ export default async function HubDirectoryPage({
     page.slug === 'top-diploma-colleges-in-odisha' ||
     page.slug === 'top-diploma-colleges-in-bhubaneswar' ||
     page.slug === 'polytechnic-colleges-in-odisha';
+  const isBtechMatrixPage =
+    page.slug === 'btech-colleges-odisha' ||
+    page.slug === 'btech-colleges-odisha-low-fees' ||
+    page.slug === 'btech-colleges-bhubaneswar' ||
+    page.slug === 'government-engineering-colleges-odisha' ||
+    page.slug === 'private-engineering-colleges-odisha' ||
+    page.slug === 'ojee-engineering-colleges-odisha' ||
+    page.slug === 'engineering-colleges-odisha' ||
+    page.slug === 'top-10-engineering-colleges-in-odisha';
 
   const rankingConfig = RANKING_HUB_CONFIG[page.slug];
   const [rankingPayload, rankedSlugsMap] = await Promise.all([
@@ -528,6 +541,12 @@ export default async function HubDirectoryPage({
             academicSession={academicSession}
             lastUpdatedDisplay={lastUpdatedDisplay}
           />
+          {isBtechMatrixPage && (
+            <OdishaBtechComparisonMatrix
+              academicSession={academicSession}
+              cityFocus={rankingConfig.lockCity}
+            />
+          )}
           {courseNavItems.length > 0 && (
             <nav aria-label={`Explore ${rankingConfig.geographyLabel} courses`} className="card-editorial p-4">
               <div className="mb-2 text-xs font-semibold text-[#64748b]">
@@ -538,7 +557,7 @@ export default async function HubDirectoryPage({
                   <li key={item.key}>
                     <Link
                       href={item.href}
-                      className="inline-flex h-7 items-center gap-1 rounded-full border border-[#e2e8f0] bg-[#f8fafc] px-3 font-semibold text-[#1e293b] transition hover:border-[#ffcab8] hover:text-[#ff5522]"
+                      className="inline-flex h-7 items-center gap-1 rounded-full border border-[#e2e8f0] bg-[#f8fafc] px-3 font-semibold text-[#1e293b] transition hover:border-[#ffcab8] hover:text-[#c2410c]"
                     >
                       <span>{item.label}</span>
                       <span className="num-mono text-[10px] text-[#64748b]">({item.count})</span>
@@ -548,7 +567,12 @@ export default async function HubDirectoryPage({
               </ul>
             </nav>
           )}
-          {isDiplomaPage && renderDiplomaSection(page.slug, academicSession)}
+          {isDiplomaPage && (
+            <>
+              <OdishaDiplomaComparisonMatrix academicSession={academicSession} slug={page.slug} />
+              {renderDiplomaSection(page.slug, academicSession)}
+            </>
+          )}
         </>
       ) : (
         <>
@@ -556,7 +580,7 @@ export default async function HubDirectoryPage({
 
           <section className="card-editorial p-4 sm:p-6">
             <div className="mb-2.5 flex flex-wrap gap-2 text-xs font-medium">
-              <span className="rounded-full border border-[#ffcab8] bg-[#fff3ee] px-2.5 py-1 text-[#ff5522]">
+              <span className="rounded-full border border-[#ffcab8] bg-[#fff3ee] px-2.5 py-1 text-[#c2410c]">
                 {page.badgeLabel}
               </span>
               <span className="num-mono rounded-full bg-[#f0fdf4] px-2.5 py-1 text-[#15803d]">
@@ -618,7 +642,7 @@ export default async function HubDirectoryPage({
                             href={value.trim()}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="break-all text-[#ff5522] hover:underline"
+                            className="break-all text-[#c2410c] hover:underline"
                           >
                             {value.trim()}
                           </a>
@@ -683,12 +707,12 @@ export default async function HubDirectoryPage({
                     return (
                       <tr key={c.slug}>
                         {hasRankedOrder && (
-                          <td className="num-mono text-center font-semibold text-[#ff5522]">
+                          <td className="num-mono text-center font-semibold text-[#c2410c]">
                             {rank ? `#${rank}` : '—'}
                           </td>
                         )}
                         <td className="font-semibold text-[#0f172a]">
-                          <Link href={`/colleges/${c.slug}/`} className="text-[#ff5522] hover:underline">
+                          <Link href={`/colleges/${c.slug}/`} className="text-[#c2410c] hover:underline">
                             {c.shortName}
                           </Link>
                         </td>
@@ -703,7 +727,7 @@ export default async function HubDirectoryPage({
                         <td className="text-right">
                           <Link
                             href={`/colleges/${c.slug}/`}
-                            className="inline-flex items-center gap-1 rounded-md bg-[#ff5522] px-2.5 py-1 text-xs font-semibold text-white transition hover:bg-[#e04416]"
+                            className="inline-flex items-center gap-1 rounded-md bg-[#c2410c] px-2.5 py-1 text-xs font-semibold text-white transition hover:bg-[#9a3412]"
                           >
                             <span>View College</span>
                             <ArrowRightIcon className="h-3 w-3" />
@@ -719,7 +743,15 @@ export default async function HubDirectoryPage({
         </>
       )}
 
-      {!rankingConfig && isDiplomaPage && renderDiplomaSection(page.slug, academicSession)}
+      {!rankingConfig && isBtechMatrixPage && (
+        <OdishaBtechComparisonMatrix academicSession={academicSession} cityFocus={page.lockedCity} />
+      )}
+      {!rankingConfig && isDiplomaPage && (
+        <>
+          <OdishaDiplomaComparisonMatrix academicSession={academicSession} slug={page.slug} />
+          {renderDiplomaSection(page.slug, academicSession)}
+        </>
+      )}
 
       <section aria-label="Silo overview" className="card-editorial p-5 sm:p-6">
         <h2 className="text-lg font-medium tracking-[-0.01em] text-[#0f172a]">
@@ -728,7 +760,7 @@ export default async function HubDirectoryPage({
         <p className="mt-2 text-sm leading-relaxed text-[#475569]">{silo.overviewSummary}</p>
         <p className="mt-2.5 text-xs text-[#64748b]">
           Reviewed by <strong className="text-[#0f172a]">{SITE_NAME} Editorial Desk</strong> ·{' '}
-          <Link href="/editorial-policy-and-data-sources/" className="font-semibold text-[#ff5522] hover:underline">
+          <Link href="/editorial-policy-and-data-sources/" className="font-semibold text-[#c2410c] hover:underline">
             Verification &amp; Official Sources
           </Link>
         </p>
@@ -744,7 +776,7 @@ export default async function HubDirectoryPage({
               <li key={cmp.slug}>
                 <Link
                   href={cmp.fullSlug}
-                  className="card-editorial-hover flex items-center justify-between px-5 py-3.5 text-sm font-medium text-[#ff5522]"
+                  className="card-editorial-hover flex items-center justify-between px-5 py-3.5 text-sm font-medium text-[#c2410c]"
                 >
                   <span>{smartTitle(cmp.primaryKeyword)}</span>
                   <ArrowRightIcon className="h-3.5 w-3.5" />
@@ -777,7 +809,7 @@ export default async function HubDirectoryPage({
               <li key={rp.slug}>
                 <Link
                   href={`/${rp.slug}/`}
-                  className="card-editorial-hover flex items-center justify-between px-4 py-3.5 text-sm font-medium text-[#ff5522]"
+                  className="card-editorial-hover flex items-center justify-between px-4 py-3.5 text-sm font-medium text-[#c2410c]"
                 >
                   <span>{rp.label}</span>
                   <ArrowRightIcon className="h-3.5 w-3.5" />

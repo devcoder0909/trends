@@ -84,6 +84,14 @@ export function ScholarshipPortalView({
       answer: 'Krishi Vidya Nidhi supports children of CM-KISAN / KALIA farmer households with >=55% marks in technical/professional/diploma/ITI degrees (up to Rs 1L/yr premier + hostel aid), while Green Passage gives 100% Govt fee waiver or up to Rs 5L non-govt reimbursement to orphan students (guardian income <= Rs 8L).',
     },
     {
+      question: 'Who is eligible for Banishree Scholarship on OSSP and what are the monthly rates?',
+      answer: 'Under the SSEPD Department, Odisha domicile students with >=40% benchmark disability (valid UDID card, non-income-taxpayer parents) receive Rs 400–Rs 700/month across primary through PG/technical courses plus Reader Allowance (up to Rs 400/mo) and Transport Allowance (Rs 200/mo for >=75% locomotor disability).',
+    },
+    {
+      question: 'How do I fix a reverted or rejected OSSP Odisha scholarship form and who do I contact?',
+      answer: 'Do NOT register a duplicate Aadhaar account. Log in under Student Login on scholarship.odisha.gov.in, read the Institute/DWO revert remark under Application History, re-upload corrected Income/Caste/Bank details before the department window closes, or call the toll-free Sanjog Helpline 155335 / 1800-345-6770 (9 AM–5 PM working days) or email scholarshiphed@gmail.com / scholarshipstsc@gmail.com.',
+    },
+    {
       question: 'What is the difference between OSSP (scholarship.odisha.gov.in) and NSP (scholarships.gov.in)?',
       answer: 'OSSP is Odisha’s State Scholarship Portal for Odisha domicile schemes (e-Medhabruti, Post-Matric SC/ST/OBC, Nirman Shramik, Krishi Vidya Nidhi, Junior Merit), whereas NSP is the Central Government portal for Ministry of Education, AICTE Pragati/Saksham, UGC Ishan Uday, and NMMS schemes.',
     },
@@ -139,6 +147,7 @@ export function ScholarshipPortalView({
     { href: '#departments', label: 'Documents & Rules' },
     { href: '#ossp-vs-nsp', label: 'OSSP vs NSP' },
     { href: '#documents-npci', label: 'NPCI DBT Checklist' },
+    { href: '#correction-grievance', label: 'Fix Rejected Form & Helpline' },
     { href: '#tfw-colleges', label: 'Colleges & TFW' },
     { href: '#faqs', label: 'FAQs' },
   ];
@@ -262,22 +271,34 @@ export function ScholarshipPortalView({
             </thead>
             <tbody>
               <tr>
-                <td className="font-semibold text-[#0f172a]">Junior Merit Scholarship (Fresh &amp; Renewal)</td>
-                <td className="text-[#475569]">School &amp; Mass Education Dept.</td>
-                <td className="text-[#475569]">Class 11–12 (+2 Arts/Sc/Com)</td>
-                <td className="num-mono font-semibold text-[#c2410c]">Extended up to Jan 15, 2027</td>
+                <td className="font-semibold text-[#0f172a]">e-Medhabruti (UG / PG / Technical Merit)</td>
+                <td className="text-[#475569]">Higher Education Dept.</td>
+                <td className="text-[#475569]">+3 UG, PG, B.Tech, MBBS, MBA, MCA, Nursing (&ge;60%)</td>
+                <td className="num-mono font-semibold text-[#c2410c]">Fresh Dec 28, 2026 · Inst. Verify Jan 11, 2027</td>
               </tr>
               <tr>
-                <td className="font-semibold text-[#0f172a]">Pathani Samanta Mathematics Talent (PMST)</td>
+                <td className="font-semibold text-[#0f172a]">Post-Matric (SC/ST/OBC/SEBC/EBC) + Freeship Card</td>
+                <td className="text-[#475569]">ST &amp; SC Dev. Welfare Dept.</td>
+                <td className="text-[#475569]">+2, +3, Diploma, Technical, PG, PhD</td>
+                <td className="num-mono font-semibold text-[#c2410c]">Up to Dec 31, 2026 (Verify Extensions)</td>
+              </tr>
+              <tr>
+                <td className="font-semibold text-[#0f172a]">Green Passage &amp; Kalinga Sikhya Sathi (Loan)</td>
+                <td className="text-[#475569]">Higher Education Dept.</td>
+                <td className="text-[#475569]">Orphan Post-12th Students · Loan Interest Subvention</td>
+                <td className="num-mono font-semibold text-[#c2410c]">Up to Dec 31, 2026</td>
+              </tr>
+              <tr>
+                <td className="font-semibold text-[#0f172a]">Junior Merit (+2) &amp; Pathani Samanta Math Talent</td>
                 <td className="text-[#475569]">School &amp; Mass Education Dept.</td>
-                <td className="text-[#475569]">Class 11–12 Merit</td>
-                <td className="num-mono font-semibold text-[#c2410c]">Extended up to Jan 15, 2027</td>
+                <td className="text-[#475569]">Class 11–12 (+2 Arts/Sc/Com)</td>
+                <td className="num-mono font-semibold text-[#15803d]">Extended up to Jan 15, 2027</td>
               </tr>
               <tr>
                 <td className="font-semibold text-[#0f172a]">Pre-Matric Scholarship (SC / ST / OBC / MBC)</td>
                 <td className="text-[#475569]">ST &amp; SC Dev. Welfare Dept.</td>
                 <td className="text-[#475569]">Classes 9 &amp; 10</td>
-                <td className="num-mono font-semibold text-[#c2410c]">Active up to Jan 15, 2027</td>
+                <td className="num-mono font-semibold text-[#15803d]">Active up to Jan 15, 2027</td>
               </tr>
               <tr>
                 <td className="font-semibold text-[#0f172a]">Bidesh Sikhyabruti (Foreign Study)</td>
@@ -286,15 +307,9 @@ export function ScholarshipPortalView({
                 <td className="num-mono font-semibold text-[#15803d]">Open up to Jan 20, 2027</td>
               </tr>
               <tr>
-                <td className="font-semibold text-[#0f172a]">Post-Matric (SC/ST/OBC/SEBC) + Freeship Card</td>
-                <td className="text-[#475569]">ST &amp; SC Dev. Welfare Dept.</td>
-                <td className="text-[#475569]">+2, +3, Diploma, Technical, PG</td>
-                <td className="text-[#475569]">Rolling / Institute Validation Schedule</td>
-              </tr>
-              <tr>
-                <td className="font-semibold text-[#0f172a]">e-Medhabruti, Nirman Shramik, Krishi Vidya Nidhi &amp; Shahid Madho Singh</td>
-                <td className="text-[#475569]">Higher Ed / Labour / Agri / ST&amp;SC</td>
-                <td className="text-[#475569]">Class 9/11 ST, +3, BTech, MBBS, MBA, ITI</td>
+                <td className="font-semibold text-[#0f172a]">Banishree, Nirman Shramik, Krishi Vidya Nidhi &amp; Shahid Madho Singh</td>
+                <td className="text-[#475569]">SSEPD / Labour / Agri / ST&amp;SC</td>
+                <td className="text-[#475569]">UDID &ge;40%, Labour/Farmer Wards, Class 9/11 ST</td>
                 <td className="text-[#475569]">Per Dept Circular on OSSP Home</td>
               </tr>
             </tbody>
@@ -371,11 +386,12 @@ export function ScholarshipPortalView({
           <table className="data-table">
             <thead>
               <tr>
-                <th>Scheme Name</th>
-                <th>Department</th>
-                <th>Minimum Marks / Criteria</th>
-                <th>Income Limit</th>
-                <th className="text-right">Financial Benefit</th>
+                <th>Scholarship</th>
+                <th>Eligible Students</th>
+                <th>Eligibility &amp; Income Cap</th>
+                <th>Benefit / Amount</th>
+                <th>Application Period</th>
+                <th className="text-right">Official Application Link</th>
               </tr>
             </thead>
             <tbody>
@@ -385,11 +401,27 @@ export function ScholarshipPortalView({
                     <a href={`#${s.id}`} className="hover:underline">
                       {s.name}
                     </a>
+                    <div className="mt-0.5 text-[11px] font-normal text-[#475569]">{s.department}</div>
                   </td>
-                  <td className="text-[#475569]">{s.department}</td>
-                  <td className="num-mono text-[#475569]">{s.minMarksLabel}</td>
-                  <td className="num-mono text-[#475569]">{s.incomeLimitLabel}</td>
-                  <td className="num-mono whitespace-nowrap text-right font-semibold text-[#15803d]">{s.benefitAmount}</td>
+                  <td className="text-[#0f172a]">{s.eligibleStudentsSummary || s.levels.join(', ')}</td>
+                  <td className="num-mono text-[#475569]">
+                    <div>{s.minMarksLabel}</div>
+                    <div className="mt-0.5 text-[11px] text-[#64748b]">{s.incomeLimitLabel}</div>
+                  </td>
+                  <td className="num-mono font-semibold text-[#15803d]">{s.benefitAmount}</td>
+                  <td className="num-mono text-xs text-[#475569]">
+                    {s.applicationPeriod || 'Per Dept Circular on OSSP'}
+                  </td>
+                  <td className="whitespace-nowrap text-right">
+                    <a
+                      href={s.applicationUrl || dataset.officialPortalUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 rounded-md border border-[#ffcab8] bg-[#fff3ee] px-2.5 py-1 text-xs font-semibold text-[#c2410c] transition hover:bg-[#ffe8de]"
+                    >
+                      Apply on OSSP &rarr;
+                    </a>
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -537,6 +569,64 @@ export function ScholarshipPortalView({
         </ul>
       </section>
 
+      <section id="correction-grievance" aria-label="Rejected Application Correction and Official Helplines" className="card-editorial scroll-mt-24 space-y-4 p-6">
+        <div>
+          <h2 className="text-xl font-semibold tracking-[-0.4px] text-[#0f172a]">
+            How to Fix Rejected / Reverted OSSP Applications &amp; Official Helplines (<span className="num-mono">{academicSession}</span>)
+          </h2>
+          <p className="mt-1 text-sm text-[#475569]">
+            Never create a second Aadhaar registration if a form is reverted or rejected—use Student Login edit-and-resubmit or contact the department helpdesk below.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+          <div className="rounded-xl border border-[#e2e8f0] bg-[#f8fafc] p-4">
+            <h3 className="text-sm font-semibold text-[#0f172a]">Common Rejection Reasons &amp; Correction Workflow</h3>
+            <ul className="mt-2.5 list-disc space-y-1.5 pl-4 text-xs leading-relaxed text-[#475569]">
+              <li>
+                <strong className="text-[#0f172a]">Reverted by Institute / DWO:</strong> Open Student Login &rarr; Track Status &rarr; inspect rejection remark (blurry e-District Income/Residence scan or wrong fee receipt) &rarr; upload clear PDF &amp; re-submit before validation closes.
+              </li>
+              <li>
+                <strong className="text-[#0f172a]">Institute Verification Pending:</strong> Submit signed hardcopy printout + SAMS/OJEE allotment proof to your college Nodal Officer prior to the institutional cutoff date (e.g., Jan 11 for e-Medhabruti Fresh).
+              </li>
+              <li>
+                <strong className="text-[#0f172a]">DBT / PFMS Bank Failure:</strong> Aadhaar KYC alone fails PFMS disbursement—submit NPCI Aadhaar Seeding Form at your bank branch so your account appears active in the NPCI mapper.
+              </li>
+              <li>
+                <strong className="text-[#0f172a]">Aadhaar Already Registered:</strong> Use &ldquo;Forgot Password / Recover OTR&rdquo; or request institute/officer reset instead of attempting duplicate registration.
+              </li>
+            </ul>
+          </div>
+
+          <div className="rounded-xl border border-[#ffcab8] bg-[#fff3ee]/50 p-4">
+            <h3 className="text-sm font-semibold text-[#0f172a]">Official OSSP Toll-Free Helpline &amp; Department Desks</h3>
+            <dl className="mt-2.5 space-y-2 text-xs text-[#475569]">
+              <div>
+                <dt className="font-semibold text-[#0f172a]">Sanjog Unified Toll-Free Helpline (OSSP)</dt>
+                <dd className="num-mono mt-0.5 font-semibold text-[#c2410c]">155335 / 1800-345-6770 (Govt Working Days, 9:00 AM – 5:00 PM)</dd>
+              </div>
+              <div>
+                <dt className="font-semibold text-[#0f172a]">Higher Education Dept. (e-Medhabruti / Green Passage / Laptop DBT)</dt>
+                <dd className="num-mono mt-0.5">0674-2396500, 0674-2391126 / 27 / 28 · <span className="font-medium text-[#0f172a]">scholarshiphed@gmail.com</span></dd>
+              </div>
+              <div>
+                <dt className="font-semibold text-[#0f172a]">ST &amp; SC Dev., Minorities &amp; OBC Welfare Dept. (Post/Pre-Matric)</dt>
+                <dd className="num-mono mt-0.5 font-medium text-[#0f172a]">scholarshipstsc@gmail.com</dd>
+              </div>
+              <div>
+                <dt className="font-semibold text-[#0f172a]">Official Portal Grievance &amp; Circulars</dt>
+                <dd className="mt-0.5">
+                  <a href={dataset.officialPortalUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#c2410c] hover:underline">
+                    scholarship.odisha.gov.in
+                  </a>{' '}
+                  (Check News &amp; Announcements + Know Your Officer contact list)
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
       <section id="tfw-colleges" aria-label="Odisha colleges and TFW ROI filter" className="space-y-4 scroll-mt-24">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <div>
@@ -544,12 +634,23 @@ export function ScholarshipPortalView({
               Top Odisha Colleges Eligible for OSSP Scholarships &amp; 5% OJEE TFW Seats
             </h2>
             <p className="mt-1 text-sm text-[#475569]">
-              Explore government universities, engineering, medical, and SAMS +3 autonomous institutions participating in OSSP &amp; TFW.
+              Explore government universities, engineering, medical, diploma, and SAMS +3 autonomous institutions participating in OSSP &amp; TFW.
             </p>
           </div>
-          <Link href="/ojee-counselling-odisha/" className="text-sm font-semibold text-[#c2410c] hover:underline">
-            OJEE TFW &amp; Counselling Guide &rarr;
-          </Link>
+          <div className="flex flex-wrap gap-3 text-xs font-semibold">
+            <Link href="/ojee-counselling-odisha/" className="text-[#c2410c] hover:underline">
+              OJEE TFW Guide &rarr;
+            </Link>
+            <Link href="/btech-colleges-odisha/" className="text-[#c2410c] hover:underline">
+              Odisha B.Tech Colleges &rarr;
+            </Link>
+            <Link href="/polytechnic-colleges-in-odisha/" className="text-[#c2410c] hover:underline">
+              Polytechnic Colleges &rarr;
+            </Link>
+            <Link href="/sams-odisha-plus-3-admission/" className="text-[#c2410c] hover:underline">
+              SAMS +3 Colleges &rarr;
+            </Link>
+          </div>
         </div>
 
         <DirectoryClient colleges={colleges} heading="Filter Odisha Colleges for Scholarship & Net Fee Planning" />

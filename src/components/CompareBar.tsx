@@ -52,7 +52,7 @@ export function CompareBar() {
                 onClick={() => setShortlistOpen((v) => !v)}
                 className="inline-flex items-center gap-1.5 rounded-lg border border-[#e2e8f0] bg-[#f8fafc] px-3.5 py-1.5 text-xs font-semibold text-[#0f172a] transition hover:bg-[#f1f5f9]"
               >
-                <BookmarkIcon className="h-3.5 w-3.5 text-[#f35514]" filled />
+                <BookmarkIcon className="h-3.5 w-3.5 text-[#c2410c]" filled />
                 <span>Saved Shortlist (<span className="num-mono">{shortlistItems.length}</span>)</span>
               </button>
             )}
@@ -97,7 +97,7 @@ export function CompareBar() {
                 type="button"
                 onClick={() => setCompareDrawerOpen(true)}
                 disabled={compareItems.length < 2}
-                className="inline-flex min-h-[40px] flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#f35514] px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-[#9a3412] disabled:cursor-not-allowed disabled:bg-[#94a3b8] sm:min-h-0 sm:flex-initial"
+                className="inline-flex min-h-[40px] flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#c2410c] px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-[#9a3412] disabled:cursor-not-allowed disabled:bg-[#94a3b8] sm:min-h-0 sm:flex-initial"
               >
                 <span>{compareItems.length < 2 ? 'Select 1 more to compare' : 'Compare Now'}</span>
                 {compareItems.length >= 2 && <ArrowRightIcon className="h-3.5 w-3.5" />}
@@ -105,7 +105,7 @@ export function CompareBar() {
               <Link
                 prefetch={false}
                 href="/compare/"
-                className="inline-flex min-h-[40px] items-center gap-1 rounded-lg border border-[#e2e8f0] bg-white px-3 py-1.5 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:text-[#f35514] sm:min-h-0"
+                className="inline-flex min-h-[40px] items-center gap-1 rounded-lg border border-[#e2e8f0] bg-white px-3 py-1.5 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:text-[#c2410c] sm:min-h-0"
               >
                 <span className="hidden sm:inline">Compare Hub</span>
                 <span className="sm:hidden">Hub</span>
@@ -136,7 +136,7 @@ export function CompareBar() {
                     key={c.slug}
                     className="inline-flex items-center gap-2 rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-1.5 text-xs"
                   >
-                    <Link href={`/colleges/${c.slug}/`} className="font-semibold text-[#f35514] hover:underline">
+                    <Link href={`/colleges/${c.slug}/`} className="font-semibold text-[#c2410c] hover:underline">
                       {c.shortName} ({c.cityName})
                     </Link>
                     <button
@@ -185,7 +185,7 @@ export function CompareBar() {
                         <Link
                           href={`/colleges/${c.slug}/`}
                           onClick={() => setCompareDrawerOpen(false)}
-                          className="inline-flex items-center gap-2 font-semibold text-[#f35514] hover:underline"
+                          className="inline-flex items-center gap-2 font-semibold text-[#c2410c] hover:underline"
                         >
                           <CollegeLogo
                             name={c.name}
@@ -220,7 +220,7 @@ export function CompareBar() {
                   <tr>
                     <td className="p-3.5 font-semibold text-[#475569]">NIRF Rank</td>
                     {compareItems.map((c) => (
-                      <td key={c.slug} className="num-mono p-3.5 text-[#f35514]">{c.nirfSummary ?? 'Not listed'}</td>
+                      <td key={c.slug} className="num-mono p-3.5 text-[#c2410c]">{c.nirfSummary ?? 'Not listed'}</td>
                     ))}
                   </tr>
                   <tr>
@@ -262,7 +262,7 @@ export function CompareBar() {
                             href={c.officialWebsite}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-[#f35514] hover:underline"
+                            className="text-[#c2410c] hover:underline"
                           >
                             {(() => {
                               try {

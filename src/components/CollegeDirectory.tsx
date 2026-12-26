@@ -356,8 +356,16 @@ export function CollegeDirectory({
       const cardPlacement =
         formatConcisePlacement(c.placementSummary) ||
         ([
-          avgPkgLabel !== '—' ? `Avg ${avgPkgLabel}` : null,
-          highPkgLabel !== '—' ? `High ${highPkgLabel}` : null,
+          avgPkgLabel !== '—'
+            ? /stipend/i.test(avgPkgLabel)
+              ? avgPkgLabel
+              : `Avg ${avgPkgLabel}`
+            : null,
+          highPkgLabel !== '—'
+            ? /bond|stipend/i.test(highPkgLabel)
+              ? highPkgLabel
+              : `High ${highPkgLabel}`
+            : null,
         ]
           .filter(Boolean)
           .join(' · ') ||
@@ -709,7 +717,7 @@ export function CollegeDirectory({
               <button
                 type="button"
                 onClick={handleClearCurrent}
-                className="shrink-0 text-xs font-semibold text-[#f35514] hover:underline"
+                className="shrink-0 text-xs font-semibold text-[#c2410c] hover:underline"
               >
                 Clear
               </button>
@@ -729,8 +737,8 @@ export function CollegeDirectory({
                     onClick={() => handleSelect(opt.value)}
                     className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition ${
                       selected
-                        ? 'bg-[#f35514] text-white'
-                        : 'border border-[#e2e8f0] bg-white text-[#1e293b] hover:border-[#ffcab8] hover:text-[#f35514]'
+                        ? 'bg-[#c2410c] text-white'
+                        : 'border border-[#e2e8f0] bg-white text-[#1e293b] hover:border-[#ffcab8] hover:text-[#c2410c]'
                     }`}
                   >
                     <span>{opt.label}</span>
@@ -779,7 +787,7 @@ export function CollegeDirectory({
                   {idx === breadcrumbs.length - 1 ? (
                     <span className="font-semibold text-[#0f172a]">{crumb.name}</span>
                   ) : (
-                    <Link prefetch={false} href={crumb.href} className="font-medium text-[#f35514] hover:underline">
+                    <Link prefetch={false} href={crumb.href} className="font-medium text-[#c2410c] hover:underline">
                       {crumb.name}
                     </Link>
                   )}
@@ -793,7 +801,7 @@ export function CollegeDirectory({
               <ShieldCheckIcon className="h-3.5 w-3.5" />
               <span>Verified Data · Updated <span className="num-mono">{lastUpdatedDisplay}</span></span>
             </span>
-            <span className="num-mono rounded border border-[#ffcab8] bg-[#fff3ee] px-2.5 py-0.5 text-[#f35514]">
+            <span className="num-mono rounded border border-[#ffcab8] bg-[#fff3ee] px-2.5 py-0.5 text-[#c2410c]">
               Session {academicSession}
             </span>
           </div>
@@ -821,7 +829,7 @@ export function CollegeDirectory({
               type="button"
               onClick={() => triggerScrollRef.current?.scrollBy({ left: -200, behavior: 'smooth' })}
               aria-label="Scroll filters left"
-              className="z-10 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#e2e8f0] bg-white text-[#475569] shadow-xs transition hover:border-[#ffcab8] hover:text-[#f35514]"
+              className="z-10 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#e2e8f0] bg-white text-[#475569] shadow-xs transition hover:border-[#ffcab8] hover:text-[#c2410c]"
             >
               <ChevronLeftIcon className="h-4 w-4" />
             </button>
@@ -850,7 +858,7 @@ export function CollegeDirectory({
                 aria-expanded={allFiltersOpen}
                 className={`inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-xs font-semibold transition sm:h-8 sm:px-3 ${
                   allFiltersOpen || activeChips.length > 0
-                    ? 'border-[#ffcab8] bg-[#fff3ee] text-[#f35514]'
+                    ? 'border-[#ffcab8] bg-[#fff3ee] text-[#c2410c]'
                     : 'border-[#e2e8f0] bg-[#f8fafc] text-[#0f172a] hover:border-[#ffcab8]'
                 }`}
               >
@@ -871,8 +879,8 @@ export function CollegeDirectory({
                       aria-expanded={isOpen}
                       className={`inline-flex h-10 shrink-0 items-center gap-1 rounded-full border px-3.5 text-xs font-semibold transition sm:h-8 sm:px-3 ${
                         isOpen || hasVal
-                          ? 'border-[#ffcab8] bg-[#fff3ee] text-[#f35514]'
-                          : 'border-[#e2e8f0] bg-white text-[#1e293b] hover:border-[#ffcab8] hover:text-[#f35514]'
+                          ? 'border-[#ffcab8] bg-[#fff3ee] text-[#c2410c]'
+                          : 'border-[#e2e8f0] bg-white text-[#1e293b] hover:border-[#ffcab8] hover:text-[#c2410c]'
                       }`}
                     >
                       <span>{pill.activeValue ? `${pill.label}: ${pill.activeValue}` : pill.label}</span>
@@ -886,7 +894,7 @@ export function CollegeDirectory({
                 onClick={() => updateFilters((p) => ({ ...p, savedOnly: !p.savedOnly }))}
                 className={`inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-xs font-semibold transition sm:h-8 sm:px-3 ${
                   filters.savedOnly
-                    ? 'border-[#ffcab8] bg-[#fff3ee] text-[#f35514]'
+                    ? 'border-[#ffcab8] bg-[#fff3ee] text-[#c2410c]'
                     : 'border-[#e2e8f0] bg-white text-[#1e293b] hover:border-[#ffcab8]'
                 }`}
               >
@@ -908,7 +916,7 @@ export function CollegeDirectory({
               type="button"
               onClick={() => triggerScrollRef.current?.scrollBy({ left: 200, behavior: 'smooth' })}
               aria-label="Scroll filters right"
-              className="z-10 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#e2e8f0] bg-white text-[#475569] shadow-xs transition hover:border-[#ffcab8] hover:text-[#f35514]"
+              className="z-10 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#e2e8f0] bg-white text-[#475569] shadow-xs transition hover:border-[#ffcab8] hover:text-[#c2410c]"
             >
               <ChevronRightIcon className="h-4 w-4" />
             </button>
@@ -995,7 +1003,7 @@ export function CollegeDirectory({
                 type="button"
                 onClick={chip.clear}
                 aria-label={`Remove ${chip.label} filter`}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#ffcab8] bg-[#fff3ee] px-3 py-1 font-semibold text-[#f35514] transition hover:bg-[#ffe4d9]"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#ffcab8] bg-[#fff3ee] px-3 py-1 font-semibold text-[#c2410c] transition hover:bg-[#ffe4d9]"
               >
                 <span>{chip.label}</span>
                 <XIcon className="h-3 w-3" />
@@ -1004,7 +1012,7 @@ export function CollegeDirectory({
             <button
               type="button"
               onClick={clearAllFilters}
-              className="px-1.5 text-xs font-semibold text-[#475569] underline hover:text-[#f35514]"
+              className="px-1.5 text-xs font-semibold text-[#475569] underline hover:text-[#c2410c]"
             >
               Clear All
             </button>
@@ -1016,7 +1024,7 @@ export function CollegeDirectory({
       <div className="card-editorial flex flex-col gap-2.5 px-3.5 py-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-3 sm:px-4">
         <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
           <div className="text-sm font-semibold text-[#0f172a]">
-            Found <span className="num-mono text-[#f35514]">{rankedAndSorted.length}</span> Colleges
+            Found <span className="num-mono text-[#c2410c]">{rankedAndSorted.length}</span> Colleges
           </div>
           <div className="relative w-full sm:w-64">
             <SearchIcon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#94a3b8] sm:left-2.5 sm:h-3.5 sm:w-3.5" />
@@ -1040,7 +1048,7 @@ export function CollegeDirectory({
                 setViewMode('table');
               }}
               className={`inline-flex h-9 items-center gap-1 rounded-md px-2.5 transition sm:h-7 ${
-                viewMode === 'table' ? 'bg-white text-[#f35514] shadow-[0_1px_2px_rgba(15,23,42,0.06)]' : 'text-[#475569] hover:text-[#0f172a]'
+                viewMode === 'table' ? 'bg-white text-[#c2410c] shadow-[0_1px_2px_rgba(15,23,42,0.06)]' : 'text-[#475569] hover:text-[#0f172a]'
               }`}
             >
               <TableIcon className="h-3.5 w-3.5" />
@@ -1053,7 +1061,7 @@ export function CollegeDirectory({
                 setViewMode('cards');
               }}
               className={`inline-flex h-9 items-center gap-1 rounded-md px-2.5 transition sm:h-7 ${
-                viewMode === 'cards' ? 'bg-white text-[#f35514] shadow-[0_1px_2px_rgba(15,23,42,0.06)]' : 'text-[#475569] hover:text-[#0f172a]'
+                viewMode === 'cards' ? 'bg-white text-[#c2410c] shadow-[0_1px_2px_rgba(15,23,42,0.06)]' : 'text-[#475569] hover:text-[#0f172a]'
               }`}
             >
               <LayoutGridIcon className="h-3.5 w-3.5" />
@@ -1064,18 +1072,21 @@ export function CollegeDirectory({
           <label htmlFor="directory-sort" className="sr-only">
             Sort colleges
           </label>
-          <select
-            id="directory-sort"
-            value={filters.sortBy}
-            onChange={(e) => updateFilters((p) => ({ ...p, sortBy: e.target.value as DirectorySortKey }))}
-            className="h-10 min-w-[150px] flex-1 rounded-lg border border-[#e2e8f0] bg-white px-3 text-xs font-semibold text-[#0f172a] focus:border-[#ff5522] focus:outline-none sm:h-8 sm:flex-initial"
-          >
-            <option value="merit">Popularity &amp; Merit Rank</option>
-            <option value="nirf">NIRF Rank</option>
-            <option value="lowest_fee">Lowest Fees (High ROI)</option>
-            <option value="highest_avg">Highest Average Package</option>
-            <option value="highest_pkg">Highest Package</option>
-          </select>
+          <div className="relative flex-1 sm:flex-initial">
+            <select
+              id="directory-sort"
+              value={filters.sortBy}
+              onChange={(e) => updateFilters((p) => ({ ...p, sortBy: e.target.value as DirectorySortKey }))}
+              className="h-10 w-full appearance-none rounded-lg border border-[#e2e8f0] bg-white py-0 pl-3 pr-8 text-xs font-semibold leading-normal text-[#0f172a] focus:border-[#f35514] focus:outline-none sm:h-8 sm:min-w-[175px]"
+            >
+              <option value="merit">Popularity &amp; Merit Rank</option>
+              <option value="nirf">NIRF Rank</option>
+              <option value="lowest_fee">Lowest Fees (High ROI)</option>
+              <option value="highest_avg">Highest Average Package</option>
+              <option value="highest_pkg">Highest Package</option>
+            </select>
+            <ChevronDownIcon className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#475569]" />
+          </div>
         </div>
       </div>
 
@@ -1086,7 +1097,7 @@ export function CollegeDirectory({
           <button
             type="button"
             onClick={clearAllFilters}
-            className="mt-3 rounded-lg bg-[#f35514] px-4 py-2 text-xs font-semibold text-white hover:bg-[#9a3412]"
+            className="mt-3 rounded-lg bg-[#c2410c] px-4 py-2 text-xs font-semibold text-white hover:bg-[#9a3412]"
           >
             Reset Filters
           </button>
@@ -1121,7 +1132,7 @@ export function CollegeDirectory({
 
                 return (
                   <tr key={c.slug}>
-                    <td className="num-mono align-top py-5 text-center font-semibold text-[#f35514]">
+                    <td className="num-mono align-top py-5 text-center font-semibold text-[#c2410c]">
                       #{idx + 1}
                     </td>
                     <td className="align-top py-5">
@@ -1137,7 +1148,7 @@ export function CollegeDirectory({
                         <div className="min-w-0">
                           <Link prefetch={false}
                             href={`/colleges/${c.slug}/`}
-                            className="font-semibold leading-snug text-[#0f172a] hover:text-[#f35514] hover:underline"
+                            className="font-semibold leading-snug text-[#0f172a] hover:text-[#c2410c] hover:underline"
                           >
                             {c.name}
                           </Link>
@@ -1164,11 +1175,15 @@ export function CollegeDirectory({
                     </td>
                     <td className="align-top py-5 whitespace-nowrap">
                       <div className="num-mono font-semibold text-[#0f172a]">
-                        {item.avgPkgLabel !== '—' ? `${item.avgPkgLabel} Avg` : item.cardPlacement || '—'}
+                        {item.avgPkgLabel !== '—'
+                          ? /stipend/i.test(item.avgPkgLabel)
+                            ? item.avgPkgLabel
+                            : `${item.avgPkgLabel} Avg`
+                          : item.cardPlacement || '—'}
                       </div>
                       {item.highPkgLabel !== '—' && (
                         <div className="num-mono mt-0.5 text-xs font-semibold text-[#15803d]">
-                          {item.highPkgLabel} Highest
+                          {/bond|stipend/i.test(item.highPkgLabel) ? item.highPkgLabel : `${item.highPkgLabel} Highest`}
                         </div>
                       )}
                       {item.roiPercent !== null && item.roiPercent >= 70 && (
@@ -1202,7 +1217,7 @@ export function CollegeDirectory({
                       <div className="ml-auto flex w-40 flex-col gap-2">
                         <Link prefetch={false}
                           href={`/colleges/${c.slug}/`}
-                          className="inline-flex h-8 w-full items-center justify-center gap-1 rounded-lg bg-[#f35514] px-3 text-xs font-semibold text-white transition hover:bg-[#9a3412]"
+                          className="inline-flex h-8 w-full items-center justify-center gap-1 rounded-lg bg-[#c2410c] px-3 text-xs font-semibold text-white transition hover:bg-[#9a3412]"
                         >
                           <span>View College</span>
                           <ArrowRightIcon className="h-3 w-3" />
@@ -1214,7 +1229,7 @@ export function CollegeDirectory({
                             aria-pressed={isSaved}
                             className={`inline-flex items-center gap-1 transition ${
                               isSaved
-                                ? 'font-semibold text-[#f35514]'
+                                ? 'font-semibold text-[#c2410c]'
                                 : 'text-slate-500 hover:text-[#0f172a]'
                             }`}
                           >
@@ -1240,7 +1255,7 @@ export function CollegeDirectory({
                               target="_blank"
                               rel="noopener noreferrer"
                               aria-label={`Visit official website of ${c.shortName}`}
-                              className="inline-flex items-center text-slate-500 transition hover:text-[#f35514]"
+                              className="inline-flex items-center text-slate-500 transition hover:text-[#c2410c]"
                             >
                               {'Site ↗'}
                             </a>
@@ -1279,7 +1294,7 @@ export function CollegeDirectory({
                           />
                           <span
                             className={`num-mono absolute -left-1.5 -top-1.5 rounded-md px-1.5 py-0.5 text-[10px] font-semibold shadow-xs ${
-                              idx < 3 ? 'bg-[#f35514] text-white' : 'bg-[#0f172a] text-white'
+                              idx < 3 ? 'bg-[#c2410c] text-white' : 'bg-[#0f172a] text-white'
                             }`}
                           >
                             #{idx + 1}
@@ -1302,14 +1317,14 @@ export function CollegeDirectory({
                               </span>
                             )}
                             {c.nirfSummary && (
-                              <span className="num-mono shrink-0 rounded border border-[#ffcab8] bg-[#fff3ee] px-1.5 py-0.5 text-[#f35514]">
+                              <span className="num-mono shrink-0 rounded border border-[#ffcab8] bg-[#fff3ee] px-1.5 py-0.5 text-[#c2410c]">
                                 {c.nirfSummary}
                               </span>
                             )}
                           </div>
 
                           <h3 className="line-clamp-2 min-h-[2.75rem] text-[15px] font-semibold leading-snug tracking-[-0.1px] text-[#0f172a]">
-                            <Link prefetch={false} href={`/colleges/${c.slug}/`} className="hover:text-[#f35514] hover:underline">
+                            <Link prefetch={false} href={`/colleges/${c.slug}/`} className="hover:text-[#c2410c] hover:underline">
                               {c.name}
                             </Link>
                           </h3>
@@ -1374,7 +1389,7 @@ export function CollegeDirectory({
                         aria-pressed={isSaved}
                         className={`inline-flex h-8 items-center gap-1 rounded-lg px-2.5 text-xs font-medium transition ${
                           isSaved
-                            ? 'border border-[#ffcab8] bg-[#fff3ee] text-[#f35514]'
+                            ? 'border border-[#ffcab8] bg-[#fff3ee] text-[#c2410c]'
                             : 'border border-[#e2e8f0] bg-white text-[#475569] hover:bg-[#f8fafc] hover:text-[#0f172a]'
                         }`}
                       >
@@ -1410,7 +1425,7 @@ export function CollegeDirectory({
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={`Visit official website of ${c.shortName}`}
-                          className="inline-flex h-8 items-center rounded-lg border border-[#e2e8f0] bg-white px-2.5 text-xs font-semibold text-[#475569] transition hover:border-[#ffcab8] hover:text-[#f35514]"
+                          className="inline-flex h-8 items-center rounded-lg border border-[#e2e8f0] bg-white px-2.5 text-xs font-semibold text-[#475569] transition hover:border-[#ffcab8] hover:text-[#c2410c]"
                         >
                           {'Site ↗'}
                         </a>
@@ -1419,7 +1434,7 @@ export function CollegeDirectory({
 
                     <Link prefetch={false}
                       href={`/colleges/${c.slug}/`}
-                      className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#f35514] px-3.5 text-xs font-semibold text-white transition hover:bg-[#9a3412]"
+                      className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#c2410c] px-3.5 text-xs font-semibold text-white transition hover:bg-[#9a3412]"
                     >
                       <span>View College</span>
                       <ArrowRightIcon className="h-3.5 w-3.5" />
@@ -1436,7 +1451,7 @@ export function CollegeDirectory({
                 <button
                   type="button"
                   onClick={() => setVisibleCount((prev) => prev + pageSize)}
-                  className="inline-flex items-center gap-2 rounded-lg border border-[#e2e8f0] bg-white px-5 py-2.5 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:text-[#f35514]"
+                  className="inline-flex items-center gap-2 rounded-lg border border-[#e2e8f0] bg-white px-5 py-2.5 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:text-[#c2410c]"
                 >
                   <span>Show More Colleges ({Math.min(pageSize, overflowItems.length)} of {overflowItems.length} remaining)</span>
                 </button>
@@ -1451,7 +1466,7 @@ export function CollegeDirectory({
                     <li key={item.college.slug} className="truncate">
                       <Link prefetch={false}
                         href={`/colleges/${item.college.slug}/`}
-                        className="font-medium text-[#1e293b] hover:text-[#f35514] hover:underline"
+                        className="font-medium text-[#1e293b] hover:text-[#c2410c] hover:underline"
                       >
                         {item.college.name} ({item.college.cityName})
                       </Link>

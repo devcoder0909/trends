@@ -1,4 +1,6 @@
-﻿import Link from 'next/link';
+﻿import fs from 'node:fs/promises';
+import path from 'node:path';
+import Link from 'next/link';
 import type { Metadata } from 'next';
 import { getTrustPageBySlug } from '@/lib/seo/expansion';
 import { buildCanonical, buildNextMetadata } from '@/lib/seo/meta';
@@ -78,8 +80,28 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
+interface FreshnessEntry {
+  pageLabel: string;
+  path: string;
+  academicSession: string;
+  lastVerified: string;
+  officialSource: string;
+  nextReviewDate: string;
+}
+
 export default async function EditorialPolicyPage() {
   const trustPage = await getTrustPageBySlug('editorial-policy-and-data-sources');
+  let freshnessEntries: FreshnessEntry[] = [];
+  let reviewCadencePolicy =
+    'High-priority scholarships, boards, cutoffs, and institution pages follow a scheduled verification cadence against official portals.';
+  try {
+    const raw = await fs.readFile(path.resolve(process.cwd(), 'data/seo/freshness-registry.json'), 'utf8');
+    const parsed = JSON.parse(raw) as { reviewCadencePolicy?: string; entries?: FreshnessEntry[] };
+    freshnessEntries = parsed.entries || [];
+    if (parsed.reviewCadencePolicy) reviewCadencePolicy = parsed.reviewCadencePolicy;
+  } catch {
+    // ignore missing registry fallback
+  }
   const { academicSession, lastUpdatedDisplay } = getSeoYear();
   const canonical = buildCanonical('/editorial-policy-and-data-sources/');
 
@@ -130,7 +152,7 @@ export default async function EditorialPolicyPage() {
               Institution records cross-check NIRF rankings, NAAC accreditation grades, AISHE identifiers, UGC/AICTE/NMC
               approvals, and state counselling participation before publication. Corrections backed by official circulars
               can be submitted via our{' '}
-              <Link href="/contact/" className="font-medium text-[#ff5522] hover:underline">
+              <Link href="/contact/" className="font-medium text-[#c2410c] hover:underline">
                 Contact page
               </Link>
               .
@@ -165,7 +187,7 @@ export default async function EditorialPolicyPage() {
                       href={url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="break-all text-xs font-medium text-[#ff5522] hover:underline"
+                      className="break-all text-xs font-medium text-[#c2410c] hover:underline"
                     >
                       {url} &rarr;
                     </a>
@@ -176,17 +198,57 @@ export default async function EditorialPolicyPage() {
           </div>
         </section>
 
+        {freshnessEntries.length > 0 && (
+          <section aria-label="Academic session freshness verification tracker" className="space-y-3">
+            <div>
+              <h2 className="text-lg font-semibold tracking-[-0.4px] text-[#0f172a]">
+                Academic-Session Freshness &amp; Verification Registry (<span className="num-mono">{academicSession}</span>)
+              </h2>
+              <p className="mt-1 text-sm text-[#475569]">{reviewCadencePolicy}</p>
+            </div>
+
+            <div className="table-shell" data-hscroll="true">
+              <table className="data-table">
+                <thead>
+                  <tr>
+                    <th>Page</th>
+                    <th>Academic Session</th>
+                    <th>Last Verified</th>
+                    <th>Official Source</th>
+                    <th>Next Review Date</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {freshnessEntries.map((item) => (
+                    <tr key={item.path}>
+                      <td className="font-semibold text-[#c2410c]">
+                        <Link href={item.path} className="hover:underline">
+                          {item.pageLabel}
+                        </Link>
+                      </td>
+                      <td className="num-mono text-[#0f172a]">{item.academicSession}</td>
+                      <td className="num-mono text-[#15803d]">{item.lastVerified}</td>
+                      <td className="text-[#475569]">{item.officialSource}</td>
+                      <td className="num-mono text-[#475569]">{item.nextReviewDate}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        )}
+
         <footer className="flex flex-wrap gap-4 border-t border-[#e2e8f0] pt-4 text-xs font-medium">
-          <Link href="/disclaimer/" className="text-[#ff5522] hover:underline">
+          <Link href="/disclaimer/" className="text-[#c2410c] hover:underline">
             Admission &amp; Cutoff Disclaimer &rarr;
           </Link>
-          <Link href="/privacy-policy/" className="text-[#ff5522] hover:underline">
+          <Link href="/privacy-policy/" className="text-[#c2410c] hover:underline">
             Privacy Policy &rarr;
           </Link>
-          <Link href="/about/" className="text-[#ff5522] hover:underline">
+          <Link href="/about/" className="text-[#c2410c] hover:underline">
             About Us &rarr;
           </Link>
-          <Link href="/colleges-odisha/" className="text-[#ff5522] hover:underline">
+          <Link href="/colleges-odisha/" className="text-[#c2410c] hover:underline">
             Browse Verified Odisha Colleges &rarr;
           </Link>
         </footer>

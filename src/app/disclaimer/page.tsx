@@ -75,7 +75,7 @@ export default async function DisclaimerPage() {
           <p className="text-sm leading-relaxed text-[#475569]">
             We do not accept payment to alter college listings, rankings, or verified data attributes. If you notice an
             outdated fee notice or affiliation change, please share the official institutional circular through our{' '}
-            <Link href="/contact/" className="font-medium text-[#ff5522] hover:underline">
+            <Link href="/contact/" className="font-medium text-[#c2410c] hover:underline">
               Contact page
             </Link>
             .
@@ -83,13 +83,13 @@ export default async function DisclaimerPage() {
         </section>
 
         <footer className="flex flex-wrap gap-4 border-t border-[#e2e8f0] pt-4 text-xs font-medium">
-          <Link href="/editorial-policy-and-data-sources/" className="text-[#ff5522] hover:underline">
+          <Link href="/editorial-policy-and-data-sources/" className="text-[#c2410c] hover:underline">
             &larr; Editorial Policy &amp; 10 Official Portals
           </Link>
-          <Link href="/privacy-policy/" className="text-[#ff5522] hover:underline">
+          <Link href="/privacy-policy/" className="text-[#c2410c] hover:underline">
             Privacy Policy &rarr;
           </Link>
-          <Link href="/about/" className="text-[#ff5522] hover:underline">
+          <Link href="/about/" className="text-[#c2410c] hover:underline">
             About Us &rarr;
           </Link>
         </footer>

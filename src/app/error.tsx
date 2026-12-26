@@ -46,7 +46,7 @@ export default function AppError({
         <button
           type="button"
           onClick={() => window.location.reload()}
-          className="inline-flex h-10 items-center justify-center rounded-lg bg-[#f35514] px-4 text-xs font-semibold text-white transition hover:bg-[#9a3412]"
+          className="inline-flex h-10 items-center justify-center rounded-lg bg-[#c2410c] px-4 text-xs font-semibold text-white transition hover:bg-[#9a3412]"
         >
           Reload Page
         </button>

@@ -114,10 +114,10 @@ export function DirectoryClient({
       <div className="card-editorial p-4 sm:p-5">
         <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2">
           <h2 className="flex items-center gap-2 text-lg font-semibold tracking-[-0.2px] text-[#0f172a] sm:text-xl">
-            <FilterIcon className="h-4 w-4 text-[#ff5522]" />
+            <FilterIcon className="h-4 w-4 text-[#c2410c]" />
             <span>{heading}</span>
           </h2>
-          <span className="num-mono rounded bg-[#fff3ee] px-2.5 py-1 text-xs font-medium text-[#ff5522]">
+          <span className="num-mono rounded bg-[#fff3ee] px-2.5 py-1 text-xs font-medium text-[#c2410c]">
             {filtered.length} / {colleges.length} verified
           </span>
         </div>
@@ -136,7 +136,7 @@ export function DirectoryClient({
               onClick={() => setOwnership(val)}
               className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
                 ownership === val
-                  ? 'border border-[#ffcab8] bg-[#fff3ee] text-[#ff5522]'
+                  ? 'border border-[#ffcab8] bg-[#fff3ee] text-[#c2410c]'
                   : 'border border-transparent bg-[#f1f5f9] text-[#1e293b] hover:bg-[#e2e8f0]'
               }`}
             >
@@ -149,7 +149,7 @@ export function DirectoryClient({
             onClick={() => setSavedOnly((v) => !v)}
             className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
               savedOnly
-                ? 'border border-[#ffcab8] bg-[#fff3ee] text-[#ff5522]'
+                ? 'border border-[#ffcab8] bg-[#fff3ee] text-[#c2410c]'
                 : 'border border-[#e2e8f0] bg-white text-[#1e293b] hover:bg-[#f1f5f9]'
             }`}
           >
@@ -246,7 +246,7 @@ export function DirectoryClient({
                 key={chip.key}
                 type="button"
                 onClick={chip.clear}
-                className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#ffcab8] bg-[#fff3ee] px-3 py-1 font-semibold text-[#ff5522] transition hover:bg-[#ffe4d9]"
+                className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#ffcab8] bg-[#fff3ee] px-3 py-1 font-semibold text-[#c2410c] transition hover:bg-[#ffe4d9]"
               >
                 <span>{chip.label}</span>
                 <XIcon className="h-3 w-3" />
@@ -255,7 +255,7 @@ export function DirectoryClient({
             <button
               type="button"
               onClick={resetAll}
-              className="ml-1 shrink-0 font-semibold text-[#ff5522] hover:underline"
+              className="ml-1 shrink-0 font-semibold text-[#c2410c] hover:underline"
             >
               Clear all
             </button>
@@ -286,7 +286,7 @@ export function DirectoryClient({
                 <button
                   type="button"
                   onClick={() => setVisibleCount((prev) => prev + pageSize)}
-                  className="inline-flex items-center gap-2 rounded-lg border border-[#e2e8f0] bg-white px-5 py-2.5 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:text-[#ff5522]"
+                  className="inline-flex items-center gap-2 rounded-lg border border-[#e2e8f0] bg-white px-5 py-2.5 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:text-[#c2410c]"
                 >
                   <span>
                     Show More Colleges ({Math.min(pageSize, overflowColleges.length)} of {overflowColleges.length} remaining)
@@ -307,7 +307,7 @@ export function DirectoryClient({
                     <li key={c.slug} className="truncate">
                       <Link
                         href={`/colleges/${c.slug}/`}
-                        className="font-medium text-[#1e293b] hover:text-[#ff5522] hover:underline"
+                        className="font-medium text-[#1e293b] hover:text-[#c2410c] hover:underline"
                       >
                         {c.name} ({c.cityName})
                       </Link>

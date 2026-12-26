@@ -415,7 +415,7 @@ export default async function CollegeProfilePage({
   });
 
   const jumpSections = [
-    { href: '#overview', label: 'Overview' },
+    { href: '#overview', label: 'At a Glance' },
     ...(courseRows.length > 0 ? [{ href: '#courses-fees', label: 'Courses & Fees' }] : []),
     ...(hasPlacementSection ? [{ href: '#placements', label: 'Placements' }] : []),
     { href: '#cutoffs', label: 'Cutoffs & Admissions' },
@@ -432,7 +432,7 @@ export default async function CollegeProfilePage({
           href={part}
           target="_blank"
           rel="noopener noreferrer"
-          className="font-semibold text-[#ff5522] hover:underline"
+          className="font-semibold text-[#c2410c] hover:underline"
         >
           {part.replace(/^https?:\/\/(www\.)?/i, '')}
         </a>
@@ -455,20 +455,20 @@ export default async function CollegeProfilePage({
       <nav
         aria-label="College page section jump navigation"
         data-hscroll="true"
-        className="chip-scroll card-editorial sticky top-2 z-20 bg-white/95 px-3 py-2 shadow-xs backdrop-blur-xs"
+        className="chip-scroll card-editorial sticky top-[57px] z-20 bg-white/95 px-3 py-2 shadow-xs backdrop-blur-xs md:top-[97px] lg:top-[105px]"
       >
         {jumpSections.map((sec) => (
           <a
             key={sec.href}
             href={sec.href}
-            className="shrink-0 rounded-full border border-[#e2e8f0] bg-[#f8fafc] px-3 py-1 text-xs font-semibold text-[#1e293b] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#ff5522]"
+            className="shrink-0 rounded-full border border-[#e2e8f0] bg-[#f8fafc] px-3 py-1 text-xs font-semibold text-[#1e293b] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#c2410c]"
           >
             {sec.label}
           </a>
         ))}
       </nav>
 
-      <section id="overview" aria-label="At a glance summary" className="scroll-mt-20 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <section id="overview" aria-label="At a glance summary" className="grid grid-cols-1 gap-3 scroll-mt-32 sm:grid-cols-2 lg:grid-cols-4 md:scroll-mt-44">
         <div className="card-editorial p-4 sm:p-5">
           <div className="text-[11px] font-semibold uppercase tracking-[0.3px] text-[#64748b]">Location</div>
           <div className="mt-1.5 text-sm font-semibold text-[#0f172a]">{locationLabel}</div>
@@ -480,47 +480,81 @@ export default async function CollegeProfilePage({
           </div>
         )}
         <div className="card-editorial p-4 sm:p-5">
-          <div className="text-[11px] font-semibold uppercase tracking-[0.3px] text-[#64748b]">Entrance Exams</div>
+          <div className="text-[11px] font-semibold uppercase tracking-[0.3px] text-[#475569]">Entrance Exams</div>
           <div className="mt-1.5 flex flex-wrap gap-1.5">
-            {(college.admission.acceptedExams.value ?? []).length > 0 ? (
-              (college.admission.acceptedExams.value ?? []).map((examName) => {
-                const href = resolveExamHref(examName);
-                return href ? (
-                  <Link
-                    key={examName}
-                    href={href}
-                    className="rounded-md border border-[#ffcab8] bg-[#fff3ee] px-2 py-0.5 text-xs font-semibold text-[#f35514] hover:bg-[#ffe4d6]"
-                  >
-                    {examName}
-                  </Link>
-                ) : (
-                  <span
-                    key={examName}
-                    className="rounded-md bg-[#f1f5f9] px-2 py-0.5 text-xs font-semibold text-[#0f172a]"
-                  >
-                    {examName}
-                  </span>
-                );
-              })
-            ) : (
-              <span className="text-sm font-semibold text-[#0f172a]">{exams}</span>
-            )}
+            {(() => {
+              const seenExams = new Set<string>();
+              const uniqueExams = (college.admission.acceptedExams.value ?? []).filter((ex) => {
+                const k = ex.toLowerCase().replace(/[^a-z0-9]/g, '');
+                if (seenExams.has(k)) return false;
+                seenExams.add(k);
+                return true;
+              });
+              return uniqueExams.length > 0 ? (
+                uniqueExams.map((examName) => {
+                  const href = resolveExamHref(examName);
+                  return href ? (
+                    <Link
+                      key={examName}
+                      href={href}
+                      className="rounded-md border border-[#ffcab8] bg-[#fff3ee] px-2 py-0.5 text-xs font-semibold text-[#c2410c] hover:bg-[#ffe4d6]"
+                    >
+                      {examName}
+                    </Link>
+                  ) : (
+                    <span
+                      key={examName}
+                      className="rounded-md bg-[#f1f5f9] px-2 py-0.5 text-xs font-semibold text-[#0f172a]"
+                    >
+                      {examName}
+                    </span>
+                  );
+                })
+              ) : (
+                <span className="text-sm font-semibold text-[#0f172a]">{exams}</span>
+              );
+            })()}
           </div>
         </div>
         {rankingAccreditationText && (
           <div className="card-editorial p-4 sm:p-5">
             <div className="text-[11px] font-semibold uppercase tracking-[0.3px] text-[#64748b]">Rankings &amp; NAAC</div>
-            <div className="num-mono mt-1.5 text-sm font-medium text-[#ff5522]">{rankingAccreditationText}</div>
+            <div className="num-mono mt-1.5 text-sm font-medium text-[#c2410c]">{rankingAccreditationText}</div>
           </div>
         )}
       </section>
 
       <QuickFactsTable sessionLabel={academicSession} rows={quickFactRows} />
 
+      {college.slug === 'soa-university-bhubaneswar' && (
+        <section
+          aria-label="ITER Bhubaneswar Engineering constituent hub"
+          className="card-editorial border-[#ffcab8] bg-[#fff3ee]/70 p-4 sm:p-5"
+        >
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <div className="text-[11px] font-semibold uppercase tracking-wide text-[#9a3412]">
+                Constituent Engineering Faculty Spotlight
+              </div>
+              <p className="mt-1 text-sm text-[#0f172a]">
+                Comparing <strong>ITER Bhubaneswar</strong> (Faculty of Engineering &amp; Technology under SOA University)? Open our dedicated ITER B.Tech fee, hostel, NIRF #22 median salary, and peer comparison hub.
+              </p>
+            </div>
+            <Link
+              href="/colleges/soa-university-iter-bhubaneswar/"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#c2410c] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#9a3412]"
+            >
+              <span>Explore ITER Engineering Hub</span>
+              <ArrowRightIcon className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+        </section>
+      )}
+
       {dedupedHighlights.length > 0 && (
         <section className="card-editorial p-5 sm:p-6">
           <h2 className="flex items-center gap-2 text-lg font-semibold tracking-[-0.2px] text-[#0f172a] sm:text-xl">
-            <AwardIcon className="h-5 w-5 text-[#ff5522]" />
+            <AwardIcon className="h-5 w-5 text-[#c2410c]" />
             <span>{focusName} Key Highlights ({currentYear})</span>
           </h2>
           <ul className="mt-3 space-y-2 text-sm leading-relaxed text-[#475569]">
@@ -538,7 +572,7 @@ export default async function CollegeProfilePage({
         <section id="courses-fees" className="table-shell scroll-mt-20">
           <div className="border-b border-[#f1f5f9] px-5 py-3.5">
             <h2 className="flex items-center gap-2 text-lg font-semibold tracking-[-0.2px] text-[#0f172a] sm:text-xl">
-              <GraduationCapIcon className="h-5 w-5 text-[#ff5522]" />
+              <GraduationCapIcon className="h-5 w-5 text-[#c2410c]" />
               <span>Courses &amp; Fee Structure ({academicSession})</span>
             </h2>
             {master?.admissionChannel && (
@@ -580,7 +614,7 @@ export default async function CollegeProfilePage({
       {hasPlacementSection && (
         <section id="placements" aria-label="Placement Highlights" className="card-editorial scroll-mt-20 space-y-4 p-5 sm:p-6">
           <h2 className="flex items-center gap-2 text-lg font-semibold tracking-[-0.2px] text-[#0f172a] sm:text-xl">
-            <BriefcaseIcon className="h-5 w-5 text-[#ff5522]" />
+            <BriefcaseIcon className="h-5 w-5 text-[#c2410c]" />
             <span>Placement Highlights ({currentYear})</span>
           </h2>
 
@@ -620,7 +654,7 @@ export default async function CollegeProfilePage({
 
       <section id="cutoffs" aria-label="Admissions and Entrance Details" className="card-editorial scroll-mt-20 space-y-4 p-5 sm:p-6">
         <h2 className="flex items-center gap-2 text-lg font-semibold tracking-[-0.2px] text-[#0f172a] sm:text-xl">
-          <BuildingIcon className="h-5 w-5 text-[#ff5522]" />
+          <BuildingIcon className="h-5 w-5 text-[#c2410c]" />
           <span>Admission &amp; Entrance Process ({academicSession})</span>
         </h2>
 
@@ -671,7 +705,7 @@ export default async function CollegeProfilePage({
               </span>
             ))}
             {college.rankings.map((rk) => (
-              <span key={`${rk.framework}-${rk.category}`} className="num-mono rounded-full bg-[#fff3ee] px-3 py-1 font-medium text-[#ff5522]">
+              <span key={`${rk.framework}-${rk.category}`} className="num-mono rounded-full bg-[#fff3ee] px-3 py-1 font-medium text-[#c2410c]">
                 {rk.framework} {rk.year} {rk.category} {rk.rank ? `#${rk.rank}` : `(${rk.rankBand})`}
               </span>
             ))}
@@ -687,7 +721,7 @@ export default async function CollegeProfilePage({
                     href={s.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-medium text-[#ff5522] hover:underline"
+                    className="font-medium text-[#c2410c] hover:underline"
                   >
                     {s.sourceName}
                     {s.hostLabel ? ` (${s.hostLabel})` : ''}
@@ -702,7 +736,7 @@ export default async function CollegeProfilePage({
           </span>
           <span className="num-mono">
             Last Verified: {college.lastVerified} · Reviewed by <strong className="text-[#0f172a]">{SITE_NAME} Editorial Desk</strong> (
-            <Link href="/editorial-policy-and-data-sources/" className="font-medium text-[#ff5522] hover:underline">
+            <Link href="/editorial-policy-and-data-sources/" className="font-medium text-[#c2410c] hover:underline">
               Sources &amp; Policy
             </Link>
             )
@@ -720,7 +754,7 @@ export default async function CollegeProfilePage({
               <Link
                 key={cmp.slug}
                 href={cmp.fullSlug}
-                className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#ffcab8] bg-[#fff3ee] px-3.5 py-1.5 text-xs font-semibold text-[#ff5522] transition hover:bg-[#ffe4d9]"
+                className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#ffcab8] bg-[#fff3ee] px-3.5 py-1.5 text-xs font-semibold text-[#c2410c] transition hover:bg-[#ffe4d9]"
               >
                 <span>{smartTitle(cmp.primaryKeyword)}</span>
                 <ArrowRightIcon className="h-3.5 w-3.5" />
@@ -749,7 +783,7 @@ export default async function CollegeProfilePage({
             <span key={hl.href} className="inline-flex">
               <Link
                 href={hl.href}
-                className="rounded-full bg-[#f1f5f9] px-3.5 py-1.5 text-xs font-semibold text-[#1e293b] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#ff5522]"
+                className="rounded-full bg-[#f1f5f9] px-3.5 py-1.5 text-xs font-semibold text-[#1e293b] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#c2410c]"
               >
                 {hl.label}
               </Link>

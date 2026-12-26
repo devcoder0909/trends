@@ -338,7 +338,7 @@ export default async function HomePage() {
       <section className="rounded-2xl border border-slate-200/90 bg-gradient-to-br from-white via-orange-50/35 to-slate-50 p-4 text-[#0f172a] shadow-[0_2px_10px_rgba(15,23,42,0.04)] sm:p-6">
         <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-12 lg:items-center">
           <div className="space-y-3.5 lg:col-span-8">
-            <div className="chip-scroll text-xs font-semibold">
+            <div className="flex flex-wrap items-center gap-1.5 text-xs font-semibold">
               <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#bbf7d0] bg-[#f0fdf4] px-2.5 py-0.5 text-[#15803d]">
                 <CheckCircleIcon className="h-3.5 w-3.5" />
                 <span>
@@ -382,25 +382,25 @@ export default async function HomePage() {
                 <Link
                   prefetch={false}
                   href="/exams/jee-main-2027/"
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#c2410c]"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#c2410c]"
                 >
-                  <ExamLogo slug="jee-main-2027" name="JEE Main" size="xs" className="!h-5 !w-5 border-0 bg-transparent" />
+                  <ExamLogo slug="jee-main-2027" name="JEE Main" size="xs" className="!h-5 !w-6 border-0 bg-transparent [&_img]:p-0" />
                   <span>JEE Main</span>
                 </Link>
                 <Link
                   prefetch={false}
                   href="/exams/neet-ug-2027/"
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#c2410c]"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#c2410c]"
                 >
-                  <ExamLogo slug="neet-ug-2027" name="NEET UG" size="xs" className="!h-5 !w-5 border-0 bg-transparent" />
+                  <ExamLogo slug="neet-ug-2027" name="NEET UG" size="xs" className="!h-5 !w-6 border-0 bg-transparent [&_img]:p-0" />
                   <span>NEET UG</span>
                 </Link>
                 <Link
                   prefetch={false}
                   href="/exams/cuet-ug-2027/"
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#c2410c]"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#c2410c]"
                 >
-                  <ExamLogo slug="cuet-ug-2027" name="CUET UG" size="xs" className="!h-5 !w-5 border-0 bg-transparent" />
+                  <ExamLogo slug="cuet-ug-2027" name="CUET UG" size="xs" className="!h-5 !w-6 border-0 bg-transparent [&_img]:p-0" />
                   <span>CUET UG</span>
                 </Link>
                 <Link

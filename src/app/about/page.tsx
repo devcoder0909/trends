@@ -13,7 +13,7 @@ export default function AboutPage() {
   return (
     <article className="card-editorial space-y-6 p-6 sm:p-8">
       <div className="space-y-2">
-        <p className="text-xs font-semibold uppercase tracking-wide text-[#f35514]">
+        <p className="text-xs font-semibold uppercase tracking-wide text-[#c2410c]">
           Editorial Standards &amp; Trust
         </p>
         <h1 className="text-2xl font-semibold tracking-[-0.6px] text-[#0f172a] sm:text-3xl">
@@ -62,17 +62,54 @@ export default function AboutPage() {
         </p>
       </section>
 
+      <section className="space-y-3">
+        <h2 className="text-lg font-semibold text-[#0f172a]">What This Platform Covers Without Paywalls</h2>
+        <div className="table-shell" data-hscroll="true">
+          <table className="data-table">
+            <thead>
+              <tr>
+                <th>Directory / Hub</th>
+                <th>Verified Coverage Scope</th>
+                <th>Primary Authority Sources</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td className="font-semibold text-[#0f172a]">Verified Colleges &amp; Cutoffs</td>
+                <td className="text-[#475569]">Degree fees, intake, NAAC/NIRF ranks &amp; placements across Engineering, Medical, MBA, MCA, BCA, Law &amp; Diploma</td>
+                <td className="text-[#475569]">NIRF, AICTE, UGC, NMC &amp; official campus portals</td>
+              </tr>
+              <tr>
+                <td className="font-semibold text-[#0f172a]">All-India &amp; State Exams</td>
+                <td className="text-[#475569]">Dates, pattern, syllabus &amp; predictors for JEE Main, NEET UG, CUET, GATE, CLAT, OJEE, KIITEE &amp; SAAT</td>
+                <td className="text-[#475569]">NTA, IITs, Consortium of NLUs &amp; OJEE Board</td>
+              </tr>
+              <tr>
+                <td className="font-semibold text-[#0f172a]">School Boards (All 28 States + 8 UTs)</td>
+                <td className="text-[#475569]">CBSE Class 10 &amp; 12, CHSE +2, BSE Odisha 10th, CISCE, NIOS &amp; state board exam hubs</td>
+                <td className="text-[#475569]">cbse.gov.in, chseodisha.nic.in, cisce.org &amp; state boards</td>
+              </tr>
+              <tr>
+                <td className="font-semibold text-[#0f172a]">Scholarships &amp; Calculators</td>
+                <td className="text-[#475569]">OSSP Odisha schemes, NSP schemes, Best-of-5 / 600-mark calculators &amp; rank predictors</td>
+                <td className="text-[#475569]">scholarship.odisha.gov.in &amp; scholarships.gov.in</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
       <div className="flex flex-wrap gap-2.5 pt-1 text-sm font-medium">
-        <Link href="/editorial-policy-and-data-sources/" className="rounded-lg bg-[#f35514] px-4 py-2 text-white hover:bg-[#9a3412]">
+        <Link href="/editorial-policy-and-data-sources/" className="rounded-lg bg-[#c2410c] px-4 py-2 text-white hover:bg-[#9a3412]">
           Read Editorial Policy &rarr;
         </Link>
-        <Link href="/colleges/" className="rounded-lg border border-[#e2e8f0] bg-white px-4 py-2 text-[#0f172a] hover:border-[#ffcab8] hover:text-[#f35514]">
+        <Link href="/colleges/" className="rounded-lg border border-[#e2e8f0] bg-white px-4 py-2 text-[#0f172a] hover:border-[#ffcab8] hover:text-[#c2410c]">
           Explore All-India Colleges
         </Link>
-        <Link href="/exams/" className="rounded-lg border border-[#e2e8f0] bg-white px-4 py-2 text-[#0f172a] hover:border-[#ffcab8] hover:text-[#f35514]">
+        <Link href="/exams/" className="rounded-lg border border-[#e2e8f0] bg-white px-4 py-2 text-[#0f172a] hover:border-[#ffcab8] hover:text-[#c2410c]">
           Browse Entrance Exams
         </Link>
-        <Link href="/boards/" className="rounded-lg border border-[#e2e8f0] bg-white px-4 py-2 text-[#0f172a] hover:border-[#ffcab8] hover:text-[#f35514]">
+        <Link href="/boards/" className="rounded-lg border border-[#e2e8f0] bg-white px-4 py-2 text-[#0f172a] hover:border-[#ffcab8] hover:text-[#c2410c]">
           All-India Boards Hub
         </Link>
       </div>

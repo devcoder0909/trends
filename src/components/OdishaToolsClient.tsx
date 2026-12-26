@@ -146,7 +146,7 @@ function OjeePredictorTool({ colleges }: { colleges: CompactCollege[] }) {
             href="https://ojee.nic.in"
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-full bg-[#f1f5f9] px-3.5 py-1.5 text-xs font-medium text-[#ff5522] hover:bg-[#e2e8f0]"
+            className="rounded-full bg-[#f1f5f9] px-3.5 py-1.5 text-xs font-medium text-[#c2410c] hover:bg-[#e2e8f0]"
           >
             Official Portal: ojee.nic.in &rarr;
           </a>
@@ -281,7 +281,7 @@ function OjeePredictorTool({ colleges }: { colleges: CompactCollege[] }) {
                 href="https://ojee.nic.in"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-medium text-[#ff5522] hover:underline"
+                className="font-medium text-[#c2410c] hover:underline"
               >
                 ojee.nic.in
               </a>{' '}
@@ -290,7 +290,7 @@ function OjeePredictorTool({ colleges }: { colleges: CompactCollege[] }) {
                 href="https://josaa.admissions.nic.in"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-medium text-[#ff5522] hover:underline"
+                className="font-medium text-[#c2410c] hover:underline"
               >
                 josaa.admissions.nic.in
               </a>{' '}
@@ -304,7 +304,7 @@ function OjeePredictorTool({ colleges }: { colleges: CompactCollege[] }) {
             Showing <strong className="num-mono text-[#0f172a]">{filtered.length}</strong> verified Odisha colleges
             for <strong className="text-[#0f172a]">{track}</strong> (<span className="num-mono">{govtCount}</span> Govt/Public, <span className="num-mono">{pvtCount}</span> Private)
           </span>
-          <div className="flex flex-wrap gap-3 font-medium text-[#ff5522]">
+          <div className="flex flex-wrap gap-3 font-medium text-[#c2410c]">
             <Link href="/ojee-counselling-odisha/" className="hover:underline">
               OJEE Counselling Guide &rarr;
             </Link>
@@ -391,7 +391,7 @@ function NeetOdishaCheckerTool({ colleges }: { colleges: CompactCollege[] }) {
             </Link>
             <Link
               href="/odisha-neet-ug-counselling/"
-              className="rounded-full bg-[#f1f5f9] px-3.5 py-1.5 text-[#ff5522] hover:bg-[#e2e8f0]"
+              className="rounded-full bg-[#f1f5f9] px-3.5 py-1.5 text-[#c2410c] hover:bg-[#e2e8f0]"
             >
               NEET UG Counselling &rarr;
             </Link>
@@ -490,7 +490,7 @@ function NeetOdishaCheckerTool({ colleges }: { colleges: CompactCollege[] }) {
             Showing <strong className="num-mono text-[#0f172a]">{filtered.length}</strong> verified Odisha medical
             institutions for <strong className="text-[#0f172a]">{quota}</strong>
           </span>
-          <div className="flex flex-wrap gap-3 font-medium text-[#ff5522]">
+          <div className="flex flex-wrap gap-3 font-medium text-[#c2410c]">
             <a href="https://ojee.nic.in" target="_blank" rel="noopener noreferrer" className="hover:underline">
               OJEE Medical Counselling &rarr;
             </a>
@@ -583,7 +583,7 @@ function SamsPlus3CheckerTool({ colleges }: { colleges: CompactCollege[] }) {
     if (pct >= 70) {
       return {
         tier: 'Strong Mid-to-Upper Tier (70% - 84.9%)',
-        tone: 'border-[#e2e8f0] bg-[#f8fafc] text-[#ff5522]',
+        tone: 'border-[#e2e8f0] bg-[#f8fafc] text-[#c2410c]',
         note: `With ${pct}% (${category}), list a balanced CAF preference order across autonomous colleges and district government degree colleges, and actively use Slide / Float across Round 1 and Round 2 on SAMS Odisha.`,
       };
     }
@@ -619,7 +619,7 @@ function SamsPlus3CheckerTool({ colleges }: { colleges: CompactCollege[] }) {
           <div className="flex flex-wrap gap-2 text-xs font-medium">
             <Link
               href="/sams-odisha-plus-3-admission/"
-              className="rounded-full bg-[#f1f5f9] px-3.5 py-1.5 text-[#ff5522] hover:bg-[#e2e8f0]"
+              className="rounded-full bg-[#f1f5f9] px-3.5 py-1.5 text-[#c2410c] hover:bg-[#e2e8f0]"
             >
               SAMS +3 Admission Guide &rarr;
             </Link>
@@ -730,7 +730,7 @@ function SamsPlus3CheckerTool({ colleges }: { colleges: CompactCollege[] }) {
               href="https://degree.samsodisha.gov.in"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#ff5522] hover:underline"
+              className="text-[#c2410c] hover:underline"
             >
               degree.samsodisha.gov.in
             </a>
@@ -743,7 +743,7 @@ function SamsPlus3CheckerTool({ colleges }: { colleges: CompactCollege[] }) {
             Showing <strong className="num-mono text-[#0f172a]">{filtered.length}</strong> verified SAMS Odisha
             universities &amp; degree colleges for <strong className="text-[#0f172a]">{stream}</strong>
           </span>
-          <Link href="/autonomous-colleges-odisha/" className="font-medium text-[#ff5522] hover:underline">
+          <Link href="/autonomous-colleges-odisha/" className="font-medium text-[#c2410c] hover:underline">
             Explore Autonomous Colleges &rarr;
           </Link>
         </div>
@@ -862,7 +862,7 @@ function FeeScholarshipRoiTool({ colleges }: { colleges: CompactCollege[] }) {
               href="https://scholarship.odisha.gov.in"
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-full bg-[#f1f5f9] px-3.5 py-1.5 text-[#ff5522] hover:bg-[#e2e8f0]"
+              className="rounded-full bg-[#f1f5f9] px-3.5 py-1.5 text-[#c2410c] hover:bg-[#e2e8f0]"
             >
               scholarship.odisha.gov.in &rarr;
             </a>
@@ -988,7 +988,7 @@ function FeeScholarshipRoiTool({ colleges }: { colleges: CompactCollege[] }) {
 
           <div className="rounded-xl border border-[#f1f5f9] bg-[#f8fafc] p-4">
             <p className="text-[11px] font-medium uppercase tracking-wide text-[#475569]">Net Estimated Tuition Cost</p>
-            <p className="num-mono mt-1.5 text-2xl font-medium text-[#ff5522]">
+            <p className="num-mono mt-1.5 text-2xl font-medium text-[#c2410c]">
               {formatInr(calculations.netEstimatedTuition)}
             </p>
             <p className="num-mono mt-1 text-xs text-[#475569]">
@@ -1009,7 +1009,7 @@ function FeeScholarshipRoiTool({ colleges }: { colleges: CompactCollege[] }) {
               href="https://scholarship.odisha.gov.in"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium text-[#ff5522] hover:underline"
+              className="font-medium text-[#c2410c] hover:underline"
             >
               scholarship.odisha.gov.in
             </a>
@@ -1022,7 +1022,7 @@ function FeeScholarshipRoiTool({ colleges }: { colleges: CompactCollege[] }) {
             Showing <strong className="num-mono text-[#0f172a]">{matchingColleges.length}</strong> verified{' '}
             {ownership} Odisha colleges offering <strong className="text-[#0f172a]">{course}</strong>
           </span>
-          <Link href="/btech-colleges-odisha-low-fees/" className="font-medium text-[#ff5522] hover:underline">
+          <Link href="/btech-colleges-odisha-low-fees/" className="font-medium text-[#c2410c] hover:underline">
             Low-Fee BTech Colleges in Odisha &rarr;
           </Link>
         </div>

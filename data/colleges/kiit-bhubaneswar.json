@@ -8,9 +8,7 @@
   "description": "Kalinga Institute of Industrial Technology (KIIT), founded in 1992 in Patia, Bhubaneswar and conferred Deemed-to-be University status in 2004, is a multidisciplinary NAAC A++ accredited institution. Ranked #17 among Universities, #27 Overall, #36 in Engineering, #24 in Medical, and #68 in Management in NIRF 2025, it offers BTech, MTech, MBA, MCA, BCA, BBA, and MBBS programs.",
   "highlights": [
     "NIRF 2025: University #17, Engineering #36, Management #68, Law #14, Medical #24, Dental #26, Research #43; NAAC A++; QS 5-Star rated.",
-    "NIRF University #17 (2025), Engineering #36 (2025), Management #68; QS 5-Star rated.",
     "Deemed-to-be University (conferred 2004) accredited with NAAC A++ (CGPA 3.52)",
-    "NIRF 2025 Ranks: #17 University, #27 Overall, #36 Engineering, #24 Medical, #68 Management",
     "Admissions via KIITEE, JEE Main, CAT/MAT/XAT, and NEET-UG (for KIMS MBBS)"
   ],
   "state": "odisha",
@@ -906,8 +904,7 @@
         "XAT",
         "CLAT",
         "GATE",
-        "JEE Main",
-        "NEET-UG"
+        "JEE Main"
       ],
       "sourceUrl": "https://kiit.ac.in",
       "sourceOrganization": "KIIT Bhubaneswar",

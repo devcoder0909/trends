@@ -157,7 +157,7 @@ export default async function BoardsHubPage() {
       {/* Section 1: Hero */}
       <section className="rounded-2xl border border-slate-200/80 bg-gradient-to-br from-white via-orange-50/40 to-slate-50 p-5 sm:p-7">
         <div className="mb-3 flex flex-wrap gap-2 text-xs font-semibold">
-          <span className="rounded-full border border-[#ffcab8] bg-[#fff3ee] px-2.5 py-0.5 text-[#f35514]">
+          <span className="rounded-full border border-[#ffcab8] bg-[#fff3ee] px-2.5 py-0.5 text-[#c2410c]">
             All-India Boards Directory
           </span>
           <span className="rounded-full bg-[#f0fdf4] px-2.5 py-0.5 text-[#15803d]">
@@ -174,31 +174,31 @@ export default async function BoardsHubPage() {
         <div className="mt-4 flex flex-wrap gap-2">
           <a
             href="#national-boards"
-            className="rounded-lg bg-[#f35514] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#9a3412]"
+            className="rounded-lg bg-[#c2410c] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#9a3412]"
           >
             Browse All Boards
           </a>
           <a
             href="#states-directory"
-            className="rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-xs font-semibold text-[#0f172a] hover:border-[#ffcab8] hover:text-[#f35514]"
+            className="rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-xs font-semibold text-[#0f172a] hover:border-[#ffcab8] hover:text-[#c2410c]"
           >
             28 State Boards
           </a>
           <a
             href="#ut-directory"
-            className="rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-xs font-semibold text-[#0f172a] hover:border-[#ffcab8] hover:text-[#f35514]"
+            className="rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-xs font-semibold text-[#0f172a] hover:border-[#ffcab8] hover:text-[#c2410c]"
           >
             8 Union Territories
           </a>
           <a
             href="#cbse-board"
-            className="rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-xs font-semibold text-[#0f172a] hover:border-[#ffcab8] hover:text-[#f35514]"
+            className="rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-xs font-semibold text-[#0f172a] hover:border-[#ffcab8] hover:text-[#c2410c]"
           >
             CBSE Class 10 &amp; 12
           </a>
           <a
             href="#odisha-board"
-            className="rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-xs font-semibold text-[#0f172a] hover:border-[#ffcab8] hover:text-[#f35514]"
+            className="rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 text-xs font-semibold text-[#0f172a] hover:border-[#ffcab8] hover:text-[#c2410c]"
           >
             Odisha Board Hub
           </a>
@@ -266,7 +266,7 @@ export default async function BoardsHubPage() {
               Official date sheet, practical SOP, two-phase Class 10 rules, sample papers, and career pathways after 10th/12th.
             </p>
           </div>
-          <Link prefetch={false} href="/cbse-board/" className="text-xs font-semibold text-[#f35514] hover:underline">
+          <Link prefetch={false} href="/cbse-board/" className="text-xs font-semibold text-[#c2410c] hover:underline">
             Full CBSE 2027 Hub &rarr;
           </Link>
         </div>
@@ -280,11 +280,11 @@ export default async function BoardsHubPage() {
               className="card-editorial-hover flex flex-col justify-between p-4"
             >
               <div>
-                <div className="text-[11px] font-medium uppercase tracking-wide text-[#f35514]">{cp.classLevel}</div>
+                <div className="text-[11px] font-medium uppercase tracking-wide text-[#c2410c]">{cp.classLevel}</div>
                 <div className="mt-1 text-sm font-semibold text-[#0f172a]">{cp.label}</div>
                 <p className="mt-1 line-clamp-2 text-xs text-[#475569]">{cp.description}</p>
               </div>
-              <div className="mt-2.5 text-xs font-semibold text-[#f35514]">Open Guide &rarr;</div>
+              <div className="mt-2.5 text-xs font-semibold text-[#c2410c]">Open Guide &rarr;</div>
             </Link>
           ))}
         </div>
@@ -297,7 +297,7 @@ export default async function BoardsHubPage() {
                 prefetch={false}
                 key={sub.slug}
                 href={`/${sub.slug}/`}
-                className="card-editorial-hover p-3.5 text-sm font-semibold text-[#0f172a] hover:text-[#f35514]"
+                className="card-editorial-hover p-3.5 text-sm font-semibold text-[#0f172a] hover:text-[#c2410c]"
               >
                 <div>{sub.label}</div>
                 <div className="num-mono mt-0.5 text-xs font-normal text-[#475569]">Code: {sub.subjectCodes.join(', ')}</div>
@@ -312,7 +312,7 @@ export default async function BoardsHubPage() {
                 prefetch={false}
                 key={sub.slug}
                 href={`/${sub.slug}/`}
-                className="card-editorial-hover p-3.5 text-sm font-semibold text-[#0f172a] hover:text-[#f35514]"
+                className="card-editorial-hover p-3.5 text-sm font-semibold text-[#0f172a] hover:text-[#c2410c]"
               >
                 <div>{sub.label}</div>
                 <div className="num-mono mt-0.5 text-xs font-normal text-[#475569]">Code: {sub.subjectCodes.join(', ')}</div>

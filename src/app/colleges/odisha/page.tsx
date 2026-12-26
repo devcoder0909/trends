@@ -20,10 +20,10 @@ export async function generateMetadata(): Promise<Metadata> {
 
   return buildNextMetadata({
     titleCandidates: [
-      `Colleges in Odisha ${currentYear}: ${colleges.length} Verified Institutes`,
-      `Odisha Colleges Directory ${academicSession}: Fees & Exams`,
+      `Odisha Colleges by City & District ${currentYear} (${colleges.length})`,
+      `Odisha District College Hubs ${academicSession}`,
     ],
-    description: `Explore ${colleges.length} verified government and private colleges in Odisha for ${academicSession}. Filter by stream, degree, branch, city, and entrance exam.`,
+    description: `Browse ${colleges.length} Odisha colleges organized by city, district belt, and counselling channel (Bhubaneswar, Cuttack, Rourkela, Sambalpur, Berhampur).`,
     pathname: '/colleges/odisha/',
     type: 'website',
   });
@@ -95,8 +95,8 @@ export default async function OdishaCollegesStateHubPage() {
         courseRankings={scopedPayload.courseRankings}
         totalDirectoryCount={scopedPayload.totalDirectoryCount}
         initialFilters={preset}
-        initialH1={`Top Colleges in Odisha (${academicSession}): Fees, Courses & Admissions`}
-        initialSubtitle={`Compare all ${colleges.length} verified colleges across Odisha using cascading Stream, Degree, Branch, City, Ownership, and Exam filters.`}
+        initialH1={`Odisha Colleges by City, District Belt & Counselling Channel (${academicSession})`}
+        initialSubtitle={`Explore all ${colleges.length} verified Odisha institutions grouped across capital, industrial, coastal, and western educational zones.`}
         articleSlot={<CategorySeoArticle article={resolveCategorySeoArticle('odisha-state-overview')} />}
         quickFactsSlot={
           <QuickFactsTable
@@ -114,9 +114,83 @@ export default async function OdishaCollegesStateHubPage() {
         lastUpdatedDisplay={lastUpdatedDisplay}
       />
 
+      <section aria-label="Odisha district and city college belts matrix" className="card-editorial space-y-3 p-5">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="text-base font-semibold text-[#0f172a] sm:text-lg">
+            Odisha Educational Corridors &amp; District Hub Matrix (<span className="num-mono">{academicSession}</span>)
+          </h2>
+          <Link href="/colleges-odisha/" className="text-xs font-semibold text-[#c2410c] hover:underline">
+            View Full NIRF Ranking Table &rarr;
+          </Link>
+        </div>
+        <div className="table-shell" data-hscroll="true">
+          <table className="data-table">
+            <thead>
+              <tr>
+                <th>City Hub &amp; District</th>
+                <th>Flagship Public / Deemed Institutions</th>
+                <th>Dominant Streams</th>
+                <th>Primary Counselling Portals</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td className="font-semibold text-[#c2410c]">
+                  <Link href="/colleges-bhubaneswar/" className="hover:underline">Bhubaneswar (Khordha)</Link>
+                </td>
+                <td className="text-[#475569]">IIT Bhubaneswar, AIIMS, IIIT, OUTR, NISER, XIM, KIIT, <Link href="/colleges/soa-university-iter-bhubaneswar/" className="font-medium text-[#c2410c] hover:underline">ITER (SOA)</Link>, BJB</td>
+                <td className="text-[#475569]">B.Tech, MBBS, MBA, Law, +3 Science</td>
+                <td className="text-[#475569]">JoSAA, MCC, OJEE, SAMS, KIITEE, SAAT</td>
+              </tr>
+              <tr>
+                <td className="font-semibold text-[#c2410c]">
+                  <Link href="/colleges-cuttack/" className="hover:underline">Cuttack (Cuttack)</Link>
+                </td>
+                <td className="text-[#475569]">SCB Medical, Ravenshaw University, NLUO, Madhusudan Law Univ</td>
+                <td className="text-[#475569]">MBBS, Law (BA/BBA LLB), +3 Hons, PG</td>
+                <td className="text-[#475569]">MCC/DMET NEET-UG, CLAT, SAMS +3, CPET</td>
+              </tr>
+              <tr>
+                <td className="font-semibold text-[#c2410c]">
+                  <Link href="/colleges-rourkela/" className="hover:underline">Rourkela (Sundargarh)</Link>
+                </td>
+                <td className="text-[#475569]">NIT Rourkela (#13 Engg), BPUT Headquarters, Ispat General Hospital</td>
+                <td className="text-[#475569]">B.Tech, B.Arch, M.Tech, MCA, MBA</td>
+                <td className="text-[#475569]">JoSAA, CSAB, GATE, NIMCET, OJEE</td>
+              </tr>
+              <tr>
+                <td className="font-semibold text-[#c2410c]">
+                  <Link href="/colleges-sambalpur/" className="hover:underline">Sambalpur &amp; Burla</Link>
+                </td>
+                <td className="text-[#475569]">IIM Sambalpur, VSSUT Burla, VIMSAR Burla, Gangadhar Meher Univ</td>
+                <td className="text-[#475569]">MBA, B.Tech, MBBS, +3 Science/Arts</td>
+                <td className="text-[#475569]">CAT, JEE Main, OJEE, NEET-UG, SAMS +3</td>
+              </tr>
+              <tr>
+                <td className="font-semibold text-[#c2410c]">
+                  <Link href="/colleges-berhampur/" className="hover:underline">Berhampur (Ganjam)</Link>
+                </td>
+                <td className="text-[#475569]">IISER Berhampur, MKCG Medical, PMEC Berhampur, Khallikote Unitary</td>
+                <td className="text-[#475569]">BS-MS Science, MBBS, B.Tech, +3 Hons</td>
+                <td className="text-[#475569]">IAT, NEET-UG DMET, OJEE, SAMS +3</td>
+              </tr>
+              <tr>
+                <td className="font-semibold text-[#c2410c]">
+                  <Link href="/colleges-balasore/" className="hover:underline">Balasore</Link> &amp;{' '}
+                  <Link href="/colleges-puri/" className="hover:underline">Puri</Link>
+                </td>
+                <td className="text-[#475569]">Fakir Mohan University, FM Medical College, SJMC Puri, SCS Autonomous</td>
+                <td className="text-[#475569]">MBBS, PG Humanities/Science, +3 Hons</td>
+                <td className="text-[#475569]">NEET-UG DMET, SAMS +3, CPET</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
       <section aria-label="Major Odisha education cities" className="card-editorial p-4">
         <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-[#64748b]">
-          <MapPinIcon className="h-3.5 w-3.5 text-[#ff5522]" />
+          <MapPinIcon className="h-3.5 w-3.5 text-[#c2410c]" />
           <span>Major Odisha Education Cities</span>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -124,7 +198,7 @@ export default async function OdishaCollegesStateHubPage() {
             <Link
               key={city.href}
               href={city.href}
-              className="inline-flex h-8 items-center gap-1.5 rounded-full border border-[#e2e8f0] bg-white px-3 text-xs font-semibold text-[#1e293b] transition hover:border-[#ffcab8] hover:text-[#ff5522]"
+              className="inline-flex h-8 items-center gap-1.5 rounded-full border border-[#e2e8f0] bg-white px-3 text-xs font-semibold text-[#1e293b] transition hover:border-[#ffcab8] hover:text-[#c2410c]"
             >
               <span>{city.name}</span>
               <span className="num-mono text-[10px] text-[#64748b]">{city.count}</span>

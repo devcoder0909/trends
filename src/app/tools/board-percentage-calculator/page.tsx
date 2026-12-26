@@ -63,7 +63,7 @@ export default function BoardPercentageCalculatorPage() {
       <Breadcrumbs items={breadcrumbs} />
 
       <section className="card-editorial p-5 sm:p-7">
-        <span className="inline-flex rounded-full border border-[#ffcab8] bg-[#fff3ee] px-2.5 py-0.5 text-xs font-semibold text-[#f35514]">
+        <span className="inline-flex rounded-full border border-[#ffcab8] bg-[#fff3ee] px-2.5 py-0.5 text-xs font-semibold text-[#c2410c]">
           Free Instant Calculator · Zero Login
         </span>
         <h1 className="mt-2.5 text-2xl font-semibold tracking-[-0.5px] text-[#0f172a] sm:text-3xl">
@@ -78,6 +78,50 @@ export default function BoardPercentageCalculatorPage() {
 
       <BoardPercentageCalculator />
 
+      <section aria-label="Indian board percentage and division rules reference" className="space-y-3">
+        <h2 className="text-xl font-semibold tracking-[-0.4px] text-[#0f172a]">
+          Board-Wise Marking Scheme &amp; Percentage Rules Reference
+        </h2>
+        <div className="table-shell" data-hscroll="true">
+          <table className="data-table">
+            <thead>
+              <tr>
+                <th>Education Board</th>
+                <th>Scale / Denominator</th>
+                <th>Passing Rule</th>
+                <th>Key Admission Benchmarks</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td className="font-semibold text-[#0f172a]">CBSE (Class 10 &amp; 12)</td>
+                <td className="num-mono text-[#475569]">500 Marks (Best-of-5)</td>
+                <td className="text-[#475569]">33% aggregate (10th); 33% sep. Theory &amp; Practical (12th)</td>
+                <td className="text-[#475569]">JoSAA 75% (PCM + Lang + 5th) · NEET 50% PCB</td>
+              </tr>
+              <tr>
+                <td className="font-semibold text-[#0f172a]">CISCE (ICSE 10th / ISC 12th)</td>
+                <td className="num-mono text-[#475569]">500 (ICSE) / 400 Best-of-4 (ISC)</td>
+                <td className="text-[#475569]">English compulsory + best remaining subjects</td>
+                <td className="text-[#475569]">Accepted nationwide for CUET, SAMS &amp; JEE</td>
+              </tr>
+              <tr>
+                <td className="font-semibold text-[#0f172a]">CHSE Odisha +2 &amp; BSE 10th</td>
+                <td className="num-mono text-[#475569]">600 Marks (All 6 Papers)</td>
+                <td className="text-[#475569]">1st Div ≥60% (360) · 2nd ≥45% · 3rd ≥33%</td>
+                <td className="text-[#475569]">SAMS +2/+3 CAF · OSSP e-Medhabruti ≥60%</td>
+              </tr>
+              <tr>
+                <td className="font-semibold text-[#0f172a]">State Boards (UPMSP, MSBSHSE, KSEAB, BSEB)</td>
+                <td className="num-mono text-[#475569]">500 – 650 Marks (Board Specific)</td>
+                <td className="text-[#475569]">33%–35% statutory minimum per board regulations</td>
+                <td className="text-[#475569]">JoSAA Top 20%ile or 75% rule; OJEE/State quotas</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
       <section className="card-editorial space-y-3 p-5">
         <h2 className="text-lg font-semibold text-[#0f172a]">Frequently Asked Questions</h2>
         <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
@@ -90,7 +134,7 @@ export default function BoardPercentageCalculatorPage() {
         </div>
         <p className="text-xs text-[#64748b]">
           Explore official state board rules in the{' '}
-          <Link prefetch={false} href="/boards/" className="font-semibold text-[#f35514] hover:underline">
+          <Link prefetch={false} href="/boards/" className="font-semibold text-[#c2410c] hover:underline">
             All-India School Education Boards Hub
           </Link>
           .

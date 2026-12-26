@@ -82,7 +82,7 @@ export default async function BoardProfilePage({
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div className="min-w-0 flex-1 space-y-3">
             <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
-              <span className="rounded-full border border-[#ffcab8] bg-[#fff3ee] px-2.5 py-0.5 text-[#f35514]">
+              <span className="rounded-full border border-[#ffcab8] bg-[#fff3ee] px-2.5 py-0.5 text-[#c2410c]">
                 {board.category} Board
               </span>
               <span className="rounded-full bg-[#f0fdf4] px-2.5 py-0.5 text-[#15803d]">
@@ -107,7 +107,7 @@ export default async function BoardProfilePage({
             href={board.officialUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#f35514] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#9a3412]"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#c2410c] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#9a3412]"
           >
             <span>Official Portal ({board.officialDomain})</span>
             <ExternalLinkIcon className="h-3.5 w-3.5" />
@@ -117,7 +117,7 @@ export default async function BoardProfilePage({
               href={board.secondaryUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#e2e8f0] bg-white px-4 py-2 text-xs font-semibold text-[#0f172a] hover:border-[#ffcab8] hover:text-[#f35514]"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#e2e8f0] bg-white px-4 py-2 text-xs font-semibold text-[#0f172a] hover:border-[#ffcab8] hover:text-[#c2410c]"
             >
               <span>{board.secondaryLabel || board.secondaryDomain}</span>
               <ExternalLinkIcon className="h-3.5 w-3.5" />
@@ -190,28 +190,53 @@ export default async function BoardProfilePage({
         </div>
       )}
 
-      <section aria-label={`Official Verification and Next Steps for ${board.shortName}`} className="card-editorial space-y-2 p-5">
+      <section aria-label={`Official Verification and Next Steps for ${board.shortName}`} className="card-editorial space-y-3 p-5">
         <h2 className="text-base font-semibold text-[#0f172a]">
-          How to Verify Official {board.shortName} Circulars, Results &amp; Next Steps
+          {board.shortName} Documentation, Improvement &amp; College Equivalence ({academicSession})
         </h2>
+        <div className="table-shell" data-hscroll="true">
+          <table className="data-table">
+            <thead>
+              <tr>
+                <th className="w-56">Student Action / Rule</th>
+                <th>Verified Guidance for {board.shortName} ({board.jurisdiction})</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td className="font-semibold text-[#0f172a]">Official Circulars &amp; Date Sheet</td>
+                <td className="text-[#475569]">Verify final timetables, subject codes, and model papers strictly on {board.officialDomain}{board.secondaryDomain ? ` and ${board.secondaryDomain}` : ''}.</td>
+              </tr>
+              <tr>
+                <td className="font-semibold text-[#0f172a]">Digital Marksheets &amp; Migration</td>
+                <td className="text-[#475569]">Following annual {board.classesLabel} result declarations, students should fetch verified passing certificates and marksheets via DigiLocker or their affiliated school login.</td>
+              </tr>
+              <tr>
+                <td className="font-semibold text-[#0f172a]">Compartment / Supplementary Window</td>
+                <td className="text-[#475569]">Candidates placed in compartment or seeking mark improvement can apply within the statutory window notified after main results on {board.officialDomain}.</td>
+              </tr>
+              <tr>
+                <td className="font-semibold text-[#0f172a]">National Entrance Equivalence</td>
+                <td className="text-[#475569]">{board.shortName} {board.classesLabel} certificates satisfy national higher-education eligibility across JEE Main, NEET UG, CUET UG, OJEE, and central/state university admissions.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
         <p className="text-sm leading-relaxed text-[#475569]">
-          Students and schools should verify syllabus revisions, examination timetables, admit cards, and result links
-          solely through the official {board.shortName} domain ({board.officialDomain}) rather than forwarded PDFs or
-          unofficial portals. Digital marksheets and passing certificates for most Indian school boards are also issued
-          through DigiLocker once official results are declared.
-        </p>
-        <p className="text-sm leading-relaxed text-[#475569]">
-          After completing {board.classesLabel}, candidates planning undergraduate admissions can compare national
-          timelines in our{' '}
-          <Link prefetch={false} href="/exams/" className="font-semibold text-[#f35514] hover:underline">
+          Students planning undergraduate admissions after {board.shortName} {board.classesLabel} can convert scores with our{' '}
+          <Link prefetch={false} href="/tools/board-percentage-calculator/" className="font-semibold text-[#c2410c] hover:underline">
+            Board Percentage Calculator
+          </Link>
+          , track admission dates in the{' '}
+          <Link prefetch={false} href="/exams/" className="font-semibold text-[#c2410c] hover:underline">
             All-India Entrance Exams Directory
           </Link>
-          , verify central funding eligibility via the{' '}
-          <Link prefetch={false} href="/national-scholarship-portal/" className="font-semibold text-[#f35514] hover:underline">
+          , verify funding via the{' '}
+          <Link prefetch={false} href="/national-scholarship-portal/" className="font-semibold text-[#c2410c] hover:underline">
             National Scholarship Portal (NSP)
           </Link>
-          , or review verified institutions in the{' '}
-          <Link prefetch={false} href="/colleges/" className="font-semibold text-[#f35514] hover:underline">
+          , or explore institutions in the{' '}
+          <Link prefetch={false} href="/colleges/" className="font-semibold text-[#c2410c] hover:underline">
             Colleges Directory
           </Link>
           .
@@ -228,20 +253,20 @@ export default async function BoardProfilePage({
                 href={res.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between gap-2 rounded-lg border border-[#e2e8f0] bg-[#f8fafc] px-3.5 py-2.5 text-xs font-semibold text-[#0f172a] hover:border-[#ffcab8] hover:text-[#f35514]"
+                className="flex items-center justify-between gap-2 rounded-lg border border-[#e2e8f0] bg-[#f8fafc] px-3.5 py-2.5 text-xs font-semibold text-[#0f172a] hover:border-[#ffcab8] hover:text-[#c2410c]"
               >
                 <span>{res.label}</span>
-                <ExternalLinkIcon className="h-3.5 w-3.5 shrink-0 text-[#f35514]" />
+                <ExternalLinkIcon className="h-3.5 w-3.5 shrink-0 text-[#c2410c]" />
               </a>
             ) : (
               <Link
                 prefetch={false}
                 key={res.href}
                 href={res.href}
-                className="flex items-center justify-between gap-2 rounded-lg border border-[#e2e8f0] bg-[#f8fafc] px-3.5 py-2.5 text-xs font-semibold text-[#0f172a] hover:border-[#ffcab8] hover:text-[#f35514]"
+                className="flex items-center justify-between gap-2 rounded-lg border border-[#e2e8f0] bg-[#f8fafc] px-3.5 py-2.5 text-xs font-semibold text-[#0f172a] hover:border-[#ffcab8] hover:text-[#c2410c]"
               >
                 <span>{res.label}</span>
-                <ArrowRightIcon className="h-3.5 w-3.5 shrink-0 text-[#f35514]" />
+                <ArrowRightIcon className="h-3.5 w-3.5 shrink-0 text-[#c2410c]" />
               </Link>
             ),
           )}
@@ -265,7 +290,7 @@ export default async function BoardProfilePage({
       <section aria-label="Explore Other Indian Education Boards" className="card-editorial p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-base font-semibold text-[#0f172a]">Explore Other Indian Education Boards</h2>
-          <Link prefetch={false} href="/boards/" className="text-xs font-semibold text-[#f35514] hover:underline">
+          <Link prefetch={false} href="/boards/" className="text-xs font-semibold text-[#c2410c] hover:underline">
             All 28 States &amp; 8 UTs &rarr;
           </Link>
         </div>
@@ -275,7 +300,7 @@ export default async function BoardProfilePage({
               prefetch={false}
               key={ob.slug}
               href={`/boards/${ob.slug}/`}
-              className="rounded-full border border-[#e2e8f0] bg-[#f8fafc] px-3 py-1.5 text-xs font-semibold text-[#0f172a] hover:border-[#ffcab8] hover:text-[#f35514]"
+              className="rounded-full border border-[#e2e8f0] bg-[#f8fafc] px-3 py-1.5 text-xs font-semibold text-[#0f172a] hover:border-[#ffcab8] hover:text-[#c2410c]"
             >
               {ob.shortName}
             </Link>

@@ -88,7 +88,7 @@ function JeeMarksPredictor() {
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <div className="rounded-xl border border-[#ffcab8] bg-[#fff3ee] p-4">
-          <div className="text-[11px] font-semibold uppercase tracking-wide text-[#ff5522]">Expected NTA Percentile</div>
+          <div className="text-[11px] font-semibold uppercase tracking-wide text-[#c2410c]">Expected NTA Percentile</div>
           <div className="num-mono mt-1 text-xl font-bold text-[#0f172a]">{result.band.pct}</div>
         </div>
         <div className="rounded-xl border border-[#e2e8f0] bg-[#f8fafc] p-4">
@@ -107,13 +107,13 @@ function JeeMarksPredictor() {
         <p className="font-semibold text-[#0f172a]">Matching Institute Tier:</p>
         <p className="mt-1">{result.band.tier}</p>
         <div className="mt-3 flex flex-wrap gap-2">
-          <Link href="/colleges/nit-rourkela/" className="rounded-full bg-[#f1f5f9] px-3 py-1 font-semibold text-[#ff5522] hover:bg-[#fff3ee]">
+          <Link href="/colleges/nit-rourkela/" className="rounded-full bg-[#f1f5f9] px-3 py-1 font-semibold text-[#c2410c] hover:bg-[#fff3ee]">
             NIT Rourkela →
           </Link>
-          <Link href="/colleges/iiit-bhubaneswar/" className="rounded-full bg-[#f1f5f9] px-3 py-1 font-semibold text-[#ff5522] hover:bg-[#fff3ee]">
+          <Link href="/colleges/iiit-bhubaneswar/" className="rounded-full bg-[#f1f5f9] px-3 py-1 font-semibold text-[#c2410c] hover:bg-[#fff3ee]">
             IIIT Bhubaneswar →
           </Link>
-          <Link href="/colleges/outr-bhubaneswar/" className="rounded-full bg-[#f1f5f9] px-3 py-1 font-semibold text-[#ff5522] hover:bg-[#fff3ee]">
+          <Link href="/colleges/outr-bhubaneswar/" className="rounded-full bg-[#f1f5f9] px-3 py-1 font-semibold text-[#c2410c] hover:bg-[#fff3ee]">
             OUTR Bhubaneswar →
           </Link>
         </div>
@@ -167,7 +167,7 @@ function NeetScorePredictor() {
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div className="rounded-xl border border-[#ffcab8] bg-[#fff3ee] p-4">
-          <div className="text-[11px] font-semibold uppercase tracking-wide text-[#ff5522]">Estimated NEET AIR Band</div>
+          <div className="text-[11px] font-semibold uppercase tracking-wide text-[#c2410c]">Estimated NEET AIR Band</div>
           <div className="num-mono mt-1 text-xl font-bold text-[#0f172a]">{result.band.air}</div>
         </div>
         <div className="rounded-xl border border-[#bbf7d0] bg-[#f0fdf4] p-4">
@@ -177,14 +177,14 @@ function NeetScorePredictor() {
       </div>
 
       <div className="flex flex-wrap gap-2 text-xs">
-        <Link href="/odisha-mbbs-seat-matrix/" className="inline-flex items-center gap-1 rounded-lg bg-[#ff5522] px-3.5 py-2 font-semibold text-white hover:bg-[#e04416]">
+        <Link href="/odisha-mbbs-seat-matrix/" className="inline-flex items-center gap-1 rounded-lg bg-[#c2410c] px-3.5 py-2 font-semibold text-white hover:bg-[#9a3412]">
           <span>Check MBBS Seat Matrix</span>
           <ArrowRightIcon className="h-3.5 w-3.5" />
         </Link>
-        <Link href="/colleges/aiims-bhubaneswar/" className="inline-flex items-center gap-1 rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 font-semibold text-[#0f172a] hover:border-[#ffcab8] hover:text-[#ff5522]">
+        <Link href="/colleges/aiims-bhubaneswar/" className="inline-flex items-center gap-1 rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 font-semibold text-[#0f172a] hover:border-[#ffcab8] hover:text-[#c2410c]">
           <span>AIIMS Bhubaneswar</span>
         </Link>
-        <Link href="/colleges/scb-medical-college-cuttack/" className="inline-flex items-center gap-1 rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 font-semibold text-[#0f172a] hover:border-[#ffcab8] hover:text-[#ff5522]">
+        <Link href="/colleges/scb-medical-college-cuttack/" className="inline-flex items-center gap-1 rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-2 font-semibold text-[#0f172a] hover:border-[#ffcab8] hover:text-[#c2410c]">
           <span>SCB Cuttack</span>
         </Link>
       </div>
@@ -256,7 +256,7 @@ function CgpaGpaConverter() {
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <div className="rounded-xl border border-[#ffcab8] bg-[#fff3ee] p-4">
-          <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-[#ff5522]">
+          <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-[#c2410c]">
             <CalculatorIcon className="h-3.5 w-3.5" />
             <span>Percentage (%)</span>
           </div>

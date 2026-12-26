@@ -20,7 +20,7 @@ const TIMELINE_DOT: Record<'completed' | 'active' | 'upcoming', string> = {
 
 const TIMELINE_LABEL: Record<'completed' | 'active' | 'upcoming', string> = {
   completed: 'text-[#15803d] bg-[#f0fdf4] border-[#bbf7d0]',
-  active: 'text-[#f35514] bg-[#fff3ee] border-[#ffcab8]',
+  active: 'text-[#c2410c] bg-[#fff3ee] border-[#ffcab8]',
   upcoming: 'text-[#475569] bg-[#f8fafc] border-[#e2e8f0]',
 };
 
@@ -43,7 +43,7 @@ export function ExamSubNavTabs({
     <nav
       aria-label="Exam hub section tabs"
       data-hscroll="true"
-      className="chip-scroll sticky top-14 z-30 rounded-xl border border-[#e2e8f0] bg-white/95 px-2.5 py-2 shadow-[0_2px_8px_rgba(15,23,42,0.06)] backdrop-blur-sm md:top-[100px]"
+      className="chip-scroll sticky top-14 z-30 rounded-xl border border-[#e2e8f0] bg-white/95 px-2.5 py-2 shadow-[0_2px_8px_rgba(15,23,42,0.06)] backdrop-blur-sm md:top-[97px] lg:top-[105px]"
     >
       {tabs.map((tab) => {
         const isCurrent = tab.id === active;
@@ -54,8 +54,8 @@ export function ExamSubNavTabs({
             aria-current={isCurrent ? 'page' : undefined}
             className={`inline-flex min-h-[36px] shrink-0 items-center rounded-full border px-3.5 py-1.5 text-xs font-semibold transition ${
               isCurrent
-                ? 'border-[#f35514] bg-[#f35514] text-white'
-                : 'border-transparent bg-[#f1f5f9] text-[#0f172a] hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#f35514]'
+                ? 'border-[#f35514] bg-[#c2410c] text-white'
+                : 'border-transparent bg-[#f1f5f9] text-[#0f172a] hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#c2410c]'
             }`}
           >
             {tab.label}
@@ -160,7 +160,7 @@ export function NationalExamHubView({
         </div>
 
         <div className="mt-4 rounded-xl border border-[#ffcab8] bg-[#fff3ee]/70 p-4">
-          <div className="text-[11px] font-semibold uppercase tracking-wide text-[#f35514]">
+          <div className="text-[11px] font-semibold uppercase tracking-wide text-[#c2410c]">
             Quick Answer
           </div>
           <p className="mt-1 text-sm leading-relaxed text-[#0f172a]">{exam.quickAnswer}</p>
@@ -229,7 +229,7 @@ export function NationalExamHubView({
           <h2 className="text-xl font-semibold tracking-[-0.4px] text-[#0f172a]">
             {exam.shortName} Important Dates Timeline
           </h2>
-          <Link href={`/exams/${exam.slug}/dates/`} className="text-xs font-semibold text-[#f35514] hover:underline">
+          <Link href={`/exams/${exam.slug}/dates/`} className="text-xs font-semibold text-[#c2410c] hover:underline">
             View Full Dates Page &rarr;
           </Link>
         </div>
@@ -241,7 +241,7 @@ export function NationalExamHubView({
           <h2 className="text-xl font-semibold tracking-[-0.4px] text-[#0f172a]">
             {exam.shortName} Exam Pattern
           </h2>
-          <Link href={`/exams/${exam.slug}/syllabus/`} className="text-xs font-semibold text-[#f35514] hover:underline">
+          <Link href={`/exams/${exam.slug}/syllabus/`} className="text-xs font-semibold text-[#c2410c] hover:underline">
             View Syllabus &amp; Pattern &rarr;
           </Link>
         </div>
@@ -260,7 +260,7 @@ export function NationalExamHubView({
                 <tr key={row.section}>
                   <td className="font-semibold text-[#0f172a]">{row.section}</td>
                   <td className="num-mono text-[#475569]">{row.questions}</td>
-                  <td className="num-mono font-semibold text-[#f35514]">{row.marks}</td>
+                  <td className="num-mono font-semibold text-[#c2410c]">{row.marks}</td>
                   <td className="text-[#475569]">{row.notes}</td>
                 </tr>
               ))}
@@ -268,6 +268,61 @@ export function NationalExamHubView({
           </table>
         </div>
       </section>
+
+      {exam.syllabusOverview && exam.syllabusOverview.length > 0 && (
+        <section aria-label={`${exam.shortName} Syllabus Summary`} className="space-y-3">
+          <div className="flex flex-wrap items-end justify-between gap-2">
+            <h2 className="text-xl font-semibold tracking-[-0.4px] text-[#0f172a]">
+              {exam.shortName} Core Syllabus Topics &amp; Subject Weightage
+            </h2>
+            <Link href={`/exams/${exam.slug}/syllabus/`} className="text-xs font-semibold text-[#c2410c] hover:underline">
+              Full Syllabus Breakdown &rarr;
+            </Link>
+          </div>
+          <div className="table-shell" data-hscroll="true">
+            <table className="data-table">
+              <thead>
+                <tr>
+                  <th>Subject / Paper Group</th>
+                  <th>Core Topics Tested</th>
+                  <th>Weightage</th>
+                </tr>
+              </thead>
+              <tbody>
+                {exam.syllabusOverview.map((row) => (
+                  <tr key={row.subject}>
+                    <td className="font-semibold text-[#0f172a]">{row.subject}</td>
+                    <td className="text-[#475569]">{row.topics}</td>
+                    <td className="num-mono font-semibold text-[#c2410c]">{row.weightage}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
+
+      {exam.cutoffNotes && exam.cutoffNotes.length > 0 && (
+        <section aria-label={`${exam.shortName} Cutoff Benchmarks`} className="space-y-3">
+          <div className="flex flex-wrap items-end justify-between gap-2">
+            <h2 className="text-xl font-semibold tracking-[-0.4px] text-[#0f172a]">
+              {exam.shortName} Qualifying &amp; Admission Benchmarks
+            </h2>
+            <Link href={`/exams/${exam.slug}/cutoff/`} className="text-xs font-semibold text-[#c2410c] hover:underline">
+              Cutoffs &amp; Counselling Details &rarr;
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+            {exam.cutoffNotes.map((c) => (
+              <div key={c.category} className="card-editorial p-4">
+                <div className="text-xs font-semibold text-[#475569]">{c.category}</div>
+                <div className="num-mono mt-1 text-base font-semibold text-[#c2410c]">{c.benchmark}</div>
+                <p className="mt-1 text-xs leading-relaxed text-[#475569]">{c.notes}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {collegeCount > 0 && (
         <section className="card-editorial flex flex-wrap items-center justify-between gap-3 bg-[#f8fafc] p-5">
@@ -411,7 +466,7 @@ export function NationalExamSpokeView({
                       <tr key={row.subject}>
                         <td className="font-semibold text-[#0f172a]">{row.subject}</td>
                         <td className="text-[#475569]">{row.topics}</td>
-                        <td className="num-mono font-semibold text-[#f35514]">{row.weightage}</td>
+                        <td className="num-mono font-semibold text-[#c2410c]">{row.weightage}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -439,7 +494,7 @@ export function NationalExamSpokeView({
                     <tr key={row.section}>
                       <td className="font-semibold text-[#0f172a]">{row.section}</td>
                       <td className="num-mono text-[#475569]">{row.questions}</td>
-                      <td className="num-mono font-semibold text-[#f35514]">{row.marks}</td>
+                      <td className="num-mono font-semibold text-[#c2410c]">{row.marks}</td>
                       <td className="text-[#475569]">{row.notes}</td>
                     </tr>
                   ))}
@@ -469,7 +524,7 @@ export function NationalExamSpokeView({
                   {exam.cutoffNotes.map((row) => (
                     <tr key={row.category}>
                       <td className="font-semibold text-[#0f172a]">{row.category}</td>
-                      <td className="num-mono font-semibold text-[#f35514]">{row.benchmark}</td>
+                      <td className="num-mono font-semibold text-[#c2410c]">{row.benchmark}</td>
                       <td className="text-[#475569]">{row.notes}</td>
                     </tr>
                   ))}
@@ -484,7 +539,7 @@ export function NationalExamSpokeView({
               href={exam.officialUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-[#f35514] hover:underline"
+              className="font-semibold text-[#c2410c] hover:underline"
             >
               {new URL(exam.officialUrl).hostname} ↗
             </a>
@@ -512,7 +567,7 @@ export function NationalExamSpokeView({
                 href={exam.officialUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-semibold text-[#f35514] hover:underline"
+                className="font-semibold text-[#c2410c] hover:underline"
               >
                 {new URL(exam.officialUrl).hostname}
               </a>
@@ -522,7 +577,7 @@ export function NationalExamSpokeView({
             <li>Review previous-year exam patterns, negative marking norms, and tie-breaking criteria early so mock practice matches official scoring.</li>
             <li>
               Explore{' '}
-              <Link href={`/exams/${exam.slug}/accepting-colleges/`} className="font-semibold text-[#f35514] hover:underline">
+              <Link href={`/exams/${exam.slug}/accepting-colleges/`} className="font-semibold text-[#c2410c] hover:underline">
                 verified colleges accepting {exam.shortName}
               </Link>{' '}
               and compare total course fees against placement outcomes before counselling begins.
@@ -543,7 +598,7 @@ export function NationalExamSpokeView({
               </p>
             </div>
             {exam.relatedDirectoryHref && exam.relatedDirectoryLabel && (
-              <Link href={exam.relatedDirectoryHref} className="text-xs font-semibold text-[#f35514] hover:underline">
+              <Link href={exam.relatedDirectoryHref} className="text-xs font-semibold text-[#c2410c] hover:underline">
                 {exam.relatedDirectoryLabel} &rarr;
               </Link>
             )}
@@ -588,7 +643,7 @@ export function NationalExamSpokeView({
 
       <div className="text-xs text-[#475569]">
         Explore more exams:{' '}
-        <Link href="/exams/" className="font-semibold text-[#f35514] hover:underline">
+        <Link href="/exams/" className="font-semibold text-[#c2410c] hover:underline">
           View All-India Exam Directory ({SITE_URL.replace('https://', '')}/exams/) &rarr;
         </Link>
       </div>

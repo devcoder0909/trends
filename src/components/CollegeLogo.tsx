@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 interface CollegeLogoProps {
   name: string;
@@ -53,10 +53,15 @@ export function CollegeLogo({
   priority = false,
   className = '',
 }: CollegeLogoProps) {
+  const imgRef = useRef<HTMLImageElement | null>(null);
   const [imgError, setImgError] = useState(false);
 
   useEffect(() => {
     setImgError(false);
+    const el = imgRef.current;
+    if (el && el.complete && el.naturalWidth === 0) {
+      setImgError(true);
+    }
   }, [logoUrl]);
 
   const displayName = shortName || name;
@@ -78,6 +83,7 @@ export function CollegeLogo({
           />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
+            ref={imgRef}
             src={logoUrl as string}
             alt={`${displayName} official logo`}
             width={px}
@@ -85,6 +91,9 @@ export function CollegeLogo({
             loading={priority ? 'eager' : 'lazy'}
             fetchPriority={priority ? 'high' : undefined}
             decoding="async"
+            onLoad={(e) => {
+              if (e.currentTarget.naturalWidth === 0) setImgError(true);
+            }}
             onError={() => setImgError(true)}
             className="h-full w-full object-contain p-1"
           />
@@ -92,7 +101,7 @@ export function CollegeLogo({
       ) : (
         <span
           aria-hidden="true"
-          className={`num-mono font-semibold tracking-tight ${isGovt ? 'text-[#ff5522]' : 'text-[#334155]'}`}
+          className={`num-mono font-semibold tracking-tight ${isGovt ? 'text-[#c2410c]' : 'text-[#334155]'}`}
         >
           {monogram}
         </span>

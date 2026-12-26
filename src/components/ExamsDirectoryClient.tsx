@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import type { ExamCategory, ExamStatus } from '@/lib/exams';
 import { ExamLogo } from './ExamLogo';
+import { ChevronDownIcon, SearchIcon } from './Icons';
 
 export interface ExamDirectoryCard {
   slug: string;
@@ -40,8 +41,8 @@ const STATUSES: Array<'All' | ExamStatus> = [
 
 export const EXAM_STATUS_BADGE: Record<ExamStatus, string> = {
   'Registration Open': 'border-[#bbf7d0] bg-[#f0fdf4] text-[#15803d]',
-  'Admit Card Out': 'border-[#ffcab8] bg-[#fff3ee] text-[#f35514]',
-  'Exam Ongoing': 'border-[#ffcab8] bg-[#fff3ee] text-[#f35514]',
+  'Admit Card Out': 'border-[#ffcab8] bg-[#fff3ee] text-[#c2410c]',
+  'Exam Ongoing': 'border-[#ffcab8] bg-[#fff3ee] text-[#c2410c]',
   'Result Awaited': 'border-[#fde68a] bg-[#fffbeb] text-[#b45309]',
   Upcoming: 'border-[#bae6fd] bg-[#f0f9ff] text-[#0369a1]',
 };
@@ -70,8 +71,7 @@ export function ExamsDirectoryClient({ exams }: { exams: ExamDirectoryCard[] }) 
         <div
           role="tablist"
           aria-label="Filter exams by category"
-          data-hscroll="true"
-          className="chip-scroll"
+          className="flex flex-wrap gap-1.5 sm:gap-2"
         >
           {CATEGORIES.map((cat) => {
             const active = category === cat;
@@ -84,8 +84,8 @@ export function ExamsDirectoryClient({ exams }: { exams: ExamDirectoryCard[] }) 
                 onClick={() => setCategory(cat)}
                 className={`inline-flex min-h-[38px] shrink-0 items-center rounded-full border px-3.5 py-1.5 text-xs font-semibold transition ${
                   active
-                    ? 'border-[#f35514] bg-[#f35514] text-white'
-                    : 'border-[#e2e8f0] bg-[#f8fafc] text-[#0f172a] hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#f35514]'
+                    ? 'border-[#c2410c] bg-[#c2410c] text-white'
+                    : 'border-[#e2e8f0] bg-[#f8fafc] text-[#0f172a] hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#c2410c]'
                 }`}
               >
                 {cat}
@@ -94,33 +94,38 @@ export function ExamsDirectoryClient({ exams }: { exams: ExamDirectoryCard[] }) 
           })}
         </div>
 
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex flex-wrap items-center gap-2">
-            <label htmlFor="exam-status-filter" className="text-xs font-semibold text-[#475569]">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-3">
+          <div className="flex items-center gap-2">
+            <label htmlFor="exam-status-filter" className="shrink-0 text-xs font-semibold text-[#475569]">
               Status:
             </label>
-            <select
-              id="exam-status-filter"
-              value={status}
-              onChange={(e) => setStatus(e.target.value as 'All' | ExamStatus)}
-              className="h-10 rounded-lg border border-[#e2e8f0] bg-white px-3 text-xs font-semibold text-[#0f172a] focus:border-[#f35514] focus:outline-none"
-            >
-              {STATUSES.map((st) => (
-                <option key={st} value={st}>
-                  {st === 'All' ? 'All Statuses' : st}
-                </option>
-              ))}
-            </select>
+            <div className="relative">
+              <select
+                id="exam-status-filter"
+                value={status}
+                onChange={(e) => setStatus(e.target.value as 'All' | ExamStatus)}
+                className="h-10 appearance-none rounded-lg border border-[#e2e8f0] bg-white py-0 pl-3 pr-8 text-xs font-semibold leading-normal text-[#0f172a] focus:border-[#f35514] focus:outline-none"
+              >
+                {STATUSES.map((st) => (
+                  <option key={st} value={st}>
+                    {st === 'All' ? 'All Statuses' : st}
+                  </option>
+                ))}
+              </select>
+              <ChevronDownIcon className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#475569]" />
+            </div>
           </div>
 
-          <label className="w-full sm:w-72">
+          <label className="relative block w-full sm:max-w-md sm:flex-1">
             <span className="sr-only">Search national and state exams</span>
+            <SearchIcon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748b]" />
             <input
-              type="search"
+              type="text"
+              inputMode="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search JEE, NEET, CUET, GATE, CLAT..."
-              className="h-10 w-full rounded-lg border border-[#e2e8f0] bg-[#f8fafc] px-3.5 text-sm text-[#0f172a] placeholder:text-[#64748b] focus:border-[#f35514] focus:bg-white focus:outline-none"
+              placeholder="Search JEE, NEET, CUET, GATE, CLAT, OJEE..."
+              className="h-10 w-full rounded-lg border border-[#e2e8f0] bg-[#f8fafc] pl-9 pr-3.5 text-sm text-[#0f172a] placeholder:text-[#64748b] focus:border-[#f35514] focus:bg-white focus:outline-none"
             />
           </label>
         </div>
@@ -140,7 +145,7 @@ export function ExamsDirectoryClient({ exams }: { exams: ExamDirectoryCard[] }) 
               setStatus('All');
               setQuery('');
             }}
-            className="font-semibold text-[#f35514] hover:underline"
+            className="font-semibold text-[#c2410c] hover:underline"
           >
             Clear filters
           </button>
@@ -169,7 +174,7 @@ export function ExamsDirectoryClient({ exams }: { exams: ExamDirectoryCard[] }) 
                   <ExamLogo slug={exam.slug} name={exam.shortName} size="md" />
                   <div className="min-w-0 flex-1">
                     <h2 className="text-base font-semibold leading-snug text-[#0f172a]">
-                      <Link href={`/exams/${exam.slug}/`} className="hover:text-[#f35514] hover:underline">
+                      <Link href={`/exams/${exam.slug}/`} className="hover:text-[#c2410c] hover:underline">
                         {exam.shortName}
                       </Link>
                     </h2>
@@ -189,20 +194,20 @@ export function ExamsDirectoryClient({ exams }: { exams: ExamDirectoryCard[] }) 
 
               <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#f1f5f9] pt-3 text-xs font-semibold">
                 <div className="flex flex-wrap gap-2.5">
-                  <Link href={`/exams/${exam.slug}/dates/`} className="text-[#475569] hover:text-[#f35514]">
+                  <Link href={`/exams/${exam.slug}/dates/`} className="text-[#475569] hover:text-[#c2410c]">
                     Dates
                   </Link>
-                  <Link href={`/exams/${exam.slug}/syllabus/`} className="text-[#475569] hover:text-[#f35514]">
+                  <Link href={`/exams/${exam.slug}/syllabus/`} className="text-[#475569] hover:text-[#c2410c]">
                     Syllabus
                   </Link>
                   <Link
                     href={exam.hasCollegesSpoke ? `/exams/${exam.slug}/accepting-colleges/` : `/exams/${exam.slug}/cutoff/`}
-                    className="text-[#475569] hover:text-[#f35514]"
+                    className="text-[#475569] hover:text-[#c2410c]"
                   >
                     {exam.hasCollegesSpoke ? 'Colleges' : 'Cutoffs'}
                   </Link>
                 </div>
-                <Link href={`/exams/${exam.slug}/`} className="text-[#f35514] hover:underline">
+                <Link href={`/exams/${exam.slug}/`} className="text-[#c2410c] hover:underline">
                   Full Hub &rarr;
                 </Link>
               </div>

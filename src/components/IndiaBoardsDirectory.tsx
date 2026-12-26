@@ -207,7 +207,7 @@ export function IndiaBoardsDirectory() {
                   setDebouncedQuery('');
                   inputRef.current?.focus();
                 }}
-                className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-[#64748b] hover:bg-[#f1f5f9] hover:text-[#0f172a]"
+                className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-[#475569] hover:bg-[#f1f5f9] hover:text-[#0f172a]"
               >
                 <XIcon className="h-4 w-4" />
               </button>
@@ -236,7 +236,7 @@ export function IndiaBoardsDirectory() {
                         <div className="truncate text-[11px] text-[#64748b]">{res.sub}</div>
                       </div>
                     </div>
-                    <ArrowRightIcon className="h-3.5 w-3.5 shrink-0 text-[#f35514]" />
+                    <ArrowRightIcon className="h-3.5 w-3.5 shrink-0 text-[#c2410c]" />
                   </Link>
                 ))
               ) : (
@@ -249,7 +249,7 @@ export function IndiaBoardsDirectory() {
         </div>
 
         {/* Filter Chips */}
-        <div className="chip-scroll pb-0.5">
+        <div className="flex flex-wrap gap-1.5 pb-0.5">
           {FILTER_CHIPS.map((chip) => {
             const active = activeFilter === chip.key;
             return (
@@ -259,8 +259,8 @@ export function IndiaBoardsDirectory() {
                 onClick={() => setActiveFilter(chip.key)}
                 className={`inline-flex h-8 shrink-0 items-center rounded-full border px-3 text-xs font-semibold transition ${
                   active
-                    ? 'border-[#f35514] bg-[#f35514] text-white'
-                    : 'border-[#e2e8f0] bg-white text-[#334155] hover:border-[#ffcab8] hover:text-[#f35514]'
+                    ? 'border-[#f35514] bg-[#c2410c] text-white'
+                    : 'border-[#e2e8f0] bg-white text-[#334155] hover:border-[#ffcab8] hover:text-[#c2410c]'
                 }`}
               >
                 {chip.label}
@@ -286,7 +286,7 @@ export function IndiaBoardsDirectory() {
             <div key={board.id} id={`board-${board.id}`} className="card-editorial-hover flex flex-col justify-between p-4 sm:p-5">
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold">
-                  <span className="rounded border border-[#ffcab8] bg-[#fff3ee] px-2 py-0.5 text-[#f35514]">
+                  <span className="rounded border border-[#ffcab8] bg-[#fff3ee] px-2 py-0.5 text-[#c2410c]">
                     National Board
                   </span>
                   <span className="num-mono rounded bg-[#f1f5f9] px-2 py-0.5 text-[#475569]">
@@ -306,7 +306,7 @@ export function IndiaBoardsDirectory() {
                         href={auth.officialUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex shrink-0 items-center gap-0.5 text-[#f35514] hover:underline"
+                        className="inline-flex shrink-0 items-center gap-0.5 text-[#c2410c] hover:underline"
                       >
                         <span>{auth.officialDomain}</span>
                         <ExternalLinkIcon className="h-3 w-3" />
@@ -321,7 +321,7 @@ export function IndiaBoardsDirectory() {
                   <Link
                     prefetch={false}
                     href={board.detailHref}
-                    className="inline-flex items-center gap-1 rounded-lg bg-[#f35514] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#9a3412]"
+                    className="inline-flex items-center gap-1 rounded-lg bg-[#c2410c] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#9a3412]"
                   >
                     <span>Open Guide</span>
                     <ArrowRightIcon className="h-3 w-3" />
@@ -331,7 +331,7 @@ export function IndiaBoardsDirectory() {
                   <Link
                     prefetch={false}
                     href="/boards/isc/"
-                    className="inline-flex items-center gap-1 rounded-lg border border-[#e2e8f0] bg-white px-3 py-1.5 text-xs font-semibold text-[#0f172a] hover:border-[#ffcab8] hover:text-[#f35514]"
+                    className="inline-flex items-center gap-1 rounded-lg border border-[#e2e8f0] bg-white px-3 py-1.5 text-xs font-semibold text-[#0f172a] hover:border-[#ffcab8] hover:text-[#c2410c]"
                   >
                     <span>ISC Class 12</span>
                   </Link>
@@ -340,7 +340,7 @@ export function IndiaBoardsDirectory() {
                   <Link
                     prefetch={false}
                     href="/cbse-board/"
-                    className="inline-flex items-center gap-1 rounded-lg border border-[#e2e8f0] bg-white px-3 py-1.5 text-xs font-semibold text-[#0f172a] hover:border-[#ffcab8] hover:text-[#f35514]"
+                    className="inline-flex items-center gap-1 rounded-lg border border-[#e2e8f0] bg-white px-3 py-1.5 text-xs font-semibold text-[#0f172a] hover:border-[#ffcab8] hover:text-[#c2410c]"
                   >
                     <span>Full 2027 Hub</span>
                   </Link>
@@ -467,7 +467,7 @@ export function IndiaBoardsDirectory() {
                         href={b.officialUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="shrink-0 text-[11px] font-medium text-[#f35514] hover:underline"
+                        className="shrink-0 text-[11px] font-medium text-[#c2410c] hover:underline"
                       >
                         {b.officialDomain}
                       </a>
@@ -479,7 +479,7 @@ export function IndiaBoardsDirectory() {
                 <Link
                   prefetch={false}
                   href={entry.detailHref}
-                  className="mt-2.5 inline-flex items-center gap-1 border-t border-[#f1f5f9] pt-2 text-xs font-semibold text-[#f35514] hover:underline"
+                  className="mt-2.5 inline-flex items-center gap-1 border-t border-[#f1f5f9] pt-2 text-xs font-semibold text-[#c2410c] hover:underline"
                 >
                   <span>View Board Guide</span>
                   <ArrowRightIcon className="h-3 w-3" />
@@ -522,7 +522,7 @@ export function IndiaBoardsDirectory() {
                         href={b.officialUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-0.5 text-[11px] text-[#f35514] hover:underline"
+                        className="inline-flex items-center gap-0.5 text-[11px] text-[#c2410c] hover:underline"
                       >
                         <span>{b.officialDomain}</span>
                         <ExternalLinkIcon className="h-2.5 w-2.5" />
@@ -535,7 +535,7 @@ export function IndiaBoardsDirectory() {
                 <Link
                   prefetch={false}
                   href={st.detailHref}
-                  className="mt-2 inline-flex items-center gap-1 border-t border-[#f1f5f9] pt-1.5 text-[11px] font-semibold text-[#f35514] hover:underline"
+                  className="mt-2 inline-flex items-center gap-1 border-t border-[#f1f5f9] pt-1.5 text-[11px] font-semibold text-[#c2410c] hover:underline"
                 >
                   <span>Full Board Guide</span>
                   <ArrowRightIcon className="h-3 w-3" />
@@ -577,7 +577,7 @@ export function IndiaBoardsDirectory() {
                     href={b.officialUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 pr-2 font-medium text-[#f35514] hover:underline"
+                    className="inline-flex items-center gap-1 pr-2 font-medium text-[#c2410c] hover:underline"
                   >
                     <span>{b.shortName}</span>
                     <ExternalLinkIcon className="h-2.5 w-2.5" />

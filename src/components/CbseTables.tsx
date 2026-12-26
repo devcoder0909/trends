@@ -17,7 +17,7 @@ import {
 
 const STATUS_STYLE: Record<CbseTimelineRow['status'], string> = {
   Completed: 'border-[#bbf7d0] bg-[#f0fdf4] text-[#15803d]',
-  Ongoing: 'border-[#ffcab8] bg-[#fff3ee] text-[#f35514]',
+  Ongoing: 'border-[#ffcab8] bg-[#fff3ee] text-[#c2410c]',
   Upcoming: 'border-[#bae6fd] bg-[#f0f9ff] text-[#0369a1]',
   Expected: 'border-[#fde68a] bg-[#fffbeb] text-[#b45309]',
 };
@@ -45,7 +45,7 @@ export function CbseHighlightsTable({ year }: { year: number }) {
                     href={row.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-semibold text-[#f35514] hover:underline"
+                    className="font-semibold text-[#c2410c] hover:underline"
                   >
                     {row.value} ↗
                   </a>
@@ -113,7 +113,7 @@ function DateSheetTableBlock({
         {footerHref && footerLabel && (
           <Link
             href={footerHref}
-            className="text-xs font-semibold text-[#f35514] hover:underline"
+            className="text-xs font-semibold text-[#c2410c] hover:underline"
           >
             {footerLabel} &rarr;
           </Link>
@@ -136,7 +136,7 @@ function DateSheetTableBlock({
                 <td className="num-mono whitespace-nowrap font-semibold text-[#0f172a]">
                   {row.date} <span className="font-normal text-[#475569]">({row.day})</span>
                 </td>
-                <td className="num-mono whitespace-nowrap font-medium text-[#f35514]">{row.code}</td>
+                <td className="num-mono whitespace-nowrap font-medium text-[#c2410c]">{row.code}</td>
                 <td className="font-medium text-[#0f172a]">{row.subject}</td>
                 <td className="num-mono whitespace-nowrap text-[#475569]">{row.timing}</td>
               </tr>
@@ -176,7 +176,7 @@ export function CbseDateSheetTables({
           href="https://www.cbse.gov.in"
           target="_blank"
           rel="noopener noreferrer"
-          className="font-semibold text-[#f35514] hover:underline"
+          className="font-semibold text-[#c2410c] hover:underline"
         >
           cbse.gov.in ↗
         </a>
@@ -212,7 +212,7 @@ function SqpTableBlock({ title, rows }: { title: string; rows: CbseSqpRow[] }) {
                     href={row.portalUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 rounded-md border border-[#ffcab8] bg-[#fff3ee] px-2.5 py-1 text-xs font-semibold text-[#f35514] transition hover:bg-[#ffe4d6]"
+                    className="inline-flex items-center gap-1 rounded-md border border-[#ffcab8] bg-[#fff3ee] px-2.5 py-1 text-xs font-semibold text-[#c2410c] transition hover:bg-[#ffe4d6]"
                   >
                     {row.portalLabel} ↗
                   </a>
@@ -259,7 +259,7 @@ export function CbseExamPatternTables({ year }: { year: number }) {
             {CBSE_2027_QUESTION_WEIGHTAGE.map((row) => (
               <tr key={row.category}>
                 <td className="font-semibold text-[#0f172a]">{row.category}</td>
-                <td className="num-mono whitespace-nowrap font-semibold text-[#f35514]">{row.share}</td>
+                <td className="num-mono whitespace-nowrap font-semibold text-[#c2410c]">{row.share}</td>
                 <td className="text-[#475569]">{row.questionTypes}</td>
                 <td className="text-[#475569]">{row.prepFocus}</td>
               </tr>

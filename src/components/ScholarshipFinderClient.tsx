@@ -25,6 +25,7 @@ const CATEGORIES = [
   'Construction Worker Ward (OB&OCWW)',
   'Farmer Household Ward (CM-KISAN / KALIA)',
   'Orphan / Single-Mother / Vulnerable (GSSY / Green Passage)',
+  'Person with Benchmark Disability (>=40% UDID)',
 ] as const;
 
 const INCOME_BRACKETS = [
@@ -148,7 +149,7 @@ export function ScholarshipFinderClient({ schemes }: ScholarshipFinderClientProp
               href="https://scholarship.odisha.gov.in"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium text-[#ff5522] hover:underline"
+              className="font-medium text-[#c2410c] hover:underline"
             >
               scholarship.odisha.gov.in
             </a>

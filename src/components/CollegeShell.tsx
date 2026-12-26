@@ -75,7 +75,7 @@ export async function CollegeShell({ college, activeTab, h1, subtitle, logoUrl, 
             </span>
           )}
           {nirf && (
-            <span className="num-mono rounded bg-[#fff3ee] px-2.5 py-1 text-[#f35514]">
+            <span className="num-mono rounded bg-[#fff3ee] px-2.5 py-1 text-[#c2410c]">
               NIRF {nirf.year} {nirf.category} {nirf.rank ? `#${nirf.rank}` : `(${nirf.rankBand})`}
             </span>
           )}
@@ -115,7 +115,7 @@ export async function CollegeShell({ college, activeTab, h1, subtitle, logoUrl, 
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Visit official website of ${focusName}`}
-              className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg bg-[#f35514] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#9a3412] sm:min-h-0"
+              className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg bg-[#c2410c] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#9a3412] sm:min-h-0"
             >
               <span>Visit</span>
               <ExternalLinkIcon className="h-3.5 w-3.5" />
@@ -129,10 +129,10 @@ export async function CollegeShell({ college, activeTab, h1, subtitle, logoUrl, 
               <Link
                 key={t.key}
                 href={t.href}
-                className={`shrink-0 rounded-full px-3.5 py-2 text-xs font-semibold transition sm:py-1.5 ${
+                className={`shrink-0 rounded-lg px-3.5 py-2 text-xs font-semibold transition sm:py-1.5 ${
                   activeTab === t.key
-                    ? 'border border-[#ffcab8] bg-[#fff3ee] text-[#f35514]'
-                    : 'bg-[#f1f5f9] text-[#1e293b] hover:bg-[#e2e8f0]'
+                    ? 'bg-[#c2410c] text-white shadow-xs'
+                    : 'border border-[#e2e8f0] bg-[#f8fafc] text-[#1e293b] hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#c2410c]'
                 }`}
               >
                 {t.label}

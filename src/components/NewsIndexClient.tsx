@@ -25,7 +25,7 @@ export interface NewsCardData {
 }
 
 const BADGE_CLASS: Record<NewsCategory, string> = {
-  Boards: 'border-[#ffcab8] bg-[#fff3ee] text-[#f35514]',
+  Boards: 'border-[#ffcab8] bg-[#fff3ee] text-[#c2410c]',
   Exams: 'border-[#bae6fd] bg-[#f0f9ff] text-[#0369a1]',
   Colleges: 'border-[#bbf7d0] bg-[#f0fdf4] text-[#15803d]',
   Scholarships: 'border-[#fde68a] bg-[#fffbeb] text-[#b45309]',
@@ -82,8 +82,8 @@ export function NewsIndexClient({ posts }: { posts: NewsCardData[] }) {
                 onClick={() => setActiveCategory(tab)}
                 className={`inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition ${
                   active
-                    ? 'border-[#f35514] bg-[#f35514] text-white'
-                    : 'border-[#e2e8f0] bg-[#f8fafc] text-[#0f172a] hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#f35514]'
+                    ? 'border-[#f35514] bg-[#c2410c] text-white'
+                    : 'border-[#e2e8f0] bg-[#f8fafc] text-[#0f172a] hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#c2410c]'
                 }`}
               >
                 <span>{tab}</span>
@@ -125,7 +125,7 @@ export function NewsIndexClient({ posts }: { posts: NewsCardData[] }) {
               setActiveCategory('All');
               setQuery('');
             }}
-            className="font-semibold text-[#f35514] hover:underline"
+            className="font-semibold text-[#c2410c] hover:underline"
           >
             Clear filters
           </button>
@@ -174,7 +174,7 @@ export function NewsIndexClient({ posts }: { posts: NewsCardData[] }) {
                   </div>
 
                   <h2 className="text-base font-semibold leading-snug text-[#0f172a]">
-                    <Link href={post.urlPath} className="hover:text-[#f35514] hover:underline">
+                    <Link href={post.urlPath} className="hover:text-[#c2410c] hover:underline">
                       {post.title}
                     </Link>
                   </h2>
@@ -201,7 +201,7 @@ export function NewsIndexClient({ posts }: { posts: NewsCardData[] }) {
                   <span className="num-mono text-[#475569]">{post.readingMinutes} min read</span>
                   <Link
                     href={post.urlPath}
-                    className="font-semibold text-[#f35514] hover:underline"
+                    className="font-semibold text-[#c2410c] hover:underline"
                   >
                     Read Full Update &rarr;
                   </Link>

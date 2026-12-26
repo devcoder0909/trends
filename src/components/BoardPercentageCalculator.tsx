@@ -178,8 +178,8 @@ export function BoardPercentageCalculator() {
                 onClick={() => setBoardId(b.id)}
                 className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition ${
                   b.id === boardId
-                    ? 'border-[#f35514] bg-[#f35514] text-white'
-                    : 'border-[#e2e8f0] bg-white text-[#334155] hover:border-[#ffcab8] hover:text-[#f35514]'
+                    ? 'border-[#f35514] bg-[#c2410c] text-white'
+                    : 'border-[#e2e8f0] bg-white text-[#334155] hover:border-[#ffcab8] hover:text-[#c2410c]'
                 }`}
               >
                 {b.label}
@@ -243,7 +243,7 @@ export function BoardPercentageCalculator() {
 
       <section aria-label="Calculated board percentage summary" className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <div className="card-editorial border-[#ffcab8] bg-[#fff3ee]/70 p-4">
-          <div className="text-[11px] font-semibold uppercase tracking-wide text-[#f35514]">Percentage ({stats.countedCount} Subj.)</div>
+          <div className="text-[11px] font-semibold uppercase tracking-wide text-[#c2410c]">Percentage ({stats.countedCount} Subj.)</div>
           <div className="num-mono mt-1 text-3xl font-bold text-[#0f172a]">{stats.percentage.toFixed(2)}%</div>
           <div className="num-mono mt-0.5 text-xs text-[#475569]">
             {stats.totalObtained} / {stats.totalMax}

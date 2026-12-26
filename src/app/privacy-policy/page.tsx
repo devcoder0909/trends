@@ -81,13 +81,13 @@ export default async function PrivacyPolicyPage() {
         </section>
 
         <footer className="flex flex-wrap gap-4 border-t border-[#e2e8f0] pt-4 text-xs font-medium">
-          <Link href="/editorial-policy-and-data-sources/" className="text-[#ff5522] hover:underline">
+          <Link href="/editorial-policy-and-data-sources/" className="text-[#c2410c] hover:underline">
             &larr; Editorial Policy &amp; Official Data Sources
           </Link>
-          <Link href="/disclaimer/" className="text-[#ff5522] hover:underline">
+          <Link href="/disclaimer/" className="text-[#c2410c] hover:underline">
             Admission Disclaimer &rarr;
           </Link>
-          <Link href="/contact/" className="text-[#ff5522] hover:underline">
+          <Link href="/contact/" className="text-[#c2410c] hover:underline">
             Contact Us &rarr;
           </Link>
         </footer>

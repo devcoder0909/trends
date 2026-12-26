@@ -201,7 +201,7 @@ export default async function CbseBoardHubPage() {
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div className="min-w-0 flex-1">
             <div className="mb-3 flex flex-wrap items-center gap-2 text-xs font-medium">
-              <span className="rounded-full border border-[#ffcab8] bg-[#fff3ee] px-2.5 py-1 font-semibold text-[#f35514]">
+              <span className="rounded-full border border-[#ffcab8] bg-[#fff3ee] px-2.5 py-1 font-semibold text-[#c2410c]">
                 CBSE Class 10 &amp; 12 Hub {admissionYear}
               </span>
               <span className="rounded-full border border-[#bbf7d0] bg-[#f0fdf4] px-2.5 py-1 font-semibold text-[#15803d]">
@@ -225,7 +225,7 @@ export default async function CbseBoardHubPage() {
             By{' '}
             <Link
               href="/editorial-policy-and-data-sources/"
-              className="font-semibold text-[#0f172a] hover:text-[#f35514] hover:underline"
+              className="font-semibold text-[#0f172a] hover:text-[#c2410c] hover:underline"
             >
               Editorial Desk
             </Link>
@@ -244,7 +244,7 @@ export default async function CbseBoardHubPage() {
               href="https://www.cbse.gov.in"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-[#f35514] hover:underline"
+              className="font-semibold text-[#c2410c] hover:underline"
             >
               cbse.gov.in ↗
             </a>{' '}
@@ -253,7 +253,7 @@ export default async function CbseBoardHubPage() {
               href="https://cbseacademic.nic.in"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-[#f35514] hover:underline"
+              className="font-semibold text-[#c2410c] hover:underline"
             >
               cbseacademic.nic.in ↗
             </a>
@@ -304,13 +304,13 @@ export default async function CbseBoardHubPage() {
       <nav
         aria-label="CBSE hub section jump navigation"
         data-hscroll="true"
-        className="chip-scroll sticky top-14 z-30 rounded-xl border border-[#e2e8f0] bg-white/95 px-2.5 py-2 shadow-[0_2px_8px_rgba(15,23,42,0.06)] backdrop-blur-sm md:top-[100px]"
+        className="chip-scroll sticky top-14 z-30 rounded-xl border border-[#e2e8f0] bg-white/95 px-2.5 py-2 shadow-[0_2px_8px_rgba(15,23,42,0.06)] backdrop-blur-sm md:top-[97px] lg:top-[105px]"
       >
         {jumpLinks.map((item) => (
           <a
             key={item.href}
             href={item.href}
-            className="inline-flex min-h-[36px] shrink-0 items-center rounded-full border border-transparent bg-[#f1f5f9] px-3.5 py-1.5 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#f35514]"
+            className="inline-flex min-h-[36px] shrink-0 items-center rounded-full border border-transparent bg-[#f1f5f9] px-3.5 py-1.5 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#c2410c]"
           >
             {item.label}
           </a>
@@ -319,7 +319,7 @@ export default async function CbseBoardHubPage() {
 
       {/* Collapsible Table of Contents (100% SSR HTML via <details>) */}
       <details className="card-editorial group p-4 sm:px-5">
-        <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-sm font-semibold text-[#0f172a] hover:text-[#f35514] [&::-webkit-details-marker]:hidden">
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-sm font-semibold text-[#0f172a] hover:text-[#c2410c] [&::-webkit-details-marker]:hidden">
           <span>Table of Contents ({tocItems.length} Sections)</span>
           <span
             aria-hidden="true"
@@ -333,9 +333,9 @@ export default async function CbseBoardHubPage() {
             <li key={item.href}>
               <a
                 href={item.href}
-                className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-[#475569] hover:bg-[#fff3ee] hover:text-[#f35514]"
+                className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-[#475569] hover:bg-[#fff3ee] hover:text-[#c2410c]"
               >
-                <span className="num-mono text-xs font-semibold text-[#f35514]">{idx + 1}.</span>
+                <span className="num-mono text-xs font-semibold text-[#c2410c]">{idx + 1}.</span>
                 <span>{item.label}</span>
               </a>
             </li>
@@ -344,7 +344,7 @@ export default async function CbseBoardHubPage() {
       </details>
 
       {/* Section 1: Overview & Highlights Table */}
-      <section id="overview" aria-label={`CBSE ${admissionYear} Highlights`} className="space-y-3 scroll-mt-36 md:scroll-mt-44">
+      <section id="overview" aria-label={`CBSE ${admissionYear} Highlights`} className="space-y-3 scroll-mt-32 md:scroll-mt-[168px] lg:scroll-mt-[176px]">
         <h2 className="text-xl font-semibold tracking-[-0.4px] text-[#0f172a]">
           CBSE Board Exams <span className="num-mono">{admissionYear}</span> Highlights
         </h2>
@@ -355,7 +355,7 @@ export default async function CbseBoardHubPage() {
       </section>
 
       {/* Section 2: Important Dates Timeline */}
-      <section id="important-dates" aria-label={`CBSE ${admissionYear} Important Dates`} className="space-y-3 scroll-mt-36 md:scroll-mt-44">
+      <section id="important-dates" aria-label={`CBSE ${admissionYear} Important Dates`} className="space-y-3 scroll-mt-32 md:scroll-mt-[168px] lg:scroll-mt-[176px]">
         <h2 className="text-xl font-semibold tracking-[-0.4px] text-[#0f172a]">
           CBSE Board Exams <span className="num-mono">{admissionYear}</span> Important Dates &amp; Timeline
         </h2>
@@ -366,7 +366,7 @@ export default async function CbseBoardHubPage() {
       </section>
 
       {/* Section 3: Subject-Wise Date Sheet 2027 */}
-      <section id="date-sheet-2027" aria-label={`CBSE Date Sheet ${admissionYear}`} className="space-y-4 scroll-mt-36 md:scroll-mt-44">
+      <section id="date-sheet-2027" aria-label={`CBSE Date Sheet ${admissionYear}`} className="space-y-4 scroll-mt-32 md:scroll-mt-[168px] lg:scroll-mt-[176px]">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
             <h2 className="text-xl font-semibold tracking-[-0.4px] text-[#0f172a]">
@@ -378,19 +378,19 @@ export default async function CbseBoardHubPage() {
           </div>
           <Link
             href="/cbse-board-date-sheet-class-10-12/"
-            className="text-xs font-semibold text-[#f35514] hover:underline"
+            className="text-xs font-semibold text-[#c2410c] hover:underline"
           >
             View Full Date Sheet &rarr;
           </Link>
         </div>
-        <div id="class-12-date-sheet" className="scroll-mt-36 md:scroll-mt-44">
+        <div id="class-12-date-sheet" className="scroll-mt-32 md:scroll-mt-[168px] lg:scroll-mt-[176px]">
           <CbseDateSheetTables year={admissionYear} showFullLink />
         </div>
         <CbseFaqAccordion title="Date Sheet — Commonly Asked Questions" items={CBSE_MICRO_FAQS.dateSheet} />
       </section>
 
       {/* Section 4: Sample Papers (SQP) & Marking Scheme */}
-      <section id="sample-papers" aria-label={`CBSE ${academicSession} Sample Papers`} className="space-y-4 scroll-mt-36 md:scroll-mt-44">
+      <section id="sample-papers" aria-label={`CBSE ${academicSession} Sample Papers`} className="space-y-4 scroll-mt-32 md:scroll-mt-[168px] lg:scroll-mt-[176px]">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
             <h2 className="text-xl font-semibold tracking-[-0.4px] text-[#0f172a]">
@@ -402,7 +402,7 @@ export default async function CbseBoardHubPage() {
           </div>
           <Link
             href="/cbse-sample-papers-class-10-12/"
-            className="text-xs font-semibold text-[#f35514] hover:underline"
+            className="text-xs font-semibold text-[#c2410c] hover:underline"
           >
             Open Full SQP Guide &rarr;
           </Link>
@@ -412,7 +412,7 @@ export default async function CbseBoardHubPage() {
       </section>
 
       {/* Section 5: 2027 Exam Pattern */}
-      <section id="exam-pattern" aria-label={`CBSE ${admissionYear} Exam Pattern`} className="space-y-4 scroll-mt-36 md:scroll-mt-44">
+      <section id="exam-pattern" aria-label={`CBSE ${admissionYear} Exam Pattern`} className="space-y-4 scroll-mt-32 md:scroll-mt-[168px] lg:scroll-mt-[176px]">
         <div>
           <h2 className="text-xl font-semibold tracking-[-0.4px] text-[#0f172a]">
             CBSE <span className="num-mono">{admissionYear}</span> Exam Pattern: 50/20/30 Weightage &amp; Theory vs Practical Split
@@ -426,7 +426,7 @@ export default async function CbseBoardHubPage() {
       </section>
 
       {/* Section 6: Practical Exam SOP & Admit Card 2027 */}
-      <section id="admit-card" aria-label={`CBSE Practical Exam and Admit Card ${admissionYear}`} className="space-y-4 scroll-mt-36 md:scroll-mt-44">
+      <section id="admit-card" aria-label={`CBSE Practical Exam and Admit Card ${admissionYear}`} className="space-y-4 scroll-mt-32 md:scroll-mt-[168px] lg:scroll-mt-[176px]">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
             <h2 className="text-xl font-semibold tracking-[-0.4px] text-[#0f172a]">
@@ -438,7 +438,7 @@ export default async function CbseBoardHubPage() {
           </div>
           <Link
             href="/cbse-practical-exam-admit-card/"
-            className="text-xs font-semibold text-[#f35514] hover:underline"
+            className="text-xs font-semibold text-[#c2410c] hover:underline"
           >
             Read Full SOP &amp; Admit Card Guide &rarr;
           </Link>
@@ -452,7 +452,7 @@ export default async function CbseBoardHubPage() {
       </section>
 
       {/* Section 7: Results, Two-Phase & Best-of-5 */}
-      <section id="results" aria-label={`CBSE Results and Percentage Rules ${admissionYear}`} className="space-y-4 scroll-mt-36 md:scroll-mt-44">
+      <section id="results" aria-label={`CBSE Results and Percentage Rules ${admissionYear}`} className="space-y-4 scroll-mt-32 md:scroll-mt-[168px] lg:scroll-mt-[176px]">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
             <h2 className="text-xl font-semibold tracking-[-0.4px] text-[#0f172a]">
@@ -463,10 +463,10 @@ export default async function CbseBoardHubPage() {
             </p>
           </div>
           <div className="flex flex-wrap gap-3 text-xs font-semibold">
-            <Link href="/cbse-class-10-two-phase-exam/" className="text-[#f35514] hover:underline">
+            <Link href="/cbse-class-10-two-phase-exam/" className="text-[#c2410c] hover:underline">
               Two-Phase Guide &rarr;
             </Link>
-            <Link href="/cbse-10th-12th-percentage-calculator/" className="text-[#f35514] hover:underline">
+            <Link href="/cbse-10th-12th-percentage-calculator/" className="text-[#c2410c] hover:underline">
               Best-of-5 Calculator &rarr;
             </Link>
           </div>
@@ -476,6 +476,37 @@ export default async function CbseBoardHubPage() {
           columns={['Milestone / Rule', 'Timeline / Standard', 'Portal & Admission Impact']}
           rows={CBSE_2027_RESULTS_SUMMARY}
         />
+
+        <div className="card-editorial border-[#e2e8f0] bg-[#f8fafc] p-5">
+          <h3 className="text-base font-semibold text-[#0f172a]">
+            Post-Result Verification, Re-evaluation, Two-Phase Improvement &amp; Compartment Rules ({admissionYear})
+          </h3>
+          <div className="mt-3 grid grid-cols-1 gap-3 text-xs leading-relaxed text-[#475569] sm:grid-cols-3">
+            <div className="rounded-lg border border-[#e2e8f0] bg-white p-3.5">
+              <div className="font-semibold text-[#0f172a]">1. Marks Verification &amp; Photocopy</div>
+              <p className="mt-1">
+                Opened online via <strong className="text-[#0f172a]">cbse.gov.in</strong> shortly after May results: apply sequentially for totaling verification, scanned answer-book photocopy, and per-question re-evaluation challenge.
+              </p>
+            </div>
+            <div className="rounded-lg border border-[#e2e8f0] bg-white p-3.5">
+              <div className="font-semibold text-[#0f172a]">2. Class 10 Phase 2 vs Compartment</div>
+              <p className="mt-1">
+                Eligible Class 10 students can utilize the{' '}
+                <Link href="/cbse-class-10-two-phase-exam/" className="font-semibold text-[#c2410c] hover:underline">
+                  May 2027 Phase 2 window
+                </Link>{' '}
+                to improve core scores or clear Essential Repeat subjects without waiting a full academic year.
+              </p>
+            </div>
+            <div className="rounded-lg border border-[#e2e8f0] bg-white p-3.5">
+              <div className="font-semibold text-[#0f172a]">3. Class 12 Compartment &amp; Improvement</div>
+              <p className="mt-1">
+                Class 12 candidates placing in Compartment in 1 subject sit the July {admissionYear} Supplementary Exam; remember separate 33% passing applies in Theory and Practicals.
+              </p>
+            </div>
+          </div>
+        </div>
+
         <CbseFaqAccordion title="Results & Percentage — Commonly Asked Questions" items={CBSE_MICRO_FAQS.results} />
       </section>
 
@@ -490,7 +521,7 @@ export default async function CbseBoardHubPage() {
       />
 
       {/* Dedicated Child Guides (6 Core Pages) */}
-      <section id="cbse-guides" aria-label="Dedicated CBSE 2027 Guides" className="space-y-4 scroll-mt-36 md:scroll-mt-44">
+      <section id="cbse-guides" aria-label="Dedicated CBSE 2027 Guides" className="space-y-4 scroll-mt-32 md:scroll-mt-[168px] lg:scroll-mt-[176px]">
         <div>
           <h2 className="text-xl font-semibold tracking-[-0.4px] text-[#0f172a]">
             Dedicated CBSE <span className="num-mono">{admissionYear}</span> Child Guides &amp; Interactive Tools
@@ -507,13 +538,13 @@ export default async function CbseBoardHubPage() {
               className="card-editorial-hover flex flex-col justify-between p-5"
             >
               <div>
-                <div className="text-[11px] font-semibold uppercase tracking-wide text-[#f35514]">
+                <div className="text-[11px] font-semibold uppercase tracking-wide text-[#c2410c]">
                   {guide.tag}
                 </div>
                 <div className="mt-1 text-sm font-semibold text-[#0f172a]">{guide.title}</div>
                 <p className="mt-1.5 text-xs leading-relaxed text-[#475569]">{guide.desc}</p>
               </div>
-              <div className="mt-3 text-xs font-semibold text-[#f35514]">Open Guide &rarr;</div>
+              <div className="mt-3 text-xs font-semibold text-[#c2410c]">Open Guide &rarr;</div>
             </Link>
           ))}
         </div>
@@ -532,7 +563,7 @@ export default async function CbseBoardHubPage() {
                   {cp.classLevel}
                 </div>
                 <div className="mt-1 text-sm font-semibold text-[#0f172a]">{cp.label}</div>
-                <div className="mt-1 text-xs font-medium text-[#f35514]">Explore &rarr;</div>
+                <div className="mt-1 text-xs font-medium text-[#c2410c]">Explore &rarr;</div>
               </Link>
             ))}
         </div>
@@ -549,7 +580,7 @@ export default async function CbseBoardHubPage() {
               <Link
                 key={sub.slug}
                 href={`/${sub.slug}/`}
-                className="card-editorial-hover p-4 text-sm font-semibold text-[#0f172a] hover:text-[#f35514]"
+                className="card-editorial-hover p-4 text-sm font-semibold text-[#0f172a] hover:text-[#c2410c]"
               >
                 <div>{sub.label}</div>
                 <div className="num-mono mt-1 text-xs font-normal text-[#475569]">
@@ -569,7 +600,7 @@ export default async function CbseBoardHubPage() {
               <Link
                 key={sub.slug}
                 href={`/${sub.slug}/`}
-                className="card-editorial-hover p-4 text-sm font-semibold text-[#0f172a] hover:text-[#f35514]"
+                className="card-editorial-hover p-4 text-sm font-semibold text-[#0f172a] hover:text-[#c2410c]"
               >
                 <div>{sub.label}</div>
                 <div className="num-mono mt-1 text-xs font-normal text-[#475569]">
@@ -582,14 +613,14 @@ export default async function CbseBoardHubPage() {
       </section>
 
       {/* Master FAQ Section */}
-      <section id="faqs" aria-label="CBSE Board Exams Master FAQs" className="space-y-3 scroll-mt-36 md:scroll-mt-44">
+      <section id="faqs" aria-label="CBSE Board Exams Master FAQs" className="space-y-3 scroll-mt-32 md:scroll-mt-[168px] lg:scroll-mt-[176px]">
         <h2 className="text-xl font-semibold tracking-[-0.4px] text-[#0f172a]">
           Frequently Asked Questions — CBSE Board Exams <span className="num-mono">{admissionYear}</span>
         </h2>
         <CbseFaqAccordion items={CBSE_EXTENDED_MASTER_FAQS} compact={false} defaultOpenFirst />
         <div className="pt-1 text-xs text-[#475569]">
           Comparing CBSE against Odisha State Board norms?{' '}
-          <Link href="/boards/" className="font-semibold text-[#f35514] hover:underline">
+          <Link href="/boards/" className="font-semibold text-[#c2410c] hover:underline">
             View Side-by-Side Board Comparison Matrix &rarr;
           </Link>
         </div>

@@ -1,0 +1,70 @@
+{
+  "generatedAt": "2026-12-26",
+  "reviewCadencePolicy": "Time-sensitive board schedules, counselling deadlines, and scholarship windows are re-verified monthly during active Dec–Aug admission & exam cycles.",
+  "entries": [
+    {
+      "pageLabel": "OSSP Odisha Scholarship Portal Guide",
+      "path": "/ossp-odisha-scholarship-portal/",
+      "academicSession": "2026-27",
+      "lastVerified": "2026-12-26",
+      "officialSource": "scholarship.odisha.gov.in / odisha.gov.in",
+      "nextReviewDate": "2027-01-12"
+    },
+    {
+      "pageLabel": "ITER Bhubaneswar (SOA Engineering Hub)",
+      "path": "/colleges/soa-university-iter-bhubaneswar/",
+      "academicSession": "2026-27",
+      "lastVerified": "2026-12-26",
+      "officialSource": "soa.ac.in / NIRF 2025 Engineering (#22)",
+      "nextReviewDate": "2027-03-15"
+    },
+    {
+      "pageLabel": "CBSE Board Exams 2027 Master Hub",
+      "path": "/cbse-board/",
+      "academicSession": "2026-27 (2027 Exams)",
+      "lastVerified": "2026-12-26",
+      "officialSource": "cbse.gov.in / cbseacademic.nic.in / cbseresults.nic.in",
+      "nextReviewDate": "2027-02-10"
+    },
+    {
+      "pageLabel": "CHSE Odisha +2 & BSE 10th Hub",
+      "path": "/chse-board/",
+      "academicSession": "2026-27 (2027 Exams)",
+      "lastVerified": "2026-12-26",
+      "officialSource": "chseodisha.nic.in / samsodisha.gov.in / bseodisha.ac.in",
+      "nextReviewDate": "2027-01-17"
+    },
+    {
+      "pageLabel": "CHSE Odisha +2 Class 12 Dedicated Guide",
+      "path": "/chse-odisha-plus-2/",
+      "academicSession": "2026-27 (2027 Exams)",
+      "lastVerified": "2026-12-26",
+      "officialSource": "chseodisha.nic.in / coechseodisha@gmail.com",
+      "nextReviewDate": "2027-02-15"
+    },
+    {
+      "pageLabel": "Best B.Tech Colleges in Odisha Directory",
+      "path": "/btech-colleges-odisha/",
+      "academicSession": "2026-27",
+      "lastVerified": "2026-12-26",
+      "officialSource": "ojee.nic.in / josaa.admissions.nic.in / nirfindia.org",
+      "nextReviewDate": "2027-03-01"
+    },
+    {
+      "pageLabel": "Polytechnic & Diploma Colleges in Odisha",
+      "path": "/polytechnic-colleges-in-odisha/",
+      "academicSession": "2026-27",
+      "lastVerified": "2026-12-26",
+      "officialSource": "dtetodisha.gov.in / skill.samsodisha.gov.in / sctevtodisha.nic.in",
+      "nextReviewDate": "2027-03-01"
+    },
+    {
+      "pageLabel": "Odisha Govt vs Private Diploma Fees",
+      "path": "/top-diploma-colleges-in-odisha/",
+      "academicSession": "2026-27",
+      "lastVerified": "2026-12-26",
+      "officialSource": "skill.samsodisha.gov.in / scholarship.odisha.gov.in",
+      "nextReviewDate": "2027-04-01"
+    }
+  ]
+}

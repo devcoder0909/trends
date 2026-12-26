@@ -86,8 +86,19 @@ export function HomeHeroSearch() {
         setOpen(false);
       }
     };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setOpen(false);
+        setActiveIdx(-1);
+        inputRef.current?.blur();
+      }
+    };
     document.addEventListener('mousedown', onPointerDown);
-    return () => document.removeEventListener('mousedown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
   }, [open]);
 
   const ensureIndexLoaded = () => {
@@ -173,7 +184,8 @@ export function HomeHeroSearch() {
         </span>
         <input
           ref={inputRef}
-          type="search"
+          type="text"
+          inputMode="search"
           value={query}
           onFocus={() => {
             setOpen(true);

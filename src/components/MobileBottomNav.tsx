@@ -95,7 +95,7 @@ export function MobileBottomNav() {
               href={tab.href}
               aria-current={active ? 'page' : undefined}
               className={`relative flex flex-col items-center justify-center gap-0.5 px-1 text-[10.5px] font-semibold transition active:bg-[#fff3ee] ${
-                active ? 'text-[#f35514]' : 'text-[#475569] hover:text-[#f35514]'
+                active ? 'text-[#c2410c]' : 'text-[#475569] hover:text-[#c2410c]'
               }`}
             >
               {active && (

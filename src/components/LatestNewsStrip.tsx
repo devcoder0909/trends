@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { formatNewsDate, type NewsCategory, type NewsPost } from '@/lib/news';
+import { ExamLogo } from './ExamLogo';
 import { ArrowRightIcon, AwardIcon, BookOpenIcon, BuildingIcon, FileCheckIcon } from './Icons';
 
 export const NEWS_BADGE_CLASS: Record<NewsCategory, string> = {
@@ -40,6 +41,7 @@ interface LatestNewsStripProps {
       | 'summary'
       | 'readingMinutes'
       | 'urlPath'
+      | 'examSlug'
       | 'image'
       | 'imageAlt'
       | 'imageWidth'
@@ -129,6 +131,13 @@ export function LatestNewsStrip({
                     }`}
                   />
                 </div>
+              ) : post.examSlug ? (
+                <ExamLogo
+                  slug={post.examSlug}
+                  name={post.title}
+                  size="md"
+                  className="!h-12 !w-16 rounded-lg sm:!w-20"
+                />
               ) : (
                 <div
                   aria-hidden="true"

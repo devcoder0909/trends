@@ -150,7 +150,7 @@ export function ChseBseView({ page, allBoardPillars, unifiedDirectoryPages }: Ch
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div className="min-w-0 flex-1">
             <div className="mb-3 flex flex-wrap gap-2 text-xs font-medium">
-              <span className="rounded-full border border-[#ffcab8] bg-[#fff3ee] px-2.5 py-1 text-[#ff5522]">
+              <span className="rounded-full border border-[#ffcab8] bg-[#fff3ee] px-2.5 py-1 text-[#c2410c]">
                 {page.badgeLabel}
               </span>
               <span className="rounded-full bg-[#f0fdf4] px-2.5 py-1 text-[#15803d]">
@@ -194,7 +194,7 @@ export function ChseBseView({ page, allBoardPillars, unifiedDirectoryPages }: Ch
               href={page.officialPortal}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-1 inline-block break-all text-sm font-semibold text-[#ff5522] hover:underline"
+              className="mt-1 inline-block break-all text-sm font-semibold text-[#c2410c] hover:underline"
             >
               {page.officialPortal}
             </a>
@@ -202,19 +202,19 @@ export function ChseBseView({ page, allBoardPillars, unifiedDirectoryPages }: Ch
           <ul className="mt-3 space-y-1.5 text-xs text-[#475569]">
             <li className="flex items-center justify-between gap-2 border-b border-[#e2e8f0] pb-1.5">
               <span>BSE Odisha (10th HSC)</span>
-              <a href="https://www.bseodisha.ac.in" target="_blank" rel="noopener noreferrer" className="font-medium text-[#ff5522] hover:underline">
+              <a href="https://www.bseodisha.ac.in" target="_blank" rel="noopener noreferrer" className="font-medium text-[#c2410c] hover:underline">
                 www.bseodisha.ac.in
               </a>
             </li>
             <li className="flex items-center justify-between gap-2 border-b border-[#e2e8f0] pb-1.5">
               <span>CHSE Odisha (+2 Council)</span>
-              <a href="https://chseodisha.nic.in" target="_blank" rel="noopener noreferrer" className="font-medium text-[#ff5522] hover:underline">
+              <a href="https://chseodisha.nic.in" target="_blank" rel="noopener noreferrer" className="font-medium text-[#c2410c] hover:underline">
                 chseodisha.nic.in
               </a>
             </li>
             <li className="flex items-center justify-between gap-2">
               <span>SAMS Odisha (+2 &amp; +3)</span>
-              <a href="https://samsodisha.gov.in" target="_blank" rel="noopener noreferrer" className="font-medium text-[#ff5522] hover:underline">
+              <a href="https://samsodisha.gov.in" target="_blank" rel="noopener noreferrer" className="font-medium text-[#c2410c] hover:underline">
                 samsodisha.gov.in
               </a>
             </li>
@@ -230,6 +230,61 @@ export function ChseBseView({ page, allBoardPillars, unifiedDirectoryPages }: Ch
           </ul>
         </div>
       </section>
+
+      {page.slug.includes('chse-odisha-plus-2') && (
+        <section
+          id="rechecking-scrutiny"
+          aria-label="CHSE Odisha Plus Two Confirmed Timeline, Vocational Stream and Rechecking Rules"
+          className="card-editorial scroll-mt-24 space-y-4 p-6"
+        >
+          <div>
+            <h2 className="text-lg font-semibold tracking-[-0.2px] text-[#0f172a]">
+              CHSE +2 Schedule (<span className="num-mono">{admissionYear}</span>), Vocational Stream, Rechecking &amp; Instant Exam
+            </h2>
+            <p className="mt-1 text-sm text-[#475569]">
+              Verified <strong className="text-[#15803d]">Confirmed</strong> CHSE milestones vs <strong className="text-[#475569]">Expected</strong> post-exam windows for Science, Commerce, Arts &amp; Vocational students.
+            </p>
+          </div>
+          <div className="table-shell" data-hscroll="true">
+            <table className="data-table">
+              <thead>
+                <tr>
+                  <th>CHSE +2 Milestone</th>
+                  <th>Schedule / Window</th>
+                  <th>Status</th>
+                  <th>Official Rule &amp; Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td className="font-semibold text-[#0f172a]">+2 Admit Card &amp; CNR Release</td>
+                  <td className="num-mono text-[#0f172a]">Dec 16, 2026 (SAMS e-Space)</td>
+                  <td><span className="rounded-full bg-[#f0fdf4] px-2.5 py-0.5 text-xs font-semibold text-[#15803d]">Confirmed</span></td>
+                  <td className="text-[#475569]">Schools download &amp; sign; report discrepancies only to coechseodisha@gmail.com</td>
+                </tr>
+                <tr>
+                  <td className="font-semibold text-[#0f172a]">Internal Assessments &amp; Practicals</td>
+                  <td className="num-mono text-[#0f172a]">Internal: Dec 22–Jan 3 · Practical: Jan 4–16, 2027</td>
+                  <td><span className="rounded-full bg-[#f0fdf4] px-2.5 py-0.5 text-xs font-semibold text-[#15803d]">Confirmed</span></td>
+                  <td className="text-[#475569]">Mandatory for Science, Vocational trade practicals &amp; Arts/Comm projects</td>
+                </tr>
+                <tr>
+                  <td className="font-semibold text-[#0f172a]">Annual Theory Exams (Science, Arts, Comm, Vocational)</td>
+                  <td className="num-mono text-[#0f172a]">Feb 16 – Mar 31, 2027 (10:00 AM – 1:00 PM)</td>
+                  <td><span className="rounded-full bg-[#f0fdf4] px-2.5 py-0.5 text-xs font-semibold text-[#15803d]">Confirmed</span></td>
+                  <td className="text-[#475569]">Separate 33% pass in Theory and Practical; Vocational follows notified trade split</td>
+                </tr>
+                <tr>
+                  <td className="font-semibold text-[#0f172a]">CHSE +2 Result, Rechecking / Scrutiny &amp; Instant Exam</td>
+                  <td className="num-mono text-[#475569]">May {admissionYear} (Result) · ~15 Days (Rechecking)</td>
+                  <td><span className="rounded-full bg-[#f1f5f9] px-2.5 py-0.5 text-xs font-semibold text-[#475569]">Expected</span></td>
+                  <td className="text-[#475569]">Online re-addition &amp; photocopy via chseodisha.nic.in; 1-subject failure eligible for Instant Exam</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
 
       {funnelCards.length > 0 && (
         <section
@@ -248,13 +303,13 @@ export function ChseBseView({ page, allBoardPillars, unifiedDirectoryPages }: Ch
               <Link
                 key={card.href}
                 href={card.href}
-                className="card-editorial-hover flex items-center justify-between px-4 py-3.5 text-sm font-semibold text-[#0f172a] hover:text-[#ff5522]"
+                className="card-editorial-hover flex items-center justify-between px-4 py-3.5 text-sm font-semibold text-[#0f172a] hover:text-[#c2410c]"
               >
                 <div>
                   <div>{card.title}</div>
                   <div className="text-xs font-normal text-[#475569]">{card.meta}</div>
                 </div>
-                <span className="text-[#ff5522]">&rarr;</span>
+                <span className="text-[#c2410c]">&rarr;</span>
               </Link>
             ))}
           </div>
@@ -271,7 +326,7 @@ export function ChseBseView({ page, allBoardPillars, unifiedDirectoryPages }: Ch
               <Link
                 key={sibling.slug}
                 href={`/${sibling.slug}/`}
-                className="card-editorial-hover flex items-center justify-between px-4 py-3.5 text-sm font-medium text-[#ff5522]"
+                className="card-editorial-hover flex items-center justify-between px-4 py-3.5 text-sm font-medium text-[#c2410c]"
               >
                 <div>
                   <div>{sibling.label}</div>

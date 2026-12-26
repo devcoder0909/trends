@@ -123,6 +123,91 @@ export default async function CompareHubPage() {
         })}
       </section>
 
+      <section aria-label="Side-by-side comparison overview matrix" className="space-y-3">
+        <h2 className="text-xl font-semibold tracking-[-0.4px] text-[#0f172a]">
+          Comparison Quick Reference Matrix ({academicSession})
+        </h2>
+        <div className="table-shell" data-hscroll="true">
+          <table className="data-table">
+            <thead>
+              <tr>
+                <th>Matchup</th>
+                <th>Location</th>
+                <th>Ownership &amp; Type</th>
+                <th>NIRF / NAAC</th>
+                <th>Evaluation Focus</th>
+              </tr>
+            </thead>
+            <tbody>
+              {comparisons.map((cmp) => {
+                const colA = collegeBySlug.get(cmp.collegeSlugs[0]);
+                const colB = collegeBySlug.get(cmp.collegeSlugs[1]);
+                return (
+                  <tr key={`${cmp.slug}-row`}>
+                    <td className="font-semibold text-[#c2410c]">
+                      <Link href={cmp.fullSlug} className="hover:underline">
+                        {smartTitle(cmp.primaryKeyword)}
+                      </Link>
+                    </td>
+                    <td className="text-[#475569]">
+                      {[colA?.cityName, colB?.cityName].filter(Boolean).join(' vs ') || 'Odisha'}
+                    </td>
+                    <td className="text-[#475569]">
+                      {[colA?.ownership, colB?.ownership].filter(Boolean).join(' vs ') || 'Verified Campuses'}
+                    </td>
+                    <td className="num-mono text-[#0f172a]">
+                      {[colA?.nirfSummary || colA?.naacGrade, colB?.nirfSummary || colB?.naacGrade]
+                        .filter(Boolean)
+                        .join(' · ') || 'Accredited'}
+                    </td>
+                    <td className="text-[#475569]">{cmp.comparisonAxes.slice(0, 3).join(', ')}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-label="How to compare colleges objectively" className="card-editorial space-y-3 p-5 sm:p-6">
+        <h2 className="text-lg font-semibold text-[#0f172a]">
+          How to Evaluate Fee-to-Placement ROI Before Choosing a Campus
+        </h2>
+        <p className="text-sm leading-relaxed text-[#475569]">
+          Headline salary outliers can distort college selection. Each side-by-side battle weighs full multi-year
+          program tuition against NIRF-disclosed median packages, internship stipends, regulatory approvals (AICTE,
+          UGC, NMC), and statutory counselling channels (JoSAA, OJEE, NEET-UG MCC/DMET, and SAMS Odisha).
+        </p>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <div className="rounded-xl border border-[#e2e8f0] bg-[#f8fafc] p-4">
+            <h3 className="text-sm font-semibold text-[#0f172a]">1. Compare Net Outflow</h3>
+            <p className="mt-1 text-xs leading-relaxed text-[#475569]">
+              Factor hostel/mess estimates and OJEE TFW or OSSP e-Medhabruti tuition waivers alongside base fees.
+            </p>
+          </div>
+          <div className="rounded-xl border border-[#e2e8f0] bg-[#f8fafc] p-4">
+            <h3 className="text-sm font-semibold text-[#0f172a]">2. Prioritize Median CTC</h3>
+            <p className="mt-1 text-xs leading-relaxed text-[#475569]">
+              Use NIRF median package disclosures to estimate typical Year-1 payback across graduating cohorts.
+            </p>
+          </div>
+          <div className="rounded-xl border border-[#e2e8f0] bg-[#f8fafc] p-4">
+            <h3 className="text-sm font-semibold text-[#0f172a]">3. Verify Admission Odds</h3>
+            <p className="mt-1 text-xs leading-relaxed text-[#475569]">
+              Check closing rank trends via{' '}
+              <Link href="/exams/" className="font-semibold text-[#c2410c] hover:underline">
+                Exam Hubs
+              </Link>{' '}
+              and{' '}
+              <Link href="/tools/ojee-rank-college-predictor/" className="font-semibold text-[#c2410c] hover:underline">
+                Rank Predictors
+              </Link>{' '}
+              before locking choices.
+            </p>
+          </div>
+        </div>
+      </section>
+
       <section className="card-editorial flex flex-wrap items-center justify-between gap-3 bg-[#f8fafc] p-4">
         <div className="text-xs text-[#475569]">
           Reviewed by <strong className="text-[#0f172a]">{SITE_NAME} Editorial Desk</strong> ·{' '}

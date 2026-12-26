@@ -268,6 +268,21 @@ export async function GET() {
     }
   }
 
+  // Dedicated ITER Bhubaneswar (SOA Engineering Constituent Hub)
+  push({
+    t: "ITER Bhubaneswar – Institute of Technical Education & Research",
+    u: '/colleges/soa-university-iter-bhubaneswar/',
+    k: 'college',
+    s: 'Bhubaneswar, Odisha · Deemed Engineering Faculty (SOA Univ)',
+    sn: 'ITER Bhubaneswar',
+    lg: resolveOptimizedLogo('/images/colleges/soa-university-bhubaneswar.png'),
+    ow: 'Private',
+    p: 'soa-university-bhubaneswar',
+    r: true,
+    a: ['iter', 'iter bhubaneswar', 'institute of technical education and research'],
+    q: 'iter bhubaneswar soa university btech engineering fees hostel mess nirf 22 median salary saat jee main cuet silicon outr kiit'.toLowerCase(),
+  });
+
   // News articles
   for (const post of newsPosts) {
     push({

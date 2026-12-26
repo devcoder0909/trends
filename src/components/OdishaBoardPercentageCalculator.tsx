@@ -39,7 +39,7 @@ function getDivisionLabel(pct: number): { label: string; toneClass: string } {
   if (pct >= 45) {
     return {
       label: '2nd Division (45% - 59.99%)',
-      toneClass: 'border-[#e2e8f0] bg-[#f1f5f9] text-[#ff5522]',
+      toneClass: 'border-[#e2e8f0] bg-[#f1f5f9] text-[#c2410c]',
     };
   }
   if (pct >= 33) {
@@ -173,7 +173,7 @@ export function OdishaBoardPercentageCalculator() {
             onClick={() => handleBoardChange('bse10')}
             className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
               board === 'bse10'
-                ? 'bg-[#ff5522] text-white'
+                ? 'bg-[#c2410c] text-white'
                 : 'bg-[#f1f5f9] text-[#0f172a] hover:bg-[#e2e8f0]'
             }`}
           >
@@ -184,7 +184,7 @@ export function OdishaBoardPercentageCalculator() {
             onClick={() => handleBoardChange('chse12')}
             className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
               board === 'chse12'
-                ? 'bg-[#ff5522] text-white'
+                ? 'bg-[#c2410c] text-white'
                 : 'bg-[#f1f5f9] text-[#0f172a] hover:bg-[#e2e8f0]'
             }`}
           >
@@ -244,7 +244,7 @@ export function OdishaBoardPercentageCalculator() {
 
                 <div className="card-editorial p-3.5">
                   <div className="text-[11px] font-medium uppercase tracking-wide text-[#475569]">Overall Percentage</div>
-                  <div className="num-mono mt-1 text-2xl font-medium text-[#ff5522]">{result.pct600}%</div>
+                  <div className="num-mono mt-1 text-2xl font-medium text-[#c2410c]">{result.pct600}%</div>
                   <div className="text-xs text-[#475569]">
                     {result.allSixEntered ? 'Full 600-mark scale' : 'Partial (out of 600)'}
                   </div>
@@ -288,10 +288,10 @@ export function OdishaBoardPercentageCalculator() {
               <div className="card-editorial p-3.5 text-xs">
                 <div className="font-semibold text-[#15803d]">Check SAMS Odisha Cutoff Eligibility</div>
                 <div className="mt-1.5 flex flex-wrap gap-3">
-                  <Link href="/sams-odisha-plus-2-admission/" className="font-medium text-[#ff5522] hover:underline">
+                  <Link href="/sams-odisha-plus-2-admission/" className="font-medium text-[#c2410c] hover:underline">
                     SAMS +2 Cutoffs (After 10th) &rarr;
                   </Link>
-                  <Link href="/sams-odisha-plus-3-admission/" className="font-medium text-[#ff5522] hover:underline">
+                  <Link href="/sams-odisha-plus-3-admission/" className="font-medium text-[#c2410c] hover:underline">
                     SAMS +3 Cutoffs (After +2) &rarr;
                   </Link>
                 </div>
@@ -301,10 +301,10 @@ export function OdishaBoardPercentageCalculator() {
             <div className="flex h-full flex-col items-center justify-center gap-3 p-4 text-center text-sm text-[#475569]">
               <p>Enter marks (0–100) across your 6 subjects to compute your 600-mark Odisha board total, percentage, and division.</p>
               <div className="flex flex-wrap justify-center gap-3 text-xs">
-                <Link href="/sams-odisha-plus-2-admission/" className="font-medium text-[#ff5522] hover:underline">
+                <Link href="/sams-odisha-plus-2-admission/" className="font-medium text-[#c2410c] hover:underline">
                   SAMS +2 Admission &rarr;
                 </Link>
-                <Link href="/sams-odisha-plus-3-admission/" className="font-medium text-[#ff5522] hover:underline">
+                <Link href="/sams-odisha-plus-3-admission/" className="font-medium text-[#c2410c] hover:underline">
                   SAMS +3 Admission &rarr;
                 </Link>
               </div>

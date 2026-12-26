@@ -234,7 +234,7 @@ export default async function CollegeComparisonPage({
 
       <section className="card-editorial p-6 sm:p-8">
         <div className="mb-3 flex flex-wrap gap-2 text-xs font-medium">
-          <span className="rounded-full border border-[#ffcab8] bg-[#fff3ee] px-2.5 py-1 text-[#ff5522]">
+          <span className="rounded-full border border-[#ffcab8] bg-[#fff3ee] px-2.5 py-1 text-[#c2410c]">
             Side-by-Side Comparison
           </span>
           <span className="num-mono rounded-full bg-[#f1f5f9] px-3 py-1 text-[#475569]">
@@ -274,7 +274,7 @@ export default async function CollegeComparisonPage({
                       )}
                     </div>
                     <h2 className="text-base font-semibold tracking-[-0.01em] text-[#0f172a] sm:text-lg">
-                      <Link href={`/colleges/${col.slug}/`} className="hover:text-[#ff5522] hover:underline">
+                      <Link href={`/colleges/${col.slug}/`} className="hover:text-[#c2410c] hover:underline">
                         {col.name}
                       </Link>
                     </h2>
@@ -286,7 +286,7 @@ export default async function CollegeComparisonPage({
               <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#e2e8f0] pt-3.5">
                 <Link
                   href={`/colleges/${col.slug}/`}
-                  className="text-sm font-medium text-[#ff5522] hover:underline"
+                  className="text-sm font-medium text-[#c2410c] hover:underline"
                 >
                   Full {cardShort} Profile &rarr;
                 </Link>
@@ -341,7 +341,7 @@ export default async function CollegeComparisonPage({
                     href={colA.officialWebsite}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#ff5522] hover:underline"
+                    className="text-[#c2410c] hover:underline"
                   >
                     {colA.officialWebsite}
                   </a>
@@ -355,7 +355,7 @@ export default async function CollegeComparisonPage({
                     href={colB.officialWebsite}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#ff5522] hover:underline"
+                    className="text-[#c2410c] hover:underline"
                   >
                     {colB.officialWebsite}
                   </a>
@@ -367,6 +367,31 @@ export default async function CollegeComparisonPage({
           </tbody>
         </table>
       </section>
+
+      {cmp.slug === 'kiit-vs-soa-university' && (
+        <section
+          aria-label="Dedicated ITER Engineering Hub link"
+          className="card-editorial border-[#ffcab8] bg-[#fff3ee]/70 p-4 sm:p-5"
+        >
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <div className="text-[11px] font-semibold uppercase tracking-wide text-[#9a3412]">
+                Engineering Campus Breakdown (ITER = SOA Engineering)
+              </div>
+              <p className="mt-1 text-sm text-[#0f172a]">
+                Want branch-wise tuition vs hostel split and NIRF #22 Engineering placement details for SOA&apos;s engineering faculty? Explore{' '}
+                <strong>ITER Bhubaneswar (SOA University)</strong> alongside Silicon University, OUTR, and CV Raman Global.
+              </p>
+            </div>
+            <Link
+              href="/colleges/soa-university-iter-bhubaneswar/"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#c2410c] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#9a3412]"
+            >
+              <span>View ITER Bhubaneswar Hub &rarr;</span>
+            </Link>
+          </div>
+        </section>
+      )}
 
       <section aria-label="Frequently Asked Questions" className="space-y-3">
         <h2 className="text-xl font-semibold tracking-[-0.4px] text-[#0f172a]">Frequently Asked Questions (<span className="num-mono">{currentYear}</span>)</h2>
@@ -385,7 +410,7 @@ export default async function CollegeComparisonPage({
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3">
           <Link
             href="/compare/"
-            className="card-editorial-hover flex items-center justify-between bg-[#f8fafc] px-5 py-3.5 text-sm font-medium text-[#ff5522]"
+            className="card-editorial-hover flex items-center justify-between bg-[#f8fafc] px-5 py-3.5 text-sm font-medium text-[#c2410c]"
           >
             <span>All Odisha College Comparisons</span>
             <span>&rarr;</span>
@@ -394,7 +419,7 @@ export default async function CollegeComparisonPage({
             <Link
               key={item.slug}
               href={item.fullSlug}
-              className="card-editorial-hover flex items-center justify-between px-5 py-3.5 text-sm font-medium text-[#ff5522]"
+              className="card-editorial-hover flex items-center justify-between px-5 py-3.5 text-sm font-medium text-[#c2410c]"
             >
               <span>{smartTitle(item.primaryKeyword)}</span>
               <span>&rarr;</span>

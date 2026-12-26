@@ -52,7 +52,7 @@ export function CbseDeepGuideSections({
               rel="noopener noreferrer"
               className="rounded-lg border border-[#e2e8f0] bg-white p-3 transition hover:border-[#ffcab8]"
             >
-              <div className="text-xs font-semibold text-[#f35514]">{row.portal} ↗</div>
+              <div className="text-xs font-semibold text-[#c2410c]">{row.portal} ↗</div>
               <div className="mt-1 text-[11px] leading-snug text-[#475569]">{row.bestFor}</div>
             </a>
           ))}
@@ -62,7 +62,7 @@ export function CbseDeepGuideSections({
             <Link
               key={lnk.href}
               href={lnk.href}
-              className="inline-flex min-h-[32px] items-center rounded-full border border-[#e2e8f0] bg-white px-3 py-1 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#f35514]"
+              className="inline-flex min-h-[32px] items-center rounded-full border border-[#e2e8f0] bg-white px-3 py-1 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#c2410c]"
             >
               {lnk.label} &rarr;
             </Link>
@@ -107,7 +107,7 @@ export function CbseDeepGuideSections({
             href="https://cbseacademic.nic.in"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[32px] items-center rounded-full border border-[#ffcab8] bg-[#fff3ee] px-3 py-1 font-semibold text-[#f35514] hover:underline"
+            className="inline-flex min-h-[32px] items-center rounded-full border border-[#ffcab8] bg-[#fff3ee] px-3 py-1 font-semibold text-[#c2410c] hover:underline"
           >
             cbseacademic.nic.in SQPs ↗
           </a>
@@ -115,7 +115,7 @@ export function CbseDeepGuideSections({
             href="https://www.cbse.gov.in"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[32px] items-center rounded-full border border-[#e2e8f0] bg-white px-3 py-1 font-semibold text-[#0f172a] hover:border-[#ffcab8] hover:text-[#f35514]"
+            className="inline-flex min-h-[32px] items-center rounded-full border border-[#e2e8f0] bg-white px-3 py-1 font-semibold text-[#0f172a] hover:border-[#ffcab8] hover:text-[#c2410c]"
           >
             cbse.gov.in Circulars ↗
           </a>
@@ -123,7 +123,7 @@ export function CbseDeepGuideSections({
             <Link
               key={lnk.href}
               href={lnk.href}
-              className="inline-flex min-h-[32px] items-center rounded-full border border-[#e2e8f0] bg-white px-3 py-1 font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:text-[#f35514]"
+              className="inline-flex min-h-[32px] items-center rounded-full border border-[#e2e8f0] bg-white px-3 py-1 font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:text-[#c2410c]"
             >
               {lnk.label} &rarr;
             </Link>
@@ -165,7 +165,7 @@ export function CbseDeepGuideSections({
                       href={row.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[#f35514] hover:underline"
+                      className="text-[#c2410c] hover:underline"
                     >
                       {row.portal} ↗
                     </a>
@@ -243,7 +243,7 @@ export function CbseDeepGuideSections({
                   {CBSE_CLASS_10_SUBJECT_GUIDE.map((row) => (
                     <tr key={row.subject}>
                       <td className="font-semibold text-[#0f172a]">{row.subject}</td>
-                      <td className="num-mono whitespace-nowrap text-[#f35514]">{row.code}</td>
+                      <td className="num-mono whitespace-nowrap text-[#c2410c]">{row.code}</td>
                       <td className="text-[#475569]">{row.ncertFocus}</td>
                       <td className="text-[#475569]">{row.recommendedBooks}</td>
                       <td className="text-[#475569]">{row.pyqTip}</td>
@@ -278,7 +278,7 @@ export function CbseDeepGuideSections({
                   {CBSE_CLASS_12_SUBJECT_GUIDE.map((row) => (
                     <tr key={row.subject}>
                       <td className="font-semibold text-[#0f172a]">{row.subject}</td>
-                      <td className="num-mono whitespace-nowrap text-[#f35514]">{row.code}</td>
+                      <td className="num-mono whitespace-nowrap text-[#c2410c]">{row.code}</td>
                       <td className="text-[#475569]">{row.ncertFocus}</td>
                       <td className="text-[#475569]">{row.recommendedBooks}</td>
                       <td className="text-[#475569]">{row.pyqTip}</td>
@@ -306,7 +306,7 @@ export function CbseDeepGuideSections({
             href="https://cbseacademic.nic.in"
             target="_blank"
             rel="noopener noreferrer"
-            className="font-semibold text-[#f35514] hover:underline"
+            className="font-semibold text-[#c2410c] hover:underline"
           >
             cbseacademic.nic.in ↗
           </a>{' '}
@@ -349,7 +349,7 @@ export function CbseDeepGuideSections({
         </div>
         <p className="text-xs leading-relaxed text-[#475569]">
           Looking up your <strong>10th class CBSE board result</strong> or <strong>Class 12 CBSE board result</strong> to calculate eligibility? Use our interactive{' '}
-          <Link href="/cbse-10th-12th-percentage-calculator/" className="font-semibold text-[#f35514] hover:underline">
+          <Link href="/cbse-10th-12th-percentage-calculator/" className="font-semibold text-[#c2410c] hover:underline">
             CBSE Best-of-5 Percentage Calculator &rarr;
           </Link>
           {' '}to verify JoSAA 75% and NEET 50% PCB aggregates instantly.
@@ -371,16 +371,16 @@ export function CbseDeepGuideSections({
             href="https://saras.cbse.gov.in"
             target="_blank"
             rel="noopener noreferrer"
-            className="font-semibold text-[#f35514] hover:underline"
+            className="font-semibold text-[#c2410c] hover:underline"
           >
             CBSE SARAS Affiliation Directory (saras.cbse.gov.in) ↗
           </a>
           , filter by State (e.g., Odisha) and District (Bhubaneswar, Cuttack, Rourkela, Sambalpur, Berhampur), and confirm the school’s active affiliation number, validity period, and senior secondary stream approval. In Odisha, schools are overseen by the{' '}
-          <Link href="/cbse-bhubaneswar-region-odisha/" className="font-semibold text-[#f35514] hover:underline">
+          <Link href="/cbse-bhubaneswar-region-odisha/" className="font-semibold text-[#c2410c] hover:underline">
             CBSE Regional Office, Bhubaneswar
           </Link>
           , and Class 10 pass-outs can also compare Junior Colleges via{' '}
-          <Link href="/sams-odisha-plus-2-admission/" className="font-semibold text-[#f35514] hover:underline">
+          <Link href="/sams-odisha-plus-2-admission/" className="font-semibold text-[#c2410c] hover:underline">
             SAMS Odisha +2 Admission
           </Link>
           .
@@ -395,7 +395,7 @@ export function CbseDeepGuideSections({
               <Link
                 key={lnk.href}
                 href={lnk.href}
-                className="inline-flex min-h-[34px] items-center rounded-full border border-[#e2e8f0] bg-white px-3 py-1 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#f35514]"
+                className="inline-flex min-h-[34px] items-center rounded-full border border-[#e2e8f0] bg-white px-3 py-1 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#c2410c]"
               >
                 {lnk.label} &rarr;
               </Link>

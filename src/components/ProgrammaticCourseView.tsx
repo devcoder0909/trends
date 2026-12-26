@@ -6,7 +6,7 @@ import type { ProgrammaticCourseRouteData } from '@/lib/seo/programmatic-taxonom
 import { getPresetForSlug } from '@/lib/data/stream-taxonomy';
 import { slimRankingPayloadForPage } from '@/lib/data/course-rankings';
 import { buildCanonical, SITE_NAME } from '@/lib/seo/meta';
-import { resolveCategorySeoArticle } from '@/lib/seo/category-articles';
+import type { CategorySeoArticle as CategorySeoArticleType, InlineSegment } from '@/lib/seo/category-articles';
 import { buildCategoryQuickFactsRows } from '@/lib/data/quick-facts';
 import { getSeoYear } from '@/lib/seo/year';
 import {
@@ -27,6 +27,236 @@ interface ProgrammaticCourseViewProps {
   navItems: ComputedCourseNavItem[];
   allColleges: EnrichedRankingCollege[];
   courseRankings: Record<string, CourseTabDefinition>;
+}
+
+const DIRECTORY_HUB_BY_COURSE: Record<string, { href: string; label: string }> = {
+  engineering: { href: '/engineering-colleges-odisha/', label: 'Ranked Engineering Directory' },
+  btech: { href: '/btech-colleges-odisha/', label: 'B.Tech Rankings & OJEE Cutoff Hub' },
+  mtech: { href: '/top-mtech-colleges-in-odisha/', label: 'Top M.Tech Campuses & GATE Guide' },
+  polytechnic: { href: '/polytechnic-colleges-in-odisha/', label: 'Odisha Diploma & Polytechnic Directory' },
+  mba: { href: '/mba-colleges-odisha/', label: 'Ranked MBA Directory & ROI' },
+  bba: { href: '/top-bba-colleges-in-odisha/', label: 'Top BBA Campuses in Odisha' },
+  mca: { href: '/mca-colleges-odisha/', label: 'MCA Colleges & OJEE MCA Guide' },
+  bca: { href: '/bca-colleges-odisha/', label: 'BCA Admissions & Fee Comparison' },
+  bsc: { href: '/bsc-colleges-odisha/', label: 'SAMS +3 B.Sc Admissions & Honours Guide' },
+  msc: { href: '/science/', label: 'Science Universities & Research Hubs' },
+  science: { href: '/bsc-colleges-odisha/', label: 'Undergraduate Science Honours Directory' },
+};
+
+function buildProgrammaticCourseArticle(
+  data: ProgrammaticCourseRouteData,
+  opts: { govtCount: number; pvtCount: number; academicSession: string; observedExams: string[] },
+): CategorySeoArticleType {
+  const cleanCourse = data.def.titleLabel;
+  const scopeLabel = data.cityName ? `${data.cityName}, Odisha` : 'Odisha';
+  const topInstitutes = data.matchingColleges.slice(0, 4);
+  const topGovt = data.matchingColleges.filter(
+    (c) => c.ownership === 'Government' || c.ownership === 'Government-Aided',
+  );
+  const topPvt = data.matchingColleges.filter((c) => c.ownership === 'Private');
+  const examsList =
+    (data.courseMeta?.commonEntranceExams?.length
+      ? data.courseMeta.commonEntranceExams
+      : opts.observedExams
+    ).slice(0, 4).join(', ') || 'centralized entrance & merit counselling';
+  const directoryTwin = DIRECTORY_HUB_BY_COURSE[data.def.key];
+
+  const instituteSegments: InlineSegment[] = [];
+  topInstitutes.forEach((col, i) => {
+    if (i > 0) instituteSegments.push(i === topInstitutes.length - 1 ? ', and ' : ', ');
+    instituteSegments.push({ text: col.shortName || col.name, href: `/colleges/${col.slug}/` });
+  });
+
+  const cityHubSegments: InlineSegment[] = [];
+  data.availableCities.slice(0, 4).forEach((ct, i) => {
+    if (i > 0) cityHubSegments.push(', ');
+    cityHubSegments.push({ text: `${ct.cityName} (${ct.count})`, href: ct.href });
+  });
+
+  const durationText = data.courseMeta?.typicalDurationYears
+    ? `${data.courseMeta.typicalDurationYears}-year ${data.courseMeta.level.toLowerCase()}`
+    : data.def.titleLabel;
+
+  const eligibilityText =
+    data.courseMeta?.typicalEligibility ||
+    `Candidates applying for ${cleanCourse} must satisfy Class 12 / graduation minimum percentage thresholds set by AICTE, UGC, and statutory admission authorities.`;
+
+  const pathwaysText =
+    data.courseMeta?.careerPathways?.length
+      ? data.courseMeta.careerPathways.join(', ')
+      : `${cleanCourse} graduates pursue corporate roles, public-sector exams, and postgraduate specialization.`;
+
+  if (data.cityName) {
+    return {
+      key: `${data.def.key}-${data.citySlug}`,
+      title: `${cleanCourse} in ${scopeLabel} (${opts.academicSession}): Local Campuses, Fees & Admissions`,
+      sections: [
+        {
+          heading: `Which verified ${cleanCourse} campuses operate in ${data.cityName}?`,
+          paragraphs: [
+            [
+              `${data.cityName} hosts `,
+              `${data.matchingColleges.length} verified ${cleanCourse} institution${data.matchingColleges.length === 1 ? '' : 's'} `,
+              `(${opts.govtCount} Government/Government-Aided and ${opts.pvtCount} Private/Deemed). Leading campuses serving ${data.cityName} aspirants include `,
+              ...instituteSegments,
+              '.',
+            ],
+          ],
+          bullets: [
+            [
+              `Public Sector Seats (${topGovt.length}): `,
+              topGovt.length > 0
+                ? topGovt
+                    .slice(0, 3)
+                    .map((g) => g.shortName)
+                    .join(', ')
+                : `Check neighbouring statewide government quota seats in the `,
+              ...(topGovt.length === 0
+                ? [
+                    {
+                      text: `All Odisha ${cleanCourse} list`,
+                      href: `/${data.def.key}/`,
+                    },
+                    '.',
+                  ]
+                : ['.']),
+            ],
+            [
+              `Private / Self-Financed Campuses (${topPvt.length}): `,
+              topPvt.length > 0
+                ? `${topPvt.slice(0, 3).map((p) => p.shortName).join(', ')} publish multi-year fee schedules, intake counts, and placement disclosures directly in the cards below.`
+                : `No private ${cleanCourse} campus is verified separately inside ${data.cityName}; all verified seats operate under public/state governance.`,
+            ],
+          ],
+        },
+        {
+          heading: `What exams & eligibility apply for ${cleanCourse} in ${data.cityName}?`,
+          paragraphs: [
+            [
+              `Prospective students targeting ${cleanCourse} seats in ${data.cityName} apply through ${examsList}. ${eligibilityText}`,
+            ],
+          ],
+          bullets: [
+            [
+              'Counselling & Merit Tracking: Monitor official portals such as ',
+              { text: 'OJEE Counselling', href: '/ojee-counselling-odisha/' },
+              ', ',
+              { text: 'SAMS Odisha +3', href: '/sams-odisha-plus-3-admission/' },
+              ', and ',
+              { text: 'OSSP Odisha Scholarships', href: '/ossp-odisha-scholarship-portal/' },
+              '.',
+            ],
+            [
+              'Broader Geographic Comparison: Compare fee-to-package ROI against all Odisha cities in the ',
+              { text: `${cleanCourse} Statewide Program Guide`, href: `/${data.def.key}/` },
+              directoryTwin ? ' or ' : '.',
+              ...(directoryTwin ? [{ text: directoryTwin.label, href: directoryTwin.href }, '.'] : []),
+            ],
+          ],
+        },
+        {
+          heading: `What career roles and recruiters hire ${cleanCourse} graduates?`,
+          paragraphs: [
+            [
+              `${cleanCourse} (${durationText}) graduates from ${data.cityName} campuses commonly progress into ${pathwaysText}. Verify NIRF median packages and internship stipends on individual college profiles before locking choice preferences.`,
+            ],
+          ],
+        },
+        {
+          heading: `How does ${data.cityName} compare with other Odisha ${cleanCourse} hubs?`,
+          paragraphs: [
+            [
+              `Alongside ${data.cityName}, verified ${cleanCourse} seats span multiple education hubs across the state, including `,
+              ...(cityHubSegments.length > 0
+                ? cityHubSegments
+                : [{ text: `All Odisha ${cleanCourse} Colleges`, href: `/${data.def.key}/` }]),
+              '. Evaluating tuition, hostel cost, and median salary across cities helps avoid overpaying for comparable placements.',
+            ],
+          ],
+        },
+      ],
+    };
+  }
+
+  return {
+    key: `programmatic-${data.def.key}`,
+    title: `${cleanCourse} Program Curriculum, Eligibility & City Distribution (${opts.academicSession})`,
+    sections: [
+      {
+        heading: `What is the course structure and eligibility for ${cleanCourse}?`,
+        paragraphs: [
+          [
+            `${data.courseMeta?.overview || data.introParagraph} Across Odisha, `,
+            `${data.matchingColleges.length} verified campuses (${opts.govtCount} Government/Government-Aided and ${opts.pvtCount} Private/Deemed) deliver structured ${durationText} instruction regulated by AICTE, UGC, or statutory technical/academic councils for the ${opts.academicSession} cycle.`,
+          ],
+          [
+            `Rather than choosing purely by brand publicity, ${cleanCourse} applicants should examine total multi-year tuition fees alongside NAAC grades, NIRF placement participation, faculty ratios, and hostel affordability across both autonomous and affiliated university campuses.`,
+          ],
+        ],
+        bullets: [
+          [`Statutory Eligibility: ${eligibilityText}`],
+          [
+            `Accepted Entrance & Merit Channels: Prospective students qualify through ${examsList}, with final seat allotment governed by statutory reservation quotas, category certificates, and centralized merit counselling rounds.`,
+          ],
+        ],
+      },
+      {
+        heading: `Which Odisha cities offer the largest ${cleanCourse} seat clusters?`,
+        paragraphs: [
+          [
+            `Aspirants can compare campus concentration, industry exposure, and monthly living expenses across key regional hubs including `,
+            ...(cityHubSegments.length > 0
+              ? cityHubSegments
+              : [{ text: 'Bhubaneswar', href: `/${data.def.key}/` }]),
+            `. Leading verified institutes represented in this directory include `,
+            ...instituteSegments,
+            `. Using the city filter pills below lets you isolate government and private campuses inside any single district within seconds.`,
+          ],
+        ],
+        bullets: [
+          [
+            `Public vs Private Tuition Balance: Government and state-aided ${cleanCourse} seats significantly reduce four-year capital outflow, while accredited autonomous private universities offer flexible electives and centralized placement drives.`,
+          ],
+          [
+            'Scholarship & Tuition Waivers: Eligible students can reduce net academic fees via ',
+            { text: 'OSSP Odisha Scholarships', href: '/ossp-odisha-scholarship-portal/' },
+            ' and ',
+            { text: 'National Scholarship Portal (NSP)', href: '/national-scholarship-portal/' },
+            ', including Tuition Fee Waiver (TFW) and merit-cum-means grants where applicable.',
+          ],
+        ],
+      },
+      {
+        heading: `What career pathways and salary progression follow ${cleanCourse}?`,
+        paragraphs: [
+          [
+            `Graduates completing a ${durationText} specialization regularly target careers across ${pathwaysText}. Alongside entry-level campus recruitment, strong academic foundations open pathways to GATE, CAT, UPSC/OPSC examinations, and funded postgraduate research degrees.`,
+          ],
+          [
+            `Use the Sort dropdown below to rank participating ${cleanCourse} institutes by Lowest Fees (High ROI), Highest Average Package, NIRF Standing, or Popularity & Merit Rank without signup walls.`,
+          ],
+        ],
+      },
+      {
+        heading: `Where can I explore ranked ${cleanCourse} cutoffs and entrance calendars?`,
+        paragraphs: [
+          [
+            `Pair this curriculum & campus finder with `,
+            directoryTwin
+              ? { text: directoryTwin.label, href: directoryTwin.href }
+              : { text: 'All Odisha Colleges', href: '/colleges-odisha/' },
+            `, check verified state application schedules on `,
+            { text: 'OJEE Counselling', href: '/ojee-counselling-odisha/' },
+            `, track national exam windows in the `,
+            { text: 'All-India Entrance Exams Directory', href: '/exams/' },
+            `, and test admission probabilities with `,
+            { text: 'Counselling & Calculator Tools', href: '/tools/ojee-rank-college-predictor/' },
+            '.',
+          ],
+        ],
+      },
+    ],
+  };
 }
 
 export function ProgrammaticCourseView({
@@ -137,7 +367,12 @@ export function ProgrammaticCourseView({
         initialExtendedSeoText={data.courseMeta?.overview}
         articleSlot={
           <CategorySeoArticle
-            article={resolveCategorySeoArticle(data.def.key, data.cityName)}
+            article={buildProgrammaticCourseArticle(data, {
+              govtCount,
+              pvtCount,
+              academicSession,
+              observedExams,
+            })}
           />
         }
         quickFactsSlot={<QuickFactsTable sessionLabel={academicSession} rows={quickFactRows} />}
@@ -156,7 +391,7 @@ export function ProgrammaticCourseView({
           <div className="grid grid-cols-1 gap-3 text-xs sm:grid-cols-3">
             <div className="rounded-lg bg-[#f8fafc] p-3.5">
               <div className="flex items-center gap-1.5 font-semibold text-[#64748b]">
-                <GraduationCapIcon className="h-3.5 w-3.5 text-[#ff5522]" />
+                <GraduationCapIcon className="h-3.5 w-3.5 text-[#c2410c]" />
                 <span>Degree Level &amp; Duration</span>
               </div>
               <div className="num-mono mt-1 font-semibold text-[#0f172a]">
@@ -166,7 +401,7 @@ export function ProgrammaticCourseView({
             </div>
             <div className="rounded-lg bg-[#f8fafc] p-3.5">
               <div className="flex items-center gap-1.5 font-semibold text-[#64748b]">
-                <BookOpenIcon className="h-3.5 w-3.5 text-[#ff5522]" />
+                <BookOpenIcon className="h-3.5 w-3.5 text-[#c2410c]" />
                 <span>Accepted Entrance Exams</span>
               </div>
               <div className="mt-1 font-semibold text-[#0f172a]">
@@ -187,13 +422,13 @@ export function ProgrammaticCourseView({
         <section aria-label={`Browse ${cleanCourse} colleges by city`} className="card-editorial p-4">
           <div className="mb-2 flex items-center justify-between gap-2">
             <h2 className="flex items-center gap-1.5 text-sm font-semibold text-[#0f172a]">
-              <MapPinIcon className="h-4 w-4 text-[#ff5522]" />
+              <MapPinIcon className="h-4 w-4 text-[#c2410c]" />
               <span>Browse {cleanCourse} Colleges by Odisha City</span>
             </h2>
             {data.cityName && (
               <Link
                 href={`/${data.def.key}/`}
-                className="inline-flex items-center gap-1 text-xs font-semibold text-[#ff5522] hover:underline"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[#c2410c] hover:underline"
               >
                 <span>All Odisha {cleanCourse}</span>
                 <ArrowRightIcon className="h-3 w-3" />
@@ -210,7 +445,7 @@ export function ProgrammaticCourseView({
                   className={`inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-xs font-semibold transition ${
                     isCurrent
                       ? 'bg-[#0f172a] text-white'
-                      : 'border border-[#e2e8f0] bg-white text-[#1e293b] hover:border-[#ffcab8] hover:text-[#ff5522]'
+                      : 'border border-[#e2e8f0] bg-white text-[#1e293b] hover:border-[#ffcab8] hover:text-[#c2410c]'
                   }`}
                 >
                   <span>{c.cityName}</span>
@@ -234,8 +469,8 @@ export function ProgrammaticCourseView({
                   href={item.href}
                   className={`inline-flex h-7 items-center gap-1 rounded-full px-3 font-semibold transition ${
                     item.isActive
-                      ? 'bg-[#ff5522] text-white'
-                      : 'border border-[#e2e8f0] bg-[#f8fafc] text-[#1e293b] hover:border-[#ffcab8] hover:text-[#ff5522]'
+                      ? 'bg-[#c2410c] text-white'
+                      : 'border border-[#e2e8f0] bg-[#f8fafc] text-[#1e293b] hover:border-[#ffcab8] hover:text-[#c2410c]'
                   }`}
                 >
                   <span>{item.label}</span>
@@ -264,7 +499,7 @@ export function ProgrammaticCourseView({
 
       <div className="text-xs text-[#64748b]">
         Updated {lastUpdatedDisplay} · Verified by <strong className="text-[#0f172a]">{SITE_NAME} Editorial Desk</strong> ·{' '}
-        <Link href="/colleges/odisha/" className="font-semibold text-[#ff5522] hover:underline">
+        <Link href="/colleges/odisha/" className="font-semibold text-[#c2410c] hover:underline">
           All Odisha Colleges Directory
         </Link>
       </div>

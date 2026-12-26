@@ -9,11 +9,14 @@ export interface OdishaScholarshipScheme {
   department: string;
   levels: string[];
   eligibleCategories: string[];
+  eligibleStudentsSummary?: string;
   incomeLimitRupees: number;
   incomeLimitLabel: string;
   minMarksPercent: number;
   minMarksLabel: string;
   benefitAmount: string;
+  applicationPeriod?: string;
+  applicationUrl?: string;
   courseDurationRule: string;
   domicileRequired: string;
   exclusions: string;

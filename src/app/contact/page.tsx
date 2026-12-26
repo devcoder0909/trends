@@ -14,7 +14,7 @@ export default function ContactPage() {
   return (
     <article className="card-editorial space-y-6 p-6 sm:p-8">
       <div className="space-y-2">
-        <p className="text-xs font-semibold uppercase tracking-wide text-[#f35514]">
+        <p className="text-xs font-semibold uppercase tracking-wide text-[#c2410c]">
           Corrections &amp; Editorial Desk
         </p>
         <h1 className="text-2xl font-semibold tracking-[-0.6px] text-[#0f172a] sm:text-3xl">
@@ -48,16 +48,16 @@ export default function ContactPage() {
       </section>
 
       <div className="flex flex-wrap gap-2.5 text-sm font-medium">
-        <Link href="/editorial-policy-and-data-sources/" className="rounded-lg bg-[#f35514] px-4 py-2 text-white hover:bg-[#9a3412]">
+        <Link href="/editorial-policy-and-data-sources/" className="rounded-lg bg-[#c2410c] px-4 py-2 text-white hover:bg-[#9a3412]">
           View Data Verification Policy &rarr;
         </Link>
-        <Link href="/about/" className="rounded-lg border border-[#e2e8f0] bg-white px-4 py-2 text-[#0f172a] hover:border-[#ffcab8] hover:text-[#f35514]">
+        <Link href="/about/" className="rounded-lg border border-[#e2e8f0] bg-white px-4 py-2 text-[#0f172a] hover:border-[#ffcab8] hover:text-[#c2410c]">
           About Our Platform
         </Link>
-        <Link href="/disclaimer/" className="rounded-lg border border-[#e2e8f0] bg-white px-4 py-2 text-[#0f172a] hover:border-[#ffcab8] hover:text-[#f35514]">
+        <Link href="/disclaimer/" className="rounded-lg border border-[#e2e8f0] bg-white px-4 py-2 text-[#0f172a] hover:border-[#ffcab8] hover:text-[#c2410c]">
           Read Disclaimer
         </Link>
-        <Link href="/" className="rounded-lg border border-[#e2e8f0] bg-white px-4 py-2 text-[#0f172a] hover:border-[#ffcab8] hover:text-[#f35514]">
+        <Link href="/" className="rounded-lg border border-[#e2e8f0] bg-white px-4 py-2 text-[#0f172a] hover:border-[#ffcab8] hover:text-[#c2410c]">
           Return Home
         </Link>
       </div>

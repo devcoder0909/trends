@@ -20,10 +20,10 @@ export async function generateMetadata(): Promise<Metadata> {
   const { admissionYear, academicSession } = getSeoYear();
   return buildNextMetadata({
     titleCandidates: [
-      `CHSE Odisha 10th & 12th (+2) ${admissionYear}: Admit Card & Dates`,
-      `CHSE 10th & 12th Odisha ${admissionYear}: Result, Dates & SAMS`,
+      `CHSE +2 (12th) & BSE 10th Odisha ${admissionYear}: Admit Card & Dates`,
+      `Odisha CHSE 12th & BSE 10th ${admissionYear}: Admit Card & Dates`,
     ],
-    description: `CHSE Odisha Class 10 (BSE HSC) & Class 12 (+2) ${admissionYear}: Dec 16 admit card, Feb 16–Mar 31 dates, 600-mark pattern, 4th optional & SAMS +2/+3 admission guide.`,
+    description: `Odisha Class 12 (CHSE +2) & Class 10 (BSE HSC) ${admissionYear}: Dec 16 admit card, Feb 16–Mar 31 dates, 600-mark pattern, 4th optional & SAMS +2/+3 guide.`,
     pathname: '/chse-board/',
     type: 'article',
     image: '/images/news/chse-odisha-admit-card-2027.jpg',
@@ -151,7 +151,7 @@ export default async function ChseBoardHubPage() {
         <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-[#475569] sm:text-base">{description}</p>
 
         <div className="mt-4 flex flex-wrap gap-2">
-          <a href="#chse-schedule-2027" className="rounded-full bg-[#fff3ee] px-3.5 py-1.5 text-xs font-semibold text-[#f35514] hover:bg-[#ffe4d9]">
+          <a href="#chse-schedule-2027" className="rounded-full bg-[#fff3ee] px-3.5 py-1.5 text-xs font-semibold text-[#c2410c] hover:bg-[#ffe4d9]">
             2027 Exam Schedule
           </a>
           <a href="#bse-vs-chse" className="rounded-full bg-[#f1f5f9] px-3.5 py-1.5 text-xs font-medium text-[#15803d] hover:bg-[#e2e8f0]">
@@ -163,7 +163,7 @@ export default async function ChseBoardHubPage() {
           <a href="#odisha-board-guides" className="rounded-full bg-[#f1f5f9] px-3.5 py-1.5 text-xs font-medium text-[#0f172a] hover:bg-[#e2e8f0]">
             All CHSE &amp; BSE Guides
           </a>
-          <Link prefetch={false} href="/tools/board-percentage-calculator/" className="rounded-full border border-[#e2e8f0] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#0f172a] hover:border-[#ffcab8] hover:text-[#f35514]">
+          <Link prefetch={false} href="/tools/board-percentage-calculator/" className="rounded-full border border-[#e2e8f0] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#0f172a] hover:border-[#ffcab8] hover:text-[#c2410c]">
             600-Mark % Calculator &rarr;
           </Link>
         </div>
@@ -175,7 +175,7 @@ export default async function ChseBoardHubPage() {
         compact
       />
 
-      <section id="chse-schedule-2027" aria-label="CHSE Odisha Plus Two 2027 Official Exam Schedule" className="space-y-3 scroll-mt-24">
+      <section id="chse-schedule-2027" aria-label="CHSE Odisha Plus Two 2027 Official Exam Schedule" className="space-y-3 scroll-mt-20 md:scroll-mt-28 lg:scroll-mt-32">
         <h2 className="text-xl font-semibold tracking-[-0.4px] text-[#0f172a]">
           CHSE Odisha +2 Exam Schedule (<span className="num-mono">{currentYear + 1}</span>) &amp; Stream-Wise Marks
         </h2>
@@ -185,46 +185,91 @@ export default async function ChseBoardHubPage() {
               <tr className="border-b border-[#e2e8f0]">
                 <th className="p-3.5">Event</th>
                 <th className="p-3.5">Schedule</th>
+                <th className="p-3.5">Status</th>
                 <th className="p-3.5">Official Portal / Note</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#e2e8f0]">
               <tr className="hover:bg-[#f8fafc]">
                 <td className="p-3.5 font-semibold text-[#0f172a]">Admit Card &amp; CNR Release</td>
-                <td className="num-mono p-3.5 text-[#15803d] font-semibold">Dec 16, 2026 (Released)</td>
-                <td className="p-3.5 text-[#475569]">SAMS e-Space (schools download); corrections: <code>coechseodisha@gmail.com</code></td>
+                <td className="num-mono p-3.5 text-[#15803d] font-semibold">Dec 16, 2026</td>
+                <td className="p-3.5"><span className="rounded-full bg-[#f0fdf4] px-2.5 py-0.5 text-xs font-semibold text-[#15803d]">Confirmed</span></td>
+                <td className="p-3.5 text-[#475569]">SAMS e-Space (schools download &amp; sign); error emails only to <code>coechseodisha@gmail.com</code></td>
               </tr>
               <tr className="hover:bg-[#f8fafc]">
                 <td className="p-3.5 font-semibold text-[#0f172a]">Internal Assessments</td>
-                <td className="num-mono p-3.5 text-[#475569]">Dec 22, 2026 – Jan 3, 2027</td>
-                <td className="p-3.5 text-[#475569]">Conducted at respective Higher Secondary Schools / Junior Colleges</td>
+                <td className="num-mono p-3.5 text-[#0f172a]">Dec 22, 2026 – Jan 3, 2027</td>
+                <td className="p-3.5"><span className="rounded-full bg-[#f0fdf4] px-2.5 py-0.5 text-xs font-semibold text-[#15803d]">Confirmed</span></td>
+                <td className="p-3.5 text-[#475569]">Higher Secondary Schools / Junior Colleges (+2 Science, Arts, Comm, Vocational)</td>
               </tr>
               <tr className="hover:bg-[#f8fafc]">
                 <td className="p-3.5 font-semibold text-[#0f172a]">Practical Examinations</td>
-                <td className="num-mono p-3.5 text-[#475569]">Jan 4 – Jan 16, 2027</td>
-                <td className="p-3.5 text-[#475569]">30-mark practical evaluation for Science &amp; lab subjects</td>
+                <td className="num-mono p-3.5 text-[#0f172a]">Jan 4 – Jan 16, 2027</td>
+                <td className="p-3.5"><span className="rounded-full bg-[#f0fdf4] px-2.5 py-0.5 text-xs font-semibold text-[#15803d]">Confirmed</span></td>
+                <td className="p-3.5 text-[#475569]">30-mark practicals (Science lab papers &amp; Vocational trade practicals)</td>
               </tr>
               <tr className="hover:bg-[#f8fafc]">
-                <td className="p-3.5 font-semibold text-[#0f172a]">Annual Theory Exams (+2)</td>
-                <td className="num-mono p-3.5 font-semibold text-[#f35514]">Feb 16 – Mar 31, 2027</td>
+                <td className="p-3.5 font-semibold text-[#0f172a]">Annual Theory Exams (+2 All Streams)</td>
+                <td className="num-mono p-3.5 font-semibold text-[#c2410c]">Feb 16 – Mar 31, 2027</td>
+                <td className="p-3.5"><span className="rounded-full bg-[#f0fdf4] px-2.5 py-0.5 text-xs font-semibold text-[#15803d]">Confirmed</span></td>
                 <td className="p-3.5 text-[#475569]">10:00 AM – 1:00 PM · Science, Arts, Commerce &amp; Vocational</td>
               </tr>
               <tr className="hover:bg-[#f8fafc]">
-                <td className="p-3.5 font-semibold text-[#0f172a]">Marks Breakdown (All Streams)</td>
+                <td className="p-3.5 font-semibold text-[#0f172a]">CHSE +2 Result &amp; Marks Release</td>
+                <td className="num-mono p-3.5 text-[#475569]">May 2027 (Expected)</td>
+                <td className="p-3.5"><span className="rounded-full bg-[#f1f5f9] px-2.5 py-0.5 text-xs font-semibold text-[#475569]">Expected</span></td>
+                <td className="p-3.5 text-[#475569]">Published on chseodisha.nic.in &amp; orissaresults.nic.in (+ DigiLocker)</td>
+              </tr>
+              <tr className="hover:bg-[#f8fafc]">
+                <td className="p-3.5 font-semibold text-[#0f172a]">Rechecking / Re-addition, Scrutiny &amp; Instant Exam</td>
+                <td className="num-mono p-3.5 text-[#475569]">May – June 2027 (~15-Day Window)</td>
+                <td className="p-3.5"><span className="rounded-full bg-[#f1f5f9] px-2.5 py-0.5 text-xs font-semibold text-[#475569]">Expected</span></td>
+                <td className="p-3.5 text-[#475569]">Apply online on chseodisha.nic.in for photocopy/re-addition; Instant Exam for 1-paper compartment</td>
+              </tr>
+              <tr className="hover:bg-[#f8fafc]">
+                <td className="p-3.5 font-semibold text-[#0f172a]">Marks Breakdown &amp; Vocational Stream</td>
                 <td className="num-mono p-3.5 text-[#475569]">600 Total (6 × 100)</td>
-                <td className="p-3.5 text-[#475569]">2 Compulsory Languages + 3 Core Electives + 1 Fourth Optional</td>
+                <td className="p-3.5"><span className="rounded-full bg-[#f0fdf4] px-2.5 py-0.5 text-xs font-semibold text-[#15803d]">Statutory</span></td>
+                <td className="p-3.5 text-[#475569]">2 Compulsory Languages + 3 Electives/Vocational Trades + 1 Fourth Optional; official PDFs at <a href="https://chseodisha.nic.in" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#c2410c] hover:underline">chseodisha.nic.in</a></td>
               </tr>
             </tbody>
           </table>
         </div>
+
+        <div className="grid grid-cols-1 gap-3 text-xs leading-relaxed text-[#475569] md:grid-cols-2">
+          <div className="card-editorial bg-[#f8fafc] p-4">
+            <h3 className="text-sm font-semibold text-[#0f172a]">Vocational Stream &amp; Rechecking / Scrutiny Workflow</h3>
+            <p className="mt-1">
+              Regular Vocational candidates follow the same Feb 16–Mar 31 theory and Jan 4–16 trade practical calendar. After May 2027 results, students can apply within the CHSE 15-day portal window on{' '}
+              <a href="https://chseodisha.nic.in" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#c2410c] hover:underline">
+                chseodisha.nic.in
+              </a>{' '}
+              for re-addition of marks, scanned answer script download, or Instant Supplementary Exam registration before SAMS +3 rounds lock.
+            </p>
+          </div>
+          <div className="card-editorial bg-[#f8fafc] p-4">
+            <h3 className="text-sm font-semibold text-[#0f172a]">Official CHSE vs BSE Odisha Authority &amp; Downloads</h3>
+            <p className="mt-1">
+              Remember: <strong className="text-[#0f172a]">CHSE Odisha</strong> (<a href="https://chseodisha.nic.in" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#c2410c] hover:underline">chseodisha.nic.in</a>) conducts Class 12 (+2) only, while{' '}
+              <Link href="/bse-odisha-10th/" className="font-semibold text-[#c2410c] hover:underline">
+                BSE Odisha
+              </Link>{' '}
+              (<a href="https://www.bseodisha.ac.in" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#c2410c] hover:underline">bseodisha.ac.in</a>) conducts Class 10 HSC Matric. Check our{' '}
+              <Link href="/chse-odisha-plus-2-syllabus-question-papers/" className="font-semibold text-[#c2410c] hover:underline">
+                CHSE +2 Syllabus &amp; PYQ Hub
+              </Link>{' '}
+              for subject blueprints.
+            </p>
+          </div>
+        </div>
       </section>
 
-      <section id="chse-vs-cbse" aria-label="CHSE Odisha Plus Two vs CBSE Class 12 Comparison" className="space-y-3 scroll-mt-24">
+      <section id="chse-vs-cbse" aria-label="CHSE Odisha Plus Two vs CBSE Class 12 Comparison" className="space-y-3 scroll-mt-20 md:scroll-mt-28 lg:scroll-mt-32">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <h2 className="text-xl font-semibold tracking-[-0.4px] text-[#0f172a]">
             CHSE Odisha +2 vs CBSE Class 12: Quick Comparison
           </h2>
-          <Link prefetch={false} href="/cbse-board/" className="text-xs font-semibold text-[#f35514] hover:underline">
+          <Link prefetch={false} href="/cbse-board/" className="text-xs font-semibold text-[#c2410c] hover:underline">
             Open Full CBSE 2027 Hub &rarr;
           </Link>
         </div>
@@ -268,7 +313,7 @@ export default async function ChseBoardHubPage() {
         </div>
       </section>
 
-      <section id="bse-vs-chse" aria-label="CHSE Odisha +2 vs BSE Odisha 10th Rules" className="space-y-3 scroll-mt-24">
+      <section id="bse-vs-chse" aria-label="CHSE Odisha +2 vs BSE Odisha 10th Rules" className="space-y-3 scroll-mt-20 md:scroll-mt-28 lg:scroll-mt-32">
         <h2 className="text-xl font-semibold tracking-[-0.4px] text-[#0f172a]">
           CHSE Odisha +2 vs BSE Odisha 10th (HSC) Pattern, Division &amp; Passing Norms (<span className="num-mono">{currentYear}</span>)
         </h2>
@@ -312,7 +357,7 @@ export default async function ChseBoardHubPage() {
         </div>
       </section>
 
-      <section id="odisha-board-guides" aria-label="CHSE +2 and BSE Odisha 10th Pillar Guides" className="space-y-3 scroll-mt-24">
+      <section id="odisha-board-guides" aria-label="CHSE +2 and BSE Odisha 10th Pillar Guides" className="space-y-3 scroll-mt-20 md:scroll-mt-28 lg:scroll-mt-32">
         <h2 className="text-xl font-semibold tracking-[-0.4px] text-[#0f172a]">
           All CHSE +2, BSE Odisha 10th, SAMS Admission &amp; Calculator Guides (<span className="num-mono">{academicSession}</span>)
         </h2>
@@ -328,24 +373,24 @@ export default async function ChseBoardHubPage() {
                 <div className="mt-1.5 text-sm font-semibold text-[#0f172a]">{bp.label}</div>
                 <p className="mt-1.5 text-xs text-[#475569] line-clamp-2">{bp.description}</p>
               </div>
-              <div className="mt-3 text-xs font-medium text-[#ff5522]">Open CHSE Guide &rarr;</div>
+              <div className="mt-3 text-xs font-medium text-[#c2410c]">Open CHSE Guide &rarr;</div>
             </Link>
           ))}
         </div>
       </section>
 
-      <section id="sams-pathways" aria-label="Odisha SAMS, OJEE and OSSP Links" className="card-editorial scroll-mt-24 bg-[#f8fafc] p-6">
+      <section id="sams-pathways" aria-label="Odisha SAMS, OJEE and OSSP Links" className="card-editorial scroll-mt-20 md:scroll-mt-28 lg:scroll-mt-32 bg-[#f8fafc] p-6">
         <h2 className="text-lg font-medium tracking-[-0.01em] text-[#0f172a]">
           Odisha College Admissions &amp; OSSP Scholarships After 10th / +2 (<span className="num-mono">{currentYear}</span>)
         </h2>
         <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <Link href="/sams-odisha-plus-2-admission/" className="card-editorial-hover p-4 text-sm font-semibold text-[#ff5522]">
+          <Link href="/sams-odisha-plus-2-admission/" className="card-editorial-hover p-4 text-sm font-semibold text-[#c2410c]">
             SAMS +2 Admission &rarr;
           </Link>
-          <Link href="/sams-odisha-plus-3-admission/" className="card-editorial-hover p-4 text-sm font-semibold text-[#ff5522]">
+          <Link href="/sams-odisha-plus-3-admission/" className="card-editorial-hover p-4 text-sm font-semibold text-[#c2410c]">
             SAMS +3 Degree Merit &rarr;
           </Link>
-          <Link href="/ojee-counselling-odisha/" className="card-editorial-hover p-4 text-sm font-semibold text-[#ff5522]">
+          <Link href="/ojee-counselling-odisha/" className="card-editorial-hover p-4 text-sm font-semibold text-[#c2410c]">
             OJEE Counselling Guide &rarr;
           </Link>
           <Link href="/ossp-odisha-scholarship-portal/" className="card-editorial-hover p-4 text-sm font-semibold text-[#15803d]">
@@ -366,7 +411,7 @@ export default async function ChseBoardHubPage() {
         </div>
         <div className="pt-2 text-xs text-[#475569]">
           Comparing CHSE +2 &amp; BSE 10th with national board norms?{' '}
-          <Link href="/boards/" className="font-medium text-[#ff5522] hover:underline">
+          <Link href="/boards/" className="font-medium text-[#c2410c] hover:underline">
             View Side-by-Side Board Comparison Matrix &rarr;
           </Link>
         </div>

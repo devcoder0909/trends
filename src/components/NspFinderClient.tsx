@@ -128,7 +128,7 @@ export function NspFinderClient({ schemes }: NspFinderClientProps) {
         {matching.length === 0 ? (
           <div className="card-editorial p-4 text-sm text-[#475569]">
             No central NSP scheme matched this exact combination. Remember: students domiciled in Odisha can also check{' '}
-            <Link href="/ossp-odisha-scholarship-portal/" className="font-medium text-[#ff5522] hover:underline">
+            <Link href="/ossp-odisha-scholarship-portal/" className="font-medium text-[#c2410c] hover:underline">
               OSSP Odisha State Scholarships (e-Medhabruti up to Rs 8L / Nirman Shramik / Krishi Vidya Nidhi)
             </Link>{' '}
             or check institution-specific schemes on{' '}
@@ -136,7 +136,7 @@ export function NspFinderClient({ schemes }: NspFinderClientProps) {
               href="https://scholarships.gov.in"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium text-[#ff5522] hover:underline"
+              className="font-medium text-[#c2410c] hover:underline"
             >
               scholarships.gov.in
             </a>
@@ -155,7 +155,7 @@ export function NspFinderClient({ schemes }: NspFinderClientProps) {
                         {s.amount}
                       </span>
                     </div>
-                    <div className="mt-1 text-xs font-medium text-[#ff5522]">{s.agency}</div>
+                    <div className="mt-1 text-xs font-medium text-[#c2410c]">{s.agency}</div>
                   </div>
                 </div>
                 <p className="mt-2 text-xs leading-relaxed text-[#475569]">{s.eligibility}</p>

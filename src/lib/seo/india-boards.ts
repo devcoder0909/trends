@@ -67,7 +67,7 @@ export const NATIONAL_AND_INTL_BOARDS: IndiaBoardJurisdiction[] = [
     classes: ['10', '12'],
     aliases: ['cbse', 'central board of secondary education', 'cbse class 10', 'cbse class 12', 'ncert', 'all india'],
     summary: 'Largest national school board in India under the Ministry of Education, following NCERT curriculum across Kendriya Vidyalayas, JNVs, and affiliated schools.',
-    detailHref: '/boards/cbse/',
+    detailHref: '/cbse-board/',
     boards: [
       {
         name: 'Central Board of Secondary Education',
@@ -407,7 +407,7 @@ export const STATE_BOARDS_DIRECTORY: IndiaBoardJurisdiction[] = [
     classes: ['10', '12'],
     aliases: ['odisha', 'bse odisha', 'chse odisha', 'chse', 'bse', 'hsc odisha', 'plus two', 'sams'],
     summary: 'BSE Odisha conducts HSC (Class 10) and CHSE Odisha conducts Annual Higher Secondary (+2 / Class 12).',
-    detailHref: '/boards/odisha/',
+    detailHref: '/chse-board/',
     boards: [
       { name: 'Board of Secondary Education, Odisha', shortName: 'BSE Odisha', level: 'Class 10 (HSC)', officialUrl: 'https://www.bseodisha.ac.in/', officialDomain: 'bseodisha.ac.in' },
       { name: 'Council of Higher Secondary Education, Odisha', shortName: 'CHSE Odisha', level: 'Class 12 (+2)', officialUrl: 'https://chseodisha.nic.in/', officialDomain: 'chseodisha.nic.in' },
@@ -662,12 +662,12 @@ const BASE_DEDICATED_BOARD_PROFILES: DedicatedBoardProfile[] = [
     secondaryDomain: 'cbseacademic.nic.in',
     secondaryLabel: 'Academic / SQP Portal',
     metaTitleCandidates: [
-      'CBSE Board 2026-27: Class 10 & 12 Syllabus, Dates & SQP',
-      'CBSE Board 2026-27: Guide, Pattern & Official Portals',
+      'CBSE Official Profile 2026-27: Governance & Bylaws',
+      'CBSE Board Registry: Regional Offices & Structure',
     ],
     metaDescription:
-      'Complete CBSE 2026-27 guide for Class 10 & 12: official cbse.gov.in portals, two-phase exam rules, 50% competency pattern, SQPs, and results.',
-    h1: 'CBSE Board (2026-27): Class 10 & 12 Syllabus, Exam Pattern & Official Portals',
+      'Official CBSE board governance profile (2026-27): statutory affiliation norms, Bhubaneswar & national regional offices, NCERT base, and exam bylaws.',
+    h1: 'CBSE Board Official Profile (2026-27): Statutory Structure, Affiliation & Regional Offices',
     overview:
       'The Central Board of Secondary Education (CBSE) is India’s largest national school education board under the Ministry of Education. Using NCERT textbooks across Kendriya Vidyalayas, Jawahar Navodaya Vidyalayas, and thousands of private schools in India and abroad, CBSE aligns closely with JEE Main, NEET UG, and CUET UG syllabi.',
     examSystem: [

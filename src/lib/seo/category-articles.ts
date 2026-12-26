@@ -231,7 +231,7 @@ export const CATEGORY_SEO_ARTICLES: Record<string, CategorySeoArticle> = {
             'Four-year B.Tech programs in Computer Science (CSE), AI & ML, ECE, Electrical, Mechanical, Mining, Metallurgical, and Civil Engineering form the backbone of undergraduate technical admissions across Odisha. Top NIRF 2025 Engineering institutions include ',
             l('NIT Rourkela (#13)', '/colleges/nit-rourkela/'),
             ', ',
-            l('SOA ITER (#22)', '/colleges/soa-university-bhubaneswar/'),
+            l('ITER Bhubaneswar — SOA (#22)', '/colleges/soa-university-iter-bhubaneswar/'),
             ', ',
             l('KIIT Bhubaneswar (#36)', '/colleges/kiit-bhubaneswar/'),
             ', ',
@@ -614,57 +614,49 @@ export const CATEGORY_SEO_ARTICLES: Record<string, CategorySeoArticle> = {
 
   'top-diploma-colleges-in-odisha': {
     key: 'top-diploma-colleges-in-odisha',
-    title: 'Top Diploma Colleges in Odisha 2026-27: Statewide Govt & Private Polytechnics',
+    title: 'Odisha Govt vs Private Diploma Fees, SDTE Fee Caps & OSSP Scholarships (2026-27)',
     sections: [
       {
-        heading: 'Which government and private polytechnics rank highest across Odisha?',
+        heading: 'How much do Government vs Private Polytechnic Diplomas cost in Odisha?',
         paragraphs: [
           [
-            'Across Odisha’s 30 districts, SCTE&VT-affiliated diploma engineering programmes cluster around flagship public polytechnics, state-university diploma wings, and private technical campuses anchored to Odisha’s steel, aluminium, power, and IT belts. Explore our dedicated ',
-            l('Top Diploma Colleges in Bhubaneswar', '/top-diploma-colleges-in-bhubaneswar/'),
-            ' directory for capital-city campuses, or review statewide leaders below.',
+            'Diploma fee affordability differs sharply between state-run polytechnics and private SCTE&VT institutes regulated by the Odisha Skill Development & Technical Education (SDTE) Fee Structure Committee. Review our complete ',
+            l('Odisha Polytechnic Colleges Matrix', '/polytechnic-colleges-in-odisha/'),
+            ' or ',
+            l('Bhubaneswar City Diploma Directory', '/top-diploma-colleges-in-bhubaneswar/'),
+            ' for campus-level branch availability.',
           ],
         ],
         bullets: [
           [
-            'Statewide Public Leaders: ',
+            'Government Polytechnics (~₹5,000–₹18,000/year): Flagships like ',
             l('Government Polytechnic, Bhubaneswar', '/colleges/government-polytechnic-bhubaneswar/'),
-            ' (Chandrasekharpur, ~₹17.70K fee, ₹4.75 LPA highest package) and ',
+            ' (~₹17.70K total 3-year tuition) and ',
             l('IGIT Sarang', '/colleges/igit-sarang/'),
-            ' (Dhenkanal diploma wing serving Angul–Talcher power and aluminium industries) anchor public polytechnic demand.',
+            ' deliver the strongest ROI statewide with subsidized tuition and hostel seats.',
           ],
           [
-            'Private & Multi-Campus Odisha Polytechnics: ',
-            l('Centurion University (CUTM)', '/colleges/centurion-university/'),
-            ' (Paralakhemundi & Bhubaneswar), ',
-            l('C.V. Raman Global University', '/colleges/cv-raman-global/'),
-            ', ',
-            l('Trident Academy', '/colleges/trident-academy/'),
-            ', ',
-            l('EAST', '/colleges/east-bhubaneswar/'),
-            ', ',
-            l('GITAM', '/colleges/gitam-bhubaneswar/'),
-            ', and ',
-            l('GIET Bhubaneswar', '/colleges/giet-bhubaneswar/'),
-            ' span core Mechanical, Electrical, Civil, Mining, and CSE branches.',
+            'Private & University Diploma Slabs (~₹26,000–₹70,000+/year): Self-financing campuses such as EAST (~₹79.50K), GITAM BBSR (~₹79.50K), Trident Academy (~₹90.00K), GIET/GIFT (~₹1.20L), GEC (~₹2.02L), CV Raman Global (~₹2.03L), and Centurion (~₹2.13L) fall under regulated/university fee brackets.',
           ],
         ],
       },
       {
-        heading: 'How does SAMS Odisha Diploma counselling work across Odisha districts?',
+        heading: 'Which Odisha scholarships reduce Diploma fees and how does DET discontinuation work?',
         paragraphs: [
           [
-            'DTE&T Odisha runs centralized online admissions for every government and private polytechnic in Odisha via skill.samsodisha.gov.in:',
+            'The standalone Diploma Entrance Test (DET) stands discontinued; all 1st-year Diploma seats admit 100% on Class 10 marks via skill.samsodisha.gov.in:',
           ],
         ],
         bullets: [
           [
-            '1st-Year Entry After Class 10: Minimum 35% aggregate in BSE Odisha HSC, CBSE, or ICSE Class 10 with selection based strictly on Class 10 merit (no separate state test) plus Odisha reservation norms.',
+            'OSSP Financial Relief for Diploma Students: Construction workers’ children under ',
+            l('Nirman Shramik Kalyan Yojana', '/ossp-odisha-scholarship-portal/'),
+            ' (labour welfare) and Post-Matric SC/ST/OBC students + Krishi Vidya Nidhi farmer wards substantially lower private diploma net cost.',
           ],
           [
-            'Lateral Entry & B.Tech Upgrade: +2 Science and ITI holders enter Semester 3 of the Diploma via SAMS Lateral Entry, and final-year Diploma graduates appear in ',
+            'Lateral Entry & B.Tech Upgrade: +2 Science/ITI entrants join Semester 3 via SAMS Lateral Entry, and diploma graduates write ',
             l('OJEE 2027', '/exams/ojee-2027/'),
-            ' for direct 2nd-year B.Tech seats statewide.',
+            ' for 2nd-year B.Tech seats.',
           ],
         ],
       },

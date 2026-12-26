@@ -17,7 +17,7 @@ export function CollegeActions({ slug, name }: { slug: string; name: string }) {
         aria-pressed={isSaved}
         className={`inline-flex min-h-[42px] items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition sm:min-h-0 ${
           isSaved
-            ? 'border border-[#ffcab8] bg-[#fff3ee] text-[#ff5522]'
+            ? 'border border-[#ffcab8] bg-[#fff3ee] text-[#c2410c]'
             : 'border border-[#e2e8f0] bg-white text-[#0f172a] hover:bg-[#f8fafc]'
         }`}
       >

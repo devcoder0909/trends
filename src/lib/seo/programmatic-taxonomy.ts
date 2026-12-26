@@ -116,6 +116,33 @@ export async function getAllProgrammaticCoursePages(): Promise<ProgrammaticCours
     const pvtCount = matching.length - govtCount;
 
     const cleanCourse = def.label;
+    const customCourseCopy: Record<string, { titleCandidates: string[]; h1: string; desc: string }> = {
+      btech: {
+        titleCandidates: [
+          `B.Tech Course Odisha ${academicSession}: Branches & OJEE`,
+          `B.Tech Branches & Eligibility in Odisha ${currentYear}`,
+        ],
+        h1: `B.Tech Course Guide, Branches & Odisha Admissions (${academicSession})`,
+        desc: `Complete B.Tech course guide for ${academicSession}: compare CSE, AI/ML, ECE, Mechanical & Civil branches, JoSAA/OJEE eligibility, fee slabs, and ${matching.length} Odisha colleges.`,
+      },
+      polytechnic: {
+        titleCandidates: [
+          `Polytechnic Diploma Course ${academicSession}: Branches & SAMS`,
+          `Diploma Engineering Guide Odisha ${currentYear}: SCTE&VT`,
+        ],
+        h1: `Polytechnic Diploma Course, Branches & SAMS Merit Guide (${academicSession})`,
+        desc: `Explore Odisha Polytechnic Diploma courses for ${academicSession}: Mechanical, Electrical, Civil & CSE branches, discontinued DET 10th merit via SAMS, and ${matching.length} institutes.`,
+      },
+      engineering: {
+        titleCandidates: [
+          `Engineering Courses & Branches Odisha ${academicSession}`,
+          `Engineering Degrees Guide Odisha ${currentYear}: BTech & MTech`,
+        ],
+        h1: `Engineering Courses, Branches & Admission Channels in Odisha (${academicSession})`,
+        desc: `Compare UG & PG Engineering courses (B.Tech, M.Tech, Diploma) across ${matching.length} Odisha colleges (${govtCount} Govt, ${pvtCount} Private) via JEE Main, OJEE & SAMS.`,
+      },
+    };
+    const custom = customCourseCopy[def.key];
     const baseTitle =
       def.kind === 'stream'
         ? `${cleanCourse} Colleges & Courses in Odisha ${academicSession}`
@@ -129,13 +156,17 @@ export async function getAllProgrammaticCoursePages(): Promise<ProgrammaticCours
       citySlug: null,
       matchingColleges: matching,
       availableCities,
-      titleCandidates: [
-        baseTitle,
-        `${cleanCourse} Courses & Colleges in Odisha ${currentYear}`,
-        `${cleanCourse} Directory Odisha (${currentYear}) - ${matching.length} Colleges`,
-      ],
-      description: `Compare ${matching.length} verified ${cleanCourse} colleges in Odisha (${govtCount} Govt, ${pvtCount} Private) for ${academicSession}, with fees, eligibility, and accepted exams.`,
-      h1: `${cleanCourse} Colleges & Programs in Odisha (${academicSession})`,
+      titleCandidates: custom
+        ? custom.titleCandidates
+        : [
+            baseTitle,
+            `${cleanCourse} Courses & Colleges in Odisha ${currentYear}`,
+            `${cleanCourse} Directory Odisha (${currentYear}) - ${matching.length} Colleges`,
+          ],
+      description:
+        custom?.desc ??
+        `Compare ${matching.length} verified ${cleanCourse} colleges in Odisha (${govtCount} Govt, ${pvtCount} Private) for ${academicSession}, with fees, eligibility, and accepted exams.`,
+      h1: custom?.h1 ?? `${cleanCourse} Colleges & Programs in Odisha (${academicSession})`,
       introParagraph:
         courseMeta?.overview ||
         `Browse ${matching.length} verified ${cleanCourse} colleges across Odisha, including ${govtCount} government/autonomous and ${pvtCount} private or deemed institutions.`,

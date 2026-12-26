@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { getScholarshipLogoUrl } from '@/lib/seo/scholarship-logos';
 
 interface ScholarshipLogoProps {
@@ -47,10 +47,15 @@ export function ScholarshipLogo({
   className = '',
 }: ScholarshipLogoProps) {
   const logoUrl = getScholarshipLogoUrl(id);
+  const imgRef = useRef<HTMLImageElement | null>(null);
   const [imgError, setImgError] = useState(false);
 
   useEffect(() => {
     setImgError(false);
+    const el = imgRef.current;
+    if (el && el.complete && el.naturalWidth === 0) {
+      setImgError(true);
+    }
   }, [logoUrl]);
 
   const sizeClass = SIZE_CLASSES[size];
@@ -59,11 +64,14 @@ export function ScholarshipLogo({
 
   return (
     <span
-      className={`inline-flex shrink-0 items-center justify-center overflow-hidden rounded-lg border border-slate-200 bg-white ${sizeClass} ${className}`}
+      className={`inline-flex shrink-0 items-center justify-center overflow-hidden rounded-lg border border-slate-200 ${
+        showImage ? 'bg-white' : 'bg-gradient-to-br from-[#fff3ee] to-[#f8fafc]'
+      } ${sizeClass} ${className}`}
     >
       {showImage ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
+          ref={imgRef}
           src={logoUrl as string}
           alt={`${name} official emblem`}
           width={px}
@@ -72,11 +80,14 @@ export function ScholarshipLogo({
           fetchPriority={priority ? 'high' : undefined}
           decoding="async"
           referrerPolicy="no-referrer"
+          onLoad={(e) => {
+            if (e.currentTarget.naturalWidth === 0) setImgError(true);
+          }}
           onError={() => setImgError(true)}
           className="h-full w-full object-contain p-1"
         />
       ) : (
-        <span aria-hidden="true" className="num-mono font-semibold tracking-tight text-[#334155]">
+        <span aria-hidden="true" className="num-mono font-bold tracking-tight text-[#0f172a]">
           {getScholarshipMonogram(name)}
         </span>
       )}

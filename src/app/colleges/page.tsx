@@ -102,7 +102,7 @@ export default async function CollegesIndexPage() {
         <div className="flex flex-wrap items-center gap-2 text-xs">
           <Link
             href="/colleges/odisha/"
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#ffcab8] bg-[#fff3ee] px-3 py-1.5 font-semibold text-[#ff5522] hover:bg-[#ffe4d9]"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#ffcab8] bg-[#fff3ee] px-3 py-1.5 font-semibold text-[#c2410c] hover:bg-[#ffe4d9]"
           >
             <MapPinIcon className="h-3.5 w-3.5" />
             <span>Odisha Colleges ({colleges.length})</span>
@@ -119,7 +119,7 @@ export default async function CollegesIndexPage() {
               <Link
                 key={st.key}
                 href={`/${slug}/`}
-                className="rounded-full border border-[#e2e8f0] bg-white px-3 py-1.5 font-semibold text-[#1e293b] hover:border-[#ffcab8] hover:text-[#ff5522]"
+                className="rounded-full border border-[#e2e8f0] bg-white px-3 py-1.5 font-semibold text-[#1e293b] hover:border-[#ffcab8] hover:text-[#c2410c]"
               >
                 {st.label}
               </Link>

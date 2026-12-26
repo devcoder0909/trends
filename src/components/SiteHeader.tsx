@@ -1016,7 +1016,7 @@ export function SiteHeader({ siteName }: SiteHeaderProps) {
               setMobileSearchOpen(true);
             }}
             aria-label="Search colleges, exams, boards, courses and news"
-            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-[#475569] transition hover:bg-[#f1f5f9] hover:text-[#f35514]"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-[#475569] transition hover:bg-[#f1f5f9] hover:text-[#c2410c]"
           >
             <SearchIcon className="h-5 w-5" />
           </button>
@@ -1061,7 +1061,7 @@ export function SiteHeader({ siteName }: SiteHeaderProps) {
                 setMobileSearchOpen(true);
               }}
               aria-label="Search colleges, exams, boards, courses and news"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-[#475569] transition hover:bg-[#f1f5f9] hover:text-[#f35514]"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-[#475569] transition hover:bg-[#f1f5f9] hover:text-[#c2410c]"
             >
               <SearchIcon className="h-5 w-5" />
             </button>
@@ -1069,11 +1069,11 @@ export function SiteHeader({ siteName }: SiteHeaderProps) {
               prefetch={false}
               href="/colleges/"
               aria-label={`Saved shortlist (${shortlistedSlugs.length})`}
-              className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-lg border border-[#e2e8f0] bg-[#f8fafc] px-2.5 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#f35514]"
+              className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-lg border border-[#e2e8f0] bg-[#f8fafc] px-2.5 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#c2410c]"
             >
-              <BookmarkIcon className="h-3.5 w-3.5 text-[#f35514]" filled={shortlistedSlugs.length > 0} />
+              <BookmarkIcon className="h-3.5 w-3.5 text-[#c2410c]" filled={shortlistedSlugs.length > 0} />
               <span>Saved</span>
-              <span className="num-mono rounded-full bg-white px-1.5 py-0.5 text-[11px] text-[#f35514]">
+              <span className="num-mono rounded-full bg-white px-1.5 py-0.5 text-[11px] text-[#c2410c]">
                 {shortlistedSlugs.length}
               </span>
             </Link>
@@ -1102,7 +1102,8 @@ export function SiteHeader({ siteName }: SiteHeaderProps) {
               <SearchIcon className="ml-2 h-4 w-4 shrink-0 text-[#94a3b8]" />
               <input
                 ref={desktopSearchInputRef}
-                type="search"
+                type="text"
+                inputMode="search"
                 role="combobox"
                 aria-expanded={searchOpen}
                 aria-controls="desktop-search-listbox"
@@ -1135,7 +1136,7 @@ export function SiteHeader({ siteName }: SiteHeaderProps) {
               />
               <button
                 type="submit"
-                className="shrink-0 rounded-md bg-[#f35514] px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-[#9a3412] sm:text-sm"
+                className="shrink-0 rounded-md bg-[#c2410c] px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-[#9a3412] sm:text-sm"
               >
                 Search
               </button>
@@ -1166,7 +1167,7 @@ export function SiteHeader({ siteName }: SiteHeaderProps) {
                         setActiveResultIdx(-1);
                         desktopSearchInputRef.current?.focus();
                       }}
-                      className="font-semibold text-[#f35514] hover:underline"
+                      className="font-semibold text-[#c2410c] hover:underline"
                     >
                       Clear
                     </button>
@@ -1215,7 +1216,7 @@ export function SiteHeader({ siteName }: SiteHeaderProps) {
                           </div>
                           <ArrowRightIcon
                             className={`h-3.5 w-3.5 shrink-0 transition ${
-                              isSelected ? 'text-[#f35514]' : 'text-[#94a3b8]'
+                              isSelected ? 'text-[#c2410c]' : 'text-[#94a3b8]'
                             }`}
                           />
                         </Link>
@@ -1241,11 +1242,11 @@ export function SiteHeader({ siteName }: SiteHeaderProps) {
 
           <Link prefetch={false}
             href="/colleges/"
-            className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-lg border border-[#e2e8f0] bg-[#f8fafc] px-3 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#f35514]"
+            className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-lg border border-[#e2e8f0] bg-[#f8fafc] px-3 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#c2410c]"
           >
-            <BookmarkIcon className="h-3.5 w-3.5 text-[#f35514]" filled={shortlistedSlugs.length > 0} />
+            <BookmarkIcon className="h-3.5 w-3.5 text-[#c2410c]" filled={shortlistedSlugs.length > 0} />
             <span>Saved</span>
-            <span className="num-mono rounded-full bg-white px-1.5 py-0.5 text-[11px] text-[#f35514]">
+            <span className="num-mono rounded-full bg-white px-1.5 py-0.5 text-[11px] text-[#c2410c]">
               {shortlistedSlugs.length}
             </span>
           </Link>
@@ -1277,8 +1278,8 @@ export function SiteHeader({ siteName }: SiteHeaderProps) {
                       }}
                       className={`inline-flex items-center gap-1 whitespace-nowrap border-b-2 px-2.5 py-2.5 text-xs font-medium tracking-wide transition lg:px-3 ${
                         isActive
-                          ? 'border-orange-600 text-orange-600'
-                          : 'border-transparent text-slate-800 hover:border-orange-600 hover:text-orange-600'
+                          ? 'border-[#c2410c] text-[#c2410c]'
+                          : 'border-transparent text-slate-800 hover:border-[#c2410c] hover:text-[#c2410c]'
                       }`}
                     >
                       <span>{cat.label}</span>
@@ -1307,8 +1308,8 @@ export function SiteHeader({ siteName }: SiteHeaderProps) {
                           onClick={() => setActiveSectionIdx(idx)}
                           className={`flex w-full items-center justify-between px-4 py-2.5 text-left text-xs font-semibold transition ${
                             selected
-                              ? 'border-l-4 border-orange-600 bg-white text-orange-600'
-                              : 'text-slate-700 hover:bg-white hover:text-orange-600'
+                              ? 'border-l-4 border-[#c2410c] bg-white text-[#c2410c]'
+                              : 'text-slate-700 hover:bg-white hover:text-[#c2410c]'
                           }`}
                         >
                           <span>{sec.label}</span>
@@ -1333,7 +1334,7 @@ export function SiteHeader({ siteName }: SiteHeaderProps) {
                             clearHoverTimers();
                             setActiveMenuId(null);
                           }}
-                          className="flex items-center justify-between rounded-lg px-3 py-1.5 text-sm font-medium text-slate-800 transition hover:bg-orange-50 hover:text-orange-600"
+                          className="flex items-center justify-between rounded-lg px-3 py-1.5 text-sm font-medium text-slate-800 transition hover:bg-orange-50 hover:text-[#c2410c]"
                         >
                           <span>{item.label}</span>
                           <ChevronRightIcon className="h-3.5 w-3.5 shrink-0 opacity-45" />
@@ -1359,10 +1360,10 @@ export function SiteHeader({ siteName }: SiteHeaderProps) {
                                 clearHoverTimers();
                                 setActiveMenuId(null);
                               }}
-                              className="flex items-center justify-between rounded-lg px-3 py-1.5 text-sm font-medium text-slate-800 transition hover:bg-white hover:text-orange-600"
+                              className="flex items-center justify-between rounded-lg px-3 py-1.5 text-sm font-medium text-slate-800 transition hover:bg-white hover:text-[#c2410c]"
                             >
                               <span>{feat.label}</span>
-                              <ArrowRightIcon className="h-3.5 w-3.5 shrink-0 text-orange-600 opacity-75" />
+                              <ArrowRightIcon className="h-3.5 w-3.5 shrink-0 text-[#c2410c] opacity-85" />
                             </a>
                           ) : (
                             <Link prefetch={false}
@@ -1371,10 +1372,10 @@ export function SiteHeader({ siteName }: SiteHeaderProps) {
                                 clearHoverTimers();
                                 setActiveMenuId(null);
                               }}
-                              className="flex items-center justify-between rounded-lg px-3 py-1.5 text-sm font-medium text-slate-800 transition hover:bg-white hover:text-orange-600"
+                              className="flex items-center justify-between rounded-lg px-3 py-1.5 text-sm font-medium text-slate-800 transition hover:bg-white hover:text-[#c2410c]"
                             >
                               <span>{feat.label}</span>
-                              <ArrowRightIcon className="h-3.5 w-3.5 shrink-0 text-orange-600 opacity-75" />
+                              <ArrowRightIcon className="h-3.5 w-3.5 shrink-0 text-[#c2410c] opacity-85" />
                             </Link>
                           )}
                         </li>
@@ -1450,7 +1451,7 @@ export function SiteHeader({ siteName }: SiteHeaderProps) {
                     setActiveResultIdx(-1);
                     mobileSearchInputRef.current?.focus();
                   }}
-                  className="font-semibold text-[#f35514] hover:underline"
+                  className="font-semibold text-[#c2410c] hover:underline"
                 >
                   Clear
                 </button>
@@ -1496,7 +1497,7 @@ export function SiteHeader({ siteName }: SiteHeaderProps) {
                             )}
                           </div>
                         </div>
-                        <ArrowRightIcon className="h-3.5 w-3.5 shrink-0 text-[#f35514]" />
+                        <ArrowRightIcon className="h-3.5 w-3.5 shrink-0 text-[#c2410c]" />
                       </Link>
                     );
                   })}
@@ -1577,7 +1578,7 @@ export function SiteHeader({ siteName }: SiteHeaderProps) {
                       <Link prefetch={false}
                         href={cat.href}
                         onClick={() => setMobileMenuOpen(false)}
-                        className="flex min-h-[44px] flex-1 items-center px-2 text-sm font-semibold text-[#0f172a] hover:text-[#f35514]"
+                        className="flex min-h-[44px] flex-1 items-center px-2 text-sm font-semibold text-[#0f172a] hover:text-[#c2410c]"
                       >
                         {cat.label}
                       </Link>
@@ -1586,9 +1587,9 @@ export function SiteHeader({ siteName }: SiteHeaderProps) {
                         onClick={() => toggleMobileCategory(cat.id)}
                         aria-expanded={isOpen}
                         aria-label={`Toggle ${cat.label} links`}
-                        className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-[#475569] hover:bg-[#f8fafc] hover:text-[#f35514]"
+                        className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-[#475569] hover:bg-[#f8fafc] hover:text-[#c2410c]"
                       >
-                        <ChevronDownIcon className={`h-4 w-4 transition-transform ${isOpen ? 'rotate-180 text-[#f35514]' : ''}`} />
+                        <ChevronDownIcon className={`h-4 w-4 transition-transform ${isOpen ? 'rotate-180 text-[#c2410c]' : ''}`} />
                       </button>
                     </div>
 
@@ -1600,7 +1601,7 @@ export function SiteHeader({ siteName }: SiteHeaderProps) {
                               key={lnk.href}
                               href={lnk.href}
                               onClick={() => setMobileMenuOpen(false)}
-                              className="flex min-h-[40px] items-center justify-between rounded-lg px-3 py-1.5 text-xs font-medium text-[#1e293b] hover:bg-white hover:text-[#f35514]"
+                              className="flex min-h-[40px] items-center justify-between rounded-lg px-3 py-1.5 text-xs font-medium text-[#1e293b] hover:bg-white hover:text-[#c2410c]"
                             >
                               <span>{lnk.label}</span>
                               <ChevronRightIcon className="h-3.5 w-3.5 shrink-0 text-[#94a3b8]" />
@@ -1610,7 +1611,7 @@ export function SiteHeader({ siteName }: SiteHeaderProps) {
                               key={lnk.href}
                               href={lnk.href}
                               onClick={() => setMobileMenuOpen(false)}
-                              className="flex min-h-[40px] items-center justify-between rounded-lg px-3 py-1.5 text-xs font-medium text-[#1e293b] hover:bg-white hover:text-[#f35514]"
+                              className="flex min-h-[40px] items-center justify-between rounded-lg px-3 py-1.5 text-xs font-medium text-[#1e293b] hover:bg-white hover:text-[#c2410c]"
                             >
                               <span>{lnk.label}</span>
                               <ChevronRightIcon className="h-3.5 w-3.5 shrink-0 text-[#94a3b8]" />
@@ -1630,7 +1631,7 @@ export function SiteHeader({ siteName }: SiteHeaderProps) {
                 onClick={() => setMobileMenuOpen(false)}
                 className="inline-flex min-h-[44px] items-center justify-center gap-1 rounded-lg border border-[#e2e8f0] bg-white px-2 text-xs font-semibold text-[#0f172a]"
               >
-                <BookmarkIcon className="h-3.5 w-3.5 text-[#f35514]" filled={shortlistedSlugs.length > 0} />
+                <BookmarkIcon className="h-3.5 w-3.5 text-[#c2410c]" filled={shortlistedSlugs.length > 0} />
                 <span>Saved ({shortlistedSlugs.length})</span>
               </Link>
               <Link prefetch={false}
@@ -1643,7 +1644,7 @@ export function SiteHeader({ siteName }: SiteHeaderProps) {
               <Link prefetch={false}
                 href="/compare/"
                 onClick={() => setMobileMenuOpen(false)}
-                className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#f35514] px-2 text-xs font-semibold text-white"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#c2410c] px-2 text-xs font-semibold text-white"
               >
                 Compare
               </Link>

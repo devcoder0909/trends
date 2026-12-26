@@ -160,7 +160,7 @@ export default async function CollegeCutoffPage({
                     <td className="text-[#475569]">{row.category}</td>
                     <td className="text-[#475569]">{row.round}</td>
                     <td className="num-mono text-[#475569]">{row.year}</td>
-                    <td className="num-mono font-semibold text-[#f35514]">
+                    <td className="num-mono font-semibold text-[#c2410c]">
                       {typeof row.closingRank === 'number'
                         ? row.closingRank.toLocaleString('en-IN')
                         : row.closingRank}
@@ -177,7 +177,7 @@ export default async function CollegeCutoffPage({
                 href={cutoffRows[0].sourceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-semibold text-[#f35514] hover:underline"
+                className="font-semibold text-[#c2410c] hover:underline"
               >
                 {new URL(cutoffRows[0].sourceUrl).hostname} ↗
               </a>
@@ -200,10 +200,39 @@ export default async function CollegeCutoffPage({
         <p className="text-sm text-[#475569]">
           <strong className="font-semibold text-[#0f172a]">Selection Process:</strong> {college.admission.selectionProcess.value ?? 'Counseling round merit allocation.'}
         </p>
-        <p className="text-xs leading-relaxed text-[#64748b]">
+        <p className="text-xs leading-relaxed text-[#475569]">
           Opening and closing ranks vary by category, domicile quota, and round. Consult official JoSAA, OJEE, MCC, or
           institutional counseling releases for exact {admissionYear} round-wise ranks.
         </p>
+
+        <div className="table-shell mt-3" data-hscroll="true">
+          <table className="data-table">
+            <thead>
+              <tr>
+                <th>Counselling Factor</th>
+                <th>{focusName} Verified Rule / Scope</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td className="font-semibold text-[#0f172a]">Institution Type</td>
+                <td className="text-[#475569]">{college.ownership} · {college.institutionType} ({college.cityName}, Odisha)</td>
+              </tr>
+              <tr>
+                <td className="font-semibold text-[#0f172a]">Counselling Authority</td>
+                <td className="text-[#475569]">{master?.admissionChannel || college.admission.admissionAuthority.value || 'Centralized / Institutional Portal'}</td>
+              </tr>
+              <tr>
+                <td className="font-semibold text-[#0f172a]">Quota &amp; Reservation Impact</td>
+                <td className="text-[#475569]">Home State vs Other State / All-India quotas, category reservations (UR, EWS, OBC/SEBC, SC, ST), and special/spot rounds govern final closing rank shifts.</td>
+              </tr>
+              <tr>
+                <td className="font-semibold text-[#0f172a]">Documents Required at Reporting</td>
+                <td className="text-[#475569]">Scorecard &amp; Rank Card, Provisional Allotment Letter, Class 10 &amp; 12 Marksheets, Domicile/Caste Certificate (if applicable), and Photo ID.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </section>
 
       {toolLinks.length > 0 && (
@@ -217,7 +246,7 @@ export default async function CollegeCutoffPage({
               <Link
                 key={tool.href}
                 href={tool.href}
-                className="inline-flex items-center rounded-lg bg-[#ff5522] px-4 py-2 text-xs font-medium text-white transition hover:bg-[#e04416]"
+                className="inline-flex items-center rounded-lg bg-[#c2410c] px-4 py-2 text-xs font-medium text-white transition hover:bg-[#9a3412]"
               >
                 {tool.label} &rarr;
               </Link>
@@ -227,10 +256,10 @@ export default async function CollegeCutoffPage({
       )}
 
       <div className="flex flex-wrap gap-3 text-sm font-medium">
-        <Link href={`/colleges/${college.slug}/courses/`} className="rounded-full bg-[#f1f5f9] px-4 py-2 text-[#ff5522] hover:bg-[#e2e8f0]">
+        <Link href={`/colleges/${college.slug}/courses/`} className="rounded-full bg-[#f1f5f9] px-4 py-2 text-[#c2410c] hover:bg-[#e2e8f0]">
           View {focusName} Courses &amp; Intake &rarr;
         </Link>
-        <Link href={`/colleges/${college.slug}/fees/`} className="rounded-full bg-[#f1f5f9] px-4 py-2 text-[#ff5522] hover:bg-[#e2e8f0]">
+        <Link href={`/colleges/${college.slug}/fees/`} className="rounded-full bg-[#f1f5f9] px-4 py-2 text-[#c2410c] hover:bg-[#e2e8f0]">
           View {focusName} Fees &rarr;
         </Link>
       </div>

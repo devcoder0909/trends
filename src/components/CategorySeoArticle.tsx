@@ -10,7 +10,7 @@ function renderSegments(segments: InlineSegment[]) {
       <Link
         key={`${seg.href}-${idx}`}
         href={seg.href}
-        className="font-semibold text-[#ff5522] hover:underline"
+        className="font-semibold text-[#c2410c] hover:underline"
       >
         {seg.text}
       </Link>
@@ -28,7 +28,7 @@ export function CategorySeoArticle({ article }: CategorySeoArticleProps) {
   return (
     <article
       aria-label={article.title}
-      className="mt-3 space-y-3 border-t border-slate-100 pt-3 text-xs leading-relaxed text-[#475569] sm:text-sm"
+      className="mt-4 space-y-3 border-t border-slate-100 pt-4 text-xs leading-relaxed text-[#475569] sm:text-sm"
     >
       <h2 className="text-base font-semibold tracking-tight text-[#0f172a] sm:text-lg">
         {article.title}

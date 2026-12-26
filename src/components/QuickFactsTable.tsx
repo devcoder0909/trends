@@ -51,12 +51,12 @@ export function QuickFactsTable({
                       href={row.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-semibold text-[#ff5522] hover:underline"
+                      className="font-semibold text-[#c2410c] hover:underline"
                     >
                       {row.value}
                     </a>
                   ) : (
-                    <a href={row.href} className="font-semibold text-[#ff5522] hover:underline">
+                    <a href={row.href} className="font-semibold text-[#c2410c] hover:underline">
                       {row.value}
                     </a>
                   )

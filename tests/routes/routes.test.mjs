@@ -457,7 +457,7 @@ test('CBSE Board Exams 2027 hub and child pages render SSR tables, micro-FAQs, f
   assert.equal(cbseHub.includes('href="/cbse-class-12/"'), true, '/cbse-board/ must link directly to /cbse-class-12/');
 
   const chseHubCheck = await fs.readFile(path.resolve('out/chse-board/index.html'), 'utf8');
-  assert.equal(chseHubCheck.includes('CHSE Odisha 10th &amp; 12th (+2) 2027'), true, '/chse-board/ title must target 10th & 12th');
+  assert.equal(chseHubCheck.includes('CHSE +2 (12th) &amp; BSE 10th Odisha 2027'), true, '/chse-board/ title must accurately target CHSE +2 (12th) & BSE 10th');
   assert.equal(chseHubCheck.includes('href="/bse-odisha-10th/"'), true, '/chse-board/ must link directly to /bse-odisha-10th/');
   assert.equal(chseHubCheck.includes('href="/chse-odisha-plus-2/"'), true, '/chse-board/ must link directly to /chse-odisha-plus-2/');
 
@@ -687,7 +687,7 @@ test('unified /search-index.json covers news, exams, courses, boards, tools, and
     ['BJB College', '/colleges/bjb-autonomous-college-bhubaneswar/'],
     ['bjb clg', '/colleges/bjb-autonomous-college-bhubaneswar/'],
     ['SOA', '/colleges/soa-university-bhubaneswar/'],
-    ['ITER', '/colleges/soa-university-bhubaneswar/'],
+    ['ITER', '/colleges/soa-university-iter-bhubaneswar/'],
     ['Ravenshaw', '/colleges/ravenshaw-university-cuttack/'],
     ['Utkal', '/colleges/utkal-university-bhubaneswar/'],
     ['OJEE', '/exams/ojee/'],
