@@ -361,7 +361,7 @@ export function getPresetForSlug(slug: string, lockCity?: string): Partial<Filte
   if (s === 'engineering' || s === 'engineering-colleges-odisha' || s.startsWith('engineering-colleges-')) {
     return { ...base, stream: 'Engineering' };
   }
-  if (s === 'btech' || s === 'btech-colleges-odisha' || s === 'btech-colleges-bhubaneswar' || s === 'btech-colleges-odisha-low-fees' || s === 'ojee-engineering-colleges-odisha') {
+  if (s === 'btech' || s === 'btech-colleges-odisha' || s === 'btech-colleges-bhubaneswar' || s === 'btech-colleges-odisha-low-fees' || s === 'ojee-engineering-colleges-odisha' || s === 'top-cse-colleges-in-bhubaneswar') {
     return {
       ...base,
       stream: 'Engineering',

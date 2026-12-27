@@ -18,6 +18,7 @@ dist/
 # Reports & temporary collected artifacts
 reports/
 .cache/
+.wrangler/
 scripts/collect/.tmp/
 
 # OS & editor files

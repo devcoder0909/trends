@@ -7,7 +7,22 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       {
-        userAgent: ['Googlebot', 'Bingbot', 'OAI-SearchBot', 'PerplexityBot', 'Claude-SearchBot', '*'],
+        userAgent: [
+          'Googlebot',
+          'Bingbot',
+          'OAI-SearchBot',
+          'ChatGPT-User',
+          'ClaudeBot',
+          'Claude-SearchBot',
+          'Claude-User',
+          'PerplexityBot',
+          'Perplexity-User',
+          'GPTBot',
+          'Google-Extended',
+          'Applebot-Extended',
+          'CCBot',
+          '*',
+        ],
         allow: '/',
         disallow: [
           '/api/',
@@ -21,6 +36,7 @@ export default function robots(): MetadataRoute.Robots {
           '/*?exam=*',
           '/*?sort=*',
           '/*?q=*',
+          '/*?filter=*',
         ],
       },
     ],

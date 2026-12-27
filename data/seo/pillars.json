@@ -1883,6 +1883,75 @@
           "ownership": "Private"
         }
       ]
+    },
+    {
+      "slug": "top-cse-colleges-in-bhubaneswar",
+      "priority": 11,
+      "primaryKeyword": "best cse colleges in bhubaneswar",
+      "secondaryKeywords": [
+        "top cse colleges in bhubaneswar",
+        "cse placements bhubaneswar",
+        "btech cse colleges in bhubaneswar",
+        "cse average package bhubaneswar",
+        "computer science engineering bhubaneswar salary"
+      ],
+      "searchIntent": "Commercial / Branch Placement & ROI",
+      "titleTemplate": "Best CSE Colleges in Bhubaneswar {SESSION}: Salary & Cutoff",
+      "h1Template": "Best CSE Colleges in Bhubaneswar ({SESSION}): Placement Report, Salaries & Cutoffs",
+      "metaTemplate": "Compare Best CSE Colleges in Bhubaneswar {SESSION}: IIT, IIIT, OUTR, KIIT, SOA ITER, Silicon & Trident placement reports, median packages & cutoffs.",
+      "editorialNote": "Verified {SESSION} guide to the best Computer Science & Engineering (CSE) colleges in Bhubaneswar: analyze Infocity and Info Valley tech hiring, verified placement packages from IIT Bhubaneswar (₹74.3L highest / ₹14L median), IIIT Bhubaneswar (₹7.8L median), OUTR (₹6.7L–7.0L avg), KIIT (₹8.5L avg), SOA ITER (₹5.7L median), Silicon & Trident, plus JEE Main and OJEE cutoffs.",
+      "rankedColleges": [
+        {
+          "rank": 1,
+          "slug": "iit-bhubaneswar",
+          "ownership": "Government"
+        },
+        {
+          "rank": 2,
+          "slug": "iiit-bhubaneswar",
+          "ownership": "Government"
+        },
+        {
+          "rank": 3,
+          "slug": "outr-bhubaneswar",
+          "ownership": "Government"
+        },
+        {
+          "rank": 4,
+          "slug": "kiit-bhubaneswar",
+          "ownership": "Private"
+        },
+        {
+          "rank": 5,
+          "slug": "soa-university-bhubaneswar",
+          "ownership": "Private"
+        },
+        {
+          "rank": 6,
+          "slug": "cv-raman-global",
+          "ownership": "Private"
+        },
+        {
+          "rank": 7,
+          "slug": "silicon-university-bhubaneswar",
+          "ownership": "Private"
+        },
+        {
+          "rank": 8,
+          "slug": "trident-academy",
+          "ownership": "Private"
+        },
+        {
+          "rank": 9,
+          "slug": "gita-autonomous",
+          "ownership": "Private"
+        },
+        {
+          "rank": 10,
+          "slug": "gift-autonomous",
+          "ownership": "Private"
+        }
+      ]
     }
   ],
   "pillarPages": [

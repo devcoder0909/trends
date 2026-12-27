@@ -14,6 +14,7 @@ import {
 import type { CollegeCourseOffering } from '@/lib/data/types';
 import { getComparisonPages } from '@/lib/seo/pillars';
 import { getCollegeMainMetadata } from '@/lib/seo/college-meta';
+import { getCollegeEditorialGuide } from '@/lib/seo/college-guides';
 import { resolveExamHref } from '@/lib/exam-links';
 import { compareLinksFor, relatedColleges, smartTitle } from '@/lib/seo/seo-core';
 import { buildCanonical, SITE_NAME } from '@/lib/seo/meta';
@@ -170,7 +171,12 @@ export default async function CollegeProfilePage({
   ]);
   if (!college) notFound();
 
-  const { currentYear, academicSession } = getSeoYear();
+  const { currentYear, academicSession, admissionYear } = getSeoYear();
+  const editorialGuide = getCollegeEditorialGuide(college.slug, {
+    currentYear,
+    academicSession,
+    admissionYear,
+  });
   const focusName = college.shortName || college.name;
   const stats = extractCollegeDisplayStats(college, seedMap.get(college.slug), master);
   const canonical = buildCanonical(`/colleges/${college.slug}/`);
@@ -259,7 +265,7 @@ export default async function CollegeProfilePage({
     },
   ];
 
-  const faqs: FaqItem[] = [
+  const baseFaqs: FaqItem[] = [
     ...(feeFaqs.length > 0
       ? [
           {
@@ -308,6 +314,10 @@ export default async function CollegeProfilePage({
         ]
       : []),
   ];
+
+  const faqs: FaqItem[] = editorialGuide
+    ? editorialGuide.faqs
+    : baseFaqs;
 
   const relatedCompact = relatedColleges(college, allCompact, 3);
   const directComparisons = compareLinksFor(college.slug, allComparisons);
@@ -743,6 +753,136 @@ export default async function CollegeProfilePage({
           </span>
         </div>
       </section>
+
+      {editorialGuide && (
+        <section id="deep-review" aria-label={editorialGuide.title} className="card-editorial scroll-mt-20 space-y-5 p-5 sm:p-6">
+          <div className="space-y-2 border-b border-[#f1f5f9] pb-4">
+            <h2 className="text-lg font-semibold tracking-[-0.2px] text-[#0f172a] sm:text-xl">
+              {editorialGuide.title}
+            </h2>
+            <p className="text-sm leading-relaxed text-[#334155]">
+              {editorialGuide.quickAnswer.map((seg, i) =>
+                typeof seg === 'string' ? (
+                  seg
+                ) : seg.external ? (
+                  <a
+                    key={i}
+                    href={seg.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-[#c2410c] hover:underline"
+                  >
+                    {seg.text}
+                  </a>
+                ) : (
+                  <Link key={i} href={seg.href} className="font-semibold text-[#c2410c] hover:underline">
+                    {seg.text}
+                  </Link>
+                ),
+              )}
+            </p>
+          </div>
+
+          <div className="table-shell bg-white" data-hscroll="true">
+            <table className="data-table">
+              <thead>
+                <tr>
+                  <th>Parameter</th>
+                  <th>{editorialGuide.summaryTable.caption}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {editorialGuide.summaryTable.rows.map((row) => (
+                  <tr key={row.parameter}>
+                    <td className="font-semibold text-[#0f172a]">{row.parameter}</td>
+                    <td className="text-[#475569]">
+                      {row.value.map((seg, i) =>
+                        typeof seg === 'string' ? (
+                          seg
+                        ) : seg.external ? (
+                          <a
+                            key={i}
+                            href={seg.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="font-semibold text-[#c2410c] hover:underline"
+                          >
+                            {seg.text}
+                          </a>
+                        ) : (
+                          <Link key={i} href={seg.href} className="font-semibold text-[#c2410c] hover:underline">
+                            {seg.text}
+                          </Link>
+                        ),
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+            {editorialGuide.sections.map((section) => (
+              <div key={section.heading} className="space-y-2.5">
+                <h3 className="text-base font-semibold tracking-tight text-[#0f172a]">
+                  {section.heading}
+                </h3>
+                {section.paragraphs.map((para, pIdx) => (
+                  <p key={pIdx} className="text-sm leading-relaxed text-[#475569]">
+                    {para.map((seg, i) =>
+                      typeof seg === 'string' ? (
+                        seg
+                      ) : seg.external ? (
+                        <a
+                          key={i}
+                          href={seg.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-semibold text-[#c2410c] hover:underline"
+                        >
+                          {seg.text}
+                        </a>
+                      ) : (
+                        <Link key={i} href={seg.href} className="font-semibold text-[#c2410c] hover:underline">
+                          {seg.text}
+                        </Link>
+                      ),
+                    )}
+                  </p>
+                ))}
+                {section.bullets && section.bullets.length > 0 && (
+                  <ul className="list-disc space-y-1.5 pl-4 text-sm text-[#475569]">
+                    {section.bullets.map((b, bIdx) => (
+                      <li key={bIdx} className="leading-relaxed">
+                        {b.map((seg, i) =>
+                          typeof seg === 'string' ? (
+                            seg
+                          ) : seg.external ? (
+                            <a
+                              key={i}
+                              href={seg.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="font-semibold text-[#c2410c] hover:underline"
+                            >
+                              {seg.text}
+                            </a>
+                          ) : (
+                            <Link key={i} href={seg.href} className="font-semibold text-[#c2410c] hover:underline">
+                              {seg.text}
+                            </Link>
+                          ),
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {directComparisons.length > 0 && (
         <section aria-label="Head-to-head comparisons" className="card-editorial p-5">

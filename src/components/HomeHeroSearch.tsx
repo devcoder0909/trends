@@ -177,6 +177,8 @@ export function HomeHeroSearch() {
       <form
         role="search"
         onSubmit={handleSubmit}
+        toolname="search_education_hub_navigation"
+        tooldescription="Search TrendingRightNow for colleges, entrance exams, CBSE and state school boards, scholarships, and interactive calculators."
         className="flex w-full items-center gap-2 rounded-xl border border-slate-300/90 bg-white p-1.5 shadow-[0_2px_8px_rgba(15,23,42,0.05)] transition focus-within:border-[#c2410c] focus-within:ring-2 focus-within:ring-[#ffcab8]/70"
       >
         <span className="pl-2 text-[#64748b]" aria-hidden="true">
@@ -184,8 +186,10 @@ export function HomeHeroSearch() {
         </span>
         <input
           ref={inputRef}
+          name="query"
           type="text"
           inputMode="search"
+          toolparamdescription="Keywords for a college (e.g. KIIT, AIIMS, OUTR), entrance exam (JEE Main, NEET UG, OJEE), board (CBSE, CHSE), or calculator."
           value={query}
           onFocus={() => {
             setOpen(true);

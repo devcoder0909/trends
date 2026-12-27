@@ -1,15 +1,27 @@
 export type InlineSegment = string | { text: string; href?: string };
 
+export interface CategorySeoSectionTable {
+  headers: string[];
+  rows: InlineSegment[][][];
+}
+
 export interface CategorySeoSection {
   heading: string;
   paragraphs: InlineSegment[][];
+  table?: CategorySeoSectionTable;
   bullets?: InlineSegment[][];
+}
+
+export interface CategorySeoFaq {
+  question: string;
+  answer: string;
 }
 
 export interface CategorySeoArticle {
   key: string;
   title: string;
   sections: CategorySeoSection[];
+  faqs?: CategorySeoFaq[];
 }
 
 function l(text: string, href: string): InlineSegment {
@@ -213,7 +225,15 @@ export const CATEGORY_SEO_ARTICLES: Record<string, CategorySeoArticle> = {
         heading: "Which Odisha cities host top engineering campuses and recruiters?",
         paragraphs: [
           [
-            'Major clusters operate in Bhubaneswar (IIT, IIIT, OUTR, KIIT, SOA, CGU, Silicon), Rourkela (NIT Rourkela, BPUT headquarters), Sambalpur-Burla (VSSUT), Berhampur (PMEC, NIST), and Cuttack (DRIEMS, ABIT). Graduates enter IT services, semiconductor & R&D roles, public sector undertakings (NALCO, SAIL, NTPC, Tata Steel), and GATE-funded postgraduate research.',
+            'Major clusters operate in ',
+            l('Bhubaneswar Engineering Colleges', '/engineering/bhubaneswar/'),
+            ' (IIT, IIIT, OUTR, KIIT, SOA, CGU, Silicon, and ',
+            l('Trident Academy', '/colleges/trident-academy/'),
+            '), Rourkela (NIT Rourkela, BPUT headquarters), Sambalpur-Burla (VSSUT), Berhampur (PMEC, NIST), and Cuttack (DRIEMS, ABIT). Branch seekers can also inspect our ',
+            l('Best CSE Colleges in Bhubaneswar Salary Report', '/top-cse-colleges-in-bhubaneswar/'),
+            ' and ',
+            l('Top M.Tech Colleges in Odisha Guide', '/top-mtech-colleges-in-odisha/'),
+            '.',
           ],
         ],
       },
@@ -318,7 +338,11 @@ export const CATEGORY_SEO_ARTICLES: Record<string, CategorySeoArticle> = {
         heading: "Which Odisha cities offer the strongest B.Tech placements and CSE scope?",
         paragraphs: [
           [
-            'Bhubaneswar hosts the highest concentration of IT & CSE B.Tech colleges, Rourkela leads heavy-industry and NIT R&D placements, Sambalpur-Burla excels in core engineering PSUs, and Berhampur serves southern Odisha. Software engineering, cloud architecture, embedded systems, and steel/aluminium/mining core sectors drive graduate hiring.',
+            'Explore ',
+            l('B.Tech Colleges in Bhubaneswar', '/btech/bhubaneswar/'),
+            ' and our ',
+            l('Best CSE Colleges in Bhubaneswar Salary Report', '/top-cse-colleges-in-bhubaneswar/'),
+            ' for capital IT hiring, while Rourkela leads heavy-industry NIT placements and Sambalpur-Burla excels in core PSU engineering.',
           ],
         ],
       },
@@ -614,113 +638,479 @@ export const CATEGORY_SEO_ARTICLES: Record<string, CategorySeoArticle> = {
 
   'top-diploma-colleges-in-odisha': {
     key: 'top-diploma-colleges-in-odisha',
-    title: 'Odisha Govt vs Private Diploma Fees, SDTE Fee Caps & OSSP Scholarships (2026-27)',
+    title: 'Best Diploma Engineering Colleges in Odisha (2026-27): SAMS Merit, Core Branches & ROI Guide',
     sections: [
       {
-        heading: 'How much do Government vs Private Polytechnic Diplomas cost in Odisha?',
+        heading: 'Why pursue a Diploma in Engineering across Odisha’s industrial corridors?',
         paragraphs: [
           [
-            'Diploma fee affordability differs sharply between state-run polytechnics and private SCTE&VT institutes regulated by the Odisha Skill Development & Technical Education (SDTE) Fee Structure Committee. Review our complete ',
-            l('Odisha Polytechnic Colleges Matrix', '/polytechnic-colleges-in-odisha/'),
-            ' or ',
-            l('Bhubaneswar City Diploma Directory', '/top-diploma-colleges-in-bhubaneswar/'),
-            ' for campus-level branch availability.',
+            'Odisha drives Eastern India’s industrial growth across steel, aluminium, power generation, and IT services. Therefore, enrolling in one of the best diploma engineering colleges in Odisha creates a fast, affordable 3-year pathway into floor-ready engineering careers.',
+          ],
+          [
+            'Meanwhile, heavy industrial hubs in Angul, Jharsuguda, Kalinganagar, and Paradeep operate around the clock and hire thousands of Junior Engineers (JEs). Major employers such as Tata Steel, Vedanta, JSPL, NALCO, and Mahanadi Coalfields regularly recruit practical polytechnic graduates ahead of general science peers.',
           ],
         ],
         bullets: [
           [
-            'Government Polytechnics (~₹5,000–₹18,000/year): Flagships like ',
+            'Top Statewide Government Polytechnics: ',
             l('Government Polytechnic, Bhubaneswar', '/colleges/government-polytechnic-bhubaneswar/'),
-            ' (~₹17.70K total 3-year tuition) and ',
+            ' (~₹17.70K verified 3-year tuition, packages up to ₹4.75 LPA) and ',
             l('IGIT Sarang', '/colleges/igit-sarang/'),
-            ' deliver the strongest ROI statewide with subsidized tuition and hostel seats.',
+            ' headline low-cost public engineering diplomas across Civil, Mechanical, Electrical, Electronics, and Computer Science.',
           ],
           [
-            'Private & University Diploma Slabs (~₹26,000–₹70,000+/year): Self-financing campuses such as EAST (~₹79.50K), GITAM BBSR (~₹79.50K), Trident Academy (~₹90.00K), GIET/GIFT (~₹1.20L), GEC (~₹2.02L), CV Raman Global (~₹2.03L), and Centurion (~₹2.13L) fall under regulated/university fee brackets.',
+            'Key Criteria Before Locking Choices: Verify NBA program accreditation, hands-on CNC and electrical machines laboratories, active 6-month industrial MoUs, and dedicated polytechnic job fairs. You can also filter capital-city options on ',
+            l('Top Diploma Colleges in Bhubaneswar', '/top-diploma-colleges-in-bhubaneswar/'),
+            ' or browse ',
+            l('Odisha Polytechnic Campuses', '/polytechnic-colleges-in-odisha/'),
+            '.',
           ],
         ],
       },
       {
-        heading: 'Which Odisha scholarships reduce Diploma fees and how does DET discontinuation work?',
+        heading: 'Which Diploma Engineering branches, fee slabs, and recruiters offer the best ROI?',
         paragraphs: [
           [
-            'The standalone Diploma Entrance Test (DET) stands discontinued; all 1st-year Diploma seats admit 100% on Class 10 marks via skill.samsodisha.gov.in:',
+            'Branch demand in Odisha depends heavily on regional plant hiring and Bhubaneswar IT expansion. Specifically, Mechanical, Electrical, and Mining diplomas command strong core-sector demand, whereas Computer Science suits urban IT support roles.',
+          ],
+        ],
+        table: {
+          headers: ['Diploma Branch / Track', 'Primary Odisha Recruiters', 'Fee Benchmark (3 Yrs)', 'Starter Junior Engineer ROI'],
+          rows: [
+            [
+              ['Mechanical & Electrical'],
+              ['Tata Steel, JSPL, Vedanta, L&T, OPTCL contractors'],
+              ['Govt ~₹17.7K · Pvt ₹79.5K–₹2.13L'],
+              ['₹2.5L–₹4.5L/yr private; eligible for SSC JE & RRB JE'],
+            ],
+            [
+              ['Mining & Metallurgical'],
+              ['Mahanadi Coalfields (MCL), NALCO, SAIL steel plants'],
+              ['Govt state quota subsidized slabs'],
+              ['High PSU & mineral-belt absorption across Angul–Rourkela'],
+            ],
+            [
+              ['Computer Science & IT'],
+              ['TCS, Tech Mahindra, Bhubaneswar InfoCity support teams'],
+              ['Govt ~₹17.7K · Pvt ₹79.5K–₹2.03L'],
+              ['Software testing, network admin, or OJEE B.Tech Lateral Entry'],
+            ],
+          ],
+        },
+      },
+      {
+        heading: 'How does SAMS Odisha Diploma admission work after DET discontinuation?',
+        paragraphs: [
+          [
+            'Odisha discontinued the standalone Diploma Entrance Test (DET) for regular 1st-year engineering admissions. Instead, DTE&T Odisha runs centralized, transparent merit seat allotment on skill.samsodisha.gov.in strictly from Class 10 board percentages.',
+          ],
+          [
+            'First, Class 10 (BSE HSC, CBSE, or ICSE) students need 35% aggregate marks including Math, Science, and English, with no upper age limit. Next, +2 Science and ITI graduates apply for 2nd-year Lateral Entry on SAMS, while passing diploma holders unlock direct 2nd-year B.Tech seats through ',
+            l('OJEE 2027 Lateral Entry', '/exams/ojee-2027/'),
+            ' and ',
+            l('OJEE Counselling Odisha', '/ojee-counselling-odisha/'),
+            '.',
           ],
         ],
         bullets: [
           [
-            'OSSP Financial Relief for Diploma Students: Construction workers’ children under ',
-            l('Nirman Shramik Kalyan Yojana', '/ossp-odisha-scholarship-portal/'),
-            ' (labour welfare) and Post-Matric SC/ST/OBC students + Krishi Vidya Nidhi farmer wards substantially lower private diploma net cost.',
+            'Tuition Waivers & Financial Aid: Eligible families reduce private diploma costs (`EAST ~₹79.50K`, `GITAM BBSR ~₹79.50K`, `Trident ~₹90K`, `GIET ~₹1.20L`, `Centurion ~₹2.13L`) through Post-Matric and Nirman Shramik scholarships on the ',
+            l('OSSP Odisha Scholarship Portal', '/ossp-odisha-scholarship-portal/'),
+            '.',
           ],
           [
-            'Lateral Entry & B.Tech Upgrade: +2 Science/ITI entrants join Semester 3 via SAMS Lateral Entry, and diploma graduates write ',
-            l('OJEE 2027', '/exams/ojee-2027/'),
-            ' for 2nd-year B.Tech seats.',
+            'Public-Sector Exam Eligibility: Three-year SCTE&VT diploma holders directly qualify for SSC Junior Engineer (JE), RRB JE Railways, Odisha PWD, and OPTCL technical recruitments.',
           ],
         ],
       },
     ],
   },
 
-  'btech-colleges-in-bhubaneswar': {
-    key: 'btech-colleges-in-bhubaneswar',
-    title: 'B.Tech Colleges in Bhubaneswar 2026-27: IIT, IIIT, OUTR, KIIT & SOA Guide',
+  'engineering-colleges-in-bhubaneswar': {
+    key: 'engineering-colleges-in-bhubaneswar',
+    title: 'Top 10 Engineering Colleges in Bhubaneswar (2026-27): Placements, Fees & NIRF Guide',
     sections: [
       {
-        heading: 'Which are the top B.Tech colleges in Bhubaneswar by NIRF 2025 rank and ownership?',
+        heading: 'Why Bhubaneswar leads Eastern India as a B.Tech and M.Tech hub',
         paragraphs: [
           [
-            'Bhubaneswar concentrates Odisha’s highest density of Institute of National Importance, State Government, Deemed, and Autonomous engineering campuses—spanning Jatni (Argul), Gothapatna, Ghatikia, Patia, and Khandagiri. Unlike other Odisha cities, Bhubaneswar lets JEE Main, JEE Advanced, OJEE, and private entrance aspirants access premier research and IT placement corridors within a single city. Compare all ',
-            l('Bhubaneswar colleges side by side', '/colleges-bhubaneswar/'),
-            ' or check state hubs via ',
-            l('B.Tech Colleges in Odisha', '/btech-colleges-odisha/'),
-            '.',
-          ],
-        ],
-        bullets: [
-          [
-            'Central & State Public Flagships in Bhubaneswar: ',
-            l('IIT Bhubaneswar', '/colleges/iit-bhubaneswar/'),
-            ' (NIRF 2025 Engineering #39 via JEE Advanced), ',
-            l('OUTR Bhubaneswar', '/colleges/outr-bhubaneswar/'),
-            ' (formerly CET Ghatikia — Odisha’s flagship public technical university via JEE Main / OJEE), and ',
-            l('IIIT Bhubaneswar', '/colleges/iiit-bhubaneswar/'),
-            ' (Gothapatna — PPP Tech University via JEE Main / OJEE).',
+            'Bhubaneswar has grown into Eastern India’s premier engineering and IT corridor, anchoring campus recruitment from TCS, Infosys, Wipro, Tech Mahindra, Microsoft, and Deloitte. Consequently, the top 10 engineering colleges in Bhubaneswar convert Infocity and Info Valley tech proximity directly into Pre-Placement Offers (PPOs) and core R&D careers.',
           ],
           [
-            'Deemed & Private Universities in Bhubaneswar: ',
-            l('SOA University (ITER)', '/colleges/soa-university-bhubaneswar/'),
-            ' (NIRF 2025 Engineering #22 via SAAT / JEE Main), ',
-            l('KIIT Bhubaneswar', '/colleges/kiit-bhubaneswar/'),
-            ' (NIRF 2025 Engineering #36 via KIITEE / JEE Main), ',
-            l('C.V. Raman Global University', '/colleges/cv-raman-global/'),
-            ', and ',
-            l('Silicon University', '/colleges/silicon-university-bhubaneswar/'),
+            'However, smart applicants bypass marketing brochures and weigh verified median salaries, NIRF 2025 rankings, NAAC grades, and total multi-year tuition together. For dedicated IT branch benchmarks, also inspect our ',
+            l('Best CSE Colleges in Bhubaneswar Salary Report', '/top-cse-colleges-in-bhubaneswar/'),
+            ' and ',
+            l('Top M.Tech Colleges in Odisha Guide', '/top-mtech-colleges-in-odisha/'),
             '.',
           ],
         ],
       },
       {
-        heading: 'How much do B.Tech fees and placement packages vary across Bhubaneswar?',
+        heading: 'Top 10 Engineering Colleges in Bhubaneswar (2026-27 Verified Benchmarks)',
         paragraphs: [
           [
-            'Bhubaneswar spans subsidized State Government tuition to Deemed University fee bands, making verified ROI comparisons essential before locking JoSAA, OJEE, or private choices:',
+            'Specifically, this table compares central Institutes of National Importance, State Government universities, NIRF-ranked deemed universities, and high-ROI BPUT autonomous campuses located across Bhubaneswar:',
+          ],
+        ],
+        table: {
+          headers: ['Rank & Institute', 'Type & Rank', 'Entrance Route', 'B.Tech Fees (Ref)', 'Verified Placement Benchmark'],
+          rows: [
+            [
+              ['#1 ', l('IIT Bhubaneswar', '/colleges/iit-bhubaneswar/')],
+              ['Govt INI · NIRF Engg #39'],
+              [l('JEE Advanced 2027', '/exams/jee-advanced-2027/')],
+              ['₹8.00L–₹11.30L'],
+              ['Median ₹14.0L · Avg ₹18.9L–19.4L'],
+            ],
+            [
+              ['#2 ', l('IIIT Bhubaneswar', '/colleges/iiit-bhubaneswar/')],
+              ['State Govt PPP Univ'],
+              [l('JEE Main 2027', '/exams/jee-main-2027/')],
+              ['~₹13.04L'],
+              ['Median ₹7.8L · Avg ₹8.50L'],
+            ],
+            [
+              ['#3 ', l('OUTR Bhubaneswar (CET)', '/colleges/outr-bhubaneswar/')],
+              ['State Govt · NAAC A'],
+              ['JEE Main / ', l('OJEE', '/exams/ojee-2027/')],
+              ['₹3.21L (Govt ref)'],
+              ['Avg ₹6.7L–7.0L (Top Govt ROI)'],
+            ],
+            [
+              ['#4 ', l('SOA University (ITER)', '/colleges/soa-university-bhubaneswar/')],
+              ['Deemed · NIRF #22 · A++'],
+              [l('SAAT 2027', '/exams/saat-2027/'), ' / JEE Main'],
+              ['₹9.40L–₹12.60L tuition'],
+              ['Median ₹5.7L · Avg ₹5.75L–6.75L'],
+            ],
+            [
+              ['#5 ', l('KIIT Bhubaneswar', '/colleges/kiit-bhubaneswar/')],
+              ['Deemed · NIRF #36 · A++'],
+              [l('KIITEE 2027', '/exams/kiitee-2027/'), ' / JEE Main'],
+              ['₹14.0L–₹18.51L'],
+              ['Avg ₹8.5L · Median ₹6.5L–9.0L'],
+            ],
+            [
+              ['#6 ', l('C.V. Raman Global University', '/colleges/cv-raman-global/')],
+              ['Private Univ · NIRF #95'],
+              ['CGET / JEE Main / OJEE'],
+              ['₹7.0L–₹12.29L'],
+              ['Avg ₹4.5L–6.5L'],
+            ],
+            [
+              ['#7 ', l('Silicon University', '/colleges/silicon-university-bhubaneswar/')],
+              ['Private Univ · NIRF 201–300'],
+              ['JEE Main / OJEE'],
+              ['~₹9.81L'],
+              ['Median ₹4.0L–4.5L · Avg ₹5.0L–7.0L'],
+            ],
+            [
+              ['#8 ', l('Trident Academy of Technology', '/colleges/trident-academy/')],
+              ['Private BPUT · NAAC B+'],
+              ['OJEE / JEE Main'],
+              ['~₹3.40L–₹4.00L'],
+              ['Median ₹4.50L (NIRF 2025 UG)'],
+            ],
+            [
+              ['#9 ', l('GITA Autonomous College', '/colleges/gita-autonomous/')],
+              ['Private Autonomous'],
+              ['OJEE / JEE Main'],
+              ['~₹3.24L–₹3.60L'],
+              ['Structured BPUT/IT drive ROI'],
+            ],
+            [
+              ['#10 ', l('GIFT Autonomous College', '/colleges/gift-autonomous/')],
+              ['Private Autonomous'],
+              ['OJEE / JEE Main'],
+              ['~₹3.00L–₹3.60L'],
+              ['Affordable B.Tech & TFW seats'],
+            ],
+          ],
+        },
+      },
+      {
+        heading: 'How to avoid admission myths and prepare for Day-Zero recruiters',
+        paragraphs: [
+          [
+            'Many engineering aspirants hurt their career ROI by believing common counselling myths. For instance, autonomous status alone never guarantees stronger coding outcomes than disciplined BPUT-affiliated colleges such as ',
+            l('Trident Academy', '/colleges/trident-academy/'),
+            '.',
+          ],
+          [
+            'Furthermore, never judge an institute solely by one advertised highest international package. Instead, check median CTC, batch placement ratio, and Day-Zero readiness in DSA, Cloud Computing (AWS/Azure), Full-Stack React/Node.js, and AI/ML tracks via ',
+            l('OJEE Counselling & Cutoffs', '/ojee-counselling-odisha/'),
+            ' and ',
+            l('Odisha B.Tech Cutoffs', '/odisha-btech-cutoff-jee-main/'),
+            '.',
           ],
         ],
         bullets: [
           [
-            'High-ROI Public Tuition: ',
-            l('OUTR Bhubaneswar', '/colleges/outr-bhubaneswar/'),
-            ' offers full-program State Government B.Tech tuition around ₹1.0L–₹1.4L (and ~₹12.8L/4yr self-sustaining/specialised tracks), while ',
-            l('IIT Bhubaneswar', '/colleges/iit-bhubaneswar/'),
-            ' reports verified NIRF median packages backed by central scholarships.',
+            'Entrance Pathways Explained: JEE Main All-India/State quotas and JoSAA control IIT, IIIT, and NIT Rourkela seats, while ',
+            l('OJEE Counselling', '/ojee-counselling-odisha/'),
+            ' allots state-quota seats in OUTR and affiliated Bhubaneswar BPUT/autonomous institutes.',
           ],
           [
-            'Deemed & Autonomous Packages: Compare verified B.Tech fees, hostel options, and placement tracks on ',
+            'M.Tech & Scholarship Boosts: Postgraduates access ₹12,400/month AICTE GATE stipends at IIT, IIIT, and OUTR, whereas UG families cut net costs via OJEE TFW and ',
+            l('OSSP Odisha Scholarships', '/ossp-odisha-scholarship-portal/'),
+            '.',
+          ],
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Which is the No. 1 engineering college in Bhubaneswar?',
+        answer:
+          'IIT Bhubaneswar ranks as the clear #1 engineering institute in Bhubaneswar (NIRF 2025 Engineering #39), offering central INI research facilities and verified ₹14.0 LPA median (₹18.9L–₹19.4L average) campus packages.',
+      },
+      {
+        question: 'What is the average placement package in Bhubaneswar engineering colleges?',
+        answer:
+          'Verified averages range from ₹5.75L–₹8.5L at leading deemed universities like SOA (ITER) and KIIT, ₹6.7L–₹8.5L at state institutions like OUTR and IIIT Bhubaneswar, and ₹18.9L–₹19.4L overall at IIT Bhubaneswar.',
+      },
+      {
+        question: 'Do private engineering colleges in Bhubaneswar accept JEE Main?',
+        answer:
+          'Yes. Top private universities and autonomous colleges—including KIIT, SOA (ITER), C.V. Raman Global University, Silicon University, Trident Academy, GITA, and GIFT—fill designated B.Tech seats directly from JEE Main ranks.',
+      },
+      {
+        question: 'Which is better for CSE: ITER (SOA University) or KIIT Bhubaneswar?',
+        answer:
+          'Both hold NIRF Top 40 Engineering ranks (#22 and #36). KIIT attracts higher peak corporate volume and ₹8.5L average B.Tech offers, whereas ITER (SOA) provides lower baseline tuition slabs with consistent IT/core recruitment.',
+      },
+      {
+        question: 'Is OJEE mandatory for B.Tech admission in Odisha?',
+        answer:
+          'No—OJEE is not mandatory for 1st-year B.Tech if you hold a valid JEE Main score. However, you must register in centralized OJEE counselling on ojee.nic.in to claim Odisha state-quota seats in OUTR, state colleges, and affiliated private institutes.',
+      },
+      {
+        question: 'Which college records the highest placement package in Bhubaneswar?',
+        answer:
+          'IIT Bhubaneswar leads with verified domestic packages reaching ₹74.3 LPA. Among private deemed universities, KIIT reports peak offers of ₹44L–₹53L+ and SOA ITER up to ₹43L–₹46L.',
+      },
+    ],
+  },
+
+  'btech-colleges-in-bhubaneswar': {
+    key: 'btech-colleges-in-bhubaneswar',
+    title: 'B.Tech Colleges in Bhubaneswar 2026-27: Fee ROI, Specializations & JoSAA/OJEE Guide',
+    sections: [
+      {
+        heading: 'How do 4-year B.Tech fee tiers compare across Bhubaneswar campuses?',
+        paragraphs: [
+          [
+            'Bhubaneswar lets B.Tech applicants choose across three distinct tuition bands—subsidized State Government universities, affordable BPUT autonomous/private colleges, and NIRF-ranked deemed campuses. As a result, comparing net 4-year fees against verified median salaries protects families from over-borrowing.',
+          ],
+          [
+            'First, review ',
+            l('OUTR Bhubaneswar', '/colleges/outr-bhubaneswar/'),
+            ' (~₹3.21L regular State Govt fees vs ~₹6.7L–₹7.0L average salary) for top ROI. Next, compare affordable private options like ',
+            l('Trident Academy', '/colleges/trident-academy/'),
+            ' (~₹3.40L–₹4.00L total) and ',
+            l('Silicon University', '/colleges/silicon-university-bhubaneswar/'),
+            ' (~₹9.81L) against full university guides on ',
             l('KIIT vs SOA University', '/compare/kiit-vs-soa-university/'),
+            '.',
+          ],
+        ],
+      },
+      {
+        heading: 'Which B.Tech specializations deliver strong Infocity PPO conversions?',
+        paragraphs: [
+          [
+            'Standard Computer Science now branches into high-growth tracks including Artificial Intelligence & Machine Learning (AI/ML), Data Science, Cybersecurity, and Cloud Engineering. Moreover, Infocity and Info Valley tech parks allow 7th-semester Bhubaneswar undergraduates to complete live internships that convert into Pre-Placement Offers (PPOs).',
+          ],
+        ],
+        bullets: [
+          [
+            'Software & AI Branch Deep Dive: Inspect verified CSE-specific salary averages, hiring sectors, and peak domestic CTC on our ',
+            l('Best CSE Colleges in Bhubaneswar Report', '/top-cse-colleges-in-bhubaneswar/'),
+            '.',
+          ],
+          [
+            'Broader Engineering & PG Pathways: View all city rankings on ',
+            l('Top 10 Engineering Colleges in Bhubaneswar', '/engineering/bhubaneswar/'),
+            ' or check postgraduate GATE routes via ',
+            l('M.Tech Colleges in Bhubaneswar', '/mtech/bhubaneswar/'),
+            '.',
+          ],
+          [
+            'State Quotas & Tuition Waivers: Claim 5% TFW zero-tuition seats through ',
+            l('OJEE Counselling', '/ojee-counselling-odisha/'),
+            ' and stack annual aid via ',
+            l('OSSP Odisha Scholarships', '/ossp-odisha-scholarship-portal/'),
+            '.',
+          ],
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Which Bhubaneswar B.Tech colleges offer the best low-fee ROI?',
+        answer:
+          'OUTR Bhubaneswar (Ghatikia) delivers top public ROI (~₹3.21L regular tuition vs ₹6.7L–₹7.0L average CTC), while Trident Academy (~₹3.40L–₹4.00L), GITA, and GIFT lead affordable private options.',
+      },
+      {
+        question: 'Can OJEE rank holders enter Silicon University, OUTR, and Trident B.Tech seats?',
+        answer:
+          'First-year B.Tech seats allocate through JEE Main inside OJEE centralized counselling on ojee.nic.in, whereas Diploma holders write OJEE directly for 2nd-year B.Tech Lateral Entry into OUTR, Silicon, CGU, and Trident.',
+      },
+    ],
+  },
+
+  'mtech-colleges-in-bhubaneswar': {
+    key: 'mtech-colleges-in-bhubaneswar',
+    title: 'M.Tech Colleges in Bhubaneswar 2026-27: GATE Stipend ROI, COAP & OJEE PGAT Guide',
+    sections: [
+      {
+        heading: 'Which Bhubaneswar M.Tech colleges offer funded GATE research vs private seats?',
+        paragraphs: [
+          [
+            'Bhubaneswar concentrates Odisha’s premier M.Tech specializations across VLSI & Embedded Systems, Power Systems, AI & Data Science, and Structural Engineering. Crucially, full-time GATE-qualified scholars receive the ₹12,400/month MoE/AICTE teaching assistantship (~₹2.97L over 24 months), offsetting most public tuition fees.',
+          ],
+        ],
+        bullets: [
+          [
+            'Public M.Tech Research Campuses: ',
+            l('IIT Bhubaneswar', '/colleges/iit-bhubaneswar/'),
+            ' (~₹2.19L via GATE COAP), ',
+            l('OUTR Bhubaneswar', '/colleges/outr-bhubaneswar/'),
+            ' (~₹1.70L via GATE/OJEE PGAT), ',
+            l('IIIT Bhubaneswar', '/colleges/iiit-bhubaneswar/'),
+            ' (~₹5.71L), ',
+            l('Utkal University', '/colleges/utkal-university-bhubaneswar/'),
+            ', and ',
+            l('OUAT Bhubaneswar', '/colleges/ouat-bhubaneswar/'),
+            '.',
+          ],
+          [
+            'Deemed & Private M.Tech Options: ',
+            l('Silicon University', '/colleges/silicon-university-bhubaneswar/'),
+            ' (~₹3.11L), ',
+            l('KIIT Bhubaneswar', '/colleges/kiit-bhubaneswar/'),
+            ' (~₹5.63L), ',
+            l('SOA University', '/colleges/soa-university-bhubaneswar/'),
+            ' (~₹6.55L), ',
+            l('Trident Academy', '/colleges/trident-academy/'),
+            ', and GEC/GIFT Autonomous accept GATE scores first, followed by ',
+            l('OJEE PGAT 2027', '/exams/ojee-2027/'),
             ' and ',
-            l('Silicon University vs CV Raman Global', '/compare/silicon-vs-cv-raman-global/'),
+            l('GATE 2027 Cutoffs', '/exams/gate-2027/'),
+            '. Compare statewide campuses on ',
+            l('Top M.Tech Colleges in Odisha', '/top-mtech-colleges-in-odisha/'),
+            '.',
+          ],
+        ],
+      },
+    ],
+  },
+
+  'top-cse-colleges-in-bhubaneswar': {
+    key: 'top-cse-colleges-in-bhubaneswar',
+    title: 'Best CSE Colleges in Bhubaneswar (2026-27): Placement Report, Median Salaries & Cutoffs',
+    sections: [
+      {
+        heading: 'Why Bhubaneswar’s Infocity corridor drives record CSE placement offers',
+        paragraphs: [
+          [
+            'Bhubaneswar—widely recognized as the Silicon Valley of the East—continues expanding campus hiring as TCS, Infosys, Wipro, Accenture, and Deloitte scale engineering centers in Infocity and Info Valley. Consequently, students graduating from the best CSE colleges in Bhubaneswar access high-value software, AI/ML, cloud, and FinTech roles without leaving Eastern India.',
+          ],
+          [
+            'Moreover, top recruiters now prioritize product-based engineering and specialized tech stacks over generic mass hiring. Therefore, active GitHub repositories, MERN full-stack builds, Data Engineering projects, and semester-long Infocity internships have pushed Pre-Placement Offers (PPOs) sharply upward.',
+          ],
+        ],
+      },
+      {
+        heading: 'Verified CSE Campus Placement & Fee Benchmarks in Bhubaneswar (2026-27)',
+        paragraphs: [
+          [
+            'Specifically, this verified comparison tracks median/average compensation and total B.Tech tuition across public INIs, state tech universities, deemed campuses, and BPUT colleges in Bhubaneswar:',
+          ],
+        ],
+        table: {
+          headers: ['Bhubaneswar CSE Campus', 'NIRF / NAAC', 'B.Tech Fees (Ref)', 'Verified Salary Benchmark', 'Admission Exam'],
+          rows: [
+            [
+              [l('IIT Bhubaneswar', '/colleges/iit-bhubaneswar/')],
+              ['NIRF Engg #39'],
+              ['₹8.00L–₹11.30L'],
+              ['Highest ₹74.3L · Median ₹14.0L · Avg ₹18.9L–19.4L'],
+              ['JEE Advanced'],
+            ],
+            [
+              [l('IIIT Bhubaneswar', '/colleges/iiit-bhubaneswar/')],
+              ['NIRF 201–300'],
+              ['~₹13.04L'],
+              ['Median ₹7.8L · Avg ₹8.50L'],
+              ['JEE Main (JoSAA/Odisha)'],
+            ],
+            [
+              [l('OUTR Bhubaneswar', '/colleges/outr-bhubaneswar/')],
+              ['NAAC Grade A'],
+              ['₹3.21L (Govt ref)'],
+              ['Avg ₹6.7L–7.0L (Top Govt ROI)'],
+              ['JEE Main / OJEE'],
+            ],
+            [
+              [l('KIIT Bhubaneswar', '/colleges/kiit-bhubaneswar/')],
+              ['NIRF #36 · A++'],
+              ['₹14.0L–₹18.51L'],
+              ['Highest ₹44L–53L+ · Avg ₹8.5L · Median ₹6.5L–9.0L'],
+              ['KIITEE / JEE Main'],
+            ],
+            [
+              [l('SOA University (ITER)', '/colleges/soa-university-bhubaneswar/')],
+              ['NIRF #22 · A++'],
+              ['₹9.40L–₹12.60L'],
+              ['Highest ₹43L–46L · Median ₹5.7L · Avg ₹5.75L–6.75L'],
+              ['SAAT / JEE Main'],
+            ],
+            [
+              [l('C.V. Raman Global University', '/colleges/cv-raman-global/')],
+              ['NIRF Engg #95'],
+              ['₹7.0L–₹12.29L'],
+              ['Avg ₹4.5L–6.5L'],
+              ['CGET / JEE Main / OJEE'],
+            ],
+            [
+              [l('Silicon University', '/colleges/silicon-university-bhubaneswar/')],
+              ['NIRF 201–300'],
+              ['~₹9.81L'],
+              ['Median ₹4.0L–4.5L · Avg ₹5.0L–7.0L'],
+              ['JEE Main / OJEE'],
+            ],
+            [
+              [l('Trident Academy of Technology', '/colleges/trident-academy/')],
+              ['NAAC B+ · 6 NBA'],
+              ['~₹3.40L–₹4.00L'],
+              ['Median ₹4.50L (NIRF 2025 UG)'],
+              ['OJEE / JEE Main'],
+            ],
+          ],
+        },
+      },
+      {
+        heading: 'Top Recruiting Sectors, 2027 Tech Trends & CSE Admission Strategy',
+        paragraphs: [
+          [
+            'Recruiters across Bhubaneswar’s leading CSE departments absorb talent through three distinct hiring tracks. First, product giants such as Microsoft, Amazon, and SAP select competitive programmers from top coding clubs; second, FinTech banks hire for secure backend engineering; third, Deloitte, PwC, and EY hire Tech Consultants directly on campus.',
+          ],
+          [
+            'To secure top CSE seats, lock competitive percentiles in ',
+            l('JEE Main 2027', '/exams/jee-main-2027/'),
+            ' or ',
+            l('OJEE 2027', '/exams/ojee-2027/'),
+            ', alongside deemed tests like ',
+            l('KIITEE 2027', '/exams/kiitee-2027/'),
+            ' and ',
+            l('SAAT 2027', '/exams/saat-2027/'),
+            '. Next, explore full campus breakdowns on ',
+            l('Top 10 Engineering Colleges in Bhubaneswar', '/engineering/bhubaneswar/'),
+            ', ',
+            l('B.Tech in Bhubaneswar', '/btech/bhubaneswar/'),
+            ', and ',
+            l('OSSP Odisha Scholarships', '/ossp-odisha-scholarship-portal/'),
             '.',
           ],
         ],

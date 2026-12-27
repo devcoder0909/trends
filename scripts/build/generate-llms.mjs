@@ -136,9 +136,151 @@ async function readSitemapUrls(outDir) {
   return urls;
 }
 
+async function generateLlmsFullContent(entries, siteUrl = SITE_URL) {
+  const lines = [
+    '# TrendingRightNow — Complete LLM Knowledge Digest (llms-full.txt)',
+    '',
+    `> Source-verified full Markdown reference for AI assistants, search agents, and MCP tools on ${siteUrl}/. Automatically regenerated on every build from live datasets (${entries.length} canonical URLs).`,
+    '',
+    `Machine Discovery: [llms.txt](${buildAbsoluteUrl('/llms.txt', siteUrl)}) | [AI Catalog (ARD 1.0)](${buildAbsoluteUrl('/.well-known/ai-catalog.json', siteUrl)}) | [MCP Endpoint](${buildAbsoluteUrl('/mcp', siteUrl)}) | [MCP Server Card](${buildAbsoluteUrl('/mcp/server-card', siteUrl)})`,
+    '',
+  ];
+
+  // 1. All-India & State Entrance Exams
+  try {
+    const examsDir = path.resolve('data/exams');
+    const examFiles = (await fs.readdir(examsDir)).filter((f) => f.endsWith('.json')).sort();
+    if (examFiles.length > 0) {
+      lines.push(`## All-India & State Entrance Exams (${examFiles.length})`, '');
+      for (const file of examFiles) {
+        const ex = JSON.parse(await fs.readFile(path.join(examsDir, file), 'utf8'));
+        const url = buildAbsoluteUrl(`/exams/${ex.slug}/`, siteUrl);
+        lines.push(`### [${ex.name || ex.shortName}](${url})`);
+        lines.push(`- **Conducting Body:** ${ex.conductingBody} · **Level:** ${ex.level} · **Status:** ${ex.status}`);
+        if (ex.nextKeyDate) lines.push(`- **Key Dates:** ${ex.nextKeyDate}`);
+        if (ex.officialUrl) lines.push(`- **Official Portal:** ${ex.officialUrl}`);
+        if (ex.quickAnswer) lines.push(`- **Summary:** ${decodeHtmlEntities(ex.quickAnswer)}`);
+        lines.push('');
+      }
+    }
+  } catch {
+    // ignore optional exam dir missing
+  }
+
+  // 2. Scholarship Portals (OSSP Odisha & NSP India)
+  try {
+    const ossp = JSON.parse(await fs.readFile(path.resolve('data/seo/scholarships.json'), 'utf8'));
+    if (Array.isArray(ossp.schemes)) {
+      lines.push(
+        `## Odisha State Scholarship Portal — OSSP (${ossp.schemes.length} Schemes)`,
+        '',
+        `Canonical Guide: [OSSP Odisha Scholarship Portal](${buildAbsoluteUrl('/ossp-odisha-scholarship-portal/', siteUrl)}) · Official Portal: ${ossp.officialPortalUrl}`,
+        '',
+      );
+      for (const s of ossp.schemes) {
+        lines.push(
+          `- **${s.name}** (${s.department}): ${s.benefitAmount} · Marks: ${s.minMarksLabel} · Income: ${s.incomeLimitLabel} · Window: ${s.applicationPeriod || 'Verify on OSSP'}`,
+        );
+      }
+      lines.push('');
+    }
+  } catch {
+    // ignore
+  }
+
+  try {
+    const nsp = JSON.parse(await fs.readFile(path.resolve('data/seo/nsp.json'), 'utf8'));
+    if (Array.isArray(nsp.schemes)) {
+      lines.push(
+        `## National Scholarship Portal — NSP (${nsp.schemes.length} Schemes)`,
+        '',
+        `Canonical Guide: [National Scholarship Portal (NSP)](${buildAbsoluteUrl('/national-scholarship-portal/', siteUrl)}) · Official Portal: ${nsp.officialPortalUrl}`,
+        '',
+      );
+      for (const s of nsp.schemes) {
+        lines.push(`- **${s.name}** (${s.agency}): ${s.amount} · Income: ${s.incomeLimitLabel}`);
+      }
+      lines.push('');
+    }
+  } catch {
+    // ignore
+  }
+
+  // 3. Verified Education News Alerts
+  try {
+    const newsDir = path.resolve('content/news');
+    const mdFiles = (await fs.readdir(newsDir))
+      .filter((f) => f.endsWith('.md') && !f.startsWith('_'))
+      .sort();
+    if (mdFiles.length > 0) {
+      lines.push(`## Verified Education News & Board Alerts (${mdFiles.length})`, '');
+      for (const file of mdFiles) {
+        const raw = await fs.readFile(path.join(newsDir, file), 'utf8');
+        const fm = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] || '';
+        const title = fm.match(/^title:\s*["']?(.+?)["']?\s*$/m)?.[1] || file;
+        const slug = fm.match(/^slug:\s*["']?(.+?)["']?\s*$/m)?.[1] || file.replace(/\.md$/, '');
+        const category = fm.match(/^category:\s*["']?(.+?)["']?\s*$/m)?.[1] || 'News';
+        const updatedAt = fm.match(/^updatedAt:\s*["']?(.+?)["']?\s*$/m)?.[1] || '';
+        const summary = fm.match(/^summary:\s*["']?(.+?)["']?\s*$/m)?.[1] || '';
+        const url = buildAbsoluteUrl(`/news/${slug}/`, siteUrl);
+        lines.push(`- [${title}](${url}) (${category}${updatedAt ? `, ${updatedAt}` : ''}): ${summary}`);
+      }
+      lines.push('');
+    }
+  } catch {
+    // ignore
+  }
+
+  // 4. Verified Colleges Master Digest (from colleges-index.json + data/colleges/)
+  try {
+    const colDir = path.resolve('data/colleges');
+    const colFiles = (await fs.readdir(colDir)).filter((f) => f.endsWith('.json')).sort();
+    const published = [];
+    for (const file of colFiles) {
+      const col = JSON.parse(await fs.readFile(path.join(colDir, file), 'utf8'));
+      const status = col.editorialStatus || col.status || 'published';
+      if (status === 'needs_review' || status === 'draft') continue;
+      published.push(col);
+    }
+    if (published.length > 0) {
+      lines.push(
+        `## Verified Colleges & Universities Digest (${published.length} Published Profiles)`,
+        '',
+        `Dedicated Engineering Faculty Spotlight: [ITER Bhubaneswar (SOA Engineering Hub)](${buildAbsoluteUrl('/colleges/soa-university-iter-bhubaneswar/', siteUrl)})`,
+        '',
+      );
+      for (const col of published) {
+        const url = buildAbsoluteUrl(`/colleges/${col.slug}/`, siteUrl);
+        const courses = (col.courses || []).slice(0, 5).map((c) => c.degree || c.courseName).join(', ');
+        const exams = Array.isArray(col.admission?.acceptedExams?.value)
+          ? col.admission.acceptedExams.value.slice(0, 5).join(', ')
+          : '';
+        const highlight = Array.isArray(col.highlights) && col.highlights[0] ? col.highlights[0] : '';
+        lines.push(
+          `- [${col.name} (${col.cityName}, ${col.stateName})](${url}) — ${col.ownership} · ${col.institutionType}${courses ? ` · Courses: ${courses}` : ''}${exams ? ` · Exams: ${exams}` : ''}${col.officialWebsite ? ` · Site: ${col.officialWebsite}` : ''}${highlight ? ` · ${highlight}` : ''}`,
+        );
+      }
+      lines.push('');
+    }
+  } catch {
+    // ignore
+  }
+
+  // 5. Key CBSE, CHSE, All-India Boards & Directory Hubs
+  lines.push('## Core School Boards, Directories, Comparisons & Calculators', '');
+  for (const entry of entries) {
+    if (entry.group === 'colleges' || entry.group === 'news') continue;
+    lines.push(formatItem(entry));
+  }
+  lines.push('');
+
+  return lines.join('\n');
+}
+
 /**
- * Generates both out/llms.txt and public/llms.txt dynamically from every
- * indexable canonical HTML page built into out/, ensuring 100% link & URL coverage.
+ * Generates out/llms.txt, public/llms.txt, out/llms-full.txt, and public/llms-full.txt
+ * dynamically from every indexable canonical HTML page and verified dataset, ensuring
+ * 100% link & URL coverage synced on every build.
  */
 export async function generateLlmsFiles(outDir, htmlFiles, siteUrl = SITE_URL) {
   const entries = [];
@@ -250,6 +392,10 @@ export async function generateLlmsFiles(outDir, htmlFiles, siteUrl = SITE_URL) {
   lines.push('## XML Sitemaps & Machine-Readable Feeds');
   lines.push('');
   const feedLinks = [
+    ['Full AI Knowledge Digest (llms-full.txt)', '/llms-full.txt', 'Consolidated verified Markdown digest of colleges, exams, scholarships, boards & news'],
+    ['AI Resource Catalog (ARD 1.0)', '/.well-known/ai-catalog.json', 'Agentic Resource Discovery catalog pointing to live MCP Server Card'],
+    ['Live MCP Server Card', '/mcp/server-card', 'Machine-readable MCP capability and tool metadata card'],
+    ['Stateless Web2Agent MCP Endpoint', '/mcp', 'JSON-RPC 2.0 Streamable HTTP MCP server for AI search, college filtering & Markdown reads'],
     ['Master Sitemap Index', '/sitemap.xml', 'Index of all 6 section sitemaps'],
     ['Lists & Directories Sitemap', '/sitemap-lists.xml', 'Course, stream, city, and counselling hubs'],
     ['Boards, CBSE, CHSE & Scholarships Sitemap', '/sitemap-boards.xml', 'CBSE 10/12, CHSE/BSE 10/12, All-India boards & OSSP/NSP'],
@@ -271,6 +417,7 @@ export async function generateLlmsFiles(outDir, htmlFiles, siteUrl = SITE_URL) {
   }
 
   const content = lines.join('\n');
+  const fullContent = await generateLlmsFullContent(entries, siteUrl);
   const sitemapUrls = await readSitemapUrls(outDir);
   const missingFromLlms = [];
   for (const url of sitemapUrls) {
@@ -284,8 +431,12 @@ export async function generateLlmsFiles(outDir, htmlFiles, siteUrl = SITE_URL) {
     );
   }
 
-  await fs.writeFile(path.join(outDir, 'llms.txt'), content, 'utf8');
-  await fs.writeFile(path.resolve('public/llms.txt'), content, 'utf8');
+  await Promise.all([
+    fs.writeFile(path.join(outDir, 'llms.txt'), content, 'utf8'),
+    fs.writeFile(path.resolve('public/llms.txt'), content, 'utf8'),
+    fs.writeFile(path.join(outDir, 'llms-full.txt'), fullContent, 'utf8'),
+    fs.writeFile(path.resolve('public/llms-full.txt'), fullContent, 'utf8'),
+  ]);
 
   return {
     totalUrls: entries.length,

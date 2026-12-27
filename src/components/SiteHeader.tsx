@@ -1097,13 +1097,17 @@ export function SiteHeader({ siteName }: SiteHeaderProps) {
           <div ref={desktopSearchWrapperRef} className="relative z-50 max-w-md flex-1 lg:max-w-lg">
             <form
               onSubmit={handleSearchSubmit}
+              toolname="header_global_search"
+              tooldescription="Search colleges, courses, entrance exams, school boards, and education updates across TrendingRightNow."
               className="flex h-10 items-center overflow-hidden rounded-lg border border-[#e2e8f0] bg-white p-1 focus-within:border-[#ff5522]"
             >
               <SearchIcon className="ml-2 h-4 w-4 shrink-0 text-[#94a3b8]" />
               <input
                 ref={desktopSearchInputRef}
+                name="query"
                 type="text"
                 inputMode="search"
+                toolparamdescription="Keywords for a college, course, entrance exam, board, or update to search."
                 role="combobox"
                 aria-expanded={searchOpen}
                 aria-controls="desktop-search-listbox"
@@ -1398,11 +1402,18 @@ export function SiteHeader({ siteName }: SiteHeaderProps) {
           className="fixed inset-0 z-50 flex flex-col bg-white lg:hidden"
         >
           <div className="flex h-14 items-center gap-2 border-b border-[#e2e8f0] px-2.5">
-            <form onSubmit={handleSearchSubmit} className="relative flex flex-1 items-center">
+            <form
+              onSubmit={handleSearchSubmit}
+              toolname="mobile_global_search"
+              tooldescription="Search colleges, courses, entrance exams, school boards, and education updates across TrendingRightNow on mobile."
+              className="relative flex flex-1 items-center"
+            >
               <SearchIcon className="pointer-events-none absolute left-3 h-4 w-4 text-[#94a3b8]" />
               <input
                 ref={mobileSearchInputRef}
+                name="query"
                 type="search"
+                toolparamdescription="Keywords for a college, course, entrance exam, board, or update to search."
                 role="combobox"
                 aria-expanded={mobileSearchOpen}
                 aria-controls="mobile-search-listbox"

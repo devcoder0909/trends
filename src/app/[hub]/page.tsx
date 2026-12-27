@@ -75,6 +75,7 @@ const RANKING_HUB_CONFIG: Record<string, RankingHubConfig> = {
   'government-colleges-odisha': { initialCourseKey: 'all', geographyLabel: 'Odisha', initialOwnership: 'Government' },
   'engineering-colleges-odisha': { initialCourseKey: 'engineering', geographyLabel: 'Odisha' },
   'btech-colleges-odisha': { initialCourseKey: 'btech', geographyLabel: 'Odisha' },
+  'top-cse-colleges-in-bhubaneswar': { initialCourseKey: 'btech', lockCity: 'Bhubaneswar', geographyLabel: 'Bhubaneswar' },
   'private-engineering-colleges-odisha': { initialCourseKey: 'engineering', geographyLabel: 'Odisha', initialOwnership: 'Private' },
   'government-engineering-colleges-odisha': { initialCourseKey: 'engineering', geographyLabel: 'Odisha', initialOwnership: 'Government' },
   'btech-colleges-odisha-low-fees': { initialCourseKey: 'btech', geographyLabel: 'Odisha', initialSortBy: 'lowest_fee' },
@@ -478,7 +479,8 @@ export default async function HubDirectoryPage({
     page.slug === 'private-engineering-colleges-odisha' ||
     page.slug === 'ojee-engineering-colleges-odisha' ||
     page.slug === 'engineering-colleges-odisha' ||
-    page.slug === 'top-10-engineering-colleges-in-odisha';
+    page.slug === 'top-10-engineering-colleges-in-odisha' ||
+    page.slug === 'top-cse-colleges-in-bhubaneswar';
 
   const rankingConfig = RANKING_HUB_CONFIG[page.slug];
   const [rankingPayload, rankedSlugsMap] = await Promise.all([

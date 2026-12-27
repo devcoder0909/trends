@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import './globals.css';
 import { DirectoryProvider } from '@/components/DirectoryProvider';
+import { WebMcpProvider } from '@/components/WebMcpProvider';
 import { CompareBar } from '@/components/CompareBar';
 import { GlobalHorizontalScroll } from '@/components/GlobalHorizontalScroll';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
@@ -43,6 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </main>
           <CompareBar />
           <MobileBottomNav />
+          <WebMcpProvider />
         </DirectoryProvider>
 
         <footer className="border-t border-[#e2e8f0] bg-[#f8fafc] pt-10 pb-24 text-sm text-[#475569] md:py-12">

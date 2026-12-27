@@ -1,14 +1,38 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "trends",
-  "compatibility_date": "2026-12-15",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-12-22",
+  "compatibility_flags": ["nodejs_compat"],
   "assets": {
     "directory": "./out",
+    "binding": "ASSETS",
     "html_handling": "force-trailing-slash",
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    "run_worker_first": [
+      "/*",
+      "!/_next/*",
+      "!/images/*",
+      "!/favicon.ico",
+      "!/robots.txt",
+      "!/sitemap.xml",
+      "!/sitemap-*.xml",
+      "!/rss.xml",
+      "!/llms.txt",
+      "!/llms-full.txt",
+      "!/search-index.json",
+      "!/colleges-index.json",
+      "!/directory-payload.json",
+      "!/og-default.png",
+      "!/.well-known/ai-catalog.json",
+      "!/8f3c9a4e1b7d42c6a90e5d2f18c4b7a3.txt"
+    ]
   },
   "observability": {
     "enabled": true,
+    "logs": {
+      "enabled": true
+    },
     "traces": {
       "enabled": true
     }

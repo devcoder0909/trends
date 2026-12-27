@@ -35,7 +35,10 @@ export function CategorySeoArticle({ article }: CategorySeoArticleProps) {
       </h2>
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         {article.sections.map((section) => (
-          <section key={section.heading} className="space-y-2">
+          <section
+            key={section.heading}
+            className={`space-y-2.5 ${section.table ? 'lg:col-span-2' : ''}`}
+          >
             <h3 className="text-sm font-semibold tracking-tight text-[#0f172a] sm:text-[15px]">
               {section.heading}
             </h3>
@@ -44,6 +47,33 @@ export function CategorySeoArticle({ article }: CategorySeoArticleProps) {
                 {renderSegments(para)}
               </p>
             ))}
+            {section.table && (
+              <div className="table-shell bg-white" data-hscroll="true">
+                <table className="data-table">
+                  <thead>
+                    <tr>
+                      {section.table.headers.map((head) => (
+                        <th key={head}>{head}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {section.table.rows.map((row, rIdx) => (
+                      <tr key={rIdx}>
+                        {row.map((cell, cIdx) => (
+                          <td
+                            key={cIdx}
+                            className={cIdx === 0 ? 'font-semibold text-[#0f172a]' : 'text-[#475569]'}
+                          >
+                            {renderSegments(cell)}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
             {section.bullets && section.bullets.length > 0 && (
               <ul className="list-disc space-y-1.5 pl-4 text-[#475569]">
                 {section.bullets.map((bullet, bIdx) => (

@@ -1,0 +1,20 @@
+{
+  "specVersion": "1.0",
+  "entries": [
+    {
+      "identifier": "urn:air:trendingrightnow.online:mcp-server",
+      "displayName": "TrendingRightNow Education & Exam MCP Server",
+      "type": "application/mcp-server-card+json",
+      "url": "https://trendingrightnow.online/mcp/server-card",
+      "representativeQueries": [
+        "Find top B.Tech and MBBS colleges in Bhubaneswar or Odisha with fees and rankings",
+        "Check JEE Main 2027, NEET UG 2027, OJEE 2027, or CBSE 2027 dates and syllabi",
+        "Compare OSSP Odisha scholarships like e-Medhabruti and Post-Matric eligibility",
+        "Read Markdown summaries of CBSE 2027 date sheet or CHSE +2 admit card news"
+      ],
+      "trustManifest": {
+        "identity": "trendingrightnow.online"
+      }
+    }
+  ]
+}

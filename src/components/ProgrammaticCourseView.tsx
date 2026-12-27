@@ -6,7 +6,11 @@ import type { ProgrammaticCourseRouteData } from '@/lib/seo/programmatic-taxonom
 import { getPresetForSlug } from '@/lib/data/stream-taxonomy';
 import { slimRankingPayloadForPage } from '@/lib/data/course-rankings';
 import { buildCanonical, SITE_NAME } from '@/lib/seo/meta';
-import type { CategorySeoArticle as CategorySeoArticleType, InlineSegment } from '@/lib/seo/category-articles';
+import {
+  CATEGORY_SEO_ARTICLES,
+  type CategorySeoArticle as CategorySeoArticleType,
+  type InlineSegment,
+} from '@/lib/seo/category-articles';
 import { buildCategoryQuickFactsRows } from '@/lib/data/quick-facts';
 import { getSeoYear } from '@/lib/seo/year';
 import {
@@ -287,7 +291,13 @@ export function ProgrammaticCourseView({
   ];
 
   const observedExams = Array.from(new Set(data.matchingColleges.flatMap((c) => c.exams))).slice(0, 5);
-  const faqs: FaqItem[] = [
+  const dedicatedCityArticle = data.citySlug
+    ? CATEGORY_SEO_ARTICLES[`${data.def.key}-colleges-in-${data.citySlug}`]
+    : undefined;
+
+  const faqs: FaqItem[] = dedicatedCityArticle?.faqs?.length
+    ? dedicatedCityArticle.faqs
+    : [
     {
       question: `How many verified ${cleanCourse} colleges are in ${scopeLabel}?`,
       answer: `This directory lists ${data.matchingColleges.length} verified ${cleanCourse} institutions in ${scopeLabel} (${govtCount} Government/Government-Aided and ${pvtCount} Private/Deemed).`,
@@ -367,12 +377,15 @@ export function ProgrammaticCourseView({
         initialExtendedSeoText={data.courseMeta?.overview}
         articleSlot={
           <CategorySeoArticle
-            article={buildProgrammaticCourseArticle(data, {
-              govtCount,
-              pvtCount,
-              academicSession,
-              observedExams,
-            })}
+            article={
+              dedicatedCityArticle ??
+              buildProgrammaticCourseArticle(data, {
+                govtCount,
+                pvtCount,
+                academicSession,
+                observedExams,
+              })
+            }
           />
         }
         quickFactsSlot={<QuickFactsTable sessionLabel={academicSession} rows={quickFactRows} />}

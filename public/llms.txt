@@ -1,6 +1,6 @@
 # TrendingRightNow — India Education Boards, Entrance Exams & College Hub
 
-> Complete canonical index (314 SSR pages) for CBSE Class 10 & 12, CHSE Odisha 12th (+2) & BSE Odisha 10th (HSC), All-India School Boards (28 States + 8 UTs), Entrance Exams (JEE Main, NEET UG, CUET UG, GATE, CLAT, OJEE, KIITEE, SAAT), Scholarships (OSSP, NSP), Education News, Comparisons, and Verified Institutions across India.
+> Complete canonical index (315 SSR pages) for CBSE Class 10 & 12, CHSE Odisha 12th (+2) & BSE Odisha 10th (HSC), All-India School Boards (28 States + 8 UTs), Entrance Exams (JEE Main, NEET UG, CUET UG, GATE, CLAT, OJEE, KIITEE, SAAT), Scholarships (OSSP, NSP), Education News, Comparisons, and Verified Institutions across India.
 
 Core Board Hubs: [CBSE Class 10 & 12 Hub](https://trendingrightnow.online/cbse-board/) | [CHSE 10th & 12th (+2) Odisha Hub](https://trendingrightnow.online/chse-board/) | [All-India Boards Directory](https://trendingrightnow.online/boards/) | [OSSP Odisha Scholarships](https://trendingrightnow.online/ossp-odisha-scholarship-portal/)
 
@@ -122,7 +122,7 @@ Core Board Hubs: [CBSE Class 10 & 12 Hub](https://trendingrightnow.online/cbse-b
 - [JEE Advanced 2027 Exam Date Announced: May 23, 2027 (IIT](https://trendingrightnow.online/news/jee-advanced-2027-exam-date-iit-delhi/): IIT Delhi has confirmed JEE Advanced 2027 will be held on Sunday, May 23, 2027 via jeeadv.ac.in for admission to all 23 Indian Institutes of Technology.
 - [KIITEE 2027 & SAAT 2027 Registration Open: Phase Dates &](https://trendingrightnow.online/news/kiitee-saat-2027-registration-open/): KIITEE 2027 (zero application fee, Phase 1 Apr 16-20) and SAAT 2027 Round 1 (opened Dec 4, 2026) online forms are live on official university portals.
 
-## Directories, Course Hubs, City Guides & Counselling Portals (118)
+## Directories, Course Hubs, City Guides & Counselling Portals (119)
 
 - [India College & Exam Hub: Colleges, CBSE & Exams 2026-27](https://trendingrightnow.online/): Explore verified colleges, 14 entrance exams, CBSE & 25 school board hubs, free calculators, scholarships, and exam alerts across India for 2026-27.
 - [Colleges Directory India (2026-27) - Fees & Rankings](https://trendingrightnow.online/colleges/): Browse 79 verified government and private colleges across India for 2026-27 with fees, NIRF ranks, cutoffs, and entrance exams. Check official portal info.
@@ -237,6 +237,7 @@ Core Board Hubs: [CBSE Class 10 & 12 Hub](https://trendingrightnow.online/cbse-b
 - [Top BA Colleges in Odisha 2026 - SAMS +3 Cutoff & Honours](https://trendingrightnow.online/top-ba-colleges-in-odisha/): Explore top BA (+3 Arts) colleges in Odisha 2026: Ravenshaw University, BJB Autonomous, Rama Devi, GM University, Rajdhani, Bhadrak & MPC Autonomous.
 - [Top BBA Colleges in Odisha 2026 - Fees, Admission & Scope](https://trendingrightnow.online/top-bba-colleges-in-odisha/): Find the top BBA colleges in Odisha 2026: XIM University, KIIT, SOA, Birla Global, ASBM, Sri Sri, Ravenshaw & BJB Autonomous with fees & eligibility.
 - [Top BCom Colleges in Odisha 2026 - SAMS Cutoff & Fees](https://trendingrightnow.online/top-bcom-colleges-in-odisha/): Check the top BCom colleges in Odisha 2026: Ravenshaw, BJB Autonomous, Rama Devi, GM University, Rajdhani, Bhadrak & KIIT with SAMS +3 admission info.
+- [Best CSE Colleges in Bhubaneswar 2026-27: Salary & Cutoff](https://trendingrightnow.online/top-cse-colleges-in-bhubaneswar/): Compare Best CSE Colleges in Bhubaneswar 2026-27: IIT, IIIT, OUTR, KIIT, SOA ITER, Silicon & Trident placement reports, median packages & cutoffs.
 - [Top Government Universities in Odisha 2026 - State & Central](https://trendingrightnow.online/top-government-universities-in-odisha/): List of top central & state government universities in Odisha 2026: IIT BBSR, NIT Rourkela, Utkal, Ravenshaw, OUTR, VSSUT, BPUT, OUAT & Sambalpur.
 - [Top MTech Colleges in Odisha 2026 - GATE & OJEE Cutoffs](https://trendingrightnow.online/top-mtech-colleges-in-odisha/): Best MTech colleges in Odisha 2026 accepting GATE & OJEE: IIT Bhubaneswar, NIT Rourkela, IIIT, ICT-IOC, OUTR, VSSUT, IGIT Sarang, KIIT & SOA.
 - [Top Private Universities in Odisha 2026 - Deemed & State](https://trendingrightnow.online/top-private-universities-in-odisha/): Complete list of top private & deemed universities in Odisha 2026: KIIT, SOA, XIM, CV Raman Global, Silicon, Centurion, GIET, NIST & Sri Sri.
@@ -350,6 +351,10 @@ Core Board Hubs: [CBSE Class 10 & 12 Hub](https://trendingrightnow.online/cbse-b
 
 ## XML Sitemaps & Machine-Readable Feeds
 
+- [Full AI Knowledge Digest (llms-full.txt)](https://trendingrightnow.online/llms-full.txt): Consolidated verified Markdown digest of colleges, exams, scholarships, boards & news
+- [AI Resource Catalog (ARD 1.0)](https://trendingrightnow.online/.well-known/ai-catalog.json): Agentic Resource Discovery catalog pointing to live MCP Server Card
+- [Live MCP Server Card](https://trendingrightnow.online/mcp/server-card): Machine-readable MCP capability and tool metadata card
+- [Stateless Web2Agent MCP Endpoint](https://trendingrightnow.online/mcp): JSON-RPC 2.0 Streamable HTTP MCP server for AI search, college filtering & Markdown reads
 - [Master Sitemap Index](https://trendingrightnow.online/sitemap.xml): Index of all 6 section sitemaps
 - [Lists & Directories Sitemap](https://trendingrightnow.online/sitemap-lists.xml): Course, stream, city, and counselling hubs
 - [Boards, CBSE, CHSE & Scholarships Sitemap](https://trendingrightnow.online/sitemap-boards.xml): CBSE 10/12, CHSE/BSE 10/12, All-India boards & OSSP/NSP

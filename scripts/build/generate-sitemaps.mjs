@@ -106,14 +106,23 @@ export async function generateSectionSitemaps(outDir, htmlFiles, today = new Dat
   await fs.writeFile(path.join(outDir, 'sitemap.xml'), indexXml, 'utf8');
   await fs.writeFile(MANIFEST_PATH, JSON.stringify(nextManifest, null, 2) + '\n', 'utf8');
 
-  // Keep robots.txt aligned with src/app/robots.ts (prevent multi-filter query param crawl bloat)
+  // Keep robots.txt aligned with src/app/robots.ts (AI search, user-triggered & training allowed + Content-Signal + Agentmap)
   const robotsTxt = [
     'User-agent: Googlebot',
     'User-agent: Bingbot',
     'User-agent: OAI-SearchBot',
-    'User-agent: PerplexityBot',
+    'User-agent: ChatGPT-User',
+    'User-agent: ClaudeBot',
     'User-agent: Claude-SearchBot',
+    'User-agent: Claude-User',
+    'User-agent: PerplexityBot',
+    'User-agent: Perplexity-User',
+    'User-agent: GPTBot',
+    'User-agent: Google-Extended',
+    'User-agent: Applebot-Extended',
+    'User-agent: CCBot',
     'User-agent: *',
+    'Content-Signal: search=yes, ai-input=yes, ai-train=yes',
     'Allow: /',
     'Disallow: /api/',
     'Disallow: /admin/',
@@ -128,6 +137,7 @@ export async function generateSectionSitemaps(outDir, htmlFiles, today = new Dat
     'Disallow: /*?q=*',
     'Disallow: /*?filter=*',
     '',
+    `Agentmap: ${SITE}/.well-known/ai-catalog.json`,
     `Sitemap: ${SITE}/sitemap.xml`,
     '',
   ].join('\n');

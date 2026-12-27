@@ -37,6 +37,7 @@ const SILO_GROUPS: SiloGroupConfig[] = [
       'ojee-engineering-colleges-odisha',
       'btech-colleges-odisha-low-fees',
       'top-10-engineering-colleges-in-odisha',
+      'top-cse-colleges-in-bhubaneswar',
       'top-mtech-colleges-in-odisha',
       'polytechnic-colleges-in-odisha',
       'top-diploma-colleges-in-odisha',
@@ -164,7 +165,7 @@ const SILO_GROUPS: SiloGroupConfig[] = [
 ];
 
 const CITY_SUB_SPOKES: Record<string, string[]> = {
-  'colleges-bhubaneswar': ['btech/bhubaneswar', 'mba/bhubaneswar', 'mca/bhubaneswar', 'bca/bhubaneswar'],
+  'colleges-bhubaneswar': ['top-cse-colleges-in-bhubaneswar', 'btech/bhubaneswar', 'mba/bhubaneswar', 'mca/bhubaneswar'],
   'colleges-cuttack': ['engineering/cuttack', 'law-colleges-in-odisha', 'medical-colleges-odisha'],
   'colleges-rourkela': ['engineering/rourkela', 'government-engineering-colleges-odisha'],
   'colleges-sambalpur': ['engineering/sambalpur', 'mba-colleges-odisha', 'medical-colleges-odisha'],
@@ -269,6 +270,48 @@ export function buildHubSiloProfile(
             answer: 'Yes. After passing an SCTE&VT-recognized 3-year engineering diploma, students appear in OJEE (B.Tech Lateral Entry) on ojee.nic.in to join 2nd-year (3rd semester) B.Tech directly at OUTR Bhubaneswar, C.V. Raman Global University, GIFT, GEC, Trident, and other state engineering colleges.',
           },
         ]
+      : page.slug === 'top-cse-colleges-in-bhubaneswar'
+        ? [
+            {
+              question: `Which are the best CSE colleges in Bhubaneswar by average salary (${stats.academicSession})?`,
+              answer: `IIT Bhubaneswar leads public Computer Science compensation (₹14.0L median, ₹18.9L–₹19.4L overall avg, and up to ₹74.3L domestic peak), followed by IIIT Bhubaneswar (₹7.8L median / ₹8.5L avg), KIIT Bhubaneswar (₹8.5L avg / ₹6.5L–₹9.0L median), OUTR Bhubaneswar (₹6.7L–₹7.0L avg), SOA ITER (₹5.7L median), and Silicon University (₹5.0L–₹7.0L avg).`,
+            },
+            {
+              question: 'Why do Infocity and Info Valley boost CSE placements in Bhubaneswar?',
+              answer: 'TCS, Infosys, Wipro, Tech Mahindra, Deloitte, and PwC operate delivery and consulting centers inside Infocity and Info Valley. Consequently, Bhubaneswar CSE undergraduates convert final-semester internships into Pre-Placement Offers (PPOs) at higher rates than smaller non-IT districts.',
+            },
+            {
+              question: 'Which entrance exams give admission to top CSE colleges in Bhubaneswar?',
+              answer: 'Students qualify via JEE Advanced for IIT Bhubaneswar, JEE Main (JoSAA/OJEE) for IIIT Bhubaneswar, OUTR, Silicon, and Trident, or institutional exams including KIITEE (KIIT) and SAAT (SOA ITER).',
+            },
+            {
+              question: 'What technical skills help Bhubaneswar CSE graduates secure high packages?',
+              answer: 'Product firms and FinTech recruiters expect strong Data Structures & Algorithms (DSA), MERN/full-stack builds on GitHub, cloud deployment (AWS/Azure), Python/AI foundations, and verified hackathon projects alongside CGPA.',
+            },
+          ]
+      : page.slug === 'top-diploma-colleges-in-odisha'
+        ? [
+            {
+              question: 'Which is the best branch in diploma engineering for jobs in Odisha?',
+              answer: 'Mechanical, Electrical, and Mining Engineering deliver the highest volume of core-sector jobs across Odisha’s steel, aluminium, and power belts in Angul, Jharsuguda, Kalinganagar, and Paradeep. Meanwhile, Computer Science (CSE) drives IT support and software entry in Bhubaneswar.',
+            },
+            {
+              question: `Is there any entrance exam for diploma admission in Odisha (${stats.academicSession})?`,
+              answer: 'No. Odisha discontinued the standalone DET entrance exam for regular 1st-year diploma seats. DTE&T Odisha allocates all 1st-year polytechnic seats centrally on skill.samsodisha.gov.in strictly based on Class 10 board percentage.',
+            },
+            {
+              question: 'Can I do B.Tech directly after completing my polytechnic diploma in Odisha?',
+              answer: 'Yes. After passing an SCTE&VT-recognized 3-year diploma, you qualify for direct 2nd-year B.Tech Lateral Entry by appearing in OJEE on ojee.nic.in.',
+            },
+            {
+              question: 'What is the minimum percentage required for Odisha SAMS diploma admission?',
+              answer: 'Applicants need at least 35% aggregate marks in Class 10 (BSE HSC, CBSE, or ICSE) with Mathematics, Science, and English, with no upper age limit.',
+            },
+            {
+              question: 'Do private diploma colleges in Odisha offer strong placement support?',
+              answer: 'Yes. Established private and autonomous polytechnics maintain industry MoUs for six-month shop-floor training and campus recruitment fairs, giving Junior Engineers starting salaries typically between ₹2.5 LPA and ₹4.5 LPA.',
+            },
+          ]
       : /diploma|polytechnic/i.test(page.slug)
         ? [
             {

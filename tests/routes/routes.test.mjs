@@ -426,6 +426,11 @@ test('AEO/GEO Quick Facts tables, comparison verdict summaries, llms.txt, and AI
   assert.equal(robotsTxt.includes('User-agent: Bingbot'), true);
   assert.equal(robotsTxt.includes('User-agent: OAI-SearchBot'), true);
   assert.equal(robotsTxt.includes('User-agent: PerplexityBot'), true);
+  assert.equal(robotsTxt.includes('User-agent: GPTBot'), true);
+  assert.equal(robotsTxt.includes('User-agent: ClaudeBot'), true);
+  assert.equal(robotsTxt.includes('User-agent: Google-Extended'), true);
+  assert.equal(robotsTxt.includes('Content-Signal: search=yes, ai-input=yes, ai-train=yes'), true);
+  assert.equal(robotsTxt.includes('Agentmap: https://trendingrightnow.online/.well-known/ai-catalog.json'), true);
   assert.equal(robotsTxt.includes('Disallow: /api/'), true);
 
   const diplomaBbsr = await fs.readFile(path.resolve('out/top-diploma-colleges-in-bhubaneswar/index.html'), 'utf8');
@@ -922,4 +927,253 @@ test('External board logos render from upload.wikimedia.org with CSP and no-refe
     assert.equal(html.includes('https://upload.wikimedia.org/'), true, `exams/${slug}/ must render external Wikimedia exam logo`);
     assert.match(html, /referrerpolicy="no-referrer"/i, `exams/${slug}/ must set referrerpolicy="no-referrer" on external logos`);
   }
+});
+
+test('Web2Agent stack: llms-full.txt, ai-catalog.json, Worker redirects, clean Markdown & stateless MCP server pass', async () => {
+  const [pubLlms, outLlms, pubLlmsFull, outLlmsFull, aiCatalogRaw, headersRaw, redirectsRaw] = await Promise.all([
+    fs.readFile(path.resolve('public/llms.txt'), 'utf8'),
+    fs.readFile(path.resolve('out/llms.txt'), 'utf8'),
+    fs.readFile(path.resolve('public/llms-full.txt'), 'utf8'),
+    fs.readFile(path.resolve('out/llms-full.txt'), 'utf8'),
+    fs.readFile(path.resolve('out/.well-known/ai-catalog.json'), 'utf8'),
+    fs.readFile(path.resolve('out/_headers'), 'utf8'),
+    fs.readFile(path.resolve('public/_redirects'), 'utf8'),
+  ]);
+
+  assert.equal(outLlms, pubLlms, 'out/llms.txt and public/llms.txt must match');
+  assert.equal(outLlmsFull, pubLlmsFull, 'out/llms-full.txt and public/llms-full.txt must match');
+  assert.equal(outLlms.startsWith('# TrendingRightNow'), true);
+  assert.equal(outLlmsFull.startsWith('# TrendingRightNow'), true);
+  assert.equal(outLlms.includes('/llms-full.txt'), true);
+  assert.equal(outLlms.includes('/.well-known/ai-catalog.json'), true);
+  assert.equal(outLlms.includes('/mcp/server-card'), true);
+  assert.equal(outLlms.includes('/mcp'), true);
+  assert.equal(outLlmsFull.includes('jee-main-2027') || outLlmsFull.includes('JEE Main'), true);
+  assert.equal(outLlmsFull.includes('ossp-odisha-scholarship-portal'), true);
+
+  const catalog = JSON.parse(aiCatalogRaw);
+  assert.equal(catalog.specVersion, '1.0');
+  assert.equal(Array.isArray(catalog.entries), true);
+  const mcpCardRes = catalog.entries.find((r) => r.type === 'application/mcp-server-card+json');
+  assert.ok(mcpCardRes, 'ai-catalog.json must declare an application/mcp-server-card+json entry');
+  assert.equal(mcpCardRes.url, 'https://trendingrightnow.online/mcp/server-card');
+  assert.equal(mcpCardRes.trustManifest?.identity, 'trendingrightnow.online');
+  assert.equal(Array.isArray(mcpCardRes.representativeQueries) && mcpCardRes.representativeQueries.length >= 3, true);
+
+  assert.equal(headersRaw.includes('/.well-known/ai-catalog.json'), true);
+  assert.equal(headersRaw.includes('/llms-full.txt'), true);
+  assert.equal(headersRaw.includes('Content-Signal: search=yes, ai-input=yes, ai-train=yes'), true);
+
+  // Verify homepage forms expose declarative WebMCP attributes
+  const homeHtml = await fs.readFile(path.resolve('out/index.html'), 'utf8');
+  assert.equal(homeHtml.includes('toolname="header_global_search"'), true);
+  assert.equal(homeHtml.includes('toolname="search_education_hub_navigation"'), true);
+  assert.equal(homeHtml.includes('toolparamdescription='), true);
+
+  const workerAgent = await import('../../src/worker-agent.ts');
+
+  // Verify 100% parity between public/_redirects and WORKER_REDIRECTS
+  for (const line of redirectsRaw.split(/\r?\n/)) {
+    const clean = line.trim();
+    if (!clean || clean.startsWith('#')) continue;
+    const [fromPath, toPath] = clean.split(/\s+/);
+    if (fromPath?.startsWith('/') && toPath?.startsWith('/')) {
+      assert.equal(
+        workerAgent.WORKER_REDIRECTS[fromPath],
+        toPath,
+        `Missing WORKER_REDIRECTS rule for "${fromPath}" -> "${toPath}"`,
+      );
+    }
+  }
+
+  assert.equal(workerAgent.wantsMarkdownResponse('text/markdown, text/html;q=0.9'), true);
+  assert.equal(workerAgent.wantsMarkdownResponse('text/html, text/markdown;q=0.5'), false);
+  assert.equal(workerAgent.resolveMarkdownTargetPath('/index.md'), '/');
+  assert.equal(workerAgent.resolveMarkdownTargetPath('/cbse-board.md'), '/cbse-board/');
+
+  // Verify HTML-to-Markdown conversion on built pages
+  const cbseHtml = await fs.readFile(path.resolve('out/cbse-board/index.html'), 'utf8');
+  const cbseMd = workerAgent.htmlToCleanMarkdown(cbseHtml, '/cbse-board/');
+  assert.equal(cbseMd.markdown.includes('# '), true);
+  assert.equal(cbseMd.markdown.includes('| --- |'), true, 'CBSE page tables should convert to GFM Markdown tables');
+  assert.equal(cbseMd.canonical.includes('/cbse-board/'), true);
+  assert.equal(cbseMd.estimatedTokens > 100, true);
+  assert.equal(/<script\b|<style\b/i.test(cbseMd.markdown), false);
+
+  // Verify stateless MCP JSON-RPC handler against built out/ assets
+  const outAssetFetcher = async (pathname) => {
+    const clean = pathname.split('?')[0];
+    const rel =
+      clean === '/'
+        ? 'index.html'
+        : clean.endsWith('/')
+          ? path.join(clean.slice(1), 'index.html')
+          : clean.slice(1);
+    const fullPath = path.resolve('out', rel);
+    try {
+      const content = await fs.readFile(fullPath, 'utf8');
+      const ct = fullPath.endsWith('.json')
+        ? 'application/json; charset=utf-8'
+        : fullPath.endsWith('.xml')
+          ? 'application/xml; charset=utf-8'
+          : fullPath.endsWith('.txt')
+            ? 'text/plain; charset=utf-8'
+            : 'text/html; charset=utf-8';
+      return new Response(content, { status: 200, headers: { 'Content-Type': ct } });
+    } catch {
+      return new Response('Not found', { status: 404 });
+    }
+  };
+
+  const initRes = await workerAgent.handleMcpJsonRpc(
+    { jsonrpc: '2.0', id: 1, method: 'initialize', params: {} },
+    outAssetFetcher,
+  );
+  assert.equal(initRes.status, 200);
+  assert.equal(initRes.body.result.protocolVersion, '2026-07-28');
+  assert.equal(initRes.body.result.serverInfo.name, 'trendingrightnow-web2agent');
+
+  const discoverRes = await workerAgent.handleMcpJsonRpc(
+    { jsonrpc: '2.0', id: 2, method: 'server/discover', params: {} },
+    outAssetFetcher,
+  );
+  assert.equal(discoverRes.status, 200);
+  assert.equal(discoverRes.body.result.protocolVersions.includes('2026-07-28'), true);
+
+  const listRes = await workerAgent.handleMcpJsonRpc(
+    { jsonrpc: '2.0', id: 3, method: 'tools/list', params: {} },
+    outAssetFetcher,
+  );
+  assert.equal(listRes.status, 200);
+  assert.equal(listRes.body.result.tools.length, 4);
+  for (const t of listRes.body.result.tools) {
+    assert.equal(t.annotations.readOnlyHint, true);
+    assert.equal(t.inputSchema.additionalProperties, false);
+  }
+
+  const searchRes = await workerAgent.handleMcpJsonRpc(
+    {
+      jsonrpc: '2.0',
+      id: 4,
+      method: 'tools/call',
+      params: { name: 'search_education_hub', arguments: { query: 'KIIT', limit: 3 } },
+    },
+    outAssetFetcher,
+  );
+  assert.equal(searchRes.status, 200);
+  assert.equal(searchRes.body.result.structuredContent.results.length > 0, true);
+
+  const filterRes = await workerAgent.handleMcpJsonRpc(
+    {
+      jsonrpc: '2.0',
+      id: 5,
+      method: 'tools/call',
+      params: {
+        name: 'filter_colleges',
+        arguments: { city: 'Bhubaneswar', ownership: 'Government', limit: 5 },
+      },
+    },
+    outAssetFetcher,
+  );
+  assert.equal(filterRes.status, 200);
+  assert.equal(filterRes.body.result.structuredContent.colleges.length > 0, true);
+
+  const mdCallRes = await workerAgent.handleMcpJsonRpc(
+    {
+      jsonrpc: '2.0',
+      id: 6,
+      method: 'tools/call',
+      params: { name: 'get_page_markdown', arguments: { path: '/cbse-board/', maxChars: 4000 } },
+    },
+    outAssetFetcher,
+  );
+  assert.equal(mdCallRes.status, 200);
+  assert.equal(mdCallRes.body.result.structuredContent.path, '/cbse-board/');
+  assert.equal(mdCallRes.body.result.content[0].text.length > 100, true);
+
+  for (const badPath of ['https://evil.example/', '//evil.example/foo', '/../secret']) {
+    const ssrfRes = await workerAgent.handleMcpJsonRpc(
+      {
+        jsonrpc: '2.0',
+        id: 7,
+        method: 'tools/call',
+        params: { name: 'get_page_markdown', arguments: { path: badPath } },
+      },
+      outAssetFetcher,
+    );
+    assert.equal(ssrfRes.status, 200);
+    assert.equal(ssrfRes.body.error.code, -32602, `Expected -32602 rejection for ${badPath}`);
+  }
+
+  const newsRes = await workerAgent.handleMcpJsonRpc(
+    {
+      jsonrpc: '2.0',
+      id: 8,
+      method: 'tools/call',
+      params: { name: 'get_latest_news', arguments: { limit: 3 } },
+    },
+    outAssetFetcher,
+  );
+  assert.equal(newsRes.status, 200);
+  assert.equal(newsRes.body.result.structuredContent.items.length > 0, true);
+
+  const readRes = await workerAgent.handleMcpJsonRpc(
+    {
+      jsonrpc: '2.0',
+      id: 9,
+      method: 'resources/read',
+      params: { uri: 'https://trendingrightnow.online/llms.txt' },
+    },
+    outAssetFetcher,
+  );
+  assert.equal(readRes.status, 200);
+  assert.equal(readRes.body.result.contents[0].text.startsWith('# TrendingRightNow'), true);
+
+  const missingRes = await workerAgent.handleMcpJsonRpc(
+    {
+      jsonrpc: '2.0',
+      id: 10,
+      method: 'resources/read',
+      params: { uri: 'https://trendingrightnow.online/does-not-exist' },
+    },
+    outAssetFetcher,
+  );
+  assert.equal(missingRes.status, 200);
+  assert.equal(missingRes.body.error.code, -32002);
+});
+
+test('Upgraded Trident, Bhubaneswar Engineering/BTech/MTech, Best CSE Bhubaneswar & Odisha Diploma SEO guides render cleanly', async () => {
+  const [tridentHtml, enggBbsrHtml, btechBbsrHtml, mtechBbsrHtml, cseBbsrHtml, diplomaOdishaHtml, diplomaBbsrHtml] =
+    await Promise.all([
+      fs.readFile(path.resolve('out/colleges/trident-academy/index.html'), 'utf8'),
+      fs.readFile(path.resolve('out/engineering/bhubaneswar/index.html'), 'utf8'),
+      fs.readFile(path.resolve('out/btech/bhubaneswar/index.html'), 'utf8'),
+      fs.readFile(path.resolve('out/mtech/bhubaneswar/index.html'), 'utf8'),
+      fs.readFile(path.resolve('out/top-cse-colleges-in-bhubaneswar/index.html'), 'utf8'),
+      fs.readFile(path.resolve('out/top-diploma-colleges-in-odisha/index.html'), 'utf8'),
+      fs.readFile(path.resolve('out/top-diploma-colleges-in-bhubaneswar/index.html'), 'utf8'),
+    ]);
+
+  assert.equal(tridentHtml.includes('Why Choose Trident College Bhubaneswar'), true);
+  assert.equal(tridentHtml.includes('BPUT Rourkela'), true);
+  assert.equal(tridentHtml.includes('Trident College Bhubaneswar') && tridentHtml.includes('₹4.50 LPA'), true);
+  assert.equal(tridentHtml.includes('FAQPage'), true);
+
+  assert.equal(enggBbsrHtml.includes('Top 10 Engineering Colleges in Bhubaneswar'), true);
+  assert.equal(enggBbsrHtml.includes('Infocity and Info Valley'), true);
+  assert.equal(enggBbsrHtml.includes('/top-cse-colleges-in-bhubaneswar/'), true);
+
+  assert.equal(btechBbsrHtml.includes('4-year B.Tech fee tiers'), true);
+  assert.equal(mtechBbsrHtml.includes('12,400/month'), true);
+
+  assert.equal(cseBbsrHtml.includes('Best CSE Colleges in Bhubaneswar'), true);
+  assert.equal(cseBbsrHtml.includes('74.3L'), true);
+  assert.equal(cseBbsrHtml.includes('IIIT Bhubaneswar'), true);
+
+  assert.equal(diplomaOdishaHtml.includes('Angul, Jharsuguda, Kalinganagar, and Paradeep'), true);
+  assert.equal(diplomaOdishaHtml.includes('Tata Steel, Vedanta, JSPL, NALCO'), true);
+  assert.notEqual(
+    diplomaOdishaHtml.includes('Best Diploma Engineering Colleges in Odisha'),
+    diplomaBbsrHtml.includes('Best Diploma Engineering Colleges in Odisha'),
+  );
 });
