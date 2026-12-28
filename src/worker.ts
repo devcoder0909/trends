@@ -56,10 +56,42 @@ function markdownResponse(
   });
 }
 
+const LEGACY_GONE_EXACT = new Set([
+  '/news-sitemap.xml',
+  '/sitemap_index.xml',
+  '/sitemap-boards.xm',
+  '/post-sitemap.xml',
+  '/page-sitemap.xml',
+]);
+
+function isLegacyGonePath(pathname: string): boolean {
+  if (LEGACY_GONE_EXACT.has(pathname)) return true;
+  if (pathname.startsWith('/p/') || pathname.startsWith('/c/')) return true;
+  if (pathname === '/hair-transplant-turkey' || pathname.startsWith('/hair-transplant-turkey/')) return true;
+  return false;
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
     const { pathname } = url;
+
+    // 0. Fast HTTP 410 Gone for retired pre-pivot blog routes & dead legacy sitemaps
+    if (isLegacyGonePath(pathname)) {
+      logAgentEvent('legacy_gone_410', { path: pathname });
+      return new Response(
+        '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>410 Gone</title></head><body><h1>410 Gone</h1><p>This legacy URL has been permanently removed. Visit <a href="/">TrendingRightNow</a>.</p></body></html>',
+        {
+          status: 410,
+          headers: {
+            'Content-Type': 'text/html; charset=utf-8',
+            'X-Robots-Tag': 'noindex, nofollow',
+            'Cache-Control': 'public, max-age=86400',
+            'X-Content-Type-Options': 'nosniff',
+          },
+        },
+      );
+    }
 
     // 1. CORS preflight for MCP & discovery clients
     if (request.method === 'OPTIONS' && (pathname === '/mcp' || pathname.startsWith('/mcp/') || pathname.startsWith('/.well-known/'))) {

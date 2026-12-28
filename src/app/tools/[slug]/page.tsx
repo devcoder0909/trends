@@ -9,6 +9,7 @@ import {
 } from '@/lib/seo/expansion';
 import { applySeoTokens, buildTitleCandidates } from '@/lib/seo/pillars';
 import { buildCanonical, buildNextMetadata, SITE_NAME, SITE_URL } from '@/lib/seo/meta';
+import { shouldNoindexForRecovery } from '@/lib/seo/recovery-pruning';
 import { getSeoYear } from '@/lib/seo/year';
 import {
   buildArticleSchema,
@@ -359,10 +360,12 @@ export async function generateMetadata({
     ]),
   );
 
+  const pathname = `/tools/${tool.slug}/`;
   return buildNextMetadata({
     titleCandidates,
     description: applySeoTokens(tool.metaDescriptionTemplate),
-    pathname: `/tools/${tool.slug}/`,
+    pathname,
+    noindex: shouldNoindexForRecovery(pathname),
     type: 'article',
   });
 }

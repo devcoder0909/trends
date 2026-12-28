@@ -16,6 +16,23 @@ const KEY_LOCATION = `${SITE_URL}/${INDEXNOW_KEY}.txt`;
 const INDEXNOW_ENDPOINT = 'https://api.indexnow.org/indexnow';
 const BATCH_SIZE = 10000;
 
+const BING_SUBMIT_ENDPOINT = 'https://ssl.bing.com/webmaster/api.svc/json/SubmitUrlbatch';
+
+async function submitBingWebmasterBatch(urlList, apiKey) {
+  const endpoint = `${BING_SUBMIT_ENDPOINT}?apikey=${encodeURIComponent(apiKey)}`;
+  const res = await fetch(endpoint, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json; charset=utf-8' },
+    body: JSON.stringify({ siteUrl: SITE_URL, urlList }),
+  });
+  const body = await res.text();
+  if (!res.ok) {
+    console.warn(`Bing Webmaster API warning (HTTP ${res.status}): ${body.slice(0, 200)}`);
+    return { ok: false, status: res.status };
+  }
+  return { ok: true, status: res.status };
+}
+
 async function submitBatch(urlList) {
   const res = await fetch(INDEXNOW_ENDPOINT, {
     method: 'POST',
@@ -89,6 +106,15 @@ async function main() {
       }
     }
     console.log(`Submitted IndexNow batch ${Math.floor(i / BATCH_SIZE) + 1} (${batch.length} URLs) -> HTTP ${status}`);
+  }
+
+  const bingApiKey = process.env.BING_WEBMASTER_API_KEY;
+  if (bingApiKey) {
+    const bingBatch = toSubmit.slice(0, 100);
+    const bingRes = await submitBingWebmasterBatch(bingBatch, bingApiKey);
+    if (bingRes.ok) {
+      console.log(`Submitted Bing Webmaster batch (${bingBatch.length} URLs) -> HTTP ${bingRes.status}`);
+    }
   }
 
   await saveState(state);

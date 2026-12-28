@@ -625,8 +625,12 @@ test('All-India /exams directory, 6 exam hubs, 24 spokes, estimator tool, and ex
 
   for (const slug of slugs) {
     const hubHtml = await fs.readFile(path.resolve('out/exams', slug, 'index.html'), 'utf8');
+    const hubRobots = hubHtml.match(/<meta\s+name="robots"\s+content="([^"]*)"/i)?.[1] || '';
+    const isHubIndexable = !/noindex/i.test(hubRobots);
     assert.equal(hubHtml.includes('Quick Answer'), true, `${slug}: missing Quick Answer callout`);
-    assert.equal(hubHtml.includes('max-image-preview:large'), true, `${slug}: missing max-image-preview:large`);
+    if (isHubIndexable) {
+      assert.equal(hubHtml.includes('max-image-preview:large'), true, `${slug}: missing max-image-preview:large`);
+    }
     const ldTypes = Array.from(
       hubHtml.matchAll(/<script\s+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi),
     ).map((m) => JSON.parse(m[1])['@type']);
@@ -635,7 +639,11 @@ test('All-India /exams directory, 6 exam hubs, 24 spokes, estimator tool, and ex
     if (slug !== 'clat-2027') {
       assert.equal(ldTypes.includes('Event'), true, `${slug}: missing Event JSON-LD`);
     }
-    assert.equal(sitemapExams.includes(`/exams/${slug}/`), true, `${slug}: missing from sitemap`);
+    assert.equal(
+      sitemapExams.includes(`/exams/${slug}/`),
+      isHubIndexable,
+      isHubIndexable ? `${slug}: missing from sitemap` : `${slug}: noindex page must not be in sitemap`,
+    );
 
     for (const sp of spokes) {
       const spokePath = path.resolve('out/exams', slug, sp, 'index.html');
@@ -786,7 +794,16 @@ test('All-India Boards Hub covers 5 national/intl bodies, 28 states, 8 UTs, 12 d
   for (const slug of dedicatedSlugs) {
     const file = path.resolve('out/boards', slug, 'index.html');
     assert.equal((await fs.stat(file)).isFile(), true, `Missing dedicated board page /boards/${slug}/`);
-    assert.equal(boardsSitemap.includes(`https://trendingrightnow.online/boards/${slug}/`), true, `Missing /boards/${slug}/ in sitemap-boards.xml`);
+    const boardHtml = await fs.readFile(file, 'utf8');
+    const boardRobots = boardHtml.match(/<meta\s+name="robots"\s+content="([^"]*)"/i)?.[1] || '';
+    const isBoardIndexable = !/noindex/i.test(boardRobots);
+    assert.equal(
+      boardsSitemap.includes(`https://trendingrightnow.online/boards/${slug}/`),
+      isBoardIndexable,
+      isBoardIndexable
+        ? `Missing /boards/${slug}/ in sitemap-boards.xml`
+        : `Pruned noindex /boards/${slug}/ must not be in sitemap-boards.xml`,
+    );
   }
 
   // Mobile & Tablet centered logo header classes

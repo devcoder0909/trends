@@ -15,6 +15,7 @@ import {
   type InteractiveToolEntry,
 } from '@/lib/seo/expansion';
 import { buildCanonical, buildNextMetadata, SITE_NAME, SITE_URL } from '@/lib/seo/meta';
+import { shouldNoindexForRecovery } from '@/lib/seo/recovery-pruning';
 import { applySeoTokens, buildTitleCandidates } from '@/lib/seo/pillars';
 import { getSeoYear } from '@/lib/seo/year';
 import {
@@ -126,6 +127,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const nationalExam = await getExamBySlug(slug);
   if (nationalExam) {
+    const pathname = `/exams/${nationalExam.slug}/`;
     return buildNextMetadata({
       titleCandidates: [
         nationalExam.seoTitle || '',
@@ -133,7 +135,8 @@ export async function generateMetadata({
         `${nationalExam.shortName} Dates, Syllabus & Cutoffs`,
       ].filter(Boolean),
       description: nationalExam.seoDescription || nationalExam.quickAnswer,
-      pathname: `/exams/${nationalExam.slug}/`,
+      pathname,
+      noindex: shouldNoindexForRecovery(pathname),
       type: 'article',
     });
   }
@@ -145,6 +148,7 @@ export async function generateMetadata({
     titleCandidates: buildExamTitleCandidates(exam),
     description: applySeoTokens(exam.metaDescriptionTemplate),
     pathname: exam.fullSlug,
+    noindex: shouldNoindexForRecovery(exam.fullSlug),
     type: 'article',
   });
 }

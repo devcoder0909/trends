@@ -42,6 +42,44 @@ function extractInternalLinks(htmlFragment) {
   return links;
 }
 
+const TIER_1_PRIORITY_PATHS = new Set([
+  '/',
+  '/boards/',
+  '/cbse-board/',
+  '/chse-board/',
+  '/exams/',
+  '/news/',
+  '/ossp-odisha-scholarship-portal/',
+  '/national-scholarship-portal/',
+  '/ojee-counselling-odisha/',
+  '/sams-odisha-plus-3-admission/',
+  '/top-cse-colleges-in-bhubaneswar/',
+  '/top-diploma-colleges-in-bhubaneswar/',
+  '/top-diploma-colleges-in-odisha/',
+  '/engineering/bhubaneswar/',
+  '/btech/bhubaneswar/',
+  '/mtech/bhubaneswar/',
+  '/engineering-colleges-odisha/',
+  '/btech-colleges-odisha/',
+  '/medical-colleges-odisha/',
+  '/mba-colleges-odisha/',
+  '/colleges/trident-academy/',
+  '/colleges/kiit-bhubaneswar/',
+  '/colleges/soa-university-bhubaneswar/',
+  '/colleges/nit-rourkela/',
+  '/colleges/iit-bhubaneswar/',
+  '/colleges/aiims-bhubaneswar/',
+]);
+
+function tierRank(item) {
+  const p = item.path || '';
+  if (TIER_1_PRIORITY_PATHS.has(p) || p.startsWith('/news/')) return 1;
+  if (p.startsWith('/exams/') || p.startsWith('/boards/') || p.startsWith('/colleges/') || p.startsWith('/tools/')) {
+    return 2;
+  }
+  return 3;
+}
+
 function priorityRank(item) {
   if (!item.eligible) return 99;
   // 1: Never inspected, 2: Non-PASS / failed verdict, 3: Content changed since inspection, 4: Stale re-check
@@ -218,10 +256,12 @@ export async function runIndexingAudit(outDir = path.resolve('out')) {
     });
   }
 
-  // Deterministic backlog recovery ordering
+  // Deterministic backlog recovery ordering: priority status -> business tier (money hubs first) -> staleness -> URL
   items.sort((a, b) => {
     const pDiff = priorityRank(a) - priorityRank(b);
     if (pDiff !== 0) return pDiff;
+    const tDiff = tierRank(a) - tierRank(b);
+    if (tDiff !== 0) return tDiff;
     if (a.lastInspectedAt && b.lastInspectedAt && a.lastInspectedAt !== b.lastInspectedAt) {
       return a.lastInspectedAt.localeCompare(b.lastInspectedAt);
     }

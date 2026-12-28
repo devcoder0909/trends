@@ -1,19 +1,19 @@
 {
-  "generatedAt": "2026-12-27T20:07:30.235Z",
+  "generatedAt": "2026-12-28T07:56:48.270Z",
   "siteUrl": "https://trendingrightnow.online",
   "totals": {
     "discoveredHtml": 451,
-    "eligible": 315,
-    "inSitemap": 315,
+    "eligible": 135,
+    "inSitemap": 135,
     "missingFromSitemap": 0,
     "orphans": 0,
-    "noindex": 136,
+    "noindex": 316,
     "canonicalMismatch": 0,
     "h1Issues": 0,
-    "pendingQueue": 314,
+    "pendingQueue": 134,
     "gscPass": 1,
-    "gscNonPass": 99,
-    "uninspected": 215,
+    "gscNonPass": 134,
+    "uninspected": 0,
     "failedRetries": 0
   },
   "sitemaps": [
@@ -30,56 +30,68 @@
   "gsc": {
     "status": "connected",
     "property": "sc-domain:trendingrightnow.online",
-    "lastSyncAt": "2026-12-27T20:07:30.232Z",
+    "lastSyncAt": "2026-12-28T07:56:48.264Z",
+    "deletedSitemaps": [
+      {
+        "url": "https://trendingrightnow.online/news-sitemap.xml",
+        "ok": true,
+        "status": 204
+      },
+      {
+        "url": "https://trendingrightnow.online/sitemap-boards.xm",
+        "ok": true,
+        "status": 204
+      }
+    ],
     "sitemapsSubmitted": [
       {
         "url": "https://trendingrightnow.online/sitemap.xml",
         "status": "submitted",
         "httpStatus": 204,
-        "at": "2026-12-27T19:56:41.511Z"
+        "at": "2026-12-28T07:39:54.439Z"
       },
       {
         "url": "https://trendingrightnow.online/sitemap-lists.xml",
         "status": "submitted",
         "httpStatus": 204,
-        "at": "2026-12-27T19:56:41.593Z"
+        "at": "2026-12-28T07:39:54.814Z"
       },
       {
         "url": "https://trendingrightnow.online/sitemap-news.xml",
         "status": "submitted",
         "httpStatus": 204,
-        "at": "2026-12-27T19:56:41.664Z"
+        "at": "2026-12-28T07:39:55.180Z"
       },
       {
         "url": "https://trendingrightnow.online/sitemap-colleges.xml",
         "status": "submitted",
         "httpStatus": 204,
-        "at": "2026-12-27T19:56:41.812Z"
+        "at": "2026-12-28T07:39:55.615Z"
       },
       {
         "url": "https://trendingrightnow.online/sitemap-compare.xml",
         "status": "submitted",
         "httpStatus": 204,
-        "at": "2026-12-27T19:56:41.962Z"
+        "at": "2026-12-28T07:39:55.982Z"
       },
       {
         "url": "https://trendingrightnow.online/sitemap-exams-tools.xml",
         "status": "submitted",
         "httpStatus": 204,
-        "at": "2026-12-27T19:56:42.019Z"
+        "at": "2026-12-28T07:39:56.369Z"
       },
       {
         "url": "https://trendingrightnow.online/sitemap-boards.xml",
         "status": "submitted",
         "httpStatus": 204,
-        "at": "2026-12-27T19:56:42.153Z"
+        "at": "2026-12-28T07:39:56.774Z"
       }
     ],
     "liveSitemapsReport": [
       {
         "path": "https://trendingrightnow.online/sitemap-boards.xml",
-        "lastSubmitted": "2026-12-27T19:56:42.053Z",
-        "lastDownloaded": "2026-12-27T19:56:43.728Z",
+        "lastSubmitted": "2026-12-28T07:39:56.333Z",
+        "lastDownloaded": "2026-12-28T07:39:57.231Z",
         "isPending": false,
         "isSitemapsIndex": false,
         "errors": 0,
@@ -94,8 +106,8 @@
       },
       {
         "path": "https://trendingrightnow.online/sitemap-exams-tools.xml",
-        "lastSubmitted": "2026-12-27T19:56:41.993Z",
-        "lastDownloaded": "2026-12-27T19:56:43.321Z",
+        "lastSubmitted": "2026-12-28T07:39:55.970Z",
+        "lastDownloaded": "2026-12-28T07:39:56.679Z",
         "isPending": false,
         "isSitemapsIndex": false,
         "errors": 0,
@@ -110,8 +122,8 @@
       },
       {
         "path": "https://trendingrightnow.online/sitemap-compare.xml",
-        "lastSubmitted": "2026-12-27T19:56:41.854Z",
-        "lastDownloaded": "2026-12-27T19:56:43.448Z",
+        "lastSubmitted": "2026-12-28T07:39:55.589Z",
+        "lastDownloaded": "2026-12-28T07:39:56.532Z",
         "isPending": false,
         "isSitemapsIndex": false,
         "errors": 0,
@@ -126,8 +138,8 @@
       },
       {
         "path": "https://trendingrightnow.online/sitemap-colleges.xml",
-        "lastSubmitted": "2026-12-27T19:56:41.701Z",
-        "lastDownloaded": "2026-12-27T19:56:49.111Z",
+        "lastSubmitted": "2026-12-28T07:39:55.147Z",
+        "lastDownloaded": "2026-12-28T07:39:57.021Z",
         "isPending": false,
         "isSitemapsIndex": false,
         "errors": 0,
@@ -142,8 +154,8 @@
       },
       {
         "path": "https://trendingrightnow.online/sitemap-news.xml",
-        "lastSubmitted": "2026-12-27T19:56:41.629Z",
-        "lastDownloaded": "2026-12-27T19:56:43.060Z",
+        "lastSubmitted": "2026-12-28T07:39:54.785Z",
+        "lastDownloaded": "2026-12-28T07:39:55.617Z",
         "isPending": false,
         "isSitemapsIndex": false,
         "errors": 0,
@@ -163,8 +175,8 @@
       },
       {
         "path": "https://trendingrightnow.online/sitemap-lists.xml",
-        "lastSubmitted": "2026-12-27T19:56:41.557Z",
-        "lastDownloaded": "2026-12-27T19:56:43.140Z",
+        "lastSubmitted": "2026-12-28T07:39:54.427Z",
+        "lastDownloaded": "2026-12-28T07:39:54.964Z",
         "isPending": false,
         "isSitemapsIndex": false,
         "errors": 0,
@@ -172,15 +184,15 @@
         "contents": [
           {
             "type": "web",
-            "submitted": "121",
+            "submitted": "122",
             "indexed": "0"
           }
         ]
       },
       {
         "path": "https://trendingrightnow.online/sitemap.xml",
-        "lastSubmitted": "2026-12-27T19:56:41.479Z",
-        "lastDownloaded": "2026-12-27T19:56:42.187Z",
+        "lastSubmitted": "2026-12-28T07:39:54.048Z",
+        "lastDownloaded": "2026-12-28T07:39:55.227Z",
         "isPending": false,
         "isSitemapsIndex": true,
         "errors": 0,
@@ -202,47 +214,61 @@
             "indexed": "0"
           }
         ]
-      },
-      {
-        "path": "https://trendingrightnow.online/news-sitemap.xml",
-        "lastSubmitted": "2026-12-17T05:16:03.829Z",
-        "lastDownloaded": "2026-11-28T19:28:20.922Z",
-        "isPending": true,
-        "isSitemapsIndex": false,
-        "errors": 1,
-        "warnings": 0,
-        "contents": [
-          {
-            "type": "web",
-            "submitted": "300",
-            "indexed": "0"
-          },
-          {
-            "type": "image",
-            "submitted": "300",
-            "indexed": "0"
-          },
-          {
-            "type": "news",
-            "submitted": "300",
-            "indexed": "0"
-          }
-        ]
-      },
-      {
-        "path": "https://trendingrightnow.online/sitemap-boards.xm",
-        "lastSubmitted": "2026-12-17T05:15:52.103Z",
-        "lastDownloaded": null,
-        "isPending": true,
-        "isSitemapsIndex": false,
-        "errors": 1,
-        "warnings": 0,
-        "contents": []
       }
     ],
-    "inspectedThisRun": 100,
+    "searchAnalytics": {
+      "startDate": "2026-11-30",
+      "endDate": "2026-12-28",
+      "totalClicks": 1,
+      "totalImpressions": 15,
+      "topPages": [
+        {
+          "page": "https://trendingrightnow.online/",
+          "clicks": 1,
+          "impressions": 8,
+          "position": 3.3
+        },
+        {
+          "page": "https://trendingrightnow.online/c/entertainment/page/3",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 5
+        },
+        {
+          "page": "https://trendingrightnow.online/hair-transplant-turkey/crown",
+          "clicks": 0,
+          "impressions": 2,
+          "position": 93
+        },
+        {
+          "page": "https://trendingrightnow.online/p/florida-florida-state-football-rivalry",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 9
+        },
+        {
+          "page": "https://trendingrightnow.online/p/jagiellonia-bia-ystok",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 3
+        },
+        {
+          "page": "https://trendingrightnow.online/p/jim-caviezel",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 9
+        },
+        {
+          "page": "https://trendingrightnow.online/p/john-stamos",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 10
+        }
+      ]
+    },
+    "inspectedThisRun": 135,
     "inspectionErrorsThisRun": 0,
     "abortedEarly": false,
-    "note": "Sitemaps submitted via Search Console Sitemaps API and status checked via URL Inspection API. Sitemap submission guides crawling and does not guarantee immediate indexing."
+    "note": "Sitemaps submitted via Search Console Sitemaps API (stale errored sitemaps deleted) and status checked via URL Inspection API. Sitemap submission guides crawling and does not guarantee immediate indexing."
   }
 }

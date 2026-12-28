@@ -18,6 +18,7 @@ import {
   getUnifiedFlatPages,
 } from '@/lib/seo/pillars';
 import { buildCanonical, buildNextMetadata, SITE_NAME, SITE_URL } from '@/lib/seo/meta';
+import { shouldNoindexForRecovery } from '@/lib/seo/recovery-pruning';
 import { getSeoYear } from '@/lib/seo/year';
 import {
   buildArticleSchema,
@@ -264,32 +265,38 @@ export async function generateMetadata({
   const { hub: slug } = await params;
   const page = await getFlatPageBySlug(slug);
   if (page) {
+    const pathname = `/${page.slug}/`;
     return buildNextMetadata({
       titleCandidates: page.titleCandidates,
       description: page.description,
-      pathname: `/${page.slug}/`,
+      pathname,
+      noindex: shouldNoindexForRecovery(pathname),
       type: page.includeArticleSchema ? 'article' : 'website',
     });
   }
 
   const cbsePage = await getCbsePageBySlug(slug);
   if (cbsePage) {
+    const pathname = `/${cbsePage.slug}/`;
     return buildNextMetadata({
       titleCandidates: cbsePage.titleCandidates,
       description: cbsePage.description,
       descriptionExtension: 'Official CBSE syllabus, SQP papers & Odisha admission routes.',
-      pathname: `/${cbsePage.slug}/`,
+      pathname,
+      noindex: shouldNoindexForRecovery(pathname),
       type: 'article',
     });
   }
 
   const boardPage = await getBoardPillarBySlug(slug);
   if (boardPage) {
+    const pathname = `/${boardPage.slug}/`;
     return buildNextMetadata({
       titleCandidates: boardPage.titleCandidates,
       description: boardPage.description,
       descriptionExtension: 'Official Odisha board routine, passing norms & SAMS portals.',
-      pathname: `/${boardPage.slug}/`,
+      pathname,
+      noindex: shouldNoindexForRecovery(pathname),
       type: 'article',
     });
   }
@@ -300,6 +307,7 @@ export async function generateMetadata({
       titleCandidates: progPage.titleCandidates,
       description: progPage.description,
       pathname: progPage.pathname,
+      noindex: shouldNoindexForRecovery(progPage.pathname),
       type: 'website',
     });
   }

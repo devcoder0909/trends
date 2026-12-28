@@ -17,6 +17,7 @@ import {
 } from '@/lib/seo/pillars';
 import { smartTitle } from '@/lib/seo/seo-core';
 import { buildCanonical, buildNextMetadata, SITE_NAME, SITE_URL } from '@/lib/seo/meta';
+import { shouldNoindexForRecovery } from '@/lib/seo/recovery-pruning';
 import { getSeoYear } from '@/lib/seo/year';
 import {
   buildArticleSchema,
@@ -70,6 +71,7 @@ export async function generateMetadata({
     ),
     description: applySeoTokens(cmp.metaDescriptionTemplate),
     pathname: cmp.fullSlug,
+    noindex: shouldNoindexForRecovery(cmp.fullSlug),
     type: 'website',
   });
 }

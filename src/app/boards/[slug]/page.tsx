@@ -6,6 +6,7 @@ import {
   getDedicatedBoardBySlug,
 } from '@/lib/seo/india-boards';
 import { buildCanonical, buildNextMetadata, SITE_NAME, SITE_URL } from '@/lib/seo/meta';
+import { shouldNoindexForRecovery } from '@/lib/seo/recovery-pruning';
 import { getSeoYear } from '@/lib/seo/year';
 import {
   buildArticleSchema,
@@ -31,10 +32,12 @@ export async function generateMetadata({
   const { slug } = await params;
   const board = getDedicatedBoardBySlug(slug);
   if (!board) return {};
+  const pathname = `/boards/${board.slug}/`;
   return buildNextMetadata({
     titleCandidates: board.metaTitleCandidates,
     description: board.metaDescription,
-    pathname: `/boards/${board.slug}/`,
+    pathname,
+    noindex: shouldNoindexForRecovery(pathname),
     type: 'article',
   });
 }

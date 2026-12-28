@@ -8,8 +8,16 @@ const TOKEN_URL = 'https://oauth2.googleapis.com/token';
 const GSC_SCOPE = 'https://www.googleapis.com/auth/webmasters';
 const WEBMASTERS_BASE = 'https://www.googleapis.com/webmasters/v3';
 const INSPECT_URL = 'https://searchconsole.googleapis.com/v1/urlInspection/index:inspect';
-const DEFAULT_INSPECT_LIMIT = 100;
-const INSPECT_DELAY_MS = 250;
+const DEFAULT_INSPECT_LIMIT = 400;
+const INSPECT_DELAY_MS = 200;
+
+const STALE_SITEMAP_SUFFIXES = [
+  '/news-sitemap.xml',
+  '/sitemap-boards.xm',
+  '/sitemap_index.xml',
+  '/post-sitemap.xml',
+  '/page-sitemap.xml',
+];
 
 function base64Url(input) {
   return Buffer.from(input)
@@ -107,6 +115,65 @@ async function submitSitemap(siteUrl, feedPath, accessToken) {
   });
   if (res.ok) return { ok: true, status: res.status };
   return { ok: false, status: res.status, body: await res.text() };
+}
+
+async function deleteSitemap(siteUrl, feedPath, accessToken) {
+  const endpoint = `${WEBMASTERS_BASE}/sites/${encodeURIComponent(siteUrl)}/sitemaps/${encodeURIComponent(feedPath)}`;
+  const res = await fetch(endpoint, {
+    method: 'DELETE',
+    headers: { Authorization: `Bearer ${accessToken}` },
+  });
+  return { ok: res.ok, status: res.status };
+}
+
+async function fetchSearchAnalyticsSummary(siteUrl, accessToken) {
+  const endDate = new Date().toISOString().slice(0, 10);
+  const startDate = new Date(Date.now() - 28 * 86400000).toISOString().slice(0, 10);
+  const endpoint = `${WEBMASTERS_BASE}/sites/${encodeURIComponent(siteUrl)}/searchAnalytics/query`;
+  const res = await fetch(endpoint, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${accessToken}`,
+    },
+    body: JSON.stringify({
+      startDate,
+      endDate,
+      dimensions: ['page'],
+      rowLimit: 25,
+    }),
+  });
+  if (!res.ok) return null;
+  try {
+    const data = await res.json();
+    const rows = Array.isArray(data.rows) ? data.rows : [];
+    const totalsRes = await fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${accessToken}`,
+      },
+      body: JSON.stringify({ startDate, endDate }),
+    });
+    const totalsData = totalsRes.ok ? await totalsRes.json() : null;
+    const totalsRow = totalsData?.rows?.[0];
+    return {
+      startDate,
+      endDate,
+      totalClicks: totalsRow ? Number(totalsRow.clicks || 0) : rows.reduce((s, r) => s + Number(r.clicks || 0), 0),
+      totalImpressions: totalsRow
+        ? Number(totalsRow.impressions || 0)
+        : rows.reduce((s, r) => s + Number(r.impressions || 0), 0),
+      topPages: rows.slice(0, 10).map((r) => ({
+        page: r.keys?.[0] || '',
+        clicks: Number(r.clicks || 0),
+        impressions: Number(r.impressions || 0),
+        position: Number((r.position || 0).toFixed(1)),
+      })),
+    };
+  } catch {
+    return null;
+  }
 }
 
 async function fetchSitemapsReport(siteUrl, accessToken) {
@@ -234,6 +301,17 @@ async function main() {
   const property = await discoverProperty(accessToken);
   console.log(`[GSC Sync] Authenticated property: ${property}`);
 
+  // Clean up known stale/errored legacy sitemaps inside GSC before submitting current ones
+  const existingSitemaps = (await fetchSitemapsReport(property, accessToken)) || [];
+  const deletedSitemaps = [];
+  for (const sm of existingSitemaps) {
+    if (sm.path && STALE_SITEMAP_SUFFIXES.some((suffix) => sm.path.endsWith(suffix))) {
+      const del = await deleteSitemap(property, sm.path, accessToken);
+      deletedSitemaps.push({ url: sm.path, ok: del.ok, status: del.status });
+      console.log(`  [Stale Sitemap DELETE ${del.status}] ${sm.path}`);
+    }
+  }
+
   const sitemapsSubmitted = [];
   let sitemapOk = 0;
   let sitemapFail = 0;
@@ -294,19 +372,24 @@ async function main() {
         ? 'partial_error'
         : 'error';
 
-  const liveSitemapsReport = await fetchSitemapsReport(property, accessToken);
+  const [liveSitemapsReport, searchAnalytics] = await Promise.all([
+    fetchSitemapsReport(property, accessToken),
+    fetchSearchAnalyticsSummary(property, accessToken),
+  ]);
 
   queueDoc.gsc = {
     status,
     property,
     lastSyncAt: new Date().toISOString(),
+    deletedSitemaps,
     sitemapsSubmitted,
     liveSitemapsReport,
+    searchAnalytics,
     inspectedThisRun: inspectOk,
     inspectionErrorsThisRun: inspectFail,
     abortedEarly,
     note:
-      'Sitemaps submitted via Search Console Sitemaps API and status checked via URL Inspection API. Sitemap submission guides crawling and does not guarantee immediate indexing.',
+      'Sitemaps submitted via Search Console Sitemaps API (stale errored sitemaps deleted) and status checked via URL Inspection API. Sitemap submission guides crawling and does not guarantee immediate indexing.',
   };
 
   await fs.writeFile(QUEUE_PATH, JSON.stringify(queueDoc, null, 2) + '\n', 'utf8');

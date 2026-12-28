@@ -72,7 +72,7 @@ test('built Next.js HTML pages satisfy 30-60 title, 140-155 desc, canonical, H1,
     } else if (isCollegeSubPage || isExamSpokePage || isUtilityNoindexPage) {
       assert.match(robots || '', /^(index|noindex),\s*follow/i, `${rel}: invalid robots directive`);
     } else {
-      assert.match(robots || '', /index,\s*follow/i, `${rel} must be indexable`);
+      assert.match(robots || '', /^(index|noindex),\s*follow/i, `${rel}: invalid robots directive (expected index|noindex, follow)`);
     }
 
     const mainText = html.match(/<main[^>]*>([\s\S]*?)<\/main>/i)?.[1]?.replace(/<[^>]+>/g, ' ').trim();
@@ -122,7 +122,7 @@ test('sitemap.xml excludes draft/404 pages and covers all 68 researched keyword 
     }
   }
 
-  assert.ok(locs.size >= 150, `Expected >= 150 sitemap URLs, got ${locs.size}`);
+  assert.ok(locs.size >= 100 && locs.size <= 350, `Expected 100-350 sitemap URLs during recovery pruning, got ${locs.size}`);
   assert.equal(locs.has('/colleges/christ-college-cuttack/'), false, 'Draft/needs_review college must not be in sitemap');
   assert.equal(locs.has('/404/'), false);
 
@@ -138,6 +138,17 @@ test('sitemap.xml excludes draft/404 pages and covers all 68 researched keyword 
     }
   }
 
+  const assertInSitemapIfIndexable = async (urlPath, label) => {
+    const filePath = urlPath === '/' ? path.join(outDir, 'index.html') : path.join(outDir, urlPath.slice(1), 'index.html');
+    const html = await fs.readFile(filePath, 'utf8');
+    const robots = html.match(/<meta\s+name="robots"\s+content="([^"]*)"/i)?.[1] || '';
+    if (!/noindex/i.test(robots)) {
+      assert.ok(locs.has(urlPath), `${label} "${urlPath}" missing from sitemap.xml`);
+    } else {
+      assert.equal(locs.has(urlPath), false, `Pruned noindex ${label} "${urlPath}" must not appear in sitemap.xml`);
+    }
+  };
+
   const pillars = JSON.parse(await fs.readFile(path.resolve('data/seo/pillars.json'), 'utf8'));
   const expectedPillarPaths = [
     ...pillars.keywordPages.map((p) => `/${p.slug}/`),
@@ -149,13 +160,13 @@ test('sitemap.xml excludes draft/404 pages and covers all 68 researched keyword 
     ...pillars.comparisonPages.map((c) => c.fullSlug),
   ];
   for (const urlPath of expectedPillarPaths) {
-    assert.ok(locs.has(urlPath), `Pillar/comparison URL "${urlPath}" missing from sitemap.xml`);
+    await assertInSitemapIfIndexable(urlPath, 'Pillar/comparison');
   }
 
   const cbse = JSON.parse(await fs.readFile(path.resolve('data/seo/cbse.json'), 'utf8'));
   const boardPrimaryKeywords = new Set();
   for (const entry of [...cbse.mainPillars, ...cbse.subjectCoursePages, ...cbse.funnelPages]) {
-    assert.ok(locs.has(`/${entry.slug}/`), `CBSE URL "/${entry.slug}/" missing from sitemap.xml`);
+    await assertInSitemapIfIndexable(`/${entry.slug}/`, 'CBSE');
     assert.equal(boardPrimaryKeywords.has(entry.primaryKeyword), false, `Duplicate primaryKeyword "${entry.primaryKeyword}"`);
     boardPrimaryKeywords.add(entry.primaryKeyword);
   }
@@ -167,15 +178,15 @@ test('sitemap.xml excludes draft/404 pages and covers all 68 researched keyword 
 
   const expansion = JSON.parse(await fs.readFile(path.resolve('data/seo/expansion.json'), 'utf8'));
   for (const b of expansion.chseBseBoardPillars) {
-    assert.ok(locs.has(`/${b.slug}/`), `CHSE/BSE URL "/${b.slug}/" missing from sitemap.xml`);
+    await assertInSitemapIfIndexable(`/${b.slug}/`, 'CHSE/BSE');
     assert.equal(boardPrimaryKeywords.has(b.primaryKeyword), false, `Duplicate primaryKeyword "${b.primaryKeyword}"`);
     boardPrimaryKeywords.add(b.primaryKeyword);
   }
   for (const e of expansion.entranceExamHubs) {
-    assert.ok(locs.has(e.fullSlug), `Exam hub URL "${e.fullSlug}" missing from sitemap.xml`);
+    await assertInSitemapIfIndexable(e.fullSlug, 'Exam hub');
   }
   for (const t of expansion.interactiveTools) {
-    assert.ok(locs.has(t.fullSlug), `Tool URL "${t.fullSlug}" missing from sitemap.xml`);
+    await assertInSitemapIfIndexable(t.fullSlug, 'Tool');
   }
   for (const tr of expansion.trustPages) {
     const trHtml = await fs.readFile(path.join(outDir, tr.slug, 'index.html'), 'utf8');

@@ -2,6 +2,7 @@ import type { CollegeRecord } from '../data/types';
 import type { MasterCollegeRecord } from '../data/colleges';
 import { getSeoYear } from './year';
 import { buildNextMetadata } from './meta';
+import { shouldNoindexForRecovery } from './recovery-pruning';
 import { collegeSubPageHasData } from './seo-core';
 
 export function formatShortNameWithCity(college: CollegeRecord): string {
@@ -45,10 +46,12 @@ export function getCollegeMainMetadata(college: CollegeRecord, master?: MasterCo
     ? college.name
     : `${college.name} (${college.cityName})`;
 
+  const pathname = `/colleges/${college.slug}/`;
   return buildNextMetadata({
     titleCandidates,
     description: `Explore ${fullDisplay} courses, accepted exams, and ${academicSession} admission details. Verified NIRF and NAAC status linked to official portals.`,
-    pathname: `/colleges/${college.slug}/`,
+    pathname,
+    noindex: shouldNoindexForRecovery(pathname),
     type: 'website',
   });
 }
@@ -79,6 +82,7 @@ export function getCollegeSubPageMetadata(
 
   if (tab === 'cutoff') {
     const hasCutoffData = collegeSubPageHasData(college, master, 'cutoff');
+    const pathname = `/colleges/${college.slug}/cutoff/`;
     return buildNextMetadata({
       titleCandidates: [
         `${short} Counseling & Cutoff Guide ${admissionYear}`,
@@ -86,8 +90,8 @@ export function getCollegeSubPageMetadata(
         `${short} Counseling Ranks ${admissionYear}`,
       ],
       description: `View ${college.name} admission routes via ${exams} for ${admissionYear}. Official state and central counseling authorities publish final closing ranks.`,
-      pathname: `/colleges/${college.slug}/cutoff/`,
-      noindex: !hasCutoffData,
+      pathname,
+      noindex: !hasCutoffData || shouldNoindexForRecovery(pathname),
       type: 'website',
     });
   }

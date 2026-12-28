@@ -70,18 +70,22 @@ jobs:
           GSC_SITE_URL: ${{ vars.GSC_SITE_URL }}
         run: |
           if [ -n "$GSC_SERVICE_ACCOUNT_KEY_JSON" ] || [ -n "$GOOGLE_INDEXING_KEY_JSON" ]; then
-            node scripts/seo/gsc-sync.mjs --inspect-limit=100
+            node scripts/seo/gsc-sync.mjs --inspect-limit=400
             echo "status=executed" >> "$GITHUB_OUTPUT"
           else
             echo "No GSC_SERVICE_ACCOUNT_KEY_JSON or GOOGLE_INDEXING_KEY_JSON secret configured; skipping live GSC API calls."
             echo "status=credentials_missing" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Submit URLs to IndexNow (Bing, Yandex, Naver, Copilot)
+      - name: Submit URLs to IndexNow & Bing Webmaster (Bing, Yandex, Naver, Copilot)
         id: indexnow
         continue-on-error: true
+        env:
+          BING_WEBMASTER_API_KEY: ${{ secrets.BING_WEBMASTER_API_KEY }}
         run: |
           if [ "${{ github.event_name }}" = "push" ]; then
+            # Allow Cloudflare Workers Assets deploy to finish propagating before notifying IndexNow
+            sleep 45
             node scripts/seo/submit-indexnow.mjs --changed-only --wait-live
           else
             node scripts/seo/submit-indexnow.mjs
@@ -108,6 +112,10 @@ jobs:
               out.push(`| GSC Non-PASS | ${t.gscNonPass ?? "-"} |`);
               out.push(`| Pending Queue | ${t.pendingQueue ?? "-"} |`);
               out.push(`| GSC Status | ${s.gsc?.status ?? "unknown"} |`);
+              if (s.gsc?.searchAnalytics) {
+                out.push(`| 28d GSC Clicks | ${s.gsc.searchAnalytics.totalClicks ?? 0} |`);
+                out.push(`| 28d GSC Impressions | ${s.gsc.searchAnalytics.totalImpressions ?? 0} |`);
+              }
             }
             out.push("", "Note: Uses GSC Sitemaps API + URL Inspection API (Google Indexing API v3 is restricted to JobPosting/BroadcastEvent).");
             fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, out.join("\n") + "\n");

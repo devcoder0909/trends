@@ -4,6 +4,7 @@ import { getCompactColleges } from '@/lib/data/colleges';
 import { getRankingDirectoryPayload } from '@/lib/data/course-rankings';
 import { buildCourseNavItems } from '@/lib/data/course-nav';
 import { buildNextMetadata } from '@/lib/seo/meta';
+import { shouldNoindexForRecovery } from '@/lib/seo/recovery-pruning';
 import {
   getAllProgrammaticCoursePages,
   getProgrammaticCoursePage,
@@ -33,6 +34,7 @@ export async function generateMetadata({
     titleCandidates: page.titleCandidates,
     description: page.description,
     pathname: page.pathname,
+    noindex: shouldNoindexForRecovery(page.pathname),
     type: 'website',
   });
 }
