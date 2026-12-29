@@ -16,6 +16,7 @@ import { getOdishaScholarshipDataset } from '@/lib/seo/scholarships';
 import { getAllExams } from '@/lib/exams';
 import { getAllNews } from '@/lib/news';
 import { buildNextMetadata, SITE_NAME, SITE_URL } from '@/lib/seo/meta';
+import { shouldNoindexForRecovery } from '@/lib/seo/recovery-pruning';
 import { getSeoYear } from '@/lib/seo/year';
 import { smartTitle } from '@/lib/seo/seo-core';
 import {
@@ -241,10 +242,28 @@ export default async function HomePage() {
   const { currentYear, academicSession } = getSeoYear();
   const latestNews = allNews.slice(0, 5);
 
+  const CANONICAL_GOAL_HREF: Record<string, string> = {
+    '/engineering/': '/engineering-colleges-odisha/',
+    '/btech/': '/btech-colleges-odisha/',
+    '/mtech/': '/top-mtech-colleges-in-odisha/',
+    '/polytechnic/': '/polytechnic-colleges-in-odisha/',
+    '/management/': '/mba-colleges-odisha/',
+    '/mba/': '/mba-colleges-odisha/',
+    '/bca/': '/bca-colleges-odisha/',
+    '/mca/': '/mca-colleges-odisha/',
+    '/bsc/': '/bsc-colleges-odisha/',
+    '/science/': '/bsc-colleges-odisha/',
+  };
+
   const courseNavItems = buildCourseNavItems(colleges, {
     activeKey: 'all',
     rankedSlugsByCourse: rankedSlugsMap,
-  });
+  })
+    .map((item) => ({
+      ...item,
+      href: CANONICAL_GOAL_HREF[item.href] ?? item.href,
+    }))
+    .filter((item) => !shouldNoindexForRecovery(item.href));
 
   // Pass only fields rendered by CollegeCard to keep inline RSC payload lean
   const featuredColleges: CollegeCardCollege[] = colleges
@@ -270,7 +289,9 @@ export default async function HomePage() {
 
   const collegeBySlug = new Map(colleges.map((c) => [c.slug, c]));
 
-  const examShowcaseItems = exams.map((e) => ({
+  const indexableExams = exams.filter((e) => !shouldNoindexForRecovery(`/exams/${e.slug}/`));
+
+  const examShowcaseItems = indexableExams.map((e) => ({
     slug: e.slug,
     shortName: e.shortName,
     category: e.category,
@@ -280,18 +301,41 @@ export default async function HomePage() {
     nextKeyDate: e.nextKeyDate,
   }));
 
-  const streamHubs = HUB_DEFINITIONS.filter(
-    (h) => h.kind === 'stream' || h.kind === 'institution' || h.kind === 'ownership',
+  const indexableBoardProfiles = DEDICATED_BOARD_PROFILES.filter(
+    (bp) => !shouldNoindexForRecovery(`/boards/${bp.slug}/`),
   );
-  const cityHubs = unifiedPages.filter((p) => p.kind === 'city-hub' || p.hubDefinition?.kind === 'city');
-  const pillarGuides = unifiedPages.filter((p) => p.kind === 'pillar-guide');
-  const topLists = unifiedPages.filter((p) => p.kind === 'top-list');
+
+  const streamHubs = HUB_DEFINITIONS.filter(
+    (h) =>
+      (h.kind === 'stream' || h.kind === 'institution' || h.kind === 'ownership') &&
+      !shouldNoindexForRecovery(`/${h.slug}/`),
+  );
+  const cityHubs = unifiedPages.filter(
+    (p) =>
+      (p.kind === 'city-hub' || p.hubDefinition?.kind === 'city') &&
+      !shouldNoindexForRecovery(`/${p.slug}/`),
+  );
+  const pillarGuides = unifiedPages.filter(
+    (p) => p.kind === 'pillar-guide' && !shouldNoindexForRecovery(`/${p.slug}/`),
+  );
+  const topLists = unifiedPages.filter(
+    (p) => p.kind === 'top-list' && !shouldNoindexForRecovery(`/${p.slug}/`),
+  );
   const courseWisePages = unifiedPages
-    .filter((p) => p.kind === 'course-wise' && p.slug !== 'top-diploma-colleges-in-odisha')
+    .filter(
+      (p) =>
+        p.kind === 'course-wise' &&
+        p.slug !== 'top-diploma-colleges-in-odisha' &&
+        !shouldNoindexForRecovery(`/${p.slug}/`),
+    )
     .slice(0, 10);
   const longtailAndFocused = unifiedPages.filter(
-    (p) => p.kind === 'longtail-directory' || p.kind === 'keyword-directory',
+    (p) =>
+      (p.kind === 'longtail-directory' || p.kind === 'keyword-directory') &&
+      !shouldNoindexForRecovery(`/${p.slug}/`),
   );
+  const visibleComparisons = comparisonPages.filter((cmp) => !shouldNoindexForRecovery(cmp.fullSlug));
+  const visibleExamHubs = examHubs.filter((hub) => !shouldNoindexForRecovery(hub.fullSlug));
 
   const featuredTools = [
     {
@@ -312,12 +356,12 @@ export default async function HomePage() {
       tag: 'Calculator / Predictor',
       featured: false,
     })),
-  ];
+  ].filter((t) => !shouldNoindexForRecovery(t.href));
 
   const examItemListSchema = buildSimpleItemListSchema(
     'All-India & State Entrance Exams (2027 Cycle)',
     `${SITE_URL}/exams/`,
-    exams.map((e) => ({
+    indexableExams.map((e) => ({
       name: e.name,
       url: `${SITE_URL}/exams/${e.slug}/`,
     })),
@@ -682,7 +726,7 @@ export default async function HomePage() {
             </div>
 
             <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
-              {comparisonPages.map((cmp) => {
+              {visibleComparisons.map((cmp) => {
                 const colA = collegeBySlug.get(cmp.collegeSlugs[0]);
                 const colB = collegeBySlug.get(cmp.collegeSlugs[1]);
                 return (
@@ -796,10 +840,10 @@ export default async function HomePage() {
 
         <div className="border-t border-[#f1f5f9] pt-3">
           <div className="mb-2 text-[11px] font-semibold uppercase tracking-[0.3px] text-[#475569]">
-            All {DEDICATED_BOARD_PROFILES.length} Dedicated Board Profiles
+            Featured Dedicated Board Profiles ({indexableBoardProfiles.length} of {DEDICATED_BOARD_PROFILES.length})
           </div>
           <div className="flex flex-wrap gap-1.5">
-            {DEDICATED_BOARD_PROFILES.map((bp) => (
+            {indexableBoardProfiles.map((bp) => (
               <Fragment key={bp.slug}>
                 <Link
                   prefetch={false}
@@ -1003,7 +1047,7 @@ export default async function HomePage() {
                     {' '}
                   </Fragment>
                 ))}
-                {examHubs.map((hub) => {
+                {visibleExamHubs.map((hub) => {
                   const examSlugMatch = hub.fullSlug.match(/^\/exams\/([^/]+)\//);
                   const examSlug = examSlugMatch?.[1];
                   return (

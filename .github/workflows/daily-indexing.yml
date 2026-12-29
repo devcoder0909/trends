@@ -64,6 +64,7 @@ jobs:
 
       - name: Sync sitemaps & inspect backlog queue via Google Search Console API
         id: gsc
+        continue-on-error: true
         env:
           GSC_SERVICE_ACCOUNT_KEY_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_KEY_JSON }}
           GOOGLE_INDEXING_KEY_JSON: ${{ secrets.GOOGLE_INDEXING_KEY_JSON }}

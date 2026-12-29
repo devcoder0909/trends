@@ -284,7 +284,9 @@ test('programmatic course, stream, and location routes exist with clean SaaS car
 
   const homeHtml = await fs.readFile(path.resolve('out/index.html'), 'utf8');
   assert.equal(homeHtml.includes('Top Ba Colleges'), false, 'Homepage must capitalize Top BA Colleges correctly');
-  assert.equal(homeHtml.includes('Top BA Colleges in Odisha'), true);
+  const baHubHtml = await fs.readFile(path.resolve('out/top-ba-colleges-in-odisha/index.html'), 'utf8');
+  assert.equal(baHubHtml.includes('Top Ba Colleges'), false, 'BA hub must capitalize Top BA Colleges correctly');
+  assert.equal(baHubHtml.includes('Top BA Colleges in Odisha'), true);
   assert.equal(homeHtml.includes('Top Colleges, Exams &amp; Boards in India'), true, 'Homepage H1 must target India-wide Colleges, Exams & Boards');
   assert.equal(homeHtml.includes('Explore All Colleges'), true, 'Homepage primary CTA must point to All-India Colleges');
   assert.equal(homeHtml.includes('Updated <time'), false, 'Homepage hero must not render Updated date badge');

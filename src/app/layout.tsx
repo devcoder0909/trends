@@ -72,18 +72,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <div className="grid grid-cols-2 gap-3 border-t border-[#e2e8f0] pt-5 text-xs text-[#475569] sm:grid-cols-3 md:grid-cols-6">
               <Link prefetch={false} href="/colleges/" className="hover:text-[#c2410c]">All Colleges</Link>
               <Link prefetch={false} href="/colleges/odisha/" className="hover:text-[#c2410c]">Odisha Colleges</Link>
-              <Link prefetch={false} href="/engineering/" className="hover:text-[#c2410c]">Engineering</Link>
-              <Link prefetch={false} href="/management/" className="hover:text-[#c2410c]">Management</Link>
-              <Link prefetch={false} href="/science/" className="hover:text-[#c2410c]">Science</Link>
+              <Link prefetch={false} href="/engineering-colleges-odisha/" className="hover:text-[#c2410c]">Engineering</Link>
+              <Link prefetch={false} href="/mba-colleges-odisha/" className="hover:text-[#c2410c]">Management</Link>
+              <Link prefetch={false} href="/bsc-colleges-odisha/" className="hover:text-[#c2410c]">Science</Link>
               <Link prefetch={false} href="/colleges-bhubaneswar/" className="hover:text-[#c2410c]">Bhubaneswar Colleges</Link>
               <Link prefetch={false} href="/colleges-cuttack/" className="hover:text-[#c2410c]">Cuttack Colleges</Link>
               <Link prefetch={false} href="/colleges-rourkela/" className="hover:text-[#c2410c]">Rourkela Colleges</Link>
               <Link prefetch={false} href="/colleges-sambalpur/" className="hover:text-[#c2410c]">Sambalpur Colleges</Link>
               <Link prefetch={false} href="/colleges-berhampur/" className="hover:text-[#c2410c]">Berhampur Colleges</Link>
               <Link prefetch={false} href="/autonomous-colleges-odisha/" className="hover:text-[#c2410c]">Autonomous Colleges</Link>
-              <Link prefetch={false} href="/btech/" className="hover:text-[#c2410c]">B.Tech Directory</Link>
-              <Link prefetch={false} href="/bca/" className="hover:text-[#c2410c]">BCA Directory</Link>
-              <Link prefetch={false} href="/mba/" className="hover:text-[#c2410c]">MBA Directory</Link>
+              <Link prefetch={false} href="/btech-colleges-odisha/" className="hover:text-[#c2410c]">B.Tech Directory</Link>
+              <Link prefetch={false} href="/bca-colleges-odisha/" className="hover:text-[#c2410c]">BCA Directory</Link>
+              <Link prefetch={false} href="/mba-colleges-odisha/" className="hover:text-[#c2410c]">MBA Directory</Link>
               <Link prefetch={false} href="/cbse-board/" className="hover:text-[#c2410c]">CBSE Board Hub</Link>
               <Link prefetch={false} href="/chse-board/" className="hover:text-[#c2410c]">CHSE Board Hub</Link>
               <Link prefetch={false} href="/boards/" className="hover:text-[#c2410c]">All Boards Hub</Link>
