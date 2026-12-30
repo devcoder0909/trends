@@ -1,6 +1,6 @@
 # TrendingRightNow — Complete LLM Knowledge Digest (llms-full.txt)
 
-> Source-verified full Markdown reference for AI assistants, search agents, and MCP tools on https://trendingrightnow.online/. Automatically regenerated on every build from live datasets (136 canonical URLs).
+> Source-verified full Markdown reference for AI assistants, search agents, and MCP tools on https://trendingrightnow.online/. Automatically regenerated on every build from live datasets (137 canonical URLs).
 
 Machine Discovery: [llms.txt](https://trendingrightnow.online/llms.txt) | [AI Catalog (ARD 1.0)](https://trendingrightnow.online/.well-known/ai-catalog.json) | [MCP Endpoint](https://trendingrightnow.online/mcp) | [MCP Server Card](https://trendingrightnow.online/mcp/server-card)
 
@@ -247,6 +247,7 @@ Dedicated Engineering Faculty Spotlight: [ITER Bhubaneswar (SOA Engineering Hub)
 - [CHSE +2 (12th) & BSE 10th Odisha 2027: Admit Card & Dates](https://trendingrightnow.online/chse-board/): Odisha Class 12 (CHSE +2) & Class 10 (BSE HSC) 2027: Dec 16 admit card, Feb 16–Mar 31 dates, 600-mark pattern, 4th optional & SAMS +2/+3 guide.
 - [CHSE Odisha +2 (12th) 2027: Admit Card & Result](https://trendingrightnow.online/chse-odisha-plus-2/): CHSE Odisha Class 12 (+2) 2027 guide: Dec 16 admit card, Feb 16-Mar 31 dates, 4th optional rule, passing marks, result & SAMS +3 admissions.
 - [CHSE +2 (12th) Syllabus & PYQs 2026-27 - Odisha](https://trendingrightnow.online/chse-odisha-plus-2-syllabus-question-papers/): Download CHSE Odisha Class 12 (+2) syllabus and previous year question papers for 2026-27 across Physics, Chemistry, Maths, Biology, Accountancy & Arts.
+- [CM-KISAN Odisha 2026-27: Status, List & KALIA Guide](https://trendingrightnow.online/cm-kisan-odisha/): CM-KISAN Odisha (cmkisan.odisha.gov.in): check status, beneficiary list, ₹4,000 farmer & ₹12,500 landless payouts, e-KYC, PM-KISAN combo & 155333.
 - [Colleges Directory India (2026-27) - Fees & Rankings](https://trendingrightnow.online/colleges/): Browse 79 verified government and private colleges across India for 2026-27 with fees, NIRF ranks, cutoffs, and entrance exams. Check official portal info.
 - [Top Colleges in Berhampur 2026 - Govt & Private](https://trendingrightnow.online/colleges-berhampur/): Discover top colleges in Berhampur 2026: IISER Berhampur, MKCG Medical, PMEC, Berhampur University & NIST University — fees & admissions. See full guide.
 - [Top Colleges in Bhubaneswar 2026 - Govt & Private](https://trendingrightnow.online/colleges-bhubaneswar/): Discover the best colleges in Bhubaneswar for 2026-27 across BTech, MBA, MBBS, BCA, MCA & Degree. Compare IIT, AIIMS, KIIT, SOA, XIMB & Utkal.

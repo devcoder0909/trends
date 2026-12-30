@@ -1212,3 +1212,19 @@ test('Subhadra Yojana Odisha themed pillar page renders with checker, schema, Od
   assert.equal(subhadraHtml.includes('index, follow'), true);
   assert.equal(listsSitemap.includes('https://trendingrightnow.online/subhadra-yojana-odisha/'), true);
 });
+
+test('CM-KISAN Odisha themed pillar page renders with checker, schemas, Odia guide, and sitemap entry', async () => {
+  const [cmKisanHtml, listsSitemap] = await Promise.all([
+    fs.readFile(path.resolve('out/cm-kisan-odisha/index.html'), 'utf8'),
+    fs.readFile(path.resolve('out/sitemap-lists.xml'), 'utf8'),
+  ]);
+
+  assert.equal(cmKisanHtml.includes('cmkisan.odisha.gov.in'), true);
+  assert.equal(cmKisanHtml.includes('155333'), true);
+  assert.equal(cmKisanHtml.includes('CM-KISAN Odisha Eligibility'), true);
+  assert.equal(cmKisanHtml.includes('ସିଏମ-କିଷାନ ଓଡ଼ିଶା'), true);
+  assert.equal(cmKisanHtml.includes('GovernmentService'), true);
+  assert.equal(cmKisanHtml.includes('FAQPage'), true);
+  assert.equal(cmKisanHtml.includes('index, follow'), true);
+  assert.equal(listsSitemap.includes('https://trendingrightnow.online/cm-kisan-odisha/'), true);
+});

@@ -195,6 +195,14 @@ export async function GET() {
     r: true,
   });
   push({
+    t: 'CM-KISAN Odisha (formerly KALIA Yojana)',
+    u: '/cm-kisan-odisha/',
+    k: 'scholarship',
+    s: 'Status Check, Beneficiary List, ₹4,000 Farmer & ₹12,500 Landless',
+    q: 'cm kisan odisha cmkisan.odisha.gov.in kalia yojana status check beneficiary list 4000 12500 pm kisan 10000 akshaya tritiya nuakhai ekyc bhulekh krushi vidya nidhi 155333',
+    r: true,
+  });
+  push({
     t: 'Marks to Percentile & Rank Estimator',
     u: '/tools/marks-percentile-estimator/',
     k: 'tool',
