@@ -52,87 +52,102 @@ export async function CollegeShell({ college, activeTab, h1, subtitle, logoUrl, 
       : []),
   ];
 
+  const conciseNirf = nirf
+    ? `NIRF ${nirf.year} ${nirf.rank ? `#${nirf.rank}` : `(${nirf.rankBand})`}`
+    : null;
+
   return (
-    <div className="space-y-4 sm:space-y-6">
+    <div className="space-y-3 sm:space-y-4">
       <Breadcrumbs items={breadcrumbs} />
 
-      <section className="card-editorial p-4 sm:p-6 lg:p-8">
-        <div className="mb-4 flex flex-wrap gap-2 text-xs font-semibold">
-          <span
-            className={`rounded px-2.5 py-1 ${
-              isGovt ? 'bg-[#f0fdf4] text-[#15803d]' : 'bg-[#f1f5f9] text-[#1e293b]'
-            }`}
-          >
-            {college.ownership}
-          </span>
-          <span className="rounded bg-[#f1f5f9] px-2.5 py-1 text-[#475569]">
-            {college.institutionType}
-          </span>
-          {naac && (
-            <span className="inline-flex items-center gap-1 rounded bg-[#f0fdf4] px-2.5 py-1 text-[#15803d]">
-              <AwardIcon className="h-3.5 w-3.5" />
-              <span>NAAC {naac.gradeOrStatus}</span>
-            </span>
-          )}
-          {nirf && (
-            <span className="num-mono rounded bg-[#fff3ee] px-2.5 py-1 text-[#c2410c]">
-              NIRF {nirf.year} {nirf.category} {nirf.rank ? `#${nirf.rank}` : `(${nirf.rankBand})`}
-            </span>
-          )}
-          <span className="num-mono inline-flex items-center gap-1 rounded bg-[#f8fafc] px-2.5 py-1 text-[#475569]">
-            <ShieldCheckIcon className="h-3.5 w-3.5 text-[#15803d]" />
-            <span>Session {academicSession} · Updated {lastUpdatedDisplay}</span>
-          </span>
-        </div>
+      <section className="card-editorial p-3.5 sm:p-5">
+        <div className="flex flex-col gap-3.5 lg:flex-row lg:items-start lg:justify-between lg:gap-5">
+          <div className="flex min-w-0 flex-1 items-start gap-3 sm:gap-4">
+            <CollegeLogo
+              name={college.name}
+              shortName={focusName}
+              logoUrl={resolvedLogoUrl}
+              ownership={college.ownership}
+              size="lg"
+              priority
+              className="mt-0.5"
+            />
+            <div className="min-w-0 flex-1">
+              <div className="mb-1.5 flex flex-wrap items-center gap-1.5 text-[11px] font-semibold">
+                <span
+                  className={`rounded-full px-2.5 py-0.5 ${
+                    isGovt ? 'border border-[#bbf7d0] bg-[#f0fdf4] text-[#15803d]' : 'bg-[#f8f4f0] text-[#2f2a26]'
+                  }`}
+                >
+                  {college.ownership}
+                </span>
+                {naac && (
+                  <span className="inline-flex items-center gap-1 rounded-full bg-[#f0fdf4] px-2.5 py-0.5 text-[#15803d]">
+                    <AwardIcon className="h-3 w-3" />
+                    <span>NAAC {naac.gradeOrStatus}</span>
+                  </span>
+                )}
+                {conciseNirf && (
+                  <span className="num-mono rounded-full border border-[#ffcab8] bg-[#fff3ee] px-2.5 py-0.5 text-[#c2410c]">
+                    {conciseNirf}
+                  </span>
+                )}
+                <span className="num-mono inline-flex items-center gap-1 rounded-full border border-[#efeae3] bg-[#fffefb] px-2.5 py-0.5 text-[#605d52]">
+                  <ShieldCheckIcon className="h-3 w-3 text-[#15803d]" />
+                  <span>{academicSession} · Updated {lastUpdatedDisplay}</span>
+                </span>
+              </div>
 
-        <div className="flex items-start gap-4">
-          <CollegeLogo
-            name={college.name}
-            shortName={focusName}
-            logoUrl={resolvedLogoUrl}
-            ownership={college.ownership}
-            size="lg"
-            priority
-          />
-          <div className="min-w-0 flex-1">
-            <h1 className="text-2xl font-semibold tracking-[-0.5px] text-[#0f172a] sm:text-[30px] sm:leading-[1.2]">
-              {h1}
-            </h1>
-            <p className="mt-1.5 inline-flex items-center gap-1.5 text-xs font-medium text-[#475569]">
-              <MapPinIcon className="h-3.5 w-3.5 text-[#94a3b8]" />
-              <span>{college.cityName}, Odisha</span>
-            </p>
-            <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#475569] sm:text-[15px]">{subtitle}</p>
+              <h1 className="text-lg font-semibold leading-snug tracking-[-0.35px] text-[#201515] sm:text-[26px] sm:leading-[1.2]">
+                {h1}
+              </h1>
+
+              <p className="mt-1 flex flex-wrap items-center gap-1.5 text-xs font-medium text-[#605d52]">
+                <MapPinIcon className="h-3.5 w-3.5 shrink-0 text-[#939084]" />
+                <span>{college.cityName}, Odisha</span>
+                <span className="text-[#c5c0b1]">·</span>
+                <span>{college.institutionType}</span>
+              </p>
+
+              <p className="mt-2 max-w-3xl text-xs leading-relaxed text-[#605d52] sm:text-sm">
+                {subtitle}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex shrink-0 flex-wrap items-center gap-2 lg:flex-row lg:pt-0.5">
+            <CollegeActions slug={college.slug} name={focusName} />
+
+            {college.officialWebsite && (
+              <a
+                href={college.officialWebsite}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Visit official website of ${focusName}`}
+                className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#ff4f00] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#d94300] sm:min-h-9 sm:flex-initial"
+              >
+                <span>Visit</span>
+                <ExternalLinkIcon className="h-3.5 w-3.5" />
+              </a>
+            )}
           </div>
         </div>
 
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-2.5 sm:mt-6 sm:gap-3">
-          <CollegeActions slug={college.slug} name={focusName} />
-
-          {college.officialWebsite && (
-            <a
-              href={college.officialWebsite}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Visit official website of ${focusName}`}
-              className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg bg-[#c2410c] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#9a3412] sm:min-h-0"
-            >
-              <span>Visit</span>
-              <ExternalLinkIcon className="h-3.5 w-3.5" />
-            </a>
-          )}
-        </div>
-
         {tabs.length > 1 && (
-          <nav aria-label="College sections" data-hscroll="true" className="chip-scroll mt-5 border-t border-[#f1f5f9] pt-3.5 sm:mt-6 sm:flex-wrap sm:pt-4">
+          <nav
+            aria-label="College sections"
+            data-hscroll="true"
+            className="chip-scroll mt-3.5 border-t border-[#efeae3] pt-3 sm:flex-wrap"
+          >
             {tabs.map((t) => (
               <Link
+                prefetch={false}
                 key={t.key}
                 href={t.href}
-                className={`shrink-0 rounded-lg px-3.5 py-2 text-xs font-semibold transition sm:py-1.5 ${
+                className={`inline-flex min-h-[38px] shrink-0 items-center rounded-full px-3.5 text-xs font-semibold transition sm:min-h-[34px] ${
                   activeTab === t.key
-                    ? 'bg-[#c2410c] text-white shadow-xs'
-                    : 'border border-[#e2e8f0] bg-[#f8fafc] text-[#1e293b] hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#c2410c]'
+                    ? 'bg-[#201515] text-white'
+                    : 'border border-[#e5dfd5] bg-[#f8f4f0] text-[#201515] hover:border-[#ff4f00] hover:bg-[#fff3ee] hover:text-[#c2410c]'
                 }`}
               >
                 {t.label}

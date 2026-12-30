@@ -90,7 +90,6 @@ export const DEGREE_TO_STREAM: Record<string, string> = Object.entries(STREAM_TA
 );
 
 export type DirectorySortKey = 'merit' | 'nirf' | 'lowest_fee' | 'highest_avg' | 'highest_pkg';
-export type DirectoryViewMode = 'cards' | 'table';
 
 export interface FilterState {
   state: string | null;
@@ -102,7 +101,6 @@ export interface FilterState {
   exam: string | null;
   search: string;
   sortBy: DirectorySortKey;
-  savedOnly: boolean;
 }
 
 export const DEFAULT_FILTER_STATE: FilterState = {
@@ -115,7 +113,6 @@ export const DEFAULT_FILTER_STATE: FilterState = {
   exam: null,
   search: '',
   sortBy: 'merit',
-  savedOnly: false,
 };
 
 export function collegeHaystack(c: CompactCollegeInfo): string {
@@ -265,12 +262,10 @@ export function collegeMatchesExam(c: CompactCollegeInfo, exam: string): boolean
 export function filterCollegesByState(
   colleges: CompactCollegeInfo[],
   f: FilterState,
-  shortlistedSlugs: string[] = [],
   skipField?: keyof FilterState,
 ): CompactCollegeInfo[] {
   const q = f.search.trim().toLowerCase();
   return colleges.filter((c) => {
-    if (f.savedOnly && skipField !== 'savedOnly' && !shortlistedSlugs.includes(c.slug)) return false;
     if (f.state && skipField !== 'state') {
       const colState = (c as CompactCollegeInfo & { stateName?: string }).stateName || 'Odisha';
       if (colState.toLowerCase() !== f.state.toLowerCase()) return false;

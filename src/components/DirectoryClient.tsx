@@ -4,7 +4,7 @@ import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useDirectory, type CompactCollegeInfo } from './DirectoryProvider';
 import { CollegeCard } from './CollegeCard';
-import { BookmarkIcon, FilterIcon, SearchIcon, XIcon } from './Icons';
+import { FilterIcon, SearchIcon, XIcon } from './Icons';
 
 interface Props {
   colleges: CompactCollegeInfo[];
@@ -23,13 +23,12 @@ export function DirectoryClient({
   priorityCourses,
   priorityExams,
 }: Props) {
-  const { shortlistedSlugs } = useDirectory();
+  useDirectory();
   const [query, setQuery] = useState('');
   const [ownership, setOwnership] = useState<'All' | 'Government' | 'Private'>('All');
   const [city, setCity] = useState(lockCity || '');
   const [stream, setStream] = useState('');
   const [exam, setExam] = useState('');
-  const [savedOnly, setSavedOnly] = useState(false);
   const [visibleCount, setVisibleCount] = useState(pageSize);
 
   const cities = useMemo(
@@ -63,7 +62,6 @@ export function DirectoryClient({
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return colleges.filter((c) => {
-      if (savedOnly && !shortlistedSlugs.includes(c.slug)) return false;
       if (ownership === 'Government' && c.ownership !== 'Government' && c.ownership !== 'Government-Aided') {
         return false;
       }
@@ -77,7 +75,7 @@ export function DirectoryClient({
       }
       return true;
     });
-  }, [colleges, query, ownership, city, stream, exam, savedOnly, shortlistedSlugs]);
+  }, [colleges, query, ownership, city, stream, exam]);
 
   const visibleColleges = useMemo(
     () => filtered.slice(0, visibleCount),
@@ -95,9 +93,8 @@ export function DirectoryClient({
     if (stream) chips.push({ key: 'stream', label: stream.toUpperCase(), clear: () => setStream('') });
     if (exam) chips.push({ key: 'exam', label: exam, clear: () => setExam('') });
     if (query.trim()) chips.push({ key: 'q', label: `"${query.trim()}"`, clear: () => setQuery('') });
-    if (savedOnly) chips.push({ key: 'saved', label: 'Saved', clear: () => setSavedOnly(false) });
     return chips;
-  }, [ownership, lockCity, city, stream, exam, query, savedOnly]);
+  }, [ownership, lockCity, city, stream, exam, query]);
 
   const resetAll = () => {
     setQuery('');
@@ -105,7 +102,6 @@ export function DirectoryClient({
     if (!lockCity) setCity('');
     setStream('');
     setExam('');
-    setSavedOnly(false);
     setVisibleCount(pageSize);
   };
 
@@ -143,19 +139,6 @@ export function DirectoryClient({
               {label}
             </button>
           ))}
-
-          <button
-            type="button"
-            onClick={() => setSavedOnly((v) => !v)}
-            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
-              savedOnly
-                ? 'border border-[#ffcab8] bg-[#fff3ee] text-[#c2410c]'
-                : 'border border-[#e2e8f0] bg-white text-[#1e293b] hover:bg-[#f1f5f9]'
-            }`}
-          >
-            <BookmarkIcon className="h-3.5 w-3.5" filled={savedOnly} />
-            <span>{savedOnly ? `Saved Only (${shortlistedSlugs.length})` : `Saved (${shortlistedSlugs.length})`}</span>
-          </button>
         </div>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">

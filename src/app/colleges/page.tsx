@@ -49,7 +49,7 @@ export default async function CollegesIndexPage() {
     },
     {
       question: 'Which filters are available in the unified college directory?',
-      answer: 'Filter colleges by Stream (Engineering, Management, Medical, Computer Applications, Science, Law, Pharmacy), Degree, Specialization, State, City, Ownership, and Entrance Exam, or switch between Table and Card views.',
+      answer: 'Filter colleges by Stream (Engineering, Management, Medical, Computer Applications, Science, Law, Pharmacy), Degree, Specialization, State, City, Ownership, and Entrance Exam, or compare fees, placements, and NIRF rank side by side.',
     },
     {
       question: 'How is tuition, cutoff, and placement data verified?',

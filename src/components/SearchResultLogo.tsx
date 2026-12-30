@@ -34,7 +34,9 @@ export function SearchResultLogo({
 
   return (
     <span
-      className={`inline-flex shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#e2e8f0] bg-white ${dimClass}`}
+      className={`inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#e5dfd5] shadow-[0_1px_2px_rgba(32,21,21,0.05)] ${
+        !failed ? 'bg-white' : 'bg-[#f8f4f0]'
+      } ${dimClass}`}
     >
       {!failed ? (
         /* eslint-disable-next-line @next/next/no-img-element */
@@ -51,12 +53,12 @@ export function SearchResultLogo({
             if (e.currentTarget.naturalWidth === 0) setFailed(true);
           }}
           onError={() => setFailed(true)}
-          className="h-full w-full object-contain p-0.5"
+          className="h-full w-full rounded-full object-contain p-1"
         />
       ) : (
         <span
           aria-hidden="true"
-          className={`num-mono text-[10px] font-semibold tracking-tight ${isGovt ? 'text-[#c2410c]' : 'text-[#334155]'}`}
+          className={`num-mono text-[10px] font-semibold tracking-tight ${isGovt ? 'text-[#c2410c]' : 'text-[#201515]'}`}
         >
           {monogram}
         </span>

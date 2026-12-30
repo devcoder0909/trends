@@ -206,11 +206,12 @@ test('Shiksha/Collegedunia style header nav exposes CBSE & CHSE without Govt Col
   assert.equal(html.includes('/images/brand-logo.png'), true, 'Header must render uploaded brand logo image');
 });
 
-test('BTech & MBA ranking pages render hybrid Card/Table view toggles, facet counts, and flagship deep links', async () => {
+test('BTech & MBA ranking pages render unified comparison directory, facet counts, and flagship deep links without Saved UI', async () => {
   for (const routePath of ['out/btech-colleges-odisha/index.html', 'out/mba-colleges-odisha/index.html']) {
     const html = await fs.readFile(path.resolve(routePath), 'utf8');
-    assert.equal(html.includes('Card View'), true);
-    assert.equal(html.includes('Table View'), true);
+    assert.equal(html.includes('Card View'), false, 'Dual Card View toggle should be removed');
+    assert.equal(html.includes('Table View'), false, 'Dual Table View toggle should be removed');
+    assert.equal(html.includes('Saved Shortlist'), false, 'Saved Shortlist option should be removed');
     assert.equal(html.includes('All Filters ('), true);
     assert.equal(html.includes('Site ↗'), true);
     assert.equal(html.includes('View College'), true);
@@ -219,6 +220,7 @@ test('BTech & MBA ranking pages render hybrid Card/Table view toggles, facet cou
 
   const iitHtml = await fs.readFile(path.resolve('out/colleges/iit-bhubaneswar/index.html'), 'utf8');
   assert.equal(iitHtml.includes('/images/colleges/iit-bhubaneswar.png'), true);
+  assert.equal(iitHtml.includes('Saved Shortlist'), false);
 });
 
 test('programmatic course, stream, and location routes exist with clean SaaS cards and Visit CTA', async () => {

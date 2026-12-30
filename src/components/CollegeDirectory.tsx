@@ -24,23 +24,18 @@ import {
   STREAM_LIST,
   STREAM_TAXONOMY,
   type DirectorySortKey,
-  type DirectoryViewMode,
   type FilterState,
 } from '@/lib/data/stream-taxonomy';
 import {
   ArrowRightIcon,
-  AwardIcon,
-  BookmarkIcon,
   ChevronDownIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
   FilterIcon,
-  LayoutGridIcon,
   MapPinIcon,
   ScaleIcon,
   SearchIcon,
   ShieldCheckIcon,
-  TableIcon,
   XIcon,
 } from './Icons';
 
@@ -136,7 +131,7 @@ export function CollegeDirectory({
   hideHero = false,
   pageSize = 18,
 }: CollegeDirectoryProps) {
-  const { compareSlugs, shortlistedSlugs, toggleCompare, toggleShortlist } = useDirectory();
+  const { compareSlugs, toggleCompare } = useDirectory();
 
   const [colleges, setColleges] = useState<EnrichedRankingCollege[]>(initialColleges);
   const [courseRankings, setCourseRankings] =
@@ -163,7 +158,6 @@ export function CollegeDirectory({
 
   const [filters, setFilters] = useState<FilterState>(initialPreset);
   const [hasInteracted, setHasInteracted] = useState(false);
-  const [viewMode, setViewMode] = useState<DirectoryViewMode>('cards');
   const [openPopover, setOpenPopover] = useState<PopoverKey>(null);
   const [popoverSearch, setPopoverSearch] = useState('');
   const [allFiltersOpen, setAllFiltersOpen] = useState(false);
@@ -174,7 +168,6 @@ export function CollegeDirectory({
 
   const popoverWrapperRef = useRef<HTMLDivElement>(null);
   const triggerScrollRef = useRef<HTMLDivElement>(null);
-  const userToggledViewRef = useRef(false);
 
   useEffect(() => {
     if (fullPayloadFetchedRef.current) return;
@@ -210,14 +203,6 @@ export function CollegeDirectory({
       cancelled = true;
     };
   }, [hasInteracted, openPopover, allFiltersOpen, modalCollege]);
-
-  // Default to Table View on desktop (>= 768px) and Card View on mobile
-  useEffect(() => {
-    if (typeof window === 'undefined' || userToggledViewRef.current) return;
-    if (window.matchMedia('(min-width: 768px)').matches) {
-      setViewMode('table');
-    }
-  }, []);
 
   const updateScrollArrows = () => {
     const el = triggerScrollRef.current;
@@ -327,8 +312,8 @@ export function CollegeDirectory({
 
   // Strict city isolation when lockCity is set, otherwise filter across dataset
   const filteredColleges = useMemo(
-    () => filterCollegesByState(colleges, filters, shortlistedSlugs) as EnrichedRankingCollege[],
-    [colleges, filters, shortlistedSlugs],
+    () => filterCollegesByState(colleges, filters) as EnrichedRankingCollege[],
+    [colleges, filters],
   );
 
   const activeRankingKey = useMemo(() => resolveActiveRankingKey(filters), [filters]);
@@ -428,14 +413,14 @@ export function CollegeDirectory({
 
   // Dynamic Option Counts per Popover (filtering by all OTHER active filters!)
   const popoverOptions = useMemo(() => {
-    const byStreamBase = filterCollegesByState(colleges, filters, shortlistedSlugs, 'stream');
+    const byStreamBase = filterCollegesByState(colleges, filters, 'stream');
     const streamOpts = STREAM_LIST.map((s) => ({
       value: s.key,
       label: s.label,
       count: byStreamBase.filter((c) => filterCollegesByState([c], { ...DEFAULT_FILTER_STATE, stream: s.key }).length > 0).length,
     })).filter((o) => o.count > 0 || filters.stream === o.value);
 
-    const byDegreeBase = filterCollegesByState(colleges, filters, shortlistedSlugs, 'degree');
+    const byDegreeBase = filterCollegesByState(colleges, filters, 'degree');
     const allowedDegrees = filters.stream
       ? STREAM_TAXONOMY[filters.stream]?.degrees ?? []
       : STREAM_LIST.flatMap((s) => s.degrees);
@@ -447,7 +432,7 @@ export function CollegeDirectory({
       }))
       .filter((o) => o.count > 0 || filters.degree === o.value);
 
-    const bySpecBase = filterCollegesByState(colleges, filters, shortlistedSlugs, 'specialization');
+    const bySpecBase = filterCollegesByState(colleges, filters, 'specialization');
     const allowedSpecs = filters.stream
       ? STREAM_TAXONOMY[filters.stream]?.specializations ?? []
       : STREAM_LIST.flatMap((s) => s.specializations);
@@ -459,7 +444,7 @@ export function CollegeDirectory({
       }))
       .filter((o) => o.count > 0 || filters.specialization === o.value);
 
-    const byStateBase = filterCollegesByState(colleges, filters, shortlistedSlugs, 'state');
+    const byStateBase = filterCollegesByState(colleges, filters, 'state');
     const stateSet = new Set(byStateBase.map((c) => (c as EnrichedRankingCollege & { stateName?: string }).stateName || 'Odisha'));
     const stateOpts = Array.from(stateSet)
       .sort()
@@ -469,7 +454,7 @@ export function CollegeDirectory({
         count: byStateBase.filter((c) => ((c as EnrichedRankingCollege & { stateName?: string }).stateName || 'Odisha') === st).length,
       }));
 
-    const byCityBase = filterCollegesByState(colleges, filters, shortlistedSlugs, 'city');
+    const byCityBase = filterCollegesByState(colleges, filters, 'city');
     const citySet = new Set(byCityBase.map((c) => c.cityName));
     const cityOpts = Array.from(citySet)
       .sort()
@@ -479,7 +464,7 @@ export function CollegeDirectory({
         count: byCityBase.filter((c) => c.cityName === ct).length,
       }));
 
-    const byOwnBase = filterCollegesByState(colleges, filters, shortlistedSlugs, 'ownership');
+    const byOwnBase = filterCollegesByState(colleges, filters, 'ownership');
     const ownershipOpts = [
       {
         value: 'Government',
@@ -493,7 +478,7 @@ export function CollegeDirectory({
       },
     ];
 
-    const byExamBase = filterCollegesByState(colleges, filters, shortlistedSlugs, 'exam');
+    const byExamBase = filterCollegesByState(colleges, filters, 'exam');
     const allowedExams = filters.stream
       ? STREAM_TAXONOMY[filters.stream]?.exams ?? []
       : ['JEE Main', 'JEE Advanced', 'OJEE', 'GATE', 'CAT', 'XAT', 'CMAT', 'NEET UG', 'KIITEE', 'SAAT', 'SAMS', 'CLAT', 'CPET', 'NEST', 'IAT', 'OUAT Entrance'];
@@ -514,7 +499,7 @@ export function CollegeDirectory({
       ownership: ownershipOpts,
       exam: examOpts,
     };
-  }, [colleges, filters, shortlistedSlugs]);
+  }, [colleges, filters]);
 
   const activeChips = useMemo(() => {
     const chips: Array<{ key: string; label: string; clear: () => void }> = [];
@@ -572,13 +557,6 @@ export function CollegeDirectory({
         key: 'search',
         label: `"${filters.search.trim()}"`,
         clear: () => updateFilters((p) => ({ ...p, search: '' })),
-      });
-    }
-    if (filters.savedOnly) {
-      chips.push({
-        key: 'saved',
-        label: 'Saved Only',
-        clear: () => updateFilters((p) => ({ ...p, savedOnly: false })),
       });
     }
     return chips;
@@ -1021,45 +999,16 @@ export function CollegeDirectory({
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 sm:justify-end">
-          <div className="inline-flex rounded-lg border border-[#e2e8f0] bg-[#f8fafc] p-0.5 text-xs font-semibold">
-            <button
-              type="button"
-              onClick={() => {
-                userToggledViewRef.current = true;
-                setViewMode('table');
-              }}
-              className={`inline-flex h-9 items-center gap-1 rounded-md px-2.5 transition sm:h-7 ${
-                viewMode === 'table' ? 'bg-white text-[#c2410c] shadow-[0_1px_2px_rgba(15,23,42,0.06)]' : 'text-[#475569] hover:text-[#0f172a]'
-              }`}
-            >
-              <TableIcon className="h-3.5 w-3.5" />
-              <span>Table View</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                userToggledViewRef.current = true;
-                setViewMode('cards');
-              }}
-              className={`inline-flex h-9 items-center gap-1 rounded-md px-2.5 transition sm:h-7 ${
-                viewMode === 'cards' ? 'bg-white text-[#c2410c] shadow-[0_1px_2px_rgba(15,23,42,0.06)]' : 'text-[#475569] hover:text-[#0f172a]'
-              }`}
-            >
-              <LayoutGridIcon className="h-3.5 w-3.5" />
-              <span>Card View</span>
-            </button>
-          </div>
-
+        <div className="flex items-center justify-end gap-2">
           <label htmlFor="directory-sort" className="sr-only">
             Sort colleges
           </label>
-          <div className="relative flex-1 sm:flex-initial">
+          <div className="relative w-full sm:w-auto">
             <select
               id="directory-sort"
               value={filters.sortBy}
               onChange={(e) => updateFilters((p) => ({ ...p, sortBy: e.target.value as DirectorySortKey }))}
-              className="h-10 w-full appearance-none rounded-lg border border-[#e2e8f0] bg-white py-0 pl-3 pr-8 text-xs font-semibold leading-normal text-[#0f172a] focus:border-[#f35514] focus:outline-none sm:h-8 sm:min-w-[175px]"
+              className="h-10 w-full appearance-none rounded-lg border border-[#e5dfd5] bg-white py-0 pl-3 pr-8 text-xs font-semibold leading-normal text-[#201515] focus:border-[#ff4f00] focus:outline-none sm:h-9 sm:min-w-[195px]"
             >
               <option value="merit">Popularity &amp; Merit Rank</option>
               <option value="nirf">NIRF Rank</option>
@@ -1067,326 +1016,171 @@ export function CollegeDirectory({
               <option value="highest_avg">Highest Average Package</option>
               <option value="highest_pkg">Highest Package</option>
             </select>
-            <ChevronDownIcon className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#475569]" />
+            <ChevronDownIcon className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#605d52]" />
           </div>
         </div>
       </div>
 
-      {/* Results Feed */}
+      {/* Unified Single Responsive Directory Feed */}
       {rankedAndSorted.length === 0 ? (
-        <div className="card-editorial p-8 text-center text-sm text-[#475569]">
+        <div className="card-editorial p-8 text-center text-sm text-[#605d52]">
           <p>No verified colleges match all active filters.</p>
           <button
             type="button"
             onClick={clearAllFilters}
-            className="mt-3 rounded-lg bg-[#c2410c] px-4 py-2 text-xs font-semibold text-white hover:bg-[#9a3412]"
+            className="mt-3 rounded-xl bg-[#ff4f00] px-4 py-2 text-xs font-semibold text-white hover:bg-[#d94300]"
           >
             Reset Filters
           </button>
         </div>
-      ) : viewMode === 'table' ? (
-        <div className="table-shell">
-          <table className="data-table">
-            <thead>
-              <tr>
-                <th className="w-12 text-center">#</th>
-                <th className="min-w-[240px]">College</th>
-                <th>Fees &amp; Courses</th>
-                <th>Placements &amp; ROI</th>
-                <th>Ranking</th>
-                <th className="w-44 text-right">Actions</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rankedAndSorted.map((item, idx) => {
-                const c = item.college;
-                const isGovt = c.ownership === 'Government' || c.ownership === 'Government-Aided';
-                const isCompared = compareSlugs.includes(c.slug);
-                const isSaved = shortlistedSlugs.includes(c.slug);
-                const examChannel =
-                  item.prioritizedExams.slice(0, 2).join(' / ') ||
-                  c.admissionChannel ||
-                  'Merit / Counselling';
-                const nirfMatch = c.nirfSummary?.match(/^NIRF\s+(\d{4})\s+(.+?)\s+(#\d+|\([^)]+\))$/i);
-                const cleanNaac = c.naacGrade
-                  ? `NAAC Grade ${c.naacGrade.replace(/^Grade\s+/i, '')}`
-                  : null;
+      ) : (
+        <div className="space-y-3">
+          <div className="space-y-2.5">
+            {visibleItems.map((item, idx) => {
+              const c = item.college;
+              const isGovt = c.ownership === 'Government' || c.ownership === 'Government-Aided';
+              const isCompared = compareSlugs.includes(c.slug);
+              const examChannel =
+                item.prioritizedExams.slice(0, 2).join(' · ') ||
+                c.admissionChannel ||
+                'Merit / Counselling';
+              const nirfMatch = c.nirfSummary?.match(/^NIRF\s+(\d{4})\s+(.+?)\s+(#\d+|\([^)]+\))$/i);
+              const compactNirf = nirfMatch ? `NIRF ${nirfMatch[3]}` : c.nirfSummary;
+              const cleanNaac = c.naacGrade
+                ? `NAAC ${c.naacGrade.replace(/^Grade\s+/i, '')}`
+                : null;
 
-                return (
-                  <tr key={c.slug}>
-                    <td className="num-mono align-top py-5 text-center font-semibold text-[#c2410c]">
-                      #{idx + 1}
-                    </td>
-                    <td className="align-top py-5">
-                      <div className="flex items-start gap-3">
-                        <CollegeLogo
-                          name={c.name}
-                          shortName={c.shortName}
-                          logoUrl={c.logoUrl}
-                          ownership={c.ownership}
-                          size="table"
-                          priority={idx === 0}
-                        />
-                        <div className="min-w-0">
-                          <Link prefetch={false}
-                            href={`/colleges/${c.slug}/`}
-                            className="font-semibold leading-snug text-[#0f172a] hover:text-[#c2410c] hover:underline"
-                          >
-                            {c.name}
-                          </Link>
-                          <div className="mt-0.5 text-xs text-[#475569]">
-                            {c.cityName}, {c.stateName || 'India'} ·{' '}
-                            <span className={isGovt ? 'font-semibold text-[#15803d]' : 'text-[#475569]'}>
-                              {c.ownershipDisplay}
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-                    </td>
-                    <td className="align-top py-5 whitespace-nowrap">
-                      <div className="num-mono font-semibold text-[#0f172a]">{item.feeLabel}</div>
-                      <div className="mt-0.5 text-xs text-slate-500">{examChannel}</div>
-                      {item.feeInr !== null && item.feeInr > 0 && (
-                        <Link prefetch={false}
-                          href="/ossp-odisha-scholarship-portal/"
-                          className="mt-1 inline-block text-xs font-medium text-emerald-700 hover:underline"
+              return (
+                <article
+                  key={c.slug}
+                  className="card-editorial-hover p-3.5 sm:p-4 lg:grid lg:grid-cols-12 lg:items-center lg:gap-4"
+                >
+                  {/* Column 1: Rank + Circular Logo + Institution + Location & Badges */}
+                  <div className="flex items-start gap-3 lg:col-span-5">
+                    <CollegeLogo
+                      name={c.name}
+                      shortName={c.shortName}
+                      logoUrl={c.logoUrl}
+                      ownership={c.ownership}
+                      size="md"
+                      priority={idx === 0}
+                    />
+                    <div className="min-w-0 flex-1">
+                      <div className="mb-1 flex flex-wrap items-center gap-1.5 text-[10.5px] font-semibold">
+                        <span
+                          className={`num-mono rounded-full px-2 py-0.5 text-white ${
+                            idx < 3 ? 'bg-[#ff4f00]' : 'bg-[#201515]'
+                          }`}
                         >
-                          OSSP / TFW Net Fee
+                          #{idx + 1}
+                        </span>
+                        <span
+                          className={`rounded-full px-2 py-0.5 ${
+                            isGovt ? 'border border-[#bbf7d0] bg-[#f0fdf4] text-[#15803d]' : 'bg-[#f8f4f0] text-[#2f2a26]'
+                          }`}
+                        >
+                          {c.ownershipDisplay}
+                        </span>
+                        {compactNirf && (
+                          <span className="num-mono rounded-full border border-[#ffcab8] bg-[#fff3ee] px-2 py-0.5 text-[#c2410c]">
+                            {compactNirf}
+                          </span>
+                        )}
+                        {cleanNaac && (
+                          <span className="num-mono rounded-full bg-[#f0fdf4] px-2 py-0.5 text-[#15803d]">
+                            {cleanNaac}
+                          </span>
+                        )}
+                      </div>
+
+                      <h3 className="line-clamp-2 min-h-[2.75rem] text-[14.5px] font-semibold leading-snug tracking-[-0.1px] text-[#201515] sm:text-[15.5px]">
+                        <Link prefetch={false} href={`/colleges/${c.slug}/`} className="hover:text-[#c2410c] hover:underline">
+                          {c.name}
+                        </Link>
+                      </h3>
+                      <p className="mt-0.5 flex items-center gap-1 truncate text-xs text-[#605d52]">
+                        <MapPinIcon className="h-3.5 w-3.5 shrink-0 text-[#939084]" />
+                        <span className="truncate">{c.cityName}, {c.stateName || 'India'} · {c.institutionType}</span>
+                      </p>
+
+                      {c.isFlagship && (
+                        <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-semibold text-[#c2410c]">
+                          <Link prefetch={false} href={`/colleges/${c.slug}/courses/`} className="hover:underline">Courses</Link>
+                          <span className="text-[#c5c0b1]">·</span>
+                          <Link prefetch={false} href={`/colleges/${c.slug}/fees/`} className="hover:underline">Fees</Link>
+                          <span className="text-[#c5c0b1]">·</span>
+                          <Link prefetch={false} href={`/colleges/${c.slug}/placements/`} className="hover:underline">Placements</Link>
+                          <span className="text-[#c5c0b1]">·</span>
+                          <Link prefetch={false} href={`/colleges/${c.slug}/cutoff/`} className="hover:underline">Cutoff</Link>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Column 2: Key Metrics Strip (2 cols on mobile, inline columns on desktop) */}
+                  <div className="mt-3 grid grid-cols-2 gap-2.5 rounded-xl border border-[#efeae3] bg-[#f8f4f0]/65 p-2.5 text-xs sm:grid-cols-3 lg:col-span-5 lg:mt-0 lg:border-0 lg:bg-transparent lg:p-0">
+                    <div className="min-w-0">
+                      <div className="text-[10px] font-semibold uppercase tracking-wide text-[#605d52]">Total Fees</div>
+                      <div className="num-mono mt-0.5 truncate text-[13px] font-semibold text-[#201515]">
+                        {item.cardFee || item.feeLabel}
+                      </div>
+                      {item.feeInr !== null && item.feeInr > 0 && (
+                        <Link
+                          prefetch={false}
+                          href="/ossp-odisha-scholarship-portal/"
+                          className="mt-0.5 hidden truncate text-[10.5px] font-medium text-[#15803d] hover:underline sm:inline-block"
+                        >
+                          OSSP / TFW Net ROI
                         </Link>
                       )}
-                    </td>
-                    <td className="align-top py-5 whitespace-nowrap">
-                      <div className="num-mono font-semibold text-[#0f172a]">
+                    </div>
+
+                    <div className="min-w-0">
+                      <div className="text-[10px] font-semibold uppercase tracking-wide text-[#605d52]">Placements</div>
+                      <div className="num-mono mt-0.5 truncate text-[13px] font-semibold text-[#15803d]">
                         {item.avgPkgLabel !== '—'
                           ? /stipend/i.test(item.avgPkgLabel)
                             ? item.avgPkgLabel
                             : `${item.avgPkgLabel} Avg`
                           : item.cardPlacement || '—'}
                       </div>
-                      {item.highPkgLabel !== '—' && (
-                        <div className="num-mono mt-0.5 text-xs font-semibold text-[#15803d]">
-                          {/bond|stipend/i.test(item.highPkgLabel) ? item.highPkgLabel : `${item.highPkgLabel} Highest`}
-                        </div>
-                      )}
                       {item.roiPercent !== null && item.roiPercent >= 70 && (
-                        <span className="num-mono mt-1 inline-block rounded border border-[#bbf7d0] bg-[#f0fdf4] px-2 py-0.5 text-[10px] font-semibold text-[#15803d]">
-                          {item.roiPercent}% ROI
-                        </span>
-                      )}
-                    </td>
-                    <td className="align-top py-5 text-left whitespace-nowrap">
-                      {nirfMatch ? (
-                        <div>
-                          <div className="num-mono text-xs font-semibold text-[#0f172a]">
-                            NIRF {nirfMatch[3]}
-                          </div>
-                          <div className="mt-0.5 text-[11px] text-slate-500">
-                            {nirfMatch[2]} {nirfMatch[1]}
-                          </div>
-                          {cleanNaac && (
-                            <div className="mt-0.5 text-[11px] text-slate-500">{cleanNaac}</div>
-                          )}
-                        </div>
-                      ) : c.nirfSummary ? (
-                        <div className="num-mono text-xs font-semibold text-[#0f172a]">{c.nirfSummary}</div>
-                      ) : cleanNaac ? (
-                        <div className="text-xs font-semibold text-[#0f172a]">{cleanNaac}</div>
-                      ) : (
-                        <span className="text-xs text-slate-400">—</span>
-                      )}
-                    </td>
-                    <td className="w-44 align-top py-5 text-right">
-                      <div className="ml-auto flex w-40 flex-col gap-2">
-                        <Link prefetch={false}
-                          href={`/colleges/${c.slug}/`}
-                          className="inline-flex h-8 w-full items-center justify-center gap-1 rounded-lg bg-[#c2410c] px-3 text-xs font-semibold text-white transition hover:bg-[#9a3412]"
-                        >
-                          <span>View College</span>
-                          <ArrowRightIcon className="h-3 w-3" />
-                        </Link>
-                        <div className="flex items-center justify-between gap-2 px-0.5 text-[11px] font-medium">
-                          <button
-                            type="button"
-                            onClick={() => toggleShortlist(c.slug)}
-                            aria-pressed={isSaved}
-                            className={`inline-flex items-center gap-1 transition ${
-                              isSaved
-                                ? 'font-semibold text-[#c2410c]'
-                                : 'text-slate-500 hover:text-[#0f172a]'
-                            }`}
-                          >
-                            <BookmarkIcon className="h-3 w-3" filled={isSaved} />
-                            <span>{isSaved ? 'Saved' : 'Save'}</span>
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => toggleCompare(c.slug)}
-                            aria-pressed={isCompared}
-                            className={`inline-flex items-center gap-1 transition ${
-                              isCompared
-                                ? 'font-semibold text-[#0f172a]'
-                                : 'text-slate-500 hover:text-[#0f172a]'
-                            }`}
-                          >
-                            <ScaleIcon className="h-3 w-3" />
-                            <span>{isCompared ? 'Added' : 'Compare'}</span>
-                          </button>
-                          {c.officialWebsite && (
-                            <a
-                              href={c.officialWebsite}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              aria-label={`Visit official website of ${c.shortName}`}
-                              className="inline-flex items-center text-slate-500 transition hover:text-[#c2410c]"
-                            >
-                              {'Site ↗'}
-                            </a>
-                          )}
-                        </div>
-                      </div>
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
-      ) : (
-        <div className="space-y-3">
-          <div className="grid grid-cols-1 gap-3.5 lg:grid-cols-2">
-            {visibleItems.map((item, idx) => {
-              const c = item.college;
-              const isGovt = c.ownership === 'Government' || c.ownership === 'Government-Aided';
-              const isCompared = compareSlugs.includes(c.slug);
-              const isSaved = shortlistedSlugs.includes(c.slug);
-
-              return (
-                <article key={c.slug} className="card-editorial-hover flex h-full flex-col p-4">
-                  <div className="space-y-3 pb-3.5">
-                    <div className="flex items-start justify-between gap-2.5">
-                      <div className="flex min-w-0 items-start gap-3">
-                        <div className="relative shrink-0">
-                          <CollegeLogo
-                            name={c.name}
-                            shortName={c.shortName}
-                            logoUrl={c.logoUrl}
-                            ownership={c.ownership}
-                            size="lg"
-                            priority={idx === 0}
-                          />
-                          <span
-                            className={`num-mono absolute -left-1.5 -top-1.5 rounded-md px-1.5 py-0.5 text-[10px] font-semibold shadow-xs ${
-                              idx < 3 ? 'bg-[#c2410c] text-white' : 'bg-[#0f172a] text-white'
-                            }`}
-                          >
-                            #{idx + 1}
-                          </span>
-                        </div>
-
-                        <div className="min-w-0">
-                          <div className="mb-1 flex flex-wrap items-center gap-1.5 text-[11px] font-semibold">
-                            <span
-                              className={`shrink-0 rounded px-1.5 py-0.5 ${
-                                isGovt ? 'border border-[#bbf7d0] bg-[#f0fdf4] text-[#15803d]' : 'bg-[#f1f5f9] text-[#334155]'
-                              }`}
-                            >
-                              {c.ownershipDisplay}
-                            </span>
-                            {c.naacGrade && (
-                              <span className="num-mono inline-flex shrink-0 items-center gap-1 rounded bg-[#f0fdf4] px-1.5 py-0.5 text-[#15803d]">
-                                <AwardIcon className="h-3 w-3" />
-                                <span>NAAC {c.naacGrade}</span>
-                              </span>
-                            )}
-                            {c.nirfSummary && (
-                              <span className="num-mono shrink-0 rounded border border-[#ffcab8] bg-[#fff3ee] px-1.5 py-0.5 text-[#c2410c]">
-                                {c.nirfSummary}
-                              </span>
-                            )}
-                          </div>
-
-                          <h3 className="line-clamp-2 min-h-[2.75rem] text-[15px] font-semibold leading-snug tracking-[-0.1px] text-[#0f172a]">
-                            <Link prefetch={false} href={`/colleges/${c.slug}/`} className="hover:text-[#c2410c] hover:underline">
-                              {c.name}
-                            </Link>
-                          </h3>
-                          <p className="mt-0.5 flex items-center gap-1 truncate text-xs text-[#475569]">
-                            <MapPinIcon className="h-3.5 w-3.5 shrink-0 text-[#94a3b8]" />
-                            <span className="truncate">{c.cityName}, {c.stateName || 'India'} · {c.institutionType}</span>
-                          </p>
-                        </div>
-                      </div>
-
-                      {item.roiPercent !== null && item.roiPercent >= 70 && (
-                        <span className="num-mono shrink-0 rounded-md border border-[#bbf7d0] bg-[#f0fdf4] px-2 py-0.5 text-[11px] font-semibold text-[#15803d]">
+                        <span className="num-mono mt-0.5 inline-block rounded-full border border-[#bbf7d0] bg-[#f0fdf4] px-1.5 py-0.5 text-[10px] font-semibold text-[#15803d]">
                           {item.roiPercent}% ROI
                         </span>
                       )}
                     </div>
 
-                    <div className="divide-y divide-[#f1f5f9] rounded-lg border border-[#f1f5f9] bg-[#f8fafc] text-xs">
-                      {item.cardCourses && (
-                        <div className="flex items-center justify-between gap-4 px-3 py-2">
-                          <span className="shrink-0 whitespace-nowrap text-[11px] font-medium text-[#475569]">Courses</span>
-                          <span className="whitespace-nowrap truncate text-right font-medium text-[#0f172a]">
-                            {item.cardCourses}
-                          </span>
-                        </div>
-                      )}
-
-                      {item.cardFee && (
-                        <div className="flex items-center justify-between gap-4 px-3 py-2">
-                          <span className="shrink-0 whitespace-nowrap text-[11px] font-medium text-[#475569]">Fees</span>
-                          <span className="num-mono whitespace-nowrap text-right font-semibold text-[#0f172a]">
-                            {item.cardFee}
-                          </span>
-                        </div>
-                      )}
-
-                      {item.cardPlacement && (
-                        <div className="flex items-center justify-between gap-4 px-3 py-2">
-                          <span className="shrink-0 whitespace-nowrap text-[11px] font-medium text-[#475569]">Placements</span>
-                          <span className="num-mono whitespace-nowrap text-right font-medium text-[#15803d]">
-                            {item.cardPlacement}
-                          </span>
-                        </div>
-                      )}
-
-                      {item.prioritizedExams.length > 0 && (
-                        <div className="flex items-center justify-between gap-4 px-3 py-2">
-                          <span className="shrink-0 whitespace-nowrap text-[11px] font-medium text-[#475569]">Entrance</span>
-                          <span className="whitespace-nowrap truncate text-right font-medium text-[#0f172a]">
-                            {item.prioritizedExams.slice(0, 2).join(', ')}
-                          </span>
-                        </div>
-                      )}
+                    <div className="col-span-2 min-w-0 border-t border-[#efeae3] pt-2 sm:col-span-1 sm:border-t-0 sm:pt-0">
+                      <div className="text-[10px] font-semibold uppercase tracking-wide text-[#605d52]">Courses &amp; Exam</div>
+                      <div className="mt-0.5 truncate text-xs font-medium text-[#201515]">
+                        {item.cardCourses || '—'}
+                      </div>
+                      <div className="truncate text-[11px] text-[#605d52]">{examChannel}</div>
                     </div>
                   </div>
 
-                  <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-[#f1f5f9] pt-3">
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      <button
-                        type="button"
-                        onClick={() => toggleShortlist(c.slug)}
-                        aria-pressed={isSaved}
-                        className={`inline-flex h-8 items-center gap-1 rounded-lg px-2.5 text-xs font-medium transition ${
-                          isSaved
-                            ? 'border border-[#ffcab8] bg-[#fff3ee] text-[#c2410c]'
-                            : 'border border-[#e2e8f0] bg-white text-[#475569] hover:bg-[#f8fafc] hover:text-[#0f172a]'
-                        }`}
-                      >
-                        <BookmarkIcon className="h-3.5 w-3.5" filled={isSaved} />
-                        <span>{isSaved ? 'Saved' : 'Save'}</span>
-                      </button>
+                  {/* Column 3: Clean Actions Row */}
+                  <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#efeae3] pt-3 lg:col-span-2 lg:mt-0 lg:flex-col lg:items-stretch lg:border-t-0 lg:pt-0">
+                    <Link
+                      prefetch={false}
+                      href={`/colleges/${c.slug}/`}
+                      className="inline-flex h-10 flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-xl bg-[#ff4f00] px-3.5 text-xs font-semibold text-white transition hover:bg-[#d94300] sm:flex-initial lg:h-9 lg:w-full"
+                    >
+                      <span>View College</span>
+                      <ArrowRightIcon className="h-3.5 w-3.5" />
+                    </Link>
 
+                    <div className="flex items-center gap-1.5 lg:justify-between">
                       <button
                         type="button"
                         onClick={() => toggleCompare(c.slug)}
                         aria-pressed={isCompared}
-                        className={`inline-flex h-8 items-center gap-1 rounded-lg px-2.5 text-xs font-medium transition ${
+                        aria-label={isCompared ? `Remove ${c.shortName} from compare` : `Compare ${c.shortName}`}
+                        className={`inline-flex h-10 items-center justify-center gap-1 whitespace-nowrap rounded-xl px-2.5 text-xs font-semibold transition lg:h-8 lg:flex-1 lg:text-[11px] ${
                           isCompared
-                            ? 'bg-[#0f172a] text-white'
-                            : 'border border-[#e2e8f0] bg-white text-[#475569] hover:bg-[#f8fafc] hover:text-[#0f172a]'
+                            ? 'bg-[#201515] text-white'
+                            : 'border border-[#e5dfd5] bg-white text-[#201515] hover:border-[#201515] hover:bg-[#f8f4f0]'
                         }`}
                       >
                         <ScaleIcon className="h-3.5 w-3.5" />
@@ -1396,9 +1190,9 @@ export function CollegeDirectory({
                       <button
                         type="button"
                         onClick={() => setModalCollege(c)}
-                        className="h-8 rounded-lg border border-[#e2e8f0] bg-white px-2.5 text-xs font-medium text-[#475569] transition hover:bg-[#f8fafc] hover:text-[#0f172a]"
+                        className="inline-flex h-10 items-center justify-center rounded-xl border border-[#e5dfd5] bg-white px-2.5 text-xs font-semibold text-[#605d52] transition hover:border-[#201515] hover:text-[#201515] lg:h-8 lg:px-2 lg:text-[11px]"
                       >
-                        Quick Info
+                        Info
                       </button>
 
                       {c.officialWebsite && (
@@ -1407,20 +1201,12 @@ export function CollegeDirectory({
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={`Visit official website of ${c.shortName}`}
-                          className="inline-flex h-8 items-center rounded-lg border border-[#e2e8f0] bg-white px-2.5 text-xs font-semibold text-[#475569] transition hover:border-[#ffcab8] hover:text-[#c2410c]"
+                          className="inline-flex h-10 items-center justify-center whitespace-nowrap rounded-xl border border-[#e5dfd5] bg-white px-2.5 text-xs font-semibold text-[#c2410c] transition hover:border-[#ff4f00] lg:h-8 lg:px-2 lg:text-[11px]"
                         >
                           {'Site ↗'}
                         </a>
                       )}
                     </div>
-
-                    <Link prefetch={false}
-                      href={`/colleges/${c.slug}/`}
-                      className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#c2410c] px-3.5 text-xs font-semibold text-white transition hover:bg-[#9a3412]"
-                    >
-                      <span>View College</span>
-                      <ArrowRightIcon className="h-3.5 w-3.5" />
-                    </Link>
                   </div>
                 </article>
               );

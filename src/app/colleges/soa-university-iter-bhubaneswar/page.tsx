@@ -217,53 +217,65 @@ export default async function IterBhubaneswarEngineeringPage() {
   ];
 
   return (
-    <div className="space-y-7">
+    <div className="space-y-4 sm:space-y-5">
       <JsonLd schemas={schemas} />
       <Breadcrumbs items={breadcrumbs} />
 
-      <section className="card-editorial p-5 sm:p-8">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-          <div className="min-w-0 flex-1">
-            <div className="mb-3 flex flex-wrap gap-2 text-xs font-semibold">
-              <span className="rounded-full border border-[#ffcab8] bg-[#fff3ee] px-2.5 py-1 text-[#c2410c]">
-                Faculty of Engineering &amp; Technology · SOA
-              </span>
-              <span className="num-mono rounded-full bg-[#f0fdf4] px-2.5 py-1 text-[#15803d]">
-                NIRF 2025 Engg #22 · NAAC A++
-              </span>
-              <span className="num-mono rounded-full bg-[#f1f5f9] px-3 py-1 text-[#475569]">
-                Session {academicSession} · Updated {lastUpdatedDisplay}
-              </span>
+      <section className="card-editorial p-3.5 sm:p-5">
+        <div className="flex flex-col gap-3.5 lg:flex-row lg:items-start lg:justify-between lg:gap-5">
+          <div className="flex min-w-0 flex-1 items-start gap-3 sm:gap-4">
+            <CollegeLogo
+              name="Siksha 'O' Anusandhan — ITER Bhubaneswar"
+              shortName="ITER SOA"
+              logoUrl={logoUrl}
+              priority
+              size="lg"
+              className="mt-0.5"
+            />
+            <div className="min-w-0 flex-1">
+              <div className="mb-1.5 flex flex-wrap gap-1.5 text-[11px] font-semibold">
+                <span className="rounded-full border border-[#ffcab8] bg-[#fff3ee] px-2.5 py-0.5 text-[#c2410c]">
+                  Faculty of Engineering &amp; Technology · SOA
+                </span>
+                <span className="num-mono rounded-full bg-[#f0fdf4] px-2.5 py-0.5 text-[#15803d]">
+                  NIRF 2025 Engg #22 · NAAC A++
+                </span>
+                <span className="num-mono rounded-full border border-[#efeae3] bg-[#fffefb] px-2.5 py-0.5 text-[#605d52]">
+                  {academicSession} · Updated {lastUpdatedDisplay}
+                </span>
+              </div>
+
+              <h1 className="text-lg font-semibold leading-snug tracking-[-0.35px] text-[#201515] sm:text-[26px] sm:leading-[1.2]">
+                ITER Bhubaneswar (SOA University) <span className="num-mono">{academicSession}</span>: B.Tech Fees, Hostel, NIRF &amp; Placements
+              </h1>
+
+              <p className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#605d52]">
+                <span className="inline-flex items-center gap-1">
+                  <MapPinIcon className="h-3.5 w-3.5 text-[#c2410c]" />
+                  <span>Jagamohan Nagar, Khandagiri, Bhubaneswar, Odisha 751030</span>
+                </span>
+                <span className="hidden sm:inline">·</span>
+                <span>Deemed-to-be University (Parent: Siksha &apos;O&apos; Anusandhan)</span>
+              </p>
             </div>
-
-            <h1 className="text-2xl font-semibold tracking-[-0.5px] text-[#0f172a] sm:text-3xl">
-              ITER Bhubaneswar (SOA University) <span className="num-mono">{academicSession}</span>: B.Tech Fees, Hostel, NIRF &amp; Placements
-            </h1>
-
-            <p className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#475569]">
-              <span className="inline-flex items-center gap-1">
-                <MapPinIcon className="h-3.5 w-3.5 text-[#c2410c]" />
-                <span>Jagamohan Nagar, Khandagiri, Bhubaneswar, Odisha 751030</span>
-              </span>
-              <span>·</span>
-              <span>Deemed-to-be University (Parent: Siksha &apos;O&apos; Anusandhan)</span>
-            </p>
           </div>
 
-          <CollegeLogo
-            name="Siksha 'O' Anusandhan — ITER Bhubaneswar"
-            shortName="ITER SOA"
-            logoUrl={logoUrl}
-            priority
-            size="lg"
-          />
+          <a
+            href="https://www.soa.ac.in"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[42px] shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[#ff4f00] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#d94300] sm:min-h-9"
+          >
+            <span>Official SOA Portal</span>
+            <ExternalLinkIcon className="h-3.5 w-3.5" />
+          </a>
         </div>
 
-        <div id="overview" className="mt-4 rounded-xl border border-[#ffcab8] bg-[#fff3ee]/70 p-4 scroll-mt-24">
+        <div id="overview" className="mt-3.5 rounded-xl border border-[#ffcab8] bg-[#fff3ee]/70 p-3.5 scroll-mt-24">
           <div className="text-[11px] font-semibold uppercase tracking-[0.4px] text-[#9a3412]">
             Institutional Clarity · ITER vs Siksha &apos;O&apos; Anusandhan (SOA University)
           </div>
-          <p className="mt-1 text-sm leading-relaxed text-[#0f172a]">
+          <p className="mt-1 text-xs leading-relaxed text-[#201515] sm:text-sm">
             <strong>ITER (Institute of Technical Education and Research)</strong>, founded in 1996, is{' '}
             <strong>not a separate university</strong>—it is the constituent engineering faculty of{' '}
             <Link href="/colleges/soa-university-bhubaneswar/" className="font-semibold text-[#c2410c] hover:underline">
@@ -273,38 +285,29 @@ export default async function IterBhubaneswarEngineeringPage() {
           </p>
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center gap-3">
-          <a
-            href="https://www.soa.ac.in"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#c2410c] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#9a3412]"
-          >
-            <span>Official SOA Portal (soa.ac.in)</span>
-            <ExternalLinkIcon className="h-3.5 w-3.5" />
-          </a>
+        <div className="chip-scroll mt-3.5 border-t border-[#efeae3] pt-3">
           <Link
             href="/compare/kiit-vs-soa-university/"
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#ffcab8] bg-[#fff3ee] px-4 py-2 text-xs font-semibold text-[#c2410c] transition hover:bg-[#ffe8de]"
+            className="inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-full border border-[#ffcab8] bg-[#fff3ee] px-3.5 text-xs font-semibold text-[#c2410c] transition hover:bg-[#ffe8de]"
           >
             <span>Compare ITER (SOA) vs KIIT</span>
             <ArrowRightIcon className="h-3.5 w-3.5" />
           </Link>
           <Link
             href="/exams/saat-2027/"
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#f1f5f9] px-4 py-2 text-xs font-semibold text-[#0f172a] transition hover:bg-[#e2e8f0]"
+            className="inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-full bg-[#f8f4f0] px-3.5 text-xs font-semibold text-[#201515] transition hover:bg-[#efeae3]"
           >
             <span>SAAT 2027 Exam &amp; Dates &rarr;</span>
           </Link>
           <Link
             href="/colleges/soa-university-bhubaneswar/"
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#e2e8f0] bg-white px-4 py-2 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8]"
+            className="inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-full border border-[#e5dfd5] bg-white px-3.5 text-xs font-semibold text-[#201515] transition hover:border-[#ff4f00]"
           >
             <span>Full SOA University Hub &rarr;</span>
           </Link>
         </div>
 
-        <nav aria-label="ITER page jump links" data-hscroll="true" className="chip-scroll mt-4 pb-0.5">
+        <nav aria-label="ITER page jump links" data-hscroll="true" className="chip-scroll mt-2.5 pb-0.5">
           {jumpLinks.map((item) => (
             <a
               key={item.href}

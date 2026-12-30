@@ -465,20 +465,20 @@ export default async function CollegeProfilePage({
       <nav
         aria-label="College page section jump navigation"
         data-hscroll="true"
-        className="chip-scroll card-editorial sticky top-[57px] z-20 bg-white/95 px-3 py-2 shadow-xs backdrop-blur-xs md:top-[97px] lg:top-[105px]"
+        className="chip-scroll card-editorial sticky top-[56px] z-20 bg-[#fffefb]/95 px-2.5 py-2 shadow-xs backdrop-blur-xs md:top-[97px] lg:top-[105px]"
       >
         {jumpSections.map((sec) => (
           <a
             key={sec.href}
             href={sec.href}
-            className="shrink-0 rounded-full border border-[#e2e8f0] bg-[#f8fafc] px-3 py-1 text-xs font-semibold text-[#1e293b] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#c2410c]"
+            className="inline-flex min-h-[36px] shrink-0 items-center rounded-full border border-[#e5dfd5] bg-[#f8f4f0] px-3 text-xs font-semibold text-[#201515] transition hover:border-[#ff4f00] hover:bg-[#fff3ee] hover:text-[#c2410c]"
           >
             {sec.label}
           </a>
         ))}
       </nav>
 
-      <section id="overview" aria-label="At a glance summary" className="grid grid-cols-1 gap-3 scroll-mt-32 sm:grid-cols-2 lg:grid-cols-4 md:scroll-mt-44">
+      <section id="overview" aria-label="At a glance summary" className="grid grid-cols-2 gap-2.5 scroll-mt-28 sm:gap-3 lg:grid-cols-4 md:scroll-mt-44">
         <div className="card-editorial p-4 sm:p-5">
           <div className="text-[11px] font-semibold uppercase tracking-[0.3px] text-[#64748b]">Location</div>
           <div className="mt-1.5 text-sm font-semibold text-[#0f172a]">{locationLabel}</div>

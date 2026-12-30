@@ -3,7 +3,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { useDirectory } from './DirectoryProvider';
 import { SearchResultLogo } from './SearchResultLogo';
 import {
   groupSearchResults,
@@ -14,7 +13,6 @@ import {
 } from '@/lib/search/smart-search';
 import {
   ArrowRightIcon,
-  BookmarkIcon,
   ChevronDownIcon,
   ChevronRightIcon,
   MenuIcon,
@@ -691,7 +689,6 @@ function loadSearchIndex(): Promise<SearchIndexItem[]> {
 export function SiteHeader({ siteName }: SiteHeaderProps) {
   const router = useRouter();
   const pathname = usePathname();
-  const { shortlistedSlugs } = useDirectory();
 
   const [searchQuery, setSearchQuery] = useState('');
   const [debouncedQuery, setDebouncedQuery] = useState('');
@@ -1058,7 +1055,7 @@ export function SiteHeader({ siteName }: SiteHeaderProps) {
           </button>
         </div>
 
-        {/* Tablet Sticky Top Bar (768px–1023px): [Menu] [CENTERED LOGO] [Search + Saved] */}
+        {/* Tablet Sticky Top Bar (768px–1023px): [Menu] [CENTERED LOGO] [Search] */}
         <div className="relative z-50 mx-auto hidden h-16 max-w-7xl items-center justify-between px-4 sm:px-6 md:flex lg:hidden">
           <button
             type="button"

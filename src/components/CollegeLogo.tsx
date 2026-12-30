@@ -28,6 +28,14 @@ const PIXEL_SIZES: Record<NonNullable<CollegeLogoProps['size']>, number> = {
   lg: 64,
 };
 
+const PAD_CLASSES: Record<NonNullable<CollegeLogoProps['size']>, string> = {
+  xs: 'p-0.5',
+  sm: 'p-1',
+  table: 'p-1.5',
+  md: 'p-1.5',
+  lg: 'p-1.5',
+};
+
 const STOP_WORDS = new Set(['of', 'and', 'for', 'the', 'in', 'at', 'to', 'deemed', 'be']);
 
 export function getCollegeMonogram(label: string): string {
@@ -68,19 +76,25 @@ export function CollegeLogo({
   const monogram = getCollegeMonogram(displayName);
   const isGovt = ownership === 'Government' || ownership === 'Government-Aided';
   const sizeClass = SIZE_CLASSES[size];
+  const padClass = PAD_CLASSES[size];
   const px = PIXEL_SIZES[size];
   const showImage = Boolean(logoUrl) && !imgError;
+  const isRasterImage = Boolean(logoUrl && /\.(png|jpe?g)$/i.test(logoUrl));
 
   return (
     <span
-      className={`inline-flex shrink-0 items-center justify-center overflow-hidden rounded-lg border border-slate-200 bg-white ${sizeClass} ${className}`}
+      className={`inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#e5dfd5] shadow-[0_1px_2px_rgba(32,21,21,0.06)] ${
+        showImage ? 'bg-white' : 'bg-gradient-to-br from-[#fff5f0] to-[#f8f4f0]'
+      } ${sizeClass} ${className}`}
     >
       {showImage ? (
-        <picture className="h-full w-full">
-          <source
-            srcSet={(logoUrl as string).replace(/\.(png|jpe?g)$/i, '.webp')}
-            type="image/webp"
-          />
+        <picture className="flex h-full w-full items-center justify-center rounded-full">
+          {isRasterImage && (
+            <source
+              srcSet={(logoUrl as string).replace(/\.(png|jpe?g)$/i, '.webp')}
+              type="image/webp"
+            />
+          )}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             ref={imgRef}
@@ -95,7 +109,7 @@ export function CollegeLogo({
               if (e.currentTarget.naturalWidth === 0) setImgError(true);
             }}
             onError={() => setImgError(true)}
-            className="h-full w-full object-contain p-1"
+            className={`h-full w-full rounded-full object-contain ${padClass}`}
           />
         </picture>
       ) : (

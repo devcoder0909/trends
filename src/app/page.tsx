@@ -499,80 +499,80 @@ export default async function HomePage() {
           </div>
 
           {/* Single Unified Quick-Link Row */}
-          <div data-hscroll="true" className="chip-scroll pt-1 pb-0.5">
+          <div data-hscroll="true" className="chip-scroll pt-1.5 pb-1">
             <Link
               prefetch={false}
               href="/exams/jee-main-2027/"
-              className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-[12px] border border-[#e5dfd5] bg-[#fffefb] px-3 text-xs font-semibold text-[#201515] transition hover:border-[#201515]"
+              className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full border border-[#e5dfd5] bg-[#fffefb] pl-1.5 pr-3.5 text-xs font-semibold text-[#201515] shadow-[0_1px_2px_rgba(32,21,21,0.04)] transition hover:border-[#ff4f00] hover:bg-[#fff8f4]"
             >
-              <ExamLogo slug="jee-main-2027" name="JEE Main" size="xs" className="!h-5 !w-6 border-0 bg-transparent [&_img]:p-0" />
+              <ExamLogo slug="jee-main-2027" name="JEE Main" size="xs" priority />
               <span>JEE Main</span>
             </Link>
             <Link
               prefetch={false}
               href="/exams/neet-ug-2027/"
-              className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-[12px] border border-[#e5dfd5] bg-[#fffefb] px-3 text-xs font-semibold text-[#201515] transition hover:border-[#201515]"
+              className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full border border-[#e5dfd5] bg-[#fffefb] pl-1.5 pr-3.5 text-xs font-semibold text-[#201515] shadow-[0_1px_2px_rgba(32,21,21,0.04)] transition hover:border-[#ff4f00] hover:bg-[#fff8f4]"
             >
-              <ExamLogo slug="neet-ug-2027" name="NEET UG" size="xs" className="!h-5 !w-6 border-0 bg-transparent [&_img]:p-0" />
+              <ExamLogo slug="neet-ug-2027" name="NEET UG" size="xs" priority />
               <span>NEET UG</span>
             </Link>
             <Link
               prefetch={false}
               href="/exams/cuet-ug-2027/"
-              className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-[12px] border border-[#e5dfd5] bg-[#fffefb] px-3 text-xs font-semibold text-[#201515] transition hover:border-[#201515]"
+              className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full border border-[#e5dfd5] bg-[#fffefb] pl-1.5 pr-3.5 text-xs font-semibold text-[#201515] shadow-[0_1px_2px_rgba(32,21,21,0.04)] transition hover:border-[#ff4f00] hover:bg-[#fff8f4]"
             >
-              <ExamLogo slug="cuet-ug-2027" name="CUET UG" size="xs" className="!h-5 !w-6 border-0 bg-transparent [&_img]:p-0" />
+              <ExamLogo slug="cuet-ug-2027" name="CUET UG" size="xs" priority />
               <span>CUET UG</span>
             </Link>
             <Link
               prefetch={false}
               href="/cbse-board/"
-              className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-[12px] border border-[#e5dfd5] bg-[#fffefb] px-3 text-xs font-semibold text-[#201515] transition hover:border-[#201515]"
+              className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full border border-[#e5dfd5] bg-[#fffefb] pl-1.5 pr-3.5 text-xs font-semibold text-[#201515] shadow-[0_1px_2px_rgba(32,21,21,0.04)] transition hover:border-[#ff4f00] hover:bg-[#fff8f4]"
             >
-              <BoardLogo id="cbse" name="CBSE" size="xs" className="!h-5 !w-5 border-0 bg-transparent" />
+              <BoardLogo id="cbse" name="CBSE" size="xs" priority />
               <span>CBSE Board</span>
             </Link>
             <Link
               prefetch={false}
               href="/chse-board/"
-              className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-[12px] border border-[#e5dfd5] bg-[#fffefb] px-3 text-xs font-semibold text-[#201515] transition hover:border-[#201515]"
+              className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full border border-[#e5dfd5] bg-[#fffefb] pl-1.5 pr-3.5 text-xs font-semibold text-[#201515] shadow-[0_1px_2px_rgba(32,21,21,0.04)] transition hover:border-[#ff4f00] hover:bg-[#fff8f4]"
             >
-              <BoardLogo id="odisha-chse" name="CHSE Odisha" size="xs" className="!h-5 !w-5 border-0 bg-transparent" />
+              <BoardLogo id="odisha-chse" name="CHSE Odisha" size="xs" priority />
               <span>CHSE +2</span>
             </Link>
             <Link
               prefetch={false}
               href="/boards/"
-              className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-[12px] border border-[#e5dfd5] bg-[#fffefb] px-3 text-xs font-semibold text-[#201515] transition hover:border-[#201515]"
+              className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border border-[#e5dfd5] bg-[#fffefb] px-3.5 text-xs font-semibold text-[#201515] shadow-[0_1px_2px_rgba(32,21,21,0.04)] transition hover:border-[#ff4f00] hover:bg-[#fff8f4]"
             >
               <span>All Boards</span>
             </Link>
             <Link
               prefetch={false}
               href="/national-scholarship-portal/"
-              className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-[12px] border border-[#e5dfd5] bg-[#fffefb] px-3 text-xs font-semibold text-[#201515] transition hover:border-[#201515]"
+              className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full border border-[#e5dfd5] bg-[#fffefb] pl-1.5 pr-3.5 text-xs font-semibold text-[#201515] shadow-[0_1px_2px_rgba(32,21,21,0.04)] transition hover:border-[#ff4f00] hover:bg-[#fff8f4]"
             >
-              <ScholarshipLogo id="nsp" name="NSP" size="xs" className="!h-5 !w-5 border-0 bg-transparent" />
+              <ScholarshipLogo id="nsp" name="NSP" size="xs" priority />
               <span>Scholarships</span>
             </Link>
             <Link
               prefetch={false}
               href="/btech/bhubaneswar/"
-              className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-[12px] border border-[#e5dfd5] bg-[#fffefb] px-3 text-xs font-semibold text-[#201515] transition hover:border-[#201515]"
+              className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border border-[#e5dfd5] bg-[#fffefb] px-3.5 text-xs font-semibold text-[#201515] shadow-[0_1px_2px_rgba(32,21,21,0.04)] transition hover:border-[#ff4f00] hover:bg-[#fff8f4]"
             >
               <span>B.Tech Bhubaneswar</span>
             </Link>
             <Link
               prefetch={false}
               href="/engineering-colleges-odisha/"
-              className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-[12px] border border-[#e5dfd5] bg-[#fffefb] px-3 text-xs font-semibold text-[#201515] transition hover:border-[#201515]"
+              className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border border-[#e5dfd5] bg-[#fffefb] px-3.5 text-xs font-semibold text-[#201515] shadow-[0_1px_2px_rgba(32,21,21,0.04)] transition hover:border-[#ff4f00] hover:bg-[#fff8f4]"
             >
               <span>Engineering Odisha</span>
             </Link>
             <Link
               prefetch={false}
               href="/top-diploma-colleges-in-bhubaneswar/"
-              className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-[12px] border border-[#e5dfd5] bg-[#fffefb] px-3 text-xs font-semibold text-[#201515] transition hover:border-[#201515]"
+              className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border border-[#e5dfd5] bg-[#fffefb] px-3.5 text-xs font-semibold text-[#201515] shadow-[0_1px_2px_rgba(32,21,21,0.04)] transition hover:border-[#ff4f00] hover:bg-[#fff8f4]"
             >
               <span>Diploma Bhubaneswar</span>
             </Link>
@@ -865,7 +865,7 @@ export default async function HomePage() {
                   href={`/boards/${bp.slug}/`}
                   className="inline-flex items-center gap-1.5 rounded-full border border-[#e2e8f0] bg-[#f8fafc] py-1 pl-1.5 pr-2.5 text-xs font-medium text-[#1e293b] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#c2410c]"
                 >
-                  <BoardLogo id={bp.slug} name={bp.shortName} size="xs" className="!h-5 !w-5 rounded-full border-slate-200/80" />
+                  <BoardLogo id={bp.slug} name={bp.shortName} size="xs" className="!h-6 !w-6" />
                   <span>{bp.shortName} · {bp.jurisdiction}</span>
                 </Link>
                 {' '}
@@ -1153,7 +1153,7 @@ export default async function HomePage() {
                         className="inline-flex items-center gap-1.5 rounded-full border border-[#e2e8f0] bg-white py-1 pl-1.5 pr-2.5 text-xs font-medium text-[#1e293b] transition hover:border-[#ffcab8] hover:text-[#c2410c]"
                       >
                         {examSlug && (
-                          <ExamLogo slug={examSlug} name={smartTitle(hub.primaryKeyword)} size="xs" className="!h-5 !w-5 rounded-full border-slate-200/80" />
+                          <ExamLogo slug={examSlug} name={smartTitle(hub.primaryKeyword)} size="xs" className="!h-6 !w-6" />
                         )}
                         <span>{smartTitle(hub.primaryKeyword)}</span>
                       </Link>

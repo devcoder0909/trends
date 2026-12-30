@@ -136,7 +136,7 @@ export function LatestNewsStrip({
                   slug={post.examSlug}
                   name={post.title}
                   size="md"
-                  className="!h-12 !w-16 rounded-lg sm:!w-20"
+                  className="!h-12 !w-12"
                 />
               ) : (
                 <div

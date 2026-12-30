@@ -117,23 +117,78 @@ export function Top10CollegesTable({
         </button>
       </div>
 
-      {/* Collegedunia-Style Clean Verified Comparison Table */}
-      <div className="table-shell" data-hscroll="true">
+      {/* Mobile Native Rank Cards (< md) */}
+      <div className="space-y-2.5 md:hidden">
+        {activeTab.rows.map((row) => (
+          <Link
+            key={`m-${activeTab.key}-${row.slug}`}
+            prefetch={false}
+            href={`/colleges/${row.slug}/`}
+            className="block rounded-xl border border-[#e5dfd5] bg-[#fffefb] p-3.5 transition active:bg-[#f8f4f0]"
+          >
+            <div className="flex items-start gap-3">
+              <CollegeLogo
+                name={row.name}
+                shortName={row.shortName}
+                logoUrl={row.logoUrl}
+                ownership={row.ownership}
+                size="sm"
+              />
+              <div className="min-w-0 flex-1">
+                <div className="mb-1 flex flex-wrap items-center gap-1.5">
+                  <span className="num-mono inline-flex items-center rounded-full bg-[#201515] px-2 py-0.5 text-[10px] font-semibold text-white">
+                    #{row.rank}
+                  </span>
+                  {row.nirfSummary && (
+                    <span className="inline-flex rounded-full border border-[#e5dfd5] bg-[#f8f4f0] px-2 py-0.5 text-[10px] font-semibold text-[#201515]">
+                      {row.nirfSummary}
+                    </span>
+                  )}
+                </div>
+                <div className="text-[13px] font-semibold leading-snug text-[#201515]">
+                  {row.name}
+                </div>
+                <div className="mt-0.5 text-[11px] text-[#605d52]">
+                  {row.cityName}, Odisha · {row.ownership}
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-2.5 grid grid-cols-3 gap-2 rounded-lg border border-[#efeae3] bg-[#f8f4f0]/60 px-2.5 py-2 text-[11px]">
+              <div className="min-w-0">
+                <div className="text-[10px] font-medium uppercase tracking-wide text-[#605d52]">Total Fees</div>
+                <div className="num-mono truncate font-semibold text-[#201515]">{row.feeLabel}</div>
+              </div>
+              <div className="min-w-0">
+                <div className="text-[10px] font-medium uppercase tracking-wide text-[#605d52]">Placements</div>
+                <div className="num-mono truncate font-semibold text-[#15803d]">{row.placementLabel}</div>
+              </div>
+              <div className="min-w-0 text-right">
+                <div className="text-[10px] font-medium uppercase tracking-wide text-[#605d52]">Exam / Cutoff</div>
+                <div className="truncate font-medium text-[#2f2a26]">{row.cutoffLabel}</div>
+              </div>
+            </div>
+          </Link>
+        ))}
+      </div>
+
+      {/* Desktop Comparison Table (>= md) */}
+      <div className="table-shell hidden md:block">
         <table className="data-table">
           <thead>
             <tr>
-              <th className="w-16">Rank</th>
-              <th className="min-w-[240px]">College</th>
-              <th className="min-w-[140px]">Ranking</th>
-              <th className="min-w-[170px]">Cutoff / Exam</th>
-              <th className="min-w-[125px]">Placements</th>
-              <th className="min-w-[120px] text-right">Total Fees</th>
+              <th className="w-14 text-center">Rank</th>
+              <th className="w-[34%]">College</th>
+              <th className="w-[15%]">Ranking</th>
+              <th className="w-[21%]">Cutoff / Exam</th>
+              <th className="w-[15%]">Placements</th>
+              <th className="w-[15%] text-right">Total Fees</th>
             </tr>
           </thead>
           <tbody>
             {activeTab.rows.map((row) => (
               <tr key={`${activeTab.key}-${row.slug}`}>
-                <td className="num-mono font-semibold text-[#605d52]">#{row.rank}</td>
+                <td className="num-mono text-center font-semibold text-[#c2410c]">#{row.rank}</td>
                 <td>
                   <Link
                     prefetch={false}
@@ -167,8 +222,8 @@ export function Top10CollegesTable({
                   )}
                 </td>
                 <td className="text-xs text-[#2f2a26]">{row.cutoffLabel}</td>
-                <td className="num-mono text-xs font-medium text-[#15803d]">{row.placementLabel}</td>
-                <td className="num-mono text-right text-xs font-semibold text-[#201515]">{row.feeLabel}</td>
+                <td className="num-mono whitespace-nowrap text-xs font-medium text-[#15803d]">{row.placementLabel}</td>
+                <td className="num-mono whitespace-nowrap text-right text-xs font-semibold text-[#201515]">{row.feeLabel}</td>
               </tr>
             ))}
           </tbody>

@@ -51,13 +51,12 @@ export default async function PrivacyPolicyPage() {
         </header>
 
         <section className="space-y-2">
-          <h2 className="text-base font-semibold text-[#0f172a]">1. Local Browser Storage (Shortlist &amp; Compare)</h2>
+          <h2 className="text-base font-semibold text-[#0f172a]">1. Local Browser Storage (Compare Tray)</h2>
           <p className="text-sm leading-relaxed text-[#475569]">
-            When you shortlist colleges or add up to 3 institutions to the side-by-side comparison tray, those college
-            identifiers are saved locally in your browser&apos;s <code>localStorage</code> (keys{' '}
-            <code>odisha_college_shortlist_v1</code> and <code>odisha_college_compare_v1</code>). This data never
-            leaves your device and can be cleared anytime via your browser settings or the Compare tray&apos;s clear
-            control.
+            When you add up to 3 institutions to the side-by-side comparison tray, those college identifiers are kept
+            locally in your browser&apos;s <code>localStorage</code> (key{' '}
+            <code>odisha_college_compare_v1</code>). This data never leaves your device and can be cleared anytime via
+            your browser settings or the Compare tray&apos;s clear control.
           </p>
         </section>
 

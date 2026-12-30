@@ -25,6 +25,13 @@ const PIXEL_SIZES: Record<NonNullable<BoardLogoProps['size']>, number> = {
   lg: 64,
 };
 
+const PAD_CLASSES: Record<NonNullable<BoardLogoProps['size']>, string> = {
+  xs: 'p-1',
+  sm: 'p-1',
+  md: 'p-1.5',
+  lg: 'p-2',
+};
+
 function getBoardMonogram(name: string): string {
   const words = name
     .replace(/[^a-zA-Z0-9\s]/g, ' ')
@@ -48,29 +55,56 @@ export function BoardLogo({
 }: BoardLogoProps) {
   const logoUrl = getBoardLogoUrl(id);
   const imgRef = useRef<HTMLImageElement | null>(null);
+  const retryTimerRef = useRef<number | null>(null);
+  const [retryCount, setRetryCount] = useState(0);
   const [imgError, setImgError] = useState(false);
 
+  const handleFailure = () => {
+    if (retryCount === 0 && logoUrl) {
+      const delay = 600 + Math.floor(Math.random() * 900);
+      if (retryTimerRef.current !== null) window.clearTimeout(retryTimerRef.current);
+      retryTimerRef.current = window.setTimeout(() => {
+        setRetryCount(1);
+        setImgError(false);
+      }, delay);
+      return;
+    }
+    setImgError(true);
+  };
+
   useEffect(() => {
+    setRetryCount(0);
     setImgError(false);
     const el = imgRef.current;
-    if (el && el.complete && el.naturalWidth === 0) {
-      setImgError(true);
+    if (el && el.complete && el.naturalWidth === 0 && logoUrl) {
+      const delay = 600 + Math.floor(Math.random() * 900);
+      retryTimerRef.current = window.setTimeout(() => {
+        setRetryCount(1);
+        setImgError(false);
+      }, delay);
     }
+    return () => {
+      if (retryTimerRef.current !== null) {
+        window.clearTimeout(retryTimerRef.current);
+      }
+    };
   }, [logoUrl]);
 
   const sizeClass = SIZE_CLASSES[size];
+  const padClass = PAD_CLASSES[size];
   const px = PIXEL_SIZES[size];
   const showImage = Boolean(logoUrl) && !imgError;
 
   return (
     <span
-      className={`inline-flex shrink-0 items-center justify-center overflow-hidden rounded-lg border border-slate-200 ${
-        showImage ? 'bg-white' : 'bg-gradient-to-br from-[#fff3ee] to-[#f8fafc]'
+      className={`inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#e5dfd5] shadow-[0_1px_2px_rgba(32,21,21,0.06)] ${
+        showImage ? 'bg-white' : 'bg-gradient-to-br from-[#fff5f0] to-[#f8f4f0]'
       } ${sizeClass} ${className}`}
     >
       {showImage ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
+          key={retryCount}
           ref={imgRef}
           src={logoUrl as string}
           alt={`${name} official emblem`}
@@ -81,13 +115,13 @@ export function BoardLogo({
           decoding="async"
           referrerPolicy="no-referrer"
           onLoad={(e) => {
-            if (e.currentTarget.naturalWidth === 0) setImgError(true);
+            if (e.currentTarget.naturalWidth === 0) handleFailure();
           }}
-          onError={() => setImgError(true)}
-          className="h-full w-full object-contain p-1"
+          onError={handleFailure}
+          className={`h-full w-full rounded-full object-contain ${padClass}`}
         />
       ) : (
-        <span aria-hidden="true" className="num-mono font-bold tracking-tight text-[#0f172a]">
+        <span aria-hidden="true" className="num-mono font-bold tracking-tight text-[#201515]">
           {getBoardMonogram(name)}
         </span>
       )}

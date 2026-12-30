@@ -17,7 +17,6 @@ import {
 import { resolveExamHref } from '@/lib/exam-links';
 import {
   ArrowRightIcon,
-  BookmarkIcon,
   MapPinIcon,
   ScaleIcon,
 } from './Icons';
@@ -51,8 +50,7 @@ export function CollegeCard({
   priorityExams?: string[];
   priorityLogo?: boolean;
 }) {
-  const { shortlistedSlugs, compareSlugs, toggleShortlist, toggleCompare } = useDirectory();
-  const isSaved = shortlistedSlugs.includes(college.slug);
+  const { compareSlugs, toggleCompare } = useDirectory();
   const isCompared = compareSlugs.includes(college.slug);
   const isGovt = college.ownership === 'Government' || college.ownership === 'Government-Aided';
 
@@ -209,42 +207,25 @@ export function CollegeCard({
 
       {/* Row 4: Aligned Footer Actions */}
       <div className="mt-auto flex items-center justify-between gap-2 pt-3">
-        <div className="flex items-center gap-1.5">
-          <button
-            type="button"
-            onClick={() => toggleShortlist(college.slug)}
-            aria-pressed={isSaved}
-            aria-label={isSaved ? `Remove ${college.shortName} from shortlist` : `Save ${college.shortName}`}
-            className={`inline-flex h-9 items-center gap-1 whitespace-nowrap rounded-lg px-2.5 text-xs font-medium transition sm:h-8 ${
-              isSaved
-                ? 'border border-[#ffcab8] bg-[#fff3ee] text-[#c2410c]'
-                : 'border border-[#e2e8f0] bg-white text-[#475569] hover:bg-[#f8fafc] hover:text-[#0f172a]'
-            }`}
-          >
-            <BookmarkIcon className="h-3.5 w-3.5" filled={isSaved} />
-            <span>{isSaved ? 'Saved' : 'Save'}</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => toggleCompare(college.slug)}
-            aria-pressed={isCompared}
-            aria-label={isCompared ? `Remove ${college.shortName} from compare` : `Compare ${college.shortName}`}
-            className={`inline-flex h-9 items-center gap-1 whitespace-nowrap rounded-lg px-2.5 text-xs font-medium transition sm:h-8 ${
-              isCompared
-                ? 'bg-[#0f172a] text-white'
-                : 'border border-[#e2e8f0] bg-white text-[#475569] hover:bg-[#f8fafc] hover:text-[#0f172a]'
-            }`}
-          >
-            <ScaleIcon className="h-3.5 w-3.5" />
-            <span>{isCompared ? 'Added' : 'Compare'}</span>
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={() => toggleCompare(college.slug)}
+          aria-pressed={isCompared}
+          aria-label={isCompared ? `Remove ${college.shortName} from compare` : `Compare ${college.shortName}`}
+          className={`inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-[10px] px-3 text-xs font-semibold transition sm:h-8 ${
+            isCompared
+              ? 'bg-[#201515] text-white'
+              : 'border border-[#e5dfd5] bg-[#fffefb] text-[#201515] hover:border-[#201515] hover:bg-[#f8f4f0]'
+          }`}
+        >
+          <ScaleIcon className="h-3.5 w-3.5" />
+          <span>{isCompared ? 'Added' : 'Compare'}</span>
+        </button>
 
         <Link
           prefetch={false}
           href={`/colleges/${college.slug}/`}
-          className="inline-flex h-9 items-center gap-1 whitespace-nowrap rounded-lg bg-[#c2410c] px-3 text-xs font-semibold text-white transition hover:bg-[#9a3412] sm:h-8"
+          className="inline-flex h-10 items-center gap-1 whitespace-nowrap rounded-[10px] bg-[#ff4f00] px-3.5 text-xs font-semibold text-white transition hover:bg-[#d94300] sm:h-8"
         >
           <span>View College</span>
           <ArrowRightIcon className="h-3.5 w-3.5" />

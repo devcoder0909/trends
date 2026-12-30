@@ -1,158 +1,86 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
 import Link from 'next/link';
 import { useDirectory } from './DirectoryProvider';
 import { CollegeLogo } from './CollegeLogo';
-import { ArrowRightIcon, BookmarkIcon, ScaleIcon, XIcon } from './Icons';
+import { ArrowRightIcon, ScaleIcon, XIcon } from './Icons';
 
 export function CompareBar() {
   const {
     allColleges,
-    shortlistedSlugs,
     compareSlugs,
     compareDrawerOpen,
     setCompareDrawerOpen,
     toggleCompare,
-    toggleShortlist,
     clearCompare,
   } = useDirectory();
-
-  const [shortlistOpen, setShortlistOpen] = useState(false);
 
   const compareItems = compareSlugs
     .map((slug) => allColleges.find((c) => c.slug === slug))
     .filter((x): x is NonNullable<typeof x> => Boolean(x));
 
-  const shortlistItems = shortlistedSlugs
-    .map((slug) => allColleges.find((c) => c.slug === slug))
-    .filter((x): x is NonNullable<typeof x> => Boolean(x));
-
-  if (compareItems.length === 0 && shortlistItems.length === 0) {
+  if (compareItems.length === 0) {
     return null;
   }
 
   return (
     <>
-      {/* Desktop keeps optional shortlist drawer trigger; mobile yields cleanly to MobileBottomNav unless comparing */}
-      <div
-        aria-hidden="true"
-        className={compareItems.length > 0 ? 'h-24 sm:h-20' : 'hidden md:block md:h-20'}
-      />
-      <div
-        className={`fixed inset-x-0 bottom-0 z-40 border-t border-[#e2e8f0] bg-white pb-[env(safe-area-inset-bottom)] text-[#0f172a] shadow-[0_-4px_16px_rgba(15,23,42,0.08)] ${
-          compareItems.length === 0 ? 'hidden md:block' : ''
-        }`}
-      >
+      <div aria-hidden="true" className="h-24 sm:h-20" />
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#e5dfd5] bg-[#fffefb] pb-[env(safe-area-inset-bottom)] text-[#201515] shadow-[0_-4px_16px_rgba(32,21,21,0.08)]">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-3 py-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-3 sm:px-6 sm:py-3 lg:px-8">
-          <div className="flex flex-wrap items-center gap-3 text-sm">
-            {shortlistItems.length > 0 && (
-              <button
-                type="button"
-                onClick={() => setShortlistOpen((v) => !v)}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#e2e8f0] bg-[#f8fafc] px-3.5 py-1.5 text-xs font-semibold text-[#0f172a] transition hover:bg-[#f1f5f9]"
+          <div className="flex flex-wrap items-center gap-2 text-sm">
+            <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#605d52]">
+              <ScaleIcon className="h-3.5 w-3.5" />
+              <span>Compare (<span className="num-mono">{compareItems.length}/3</span>):</span>
+            </span>
+            {compareItems.map((c) => (
+              <span
+                key={c.slug}
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#ffcab8] bg-[#fff3ee] py-0.5 pl-1 pr-2.5 text-xs font-semibold text-[#9a3412]"
               >
-                <BookmarkIcon className="h-3.5 w-3.5 text-[#c2410c]" filled />
-                <span>Saved Shortlist (<span className="num-mono">{shortlistItems.length}</span>)</span>
-              </button>
-            )}
-
-            {compareItems.length > 0 && (
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#475569]">
-                  <ScaleIcon className="h-3.5 w-3.5" />
-                  <span>Compare (<span className="num-mono">{compareItems.length}/3</span>):</span>
-                </span>
-                {compareItems.map((c) => (
-                  <span
-                    key={c.slug}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-[#ffcab8] bg-[#fff3ee] py-0.5 pl-1 pr-2.5 text-xs font-semibold text-[#9a3412]"
-                  >
-                    <CollegeLogo name={c.name} shortName={c.shortName} logoUrl={c.logoUrl} ownership={c.ownership} size="xs" className="!h-5 !w-5 rounded-full border-slate-200/80" />
-                    <span>{c.shortName}</span>
-                    <button
-                      type="button"
-                      onClick={() => toggleCompare(c.slug)}
-                      aria-label={`Remove ${c.shortName} from compare`}
-                      className="text-[#c2410c] hover:text-[#0f172a]"
-                    >
-                      <XIcon className="h-3 w-3" />
-                    </button>
-                  </span>
-                ))}
-              </div>
-            )}
-          </div>
-
-          {compareItems.length > 0 && (
-            <div className="flex w-full items-center gap-2 sm:w-auto">
-              <button
-                type="button"
-                onClick={clearCompare}
-                className="min-h-[40px] rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#475569] transition hover:bg-[#f1f5f9] hover:text-[#0f172a] sm:min-h-0"
-              >
-                Clear
-              </button>
-              <button
-                type="button"
-                onClick={() => setCompareDrawerOpen(true)}
-                disabled={compareItems.length < 2}
-                className="inline-flex min-h-[40px] flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#c2410c] px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-[#9a3412] disabled:cursor-not-allowed disabled:bg-[#94a3b8] sm:min-h-0 sm:flex-initial"
-              >
-                <span>{compareItems.length < 2 ? 'Select 1 more to compare' : 'Compare Now'}</span>
-                {compareItems.length >= 2 && <ArrowRightIcon className="h-3.5 w-3.5" />}
-              </button>
-              <Link
-                prefetch={false}
-                href="/compare/"
-                className="inline-flex min-h-[40px] items-center gap-1 rounded-lg border border-[#e2e8f0] bg-white px-3 py-1.5 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:text-[#c2410c] sm:min-h-0"
-              >
-                <span className="hidden sm:inline">Compare Hub</span>
-                <span className="sm:hidden">Hub</span>
-                <ArrowRightIcon className="h-3 w-3" />
-              </Link>
-            </div>
-          )}
-        </div>
-
-        {shortlistOpen && shortlistItems.length > 0 && (
-          <div className="border-t border-[#e2e8f0] bg-[#f8fafc] px-4 py-3 text-[#0f172a]">
-            <div className="mx-auto max-w-7xl px-0 sm:px-2 lg:px-4">
-              <div className="mb-2 flex items-center justify-between">
-                <strong className="text-xs font-semibold uppercase tracking-[0.3px] text-[#475569]">
-                  Saved Colleges (Browser Shortlist)
-                </strong>
+                <CollegeLogo name={c.name} shortName={c.shortName} logoUrl={c.logoUrl} ownership={c.ownership} size="xs" className="!h-5 !w-5" />
+                <span>{c.shortName}</span>
                 <button
                   type="button"
-                  onClick={() => setShortlistOpen(false)}
-                  className="text-xs font-semibold text-[#475569] hover:text-[#0f172a]"
+                  onClick={() => toggleCompare(c.slug)}
+                  aria-label={`Remove ${c.shortName} from compare`}
+                  className="text-[#c2410c] hover:text-[#201515]"
                 >
-                  Close
+                  <XIcon className="h-3 w-3" />
                 </button>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {shortlistItems.map((c) => (
-                  <div
-                    key={c.slug}
-                    className="inline-flex items-center gap-2 rounded-lg border border-[#e2e8f0] bg-white px-3.5 py-1.5 text-xs"
-                  >
-                    <Link href={`/colleges/${c.slug}/`} className="font-semibold text-[#c2410c] hover:underline">
-                      {c.shortName} ({c.cityName})
-                    </Link>
-                    <button
-                      type="button"
-                      onClick={() => toggleShortlist(c.slug)}
-                      aria-label={`Remove ${c.shortName} from saved shortlist`}
-                      className="text-[#475569] hover:text-[#0f172a]"
-                    >
-                      <XIcon className="h-3 w-3" />
-                    </button>
-                  </div>
-                ))}
-              </div>
-            </div>
+              </span>
+            ))}
           </div>
-        )}
+
+          <div className="flex w-full items-center gap-2 sm:w-auto">
+            <button
+              type="button"
+              onClick={clearCompare}
+              className="min-h-[40px] rounded-xl border border-[#e5dfd5] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#605d52] transition hover:bg-[#f8f4f0] hover:text-[#201515] sm:min-h-0"
+            >
+              Clear
+            </button>
+            <button
+              type="button"
+              onClick={() => setCompareDrawerOpen(true)}
+              disabled={compareItems.length < 2}
+              className="inline-flex min-h-[40px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#ff4f00] px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-[#d94300] disabled:cursor-not-allowed disabled:bg-[#939084] sm:min-h-0 sm:flex-initial"
+            >
+              <span>{compareItems.length < 2 ? 'Select 1 more' : 'Compare Now'}</span>
+              {compareItems.length >= 2 && <ArrowRightIcon className="h-3.5 w-3.5" />}
+            </button>
+            <Link
+              prefetch={false}
+              href="/compare/"
+              className="inline-flex min-h-[40px] items-center gap-1 rounded-xl border border-[#e5dfd5] bg-white px-3 py-1.5 text-xs font-semibold text-[#201515] transition hover:border-[#ff4f00] hover:text-[#c2410c] sm:min-h-0"
+            >
+              <span className="hidden sm:inline">Compare Hub</span>
+              <span className="sm:hidden">Hub</span>
+              <ArrowRightIcon className="h-3 w-3" />
+            </Link>
+          </div>
+        </div>
       </div>
 
       {compareDrawerOpen && compareItems.length >= 2 && (
