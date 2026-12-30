@@ -187,6 +187,14 @@ export async function GET() {
     r: true,
   });
   push({
+    t: 'Subhadra Yojana Odisha (2026-27)',
+    u: '/subhadra-yojana-odisha/',
+    k: 'scholarship',
+    s: 'Status Check, Beneficiary List, 5th & 6th Installment & e-KYC',
+    q: 'subhadra yojana odisha status check beneficiary list rejected list ekyc npci dbt 5th 6th installment 14678 subhadra.odisha.gov.in women welfare 50000 10000',
+    r: true,
+  });
+  push({
     t: 'Marks to Percentile & Rank Estimator',
     u: '/tools/marks-percentile-estimator/',
     k: 'tool',

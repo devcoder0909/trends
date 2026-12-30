@@ -861,7 +861,7 @@ export default async function HomePage() {
       </section>
 
       {/* Band 8: Scholarships & Honestly Labeled Regional Directories */}
-      <section aria-label="Scholarship portals" className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <section aria-label="Scholarship portals" className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <Link
           prefetch={false}
           href="/national-scholarship-portal/"
@@ -903,6 +903,34 @@ export default async function HomePage() {
             </p>
             <div className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[#c2410c]">
               <span>Open OSSP Guide</span>
+              <ArrowRightIcon className="h-3.5 w-3.5" />
+            </div>
+          </div>
+        </Link>
+
+        <Link
+          prefetch={false}
+          href="/subhadra-yojana-odisha/"
+          className="card-editorial-hover flex h-full items-start gap-3.5 border-[#fed7aa] bg-gradient-to-br from-[#fffbf5] to-[#fff7ed] p-4"
+        >
+          <span
+            aria-hidden="true"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#f59e0b]/40 bg-gradient-to-br from-[#7c2d12] to-[#9a3412] text-sm font-bold text-[#fef3c7] shadow-xs"
+          >
+            ସୁ
+          </span>
+          <div className="min-w-0 flex-1">
+            <div className="text-[11px] font-semibold uppercase tracking-[0.3px] text-[#9a3412]">
+              Odisha Welfare · ₹50,000 DBT
+            </div>
+            <div className="mt-0.5 text-sm font-semibold text-[#0f172a] sm:text-[15px]">
+              Subhadra Yojana Odisha: Status, List &amp; 6th Installment
+            </div>
+            <p className="mt-1 line-clamp-2 text-xs text-[#475569]">
+              Check beneficiary list, e-KYC, NPCI DBT fix, eligibility checker &amp; helpline 14678 guide.
+            </p>
+            <div className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[#9a3412]">
+              <span>Open Subhadra Guide</span>
               <ArrowRightIcon className="h-3.5 w-3.5" />
             </div>
           </div>

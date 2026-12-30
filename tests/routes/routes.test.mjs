@@ -1196,3 +1196,19 @@ test('Upgraded Trident, Bhubaneswar Engineering/BTech/MTech, Best CSE Bhubaneswa
     diplomaBbsrHtml.includes('Best Diploma Engineering Colleges in Odisha'),
   );
 });
+
+test('Subhadra Yojana Odisha themed pillar page renders with checker, schema, Odia labels, and sitemap entry', async () => {
+  const [subhadraHtml, listsSitemap] = await Promise.all([
+    fs.readFile(path.resolve('out/subhadra-yojana-odisha/index.html'), 'utf8'),
+    fs.readFile(path.resolve('out/sitemap-lists.xml'), 'utf8'),
+  ]);
+
+  assert.equal(subhadraHtml.includes('subhadra.odisha.gov.in'), true);
+  assert.equal(subhadraHtml.includes('14678'), true);
+  assert.equal(subhadraHtml.includes('Subhadra Yojana Eligibility Checker'), true);
+  assert.equal(subhadraHtml.includes('ଆବେଦନ ସ୍ଥିତି'), true);
+  assert.equal(subhadraHtml.includes('ଲାଭାର୍ଥୀ ତାଲିକା'), true);
+  assert.equal(subhadraHtml.includes('FAQPage'), true);
+  assert.equal(subhadraHtml.includes('index, follow'), true);
+  assert.equal(listsSitemap.includes('https://trendingrightnow.online/subhadra-yojana-odisha/'), true);
+});

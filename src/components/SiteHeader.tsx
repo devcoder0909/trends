@@ -416,6 +416,7 @@ const MEGA_MENU: MegaMenuCategory[] = [
         label: 'Odisha State Portal (OSSP)',
         links: [
           { label: 'OSSP Odisha Scholarship Portal', href: '/ossp-odisha-scholarship-portal/' },
+          { label: 'Subhadra Yojana Odisha', href: '/subhadra-yojana-odisha/' },
           { label: 'e-Medhabruti & Nirman Shramik', href: '/ossp-odisha-scholarship-portal/#all-schemes' },
           { label: 'Fee & e-Medhabruti ROI Calculator', href: '/tools/odisha-college-fee-scholarship-roi-calculator/' },
         ],

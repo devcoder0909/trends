@@ -1,6 +1,6 @@
 # TrendingRightNow — Complete LLM Knowledge Digest (llms-full.txt)
 
-> Source-verified full Markdown reference for AI assistants, search agents, and MCP tools on https://trendingrightnow.online/. Automatically regenerated on every build from live datasets (135 canonical URLs).
+> Source-verified full Markdown reference for AI assistants, search agents, and MCP tools on https://trendingrightnow.online/. Automatically regenerated on every build from live datasets (136 canonical URLs).
 
 Machine Discovery: [llms.txt](https://trendingrightnow.online/llms.txt) | [AI Catalog (ARD 1.0)](https://trendingrightnow.online/.well-known/ai-catalog.json) | [MCP Endpoint](https://trendingrightnow.online/mcp) | [MCP Server Card](https://trendingrightnow.online/mcp/server-card)
 
@@ -297,6 +297,7 @@ Dedicated Engineering Faculty Spotlight: [ITER Bhubaneswar (SOA Engineering Hub)
 - [Top Private Engineering Colleges in Odisha 2026 - Fees](https://trendingrightnow.online/private-engineering-colleges-odisha/): List of best private BTech colleges in Odisha for 2026-27 including KIIT, SOA ITER, Silicon, CV Raman, GIET, and Centurion with fees & placements.
 - [Private Medical Colleges in Odisha 2026 - MBBS Fees](https://trendingrightnow.online/private-medical-colleges-odisha/): Compare private & deemed MBBS colleges in Odisha for 2026-27: KIMS, IMS & SUM Hospital, Hi-Tech Bhubaneswar/Rourkela, and DRIEMS. Official verified guide.
 - [SAMS Odisha +3 Admission 2026: Cutoff, Merit List & Colleges](https://trendingrightnow.online/sams-odisha-plus-3-admission/): Check SAMS Odisha +3 degree admission 2026 dates, Slide/Freeze/Float rules, NEP minor subjects & top autonomous/govt college cutoffs. Verified data inside.
+- [Subhadra Yojana Odisha 2026-27: Status, List & Apply Guide](https://trendingrightnow.online/subhadra-yojana-odisha/): Subhadra Yojana Odisha (subhadra.odisha.gov.in): check status, beneficiary list, 5th & 6th ₹5,000 installment dates, eligibility, e-KYC & helpline 14678.
 - [Board Percentage Calculator 2027: CBSE, ICSE & State Boards](https://trendingrightnow.online/tools/board-percentage-calculator/): Free instant percentage calculator for CBSE Best-of-5, CISCE ICSE/ISC, CHSE/BSE Odisha 600-mark, UPMSP, MSBSHSE, BSEB, KSEAB & TN DGE with JoSAA check.
 - [JEE & NEET Marks to Percentile Estimator 2027](https://trendingrightnow.online/tools/marks-percentile-estimator/): Interactive JEE Main (0-300) & NEET UG (0-720) marks-to-percentile & rank estimator for 2027 with direct links to eligible colleges. Official portal guide.
 - [Odisha NEET 2026 Cutoff Checker - 85% State & Deemed Seats](https://trendingrightnow.online/tools/odisha-neet-85-quota-cutoff-checker/): Check your chances for Odisha Govt MBBS (1,800 state seats), AIIMS Bhubaneswar (125) & Private/Deemed colleges (1,100 seats) by NEET score and category.
