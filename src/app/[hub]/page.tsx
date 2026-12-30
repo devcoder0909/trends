@@ -31,10 +31,12 @@ import { buildHubSiloProfile } from '@/lib/seo/silos';
 import { resolveCategorySeoArticle } from '@/lib/seo/category-articles';
 import { buildCategoryQuickFactsRows } from '@/lib/data/quick-facts';
 import { smartTitle } from '@/lib/seo/seo-core';
+import { getCircularUpdatesForPath } from '@/lib/seo/circular-updates';
 import { JsonLd } from '@/components/JsonLd';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { CategorySeoArticle } from '@/components/CategorySeoArticle';
 import { CollegeDirectory } from '@/components/CollegeDirectory';
+import { OfficialCircularLog } from '@/components/OfficialCircularLog';
 import { QuickFactsTable } from '@/components/QuickFactsTable';
 import {
   OdishaBtechComparisonMatrix,
@@ -675,6 +677,10 @@ export default async function HubDirectoryPage({
               {renderDiplomaSection(page.slug, academicSession)}
             </>
           )}
+          <OfficialCircularLog
+            heading="Official Counseling & Institutional Circular Log"
+            entries={getCircularUpdatesForPath(`/${page.slug}/`)}
+          />
         </>
       ) : (
         <>

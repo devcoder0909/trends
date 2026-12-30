@@ -13,8 +13,10 @@ import {
 } from '@/lib/schema/jsonld';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { BoardLogo } from '@/components/BoardLogo';
+import { getCircularUpdatesForPath } from '@/lib/seo/circular-updates';
 import { JsonLd } from '@/components/JsonLd';
 import { LatestNewsStrip } from '@/components/LatestNewsStrip';
+import { OfficialCircularLog } from '@/components/OfficialCircularLog';
 
 export async function generateMetadata(): Promise<Metadata> {
   const { admissionYear } = getSeoYear();
@@ -173,6 +175,12 @@ export default async function ChseBoardHubPage() {
         posts={chseNews}
         heading="Latest CHSE & Odisha Board News"
         compact
+      />
+
+      <OfficialCircularLog
+        heading="Official CHSE & SAMS Circular Updates Log"
+        entries={getCircularUpdatesForPath('/chse-board/')}
+        deskRoleLabel="CBSE & State School Boards Verification Desk"
       />
 
       <section id="chse-schedule-2027" aria-label="CHSE Odisha Plus Two 2027 Official Exam Schedule" className="space-y-3 scroll-mt-20 md:scroll-mt-28 lg:scroll-mt-32">

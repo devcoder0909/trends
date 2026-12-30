@@ -22,6 +22,8 @@ import { BoardLogo } from '@/components/BoardLogo';
 import { JsonLd } from '@/components/JsonLd';
 import { CbseFaqAccordion } from '@/components/CbseFaqAccordion';
 import { LatestNewsStrip } from '@/components/LatestNewsStrip';
+import { OfficialCircularLog } from '@/components/OfficialCircularLog';
+import { getCircularUpdatesForPath } from '@/lib/seo/circular-updates';
 import {
   CbseAfter12thStrip,
   CbseDateSheetTables,
@@ -224,10 +226,10 @@ export default async function CbseBoardHubPage() {
           <span>
             By{' '}
             <Link
-              href="/editorial-policy-and-data-sources/"
+              href="/about/#editorial-board"
               className="font-semibold text-[#0f172a] hover:text-[#c2410c] hover:underline"
             >
-              Editorial Desk
+              Editorial Desk (Boards Verification)
             </Link>
           </span>
           <span aria-hidden="true">·</span>
@@ -299,6 +301,12 @@ export default async function CbseBoardHubPage() {
           </Link>
         </div>
       </section>
+
+      <OfficialCircularLog
+        heading="Official CBSE Circular & Date Sheet Log"
+        entries={getCircularUpdatesForPath('/cbse-board/')}
+        deskRoleLabel="CBSE & State School Boards Verification Desk"
+      />
 
       {/* Sticky Section Jump-Nav */}
       <nav

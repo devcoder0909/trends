@@ -609,7 +609,7 @@ export default async function HomePage() {
             href="/exams/jee-main-2027/"
             className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full border border-[#e5dfd5] bg-[#fffefb] pl-1.5 pr-3.5 text-xs font-semibold text-[#201515] shadow-[0_1px_2px_rgba(32,21,21,0.04)] transition hover:border-[#ff4f00] hover:bg-[#fff8f4]"
           >
-            <ExamLogo slug="jee-main-2027" name="JEE Main" size="xs" priority />
+            <ExamLogo slug="jee-main-2027" name="JEE Main" size="xs" />
             <span>JEE Main</span>
           </Link>
           <Link
@@ -617,7 +617,7 @@ export default async function HomePage() {
             href="/exams/neet-ug-2027/"
             className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full border border-[#e5dfd5] bg-[#fffefb] pl-1.5 pr-3.5 text-xs font-semibold text-[#201515] shadow-[0_1px_2px_rgba(32,21,21,0.04)] transition hover:border-[#ff4f00] hover:bg-[#fff8f4]"
           >
-            <ExamLogo slug="neet-ug-2027" name="NEET UG" size="xs" priority />
+            <ExamLogo slug="neet-ug-2027" name="NEET UG" size="xs" />
             <span>NEET UG</span>
           </Link>
           <Link
@@ -625,7 +625,7 @@ export default async function HomePage() {
             href="/exams/cuet-ug-2027/"
             className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full border border-[#e5dfd5] bg-[#fffefb] pl-1.5 pr-3.5 text-xs font-semibold text-[#201515] shadow-[0_1px_2px_rgba(32,21,21,0.04)] transition hover:border-[#ff4f00] hover:bg-[#fff8f4]"
           >
-            <ExamLogo slug="cuet-ug-2027" name="CUET UG" size="xs" priority />
+            <ExamLogo slug="cuet-ug-2027" name="CUET UG" size="xs" />
             <span>CUET UG</span>
           </Link>
           <Link
@@ -633,7 +633,7 @@ export default async function HomePage() {
             href="/cbse-board/"
             className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full border border-[#e5dfd5] bg-[#fffefb] pl-1.5 pr-3.5 text-xs font-semibold text-[#201515] shadow-[0_1px_2px_rgba(32,21,21,0.04)] transition hover:border-[#ff4f00] hover:bg-[#fff8f4]"
           >
-            <BoardLogo id="cbse" name="CBSE" size="xs" priority />
+            <BoardLogo id="cbse" name="CBSE" size="xs" />
             <span>CBSE Board</span>
           </Link>
           <Link
@@ -641,7 +641,7 @@ export default async function HomePage() {
             href="/chse-board/"
             className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full border border-[#e5dfd5] bg-[#fffefb] pl-1.5 pr-3.5 text-xs font-semibold text-[#201515] shadow-[0_1px_2px_rgba(32,21,21,0.04)] transition hover:border-[#ff4f00] hover:bg-[#fff8f4]"
           >
-            <BoardLogo id="odisha-chse" name="CHSE Odisha" size="xs" priority />
+            <BoardLogo id="odisha-chse" name="CHSE Odisha" size="xs" />
             <span>CHSE +2</span>
           </Link>
           <Link
@@ -656,7 +656,7 @@ export default async function HomePage() {
             href="/national-scholarship-portal/"
             className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full border border-[#e5dfd5] bg-[#fffefb] pl-1.5 pr-3.5 text-xs font-semibold text-[#201515] shadow-[0_1px_2px_rgba(32,21,21,0.04)] transition hover:border-[#ff4f00] hover:bg-[#fff8f4]"
           >
-            <ScholarshipLogo id="nsp" name="NSP" size="xs" priority />
+            <ScholarshipLogo id="nsp" name="NSP" size="xs" />
             <span>Scholarships</span>
           </Link>
           <Link

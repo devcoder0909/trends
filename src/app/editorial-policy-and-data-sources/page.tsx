@@ -3,9 +3,10 @@ import path from 'node:path';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { getTrustPageBySlug } from '@/lib/seo/expansion';
-import { buildCanonical, buildNextMetadata } from '@/lib/seo/meta';
+import { buildCanonical, buildNextMetadata, SITE_NAME, SITE_URL } from '@/lib/seo/meta';
 import { getSeoYear } from '@/lib/seo/year';
 import { buildBreadcrumbSchema } from '@/lib/schema/jsonld';
+import { buildEditorialDeskSchemas } from '@/lib/seo/authors';
 import { JsonLd } from '@/components/JsonLd';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 
@@ -117,7 +118,7 @@ export default async function EditorialPolicyPage() {
 
   return (
     <div className="space-y-6">
-      <JsonLd schemas={[buildBreadcrumbSchema(breadcrumbs)]} />
+      <JsonLd schemas={[buildBreadcrumbSchema(breadcrumbs), ...buildEditorialDeskSchemas(SITE_URL, SITE_NAME)]} />
       <Breadcrumbs items={breadcrumbs} />
 
       <article className="card-editorial space-y-6 p-6 sm:p-8">

@@ -4,8 +4,7 @@
  */
 
 const WIKI_EXAM_LOGOS = {
-  nta: 'https://upload.wikimedia.org/wikipedia/en/b/b0/National_Testing_Agency_logo.png',
-  cuet: 'https://pbs.twimg.com/profile_images/1506913451800948737/qWgDDjS__400x400.jpg',
+  nta: 'https://pbs.twimg.com/profile_images/1506913451800948737/qWgDDjS__400x400.jpg',
   jeeAdvanced: 'https://upload.wikimedia.org/wikipedia/en/2/27/JEE_Adv_2027_logo.png',
   gate: 'https://upload.wikimedia.org/wikipedia/en/d/d4/GATE_current_logo.png',
   bits: 'https://upload.wikimedia.org/wikipedia/en/d/d3/BITS_Pilani-Logo.svg',
@@ -24,10 +23,10 @@ export const EXAM_LOGO_URLS: Record<string, string> = {
   'neet-ug-2027': WIKI_EXAM_LOGOS.nta,
   'neet-ug': WIKI_EXAM_LOGOS.nta,
   'neet-ug-odisha': WIKI_EXAM_LOGOS.nta,
-  'cuet-ug-2027': WIKI_EXAM_LOGOS.cuet,
-  'cuet-ug': WIKI_EXAM_LOGOS.cuet,
-  'cuet-pg-2027': WIKI_EXAM_LOGOS.cuet,
-  'cuet-pg': WIKI_EXAM_LOGOS.cuet,
+  'cuet-ug-2027': WIKI_EXAM_LOGOS.nta,
+  'cuet-ug': WIKI_EXAM_LOGOS.nta,
+  'cuet-pg-2027': WIKI_EXAM_LOGOS.nta,
+  'cuet-pg': WIKI_EXAM_LOGOS.nta,
   'jee-advanced-2027': WIKI_EXAM_LOGOS.jeeAdvanced,
   'jee-advanced': WIKI_EXAM_LOGOS.jeeAdvanced,
   'gate-2027': WIKI_EXAM_LOGOS.gate,

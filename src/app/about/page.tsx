@@ -1,6 +1,9 @@
 ﻿import Link from 'next/link';
 import type { Metadata } from 'next';
-import { buildNextMetadata } from '@/lib/seo/meta';
+import { buildCanonical, buildNextMetadata, SITE_NAME, SITE_URL } from '@/lib/seo/meta';
+import { buildBreadcrumbSchema } from '@/lib/schema/jsonld';
+import { buildEditorialDeskSchemas, EDITORIAL_REVIEW_DESKS } from '@/lib/seo/authors';
+import { JsonLd } from '@/components/JsonLd';
 
 export const metadata: Metadata = buildNextMetadata({
   titleCandidates: ['About India College & Exam Hub - Data Standards'],
@@ -10,8 +13,18 @@ export const metadata: Metadata = buildNextMetadata({
 });
 
 export default function AboutPage() {
+  const canonical = buildCanonical('/about/');
+  const schemas = [
+    buildBreadcrumbSchema([
+      { name: 'Home', url: buildCanonical('/') },
+      { name: 'About', url: canonical },
+    ]),
+    ...buildEditorialDeskSchemas(SITE_URL, SITE_NAME),
+  ];
+
   return (
     <article className="card-editorial space-y-6 p-6 sm:p-8">
+      <JsonLd schemas={schemas} />
       <div className="space-y-2">
         <p className="text-xs font-semibold uppercase tracking-wide text-[#c2410c]">
           Editorial Standards &amp; Trust
@@ -96,6 +109,26 @@ export default function AboutPage() {
               </tr>
             </tbody>
           </table>
+        </div>
+      </section>
+
+      <section id="editorial-board" className="scroll-mt-24 space-y-3">
+        <h2 className="text-lg font-semibold text-[#0f172a]">Specialized Editorial &amp; Verification Desks</h2>
+        <p className="text-sm leading-relaxed text-[#475569]">
+          Each core section is maintained by a dedicated subject verification desk that cross-checks updates strictly
+          against primary government PDFs, statutory counseling portals, and university websites:
+        </p>
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+          {EDITORIAL_REVIEW_DESKS.map((desk) => (
+            <div key={desk.id} id={desk.id} className="rounded-xl border border-[#e2e8f0] bg-[#f8fafc] p-4">
+              <h3 className="text-sm font-semibold text-[#0f172a]">{desk.roleTitle}</h3>
+              <p className="mt-1.5 text-xs leading-relaxed text-[#475569]">{desk.focusArea}</p>
+              <div className="mt-2.5 text-[11px] font-medium text-[#15803d]">{desk.reviewCadence}</div>
+              <div className="mt-1 text-[11px] text-[#64748b]">
+                Sources: {desk.primarySources.join(', ')}
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 

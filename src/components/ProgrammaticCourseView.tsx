@@ -20,8 +20,10 @@ import {
   buildSimpleItemListSchema,
   type FaqItem,
 } from '@/lib/schema/jsonld';
+import { getCircularUpdatesForPath } from '@/lib/seo/circular-updates';
 import { CategorySeoArticle } from './CategorySeoArticle';
 import { CollegeDirectory } from './CollegeDirectory';
+import { OfficialCircularLog } from './OfficialCircularLog';
 import { QuickFactsTable } from './QuickFactsTable';
 import { JsonLd } from './JsonLd';
 import { ArrowRightIcon, BookOpenIcon, GraduationCapIcon, MapPinIcon } from './Icons';
@@ -396,6 +398,11 @@ export function ProgrammaticCourseView({
         lastUpdatedDisplay={lastUpdatedDisplay}
       />
 
+      <OfficialCircularLog
+        heading="Official Counseling & Exam Circular Log"
+        entries={getCircularUpdatesForPath(data.pathname)}
+      />
+
       {data.courseMeta && (
         <section aria-label={`${cleanCourse} program overview`} className="card-editorial p-5">
           <h2 className="mb-3 text-base font-semibold text-[#0f172a]">
@@ -511,7 +518,11 @@ export function ProgrammaticCourseView({
       )}
 
       <div className="text-xs text-[#64748b]">
-        Updated {lastUpdatedDisplay} · Verified by <strong className="text-[#0f172a]">{SITE_NAME} Editorial Desk</strong> ·{' '}
+        Updated {lastUpdatedDisplay} · Verified by{' '}
+        <Link href="/about/#editorial-board" className="font-semibold text-[#0f172a] hover:text-[#c2410c] hover:underline">
+          {SITE_NAME} Verification Desk
+        </Link>{' '}
+        ·{' '}
         <Link href="/colleges/odisha/" className="font-semibold text-[#c2410c] hover:underline">
           All Odisha Colleges Directory
         </Link>
