@@ -458,26 +458,42 @@ export default async function HomePage() {
         ]}
       />
 
-      {/* Band 1: Enhanced All-India Editorial Hero */}
-      <section className="relative overflow-hidden rounded-2xl border border-[#e5dfd5] bg-gradient-to-br from-[#fff9f4] via-[#f8f4f0] to-[#f3eae0] p-4 text-[#201515] shadow-[0_2px_14px_rgba(32,21,21,0.03)] sm:p-6 lg:p-8">
+      {/* Band 1: Mobile-First All-India Editorial Hero with Student Photography Background */}
+      <section className="relative overflow-hidden rounded-2xl border border-[#bfdbfe]/90 bg-[#eaf4ff] p-3.5 text-[#0f172a] shadow-[0_8px_30px_rgba(15,23,42,0.07)] sm:p-6 lg:p-8">
+        {/* Background Photography Layer */}
+        <img
+          src="/images/hero-students-bg.jpg"
+          alt=""
+          aria-hidden="true"
+          width={2000}
+          height={750}
+          fetchPriority="high"
+          decoding="async"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[78%_14%] opacity-35 sm:object-[80%_center] sm:opacity-90 lg:object-right lg:opacity-95"
+        />
+        {/* Responsive Readability Scrim (Mobile top-to-bottom frost, Desktop left-to-right sky blend) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(255,79,0,0.09)_0%,rgba(255,79,0,0)_70%)]"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#f8fbff]/94 via-[#f3f8ff]/88 to-[#e8f2ff]/92 sm:bg-gradient-to-r sm:from-[#f8fbff]/96 sm:via-[#f3f8ff]/84 sm:to-[#e6f1ff]/25"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0f172a]/20 to-transparent sm:h-24 sm:from-[#0f172a]/16"
         />
 
-        <div className="relative grid grid-cols-1 items-center gap-5 lg:grid-cols-12 lg:gap-8">
+        <div className="relative grid grid-cols-1 items-center gap-4 sm:gap-5 lg:grid-cols-12 lg:gap-8">
           {/* Left Primary Narrative & Search */}
-          <div className="space-y-4 lg:col-span-7">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#ffcab8] bg-[#fffefb] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.7px] text-[#c2410c] shadow-[0_1px_2px_rgba(32,21,21,0.03)]">
-              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#ff4f00]" />
-              <span>{currentYear + 1} Admissions &middot; India&rsquo;s Exam, Board &amp; College Hub</span>
+          <div className="space-y-3.5 sm:space-y-4 lg:col-span-7">
+            <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-[#bfdbfe] bg-white/95 px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.6px] text-[#c2410c] shadow-[0_1px_4px_rgba(15,23,42,0.06)] sm:text-[11px]">
+              <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#ff4f00]" />
+              <span className="truncate">{currentYear + 1} Admissions &middot; India&rsquo;s Exam, Board &amp; College Hub</span>
             </div>
 
             <div>
-              <h1 className="text-[26px] font-semibold leading-[1.12] tracking-[-0.6px] text-[#201515] sm:text-[38px] lg:text-[42px]">
+              <h1 className="text-[24px] font-bold leading-[1.15] tracking-[-0.5px] text-[#0f172a] sm:text-[36px] lg:text-[42px]">
                 Top Colleges, Exams &amp; Boards in India ({currentYear + 1})
               </h1>
-              <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-[#605d52] sm:text-[15.5px]">
+              <p className="mt-2 max-w-2xl text-[13.5px] leading-relaxed text-[#334155] sm:mt-2.5 sm:text-[15.5px]">
                 Official fees, cutoffs, {exams.length} entrance exams, CBSE &amp; {DEDICATED_BOARD_PROFILES.length} state board hubs,
                 scholarships, and instant calculators—starting with Odisha campuses and expanding nationwide.
               </p>
@@ -489,30 +505,31 @@ export default async function HomePage() {
               <Link
                 prefetch={false}
                 href="/colleges/"
-                className="inline-flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[#ff4f00] px-4 text-xs font-semibold text-white shadow-[0_2px_10px_rgba(255,79,0,0.22)] transition hover:bg-[#d94300] sm:h-10 sm:px-5"
+                className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[#ff4f00] px-3.5 text-xs font-semibold text-white shadow-[0_4px_14px_rgba(255,79,0,0.28)] transition hover:bg-[#d94300] active:scale-[0.99] sm:min-h-[42px] sm:px-5"
               >
                 <span>Explore All Colleges</span>
-                <ArrowRightIcon className="h-3.5 w-3.5" />
+                <ArrowRightIcon className="h-3.5 w-3.5 shrink-0" />
               </Link>
               <Link
                 prefetch={false}
                 href="/exams/"
-                className="inline-flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-[#201515] bg-[#fffefb] px-4 text-xs font-semibold text-[#201515] transition hover:bg-[#efeae3] sm:h-10 sm:px-5"
+                className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 rounded-xl border border-[#cbd5e1] bg-white/95 px-3.5 text-xs font-semibold text-[#0f172a] shadow-[0_2px_8px_rgba(15,23,42,0.06)] transition hover:border-[#0f172a] hover:bg-white active:scale-[0.99] sm:min-h-[42px] sm:px-5"
               >
                 <span>{currentYear + 1} Exam Hubs</span>
-                <ArrowRightIcon className="h-3.5 w-3.5" />
+                <ArrowRightIcon className="h-3.5 w-3.5 shrink-0" />
               </Link>
             </div>
           </div>
 
           {/* Right Fast-Launch Discovery Grid */}
-          <div className="rounded-2xl border border-[#e5dfd5] bg-[#fffefb]/90 p-3.5 shadow-[0_6px_24px_rgba(32,21,21,0.04)] backdrop-blur-xs lg:col-span-5 sm:p-4">
-            <div className="mb-3 flex items-center justify-between gap-2 text-xs">
-              <span className="font-semibold uppercase tracking-[0.4px] text-[#201515]">
-                Verified {academicSession} Coverage
+          <div className="rounded-2xl border border-white/85 bg-white/92 p-3.5 shadow-[0_12px_32px_rgba(15,23,42,0.10)] backdrop-blur-md lg:col-span-5 sm:p-4">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-[#e2e8f0] pb-2.5 text-xs">
+              <span className="inline-flex items-center gap-1.5 font-bold uppercase tracking-[0.45px] text-[#0f172a]">
+                <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#16a34a]" />
+                <span>Verified {academicSession} Coverage</span>
               </span>
-              <span className="num-mono inline-flex items-center gap-1 rounded-full bg-[#f0fdf4] px-2 py-0.5 text-[11px] font-semibold text-[#15803d]">
-                <CheckCircleIcon className="h-3 w-3" />
+              <span className="num-mono inline-flex items-center gap-1 rounded-full border border-[#bbf7d0] bg-[#f0fdf4] px-2.5 py-0.5 text-[11px] font-semibold text-[#15803d]">
+                <CheckCircleIcon className="h-3 w-3 shrink-0" />
                 <span>Updated {lastUpdatedDisplay}</span>
               </span>
             </div>
@@ -521,81 +538,108 @@ export default async function HomePage() {
               <Link
                 prefetch={false}
                 href="/colleges/"
-                className="group rounded-xl border border-[#efeae3] bg-[#fffefb] p-3 transition hover:border-[#ff4f00] hover:bg-[#fff8f4]"
+                className="group flex min-h-[86px] flex-col justify-between rounded-xl border border-[#e2e8f0] bg-white p-3 transition hover:border-[#ff4f00] hover:bg-[#fff8f4] hover:shadow-xs active:scale-[0.99]"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#fff3ee] text-[#c2410c]">
+                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#fff3ee] text-[#c2410c]">
                     <BuildingIcon className="h-4 w-4" />
                   </span>
-                  <ArrowRightIcon className="h-3.5 w-3.5 text-[#939084] transition-transform group-hover:translate-x-0.5 group-hover:text-[#ff4f00]" />
+                  <ArrowRightIcon className="h-3.5 w-3.5 text-[#94a3b8] transition-transform group-hover:translate-x-0.5 group-hover:text-[#ff4f00]" />
                 </div>
-                <div className="num-mono mt-2.5 text-lg font-semibold leading-none text-[#201515]">
-                  {colleges.length} Campuses
+                <div className="mt-2.5">
+                  <div className="num-mono text-[16px] font-bold leading-tight text-[#0f172a] sm:text-lg">
+                    {colleges.length} Campuses
+                  </div>
+                  <div className="mt-0.5 text-[11px] font-medium leading-tight text-[#475569]">
+                    Official Fees &amp; NIRF
+                  </div>
                 </div>
-                <div className="mt-1 truncate text-[11px] text-[#605d52]">Official Fees &amp; NIRF</div>
               </Link>
 
               <Link
                 prefetch={false}
                 href="/exams/"
-                className="group rounded-xl border border-[#efeae3] bg-[#fffefb] p-3 transition hover:border-[#ff4f00] hover:bg-[#fff8f4]"
+                className="group flex min-h-[86px] flex-col justify-between rounded-xl border border-[#e2e8f0] bg-white p-3 transition hover:border-[#0284c7] hover:bg-[#f0f9ff] hover:shadow-xs active:scale-[0.99]"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#f0f9ff] text-[#0369a1]">
+                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#eff6ff] text-[#0369a1]">
                     <GraduationCapIcon className="h-4 w-4" />
                   </span>
-                  <ArrowRightIcon className="h-3.5 w-3.5 text-[#939084] transition-transform group-hover:translate-x-0.5 group-hover:text-[#ff4f00]" />
+                  <ArrowRightIcon className="h-3.5 w-3.5 text-[#94a3b8] transition-transform group-hover:translate-x-0.5 group-hover:text-[#0369a1]" />
                 </div>
-                <div className="num-mono mt-2.5 text-lg font-semibold leading-none text-[#201515]">
-                  {exams.length} Exams
+                <div className="mt-2.5">
+                  <div className="num-mono text-[16px] font-bold leading-tight text-[#0f172a] sm:text-lg">
+                    {exams.length} Exams
+                  </div>
+                  <div className="mt-0.5 text-[11px] font-medium leading-tight text-[#475569]">
+                    JEE, NEET, CUET &amp; OJEE
+                  </div>
                 </div>
-                <div className="mt-1 truncate text-[11px] text-[#605d52]">JEE, NEET, CUET &amp; OJEE</div>
               </Link>
 
               <Link
                 prefetch={false}
                 href="/boards/"
-                className="group rounded-xl border border-[#efeae3] bg-[#fffefb] p-3 transition hover:border-[#ff4f00] hover:bg-[#fff8f4]"
+                className="group flex min-h-[86px] flex-col justify-between rounded-xl border border-[#e2e8f0] bg-white p-3 transition hover:border-[#16a34a] hover:bg-[#f0fdf4] hover:shadow-xs active:scale-[0.99]"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#f0fdf4] text-[#15803d]">
+                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#f0fdf4] text-[#15803d]">
                     <BookOpenIcon className="h-4 w-4" />
                   </span>
-                  <ArrowRightIcon className="h-3.5 w-3.5 text-[#939084] transition-transform group-hover:translate-x-0.5 group-hover:text-[#ff4f00]" />
+                  <ArrowRightIcon className="h-3.5 w-3.5 text-[#94a3b8] transition-transform group-hover:translate-x-0.5 group-hover:text-[#15803d]" />
                 </div>
-                <div className="num-mono mt-2.5 text-lg font-semibold leading-none text-[#201515]">
-                  {DEDICATED_BOARD_PROFILES.length} Boards
+                <div className="mt-2.5">
+                  <div className="num-mono text-[16px] font-bold leading-tight text-[#0f172a] sm:text-lg">
+                    {DEDICATED_BOARD_PROFILES.length} Boards
+                  </div>
+                  <div className="mt-0.5 text-[11px] font-medium leading-tight text-[#475569]">
+                    CBSE, ICSE &amp; All States
+                  </div>
                 </div>
-                <div className="mt-1 truncate text-[11px] text-[#605d52]">CBSE, ICSE &amp; All States</div>
               </Link>
 
               <Link
                 prefetch={false}
                 href="/tools/marks-percentile-estimator/"
-                className="group rounded-xl border border-[#efeae3] bg-[#fffefb] p-3 transition hover:border-[#ff4f00] hover:bg-[#fff8f4]"
+                className="group flex min-h-[86px] flex-col justify-between rounded-xl border border-[#e2e8f0] bg-white p-3 transition hover:border-[#d97706] hover:bg-[#fffbeb] hover:shadow-xs active:scale-[0.99]"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#fffbeb] text-[#b45309]">
+                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#fffbeb] text-[#b45309]">
                     <CalculatorIcon className="h-4 w-4" />
                   </span>
-                  <ArrowRightIcon className="h-3.5 w-3.5 text-[#939084] transition-transform group-hover:translate-x-0.5 group-hover:text-[#ff4f00]" />
+                  <ArrowRightIcon className="h-3.5 w-3.5 text-[#94a3b8] transition-transform group-hover:translate-x-0.5 group-hover:text-[#b45309]" />
                 </div>
-                <div className="num-mono mt-2.5 text-lg font-semibold leading-none text-[#201515]">
-                  {interactiveTools.length} Tools
+                <div className="mt-2.5">
+                  <div className="num-mono text-[16px] font-bold leading-tight text-[#0f172a] sm:text-lg">
+                    {interactiveTools.length} Tools
+                  </div>
+                  <div className="mt-0.5 text-[11px] font-medium leading-tight text-[#475569]">
+                    Rank, Cutoff &amp; % Calc
+                  </div>
                 </div>
-                <div className="mt-1 truncate text-[11px] text-[#605d52]">Rank, Cutoff &amp; % Calc</div>
               </Link>
             </div>
 
-            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#efeae3] pt-2.5 text-[11px]">
-              <span className="font-semibold text-[#605d52]">Priority Guides:</span>
-              <div className="flex flex-wrap items-center gap-2 font-semibold text-[#c2410c]">
-                <Link prefetch={false} href="/btech/bhubaneswar/" className="hover:underline">
-                  B.Tech Bhubaneswar &rarr;
+            <div className="mt-3 flex flex-col gap-2 border-t border-[#e2e8f0] pt-2.5 sm:flex-row sm:items-center sm:justify-between">
+              <span className="text-[10.5px] font-bold uppercase tracking-[0.45px] text-[#475569]">
+                Priority Guides
+              </span>
+              <div className="grid grid-cols-2 gap-2 sm:flex sm:items-center">
+                <Link
+                  prefetch={false}
+                  href="/btech/bhubaneswar/"
+                  className="inline-flex min-h-[34px] items-center justify-center gap-1 rounded-lg border border-[#fed7aa] bg-[#fff7ed] px-2.5 py-1 text-[11px] font-semibold text-[#c2410c] transition hover:border-[#fb923c] hover:bg-[#ffedd5]"
+                >
+                  <span className="truncate">B.Tech Bhubaneswar</span>
+                  <span aria-hidden="true">&rarr;</span>
                 </Link>
-                <span className="text-[#c5c0b1]">·</span>
-                <Link prefetch={false} href="/top-diploma-colleges-in-bhubaneswar/" className="hover:underline">
-                  Diploma Bhubaneswar &rarr;
+                <Link
+                  prefetch={false}
+                  href="/top-diploma-colleges-in-bhubaneswar/"
+                  className="inline-flex min-h-[34px] items-center justify-center gap-1 rounded-lg border border-[#fed7aa] bg-[#fff7ed] px-2.5 py-1 text-[11px] font-semibold text-[#c2410c] transition hover:border-[#fb923c] hover:bg-[#ffedd5]"
+                >
+                  <span className="truncate">Diploma Bhubaneswar</span>
+                  <span aria-hidden="true">&rarr;</span>
                 </Link>
               </div>
             </div>
@@ -603,11 +647,14 @@ export default async function HomePage() {
         </div>
 
         {/* Unified Quick-Link Row with Official Circular Logos */}
-        <div data-hscroll="true" className="chip-scroll mt-4 border-t border-[#e5dfd5]/90 pt-3.5 pb-0.5">
+        <div
+          data-hscroll="true"
+          className="chip-scroll relative mt-4 border-t border-[#bfdbfe]/80 pt-3.5 pb-0.5"
+        >
           <Link
             prefetch={false}
             href="/exams/jee-main-2027/"
-            className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full border border-[#e5dfd5] bg-[#fffefb] pl-1.5 pr-3.5 text-xs font-semibold text-[#201515] shadow-[0_1px_2px_rgba(32,21,21,0.04)] transition hover:border-[#ff4f00] hover:bg-[#fff8f4]"
+            className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full border border-white/90 bg-white/95 pl-1.5 pr-3.5 text-xs font-semibold text-[#0f172a] shadow-[0_2px_6px_rgba(15,23,42,0.08)] transition hover:border-[#ff4f00] hover:bg-white"
           >
             <ExamLogo slug="jee-main-2027" name="JEE Main" size="xs" />
             <span>JEE Main</span>
@@ -615,7 +662,7 @@ export default async function HomePage() {
           <Link
             prefetch={false}
             href="/exams/neet-ug-2027/"
-            className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full border border-[#e5dfd5] bg-[#fffefb] pl-1.5 pr-3.5 text-xs font-semibold text-[#201515] shadow-[0_1px_2px_rgba(32,21,21,0.04)] transition hover:border-[#ff4f00] hover:bg-[#fff8f4]"
+            className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full border border-white/90 bg-white/95 pl-1.5 pr-3.5 text-xs font-semibold text-[#0f172a] shadow-[0_2px_6px_rgba(15,23,42,0.08)] transition hover:border-[#ff4f00] hover:bg-white"
           >
             <ExamLogo slug="neet-ug-2027" name="NEET UG" size="xs" />
             <span>NEET UG</span>
@@ -623,7 +670,7 @@ export default async function HomePage() {
           <Link
             prefetch={false}
             href="/exams/cuet-ug-2027/"
-            className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full border border-[#e5dfd5] bg-[#fffefb] pl-1.5 pr-3.5 text-xs font-semibold text-[#201515] shadow-[0_1px_2px_rgba(32,21,21,0.04)] transition hover:border-[#ff4f00] hover:bg-[#fff8f4]"
+            className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full border border-white/90 bg-white/95 pl-1.5 pr-3.5 text-xs font-semibold text-[#0f172a] shadow-[0_2px_6px_rgba(15,23,42,0.08)] transition hover:border-[#ff4f00] hover:bg-white"
           >
             <ExamLogo slug="cuet-ug-2027" name="CUET UG" size="xs" />
             <span>CUET UG</span>
@@ -631,7 +678,7 @@ export default async function HomePage() {
           <Link
             prefetch={false}
             href="/cbse-board/"
-            className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full border border-[#e5dfd5] bg-[#fffefb] pl-1.5 pr-3.5 text-xs font-semibold text-[#201515] shadow-[0_1px_2px_rgba(32,21,21,0.04)] transition hover:border-[#ff4f00] hover:bg-[#fff8f4]"
+            className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full border border-white/90 bg-white/95 pl-1.5 pr-3.5 text-xs font-semibold text-[#0f172a] shadow-[0_2px_6px_rgba(15,23,42,0.08)] transition hover:border-[#ff4f00] hover:bg-white"
           >
             <BoardLogo id="cbse" name="CBSE" size="xs" />
             <span>CBSE Board</span>
@@ -639,7 +686,7 @@ export default async function HomePage() {
           <Link
             prefetch={false}
             href="/chse-board/"
-            className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full border border-[#e5dfd5] bg-[#fffefb] pl-1.5 pr-3.5 text-xs font-semibold text-[#201515] shadow-[0_1px_2px_rgba(32,21,21,0.04)] transition hover:border-[#ff4f00] hover:bg-[#fff8f4]"
+            className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full border border-white/90 bg-white/95 pl-1.5 pr-3.5 text-xs font-semibold text-[#0f172a] shadow-[0_2px_6px_rgba(15,23,42,0.08)] transition hover:border-[#ff4f00] hover:bg-white"
           >
             <BoardLogo id="odisha-chse" name="CHSE Odisha" size="xs" />
             <span>CHSE +2</span>
@@ -647,14 +694,14 @@ export default async function HomePage() {
           <Link
             prefetch={false}
             href="/boards/"
-            className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border border-[#e5dfd5] bg-[#fffefb] px-3.5 text-xs font-semibold text-[#201515] shadow-[0_1px_2px_rgba(32,21,21,0.04)] transition hover:border-[#ff4f00] hover:bg-[#fff8f4]"
+            className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border border-white/90 bg-white/95 px-3.5 text-xs font-semibold text-[#0f172a] shadow-[0_2px_6px_rgba(15,23,42,0.08)] transition hover:border-[#ff4f00] hover:bg-white"
           >
             <span>All Boards</span>
           </Link>
           <Link
             prefetch={false}
             href="/national-scholarship-portal/"
-            className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full border border-[#e5dfd5] bg-[#fffefb] pl-1.5 pr-3.5 text-xs font-semibold text-[#201515] shadow-[0_1px_2px_rgba(32,21,21,0.04)] transition hover:border-[#ff4f00] hover:bg-[#fff8f4]"
+            className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full border border-white/90 bg-white/95 pl-1.5 pr-3.5 text-xs font-semibold text-[#0f172a] shadow-[0_2px_6px_rgba(15,23,42,0.08)] transition hover:border-[#ff4f00] hover:bg-white"
           >
             <ScholarshipLogo id="nsp" name="NSP" size="xs" />
             <span>Scholarships</span>
@@ -662,21 +709,21 @@ export default async function HomePage() {
           <Link
             prefetch={false}
             href="/btech/bhubaneswar/"
-            className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border border-[#e5dfd5] bg-[#fffefb] px-3.5 text-xs font-semibold text-[#201515] shadow-[0_1px_2px_rgba(32,21,21,0.04)] transition hover:border-[#ff4f00] hover:bg-[#fff8f4]"
+            className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border border-white/90 bg-white/95 px-3.5 text-xs font-semibold text-[#0f172a] shadow-[0_2px_6px_rgba(15,23,42,0.08)] transition hover:border-[#ff4f00] hover:bg-white"
           >
             <span>B.Tech Bhubaneswar</span>
           </Link>
           <Link
             prefetch={false}
             href="/engineering-colleges-odisha/"
-            className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border border-[#e5dfd5] bg-[#fffefb] px-3.5 text-xs font-semibold text-[#201515] shadow-[0_1px_2px_rgba(32,21,21,0.04)] transition hover:border-[#ff4f00] hover:bg-[#fff8f4]"
+            className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border border-white/90 bg-white/95 px-3.5 text-xs font-semibold text-[#0f172a] shadow-[0_2px_6px_rgba(15,23,42,0.08)] transition hover:border-[#ff4f00] hover:bg-white"
           >
             <span>Engineering Odisha</span>
           </Link>
           <Link
             prefetch={false}
             href="/top-diploma-colleges-in-bhubaneswar/"
-            className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border border-[#e5dfd5] bg-[#fffefb] px-3.5 text-xs font-semibold text-[#201515] shadow-[0_1px_2px_rgba(32,21,21,0.04)] transition hover:border-[#ff4f00] hover:bg-[#fff8f4]"
+            className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border border-white/90 bg-white/95 px-3.5 text-xs font-semibold text-[#0f172a] shadow-[0_2px_6px_rgba(15,23,42,0.08)] transition hover:border-[#ff4f00] hover:bg-white"
           >
             <span>Diploma Bhubaneswar</span>
           </Link>
