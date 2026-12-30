@@ -885,19 +885,6 @@ export function CollegeDirectory({
                     </button>
                   );
                 })}
-
-              <button
-                type="button"
-                onClick={() => updateFilters((p) => ({ ...p, savedOnly: !p.savedOnly }))}
-                className={`inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-xs font-semibold transition sm:h-8 sm:px-3 ${
-                  filters.savedOnly
-                    ? 'border-[#ffcab8] bg-[#fff3ee] text-[#c2410c]'
-                    : 'border-[#e2e8f0] bg-white text-[#1e293b] hover:border-[#ffcab8]'
-                }`}
-              >
-                <BookmarkIcon className="h-3.5 w-3.5" filled={filters.savedOnly} />
-                <span>Saved ({shortlistedSlugs.length})</span>
-              </button>
             </div>
 
             {canScrollRight && (

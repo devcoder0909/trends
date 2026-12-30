@@ -1012,7 +1012,7 @@ export function SiteHeader({ siteName }: SiteHeaderProps) {
 
       <header
         ref={headerRef}
-        className="sticky top-0 z-40 border-b border-[#e2e8f0] bg-white text-[#0f172a]"
+        className="sticky top-0 z-40 border-b border-[#e5dfd5] bg-[#fffefb]/95 text-[#201515] backdrop-blur"
       >
         {/* Mobile Sticky 56px Bar (< 768px): [Menu] [CENTERED LOGO] [Search] */}
         <div className="relative mx-auto flex h-14 max-w-7xl items-center justify-between px-2.5 md:hidden">
@@ -1024,7 +1024,7 @@ export function SiteHeader({ siteName }: SiteHeaderProps) {
             }}
             aria-expanded={mobileMenuOpen}
             aria-label="Open navigation menu"
-            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-[#0f172a] transition hover:bg-[#f1f5f9]"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] text-[#201515] transition hover:bg-[#f8f4f0]"
           >
             <MenuIcon className="h-5 w-5" />
           </button>
@@ -1039,9 +1039,9 @@ export function SiteHeader({ siteName }: SiteHeaderProps) {
             <img
               src="/images/brand-logo.png"
               alt={siteName}
-              width={44}
-              height={44}
-              className="h-10 w-10 object-contain"
+              width={36}
+              height={36}
+              className="h-9 w-9 object-contain"
             />
           </Link>
 
@@ -1052,14 +1052,14 @@ export function SiteHeader({ siteName }: SiteHeaderProps) {
               setMobileSearchOpen(true);
             }}
             aria-label="Search colleges, exams, boards, courses and news"
-            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-[#475569] transition hover:bg-[#f1f5f9] hover:text-[#c2410c]"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] text-[#605d52] transition hover:bg-[#f8f4f0] hover:text-[#ff4f00]"
           >
             <SearchIcon className="h-5 w-5" />
           </button>
         </div>
 
         {/* Tablet Sticky Top Bar (768px–1023px): [Menu] [CENTERED LOGO] [Search + Saved] */}
-        <div className="relative z-50 mx-auto hidden h-14 max-w-7xl items-center justify-between px-4 sm:px-6 md:flex lg:hidden">
+        <div className="relative z-50 mx-auto hidden h-16 max-w-7xl items-center justify-between px-4 sm:px-6 md:flex lg:hidden">
           <button
             type="button"
             onClick={() => {
@@ -1068,7 +1068,7 @@ export function SiteHeader({ siteName }: SiteHeaderProps) {
             }}
             aria-expanded={mobileMenuOpen}
             aria-label="Open navigation menu"
-            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-[#0f172a] transition hover:bg-[#f1f5f9]"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] text-[#201515] transition hover:bg-[#f8f4f0]"
           >
             <MenuIcon className="h-5 w-5" />
           </button>
@@ -1083,13 +1083,13 @@ export function SiteHeader({ siteName }: SiteHeaderProps) {
             <img
               src="/images/brand-logo.png"
               alt={siteName}
-              width={48}
-              height={48}
-              className="h-11 w-11 object-contain"
+              width={40}
+              height={40}
+              className="h-10 w-10 object-contain"
             />
           </Link>
 
-          <div className="flex shrink-0 items-center gap-1.5">
+          <div className="flex shrink-0 items-center gap-2">
             <button
               type="button"
               onClick={() => {
@@ -1097,35 +1097,23 @@ export function SiteHeader({ siteName }: SiteHeaderProps) {
                 setMobileSearchOpen(true);
               }}
               aria-label="Search colleges, exams, boards, courses and news"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-[#475569] transition hover:bg-[#f1f5f9] hover:text-[#c2410c]"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-[12px] text-[#605d52] transition hover:bg-[#f8f4f0] hover:text-[#ff4f00]"
             >
               <SearchIcon className="h-5 w-5" />
             </button>
-            <Link
-              prefetch={false}
-              href="/colleges/"
-              aria-label={`Saved shortlist (${shortlistedSlugs.length})`}
-              className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-lg border border-[#e2e8f0] bg-[#f8fafc] px-2.5 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#c2410c]"
-            >
-              <BookmarkIcon className="h-3.5 w-3.5 text-[#c2410c]" filled={shortlistedSlugs.length > 0} />
-              <span>Saved</span>
-              <span className="num-mono rounded-full bg-white px-1.5 py-0.5 text-[11px] text-[#c2410c]">
-                {shortlistedSlugs.length}
-              </span>
-            </Link>
           </div>
         </div>
 
         {/* Desktop Top Bar (>= 1024px) */}
-        <div className="relative z-50 mx-auto hidden max-w-7xl items-center justify-between gap-4 px-4 py-2 sm:px-6 lg:flex lg:px-8">
+        <div className="relative z-50 mx-auto hidden max-w-7xl items-center justify-between gap-6 px-4 py-3 sm:px-6 lg:flex lg:px-8">
           <Link prefetch={false} href="/" aria-label={siteName} className="inline-flex shrink-0 items-center">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/brand-logo.png"
               alt={siteName}
-              width={52}
-              height={52}
-              className="h-12 w-12 object-contain"
+              width={44}
+              height={44}
+              className="h-11 w-11 object-contain"
             />
           </Link>
 
@@ -1135,9 +1123,9 @@ export function SiteHeader({ siteName }: SiteHeaderProps) {
               onSubmit={handleSearchSubmit}
               toolname="header_global_search"
               tooldescription="Search colleges, courses, entrance exams, school boards, and education updates across TrendingRightNow."
-              className="flex h-10 items-center overflow-hidden rounded-lg border border-[#e2e8f0] bg-white p-1 focus-within:border-[#ff5522]"
+              className="flex h-11 items-center overflow-hidden rounded-[12px] border border-[#e5dfd5] bg-[#fffefb] p-1 transition focus-within:border-[#ff4f00]"
             >
-              <SearchIcon className="ml-2 h-4 w-4 shrink-0 text-[#94a3b8]" />
+              <SearchIcon className="ml-2.5 h-4 w-4 shrink-0 text-[#939084]" />
               <input
                 ref={desktopSearchInputRef}
                 name="query"
@@ -1171,12 +1159,12 @@ export function SiteHeader({ siteName }: SiteHeaderProps) {
                   openDesktopSearch();
                 }}
                 aria-label="Search colleges, courses, exams and updates"
-                placeholder="Search colleges, courses, exams (e.g. KIIT, BJB, OJEE)"
-                className="w-full bg-transparent px-2.5 py-1 text-xs text-[#0f172a] placeholder:text-[#94a3b8] focus:outline-none sm:text-sm"
+                placeholder="Search colleges, exams, boards, schemes..."
+                className="w-full bg-transparent px-2.5 py-1 text-sm text-[#201515] placeholder:text-[#939084] focus:outline-none"
               />
               <button
                 type="submit"
-                className="shrink-0 rounded-md bg-[#c2410c] px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-[#9a3412] sm:text-sm"
+                className="h-full shrink-0 rounded-[9px] bg-[#ff4f00] px-4 text-xs font-semibold text-white transition hover:bg-[#d94300] sm:text-sm"
               >
                 Search
               </button>
@@ -1279,17 +1267,6 @@ export function SiteHeader({ siteName }: SiteHeaderProps) {
               </div>
             )}
           </div>
-
-          <Link prefetch={false}
-            href="/colleges/"
-            className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-lg border border-[#e2e8f0] bg-[#f8fafc] px-3 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#c2410c]"
-          >
-            <BookmarkIcon className="h-3.5 w-3.5 text-[#c2410c]" filled={shortlistedSlugs.length > 0} />
-            <span>Saved</span>
-            <span className="num-mono rounded-full bg-white px-1.5 py-0.5 text-[11px] text-[#c2410c]">
-              {shortlistedSlugs.length}
-            </span>
-          </Link>
         </div>
 
         {/* Unified Desktop & Tablet Nav Bar + Flush Mega-Menu Container (zero hover gap) */}
@@ -1672,26 +1649,18 @@ export function SiteHeader({ siteName }: SiteHeaderProps) {
               })}
             </div>
 
-            <div className="grid grid-cols-3 gap-2 border-t border-[#e2e8f0] bg-[#f8fafc] p-3">
-              <Link prefetch={false}
-                href="/colleges/"
-                onClick={() => setMobileMenuOpen(false)}
-                className="inline-flex min-h-[44px] items-center justify-center gap-1 rounded-lg border border-[#e2e8f0] bg-white px-2 text-xs font-semibold text-[#0f172a]"
-              >
-                <BookmarkIcon className="h-3.5 w-3.5 text-[#c2410c]" filled={shortlistedSlugs.length > 0} />
-                <span>Saved ({shortlistedSlugs.length})</span>
-              </Link>
+            <div className="grid grid-cols-2 gap-2 border-t border-[#e5dfd5] bg-[#f8f4f0] p-3">
               <Link prefetch={false}
                 href="/boards/"
                 onClick={() => setMobileMenuOpen(false)}
-                className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-[#e2e8f0] bg-white px-2 text-xs font-semibold text-[#0f172a]"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-[12px] border border-[#e5dfd5] bg-[#fffefb] px-2 text-xs font-semibold text-[#201515]"
               >
                 All Boards
               </Link>
               <Link prefetch={false}
                 href="/compare/"
                 onClick={() => setMobileMenuOpen(false)}
-                className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#c2410c] px-2 text-xs font-semibold text-white"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-[12px] bg-[#ff4f00] px-2 text-xs font-semibold text-white"
               >
                 Compare
               </Link>

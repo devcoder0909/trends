@@ -2,6 +2,9 @@ import { Fragment } from 'react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { getCompactColleges } from '@/lib/data/colleges';
+import { getRankingDirectoryPayload } from '@/lib/data/course-rankings';
+import { formatConciseFee, formatConcisePlacement } from '@/lib/data/formatters';
+import { Top10CollegesTable, type Top10CourseTab } from '@/components/Top10CollegesTable';
 import { buildCourseNavItems } from '@/lib/data/course-nav';
 import { getRankedSlugsByCourseMap } from '@/lib/seo/programmatic-taxonomy';
 import { HUB_DEFINITIONS } from '@/lib/seo/hubs';
@@ -52,7 +55,6 @@ import {
   FileCheckIcon,
   FlaskIcon,
   GraduationCapIcon,
-  LandmarkIcon,
   LayersIcon,
   MapPinIcon,
   ScaleIcon,
@@ -226,6 +228,7 @@ export default async function HomePage() {
     allNews,
     nspData,
     osspData,
+    rankingPayload,
   ] = await Promise.all([
     getCompactColleges(),
     getUnifiedFlatPages(),
@@ -237,9 +240,10 @@ export default async function HomePage() {
     getAllNews(),
     getNspDataset(),
     getOdishaScholarshipDataset(),
+    getRankingDirectoryPayload(),
   ]);
 
-  const { currentYear, academicSession } = getSeoYear();
+  const { currentYear, academicSession, lastUpdatedDisplay } = getSeoYear();
   const latestNews = allNews.slice(0, 5);
 
   const CANONICAL_GOAL_HREF: Record<string, string> = {
@@ -367,6 +371,83 @@ export default async function HomePage() {
     })),
   );
 
+  const TOP10_ORDER = [
+    { key: 'btech', label: 'BE/B.Tech', href: '/btech-colleges-odisha/' },
+    { key: 'mba', label: 'MBA/PGDM', href: '/mba-colleges-odisha/' },
+    { key: 'mtech', label: 'ME/M.Tech', href: '/top-mtech-colleges-in-odisha/' },
+    { key: 'bsc', label: 'B.Sc', href: '/bsc-colleges-odisha/' },
+    { key: 'bca', label: 'BCA', href: '/bca-colleges-odisha/' },
+    { key: 'mca', label: 'MCA', href: '/mca-colleges-odisha/' },
+    { key: 'bba', label: 'BBA', href: '/top-bba-colleges-in-odisha/' },
+    { key: 'polytechnic', label: 'Diploma/Polytechnic', href: '/polytechnic-colleges-in-odisha/' },
+    { key: 'all', label: 'All Odisha', href: '/colleges-odisha/' },
+  ];
+  const rankingBySlug = new Map(rankingPayload.colleges.map((c) => [c.slug, c]));
+  const top10Tabs: Top10CourseTab[] = TOP10_ORDER.map((meta) => {
+    const tabDef = rankingPayload.courseTabs.find((t) => t.slugKey === meta.key);
+    if (!tabDef) return null;
+    const sorted = Object.entries(tabDef.entries)
+      .filter(([slug]) => rankingBySlug.has(slug))
+      .sort((a, b) => a[1].meritRank - b[1].meritRank);
+    if (sorted.length === 0) return null;
+    return {
+      key: meta.key,
+      label: meta.label,
+      href: meta.href,
+      totalCount: sorted.length,
+      rows: sorted.slice(0, 10).map(([slug, entry], idx) => {
+        const col = rankingBySlug.get(slug)!;
+        const shortNirf = col.nirfSummary
+          ? col.nirfSummary.replace(/\b2025\b\s+/i, '').replace(/\s+/g, ' ').trim()
+          : null;
+        return {
+          rank: idx + 1,
+          slug: col.slug,
+          name: col.name,
+          shortName: col.shortName,
+          cityName: col.cityName,
+          ownership: String(col.ownership),
+          logoUrl: col.logoUrl,
+          nirfSummary: shortNirf,
+          cutoffLabel:
+            entry.cutoffNote ||
+            col.cutoffSnapshot ||
+            (entry.exams?.length ? entry.exams.slice(0, 2).join(' / ') : col.exams.slice(0, 2).join(' / ') || '—'),
+          placementLabel:
+            entry.avgPkgLabel ||
+            formatConcisePlacement(col.placementSummary) ||
+            '—',
+          feeLabel:
+            (entry.feeLabel ? formatConciseFee(entry.feeLabel, entry.courseLabel) || entry.feeLabel : null) ||
+            formatConciseFee(col.feeSummary) ||
+            '—',
+        };
+      }),
+    };
+  }).filter((t): t is Top10CourseTab => t !== null);
+
+  const top10DatasetSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Dataset',
+    name: `Top 10 Colleges in Odisha (${academicSession}): Fees, Cutoffs & Placements`,
+    description:
+      'Verified course-wise rankings of top engineering, MBA, M.Tech, B.Sc, BCA, MCA, BBA, and diploma colleges in Odisha including NIRF ranks, entrance cutoffs, median placements, and total fees.',
+    url: `${SITE_URL}/#top-10-odisha-heading`,
+    creator: {
+      '@type': 'Organization',
+      name: SITE_NAME,
+      url: SITE_URL,
+    },
+    spatialCoverage: {
+      '@type': 'Place',
+      name: 'Odisha, India',
+    },
+    temporalCoverage: academicSession,
+    isAccessibleForFree: true,
+    license: `${SITE_URL}/editorial-policy-and-data-sources/`,
+    variableMeasured: ['Rank', 'NIRF Ranking', 'Cutoff / Exam', 'Placements', 'Total Fees'],
+  };
+
   return (
     <div className="space-y-6">
       <JsonLd
@@ -374,201 +455,128 @@ export default async function HomePage() {
           buildWebsiteSchema(SITE_URL, SITE_NAME),
           buildOrganizationSchema(SITE_URL, SITE_NAME, `${SITE_URL}/images/brand-logo.png`),
           examItemListSchema,
+          top10DatasetSchema,
           buildFaqSchema(HOME_FAQS),
         ]}
       />
 
-      {/* Band 1: Pan-India SaaS Hero */}
-      <section className="rounded-2xl border border-slate-200/90 bg-gradient-to-br from-white via-orange-50/35 to-slate-50 p-4 text-[#0f172a] shadow-[0_2px_10px_rgba(15,23,42,0.04)] sm:p-6">
-        <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-12 lg:items-center">
-          <div className="space-y-3.5 lg:col-span-8">
-            <div className="flex flex-wrap items-center gap-1.5 text-xs font-semibold">
-              <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#bbf7d0] bg-[#f0fdf4] px-2.5 py-0.5 text-[#15803d]">
-                <CheckCircleIcon className="h-3.5 w-3.5" />
-                <span>
-                  <span className="num-mono">{colleges.length}</span> Verified Colleges
-                </span>
-              </span>
-              <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#ffcab8] bg-[#fff3ee] px-2.5 py-0.5 text-[#c2410c]">
-                <ShieldCheckIcon className="h-3.5 w-3.5" />
-                <span>
-                  Session <span className="num-mono">{academicSession}</span>
-                </span>
-              </span>
-              <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#bae6fd] bg-[#f0f9ff] px-2.5 py-0.5 text-[#0369a1]">
-                <span>Ad-Free · No Login</span>
-              </span>
-            </div>
+      {/* Band 1: Clean All-India Editorial Hero (No Duplicate Badges or Side Box) */}
+      <section className="rounded-[12px] border border-[#e5dfd5] bg-[#f8f4f0] p-5 text-[#201515] sm:p-8">
+        <div className="max-w-4xl space-y-4">
+          <p className="text-[13px] font-medium uppercase tracking-[1px] text-[#c2410c] sm:text-sm">
+            {currentYear + 1} Admissions &middot; India&rsquo;s Exam, Board &amp; College Hub
+          </p>
 
-            <div>
-              <h1 className="text-2xl font-semibold tracking-[-0.6px] text-[#0f172a] sm:text-[32px] sm:leading-[1.16]">
-                Top Colleges, Exams &amp; Boards in India <span className="num-mono">{academicSession}</span>: Fees, Cutoffs &amp; Alerts
-              </h1>
-              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#475569]">
-                Official fees, cutoffs, exam schedules, CBSE &amp; {DEDICATED_BOARD_PROFILES.length} school board hubs,
-                scholarships, and instant calculators — zero OTP walls or spam calls.
-              </p>
-            </div>
-
-            <HomeHeroSearch />
-
-            <div className="flex flex-col gap-2.5 md:flex-row md:flex-wrap md:items-center md:gap-2">
-              <Link
-                prefetch={false}
-                href="/colleges/"
-                className="inline-flex w-full shrink-0 items-center justify-center gap-1.5 rounded-lg bg-[#c2410c] px-4 py-2.5 text-xs font-semibold text-white shadow-xs transition hover:bg-[#9a3412] md:w-auto md:py-2"
-              >
-                <span>Explore All Colleges</span>
-                <ArrowRightIcon className="h-3.5 w-3.5" />
-              </Link>
-
-              <div className="chip-scroll flex-1 pb-0.5 md:flex-none">
-                <Link
-                  prefetch={false}
-                  href="/exams/jee-main-2027/"
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#c2410c]"
-                >
-                  <ExamLogo slug="jee-main-2027" name="JEE Main" size="xs" className="!h-5 !w-6 border-0 bg-transparent [&_img]:p-0" />
-                  <span>JEE Main</span>
-                </Link>
-                <Link
-                  prefetch={false}
-                  href="/exams/neet-ug-2027/"
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#c2410c]"
-                >
-                  <ExamLogo slug="neet-ug-2027" name="NEET UG" size="xs" className="!h-5 !w-6 border-0 bg-transparent [&_img]:p-0" />
-                  <span>NEET UG</span>
-                </Link>
-                <Link
-                  prefetch={false}
-                  href="/exams/cuet-ug-2027/"
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#c2410c]"
-                >
-                  <ExamLogo slug="cuet-ug-2027" name="CUET UG" size="xs" className="!h-5 !w-6 border-0 bg-transparent [&_img]:p-0" />
-                  <span>CUET UG</span>
-                </Link>
-                <Link
-                  prefetch={false}
-                  href="/cbse-board/"
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#c2410c]"
-                >
-                  <BoardLogo id="cbse" name="CBSE" size="xs" className="!h-5 !w-5 border-0 bg-transparent" />
-                  <span>{`CBSE Board ${currentYear + 1}`}</span>
-                </Link>
-                <Link
-                  prefetch={false}
-                  href="/boards/"
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#c2410c]"
-                >
-                  <span>All Boards</span>
-                </Link>
-                <Link
-                  prefetch={false}
-                  href="/national-scholarship-portal/"
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-[#0f172a] transition hover:border-[#ffcab8] hover:bg-[#fff3ee] hover:text-[#c2410c]"
-                >
-                  <ScholarshipLogo id="nsp" name="NSP" size="xs" className="!h-5 !w-5 border-0 bg-transparent" />
-                  <span>Scholarships</span>
-                </Link>
-              </div>
-            </div>
+          <div>
+            <h1 className="text-[28px] font-medium leading-[1.12] tracking-[-0.5px] text-[#201515] sm:text-[42px]">
+              Top Colleges, Exams &amp; Boards in India ({currentYear + 1})
+            </h1>
+            <p className="mt-2.5 max-w-3xl text-[15px] leading-relaxed text-[#605d52]">
+              Official fees, cutoffs, {exams.length} entrance exams, CBSE &amp; {DEDICATED_BOARD_PROFILES.length} state board hubs,
+              scholarships, and instant calculators—starting with Odisha campuses and expanding nationwide.
+            </p>
           </div>
 
-          <aside
-            aria-label="Live verified index snapshot"
-            className="rounded-xl border border-slate-200/90 bg-white/95 p-4 shadow-[0_1px_4px_rgba(15,23,42,0.03)] sm:p-5 lg:col-span-4"
-          >
-            <div className="flex items-center justify-between border-b border-slate-100 pb-2.5 text-[11px] font-semibold uppercase tracking-[0.3px] text-[#475569]">
-              <span>Live Verified Index</span>
-              <span className="num-mono rounded-full border border-[#ffcab8] bg-[#fff3ee] px-2 py-0.5 text-[#c2410c]">
-                {academicSession}
-              </span>
-            </div>
+          <HomeHeroSearch />
 
-            <div className="mt-2 grid grid-cols-1 gap-1 sm:grid-cols-2 lg:grid-cols-1">
-              <div className="flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 transition hover:bg-[#fff3ee]/70">
-                <span className="inline-flex min-w-0 items-center gap-2 text-xs font-medium text-[#475569]">
-                  <CompassIcon className="h-3.5 w-3.5 shrink-0 text-[#c2410c]" />
-                  <span className="truncate">Counselling Portals</span>
-                </span>
-                <span className="flex shrink-0 items-center gap-1 text-xs font-semibold">
-                  <Link prefetch={false} href="/exams/jee-main-2027/" className="text-[#c2410c] hover:underline">
-                    JEE
-                  </Link>
-                  <span className="text-[#64748b]">·</span>
-                  <Link prefetch={false} href="/exams/neet-ug-2027/" className="text-[#c2410c] hover:underline">
-                    NEET
-                  </Link>
-                  <span className="text-[#64748b]">·</span>
-                  <Link prefetch={false} href="/exams/cuet-ug-2027/" className="text-[#c2410c] hover:underline">
-                    CUET
-                  </Link>
-                </span>
-              </div>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <Link
+              prefetch={false}
+              href="/colleges/"
+              className="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-[12px] bg-[#ff4f00] px-5 text-xs font-semibold text-white transition hover:bg-[#d94300]"
+            >
+              <span>Explore All Colleges</span>
+              <ArrowRightIcon className="h-3.5 w-3.5" />
+            </Link>
+            <Link
+              prefetch={false}
+              href="/exams/"
+              className="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-[12px] border border-[#201515] bg-[#fffefb] px-5 text-xs font-semibold text-[#201515] transition hover:bg-[#efeae3]"
+            >
+              <span>{currentYear + 1} Exam Hubs</span>
+              <ArrowRightIcon className="h-3.5 w-3.5" />
+            </Link>
+          </div>
 
-              <Link
-                prefetch={false}
-                href="/top-10-colleges-in-odisha/"
-                className="flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 transition hover:bg-[#f0fdf4]"
-              >
-                <span className="inline-flex min-w-0 items-center gap-2 text-xs font-medium text-[#475569]">
-                  <LandmarkIcon className="h-3.5 w-3.5 shrink-0 text-[#15803d]" />
-                  <span className="truncate">NIRF 2025 Ranked Colleges</span>
-                </span>
-                <span className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-[#15803d]">
-                  <span>Top List</span>
-                  <ArrowRightIcon className="h-3 w-3" />
-                </span>
-              </Link>
-
-              <div className="flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 transition hover:bg-[#f0f9ff]">
-                <span className="inline-flex min-w-0 items-center gap-2 text-xs font-medium text-[#475569]">
-                  <BookOpenIcon className="h-3.5 w-3.5 shrink-0 text-[#0369a1]" />
-                  <span className="truncate">Board Hubs</span>
-                </span>
-                <span className="flex shrink-0 items-center gap-1 text-xs font-semibold">
-                  <Link prefetch={false} href="/cbse-board/" className="text-[#c2410c] hover:underline">
-                    CBSE
-                  </Link>
-                  <span className="text-[#64748b]">&amp;</span>
-                  <Link prefetch={false} href="/chse-board/" className="text-[#c2410c] hover:underline">
-                    CHSE
-                  </Link>
-                </span>
-              </div>
-
-              <div className="flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 transition hover:bg-[#fff3ee]/70">
-                <span className="inline-flex min-w-0 items-center gap-2 text-xs font-medium text-[#475569]">
-                  <AwardIcon className="h-3.5 w-3.5 shrink-0 text-[#c2410c]" />
-                  <span className="truncate">Scholarships</span>
-                </span>
-                <span className="flex shrink-0 items-center gap-1 text-xs font-semibold">
-                  <Link prefetch={false} href="/national-scholarship-portal/" className="text-[#c2410c] hover:underline">
-                    NSP
-                  </Link>
-                  <span className="text-[#64748b]">+</span>
-                  <Link prefetch={false} href="/ossp-odisha-scholarship-portal/" className="text-[#c2410c] hover:underline">
-                    OSSP
-                  </Link>
-                </span>
-              </div>
-
-              <Link
-                prefetch={false}
-                href="/exams/"
-                className="flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 transition hover:bg-slate-50"
-              >
-                <span className="inline-flex min-w-0 items-center gap-2 text-xs font-medium text-[#475569]">
-                  <FileCheckIcon className="h-3.5 w-3.5 shrink-0 text-[#0369a1]" />
-                  <span className="truncate">Entrance Exam Hubs</span>
-                </span>
-                <span className="num-mono inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-[#0369a1]">
-                  <span>{exams.length} Exams</span>
-                  <ArrowRightIcon className="h-3 w-3" />
-                </span>
-              </Link>
-            </div>
-          </aside>
+          {/* Single Unified Quick-Link Row */}
+          <div data-hscroll="true" className="chip-scroll pt-1 pb-0.5">
+            <Link
+              prefetch={false}
+              href="/exams/jee-main-2027/"
+              className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-[12px] border border-[#e5dfd5] bg-[#fffefb] px-3 text-xs font-semibold text-[#201515] transition hover:border-[#201515]"
+            >
+              <ExamLogo slug="jee-main-2027" name="JEE Main" size="xs" className="!h-5 !w-6 border-0 bg-transparent [&_img]:p-0" />
+              <span>JEE Main</span>
+            </Link>
+            <Link
+              prefetch={false}
+              href="/exams/neet-ug-2027/"
+              className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-[12px] border border-[#e5dfd5] bg-[#fffefb] px-3 text-xs font-semibold text-[#201515] transition hover:border-[#201515]"
+            >
+              <ExamLogo slug="neet-ug-2027" name="NEET UG" size="xs" className="!h-5 !w-6 border-0 bg-transparent [&_img]:p-0" />
+              <span>NEET UG</span>
+            </Link>
+            <Link
+              prefetch={false}
+              href="/exams/cuet-ug-2027/"
+              className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-[12px] border border-[#e5dfd5] bg-[#fffefb] px-3 text-xs font-semibold text-[#201515] transition hover:border-[#201515]"
+            >
+              <ExamLogo slug="cuet-ug-2027" name="CUET UG" size="xs" className="!h-5 !w-6 border-0 bg-transparent [&_img]:p-0" />
+              <span>CUET UG</span>
+            </Link>
+            <Link
+              prefetch={false}
+              href="/cbse-board/"
+              className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-[12px] border border-[#e5dfd5] bg-[#fffefb] px-3 text-xs font-semibold text-[#201515] transition hover:border-[#201515]"
+            >
+              <BoardLogo id="cbse" name="CBSE" size="xs" className="!h-5 !w-5 border-0 bg-transparent" />
+              <span>CBSE Board</span>
+            </Link>
+            <Link
+              prefetch={false}
+              href="/chse-board/"
+              className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-[12px] border border-[#e5dfd5] bg-[#fffefb] px-3 text-xs font-semibold text-[#201515] transition hover:border-[#201515]"
+            >
+              <BoardLogo id="odisha-chse" name="CHSE Odisha" size="xs" className="!h-5 !w-5 border-0 bg-transparent" />
+              <span>CHSE +2</span>
+            </Link>
+            <Link
+              prefetch={false}
+              href="/boards/"
+              className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-[12px] border border-[#e5dfd5] bg-[#fffefb] px-3 text-xs font-semibold text-[#201515] transition hover:border-[#201515]"
+            >
+              <span>All Boards</span>
+            </Link>
+            <Link
+              prefetch={false}
+              href="/national-scholarship-portal/"
+              className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-[12px] border border-[#e5dfd5] bg-[#fffefb] px-3 text-xs font-semibold text-[#201515] transition hover:border-[#201515]"
+            >
+              <ScholarshipLogo id="nsp" name="NSP" size="xs" className="!h-5 !w-5 border-0 bg-transparent" />
+              <span>Scholarships</span>
+            </Link>
+            <Link
+              prefetch={false}
+              href="/btech/bhubaneswar/"
+              className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-[12px] border border-[#e5dfd5] bg-[#fffefb] px-3 text-xs font-semibold text-[#201515] transition hover:border-[#201515]"
+            >
+              <span>B.Tech Bhubaneswar</span>
+            </Link>
+            <Link
+              prefetch={false}
+              href="/engineering-colleges-odisha/"
+              className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-[12px] border border-[#e5dfd5] bg-[#fffefb] px-3 text-xs font-semibold text-[#201515] transition hover:border-[#201515]"
+            >
+              <span>Engineering Odisha</span>
+            </Link>
+            <Link
+              prefetch={false}
+              href="/top-diploma-colleges-in-bhubaneswar/"
+              className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-[12px] border border-[#e5dfd5] bg-[#fffefb] px-3 text-xs font-semibold text-[#201515] transition hover:border-[#201515]"
+            >
+              <span>Diploma Bhubaneswar</span>
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -615,7 +623,7 @@ export default async function HomePage() {
             Featured Verified Colleges (<span className="num-mono">{academicSession}</span>)
           </>
         }
-        subtitle="No login needed to Save or Compare locally — flagship NIRF-ranked, INI, government & top private campuses"
+        subtitle="Flagship NIRF-ranked, INI, government & top private campuses across Odisha"
         icon={<AwardIcon className="h-4 w-4" />}
         iconTone="brand"
         actionHref="/colleges/"
@@ -628,6 +636,13 @@ export default async function HomePage() {
           </div>
         ))}
       </HorizontalCarousel>
+
+      {/* Band 4B: Interactive Top 10 Colleges in Odisha Table (Collegedunia-style chips) */}
+      <Top10CollegesTable
+        tabs={top10Tabs}
+        academicSession={academicSession}
+        lastUpdatedDisplay={lastUpdatedDisplay}
+      />
 
       {/* Band 5: Latest News & Exam Alerts */}
       <LatestNewsStrip

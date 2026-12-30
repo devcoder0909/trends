@@ -25,12 +25,13 @@ import {
 export function generateMetadata(): Metadata {
   return buildNextMetadata({
     titleCandidates: [
-      'Subhadra Yojana Odisha: Complete Status & List Guide 2027',
-      'Subhadra Yojana Status Check, Beneficiary List 2027',
+      'Subhadra Yojana Odisha 2027: Apply Online & Status Check',
+      'Subhadra Yojana Odisha 2027: Eligibility & Status',
     ],
     description:
-      'Subhadra Yojana Odisha (subhadra.odisha.gov.in): check status, beneficiary list, 5th & 6th ₹5,000 installment dates, eligibility, e-KYC & helpline 14678.',
+      'Subhadra Yojana Odisha 2027 (subhadra.odisha.gov.in): check apply online steps, eligibility rules, status check, list check & ₹5,000 installment dates.',
     pathname: '/subhadra-yojana-odisha/',
+    noindex: true,
     type: 'article',
     image: '/images/schemes/subhadra-yojana-banner.webp',
     imageWidth: 1280,
@@ -247,9 +248,9 @@ export default function SubhadraYojanaOdishaPage() {
     { name: 'Subhadra Yojana Odisha', url: canonical },
   ];
 
-  const h1 = `Subhadra Yojana Odisha (${academicSession}): Status Check, Beneficiary List, 6th Installment & Apply Guide`;
+  const h1 = `Subhadra Yojana Odisha 2027: Eligibility, Apply Online & Status Check`;
   const description =
-    'Complete Subhadra Yojana Odisha (subhadra.odisha.gov.in) guide: application status check, beneficiary & NPCI rejected list PDF, ₹50,000 installment calendar, e-KYC fixes, eligibility checker, Subhadra Card ₹500 incentive & helpline 14678.';
+    'Subhadra Yojana Odisha 2027 (subhadra.odisha.gov.in): complete guide to apply online, eligibility rules, status check, beneficiary & NPCI rejected list PDF, ₹50,000 installment calendar, e-KYC fixes & helpline 14678.';
 
   const schemas = [
     buildBreadcrumbSchema(breadcrumbs),

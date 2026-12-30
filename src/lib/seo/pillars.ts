@@ -20,6 +20,7 @@ export interface KeywordPageEntry {
   priority: number;
   primaryKeyword: string;
   titleTemplate: string;
+  h1Template?: string | null;
   metaTemplate: string;
   rankedColleges: RankedCollegeRef[];
 }
@@ -208,31 +209,35 @@ export async function getUnifiedFlatPages(): Promise<UnifiedFlatPage[]> {
       hub.slug === 'private-colleges-odisha' || hub.slug === 'government-colleges-odisha';
 
     const h1 =
-      hub.kind === 'city'
-        ? `${hub.h1Prefix} ${currentYear} - Top Institutes & Courses`
-        : isOwnershipHub
-          ? `${hub.h1Prefix} ${currentYear} - Fees, NIRF & Courses`
-          : `${hub.h1Prefix} ${currentYear} - Govt & Private`;
+      kw?.h1Template
+        ? applySeoTokens(kw.h1Template)
+        : hub.kind === 'city'
+          ? `${hub.h1Prefix} ${currentYear} - Top Institutes & Courses`
+          : isOwnershipHub
+            ? `${hub.h1Prefix} ${currentYear} - Fees, NIRF & Courses`
+            : `${hub.h1Prefix} ${currentYear} - Govt & Private`;
 
     const titleCandidates =
-      hub.kind === 'city'
-        ? [
-            `${hub.h1Prefix} ${currentYear} - Govt & Private`,
-            `Best ${hub.shortLabel} ${currentYear} - Fees & Cutoffs`,
-            ...(city ? buildTitleCandidates(city.titleTemplate) : []),
-          ]
-        : isOwnershipHub
+      kw?.h1Template
+        ? [...buildTitleCandidates(kw.titleTemplate), `${hub.h1Prefix} ${currentYear} - Govt & Private`]
+        : hub.kind === 'city'
           ? [
-              `Top ${baseShort} in Odisha ${currentYear}: Fees & NIRF`,
-              `${hub.h1Prefix} ${currentYear} - Courses & Exams`,
-              ...(kw ? buildTitleCandidates(kw.titleTemplate) : []),
-            ]
-          : [
               `${hub.h1Prefix} ${currentYear} - Govt & Private`,
-              `Top ${baseShort} in Odisha ${currentYear} - Govt & Private`,
-              `Top ${baseShort} in Odisha ${currentYear}`,
-              ...(kw ? buildTitleCandidates(kw.titleTemplate) : []),
-            ];
+              `Best ${hub.shortLabel} ${currentYear} - Fees & Cutoffs`,
+              ...(city ? buildTitleCandidates(city.titleTemplate) : []),
+            ]
+          : isOwnershipHub
+            ? [
+                `Top ${baseShort} in Odisha ${currentYear}: Fees & NIRF`,
+                `${hub.h1Prefix} ${currentYear} - Courses & Exams`,
+                ...(kw ? buildTitleCandidates(kw.titleTemplate) : []),
+              ]
+            : [
+                `${hub.h1Prefix} ${currentYear} - Govt & Private`,
+                `Top ${baseShort} in Odisha ${currentYear} - Govt & Private`,
+                `Top ${baseShort} in Odisha ${currentYear}`,
+                ...(kw ? buildTitleCandidates(kw.titleTemplate) : []),
+              ];
 
     const description = kw
       ? applySeoTokens(kw.metaTemplate)

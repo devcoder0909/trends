@@ -17,13 +17,13 @@ import { JsonLd } from '@/components/JsonLd';
 import { LatestNewsStrip } from '@/components/LatestNewsStrip';
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { admissionYear, academicSession } = getSeoYear();
+  const { admissionYear } = getSeoYear();
   return buildNextMetadata({
     titleCandidates: [
-      `CHSE +2 (12th) & BSE 10th Odisha ${admissionYear}: Admit Card & Dates`,
-      `Odisha CHSE 12th & BSE 10th ${admissionYear}: Admit Card & Dates`,
+      `CHSE Odisha +2 Exam ${admissionYear}: Time Table, Admit Card & Rules`,
+      `CHSE Odisha +2 Exam ${admissionYear}: Time Table & Syllabus`,
     ],
-    description: `Odisha Class 12 (CHSE +2) & Class 10 (BSE HSC) ${admissionYear}: Dec 16 admit card, Feb 16–Mar 31 dates, 600-mark pattern, 4th optional & SAMS +2/+3 guide.`,
+    description: `CHSE Odisha +2 Board Exam ${admissionYear}: complete subject-wise 12th time table (Feb 16–Mar 31), SAMS admit card, syllabus PDF, practical dates & result check.`,
     pathname: '/chse-board/',
     type: 'article',
     image: '/images/news/chse-odisha-admit-card-2027.jpg',
@@ -46,7 +46,7 @@ export default async function ChseBoardHubPage() {
     { name: 'CHSE Odisha Board', url: canonical },
   ];
 
-  const h1 = `CHSE Odisha 12th (+2) & BSE 10th Board Hub (${academicSession}): Admit Card, Result & SAMS`;
+  const h1 = `CHSE Odisha +2 Board Exam ${currentYear + 1}: Time Table, Admit Card & Syllabus`;
   const description =
     `Official Odisha State Board education hub for Class 10 & Class 12: CHSE Odisha +2 / Class 12 (chseodisha.nic.in) and BSE Odisha Class 10 / HSC Matric (often searched as CHSE 10th — bseodisha.ac.in). Covers Dec 16 admit card release, Feb 16–Mar 31 theory dates, 600-mark exam schemes, A1–F grades, 4th Optional substitution, Instant exam rules, SAMS +2/+3 cutoffs, and 600-mark percentage calculator.`;
 
@@ -260,6 +260,61 @@ export default async function ChseBoardHubPage() {
               </Link>{' '}
               for subject blueprints.
             </p>
+          </div>
+        </div>
+
+        {/* Complete 2027 Subject-Wise CHSE +2 Theory Time Table */}
+        <div className="pt-3 space-y-2">
+          <h3 className="text-base font-semibold text-[#0f172a]">
+            CHSE Odisha +2 Subject-Wise Theory Time Table (<span className="num-mono">Feb 16 – Mar 31, {currentYear + 1}</span>)
+          </h3>
+          <p className="text-xs text-[#475569]">
+            Standard timing: <strong className="text-[#0f172a]">10:00 AM – 1:00 PM</strong> (Biology split: Botany 10:00–11:30 AM, Zoology 11:50 AM–1:20 PM). Verify final subject codes against the official PDF on{' '}
+            <a href="https://chseodisha.nic.in" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#c2410c] hover:underline">
+              chseodisha.nic.in
+            </a>
+            .
+          </p>
+          <div data-hscroll="true" className="card-editorial overflow-x-auto overflow-hidden">
+            <table className="w-full border-collapse text-left text-xs sm:text-sm">
+              <thead className="bg-[#f8fafc] text-[11px] font-medium uppercase tracking-wide text-[#475569]">
+                <tr className="border-b border-[#e2e8f0]">
+                  <th className="p-3">Exam Date</th>
+                  <th className="p-3">Day</th>
+                  <th className="p-3">Stream(s)</th>
+                  <th className="p-3">Subject(s)</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#e2e8f0]">
+                {[
+                  ['Feb 16, 2027', 'Tuesday', 'Science', 'MIL (Odia)'],
+                  ['Feb 17, 2027', 'Wednesday', 'Vocational', 'BFC: History, Accountancy, Physics'],
+                  ['Feb 18, 2027', 'Thursday', 'Arts & Commerce', 'MIL (Odia)'],
+                  ['Feb 20, 2027', 'Saturday', 'Science / Vocational', 'English, Visual Art (H.I.)'],
+                  ['Feb 23, 2027', 'Tuesday', 'Arts & Commerce', 'English'],
+                  ['Feb 26, 2027', 'Friday', 'Science / Vocational', 'Physics, BFC Mathematics'],
+                  ['Feb 27, 2027', 'Saturday', 'Arts & Commerce', 'History, Business Studies & Management'],
+                  ['Mar 4, 2027', 'Thursday', 'Arts & Commerce', 'Political Science, Business Mathematics & Statistics'],
+                  ['Mar 5, 2027', 'Friday', 'Science', 'Chemistry'],
+                  ['Mar 8, 2027', 'Monday', 'All Streams', 'Other MILs (Hindi, Sanskrit, Urdu, Bengali, Telugu, Alt. English)'],
+                  ['Mar 11, 2027', 'Wednesday', 'Science / Arts', 'Biology (Botany + Zoology), Psychology, Education, Indian Music'],
+                  ['Mar 13, 2027', 'Saturday', 'Science / Arts / Comm', 'Economics, Cost Accounting, Business Economics, Comp. Application'],
+                  ['Mar 17, 2027', 'Wednesday', 'Science', 'Computer Science, IT, Biotechnology, Electronics'],
+                  ['Mar 20, 2027', 'Saturday', 'Science', 'Statistics'],
+                  ['Mar 24, 2027', 'Wednesday', 'Science', 'Geography'],
+                  ['Mar 27, 2027', 'Saturday', 'Science & Arts', 'Mathematics'],
+                  ['Mar 29, 2027', 'Monday', 'Science', 'Elective Sanskrit'],
+                  ['Mar 31, 2027', 'Wednesday', 'Science / Arts', 'Geology / Logic'],
+                ].map(([date, day, stream, subject]) => (
+                  <tr key={date + stream} className="hover:bg-[#f8fafc]">
+                    <td className="num-mono p-3 font-semibold text-[#0f172a] whitespace-nowrap">{date}</td>
+                    <td className="p-3 text-[#475569]">{day}</td>
+                    <td className="p-3 text-[#15803d] font-medium">{stream}</td>
+                    <td className="p-3 font-medium text-[#0f172a]">{subject}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </div>
       </section>

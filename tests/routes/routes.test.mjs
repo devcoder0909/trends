@@ -292,14 +292,14 @@ test('programmatic course, stream, and location routes exist with clean SaaS car
   const baHubHtml = await fs.readFile(path.resolve('out/top-ba-colleges-in-odisha/index.html'), 'utf8');
   assert.equal(baHubHtml.includes('Top Ba Colleges'), false, 'BA hub must capitalize Top BA Colleges correctly');
   assert.equal(baHubHtml.includes('Top BA Colleges in Odisha'), true);
-  assert.equal(homeHtml.includes('Top Colleges, Exams &amp; Boards in India'), true, 'Homepage H1 must target India-wide Colleges, Exams & Boards');
+  const cleanHomeHtml = homeHtml.replace(/<!--.*?-->/g, '');
+  assert.equal(cleanHomeHtml.includes('Top Colleges, Exams &amp; Boards in India (2027)'), true, 'Homepage H1 must target India-wide Colleges, Exams & Boards');
   assert.equal(homeHtml.includes('Explore All Colleges'), true, 'Homepage primary CTA must point to All-India Colleges');
-  assert.equal(homeHtml.includes('Updated <time'), false, 'Homepage hero must not render Updated date badge');
-  assert.equal(homeHtml.includes('Bhubaneswar Course Feeds'), false, 'Live Verified Index must not keep legacy Bhubaneswar Course Feeds label');
-  assert.equal(homeHtml.includes('OUTR 215%+ ROI'), false, 'Live Verified Index must replace OUTR 215%+ ROI with verified portal links');
-  assert.equal(homeHtml.includes('Counselling Portals'), true);
-  assert.equal(homeHtml.includes('NIRF 2025 Ranked Colleges'), true);
-  assert.equal(homeHtml.includes('Board Hubs'), true);
+  assert.equal(cleanHomeHtml.includes('2027 Exam Hubs'), true, 'Homepage secondary CTA must point to 2027 Exam Hubs');
+  assert.equal(homeHtml.includes('Ad-Free · No Login'), false, 'Homepage hero must not render Ad-Free badge');
+  assert.equal(homeHtml.includes('Live Verified Index'), false, 'Homepage hero must remove duplicate side box');
+  assert.equal(homeHtml.includes('/btech/bhubaneswar/'), true);
+  assert.equal(homeHtml.includes('/chse-board/'), true);
   assert.equal(homeHtml.includes('snap-x snap-mandatory'), true, 'Homepage must use compact horizontal scroll tracks');
   assert.equal(homeHtml.includes('data-hscroll="true"'), true, 'Homepage must enable uniform horizontal cursor/touch scrolling');
   assert.equal(homeHtml.includes('Scroll Featured verified colleges right'), true, 'Homepage must render horizontal carousel scroll controls');
@@ -441,8 +441,9 @@ test('AEO/GEO Quick Facts tables, comparison verdict summaries, llms.txt, and AI
   assert.equal(robotsTxt.includes('Disallow: /api/'), true);
 
   const diplomaBbsr = await fs.readFile(path.resolve('out/top-diploma-colleges-in-bhubaneswar/index.html'), 'utf8');
-  assert.equal(diplomaBbsr.includes('Top Diploma Colleges in Bhubaneswar'), true);
-  assert.equal(diplomaBbsr.includes('Top &amp; Best Diploma Colleges in Bhubaneswar'), true);
+  assert.equal(diplomaBbsr.includes('Top Diploma Colleges in Bhubaneswar 2027: Fees &amp; Intake'), true);
+  assert.equal(diplomaBbsr.includes('Top Diploma &amp; Polytechnic Colleges in Bhubaneswar 2027'), true);
+  assert.equal(diplomaBbsr.includes('26 Bhubaneswar &amp; Khordha SCTE&amp;VT'), true);
   assert.equal(diplomaBbsr.includes('top and best diploma colleges in Bhubaneswar'), true);
   assert.equal(diplomaBbsr.includes('Government Polytechnic, Bhubaneswar'), true);
   assert.equal(diplomaBbsr.includes('Bhubaneswar Polytechnic Corridors'), true);
@@ -463,13 +464,14 @@ test('AEO/GEO Quick Facts tables, comparison verdict summaries, llms.txt, and AI
 
 test('CBSE Board Exams 2027 hub and child pages render SSR tables, micro-FAQs, funnel strip, and valid links', async () => {
   const cbseHub = await fs.readFile(path.resolve('out/cbse-board/index.html'), 'utf8');
-  assert.equal(cbseHub.includes('CBSE Class 10 &amp; 12 Exam 2027'), true, '/cbse-board/ title must target Class 10 & 12');
-  assert.equal(cbseHub.includes('CBSE Board Exams 2027: Date Sheet (Released)'), true);
+  assert.equal(cbseHub.includes('CBSE Board Exam 2027: Class 10 &amp; 12 Date Sheet &amp; SQP'), true, '/cbse-board/ title must target Class 10 & 12');
+  assert.equal(cbseHub.includes('CBSE Board Exam 2027: Class 10 &amp; 12 Date Sheet, Syllabus &amp; SQP'), true);
   assert.equal(cbseHub.includes('href="/cbse-class-10/"'), true, '/cbse-board/ must link directly to /cbse-class-10/');
   assert.equal(cbseHub.includes('href="/cbse-class-12/"'), true, '/cbse-board/ must link directly to /cbse-class-12/');
 
   const chseHubCheck = await fs.readFile(path.resolve('out/chse-board/index.html'), 'utf8');
-  assert.equal(chseHubCheck.includes('CHSE +2 (12th) &amp; BSE 10th Odisha 2027'), true, '/chse-board/ title must accurately target CHSE +2 (12th) & BSE 10th');
+  assert.equal(chseHubCheck.includes('CHSE Odisha +2 Exam 2027: Time Table, Admit Card &amp; Rules'), true, '/chse-board/ title must accurately target CHSE Odisha +2 2027');
+  assert.equal(chseHubCheck.includes('CHSE Odisha +2 Subject-Wise Theory Time Table'), true);
   assert.equal(chseHubCheck.includes('href="/bse-odisha-10th/"'), true, '/chse-board/ must link directly to /bse-odisha-10th/');
   assert.equal(chseHubCheck.includes('href="/chse-odisha-plus-2/"'), true, '/chse-board/ must link directly to /chse-odisha-plus-2/');
 
@@ -1214,8 +1216,8 @@ test('Subhadra Yojana Odisha themed pillar page renders with checker, schema, Od
   assert.equal(subhadraHtml.includes('ଆବେଦନ ସ୍ଥିତି'), true);
   assert.equal(subhadraHtml.includes('ଲାଭାର୍ଥୀ ତାଲିକା'), true);
   assert.equal(subhadraHtml.includes('FAQPage'), true);
-  assert.equal(subhadraHtml.includes('index, follow'), true);
-  assert.equal(listsSitemap.includes('https://trendingrightnow.online/subhadra-yojana-odisha/'), true);
+  assert.equal(subhadraHtml.includes('noindex, follow'), true);
+  assert.equal(listsSitemap.includes('https://trendingrightnow.online/subhadra-yojana-odisha/'), false);
 });
 
 test('CM-KISAN Odisha themed pillar page renders with checker, schemas, Odia guide, and sitemap entry', async () => {
@@ -1230,8 +1232,8 @@ test('CM-KISAN Odisha themed pillar page renders with checker, schemas, Odia gui
   assert.equal(cmKisanHtml.includes('ସିଏମ-କିଷାନ ଓଡ଼ିଶା'), true);
   assert.equal(cmKisanHtml.includes('GovernmentService'), true);
   assert.equal(cmKisanHtml.includes('FAQPage'), true);
-  assert.equal(cmKisanHtml.includes('index, follow'), true);
-  assert.equal(listsSitemap.includes('https://trendingrightnow.online/cm-kisan-odisha/'), true);
+  assert.equal(cmKisanHtml.includes('noindex, follow'), true);
+  assert.equal(listsSitemap.includes('https://trendingrightnow.online/cm-kisan-odisha/'), false);
 });
 
 test('Government Schemes hub /schemes/ separates DBT welfare schemes from student scholarships', async () => {
@@ -1243,8 +1245,8 @@ test('Government Schemes hub /schemes/ separates DBT welfare schemes from studen
 
   assert.equal(schemesHtml.includes('Subhadra Yojana Odisha'), true);
   assert.equal(schemesHtml.includes('CM-KISAN Odisha'), true);
-  assert.equal(schemesHtml.includes('index, follow'), true);
-  assert.equal(listsSitemap.includes('https://trendingrightnow.online/schemes/'), true);
+  assert.equal(schemesHtml.includes('noindex, follow'), true);
+  assert.equal(listsSitemap.includes('https://trendingrightnow.online/schemes/'), false);
 
   const navMatch = homeHtml.match(/<nav\s+aria-label="Primary navigation"[^>]*>([\s\S]*?)<\/nav>/i)?.[1] || '';
   assert.equal(navMatch.includes('SCHEMES'), true);

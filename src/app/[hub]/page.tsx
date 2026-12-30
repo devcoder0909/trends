@@ -192,6 +192,97 @@ function renderDiplomaSection(slug: string, academicSession: string) {
             </tbody>
           </table>
         </div>
+
+        {/* Jump Links + 26 Verified Bhubaneswar & Khordha SCTE&VT Polytechnics Directory */}
+        <div className="mt-4 flex flex-wrap items-center gap-2 text-xs">
+          <a href="#bbsr-polytechnics-26" className="rounded-full bg-[#fff3ee] px-3 py-1 font-semibold text-[#c2410c] hover:bg-[#ffe4d9]">
+            All 26 Bhubaneswar Polytechnics &darr;
+          </a>
+          <a
+            href="https://skill.samsodisha.gov.in"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-full border border-[#e2e8f0] bg-white px-3 py-1 font-semibold text-[#0f172a] hover:border-[#ffcab8]"
+          >
+            Official SAMS Diploma Portal &nearr;
+          </a>
+          <a
+            href="https://sctevtodisha.nic.in"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-full border border-[#e2e8f0] bg-white px-3 py-1 font-semibold text-[#0f172a] hover:border-[#ffcab8]"
+          >
+            SCTE&amp;VT Odisha &nearr;
+          </a>
+        </div>
+
+        <div id="bbsr-polytechnics-26" className="mt-5 scroll-mt-24">
+          <h3 className="text-sm font-semibold text-[#0f172a] sm:text-base">
+            26 Bhubaneswar &amp; Khordha SCTE&amp;VT / AICTE Polytechnic Colleges ({academicSession})
+          </h3>
+          <p className="mt-1 text-xs text-[#475569]">
+            Comprehensive directory of Govt, Aided &amp; Private diploma institutes in the Bhubaneswar–Khordha cluster. Where institute-specific fee or seat data is not yet audited locally, inspect live SAMS DTE&amp;T matrices directly—we never fabricate numbers.
+          </p>
+          <div className="table-shell mt-3" data-hscroll="true">
+            <table className="data-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Institute Name</th>
+                  <th>Type</th>
+                  <th>Location Belt</th>
+                  <th>3-Yr Fee / Intake Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                {[
+                  { name: 'Government Polytechnic, Bhubaneswar', slug: 'government-polytechnic-bhubaneswar', type: 'Government', area: 'Chandrasekharpur, BBSR', status: '~₹17.70K Total · Profiled' },
+                  { name: 'Trident Academy of Technology (Diploma Wing)', slug: 'trident-academy', type: 'Private', area: 'Infocity, Patia, BBSR', status: 'Verified Profile (BPUT/SCTE&VT)' },
+                  { name: 'EAST Bhubaneswar (Diploma)', slug: 'east-bhubaneswar', type: 'Private', area: 'Phulnakhara, BBSR–Cuttack', status: '~₹79.50K Verified · Profiled' },
+                  { name: 'GITAM Bhubaneswar (Diploma)', slug: 'gitam-bhubaneswar', type: 'Private', area: 'Gangapada, BBSR', status: 'Verified Profile · SAMS Seat Matrix' },
+                  { name: 'GIET Bhubaneswar (Diploma)', slug: 'giet-bhubaneswar', type: 'Private', area: 'Baniatangi, BBSR', status: 'Verified Profile · SAMS Seat Matrix' },
+                  { name: 'GIFT Autonomous (Diploma)', slug: 'gift-autonomous', type: 'Private', area: 'Gramadiha, Gangapada, BBSR', status: 'Verified Profile · SAMS Seat Matrix' },
+                  { name: 'Gandhi Engineering College (GEC)', slug: 'gec-autonomous', type: 'Private', area: 'Badaraghunathpur, Madanpur', status: 'Verified Profile · SAMS Seat Matrix' },
+                  { name: 'C.V. Raman Polytechnic (CGU)', slug: 'cv-raman-global', type: 'Private', area: 'Mahura, Janla, BBSR', status: 'Verified Profile · SAMS Seat Matrix' },
+                  { name: 'Bhubaneswar Polytechnic', slug: 'bhubaneswar-polytechnic', type: 'Private', area: 'Chandaka, BBSR', status: 'Verified Profile · SAMS Seat Matrix' },
+                  { name: 'KIIT Polytechnic', slug: null, type: 'Private (KIIT Group)', area: 'Patia, Bhubaneswar', status: 'Check SAMS DTE&T · Official Portal' },
+                  { name: 'Nilachal Polytechnic', slug: null, type: 'Private', area: 'Patharagadia / Patia, BBSR', status: 'Check SAMS DTE&T' },
+                  { name: 'Krupajal Engineering School', slug: null, type: 'Private', area: 'Prashanti Vihar, Kausalya Ganga', status: 'Check SAMS DTE&T' },
+                  { name: 'Koustuv School of Engineering', slug: null, type: 'Private', area: 'Patia, Bhubaneswar', status: 'Check SAMS DTE&T' },
+                  { name: 'Nalanda Institute of Technology (Diploma)', slug: null, type: 'Private', area: 'Buddhist Villa, Chandaka, BBSR', status: 'Check SAMS DTE&T' },
+                  { name: 'Ganesh Institute of Engineering & Technology (GIET Polytechnic)', slug: null, type: 'Private', area: 'Andharua, Bhubaneswar', status: 'Check SAMS DTE&T' },
+                  { name: 'Central Institute of Petrochemicals Engg & Tech (CIPET: IPT)', slug: null, type: 'Central Govt', area: 'Bhubaneswar (Patia)', status: 'Central Govt Portal · CIPET Admission' },
+                  { name: 'Central Tool Room & Training Centre (CTTC)', slug: null, type: 'Central Govt', area: 'Chandaka Industrial Estate, BBSR', status: 'Central Govt MSME · CTTC BBSR' },
+                  { name: 'Einstein School of Engineering', slug: null, type: 'Private / Aided', area: 'Baniatangi, Khordha', status: 'Check SAMS DTE&T' },
+                  { name: 'Maharaja Institute of Advanced Computing & Research', slug: null, type: 'Private / Aided', area: 'Khordha Belt', status: 'Check SAMS DTE&T' },
+                  { name: 'MITS School of Engineering', slug: null, type: 'Private', area: 'Jatni, Bhubaneswar Belt', status: 'Check SAMS DTE&T' },
+                  { name: 'Indotech College of Engineering (Polytechnic)', slug: null, type: 'Private', area: 'Malipada, Bhubaneswar', status: 'Check SAMS DTE&T' },
+                  { name: 'Shibani Institute of Technical Education (SITE)', slug: null, type: 'Private', area: 'Chatabar, Janla, BBSR', status: 'Check SAMS DTE&T' },
+                  { name: 'Mahavir Engineering College (Diploma)', slug: null, type: 'Private', area: 'Mahavir Nagar, Bhubaneswar', status: 'Check SAMS DTE&T' },
+                  { name: 'Asian School of Technology', slug: null, type: 'Private', area: 'Muktapur, Khordha', status: 'Check SAMS DTE&T' },
+                  { name: 'Barunei Institute of Engineering & Technology', slug: null, type: 'Private', area: 'Kadalibadi, Khordha', status: 'Check SAMS DTE&T' },
+                  { name: 'Aryan School of Engineering & Technology', slug: null, type: 'Private', area: 'Jatni / Barakuda, Khordha', status: 'Check SAMS DTE&T' },
+                ].map((inst, idx) => (
+                  <tr key={inst.name}>
+                    <td className="num-mono font-semibold text-[#605d52]">#{idx + 1}</td>
+                    <td className="font-semibold text-[#0f172a]">
+                      {inst.slug ? (
+                        <Link href={`/colleges/${inst.slug}/`} className="text-[#c2410c] hover:underline">
+                          {inst.name}
+                        </Link>
+                      ) : (
+                        <span>{inst.name}</span>
+                      )}
+                    </td>
+                    <td className="text-xs text-[#475569]">{inst.type}</td>
+                    <td className="text-xs text-[#475569]">{inst.area}</td>
+                    <td className="num-mono text-xs text-[#15803d]">{inst.status}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
       </section>
     );
   }

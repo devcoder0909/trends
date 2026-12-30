@@ -180,6 +180,8 @@ export async function getAllProgrammaticCoursePages(): Promise<ProgrammaticCours
       ).length;
       const cityPvt = cityColleges.length - cityGovt;
 
+      const isBtechBhubaneswar = def.key === 'btech' && cityInfo.citySlug === 'bhubaneswar';
+
       pages.push({
         slug: `${def.key}/${cityInfo.citySlug}`,
         def,
@@ -188,14 +190,25 @@ export async function getAllProgrammaticCoursePages(): Promise<ProgrammaticCours
         citySlug: cityInfo.citySlug,
         matchingColleges: cityColleges,
         availableCities,
-        titleCandidates: [
-          `${cleanCourse} Colleges in ${cityInfo.cityName} ${academicSession} (${cityColleges.length})`,
-          `${cleanCourse} in ${cityInfo.cityName} ${currentYear}: Verified Fees & Cutoffs`,
-          `${cleanCourse} Colleges in ${cityInfo.cityName} ${currentYear}`,
-        ],
-        description: `Discover ${cityColleges.length} verified ${cleanCourse} colleges in ${cityInfo.cityName}, Odisha (${cityGovt} Govt, ${cityPvt} Private) for ${academicSession} with fees and exams.`,
-        h1: `${smartTitle(cleanCourse)} Colleges in ${cityInfo.cityName}, Odisha (${academicSession})`,
-        introParagraph: `Explore ${cityColleges.length} verified ${cleanCourse} institutions located specifically in ${cityInfo.cityName}, Odisha (${cityGovt} Government and ${cityPvt} Private), excluding out-of-district campuses.`,
+        titleCandidates: isBtechBhubaneswar
+          ? [
+              `Top BTech Colleges in Bhubaneswar ${currentYear + 1}: Fees & Cutoffs`,
+              `Top BTech Colleges in Bhubaneswar ${academicSession} (${cityColleges.length})`,
+            ]
+          : [
+              `${cleanCourse} Colleges in ${cityInfo.cityName} ${academicSession} (${cityColleges.length})`,
+              `${cleanCourse} in ${cityInfo.cityName} ${currentYear}: Verified Fees & Cutoffs`,
+              `${cleanCourse} Colleges in ${cityInfo.cityName} ${currentYear}`,
+            ],
+        description: isBtechBhubaneswar
+          ? `Top BTech colleges in Bhubaneswar ${currentYear + 1}: compare ${cityColleges.length} verified govt & private engineering colleges by fees, placements, NIRF rank & OJEE/JEE Main cutoffs.`
+          : `Discover ${cityColleges.length} verified ${cleanCourse} colleges in ${cityInfo.cityName}, Odisha (${cityGovt} Govt, ${cityPvt} Private) for ${academicSession} with fees and exams.`,
+        h1: isBtechBhubaneswar
+          ? `Top BTech Colleges in Bhubaneswar ${currentYear + 1}: Fees, Placements & Cutoffs`
+          : `${smartTitle(cleanCourse)} Colleges in ${cityInfo.cityName}, Odisha (${academicSession})`,
+        introParagraph: isBtechBhubaneswar
+          ? `Top BTech colleges in Bhubaneswar (${cityGovt} Government & ${cityPvt} Private/Deemed) for ${currentYear + 1}: compare total BTech fees, NIRF rankings, median placement packages, OJEE & JEE Main cutoffs, and direct official college links without login walls.`
+          : `Explore ${cityColleges.length} verified ${cleanCourse} institutions located specifically in ${cityInfo.cityName}, Odisha (${cityGovt} Government and ${cityPvt} Private), excluding out-of-district campuses.`,
         pathname: `/${def.key}/${cityInfo.citySlug}/`,
       });
     }

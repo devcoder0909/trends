@@ -1,19 +1,19 @@
 {
-  "generatedAt": "2026-12-30T18:54:51.683Z",
+  "generatedAt": "2026-12-30T19:48:11.448Z",
   "siteUrl": "https://trendingrightnow.online",
   "totals": {
     "discoveredHtml": 454,
-    "eligible": 138,
-    "inSitemap": 138,
+    "eligible": 132,
+    "inSitemap": 132,
     "missingFromSitemap": 0,
     "orphans": 0,
-    "noindex": 316,
+    "noindex": 322,
     "canonicalMismatch": 0,
     "h1Issues": 0,
-    "pendingQueue": 138,
+    "pendingQueue": 132,
     "gscPass": 1,
-    "gscNonPass": 134,
-    "uninspected": 3,
+    "gscNonPass": 131,
+    "uninspected": 0,
     "failedRetries": 0
   },
   "sitemaps": [

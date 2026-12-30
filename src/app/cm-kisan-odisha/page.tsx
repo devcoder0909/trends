@@ -31,6 +31,7 @@ export function generateMetadata(): Metadata {
     description:
       'CM-KISAN Odisha (cmkisan.odisha.gov.in): check status, beneficiary list, ₹4,000 farmer & ₹12,500 landless payouts, e-KYC, PM-KISAN combo & 155333.',
     pathname: '/cm-kisan-odisha/',
+    noindex: true,
     type: 'article',
   });
 }

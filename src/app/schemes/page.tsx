@@ -16,6 +16,7 @@ export function generateMetadata(): Metadata {
     description:
       'Explore verified Indian & Odisha government welfare schemes for 2026-27: Subhadra Yojana, CM-KISAN (KALIA), DBT status check, beneficiary lists & e-KYC.',
     pathname: '/schemes/',
+    noindex: true,
     type: 'website',
   });
 }

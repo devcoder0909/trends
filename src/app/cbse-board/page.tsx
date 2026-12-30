@@ -33,13 +33,13 @@ import {
 } from '@/components/CbseTables';
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { admissionYear, academicSession } = getSeoYear();
+  const { admissionYear } = getSeoYear();
   return buildNextMetadata({
     titleCandidates: [
-      `CBSE Class 10 & 12 Exam ${admissionYear}: Date Sheet, SQP & Result`,
+      `CBSE Board Exam ${admissionYear}: Class 10 & 12 Date Sheet & SQP`,
       `CBSE Class 10 & 12 ${admissionYear}: Date Sheet & SQP`,
     ],
-    description: `Complete CBSE Class 10 & 12 Board Exam ${admissionYear} guide: date sheet, ${academicSession} SQP, 50/20/30 pattern, passing marks, cbseresults.nic.in & DigiLocker.`,
+    description: `CBSE Board Exam ${admissionYear} complete guide: Class 10 & 12 date sheet PDF, 2026-27 syllabus, Sample Papers (SQP), passing criteria & cbseresults.nic.in guide.`,
     pathname: '/cbse-board/',
     type: 'article',
     image: '/images/news/cbse-board-exam-2027.jpg',
@@ -67,7 +67,7 @@ export default async function CbseBoardHubPage() {
   const class10Subjects = cbsePages.filter((p) => p.kind === 'cbse-subject' && p.classLevel === 'Class 10');
   const class12Subjects = cbsePages.filter((p) => p.kind === 'cbse-subject' && p.classLevel === 'Class 12');
 
-  const h1 = `CBSE Board Exams ${admissionYear}: Date Sheet (Released), Practicals, Sample Papers, Pattern & Syllabus`;
+  const h1 = `CBSE Board Exam ${admissionYear}: Class 10 & 12 Date Sheet, Syllabus & SQP`;
   const leadSummary =
     `The Central Board of Secondary Education (CBSE) released the official ${admissionYear} Class 10 and Class 12 Date Sheet on November 6, 2026 on cbse.gov.in. Regular school practicals run from January 1 to February 13, ${admissionYear}, Class 10 Phase 1 main exams run from February 16 to March 9, ${admissionYear} (with optional Phase 2 improvement exams in May ${admissionYear}), and Class 12 exams run from February 16 to April 9, ${admissionYear}. Official ${academicSession} Sample Question Papers (SQP) and stepwise Marking Schemes are live on cbseacademic.nic.in.`;
 
