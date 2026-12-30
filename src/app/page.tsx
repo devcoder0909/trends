@@ -458,42 +458,60 @@ export default async function HomePage() {
         ]}
       />
 
-      {/* Band 1: Mobile-First All-India Editorial Hero with Student Photography Background */}
-      <section className="relative overflow-hidden rounded-2xl border border-[#bfdbfe]/90 bg-[#eaf4ff] p-3.5 text-[#0f172a] shadow-[0_8px_30px_rgba(15,23,42,0.07)] sm:p-6 lg:p-8">
-        {/* Background Photography Layer */}
-        <img
-          src="/images/hero-students-bg.jpg"
-          alt=""
-          aria-hidden="true"
-          width={2000}
-          height={750}
-          fetchPriority="high"
-          decoding="async"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[78%_14%] opacity-35 sm:object-[80%_center] sm:opacity-90 lg:object-right lg:opacity-95"
-        />
-        {/* Responsive Readability Scrim (Mobile top-to-bottom frost, Desktop left-to-right sky blend) */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#f8fbff]/94 via-[#f3f8ff]/88 to-[#e8f2ff]/92 sm:bg-gradient-to-r sm:from-[#f8fbff]/96 sm:via-[#f3f8ff]/84 sm:to-[#e6f1ff]/25"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0f172a]/20 to-transparent sm:h-24 sm:from-[#0f172a]/16"
-        />
+      {/* Band 1: Mobile-First All-India Editorial Hero (Unobstructed Student Photography + Left Search) */}
+      <section className="relative rounded-2xl border border-[#bfdbfe]/90 bg-[#f8fbff] text-[#0f172a] shadow-[0_8px_30px_rgba(15,23,42,0.06)]">
+        {/* Mobile (< lg): Dedicated Top Student Showcase Banner so faces stay bright and clear */}
+        <div className="relative h-36 overflow-hidden rounded-t-2xl sm:h-48 lg:hidden">
+          <img
+            src="/images/hero-students-bg.jpg"
+            alt=""
+            aria-hidden="true"
+            width={2000}
+            height={750}
+            fetchPriority="high"
+            decoding="async"
+            className="h-full w-full object-cover object-[76%_14%]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#f8fbff] via-[#f8fbff]/20 to-transparent"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#f8fbff]/55 via-transparent to-transparent"
+          />
+        </div>
 
-        <div className="relative grid grid-cols-1 items-center gap-4 sm:gap-5 lg:grid-cols-12 lg:gap-8">
-          {/* Left Primary Narrative & Search */}
-          <div className="space-y-3.5 sm:space-y-4 lg:col-span-7">
+        {/* Desktop (lg+): Full-Bleed Panoramic Background with Left Readability Scrim & Open Right Showcase */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 hidden overflow-hidden rounded-2xl lg:block"
+        >
+          <img
+            src="/images/hero-students-bg.jpg"
+            alt=""
+            width={2000}
+            height={750}
+            decoding="async"
+            className="h-full w-full object-cover object-right"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#f8fbff] from-[40%] via-[#f5f9ff]/94 via-[55%] to-transparent to-[78%]" />
+          <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-white/55 to-transparent" />
+        </div>
+
+        <div className="relative px-4 pb-4 pt-1 sm:px-6 sm:pb-6 sm:pt-2 lg:p-8">
+          {/* Primary Narrative & Search (occupies left side on desktop so students on right remain clearly visible) */}
+          <div className="max-w-2xl space-y-3.5 sm:space-y-4 lg:max-w-[58%]">
             <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-[#bfdbfe] bg-white/95 px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.6px] text-[#c2410c] shadow-[0_1px_4px_rgba(15,23,42,0.06)] sm:text-[11px]">
               <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#ff4f00]" />
               <span className="truncate">{currentYear + 1} Admissions &middot; India&rsquo;s Exam, Board &amp; College Hub</span>
             </div>
 
             <div>
-              <h1 className="text-[24px] font-bold leading-[1.15] tracking-[-0.5px] text-[#0f172a] sm:text-[36px] lg:text-[42px]">
+              <h1 className="text-[24px] font-bold leading-[1.16] tracking-[-0.5px] text-[#0f172a] sm:text-[36px] lg:text-[42px]">
                 Top Colleges, Exams &amp; Boards in India ({currentYear + 1})
               </h1>
-              <p className="mt-2 max-w-2xl text-[13.5px] leading-relaxed text-[#334155] sm:mt-2.5 sm:text-[15.5px]">
+              <p className="mt-2 text-[13.5px] leading-relaxed text-[#334155] sm:mt-2.5 sm:text-[15.5px]">
                 Official fees, cutoffs, {exams.length} entrance exams, CBSE &amp; {DEDICATED_BOARD_PROFILES.length} state board hubs,
                 scholarships, and instant calculators—starting with Odisha campuses and expanding nationwide.
               </p>
@@ -521,212 +539,225 @@ export default async function HomePage() {
             </div>
           </div>
 
-          {/* Right Fast-Launch Discovery Grid */}
-          <div className="rounded-2xl border border-white/85 bg-white/92 p-3.5 shadow-[0_12px_32px_rgba(15,23,42,0.10)] backdrop-blur-md lg:col-span-5 sm:p-4">
-            <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-[#e2e8f0] pb-2.5 text-xs">
-              <span className="inline-flex items-center gap-1.5 font-bold uppercase tracking-[0.45px] text-[#0f172a]">
-                <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#16a34a]" />
-                <span>Verified {academicSession} Coverage</span>
-              </span>
-              <span className="num-mono inline-flex items-center gap-1 rounded-full border border-[#bbf7d0] bg-[#f0fdf4] px-2.5 py-0.5 text-[11px] font-semibold text-[#15803d]">
-                <CheckCircleIcon className="h-3 w-3 shrink-0" />
-                <span>Updated {lastUpdatedDisplay}</span>
-              </span>
-            </div>
-
-            <div className="grid grid-cols-2 gap-2.5">
-              <Link
-                prefetch={false}
-                href="/colleges/"
-                className="group flex min-h-[86px] flex-col justify-between rounded-xl border border-[#e2e8f0] bg-white p-3 transition hover:border-[#ff4f00] hover:bg-[#fff8f4] hover:shadow-xs active:scale-[0.99]"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#fff3ee] text-[#c2410c]">
-                    <BuildingIcon className="h-4 w-4" />
-                  </span>
-                  <ArrowRightIcon className="h-3.5 w-3.5 text-[#94a3b8] transition-transform group-hover:translate-x-0.5 group-hover:text-[#ff4f00]" />
-                </div>
-                <div className="mt-2.5">
-                  <div className="num-mono text-[16px] font-bold leading-tight text-[#0f172a] sm:text-lg">
-                    {colleges.length} Campuses
-                  </div>
-                  <div className="mt-0.5 text-[11px] font-medium leading-tight text-[#475569]">
-                    Official Fees &amp; NIRF
-                  </div>
-                </div>
-              </Link>
-
-              <Link
-                prefetch={false}
-                href="/exams/"
-                className="group flex min-h-[86px] flex-col justify-between rounded-xl border border-[#e2e8f0] bg-white p-3 transition hover:border-[#0284c7] hover:bg-[#f0f9ff] hover:shadow-xs active:scale-[0.99]"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#eff6ff] text-[#0369a1]">
-                    <GraduationCapIcon className="h-4 w-4" />
-                  </span>
-                  <ArrowRightIcon className="h-3.5 w-3.5 text-[#94a3b8] transition-transform group-hover:translate-x-0.5 group-hover:text-[#0369a1]" />
-                </div>
-                <div className="mt-2.5">
-                  <div className="num-mono text-[16px] font-bold leading-tight text-[#0f172a] sm:text-lg">
-                    {exams.length} Exams
-                  </div>
-                  <div className="mt-0.5 text-[11px] font-medium leading-tight text-[#475569]">
-                    JEE, NEET, CUET &amp; OJEE
-                  </div>
-                </div>
-              </Link>
-
-              <Link
-                prefetch={false}
-                href="/boards/"
-                className="group flex min-h-[86px] flex-col justify-between rounded-xl border border-[#e2e8f0] bg-white p-3 transition hover:border-[#16a34a] hover:bg-[#f0fdf4] hover:shadow-xs active:scale-[0.99]"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#f0fdf4] text-[#15803d]">
-                    <BookOpenIcon className="h-4 w-4" />
-                  </span>
-                  <ArrowRightIcon className="h-3.5 w-3.5 text-[#94a3b8] transition-transform group-hover:translate-x-0.5 group-hover:text-[#15803d]" />
-                </div>
-                <div className="mt-2.5">
-                  <div className="num-mono text-[16px] font-bold leading-tight text-[#0f172a] sm:text-lg">
-                    {DEDICATED_BOARD_PROFILES.length} Boards
-                  </div>
-                  <div className="mt-0.5 text-[11px] font-medium leading-tight text-[#475569]">
-                    CBSE, ICSE &amp; All States
-                  </div>
-                </div>
-              </Link>
-
-              <Link
-                prefetch={false}
-                href="/tools/marks-percentile-estimator/"
-                className="group flex min-h-[86px] flex-col justify-between rounded-xl border border-[#e2e8f0] bg-white p-3 transition hover:border-[#d97706] hover:bg-[#fffbeb] hover:shadow-xs active:scale-[0.99]"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#fffbeb] text-[#b45309]">
-                    <CalculatorIcon className="h-4 w-4" />
-                  </span>
-                  <ArrowRightIcon className="h-3.5 w-3.5 text-[#94a3b8] transition-transform group-hover:translate-x-0.5 group-hover:text-[#b45309]" />
-                </div>
-                <div className="mt-2.5">
-                  <div className="num-mono text-[16px] font-bold leading-tight text-[#0f172a] sm:text-lg">
-                    {interactiveTools.length} Tools
-                  </div>
-                  <div className="mt-0.5 text-[11px] font-medium leading-tight text-[#475569]">
-                    Rank, Cutoff &amp; % Calc
-                  </div>
-                </div>
-              </Link>
-            </div>
-
-            <div className="mt-3 flex flex-col gap-2 border-t border-[#e2e8f0] pt-2.5 sm:flex-row sm:items-center sm:justify-between">
-              <span className="text-[10.5px] font-bold uppercase tracking-[0.45px] text-[#475569]">
-                Priority Guides
-              </span>
-              <div className="grid grid-cols-2 gap-2 sm:flex sm:items-center">
-                <Link
-                  prefetch={false}
-                  href="/btech/bhubaneswar/"
-                  className="inline-flex min-h-[34px] items-center justify-center gap-1 rounded-lg border border-[#fed7aa] bg-[#fff7ed] px-2.5 py-1 text-[11px] font-semibold text-[#c2410c] transition hover:border-[#fb923c] hover:bg-[#ffedd5]"
-                >
-                  <span className="truncate">B.Tech Bhubaneswar</span>
-                  <span aria-hidden="true">&rarr;</span>
-                </Link>
-                <Link
-                  prefetch={false}
-                  href="/top-diploma-colleges-in-bhubaneswar/"
-                  className="inline-flex min-h-[34px] items-center justify-center gap-1 rounded-lg border border-[#fed7aa] bg-[#fff7ed] px-2.5 py-1 text-[11px] font-semibold text-[#c2410c] transition hover:border-[#fb923c] hover:bg-[#ffedd5]"
-                >
-                  <span className="truncate">Diploma Bhubaneswar</span>
-                  <span aria-hidden="true">&rarr;</span>
-                </Link>
-              </div>
-            </div>
+          {/* Unified Quick-Link Row with Official Circular Logos */}
+          <div
+            data-hscroll="true"
+            className="chip-scroll relative mt-4 border-t border-[#dbeafe] pt-3.5 pb-0.5 sm:mt-5"
+          >
+            <Link
+              prefetch={false}
+              href="/exams/jee-main-2027/"
+              className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full border border-[#e2e8f0] bg-white/95 pl-1.5 pr-3.5 text-xs font-semibold text-[#0f172a] shadow-[0_2px_6px_rgba(15,23,42,0.06)] transition hover:border-[#ff4f00] hover:bg-white"
+            >
+              <ExamLogo slug="jee-main-2027" name="JEE Main" size="xs" />
+              <span>JEE Main</span>
+            </Link>
+            <Link
+              prefetch={false}
+              href="/exams/neet-ug-2027/"
+              className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full border border-[#e2e8f0] bg-white/95 pl-1.5 pr-3.5 text-xs font-semibold text-[#0f172a] shadow-[0_2px_6px_rgba(15,23,42,0.06)] transition hover:border-[#ff4f00] hover:bg-white"
+            >
+              <ExamLogo slug="neet-ug-2027" name="NEET UG" size="xs" />
+              <span>NEET UG</span>
+            </Link>
+            <Link
+              prefetch={false}
+              href="/exams/cuet-ug-2027/"
+              className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full border border-[#e2e8f0] bg-white/95 pl-1.5 pr-3.5 text-xs font-semibold text-[#0f172a] shadow-[0_2px_6px_rgba(15,23,42,0.06)] transition hover:border-[#ff4f00] hover:bg-white"
+            >
+              <ExamLogo slug="cuet-ug-2027" name="CUET UG" size="xs" />
+              <span>CUET UG</span>
+            </Link>
+            <Link
+              prefetch={false}
+              href="/cbse-board/"
+              className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full border border-[#e2e8f0] bg-white/95 pl-1.5 pr-3.5 text-xs font-semibold text-[#0f172a] shadow-[0_2px_6px_rgba(15,23,42,0.06)] transition hover:border-[#ff4f00] hover:bg-white"
+            >
+              <BoardLogo id="cbse" name="CBSE" size="xs" />
+              <span>CBSE Board</span>
+            </Link>
+            <Link
+              prefetch={false}
+              href="/chse-board/"
+              className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full border border-[#e2e8f0] bg-white/95 pl-1.5 pr-3.5 text-xs font-semibold text-[#0f172a] shadow-[0_2px_6px_rgba(15,23,42,0.06)] transition hover:border-[#ff4f00] hover:bg-white"
+            >
+              <BoardLogo id="odisha-chse" name="CHSE Odisha" size="xs" />
+              <span>CHSE +2</span>
+            </Link>
+            <Link
+              prefetch={false}
+              href="/boards/"
+              className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border border-[#e2e8f0] bg-white/95 px-3.5 text-xs font-semibold text-[#0f172a] shadow-[0_2px_6px_rgba(15,23,42,0.06)] transition hover:border-[#ff4f00] hover:bg-white"
+            >
+              <span>All Boards</span>
+            </Link>
+            <Link
+              prefetch={false}
+              href="/national-scholarship-portal/"
+              className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full border border-[#e2e8f0] bg-white/95 pl-1.5 pr-3.5 text-xs font-semibold text-[#0f172a] shadow-[0_2px_6px_rgba(15,23,42,0.06)] transition hover:border-[#ff4f00] hover:bg-white"
+            >
+              <ScholarshipLogo id="nsp" name="NSP" size="xs" />
+              <span>Scholarships</span>
+            </Link>
+            <Link
+              prefetch={false}
+              href="/btech/bhubaneswar/"
+              className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border border-[#e2e8f0] bg-white/95 px-3.5 text-xs font-semibold text-[#0f172a] shadow-[0_2px_6px_rgba(15,23,42,0.06)] transition hover:border-[#ff4f00] hover:bg-white"
+            >
+              <span>B.Tech Bhubaneswar</span>
+            </Link>
+            <Link
+              prefetch={false}
+              href="/engineering-colleges-odisha/"
+              className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border border-[#e2e8f0] bg-white/95 px-3.5 text-xs font-semibold text-[#0f172a] shadow-[0_2px_6px_rgba(15,23,42,0.06)] transition hover:border-[#ff4f00] hover:bg-white"
+            >
+              <span>Engineering Odisha</span>
+            </Link>
+            <Link
+              prefetch={false}
+              href="/top-diploma-colleges-in-bhubaneswar/"
+              className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border border-[#e2e8f0] bg-white/95 px-3.5 text-xs font-semibold text-[#0f172a] shadow-[0_2px_6px_rgba(15,23,42,0.06)] transition hover:border-[#ff4f00] hover:bg-white"
+            >
+              <span>Diploma Bhubaneswar</span>
+            </Link>
           </div>
         </div>
+      </section>
 
-        {/* Unified Quick-Link Row with Official Circular Logos */}
-        <div
-          data-hscroll="true"
-          className="chip-scroll relative mt-4 border-t border-[#bfdbfe]/80 pt-3.5 pb-0.5"
-        >
+      {/* Band 1B: Verified Coverage Overview & Priority Pillars */}
+      <section
+        aria-label={`Verified ${academicSession} coverage overview`}
+        className="rounded-2xl border border-[#e2e8f0] bg-white p-3.5 shadow-[0_4px_20px_rgba(15,23,42,0.04)] sm:p-4"
+      >
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-[#f1f5f9] pb-2.5 text-xs">
+          <div className="inline-flex items-center gap-2">
+            <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#16a34a]" />
+            <span className="font-bold uppercase tracking-[0.5px] text-[#0f172a]">
+              Verified {academicSession} Coverage
+            </span>
+          </div>
+          <span className="num-mono inline-flex items-center gap-1 rounded-full border border-[#bbf7d0] bg-[#f0fdf4] px-2.5 py-0.5 text-[11px] font-semibold text-[#15803d]">
+            <CheckCircleIcon className="h-3 w-3 shrink-0" />
+            <span>Updated {lastUpdatedDisplay}</span>
+          </span>
+        </div>
+
+        <div className="grid grid-cols-2 gap-2.5 lg:grid-cols-4 lg:gap-3">
           <Link
             prefetch={false}
-            href="/exams/jee-main-2027/"
-            className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full border border-white/90 bg-white/95 pl-1.5 pr-3.5 text-xs font-semibold text-[#0f172a] shadow-[0_2px_6px_rgba(15,23,42,0.08)] transition hover:border-[#ff4f00] hover:bg-white"
+            href="/colleges/"
+            className="group flex items-center gap-3 rounded-xl border border-[#e2e8f0] bg-[#fafcff] p-3 transition hover:border-[#ff4f00] hover:bg-[#fff8f4]"
           >
-            <ExamLogo slug="jee-main-2027" name="JEE Main" size="xs" />
-            <span>JEE Main</span>
+            <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#fff3ee] text-[#c2410c]">
+              <BuildingIcon className="h-5 w-5" />
+            </span>
+            <div className="min-w-0 flex-1">
+              <div className="num-mono truncate text-[15px] font-bold leading-tight text-[#0f172a] sm:text-base">
+                {colleges.length} Campuses
+              </div>
+              <div className="mt-0.5 truncate text-[11px] font-medium text-[#64748b]">
+                Official Fees &amp; NIRF
+              </div>
+            </div>
+            <ArrowRightIcon className="hidden h-3.5 w-3.5 shrink-0 text-[#94a3b8] transition-transform group-hover:translate-x-0.5 group-hover:text-[#ff4f00] sm:block" />
           </Link>
+
           <Link
             prefetch={false}
-            href="/exams/neet-ug-2027/"
-            className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full border border-white/90 bg-white/95 pl-1.5 pr-3.5 text-xs font-semibold text-[#0f172a] shadow-[0_2px_6px_rgba(15,23,42,0.08)] transition hover:border-[#ff4f00] hover:bg-white"
+            href="/exams/"
+            className="group flex items-center gap-3 rounded-xl border border-[#e2e8f0] bg-[#fafcff] p-3 transition hover:border-[#0284c7] hover:bg-[#f0f9ff]"
           >
-            <ExamLogo slug="neet-ug-2027" name="NEET UG" size="xs" />
-            <span>NEET UG</span>
+            <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#eff6ff] text-[#0369a1]">
+              <GraduationCapIcon className="h-5 w-5" />
+            </span>
+            <div className="min-w-0 flex-1">
+              <div className="num-mono truncate text-[15px] font-bold leading-tight text-[#0f172a] sm:text-base">
+                {exams.length} Exams
+              </div>
+              <div className="mt-0.5 truncate text-[11px] font-medium text-[#64748b]">
+                JEE, NEET, CUET &amp; OJEE
+              </div>
+            </div>
+            <ArrowRightIcon className="hidden h-3.5 w-3.5 shrink-0 text-[#94a3b8] transition-transform group-hover:translate-x-0.5 group-hover:text-[#0369a1] sm:block" />
           </Link>
-          <Link
-            prefetch={false}
-            href="/exams/cuet-ug-2027/"
-            className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full border border-white/90 bg-white/95 pl-1.5 pr-3.5 text-xs font-semibold text-[#0f172a] shadow-[0_2px_6px_rgba(15,23,42,0.08)] transition hover:border-[#ff4f00] hover:bg-white"
-          >
-            <ExamLogo slug="cuet-ug-2027" name="CUET UG" size="xs" />
-            <span>CUET UG</span>
-          </Link>
-          <Link
-            prefetch={false}
-            href="/cbse-board/"
-            className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full border border-white/90 bg-white/95 pl-1.5 pr-3.5 text-xs font-semibold text-[#0f172a] shadow-[0_2px_6px_rgba(15,23,42,0.08)] transition hover:border-[#ff4f00] hover:bg-white"
-          >
-            <BoardLogo id="cbse" name="CBSE" size="xs" />
-            <span>CBSE Board</span>
-          </Link>
-          <Link
-            prefetch={false}
-            href="/chse-board/"
-            className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full border border-white/90 bg-white/95 pl-1.5 pr-3.5 text-xs font-semibold text-[#0f172a] shadow-[0_2px_6px_rgba(15,23,42,0.08)] transition hover:border-[#ff4f00] hover:bg-white"
-          >
-            <BoardLogo id="odisha-chse" name="CHSE Odisha" size="xs" />
-            <span>CHSE +2</span>
-          </Link>
+
           <Link
             prefetch={false}
             href="/boards/"
-            className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border border-white/90 bg-white/95 px-3.5 text-xs font-semibold text-[#0f172a] shadow-[0_2px_6px_rgba(15,23,42,0.08)] transition hover:border-[#ff4f00] hover:bg-white"
+            className="group flex items-center gap-3 rounded-xl border border-[#e2e8f0] bg-[#fafcff] p-3 transition hover:border-[#16a34a] hover:bg-[#f0fdf4]"
           >
-            <span>All Boards</span>
+            <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#f0fdf4] text-[#15803d]">
+              <BookOpenIcon className="h-5 w-5" />
+            </span>
+            <div className="min-w-0 flex-1">
+              <div className="num-mono truncate text-[15px] font-bold leading-tight text-[#0f172a] sm:text-base">
+                {DEDICATED_BOARD_PROFILES.length} Boards
+              </div>
+              <div className="mt-0.5 truncate text-[11px] font-medium text-[#64748b]">
+                CBSE, ICSE &amp; All States
+              </div>
+            </div>
+            <ArrowRightIcon className="hidden h-3.5 w-3.5 shrink-0 text-[#94a3b8] transition-transform group-hover:translate-x-0.5 group-hover:text-[#15803d] sm:block" />
           </Link>
+
           <Link
             prefetch={false}
-            href="/national-scholarship-portal/"
-            className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full border border-white/90 bg-white/95 pl-1.5 pr-3.5 text-xs font-semibold text-[#0f172a] shadow-[0_2px_6px_rgba(15,23,42,0.08)] transition hover:border-[#ff4f00] hover:bg-white"
+            href="/tools/marks-percentile-estimator/"
+            className="group flex items-center gap-3 rounded-xl border border-[#e2e8f0] bg-[#fafcff] p-3 transition hover:border-[#d97706] hover:bg-[#fffbeb]"
           >
-            <ScholarshipLogo id="nsp" name="NSP" size="xs" />
-            <span>Scholarships</span>
+            <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#fffbeb] text-[#b45309]">
+              <CalculatorIcon className="h-5 w-5" />
+            </span>
+            <div className="min-w-0 flex-1">
+              <div className="num-mono truncate text-[15px] font-bold leading-tight text-[#0f172a] sm:text-base">
+                {interactiveTools.length} Tools
+              </div>
+              <div className="mt-0.5 truncate text-[11px] font-medium text-[#64748b]">
+                Rank, Cutoff &amp; % Calc
+              </div>
+            </div>
+            <ArrowRightIcon className="hidden h-3.5 w-3.5 shrink-0 text-[#94a3b8] transition-transform group-hover:translate-x-0.5 group-hover:text-[#b45309] sm:block" />
           </Link>
-          <Link
-            prefetch={false}
-            href="/btech/bhubaneswar/"
-            className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border border-white/90 bg-white/95 px-3.5 text-xs font-semibold text-[#0f172a] shadow-[0_2px_6px_rgba(15,23,42,0.08)] transition hover:border-[#ff4f00] hover:bg-white"
-          >
-            <span>B.Tech Bhubaneswar</span>
-          </Link>
-          <Link
-            prefetch={false}
-            href="/engineering-colleges-odisha/"
-            className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border border-white/90 bg-white/95 px-3.5 text-xs font-semibold text-[#0f172a] shadow-[0_2px_6px_rgba(15,23,42,0.08)] transition hover:border-[#ff4f00] hover:bg-white"
-          >
-            <span>Engineering Odisha</span>
-          </Link>
-          <Link
-            prefetch={false}
-            href="/top-diploma-colleges-in-bhubaneswar/"
-            className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border border-white/90 bg-white/95 px-3.5 text-xs font-semibold text-[#0f172a] shadow-[0_2px_6px_rgba(15,23,42,0.08)] transition hover:border-[#ff4f00] hover:bg-white"
-          >
-            <span>Diploma Bhubaneswar</span>
-          </Link>
+        </div>
+
+        <div className="mt-3 flex flex-col gap-2 border-t border-[#f1f5f9] pt-2.5 sm:flex-row sm:items-center sm:justify-between">
+          <span className="text-[10.5px] font-bold uppercase tracking-[0.45px] text-[#64748b]">
+            Priority Guides
+          </span>
+          <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
+            <Link
+              prefetch={false}
+              href="/btech/bhubaneswar/"
+              className="inline-flex min-h-[34px] items-center justify-center gap-1 rounded-lg border border-[#fed7aa] bg-[#fff7ed] px-2.5 py-1 text-[11px] font-semibold text-[#c2410c] transition hover:border-[#fb923c] hover:bg-[#ffedd5]"
+            >
+              <span className="truncate">B.Tech Bhubaneswar</span>
+              <span aria-hidden="true">&rarr;</span>
+            </Link>
+            <Link
+              prefetch={false}
+              href="/top-diploma-colleges-in-bhubaneswar/"
+              className="inline-flex min-h-[34px] items-center justify-center gap-1 rounded-lg border border-[#fed7aa] bg-[#fff7ed] px-2.5 py-1 text-[11px] font-semibold text-[#c2410c] transition hover:border-[#fb923c] hover:bg-[#ffedd5]"
+            >
+              <span className="truncate">Diploma Bhubaneswar</span>
+              <span aria-hidden="true">&rarr;</span>
+            </Link>
+            <Link
+              prefetch={false}
+              href="/engineering-colleges-odisha/"
+              className="hidden min-h-[34px] items-center justify-center gap-1 rounded-lg border border-[#e2e8f0] bg-[#f8fafc] px-2.5 py-1 text-[11px] font-semibold text-[#334155] transition hover:border-[#ffcab8] hover:text-[#c2410c] sm:inline-flex"
+            >
+              <span>Engineering Odisha</span>
+              <span aria-hidden="true">&rarr;</span>
+            </Link>
+            <Link
+              prefetch={false}
+              href="/chse-board/"
+              className="hidden min-h-[34px] items-center justify-center gap-1 rounded-lg border border-[#e2e8f0] bg-[#f8fafc] px-2.5 py-1 text-[11px] font-semibold text-[#334155] transition hover:border-[#ffcab8] hover:text-[#c2410c] sm:inline-flex"
+            >
+              <span>CHSE +2 2027</span>
+              <span aria-hidden="true">&rarr;</span>
+            </Link>
+          </div>
         </div>
       </section>
 
