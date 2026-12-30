@@ -49,6 +49,12 @@ export function resolveSearchItemLogo(item: Pick<SearchIndexItem, 'k' | 'u' | 'l
   }
 
   if (item.k === 'scholarship') {
+    if (cleanPath.includes('subhadra-yojana')) {
+      return { src: '/images/schemes/subhadra-yojana-logo.png', external: false };
+    }
+    if (cleanPath.includes('cm-kisan')) {
+      return { src: '/images/schemes/cm-kisan-logo.png', external: false };
+    }
     if (cleanPath.includes('national-scholarship-portal')) {
       const url = getScholarshipLogoUrl('nsp');
       return url ? { src: url, external: true } : null;

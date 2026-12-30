@@ -179,9 +179,9 @@ export function HomeHeroSearch() {
         onSubmit={handleSubmit}
         toolname="search_education_hub_navigation"
         tooldescription="Search TrendingRightNow for colleges, entrance exams, CBSE and state school boards, scholarships, and interactive calculators."
-        className="flex w-full items-center gap-2 rounded-[12px] border border-[#e5dfd5] bg-[#fffefb] p-1.5 transition focus-within:border-[#ff4f00] focus-within:ring-2 focus-within:ring-[#ffcab8]/60"
+        className="flex w-full items-center gap-2 rounded-2xl border border-[#e5dfd5] bg-[#fffefb] p-1.5 shadow-[0_4px_18px_rgba(32,21,21,0.06)] transition focus-within:border-[#ff4f00] focus-within:ring-2 focus-within:ring-[#ffcab8]/70"
       >
-        <span className="pl-2 text-[#939084]" aria-hidden="true">
+        <span className="pl-2.5 text-[#939084]" aria-hidden="true">
           <SearchIcon className="h-4 w-4 shrink-0" />
         </span>
         <input
@@ -208,7 +208,7 @@ export function HomeHeroSearch() {
           aria-expanded={open}
           aria-controls={open ? (hasListboxResults ? 'hero-search-results' : 'hero-search-popup') : undefined}
           aria-activedescendant={activeOptionId}
-          className="h-9 min-w-0 flex-1 bg-transparent text-sm text-[#201515] placeholder:text-[#939084] focus:outline-none"
+          className="h-10 min-w-0 flex-1 bg-transparent text-base text-[#201515] placeholder:text-[#939084] focus:outline-none sm:text-sm"
         />
         {query && (
           <button
@@ -220,14 +220,14 @@ export function HomeHeroSearch() {
               inputRef.current?.focus();
             }}
             aria-label="Clear search query"
-            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] text-[#605d52] transition hover:bg-[#f8f4f0] hover:text-[#201515]"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-[#605d52] transition hover:bg-[#f8f4f0] hover:text-[#201515]"
           >
             <XIcon className="h-3.5 w-3.5" />
           </button>
         )}
         <button
           type="submit"
-          className="inline-flex h-9 shrink-0 items-center justify-center gap-1 rounded-[9px] bg-[#ff4f00] px-4 text-xs font-semibold text-white transition hover:bg-[#d94300] sm:px-5"
+          className="inline-flex h-10 shrink-0 items-center justify-center gap-1 rounded-xl bg-[#ff4f00] px-4 text-xs font-semibold text-white transition hover:bg-[#d94300] sm:px-5"
         >
           <span>Search</span>
         </button>

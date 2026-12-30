@@ -5,10 +5,10 @@ import Link from 'next/link';
 import { useDirectory } from './DirectoryProvider';
 import { CollegeDetailsModal } from './CollegeDetailsModal';
 import { CollegeLogo } from './CollegeLogo';
+import { formatCompactNaac, formatCompactNirf } from '@/lib/data/formatters';
 import { CourseNavChips } from './CourseNavChips';
 import {
   ArrowRightIcon,
-  AwardIcon,
   ChevronRightIcon,
   FilterIcon,
   MapPinIcon,
@@ -629,7 +629,7 @@ export function RankingDirectoryClient({
                   <div className="min-w-0 text-right">
                     <div className="text-[10px] text-[#605d52]">Rank</div>
                     <div className="num-mono truncate font-medium text-[#2f2a26]">
-                      {item.college.nirfSummary || (item.college.naacGrade ? `NAAC ${item.college.naacGrade}` : '—')}
+                      {formatCompactNirf(item.college.nirfSummary) || formatCompactNaac(item.college.naacGrade) || '—'}
                     </div>
                   </div>
                 </div>
@@ -693,9 +693,7 @@ export function RankingDirectoryClient({
                       {item.highPkgLabel !== '—' ? <span className="font-semibold text-[#15803d]"> · {item.highPkgLabel}</span> : ''}
                     </td>
                     <td className="num-mono whitespace-nowrap text-right text-xs text-[#605d52]">
-                      {[item.college.nirfSummary, item.college.naacGrade ? `NAAC ${item.college.naacGrade}` : null]
-                        .filter(Boolean)
-                        .join(' · ') || '—'}
+                      {formatCompactNirf(item.college.nirfSummary) || formatCompactNaac(item.college.naacGrade) || '—'}
                     </td>
                   </tr>
                 );
@@ -911,6 +909,8 @@ export function RankingDirectoryClient({
                 const c = item.college;
                 const isGovt = c.ownership === 'Government' || c.ownership === 'Government-Aided';
                 const isCompared = compareSlugs.includes(c.slug);
+                const compactNirf = formatCompactNirf(c.nirfSummary);
+                const compactNaac = formatCompactNaac(c.naacGrade);
 
                 return (
                   <article
@@ -941,18 +941,18 @@ export function RankingDirectoryClient({
                               isGovt ? 'border border-[#bbf7d0] bg-[#f0fdf4] text-[#15803d]' : 'bg-[#f8f4f0] text-[#2f2a26]'
                             }`}
                           >
-                            {c.ownershipDisplay}
+                            {isGovt ? 'Government' : c.ownership}
                           </span>
-                          {c.naacGrade && (
-                            <span className="num-mono inline-flex items-center gap-1 rounded-full bg-[#f0fdf4] px-2 py-0.5 text-[#15803d]">
-                              <AwardIcon className="h-3 w-3" />
-                              <span>NAAC {c.naacGrade}</span>
-                            </span>
-                          )}
-                          {c.nirfSummary && (
+                          {compactNirf ? (
                             <span className="num-mono rounded-full border border-[#ffcab8] bg-[#fff3ee] px-2 py-0.5 text-[#c2410c]">
-                              {c.nirfSummary}
+                              {compactNirf}
                             </span>
+                          ) : (
+                            compactNaac && (
+                              <span className="num-mono inline-flex items-center gap-1 rounded-full bg-[#f0fdf4] px-2 py-0.5 text-[#15803d]">
+                                {compactNaac}
+                              </span>
+                            )
                           )}
                         </div>
 
@@ -963,7 +963,7 @@ export function RankingDirectoryClient({
                         </h3>
                         <p className="mt-0.5 flex items-center gap-1 truncate text-xs text-[#605d52]">
                           <MapPinIcon className="h-3.5 w-3.5 shrink-0 text-[#939084]" />
-                          <span className="truncate">{c.cityName}, Odisha · {c.institutionType}</span>
+                          <span className="truncate">{c.cityName}, Odisha</span>
                         </p>
 
                         {c.isFlagship && (
@@ -986,15 +986,6 @@ export function RankingDirectoryClient({
                         <div className="text-[10px] font-semibold uppercase tracking-wide text-[#605d52]">Course Fee</div>
                         <div className="num-mono mt-0.5 truncate text-[13px] font-semibold text-[#201515]">{item.feeLabel}</div>
                         <div className="truncate text-[11px] text-[#605d52]">{item.courseLabel}</div>
-                        {item.feeInr !== null && item.feeInr > 0 && (
-                          <Link
-                            prefetch={false}
-                            href="/ossp-odisha-scholarship-portal/"
-                            className="mt-0.5 hidden truncate text-[10.5px] font-semibold text-[#c2410c] hover:underline sm:inline-block"
-                          >
-                            OSSP / TFW Net Fee
-                          </Link>
-                        )}
                       </div>
 
                       <div className="min-w-0">
@@ -1009,22 +1000,14 @@ export function RankingDirectoryClient({
                         <div className="num-mono truncate text-[11px] text-[#605d52]">
                           {item.highPkgLabel !== '—'
                             ? (/bond|stipend/i.test(item.highPkgLabel) ? item.highPkgLabel : `High ${item.highPkgLabel}`)
-                            : 'Verified profile'}
+                            : 'Verified'}
                         </div>
-                        {item.roiPercent !== null && item.roiPercent >= 70 && (
-                          <span className="num-mono mt-0.5 inline-block rounded-full border border-[#bbf7d0] bg-[#f0fdf4] px-1.5 py-0.5 text-[10px] font-semibold text-[#15803d]">
-                            {item.roiPercent}% ROI
-                          </span>
-                        )}
                       </div>
 
                       <div className="col-span-2 min-w-0 border-t border-[#efeae3] pt-2 sm:col-span-1 sm:border-t-0 sm:pt-0">
-                        <div className="text-[10px] font-semibold uppercase tracking-wide text-[#605d52]">Admissions</div>
+                        <div className="text-[10px] font-semibold uppercase tracking-wide text-[#605d52]">Entrance</div>
                         <div className="mt-0.5 truncate text-xs font-semibold text-[#201515]">
                           {item.exams.slice(0, 2).join(', ') || 'Merit'}
-                        </div>
-                        <div className="truncate text-[11px] text-[#605d52]">
-                          {item.cutoffNote || (activeTab.slugKey === 'all' ? c.seatSummary : null) || 'Counseling / Merit'}
                         </div>
                       </div>
                     </div>

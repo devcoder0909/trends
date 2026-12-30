@@ -25,7 +25,8 @@ const LIVE_SCHEMES = [
   {
     title: 'Subhadra Yojana Odisha',
     badge: 'Odisha · Women Welfare DBT',
-    odia: 'ସୁ',
+    logo: '/images/schemes/subhadra-yojana-logo.png',
+    logoAlt: 'Subhadra Yojana Odisha official logo',
     href: '/subhadra-yojana-odisha/',
     amount: '₹50,000 / 5 Yrs',
     portal: 'subhadra.odisha.gov.in',
@@ -33,13 +34,14 @@ const LIVE_SCHEMES = [
     summary:
       'Biannual ₹5,000 DBT payouts for women aged 21 to under 60 years. Includes eligibility checker, 6th installment date, e-KYC/NPCI fix, grievance, opt-out & Odia guide.',
     accent: 'border-[#fdba74] bg-gradient-to-br from-[#fffbf5] to-[#fff7ed]',
-    iconBg: 'bg-gradient-to-br from-[#7c2d12] to-[#9a3412] text-[#fef3c7] border-[#f59e0b]/40',
+    logoRing: 'border-[#f59e0b]/50',
     ctaClass: 'text-[#9a3412]',
   },
   {
     title: 'CM-KISAN Odisha (formerly KALIA)',
     badge: 'Odisha · Farmer & Landless DBT',
-    odia: 'କି',
+    logo: '/images/schemes/cm-kisan-logo.png',
+    logoAlt: 'CM-KISAN Odisha official logo',
     href: '/cm-kisan-odisha/',
     amount: '₹4,000/yr · ₹12,500 LAH',
     portal: 'cmkisan.odisha.gov.in',
@@ -47,7 +49,7 @@ const LIVE_SCHEMES = [
     summary:
       'Akshaya Tritiya & Nuakhai ₹2,000 installments (+ ₹6,000 PM-KISAN = ₹10,000/yr), ₹12,500 landless livelihood grant, Bhulekh mismatch fix & Krushi Vidya Nidhi link.',
     accent: 'border-[#86efac] bg-gradient-to-br from-[#f7fcf5] to-[#f0fdf4]',
-    iconBg: 'bg-gradient-to-br from-[#14532d] to-[#15803d] text-[#fef3c7] border-[#d97706]/40',
+    logoRing: 'border-[#16a34a]/40',
     ctaClass: 'text-[#15803d]',
   },
 ];
@@ -130,12 +132,16 @@ export default function SchemesHubPage() {
               className={`card-editorial-hover flex h-full flex-col justify-between gap-4 border-2 p-5 ${s.accent}`}
             >
               <div className="flex items-start gap-3.5">
-                <span
-                  aria-hidden="true"
-                  className={`inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border text-base font-bold shadow-xs ${s.iconBg}`}
-                >
-                  {s.odia}
-                </span>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={s.logo}
+                  alt={s.logoAlt}
+                  width={56}
+                  height={56}
+                  loading="eager"
+                  decoding="async"
+                  className={`h-12 w-12 shrink-0 rounded-full border bg-white object-cover p-0.5 shadow-xs sm:h-14 sm:w-14 ${s.logoRing}`}
+                />
                 <div className="min-w-0 flex-1">
                   <div className={`text-[11px] font-semibold uppercase tracking-[0.4px] ${s.ctaClass}`}>
                     {s.badge}

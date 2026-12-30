@@ -305,9 +305,21 @@ export default function CmKisanOdishaPage() {
             </span>
           </div>
 
-          <h1 className="max-w-4xl text-2xl font-bold leading-tight tracking-[-0.5px] text-[#052e16] sm:text-4xl">
-            {h1}
-          </h1>
+          <div className="flex items-start gap-3.5 sm:gap-4">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/schemes/cm-kisan-logo.png"
+              alt="CM-KISAN Odisha emblem"
+              width={64}
+              height={64}
+              fetchPriority="high"
+              decoding="async"
+              className="h-14 w-14 shrink-0 rounded-full border-2 border-[#16a34a] bg-white object-cover p-0.5 shadow-xs sm:h-16 sm:w-16"
+            />
+            <h1 className="max-w-4xl text-2xl font-bold leading-tight tracking-[-0.5px] text-[#052e16] sm:text-4xl">
+              {h1}
+            </h1>
+          </div>
 
           <p className="max-w-3xl text-sm leading-relaxed text-[#14532d] sm:text-base">
             <strong>CM-KISAN Odisha</strong> (restructured from <strong>KALIA Yojana</strong>) is implemented by the{' '}

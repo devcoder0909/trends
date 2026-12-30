@@ -950,9 +950,17 @@ test('External board logos render from upload.wikimedia.org with CSP and no-refe
   for (const file of examFiles) {
     const slug = file.replace(/\.json$/, '');
     const url = getExamLogoUrl(slug);
-    assert.match(url || '', /^https:\/\/upload\.wikimedia\.org\//, `Missing external logo for exam "${slug}"`);
+    assert.match(
+      url || '',
+      /^https:\/\/(?:upload\.wikimedia\.org|pbs\.twimg\.com)\//,
+      `Missing external logo for exam "${slug}"`,
+    );
     const html = await fs.readFile(path.resolve('out/exams', slug, 'index.html'), 'utf8');
-    assert.equal(html.includes('https://upload.wikimedia.org/'), true, `exams/${slug}/ must render external Wikimedia exam logo`);
+    assert.equal(
+      html.includes('https://upload.wikimedia.org/') || html.includes('https://pbs.twimg.com/'),
+      true,
+      `exams/${slug}/ must render external exam logo`,
+    );
     assert.match(html, /referrerpolicy="no-referrer"/i, `exams/${slug}/ must set referrerpolicy="no-referrer" on external logos`);
   }
 });

@@ -9,6 +9,8 @@ import { CollapsibleSeoIntro } from './CollapsibleSeoIntro';
 import type { CourseRankEntry, CourseTabDefinition, EnrichedRankingCollege } from '@/lib/data/course-rankings';
 import {
   compactCourseTag,
+  formatCompactNaac,
+  formatCompactNirf,
   formatConciseFee,
   formatConcisePlacement,
   formatCoursesSummaryList,
@@ -1044,18 +1046,15 @@ export function CollegeDirectory({
                 item.prioritizedExams.slice(0, 2).join(' · ') ||
                 c.admissionChannel ||
                 'Merit / Counselling';
-              const nirfMatch = c.nirfSummary?.match(/^NIRF\s+(\d{4})\s+(.+?)\s+(#\d+|\([^)]+\))$/i);
-              const compactNirf = nirfMatch ? `NIRF ${nirfMatch[3]}` : c.nirfSummary;
-              const cleanNaac = c.naacGrade
-                ? `NAAC ${c.naacGrade.replace(/^Grade\s+/i, '')}`
-                : null;
+              const compactNirf = formatCompactNirf(c.nirfSummary);
+              const compactNaac = formatCompactNaac(c.naacGrade);
 
               return (
                 <article
                   key={c.slug}
                   className="card-editorial-hover p-3.5 sm:p-4 lg:grid lg:grid-cols-12 lg:items-center lg:gap-4"
                 >
-                  {/* Column 1: Rank + Circular Logo + Institution + Location & Badges */}
+                  {/* Column 1: Rank + Circular Logo + Institution + City */}
                   <div className="flex items-start gap-3 lg:col-span-5">
                     <CollegeLogo
                       name={c.name}
@@ -1079,17 +1078,18 @@ export function CollegeDirectory({
                             isGovt ? 'border border-[#bbf7d0] bg-[#f0fdf4] text-[#15803d]' : 'bg-[#f8f4f0] text-[#2f2a26]'
                           }`}
                         >
-                          {c.ownershipDisplay}
+                          {isGovt ? 'Government' : c.ownership}
                         </span>
-                        {compactNirf && (
+                        {compactNirf ? (
                           <span className="num-mono rounded-full border border-[#ffcab8] bg-[#fff3ee] px-2 py-0.5 text-[#c2410c]">
                             {compactNirf}
                           </span>
-                        )}
-                        {cleanNaac && (
-                          <span className="num-mono rounded-full bg-[#f0fdf4] px-2 py-0.5 text-[#15803d]">
-                            {cleanNaac}
-                          </span>
+                        ) : (
+                          compactNaac && (
+                            <span className="num-mono rounded-full bg-[#f0fdf4] px-2 py-0.5 text-[#15803d]">
+                              {compactNaac}
+                            </span>
+                          )
                         )}
                       </div>
 
@@ -1100,7 +1100,7 @@ export function CollegeDirectory({
                       </h3>
                       <p className="mt-0.5 flex items-center gap-1 truncate text-xs text-[#605d52]">
                         <MapPinIcon className="h-3.5 w-3.5 shrink-0 text-[#939084]" />
-                        <span className="truncate">{c.cityName}, {c.stateName || 'India'} · {c.institutionType}</span>
+                        <span className="truncate">{c.cityName}, {c.stateName || 'India'}</span>
                       </p>
 
                       {c.isFlagship && (
@@ -1117,22 +1117,13 @@ export function CollegeDirectory({
                     </div>
                   </div>
 
-                  {/* Column 2: Key Metrics Strip (2 cols on mobile, inline columns on desktop) */}
+                  {/* Column 2: Key Metrics Strip */}
                   <div className="mt-3 grid grid-cols-2 gap-2.5 rounded-xl border border-[#efeae3] bg-[#f8f4f0]/65 p-2.5 text-xs sm:grid-cols-3 lg:col-span-5 lg:mt-0 lg:border-0 lg:bg-transparent lg:p-0">
                     <div className="min-w-0">
                       <div className="text-[10px] font-semibold uppercase tracking-wide text-[#605d52]">Total Fees</div>
                       <div className="num-mono mt-0.5 truncate text-[13px] font-semibold text-[#201515]">
                         {item.cardFee || item.feeLabel}
                       </div>
-                      {item.feeInr !== null && item.feeInr > 0 && (
-                        <Link
-                          prefetch={false}
-                          href="/ossp-odisha-scholarship-portal/"
-                          className="mt-0.5 hidden truncate text-[10.5px] font-medium text-[#15803d] hover:underline sm:inline-block"
-                        >
-                          OSSP / TFW Net ROI
-                        </Link>
-                      )}
                     </div>
 
                     <div className="min-w-0">
@@ -1144,11 +1135,6 @@ export function CollegeDirectory({
                             : `${item.avgPkgLabel} Avg`
                           : item.cardPlacement || '—'}
                       </div>
-                      {item.roiPercent !== null && item.roiPercent >= 70 && (
-                        <span className="num-mono mt-0.5 inline-block rounded-full border border-[#bbf7d0] bg-[#f0fdf4] px-1.5 py-0.5 text-[10px] font-semibold text-[#15803d]">
-                          {item.roiPercent}% ROI
-                        </span>
-                      )}
                     </div>
 
                     <div className="col-span-2 min-w-0 border-t border-[#efeae3] pt-2 sm:col-span-1 sm:border-t-0 sm:pt-0">

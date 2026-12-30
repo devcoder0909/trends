@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { getCompactColleges, getPublishedColleges } from '@/lib/data/colleges';
 import { buildCourseNavItems } from '@/lib/data/course-nav';
 import { getRankingDirectoryPayload, slimRankingPayloadForPage } from '@/lib/data/course-rankings';
+import { formatCompactNaac, formatCompactNirf } from '@/lib/data/formatters';
 import { getPresetForSlug } from '@/lib/data/stream-taxonomy';
 import {
   getAllProgrammaticCoursePages,
@@ -820,11 +821,9 @@ export default async function HubDirectoryPage({
                         <td className="text-[#475569]">{c.cityName}</td>
                         <td className="text-[#475569]">{c.ownership}</td>
                         <td className="num-mono text-[#475569]">
-                          {[c.nirfSummary, c.naacGrade ? `NAAC ${c.naacGrade}` : null]
-                            .filter(Boolean)
-                            .join(' · ') || '—'}
+                          {formatCompactNirf(c.nirfSummary) || formatCompactNaac(c.naacGrade) || '—'}
                         </td>
-                        <td className="text-[#475569]">{c.exams.slice(0, 3).join(', ') || '—'}</td>
+                        <td className="text-[#475569]">{c.exams.slice(0, 2).join(', ') || '—'}</td>
                         <td className="text-right">
                           <Link
                             href={`/colleges/${c.slug}/`}

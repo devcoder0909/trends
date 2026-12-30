@@ -43,6 +43,7 @@ interface UnifiedCourseRow {
   stream: string;
   duration: string;
   intake: string;
+  eligibility: string | null;
   exams: string;
   totalFee: string;
 }
@@ -117,6 +118,7 @@ function buildUnifiedCourseRows(
       stream: cr.stream,
       duration,
       intake: cr.intake.value !== null ? `${cr.intake.value} seats` : '—',
+      eligibility: cr.eligibility.value || null,
       exams: cr.admissionExams.join(', ') || fallbackExams.join(', ') || 'Merit',
       totalFee,
     };
@@ -131,6 +133,7 @@ function buildUnifiedCourseRows(
       stream: 'Verified Offering',
       duration: mc.duration || '—',
       intake: '—',
+      eligibility: null,
       exams: fallbackExams.join(', ') || 'Official counseling',
       totalFee: mc.totalFeesInr ?? '—',
     });
@@ -172,13 +175,17 @@ export default async function CollegeProfilePage({
   if (!college) notFound();
 
   const { currentYear, academicSession, admissionYear } = getSeoYear();
+  const focusName = college.shortName || college.name;
+  const stats = extractCollegeDisplayStats(college, seedMap.get(college.slug), master);
   const editorialGuide = getCollegeEditorialGuide(college.slug, {
     currentYear,
     academicSession,
     admissionYear,
+    college,
+    master,
+    seedHighlight: seedMap.get(college.slug),
+    stats,
   });
-  const focusName = college.shortName || college.name;
-  const stats = extractCollegeDisplayStats(college, seedMap.get(college.slug), master);
   const canonical = buildCanonical(`/colleges/${college.slug}/`);
   const exams = college.admission.acceptedExams.value?.join(', ') ?? 'official entrance / merit counseling';
   const courseRows = buildUnifiedCourseRows(
@@ -248,6 +255,11 @@ export default async function CollegeProfilePage({
     stats.placementSummary ||
     'Disclosed per annual institutional placement report';
 
+  const fullCampusAddress = [college.address, college.pincode ? `PIN ${college.pincode}` : null]
+    .filter(Boolean)
+    .join(', ');
+  const primaryAffiliation = college.affiliation[0]?.universityName || null;
+
   const quickFactRows: QuickFactRow[] = [
     { label: 'Total Fees', value: quickFactFees },
     { label: 'Seat Intake', value: quickFactIntake },
@@ -257,6 +269,8 @@ export default async function CollegeProfilePage({
     },
     { label: 'NIRF 2025 Rank', value: nirfSummaryForTable },
     { label: 'Median Package', value: quickFactMedianPkg },
+    ...(primaryAffiliation ? [{ label: 'Affiliation / Governance', value: primaryAffiliation }] : []),
+    ...(fullCampusAddress ? [{ label: 'Campus Address', value: fullCampusAddress }] : []),
     {
       label: 'Official Website',
       value: officialDomain || 'Institutional Portal Unavailable',
@@ -382,6 +396,7 @@ export default async function CollegeProfilePage({
   ];
 
   const hasVerifiedIntake = courseRows.some((r) => r.intake !== '—');
+  const hasVerifiedEligibility = courseRows.some((r) => Boolean(r.eligibility));
   const hasRealPlacementNote =
     Boolean(college.placements.reportingNote) &&
     !/will be updated directly from audited/i.test(college.placements.reportingNote || '');
@@ -598,6 +613,7 @@ export default async function CollegeProfilePage({
                 <th>Stream</th>
                 <th>Duration</th>
                 {hasVerifiedIntake && <th>Verified Intake</th>}
+                {hasVerifiedEligibility && <th className="hidden md:table-cell">Eligibility</th>}
                 <th>Entrance Exams</th>
                 <th className="text-right">Total Fees</th>
               </tr>
@@ -608,16 +624,40 @@ export default async function CollegeProfilePage({
                   <td className="font-semibold text-[#0f172a]">
                     <div>{row.title}</div>
                     {row.subtitle && <div className="text-xs font-normal text-[#64748b]">{row.subtitle}</div>}
+                    {row.eligibility && (
+                      <div className="mt-1 text-[11px] font-normal text-[#475569] md:hidden">
+                        {row.eligibility}
+                      </div>
+                    )}
                   </td>
                   <td className="text-[#475569]">{row.stream}</td>
                   <td className="num-mono whitespace-nowrap text-xs text-[#475569]">{row.duration}</td>
                   {hasVerifiedIntake && <td className="num-mono whitespace-nowrap text-xs text-[#475569]">{row.intake}</td>}
+                  {hasVerifiedEligibility && (
+                    <td className="hidden max-w-[260px] text-xs text-[#475569] md:table-cell">
+                      {row.eligibility || 'Refer official prospectus'}
+                    </td>
+                  )}
                   <td className="text-[#475569]">{row.exams}</td>
                   <td className="num-mono whitespace-nowrap text-right font-semibold text-[#0f172a]">{row.totalFee}</td>
                 </tr>
               ))}
             </tbody>
           </table>
+          {(college.fees.feeNotes || college.fees.hostelFeeAnnual?.value?.label) && (
+            <div className="space-y-1 border-t border-[#efeae3] bg-[#f8f4f0]/60 px-4 py-3 text-xs text-[#475569] sm:px-5">
+              {college.fees.feeNotes && (
+                <p>
+                  <strong className="font-semibold text-[#201515]">Fee Breakdown Note:</strong> {college.fees.feeNotes}
+                </p>
+              )}
+              {college.fees.hostelFeeAnnual?.value?.label && (
+                <p>
+                  <strong className="font-semibold text-[#201515]">Hostel Charges:</strong> {college.fees.hostelFeeAnnual.value.label}
+                </p>
+              )}
+            </div>
+          )}
         </section>
       )}
 

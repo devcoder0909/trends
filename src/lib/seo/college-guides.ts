@@ -1,3 +1,6 @@
+import type { CollegeRecord } from '@/lib/data/types';
+import type { FlagshipHighlights, MasterCollegeRecord } from '@/lib/data/colleges';
+import { resolveExamHref } from '@/lib/exam-links';
 import type { FaqItem } from '@/lib/schema/jsonld';
 
 export type GuideSegment = string | { text: string; href: string; external?: boolean };
@@ -25,9 +28,210 @@ function l(text: string, href: string, external = false): GuideSegment {
 
 export function getCollegeEditorialGuide(
   slug: string,
-  ctx: { currentYear: number; academicSession: string; admissionYear: number },
+  ctx: {
+    currentYear: number;
+    academicSession: string;
+    admissionYear: number;
+    college?: CollegeRecord;
+    master?: MasterCollegeRecord;
+    seedHighlight?: string;
+    stats?: FlagshipHighlights;
+  },
 ): CollegeEditorialGuide | null {
-  if (slug !== 'trident-academy') return null;
+  if (slug !== 'trident-academy') {
+    if (!ctx.college) return null;
+    const col = ctx.college;
+    const m = ctx.master;
+    const focusName = col.shortName || col.name;
+    const hasRichDetails =
+      col.rankings.length > 0 ||
+      Boolean(m && (m.offeredCourses.length > 0 || m.placementsSummary || m.cutoffSnapshot)) ||
+      col.highlights.length >= 2;
+    if (!hasRichDetails) return null;
+
+    const { academicSession, admissionYear } = ctx;
+    const portalHost = col.officialWebsite ? col.officialWebsite.replace(/^https?:\/\/(www\.)?/i, '').replace(/\/+$/, '') : null;
+    const affilName = col.affiliation[0]?.universityName || col.institutionType;
+    const approvalsText = col.approvals.map((a) => a.body).join(', ') || 'Statutory regulatory bodies';
+    const accText = col.accreditations.map((a) => `${a.body} ${a.gradeOrStatus}`).join(' · ');
+    const nirfList = col.rankings
+      .filter((r) => r.framework === 'NIRF')
+      .map((r) => `${r.category} ${r.rank ? `#${r.rank}` : `(${r.rankBand})`} (${r.year})`);
+    const ps = m?.placementsSummary;
+    const pkgSummary = [
+      ps?.median_package_lpa ? `Median ${ps.median_package_lpa}` : null,
+      ps?.average_package_lpa ? `Avg ${ps.average_package_lpa}` : null,
+      ps?.highest_package_lpa ? `Highest ${ps.highest_package_lpa}` : null,
+      ps?.internship_stipend ? `Stipend ${ps.internship_stipend}` : null,
+    ]
+      .filter(Boolean)
+      .join(' · ');
+    const recruiterText = ps?.top_recruiters?.length ? ps.top_recruiters.slice(0, 6).join(', ') : null;
+    const examsList = m?.entranceExams?.length ? m.entranceExams : col.admission.acceptedExams.value ?? ['Merit'];
+    const feeSummaryText =
+      (m?.offeredCourses || [])
+        .filter((oc) => oc.totalFeesInr)
+        .slice(0, 3)
+        .map((oc) => `${oc.course} (${oc.totalFeesInr})`)
+        .join('; ') ||
+      col.fees.feeNotes ||
+      ctx.stats?.feeSummary ||
+      'Published in official institutional fee circular';
+
+    const examSegments: GuideSegment[] = [];
+    examsList.slice(0, 4).forEach((ex, idx) => {
+      if (idx > 0) examSegments.push(', ');
+      const href = resolveExamHref(ex);
+      examSegments.push(href ? l(ex, href) : ex);
+    });
+
+    const addressFull = [col.address, col.pincode ? `PIN ${col.pincode}` : null].filter(Boolean).join(' — ');
+    const cityDistrictLabel =
+      col.district && col.district.toLowerCase() !== col.cityName.toLowerCase()
+        ? `${col.cityName}, ${col.district}`
+        : col.cityName;
+    const topCoursesPreview = (m?.offeredCourses?.length ? m.offeredCourses.map((c) => c.course) : col.courses.map((c) => c.courseName)).slice(0, 5).join(', ');
+    const cityDirectoryHref = ['bhubaneswar', 'cuttack', 'rourkela', 'sambalpur', 'berhampur', 'balasore', 'puri'].includes(col.city)
+      ? `/colleges-${col.city}/`
+      : '/colleges-odisha/';
+
+    return {
+      title: `${focusName} (${academicSession}) Complete Guide: Governance, Fees, Cutoffs & Placements`,
+      quickAnswer: [
+        `${col.name}${col.establishedYear ? ` (est. ${col.establishedYear})` : ''} in ${col.cityName}, Odisha is a ${col.ownership.toLowerCase()} ${col.institutionType.toLowerCase()} `,
+        nirfList.length > 0 ? `recognized with ${nirfList.slice(0, 2).join(', ')} ` : '',
+        accText ? `and ${accText}. ` : '. ',
+        `Admissions run via `,
+        ...(examSegments.length > 0 ? examSegments : ['merit counselling']),
+        col.officialWebsite ? ` with verified academic notices on ` : '.',
+        ...(col.officialWebsite && portalHost ? [l(portalHost, col.officialWebsite, true), '.'] : []),
+      ],
+      summaryTable: {
+        caption: `${focusName} Verified Campus & Academic Snapshot (${academicSession})`,
+        rows: [
+          {
+            parameter: 'Campus Address & PIN',
+            value: [addressFull || `${cityDistrictLabel}, Odisha`],
+          },
+          {
+            parameter: 'Governance & Affiliation',
+            value: [`${col.ownership} (${col.institutionType}) · ${affilName}`],
+          },
+          {
+            parameter: 'Approvals & Accreditation',
+            value: [[approvalsText, accText].filter(Boolean).join(' · ')],
+          },
+          ...(nirfList.length > 0
+            ? [{ parameter: 'NIRF Rankings', value: [nirfList.slice(0, 4).join(' · ')] }]
+            : []),
+          {
+            parameter: 'Major Programs & Tuition',
+            value: [feeSummaryText],
+          },
+          ...(pkgSummary || recruiterText
+            ? [
+                {
+                  parameter: 'Placements & Recruiters',
+                  value: [[pkgSummary, recruiterText ? `Top Recruiters: ${recruiterText}` : null].filter(Boolean).join(' | ')],
+                },
+              ]
+            : []),
+          {
+            parameter: 'Exams, Intake & Cutoff Basis',
+            value: [
+              ...examSegments,
+              m?.seatIntakeSnapshot ? ` · Intake: ${m.seatIntakeSnapshot}` : '',
+              m?.cutoffSnapshot ? ` · Cutoff: ${m.cutoffSnapshot}` : '',
+            ],
+          },
+          ...(col.officialWebsite && portalHost
+            ? [{ parameter: 'Official Portal', value: [l(portalHost, col.officialWebsite, true)] }]
+            : []),
+        ],
+      },
+      sections: [
+        {
+          heading: `Governance, Affiliation & Academic Standing`,
+          paragraphs: [
+            [
+              `${col.name} operates as a ${col.ownership.toLowerCase()} ${col.institutionType.toLowerCase()} located in ${cityDistrictLabel}, Odisha. Its statutory affiliation runs under ${affilName} with regulatory approvals from ${approvalsText}.`,
+            ],
+            [
+              nirfList.length > 0
+                ? `In national quality evaluations, ${focusName} holds ${nirfList.join(', ')}${accText ? ` alongside ${accText}` : ''}. Students evaluating peer institutions can also browse `
+                : `Within Odisha's higher education landscape, applicants frequently compare ${focusName} alongside peer campuses on `,
+              l(`${col.cityName} Colleges Directory`, cityDirectoryHref),
+              '.',
+            ],
+          ],
+          bullets: col.highlights.slice(0, 4).map((hl) => [hl]),
+        },
+        {
+          heading: `Programs, Fee Structure & Scholarship Options (${academicSession})`,
+          paragraphs: [
+            [
+              `${focusName} delivers verified instruction across ${topCoursesPreview}. Reported fee details cover: ${feeSummaryText}.`,
+            ],
+            [
+              col.fees.feeNotes
+                ? `${col.fees.feeNotes} Eligible students can reduce net academic expenses via `
+                : `Candidates should check current semester, exam, and hostel charges directly on the institutional portal, and evaluate state/central aid via `,
+              l('OSSP Odisha Scholarships', '/ossp-odisha-scholarship-portal/'),
+              ' and ',
+              l('National Scholarship Portal (NSP)', '/national-scholarship-portal/'),
+              '.',
+            ],
+          ],
+        },
+        {
+          heading: `Placements, Recruiters & Career Outcomes`,
+          paragraphs: [
+            [
+              pkgSummary
+                ? `Disclosed placement metrics for ${focusName} indicate ${pkgSummary}.${recruiterText ? ` Notable campus recruiters include ${recruiterText}.` : ''}`
+                : `Official placement outcomes and higher-studies progression for ${focusName} are published through the annual Career Development / NIRF Data Submitted disclosures.`,
+            ],
+            [
+              `Verify branch-wise placement percentages, internship stipends, and official recruiter participation on NIRF and institutional placement disclosures before finalizing admission preferences.`,
+            ],
+          ],
+        },
+        {
+          heading: `Admission Process, Seat Intake & Campus Location`,
+          paragraphs: [
+            [
+              `Admissions to ${focusName} for ${admissionYear} run primarily through ${m?.admissionChannel || col.admission.admissionAuthority.value || 'centralized counselling and merit selection'} accepting `,
+              ...(examSegments.length > 0 ? examSegments : ['merit qualifying scores']),
+              '.',
+            ],
+            [
+              m?.cutoffSnapshot ? `Admission cutoff benchmark: ${m.cutoffSnapshot} ` : '',
+              m?.seatIntakeSnapshot ? `Sanctioned seat snapshot: ${m.seatIntakeSnapshot} ` : '',
+              `Campus location: ${addressFull || `${col.cityName}, Odisha`}.`,
+            ].filter(Boolean) as GuideSegment[],
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: `What are the courses and total fees at ${focusName} (${academicSession})?`,
+          answer: `${focusName} offers ${topCoursesPreview}. Verified fee summary: ${feeSummaryText}.${col.officialWebsite ? ` Confirm updated semester and hostel schedules on ${col.officialWebsite}.` : ''}`,
+        },
+        {
+          question: `Which entrance exams are accepted for ${focusName} admission (${admissionYear})?`,
+          answer: `${col.name} admits candidates via ${examsList.join(', ')}${m?.admissionChannel ? ` through ${m.admissionChannel}` : ''}.${m?.cutoffSnapshot ? ` Reference cutoff note: ${m.cutoffSnapshot}` : ''}`,
+        },
+        {
+          question: `What is the NIRF ranking, NAAC grade, and placement record of ${focusName}?`,
+          answer: `${nirfList.length > 0 ? `${focusName} holds ${nirfList.join(', ')}.` : `${focusName} holds statutory approval under ${approvalsText}.`}${accText ? ` Accreditation: ${accText}.` : ''} ${pkgSummary ? `Reported placement figures: ${pkgSummary}.` : 'Placement data follows official institutional and NIRF disclosures.'}`,
+        },
+        {
+          question: `Where is ${focusName} located and how is it affiliated?`,
+          answer: `${col.name} is located at ${addressFull || `${col.cityName}, Odisha`}. It is a ${col.ownership} ${col.institutionType} affiliated/governed under ${affilName}.`,
+        },
+      ],
+    };
+  }
 
   const { academicSession, admissionYear } = ctx;
 

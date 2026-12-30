@@ -3,6 +3,7 @@
 import React, { useEffect } from 'react';
 import Link from 'next/link';
 import type { EnrichedRankingCollege } from '@/lib/data/course-rankings';
+import { formatCompactNaac, formatCompactNirf } from '@/lib/data/formatters';
 import { CollegeLogo } from './CollegeLogo';
 import { ArrowRightIcon, ExternalLinkIcon, MapPinIcon, ScaleIcon, XIcon } from './Icons';
 
@@ -70,9 +71,9 @@ export function CollegeDetailsModal({
                     NAAC {college.naacGrade}
                   </span>
                 )}
-                {college.nirfSummary && (
+                {formatCompactNirf(college.nirfSummary) && (
                   <span className="num-mono rounded bg-[#fff3ee] px-2 py-0.5 text-[#c2410c]">
-                    {college.nirfSummary}
+                    {formatCompactNirf(college.nirfSummary)}
                   </span>
                 )}
               </div>

@@ -701,9 +701,7 @@ export function SiteHeader({ siteName }: SiteHeaderProps) {
   const [activeMenuId, setActiveMenuId] = useState<string | null>(null);
   const [activeSectionIdx, setActiveSectionIdx] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [expandedMobileCats, setExpandedMobileCats] = useState<Record<string, boolean>>({
-    engineering: true,
-  });
+  const [expandedMobileCats, setExpandedMobileCats] = useState<Record<string, boolean>>({});
 
   const headerRef = useRef<HTMLElement>(null);
   const navMegaRef = useRef<HTMLDivElement>(null);
@@ -1017,6 +1015,7 @@ export function SiteHeader({ siteName }: SiteHeaderProps) {
             type="button"
             onClick={() => {
               setMobileSearchOpen(false);
+              setExpandedMobileCats({});
               setMobileMenuOpen((prev) => !prev);
             }}
             aria-expanded={mobileMenuOpen}
@@ -1061,6 +1060,7 @@ export function SiteHeader({ siteName }: SiteHeaderProps) {
             type="button"
             onClick={() => {
               setMobileSearchOpen(false);
+              setExpandedMobileCats({});
               setMobileMenuOpen((prev) => !prev);
             }}
             aria-expanded={mobileMenuOpen}
