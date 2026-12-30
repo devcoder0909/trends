@@ -728,6 +728,11 @@ export default async function HubDirectoryPage({
 
           <QuickFactsTable sessionLabel={academicSession} rows={categoryQuickFacts} />
 
+          <OfficialCircularLog
+            heading={`${page.label} Circular & Counselling Log`}
+            entries={getCircularUpdatesForPath(`/${page.slug}/`)}
+          />
+
           {factEntries.length > 0 && (
             <section
               aria-label="Verified counselling and policy facts"
@@ -865,7 +870,11 @@ export default async function HubDirectoryPage({
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-[#475569]">{silo.overviewSummary}</p>
         <p className="mt-2.5 text-xs text-[#64748b]">
-          Reviewed by <strong className="text-[#0f172a]">{SITE_NAME} Editorial Desk</strong> ·{' '}
+          Reviewed by{' '}
+          <Link href="/about/#editorial-board" className="font-semibold text-[#0f172a] hover:text-[#c2410c] hover:underline">
+            {SITE_NAME} Editorial Desk
+          </Link>{' '}
+          &middot;{' '}
           <Link href="/editorial-policy-and-data-sources/" className="font-semibold text-[#c2410c] hover:underline">
             Verification &amp; Official Sources
           </Link>

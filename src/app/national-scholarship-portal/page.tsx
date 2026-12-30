@@ -14,6 +14,8 @@ import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { JsonLd } from '@/components/JsonLd';
 import { NspFinderClient } from '@/components/NspFinderClient';
 import { ScholarshipLogo } from '@/components/ScholarshipLogo';
+import { OfficialCircularLog } from '@/components/OfficialCircularLog';
+import { getCircularUpdatesForPath } from '@/lib/seo/circular-updates';
 
 export async function generateMetadata(): Promise<Metadata> {
   const { currentYear } = getSeoYear();
@@ -192,6 +194,12 @@ export default async function NationalScholarshipPortalPage() {
           <div className="mt-1.5 text-sm font-semibold text-[#0f172a]">PFMS Aadhaar-Seeded DBT</div>
         </div>
       </section>
+
+      <OfficialCircularLog
+        heading="Official NSP Portal & OTR Verification Log"
+        entries={getCircularUpdatesForPath('/national-scholarship-portal/')}
+        deskRoleLabel="Scholarships & Student Aid Review Desk"
+      />
 
       <NspFinderClient schemes={dataset.schemes} />
 

@@ -16,6 +16,8 @@ import { Breadcrumbs } from './Breadcrumbs';
 import { DirectoryClient } from './DirectoryClient';
 import { ScholarshipFinderClient } from './ScholarshipFinderClient';
 import { ScholarshipLogo } from './ScholarshipLogo';
+import { OfficialCircularLog } from './OfficialCircularLog';
+import { getCircularUpdatesForPath } from '@/lib/seo/circular-updates';
 
 interface ScholarshipPortalViewProps {
   page: UnifiedFlatPage;
@@ -243,6 +245,12 @@ export function ScholarshipPortalView({
           <div className="mt-1.5 text-sm font-semibold text-[#0f172a]">Aadhaar OTR + NPCI Bank Seeding</div>
         </div>
       </section>
+
+      <OfficialCircularLog
+        heading="Official OSSP Circular & Deadline Log"
+        entries={getCircularUpdatesForPath('/ossp-odisha-scholarship-portal/')}
+        deskRoleLabel="Scholarships & Student Aid Review Desk"
+      />
 
       <section id="deadlines-2027" aria-label="OSSP 2026-27 active deadlines and important dates" className="card-editorial scroll-mt-24 p-6">
         <div className="flex flex-wrap items-baseline justify-between gap-2">

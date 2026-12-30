@@ -785,7 +785,11 @@ export default async function CollegeProfilePage({
             ))}
           </span>
           <span className="num-mono">
-            Last Verified: {college.lastVerified} · Reviewed by <strong className="text-[#0f172a]">{SITE_NAME} Editorial Desk</strong> (
+            Last Verified: {college.lastVerified} · Reviewed by{' '}
+            <Link href="/about/#editorial-board" className="font-semibold text-[#0f172a] hover:text-[#c2410c] hover:underline">
+              {SITE_NAME} Editorial Desk
+            </Link>{' '}
+            (
             <Link href="/editorial-policy-and-data-sources/" className="font-medium text-[#c2410c] hover:underline">
               Sources &amp; Policy
             </Link>

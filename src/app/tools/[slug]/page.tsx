@@ -506,6 +506,19 @@ export default async function InteractiveToolPage({
         </div>
       </section>
 
+      <section aria-label="Tool verification methodology" className="card-editorial p-4 sm:p-5">
+        <p className="text-xs leading-relaxed text-[#475569]">
+          Formulas, seat matrices, and fee figures are audited against official portals by our{' '}
+          <Link href="/about/#editorial-board" className="font-semibold text-[#0f172a] hover:text-[#c2410c] hover:underline">
+            Counselling &amp; Scholarships Verification Desk
+          </Link>
+          .{' '}
+          <Link href="/editorial-policy-and-data-sources/" className="font-semibold text-[#c2410c] hover:underline">
+            Review our editorial policy &amp; official sources &rarr;
+          </Link>
+        </p>
+      </section>
+
       {faqs.length > 0 && (
         <section aria-label="Frequently Asked Questions" className="space-y-3">
           <h2 className="text-lg font-semibold tracking-[-0.2px] text-[#0f172a]">Frequently Asked Questions</h2>
