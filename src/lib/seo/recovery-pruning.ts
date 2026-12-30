@@ -82,6 +82,7 @@ export const RECOVERY_INDEX_ALLOWLIST: ReadonlySet<string> = new Set([
   '/sams-odisha-plus-3-admission/',
   '/ossp-odisha-scholarship-portal/',
   '/national-scholarship-portal/',
+  '/schemes/',
   '/subhadra-yojana-odisha/',
   '/cm-kisan-odisha/',
   '/odisha-btech-cutoff-jee-main/',

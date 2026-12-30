@@ -185,7 +185,7 @@ export default function CmKisanOdishaPage() {
 
   const breadcrumbs = [
     { name: 'Home', url: buildCanonical('/') },
-    { name: 'Odisha Scholarships & Welfare', url: buildCanonical('/ossp-odisha-scholarship-portal/') },
+    { name: 'Government Schemes', url: buildCanonical('/schemes/') },
     { name: 'CM-KISAN Odisha', url: canonical },
   ];
 

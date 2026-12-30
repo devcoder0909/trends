@@ -187,6 +187,14 @@ export async function GET() {
     r: true,
   });
   push({
+    t: 'Government Welfare & DBT Schemes Hub (All-India & Odisha)',
+    u: '/schemes/',
+    k: 'scholarship',
+    s: 'Subhadra Yojana, CM-KISAN & upcoming All-India schemes',
+    q: 'govt schemes india odisha welfare dbt yojana hub subhadra cm kisan kalia pm kisan ladli behna lakshmir bhandar',
+    r: true,
+  });
+  push({
     t: 'Subhadra Yojana Odisha (2026-27)',
     u: '/subhadra-yojana-odisha/',
     k: 'scholarship',

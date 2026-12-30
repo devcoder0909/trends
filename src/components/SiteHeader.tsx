@@ -416,12 +416,10 @@ const MEGA_MENU: MegaMenuCategory[] = [
         label: 'Odisha State Portal (OSSP)',
         links: [
           { label: 'OSSP Odisha Scholarship Portal', href: '/ossp-odisha-scholarship-portal/' },
-          { label: 'Subhadra Yojana Odisha', href: '/subhadra-yojana-odisha/' },
-          { label: 'CM-KISAN Odisha (KALIA)', href: '/cm-kisan-odisha/' },
           { label: 'e-Medhabruti & Nirman Shramik', href: '/ossp-odisha-scholarship-portal/#all-schemes' },
           { label: 'Fee & e-Medhabruti ROI Calculator', href: '/tools/odisha-college-fee-scholarship-roi-calculator/' },
         ],
-        featuredTitle: 'Key State Schemes',
+        featuredTitle: 'Key State Scholarships',
         featuredLinks: [
           { label: 'Post-Matric & Krishi Vidya Nidhi', href: '/ossp-odisha-scholarship-portal/#all-schemes' },
           { label: 'NPCI & Aadhaar Seed Check', href: '/ossp-odisha-scholarship-portal/' },
@@ -439,6 +437,42 @@ const MEGA_MENU: MegaMenuCategory[] = [
         featuredLinks: [
           { label: 'Low-Fee B.Tech Colleges in Odisha', href: '/btech-colleges-odisha-low-fees/' },
           { label: 'Low-Fee MBA Colleges in Odisha', href: '/mba-colleges-odisha-low-fees/' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'schemes',
+    label: 'SCHEMES',
+    href: '/schemes/',
+    hideOnTablet: true,
+    sections: [
+      {
+        id: 'schemes-hub',
+        label: 'Odisha Welfare & DBT Schemes',
+        links: [
+          { label: 'All Govt Schemes Hub', href: '/schemes/' },
+          { label: 'Subhadra Yojana Odisha (₹50,000)', href: '/subhadra-yojana-odisha/' },
+          { label: 'CM-KISAN Odisha (formerly KALIA)', href: '/cm-kisan-odisha/' },
+        ],
+        featuredTitle: 'Quick Self-Checks',
+        featuredLinks: [
+          { label: 'Subhadra Eligibility Checker', href: '/subhadra-yojana-odisha/#eligibility-checker' },
+          { label: 'CM-KISAN Payout Estimator', href: '/cm-kisan-odisha/#eligibility-checker' },
+        ],
+      },
+      {
+        id: 'schemes-india',
+        label: 'All-India DBT Schemes',
+        links: [
+          { label: 'Browse All-India Schemes Roadmap', href: '/schemes/#upcoming-schemes-heading' },
+          { label: 'Subhadra vs Other State Schemes', href: '/subhadra-yojana-odisha/#state-comparison' },
+          { label: 'CM-KISAN vs PM-KISAN Combo', href: '/cm-kisan-odisha/#kalia-pmkisan' },
+        ],
+        featuredTitle: 'Student Tie-Ins',
+        featuredLinks: [
+          { label: 'Krushi Vidya Nidhi (OSSP)', href: '/cm-kisan-odisha/#krushi-vidya-nidhi' },
+          { label: 'Official Scam Safety Guide', href: '/subhadra-yojana-odisha/#official-safety' },
         ],
       },
     ],

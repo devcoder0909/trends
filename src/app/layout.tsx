@@ -91,6 +91,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Link prefetch={false} href="/top-diploma-colleges-in-odisha/" className="hover:text-[#c2410c]">Diploma Colleges</Link>
               <Link prefetch={false} href="/ossp-odisha-scholarship-portal/" className="hover:text-[#c2410c]">OSSP Scholarship Portal</Link>
               <Link prefetch={false} href="/national-scholarship-portal/" className="hover:text-[#c2410c]">National Scholarship Portal (NSP)</Link>
+              <Link prefetch={false} href="/schemes/" className="hover:text-[#c2410c]">Govt Schemes Hub</Link>{' '}
               <Link prefetch={false} href="/subhadra-yojana-odisha/" className="hover:text-[#c2410c]">Subhadra Yojana Odisha</Link>{' '}
               <Link prefetch={false} href="/cm-kisan-odisha/" className="hover:text-[#c2410c]">CM-KISAN Odisha</Link>{' '}
               <Link prefetch={false} href="/chse-odisha-plus-2/" className="hover:text-[#c2410c]">CHSE Odisha +2</Link>

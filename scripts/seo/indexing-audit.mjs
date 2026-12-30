@@ -51,6 +51,7 @@ const TIER_1_PRIORITY_PATHS = new Set([
   '/news/',
   '/ossp-odisha-scholarship-portal/',
   '/national-scholarship-portal/',
+  '/schemes/',
   '/subhadra-yojana-odisha/',
   '/cm-kisan-odisha/',
   '/ojee-counselling-odisha/',

@@ -88,6 +88,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.9,
     },
     {
+      url: buildCanonical('/schemes/'),
+      lastModified: latestCollegeDate,
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    },
+    {
       url: buildCanonical('/subhadra-yojana-odisha/'),
       lastModified: latestCollegeDate,
       changeFrequency: 'weekly',

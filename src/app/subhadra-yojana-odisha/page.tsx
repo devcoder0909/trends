@@ -25,13 +25,18 @@ import {
 export function generateMetadata(): Metadata {
   return buildNextMetadata({
     titleCandidates: [
-      'Subhadra Yojana Odisha 2026-27: Status, List & Apply Guide',
-      'Subhadra Yojana Odisha: Status, Beneficiary List & Dates',
+      'Subhadra Yojana Odisha: Complete Status & List Guide 2027',
+      'Subhadra Yojana Status Check, Beneficiary List 2027',
     ],
     description:
       'Subhadra Yojana Odisha (subhadra.odisha.gov.in): check status, beneficiary list, 5th & 6th ₹5,000 installment dates, eligibility, e-KYC & helpline 14678.',
     pathname: '/subhadra-yojana-odisha/',
     type: 'article',
+    image: '/images/schemes/subhadra-yojana-banner.webp',
+    imageWidth: 1280,
+    imageHeight: 549,
+    imageAlt:
+      'Subhadra Yojana Odisha 2027 status check, beneficiary list, ₹50,000 DBT installments and e-KYC guide',
   });
 }
 
@@ -238,7 +243,7 @@ export default function SubhadraYojanaOdishaPage() {
 
   const breadcrumbs = [
     { name: 'Home', url: buildCanonical('/') },
-    { name: 'Odisha Scholarships & Welfare', url: buildCanonical('/ossp-odisha-scholarship-portal/') },
+    { name: 'Government Schemes', url: buildCanonical('/schemes/') },
     { name: 'Subhadra Yojana Odisha', url: canonical },
   ];
 
@@ -394,11 +399,23 @@ export default function SubhadraYojanaOdishaPage() {
             {h1}
           </h1>
 
+          <figure className="overflow-hidden rounded-2xl border border-[#fdba74] bg-white shadow-sm">
+            <img
+              src="/images/schemes/subhadra-yojana-banner.webp"
+              alt="Subhadra Yojana Odisha 2027 status check, beneficiary list, ₹50,000 DBT installments and e-KYC guide"
+              width={1280}
+              height={549}
+              fetchPriority="high"
+              decoding="async"
+              className="h-auto w-full object-cover"
+            />
+          </figure>
+
           <p className="max-w-3xl text-sm leading-relaxed text-[#7c2d12] sm:text-base">
-            <strong>Subhadra Yojana</strong> is Odisha’s flagship women’s welfare scheme administered by the{' '}
-            <strong>Women and Child Development Department</strong>. Eligible women permanent residents aged{' '}
-            <strong>21 to under 60 years</strong> receive <strong>₹50,000 over five years</strong> (2024–25 to 2028–29)
-            in biannual <strong>₹5,000 DBT transfers</strong> directly via{' '}
+            <strong>Subhadra Yojana Odisha</strong> is the state’s flagship women’s welfare scheme run by the{' '}
+            <strong>Women and Child Development Department</strong>. Eligible women aged{' '}
+            <strong>21 to under 60 years</strong> receive <strong>₹50,000 over five years</strong> in two{' '}
+            <strong>₹5,000 DBT installments</strong> every year via{' '}
             <a
               href="https://subhadra.odisha.gov.in"
               target="_blank"
@@ -407,6 +424,21 @@ export default function SubhadraYojanaOdishaPage() {
             >
               subhadra.odisha.gov.in
             </a>
+            .
+          </p>
+          <p className="max-w-3xl text-xs leading-relaxed text-[#78350f] sm:text-sm">
+            Explore more verified welfare guides on our{' '}
+            <Link href="/schemes/" className="font-semibold text-[#9a3412] underline hover:text-[#431407]">
+              Government Schemes Hub
+            </Link>
+            , including{' '}
+            <Link href="/cm-kisan-odisha/" className="font-semibold text-[#9a3412] underline hover:text-[#431407]">
+              CM-KISAN Odisha
+            </Link>
+            , or compare student grants on{' '}
+            <Link href="/ossp-odisha-scholarship-portal/" className="font-semibold text-[#9a3412] underline hover:text-[#431407]">
+              OSSP Odisha
+            </Link>
             .
           </p>
 

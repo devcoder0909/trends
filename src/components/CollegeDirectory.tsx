@@ -243,7 +243,7 @@ export function CollegeDirectory({
       if (sp.has('stream')) next = handleStreamChange(sp.get('stream') || null, next);
       if (sp.has('degree')) next = handleDegreeChange(sp.get('degree') || null, next);
       if (sp.has('spec')) next.specialization = sp.get('spec') || null;
-      if (!lockCity && sp.has('city')) next.city = sp.get('city') || null;
+      if (sp.has('city')) next.city = sp.get('city') || null;
       if (sp.has('type')) {
         const t = sp.get('type');
         next.ownership = t === 'Government' || t === 'Private' ? t : null;
@@ -268,7 +268,7 @@ export function CollegeDirectory({
       if (filters.stream) sp.set('stream', filters.stream);
       if (filters.degree) sp.set('degree', filters.degree);
       if (filters.specialization) sp.set('spec', filters.specialization);
-      if (!lockCity && filters.city) sp.set('city', filters.city);
+      if (filters.city && filters.city !== lockCity) sp.set('city', filters.city);
       if (filters.ownership) sp.set('type', filters.ownership);
       if (filters.exam) sp.set('exam', filters.exam);
       if (filters.search.trim()) sp.set('q', filters.search.trim());
@@ -522,7 +522,7 @@ export function CollegeDirectory({
       chips.push({
         key: 'state',
         label: filters.state,
-        clear: () => updateFilters((p) => ({ ...p, state: null, city: lockCity || null })),
+        clear: () => updateFilters((p) => ({ ...p, state: null, city: null })),
       });
     }
     if (filters.stream) {
@@ -546,7 +546,7 @@ export function CollegeDirectory({
         clear: () => updateFilters((p) => ({ ...p, specialization: null })),
       });
     }
-    if (!lockCity && filters.city) {
+    if (filters.city) {
       chips.push({
         key: 'city',
         label: filters.city,
@@ -582,15 +582,12 @@ export function CollegeDirectory({
       });
     }
     return chips;
-  }, [filters, lockCity]);
+  }, [filters]);
 
   const clearAllFilters = () => {
     setHasInteracted(true);
     setVisibleCount(pageSize);
-    setFilters({
-      ...DEFAULT_FILTER_STATE,
-      ...(lockCity ? { city: lockCity } : {}),
-    });
+    setFilters({ ...DEFAULT_FILTER_STATE });
   };
 
   const dynamicHeading = buildDynamicDirectoryHeading(filters, currentYear);
@@ -644,7 +641,7 @@ export function CollegeDirectory({
         if (openPopover === 'stream') return handleStreamChange(nextVal, prev);
         if (openPopover === 'degree') return handleDegreeChange(nextVal, prev);
         if (openPopover === 'spec') return { ...prev, specialization: nextVal };
-        if (openPopover === 'state') return { ...prev, state: nextVal, city: lockCity || null };
+        if (openPopover === 'state') return { ...prev, state: nextVal, city: nextVal === prev.state ? prev.city : null };
         if (openPopover === 'city') return { ...prev, city: nextVal };
         if (openPopover === 'ownership') {
           return { ...prev, ownership: (nextVal as 'Government' | 'Private' | null) };
@@ -660,7 +657,7 @@ export function CollegeDirectory({
         if (openPopover === 'stream') return handleStreamChange(null, prev);
         if (openPopover === 'degree') return handleDegreeChange(null, prev);
         if (openPopover === 'spec') return { ...prev, specialization: null };
-        if (openPopover === 'state') return { ...prev, state: null, city: lockCity || null };
+        if (openPopover === 'state') return { ...prev, state: null, city: null };
         if (openPopover === 'city') return { ...prev, city: null };
         if (openPopover === 'ownership') return { ...prev, ownership: null };
         return { ...prev, exam: null };
@@ -770,7 +767,7 @@ export function CollegeDirectory({
       hidden: popoverOptions.spec.length === 0,
     },
     { key: 'state', label: 'State', activeValue: filters.state, hidden: popoverOptions.state.length <= 1 && !filters.state },
-    { key: 'city', label: 'City', activeValue: lockCity ? null : filters.city, hidden: Boolean(lockCity) },
+    { key: 'city', label: 'City', activeValue: filters.city, hidden: popoverOptions.city.length === 0 && !filters.city },
     { key: 'ownership', label: 'Type Of College', activeValue: filters.ownership },
     { key: 'exam', label: 'Entrance Exam', activeValue: filters.exam },
   ];
@@ -863,7 +860,7 @@ export function CollegeDirectory({
                 }`}
               >
                 <FilterIcon className="h-3.5 w-3.5" />
-                <span>All Filters ({totalDirectoryCount ?? colleges.length})</span>
+                <span>All Filters ({filteredColleges.length})</span>
               </button>
 
               {triggerPills
@@ -959,23 +956,21 @@ export function CollegeDirectory({
                 ))}
               </select>
             </div>
-            {!lockCity && (
-              <div>
-                <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wide text-[#475569]">City</label>
-                <select
-                  value={filters.city || ''}
-                  onChange={(e) => updateFilters((p) => ({ ...p, city: e.target.value || null }))}
-                  className="h-9 w-full rounded-lg border border-[#e2e8f0] bg-white px-3 text-xs text-[#0f172a]"
-                >
-                  <option value="">All Cities</option>
-                  {popoverOptions.city.map((o) => (
-                    <option key={o.value} value={o.value}>
-                      {o.label} ({o.count})
-                    </option>
-                  ))}
-                </select>
-              </div>
-            )}
+            <div>
+              <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wide text-[#475569]">City</label>
+              <select
+                value={filters.city || ''}
+                onChange={(e) => updateFilters((p) => ({ ...p, city: e.target.value || null }))}
+                className="h-9 w-full rounded-lg border border-[#e2e8f0] bg-white px-3 text-xs text-[#0f172a]"
+              >
+                <option value="">All Cities</option>
+                {popoverOptions.city.map((o) => (
+                  <option key={o.value} value={o.value}>
+                    {o.label} ({o.count})
+                  </option>
+                ))}
+              </select>
+            </div>
             <div>
               <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wide text-[#475569]">Entrance Exam</label>
               <select

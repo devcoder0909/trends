@@ -254,6 +254,11 @@ test('programmatic course, stream, and location routes exist with clean SaaS car
     } else {
       assert.equal(html.includes('Clear All'), true, `${route} must render dismissible active filter chips`);
     }
+    if (route === '/btech/bhubaneswar/') {
+      assert.equal(html.includes('City: Bhubaneswar'), true, '/btech/bhubaneswar/ must show City: Bhubaneswar pill');
+      assert.equal(html.includes('Remove Bhubaneswar filter'), true, '/btech/bhubaneswar/ must show dismissible Bhubaneswar chip');
+      assert.equal(html.includes('All Filters (79)'), false, '/btech/bhubaneswar/ must show exact filtered count, not 79');
+    }
   }
 
   const cguHtml = await fs.readFile(path.resolve('out/colleges/cv-raman-global/index.html'), 'utf8');
@@ -1227,4 +1232,21 @@ test('CM-KISAN Odisha themed pillar page renders with checker, schemas, Odia gui
   assert.equal(cmKisanHtml.includes('FAQPage'), true);
   assert.equal(cmKisanHtml.includes('index, follow'), true);
   assert.equal(listsSitemap.includes('https://trendingrightnow.online/cm-kisan-odisha/'), true);
+});
+
+test('Government Schemes hub /schemes/ separates DBT welfare schemes from student scholarships', async () => {
+  const [schemesHtml, homeHtml, listsSitemap] = await Promise.all([
+    fs.readFile(path.resolve('out/schemes/index.html'), 'utf8'),
+    fs.readFile(path.resolve('out/index.html'), 'utf8'),
+    fs.readFile(path.resolve('out/sitemap-lists.xml'), 'utf8'),
+  ]);
+
+  assert.equal(schemesHtml.includes('Subhadra Yojana Odisha'), true);
+  assert.equal(schemesHtml.includes('CM-KISAN Odisha'), true);
+  assert.equal(schemesHtml.includes('index, follow'), true);
+  assert.equal(listsSitemap.includes('https://trendingrightnow.online/schemes/'), true);
+
+  const navMatch = homeHtml.match(/<nav\s+aria-label="Primary navigation"[^>]*>([\s\S]*?)<\/nav>/i)?.[1] || '';
+  assert.equal(navMatch.includes('SCHEMES'), true);
+  assert.equal(navMatch.includes('/schemes/'), true);
 });

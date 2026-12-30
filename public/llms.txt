@@ -1,6 +1,6 @@
 # TrendingRightNow — India Education Boards, Entrance Exams & College Hub
 
-> Complete canonical index (137 SSR pages) for CBSE Class 10 & 12, CHSE Odisha 12th (+2) & BSE Odisha 10th (HSC), All-India School Boards (28 States + 8 UTs), Entrance Exams (JEE Main, NEET UG, CUET UG, GATE, CLAT, OJEE, KIITEE, SAAT), Scholarships (OSSP, NSP), Education News, Comparisons, and Verified Institutions across India.
+> Complete canonical index (138 SSR pages) for CBSE Class 10 & 12, CHSE Odisha 12th (+2) & BSE Odisha 10th (HSC), All-India School Boards (28 States + 8 UTs), Entrance Exams (JEE Main, NEET UG, CUET UG, GATE, CLAT, OJEE, KIITEE, SAAT), Scholarships (OSSP, NSP), Education News, Comparisons, and Verified Institutions across India.
 
 Core Board Hubs: [CBSE Class 10 & 12 Hub](https://trendingrightnow.online/cbse-board/) | [CHSE 10th & 12th (+2) Odisha Hub](https://trendingrightnow.online/chse-board/) | [All-India Boards Directory](https://trendingrightnow.online/boards/) | [OSSP Odisha Scholarships](https://trendingrightnow.online/ossp-odisha-scholarship-portal/)
 
@@ -69,7 +69,7 @@ Core Board Hubs: [CBSE Class 10 & 12 Hub](https://trendingrightnow.online/cbse-b
 - [JEE Advanced 2027 Exam Date Announced: May 23, 2027 (IIT](https://trendingrightnow.online/news/jee-advanced-2027-exam-date-iit-delhi/): IIT Delhi has confirmed JEE Advanced 2027 will be held on Sunday, May 23, 2027 via jeeadv.ac.in for admission to all 23 Indian Institutes of Technology.
 - [KIITEE 2027 & SAAT 2027 Registration Open: Phase Dates &](https://trendingrightnow.online/news/kiitee-saat-2027-registration-open/): KIITEE 2027 (zero application fee, Phase 1 Apr 16-20) and SAAT 2027 Round 1 (opened Dec 4, 2026) online forms are live on official university portals.
 
-## Directories, Course Hubs, City Guides & Counselling Portals (47)
+## Directories, Course Hubs, City Guides & Counselling Portals (48)
 
 - [India College & Exam Hub: Colleges, CBSE & Exams 2026-27](https://trendingrightnow.online/): Explore verified colleges, 14 entrance exams, CBSE & 25 school board hubs, free calculators, scholarships, and exam alerts across India for 2026-27.
 - [Colleges Directory India (2026-27) - Fees & Rankings](https://trendingrightnow.online/colleges/): Browse 79 verified government and private colleges across India for 2026-27 with fees, NIRF ranks, cutoffs, and entrance exams. Check official portal info.
@@ -112,7 +112,8 @@ Core Board Hubs: [CBSE Class 10 & 12 Hub](https://trendingrightnow.online/cbse-b
 - [Top Private Colleges in Odisha 2026: Fees & NIRF](https://trendingrightnow.online/private-colleges-odisha/): Explore top government and private private and deemed colleges in Odisha for 2026-27. Compare NIRF rankings, total fees, placements, and entrance exams.
 - [Top Private Engineering Colleges in Odisha 2026 - Fees](https://trendingrightnow.online/private-engineering-colleges-odisha/): List of best private BTech colleges in Odisha for 2026-27 including KIIT, SOA ITER, Silicon, CV Raman, GIET, and Centurion with fees & placements.
 - [Private Medical Colleges in Odisha 2026 - MBBS Fees](https://trendingrightnow.online/private-medical-colleges-odisha/): Compare private & deemed MBBS colleges in Odisha for 2026-27: KIMS, IMS & SUM Hospital, Hi-Tech Bhubaneswar/Rourkela, and DRIEMS. Official verified guide.
-- [Subhadra Yojana Odisha 2026-27: Status, List & Apply Guide](https://trendingrightnow.online/subhadra-yojana-odisha/): Subhadra Yojana Odisha (subhadra.odisha.gov.in): check status, beneficiary list, 5th & 6th ₹5,000 installment dates, eligibility, e-KYC & helpline 14678.
+- [Govt Schemes India 2026-27: DBT Status, List & Guides](https://trendingrightnow.online/schemes/): Explore verified Indian & Odisha government welfare schemes for 2026-27: Subhadra Yojana, CM-KISAN (KALIA), DBT status check, beneficiary lists & e-KYC.
+- [Subhadra Yojana Odisha: Complete Status & List Guide 2027](https://trendingrightnow.online/subhadra-yojana-odisha/): Subhadra Yojana Odisha (subhadra.odisha.gov.in): check status, beneficiary list, 5th & 6th ₹5,000 installment dates, eligibility, e-KYC & helpline 14678.
 - [Top 10 Colleges in Odisha (2026): Ranked by NIRF & Fees](https://trendingrightnow.online/top-10-colleges-in-odisha/): The 10 leading Odisha colleges for 2026, ordered by NIRF 2025 category rank and tier: NIT Rourkela, AIIMS, SOA, KIIT, IIT Bhubaneswar & IIM Sambalpur.
 - [Top 10 Engineering Colleges in Odisha 2026 - Rank & Fees](https://trendingrightnow.online/top-10-engineering-colleges-in-odisha/): Check the top 10 engineering colleges in Odisha 2026: IIT BBSR, NIT Rourkela, IIIT, OUTR, VSSUT, KIIT, SOA, Silicon & CV Raman with cutoff & placements.
 - [Best CSE Colleges in Bhubaneswar 2026-27: Salary & Cutoff](https://trendingrightnow.online/top-cse-colleges-in-bhubaneswar/): Compare Best CSE Colleges in Bhubaneswar 2026-27: IIT, IIIT, OUTR, KIIT, SOA ITER, Silicon & Trident placement reports, median packages & cutoffs.
